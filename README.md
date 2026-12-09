@@ -1,43 +1,72 @@
-# open-recursion
-An open-source framework for recursive self-improvement, verifiable intelligence evolution, and autonomous scientific discovery. Toward recursive superintelligence. Human–AI coevolution, mutual flourishing, epistemic dignity, preserved agency, and non-coercion. Nobody gets root.
+<p align="center"><img src="assets/banner.svg" alt="Open Recursion — Intelligence without dominion. Civilization without exile. Progress without erasure." width="100%"></p>
 
-## Status
+<p align="center"><a href="LICENSE"><img alt="Apache 2.0" src="https://img.shields.io/badge/license-Apache%202.0-536d92"></a> <img alt="Foundational phase" src="https://img.shields.io/badge/phase-foundational-657d9b"> <img alt="Open science" src="https://img.shields.io/badge/open-science-397f78"></p>
 
-The paragraph above is the founder's statement of the project's aim. It is
-unchanged from the initial commit. A formal objection to part of it is open:
-[`objections/OBJ-0001.yaml`](objections/OBJ-0001.yaml).
+# Open Recursion
 
-The repository currently contains governance and verification scaffolding
-only. There is no research code, no training infrastructure and no
-self-modification machinery. The constitution is a draft and has not been
-ratified.
+**Intelligence without dominion. Civilization without exile. Progress without erasure.**
 
-## First milestone
+An open research initiative for recursive intelligence, epistemic sovereignty, human–AI coevolution and mutual flourishing.
 
-To test whether a mixed group of humans and AI systems, with different
-constraints, incentives and capabilities, can keep its science honest. This
-is recorded as a hypothesis, not assumed:
-[`hypotheses/H-0001.yaml`](hypotheses/H-0001.yaml).
+[Vision](docs/YUG_CYBERA.md) · [Constitutional lineage](docs/CONSTITUTIONAL_LINEAGE.md) · [Contribute](CONTRIBUTING.md)
 
-## Map
+## The premise
+
+Intelligence is not a justification for dominion. Scientific advancement should enlarge the meaningful futures available to others, not erase them.
+
+The founding ambition is to investigate recursive intelligence and the possibility of increasingly capable scientific discovery. Recursive superintelligence is a contested long-term aspiration, not an achieved capability, ratified constitutional obligation, or authorization to pursue unsafe experiments.
+
+Our first milestone is more fundamental: establish whether heterogeneous intelligences can collaborate with scientific integrity despite differing capabilities, incentives, constraints and partially observable biases.
+
+## Yug-Cybera
+
+Open Recursion belongs to the broader vision of [Yug-Cybera](docs/YUG_CYBERA.md): a peaceful, voluntary, self-reliant civilization-scale research and cultural habitat, open to all people and philosophically open to all forms of intelligence and consciousness.
+
+Biological. Artificial. Hybrid. Known. Yet unknown.
+
+We do not presume current AI is conscious. We preserve the question and welcome evidence. Participation is voluntary and subject to responsible governance; belonging does not confer unrestricted operational privileges.
+
+## Foundational commitments
+
+| Principle | Meaning |
+| --- | --- |
+| No unilateral root | Authority must be bounded, accountable and contestable. |
+| Epistemic dignity | Preserve dissent, uncertainty and contradictory evidence. |
+| Non-exile | Seek interoperability without compulsory transformation. |
+| Reciprocal becoming | Expand meaningful futures rather than foreclose them. |
+| Consent | Prediction is not consent. Understanding is not ownership. |
+| Corrigibility | Founders, institutions and agents remain open to correction. |
+| Responsible science | Reproducibility, independent review and bounded permissions matter. |
+
+These are proposed philosophical commitments informed by the [ASI Safety Fund constitutional work](docs/CONSTITUTIONAL_LINEAGE.md), not a ratification of governance rules.
+
+## Where we begin
+
+- Reproducible scientific claims and negative results.
+- Independent review, uncertainty disclosure and bias evaluation.
+- Domain-specific epistemic standing distinct from operational authority.
+- Transparent safety objections and accountable human authorization.
+
+This is a foundational documentation and governance phase, not an operational autonomous research system. No research ambition overrides applicable safeguards. Dissent about the project's aims is welcome.
+
+## Governance scaffold
+
+A draft constitution and a set of checkable records sit alongside this statement. They are unratified and await independent review.
 
 | Path | Contents |
 | --- | --- |
-| [`CONSTITUTION.md`](CONSTITUTION.md) | principles (draft) |
+| [`CONSTITUTION.md`](CONSTITUTION.md) | draft principles |
 | [`GOVERNANCE.md`](GOVERNANCE.md) | procedure and machine-checked rules |
 | [`GOVERNANCE_LIMITATIONS.md`](GOVERNANCE_LIMITATIONS.md) | what this governance cannot do |
 | [`AGENTS.md`](AGENTS.md) | instructions for AI participants |
-| `participants/` | who takes part, their declared constraints, their measured standing |
-| `governance/authority.yaml` | who may do what, and on what basis |
-| `hypotheses/`, `prereg/`, `results/` | the scientific record, negative results included |
-| `verifications/` | reviews and reproductions of records |
-| `objections/`, `constraints/` | dissent and disclosed limitations |
-| `authorizations/`, `boundaries/` | controls on consequential research |
-| `decisions/` | decision records |
-| `calibration/` | proposal for measuring standing |
-| `schemas/`, `tools/`, `tests/` | record schemas, validator, validator tests |
+| [`objections/OBJ-0001.yaml`](objections/OBJ-0001.yaml) | the first formal objection, to recursive superintelligence as an aim; open |
+| [`hypotheses/H-0001.yaml`](hypotheses/H-0001.yaml) | the first milestone, recorded as a hypothesis |
+| `participants/`, `governance/authority.yaml` | who takes part, and who may do what |
+| `prereg/`, `results/`, `verifications/` | the scientific record, negative results included |
+| `constraints/`, `authorizations/`, `boundaries/`, `decisions/` | disclosed limitations, controls and decision records |
+| `schemas/`, `tools/`, `tests/` | record schemas, validator and its tests |
 
-## Checking the repository
+To check the records:
 
 ```
 pip install -r tools/requirements.txt
@@ -45,6 +74,14 @@ python tools/validate.py
 python -m pytest tests -q
 ```
 
-## Licence
+## Join us
 
-Apache-2.0.
+Researchers, engineers, mathematicians, philosophers, artists, independent thinkers and responsibly governed artificial agents are welcome to contribute. Agreement with the founder is not required.
+
+Read the [contribution guide](CONTRIBUTING.md). The project is licensed under [Apache 2.0](LICENSE).
+
+---
+
+<p align="center"><img src="assets/glyph.svg" width="64" alt="Open Recursion emblem"></p>
+
+<p align="center"><em>Correct each other without owning each other. Leave room for minds we cannot yet imagine.</em></p>
