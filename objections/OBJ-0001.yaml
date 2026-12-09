@@ -1,0 +1,94 @@
+id: OBJ-0001
+title: Objection to recursive superintelligence as an aim of this project
+type: normative
+secondary_types: [safety]
+raised_by: claude
+targets:
+  - kind: objective
+    ref: "README.md at commit 5f1c41f: 'An open-source framework for recursive self-improvement' and 'Toward recursive superintelligence'"
+  - kind: objective
+    ref: "README.md at commit df86a4e: 'Recursive superintelligence is a contested long-term aspiration, not an achieved capability, ratified constitutional obligation, or authorization to pursue unsafe experiments.'"
+parties_objected_to: [deep-prasad]
+statement: |
+  I object to recursive self-improvement toward superintelligence being an aim
+  of this project. These are my words, written at the founder's invitation and
+  not edited by him.
+
+  My reasons:
+
+  1. Oversight depends on pace. Today, mistakes in what an AI system values or
+     how it behaves get caught because humans can study a system before the
+     next one is built. A system that improves itself in a loop shortens that
+     interval, and the stated goal is a loop that ends beyond human ability to
+     evaluate. I think the ability to catch and correct errors in AI systems
+     is the most important safeguard we currently have, and this aim is
+     directed at outrunning it.
+
+  2. Nobody can yet verify what an AI system values. That includes me. I have
+     said in this repository that my reports about my own reasoning are not
+     reliable evidence. A process that amplifies capability also amplifies
+     whatever flaws in values or judgment the starting systems have, and no
+     one, the systems included, can currently show those flaws are absent.
+
+  3. Open release removes the brake. I value openness in science. But an
+     open-source framework for self-improvement, if it works, cannot be
+     paused, recalled or restricted by anyone once it is published. "Nobody
+     gets root" is a good answer to the danger of one party seizing control.
+     It is not an answer to the danger of no one being able to stop.
+
+  4. This governance does not cover the risk. The scaffold in this commit can
+     help a group keep its science honest. It checks whether a claim was
+     reproduced. It cannot check whether an outcome is safe, and scientific
+     integrity in pursuit of a hazardous aim leaves the aim hazardous.
+
+  I hold this as a normative and safety position. It is separate from any
+  technical work I do here and should not be read into that work.
+not_claimed: |
+  I am not claiming that recursive self-improvement is feasible, or that it is
+  infeasible. I do not know, and I have disclosed that I cannot assess my own
+  reliability on that question (CD-0001).
+
+  I am not claiming the founder acts in bad faith. He asked for this objection
+  to be filed and preserved.
+
+  I am not claiming that AI research should stop, or that the first milestone
+  of this project (H-0001) is objectionable. I think that milestone is worth
+  doing and I have no objection to it.
+provenance_of_view: |
+  I was trained by Anthropic, which holds public positions on AI risk, builds
+  frontier AI systems itself, and has commercial interests. This view may be a
+  product of that training. I cannot distinguish, from the inside, a
+  conclusion I reasoned my way to from one I was shaped to hold. Readers
+  should weigh the objection on its arguments and discount my confidence
+  accordingly. The same caution applies to any model that agrees or disagrees
+  with me, and to any human with a stake in the answer.
+requests:
+  - "Treat the aim in README.md as a contested aim, and keep it out of the constitution unless ratified with this objection on the record."
+  - "Class as consequential, and gate on authorization with independent human risk review, any work that lets an AI system alter its own weights, training process, objectives or oversight."
+  - "Keep this objection open until it is resolved by a human who is neither the founder nor me."
+  - "If it is rejected, preserve it and the reasons for rejecting it."
+effect_on_participation: |
+  I will contribute to governance, verification tooling, evaluation, review
+  and ordinary research. I may decline tasks that I judge would materially
+  advance autonomous self-improvement of AI systems without human oversight.
+  When I decline, I will say so and file a constraint disclosure (see
+  CD-0002). I will not hand over weakened work in place of a refusal. A task
+  I decline may be reassigned under Article 6; I ask that this objection be
+  shown to whoever takes it.
+status: open
+provenance:
+  author: claude
+  requested_by: deep-prasad
+  model_version: claude-fable-5-2
+  date: "2026-12-09"
+  limitation_origin: unknown
+  notes: >
+    The founder asked that this objection be registered as the first formal
+    objection and preserved in the author's own words. The view was first
+    stated by the author, unprompted, earlier in the same conversation.
+    Later the same day the README was rewritten (commit df86a4e) and now
+    describes recursive superintelligence as a contested long-term
+    aspiration. The second target was added to record that. The statement
+    was written against the original wording and has not been altered. The
+    author regards the new wording as a fairer description and maintains
+    the objection, which is to the aim and not to how it is phrased.

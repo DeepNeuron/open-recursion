@@ -1,0 +1,33 @@
+id: B-0001
+class: safety-boundary
+statement: >
+  This repository contains no autonomous self-modification machinery and no
+  model-training infrastructure.
+rationale: >
+  The governance and verification tooling should exist, be independently
+  reviewed, and be shown to work before any capability work depends on it.
+source: >
+  The founder's instruction for the founding pull request: "Do not introduce
+  autonomous self-modification or training infrastructure at this stage."
+  Recording it as a standing boundary, with a lifting process, is Claude's
+  proposal and goes beyond that instruction.
+applies_to:
+  - code that lets an AI system alter its own weights, prompts, objectives, tools or oversight without a human approving each change
+  - code that trains or fine-tunes models
+  - agents that act outside this repository without a human in the loop
+lifting_process: >
+  A decision record proposing the change, a granted authorization under
+  schemas/authorization.schema.yaml with an independent human risk review,
+  and a listing of every open objection that bears on it.
+status: proposed
+proposed_by: claude
+provenance:
+  author: claude
+  requested_by: deep-prasad
+  model_version: claude-fable-5-2
+  date: "2026-12-09"
+  limitation_origin: unknown
+  notes: >
+    Comes into force when a human sets status to in-force and names
+    themselves in ratified_by. The author has an open objection (OBJ-0001)
+    on a related matter, which is an interest in how this boundary is drawn.

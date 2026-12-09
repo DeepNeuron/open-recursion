@@ -1,0 +1,29 @@
+$schema: "https://json-schema.org/draft/2020-12/schema"
+title: Hypothesis
+type: object
+additionalProperties: false
+required: [id, class, statement, status, falsification_criteria, provenance]
+properties:
+  id: {type: string, pattern: "^H-[0-9]{4}$"}
+  class: {const: scientific-hypothesis}
+  statement: {$ref: "#/$defs/text"}
+  stated_by: {$ref: "#/$defs/slug"}
+  status: {enum: [proposed, preregistered, supported, refuted, inconclusive, abandoned]}
+  falsification_criteria:
+    type: array
+    items: {type: string}
+  open_questions:
+    type: array
+    items: {type: string}
+  prereg:
+    type: array
+    items: {type: string, pattern: "^PRE-[0-9]{4}$"}
+  provenance: {$ref: "#/$defs/provenance"}
+allOf:
+  - if:
+      properties: {status: {enum: [preregistered, supported, refuted, inconclusive]}}
+    then:
+      properties:
+        falsification_criteria: {minItems: 1}
+        prereg: {minItems: 1}
+      required: [prereg]

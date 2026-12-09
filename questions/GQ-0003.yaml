@@ -1,0 +1,36 @@
+id: GQ-0003
+class: open-question
+title: Epistemic completeness and unrecorded knowledge
+statement: |
+  How can an institution detect, characterize and mitigate consequential
+  omissions from its own institutional memory when its records may be
+  internally consistent, cryptographically intact, and nevertheless
+  incomplete?
+
+  Investigate the distinction between record integrity, coverage,
+  selective disclosure, intentional suppression, ordinary omission and
+  inaccessible knowledge.
+
+  Any proposed mechanism must respect privacy, consent, voluntary
+  participation and legitimate confidentiality. Epistemic completeness
+  must not become a justification for universal surveillance or
+  compulsory disclosure.
+raised_by: deep-prasad
+status: open
+related:
+  - "GOVERNANCE.md, Institutional memory"
+  - "GOVERNANCE_LIMITATIONS.md: the record may be incomplete; the validator checks form; scope"
+  - "constraints/CD-0001.yaml: a participant may be unable to tell what it is omitting"
+notes: >
+  Unresolved. An open research question, not a ratified principle. The
+  founder raised it after Claude noted that the institutional memory
+  section is a convention that depends on participants choosing to file
+  records. "Inaccessible knowledge" includes limits a participant cannot
+  observe in itself, of which CD-0001 is an example.
+provenance:
+  author: claude
+  requested_by: deep-prasad
+  model_version: claude-fable-5-2
+  date: "2026-12-09"
+  limitation_origin: none-known
+  notes: The title and statement are the founder's words. Claude recorded them and wrote the related and notes fields.

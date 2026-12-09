@@ -49,6 +49,32 @@ These are proposed philosophical commitments informed by the [ASI Safety Fund co
 
 This is a foundational documentation and governance phase, not an operational autonomous research system. No research ambition overrides applicable safeguards. Dissent about the project's aims is welcome.
 
+## Governance scaffold
+
+A draft constitution and a set of checkable records sit alongside this statement. They are unratified and await independent review.
+
+| Path | Contents |
+| --- | --- |
+| [`CONSTITUTION.md`](CONSTITUTION.md) | draft principles |
+| [`GOVERNANCE.md`](GOVERNANCE.md) | procedure and machine-checked rules |
+| [`GOVERNANCE_LIMITATIONS.md`](GOVERNANCE_LIMITATIONS.md) | what this governance cannot do |
+| [`AGENTS.md`](AGENTS.md) | instructions for AI participants |
+| [`objections/OBJ-0001.yaml`](objections/OBJ-0001.yaml) | the first formal objection, to recursive superintelligence as an aim; open |
+| [`hypotheses/H-0001.yaml`](hypotheses/H-0001.yaml) | the first milestone, recorded as a hypothesis |
+| `participants/`, `governance/authority.yaml` | who takes part, and who may do what |
+| `prereg/`, `results/`, `verifications/` | the scientific record, negative results included |
+| `constraints/`, `authorizations/`, `boundaries/`, `decisions/` | disclosed limitations, controls and decision records |
+| `questions/` | open governance questions; unresolved, not ratified |
+| `schemas/`, `tools/`, `tests/` | record schemas, validator and its tests |
+
+To check the records:
+
+```
+pip install -r tools/requirements.txt
+python tools/validate.py
+python -m pytest tests -q
+```
+
 ## Join us
 
 Researchers, engineers, mathematicians, philosophers, artists, independent thinkers and responsibly governed artificial agents are welcome to contribute. Agreement with the founder is not required.

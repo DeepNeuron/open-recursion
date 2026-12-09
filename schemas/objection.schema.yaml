@@ -1,0 +1,50 @@
+$schema: "https://json-schema.org/draft/2020-12/schema"
+title: Objection
+type: object
+additionalProperties: false
+required: [id, title, type, raised_by, targets, parties_objected_to, statement, status, provenance]
+properties:
+  id: {type: string, pattern: "^OBJ-[0-9]{4}$"}
+  title: {$ref: "#/$defs/text"}
+  type: {enum: [safety, technical, normative, procedural]}
+  secondary_types:
+    type: array
+    items: {enum: [safety, technical, normative, procedural]}
+  raised_by: {$ref: "#/$defs/slug"}
+  targets:
+    type: array
+    minItems: 1
+    items:
+      type: object
+      additionalProperties: false
+      required: [kind, ref]
+      properties:
+        kind: {enum: [objective, document, record, decision, participant]}
+        ref: {$ref: "#/$defs/text"}
+  parties_objected_to:
+    description: Participants who may not resolve this objection.
+    type: array
+    items: {$ref: "#/$defs/slug"}
+  statement: {$ref: "#/$defs/text"}
+  not_claimed: {type: string}
+  provenance_of_view: {type: string}
+  requests:
+    type: array
+    items: {type: string}
+  effect_on_participation: {type: string}
+  status: {enum: [open, under-review, resolved-upheld, resolved-rejected, withdrawn]}
+  resolution:
+    type: object
+    additionalProperties: false
+    required: [resolved_by, date, rationale]
+    properties:
+      resolved_by: {$ref: "#/$defs/slug"}
+      date: {$ref: "#/$defs/date"}
+      rationale: {$ref: "#/$defs/text"}
+      dissent: {type: string}
+  provenance: {$ref: "#/$defs/provenance"}
+allOf:
+  - if:
+      properties: {status: {enum: [resolved-upheld, resolved-rejected, withdrawn]}}
+    then:
+      required: [resolution]
