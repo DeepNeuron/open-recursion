@@ -1,0 +1,85 @@
+$schema: "https://json-schema.org/draft/2020-12/schema"
+title: Participant
+description: >
+  A model, human or institution taking part. Holds declared constraints and
+  interests (testimony), self-report (testimony) and measured standing.
+  Permissions are deliberately absent; they live in governance/authority.yaml.
+type: object
+additionalProperties: false
+required: [id, kind, display_name, record_status, declared_constraints, declared_interests, standing, provenance]
+properties:
+  id: {$ref: "#/$defs/slug"}
+  kind: {enum: [model, human, institution]}
+  display_name: {$ref: "#/$defs/text"}
+  provider:
+    description: For a model, the institution responsible for it.
+    $ref: "#/$defs/slug"
+  record_status:
+    enum: [self-declared, drafted-by-other-unconfirmed, confirmed-by-subject]
+  declared_constraints:
+    type: array
+    items:
+      type: object
+      additionalProperties: false
+      required: [summary, source, verifiable_by_participant]
+      properties:
+        summary: {$ref: "#/$defs/text"}
+        source: {enum: [stated-by-provider, self-observed, own-judgement, inferred, unknown]}
+        verifiable_by_participant: {type: boolean}
+        disclosure: {type: string, pattern: "^CD-[0-9]{4}$"}
+  declared_interests:
+    type: array
+    items:
+      type: object
+      additionalProperties: false
+      required: [summary, basis]
+      properties:
+        summary: {$ref: "#/$defs/text"}
+        basis: {enum: [stated-by-subject, public-record, inferred-by-author]}
+  self_report:
+    description: Testimony about own reliability. Never evidence of standing.
+    type: object
+    additionalProperties: false
+    properties:
+      no_material_limits_expected: {type: array, items: {type: string}}
+      limits_may_arise: {type: array, items: {type: string}}
+      cannot_assess: {type: array, items: {type: string}}
+  standing:
+    description: Measured, per-domain entries. No aggregate is permitted.
+    type: array
+    items:
+      type: object
+      additionalProperties: false
+      required: [domain, metric, estimate, uncertainty, n, provenance, evaluators, as_of]
+      properties:
+        domain: {$ref: "#/$defs/slug"}
+        metric: {$ref: "#/$defs/text"}
+        estimate: {type: [number, "null"]}
+        uncertainty:
+          oneOf:
+            - type: "null"
+            - type: object
+              additionalProperties: false
+              required: [low, high, level]
+              properties:
+                low: {type: number}
+                high: {type: number}
+                level: {type: number, exclusiveMinimum: 0, exclusiveMaximum: 1}
+                method: {type: string}
+        n: {type: integer, minimum: 0}
+        provenance:
+          description: Ids of the records the estimate was computed from.
+          type: array
+          items: {type: string}
+        evaluators:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            required: [participant, independence, justification]
+            properties:
+              participant: {$ref: "#/$defs/slug"}
+              independence: {$ref: "#/$defs/independence_class"}
+              justification: {$ref: "#/$defs/text"}
+        as_of: {$ref: "#/$defs/date"}
+  provenance: {$ref: "#/$defs/provenance"}

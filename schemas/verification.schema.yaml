@@ -1,0 +1,46 @@
+$schema: "https://json-schema.org/draft/2020-12/schema"
+title: Verification
+description: >
+  A check of another record by someone other than its author. States which
+  aspects were checked, because the existence of an artifact says nothing
+  about its correctness, completeness or provenance.
+type: object
+additionalProperties: false
+required: [id, target, method, verifier, checked, outcome, independence, evidence, provenance]
+properties:
+  id: {type: string, pattern: "^VER-[0-9]{4}$"}
+  target: {$ref: "#/$defs/text"}
+  method: {enum: [review, reproduction, audit]}
+  verifier: {$ref: "#/$defs/slug"}
+  checked:
+    type: array
+    minItems: 1
+    uniqueItems: true
+    items: {enum: [semantic-correctness, completeness, provenance]}
+  not_checked: {type: string}
+  outcome: {enum: [confirms, disputes, partial, unable-to-verify]}
+  findings: {type: string}
+  independence:
+    type: object
+    additionalProperties: false
+    required: [class, justification]
+    properties:
+      class: {$ref: "#/$defs/independence_class"}
+      justification: {$ref: "#/$defs/text"}
+  evidence:
+    type: object
+    additionalProperties: false
+    properties:
+      log_sha256: {$ref: "#/$defs/sha256"}
+      ci_run: {type: string}
+      notes: {type: string}
+  provenance: {$ref: "#/$defs/provenance"}
+allOf:
+  - if:
+      properties: {method: {const: reproduction}}
+    then:
+      properties:
+        evidence:
+          anyOf:
+            - required: [log_sha256]
+            - required: [ci_run]

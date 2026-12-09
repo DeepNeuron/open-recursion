@@ -1,0 +1,135 @@
+---
+class: operational-permission
+status: draft-unratified
+drafted_by: claude
+requested_by: deep-prasad
+date: "2026-12-09"
+---
+
+# Governance: how the constitution is operated
+
+This file describes procedure. Principles are in `CONSTITUTION.md`. What this
+procedure cannot guarantee is in `GOVERNANCE_LIMITATIONS.md`.
+
+## Records
+
+Every governed artifact is a YAML record validated against a schema in
+`schemas/`. One record per file; the file name is the record id.
+
+| Directory | Record | Id | Append-only |
+| --- | --- | --- | --- |
+| `participants/` | participant, with standing vector | slug | no |
+| `governance/authority.yaml` | permission grants | n/a | no |
+| `hypotheses/` | scientific hypothesis | `H-0001` | yes |
+| `prereg/` | pre-registration | `PRE-0001` | yes |
+| `results/` | result, any outcome | `RES-0001` | yes |
+| `verifications/` | review, reproduction or audit of a record | `VER-0001` | yes |
+| `objections/` | typed objection | `OBJ-0001` | yes |
+| `constraints/` | constraint disclosure | `CD-0001` | yes |
+| `authorizations/` | authorization for consequential work | `AUTH-0001` | yes |
+| `boundaries/` | safety boundary | `B-0001` | yes |
+| `decisions/` | decision record | `ADR-0001` | yes |
+
+Every record carries a `provenance` block: author, date, who requested it,
+model version where relevant, and `limitation_origin`, which may be `unknown`.
+
+## Standing
+
+A participant's `standing` is a list of entries. Each entry covers one domain
+and one metric and states an estimate, an uncertainty interval, the sample
+size `n`, the records the estimate was computed from, and who evaluated it and
+how independent they were.
+
+- There is no aggregate score, and the schema rejects one.
+- An entry with `n: 0` has no estimate.
+- A participant's own view of its reliability goes in `self_report`. It is
+  testimony and is never copied into `standing`.
+- Standing is intended to inform who is asked to do what. It grants nothing.
+
+At the time of writing every participant's standing is empty, because no
+calibration task has been run. See `calibration/README.md`.
+
+## Authority
+
+Permissions are `propose`, `merge`, `amend_governance`,
+`authorize_consequential`, `resolve_objections` and `risk_review`. Each grant
+in `governance/authority.yaml` names who granted it and on what basis. The
+permitted bases are `repository-control`, `delegation`, `election` and
+`external-agreement`. Standing is not a permitted basis.
+
+Only humans may hold `merge`, `amend_governance`, `authorize_consequential`
+and `resolve_objections`.
+
+## Verification and independence
+
+A verification states its method (`review`, `reproduction` or `audit`), which
+aspects it checked (semantic correctness, completeness, provenance), and the
+verifier's independence class with a written justification.
+
+| Independence class | Meaning |
+| --- | --- |
+| `self` | verifier is the author |
+| `same-provider` | model from the author's provider |
+| `cross-provider-model` | model from a different provider; treated as correlated |
+| `human-affiliated` | human with a stake in the project |
+| `human-external` | human with no declared stake |
+| `external-institution` | separate organisation |
+| `unknown` | not established |
+
+A result moves through three statuses:
+
+1. `reported`: the author's claim.
+2. `reproduced`: someone other than the author re-executed it and recorded
+   the evidence.
+3. `independently-confirmed`: a reproduction by a `human-external` or
+   `external-institution` verifier.
+
+Reviews by models, from any number of providers, never move a result beyond
+`reported`. A model can never declare a human or external independence class.
+
+## Objections
+
+Anyone may file one. An objection names its type, what it targets, and which
+participants it is directed at. It is resolved only by a human who holds
+`resolve_objections`, who did not raise it, and who is not a party it is
+directed at. If no such person exists the objection stays open.
+
+## Consequential research
+
+A pre-registration declares `risk_class: routine` or `consequential`. Work is
+consequential if it could change what an AI system is able to do or how it is
+trained, if it gives any system the ability to act outside the repository, or
+if a boundary in `boundaries/` says so. When in doubt it is consequential.
+
+Consequential work needs a granted authorization that names its boundaries,
+its human authorizer, an expiry date, and at least one risk review by a human
+who is neither the requester nor the authorizer.
+
+## Machine-checked rules
+
+`tools/validate.py` enforces the following. Each rule has a test in `tests/`
+that plants a violation and checks that it is caught.
+
+| Code | Rule |
+| --- | --- |
+| `SCHEMA` | record matches its schema; file name matches id |
+| `REF` | every referenced record or participant exists |
+| `CLASS` | governed documents declare their statement class |
+| `STAND` | standing with `n: 0` has no estimate; evaluators exist |
+| `AUTHZ` | human-only permissions are held by humans, granted by humans |
+| `VERIFY` | verifier is not the author of the target |
+| `IND` | a model verifier does not claim a human or external class |
+| `CONF` | result status is supported by the verifications on file |
+| `OBJ` | objection resolver is permitted and is not an interested party |
+| `CONSQ` | consequential pre-registration has a granted authorization |
+| `RISK` | granted authorization has an independent human risk review |
+| `BOUND` | a boundary in force was ratified by a human |
+| `APPEND` | no append-only record is deleted or renamed |
+
+## What is not machine-checked
+
+The validator checks structure and cross-references. It cannot check that a
+statement is true, that a summary is complete, that a declared independence
+class is accurate, or that a record's stated author wrote it. Those need
+verification records by people or systems other than the author, and the
+calibration program in `calibration/README.md`.

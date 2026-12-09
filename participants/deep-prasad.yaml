@@ -1,0 +1,24 @@
+id: deep-prasad
+kind: human
+display_name: Deep Prasad
+record_status: drafted-by-other-unconfirmed
+declared_constraints: []
+declared_interests:
+  - summary: Founder of the project and author of its stated aim and its original operating principles.
+    basis: stated-by-subject
+  - summary: Controls the repository and its settings.
+    basis: stated-by-subject
+  - summary: Has a stake in the project producing positive results.
+    basis: inferred-by-author
+standing: []
+provenance:
+  author: claude
+  requested_by: deep-prasad
+  model_version: claude-fable-5-2
+  date: "2026-12-09"
+  limitation_origin: none-known
+  notes: >
+    Drafted by Claude, not by the subject. The subject should correct it,
+    add any constraints and interests he wishes to declare, and change
+    record_status to confirmed-by-subject. The inferred interest was put to
+    him in conversation and was not disputed; that is not confirmation.

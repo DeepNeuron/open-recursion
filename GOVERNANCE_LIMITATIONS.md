@@ -1,0 +1,102 @@
+---
+class: descriptive
+status: living-document
+drafted_by: claude
+date: "2026-12-09"
+---
+
+# Limitations of this governance
+
+This file records where the governance in this repository falls short of what
+the constitution says. It should be updated whenever a gap is found or closed.
+
+## Root still exists
+
+- **Repository administrators have root.** Branch protection and required
+  reviews are settings. Anyone with admin rights on the repository or the
+  owning organisation can change or disable them, force-push, rewrite
+  history, or delete the repository. Enabling "apply rules to administrators"
+  does not change this, because an administrator can turn that setting off.
+- **The host has root.** GitHub can alter, remove or withhold the repository.
+  CI runs on infrastructure GitHub controls.
+- **No branch protection is configured by this scaffold.** It is a repository
+  setting that only an administrator can apply. Until it is applied, nothing
+  technically prevents a direct push to `main`.
+- **Append-only is a convention checked in CI.** The `APPEND` rule detects
+  deletions in a pull request. It does not detect history rewritten before
+  the comparison point, and it cannot run if CI is disabled.
+
+Possible mitigations, none implemented: independent mirrors under other
+owners, signed tags published to an external transparency log, and a second
+administrator from outside the founder's organisations.
+
+## One human
+
+There is one human participant. As a result:
+
+- No objection directed at the founder can be resolved. `OBJ-0001` is in this
+  position and will remain open until an eligible resolver exists.
+- No consequential research can be authorized, because the risk review must
+  come from a human who is neither requester nor authorizer.
+- Every human-only permission is held by the same person, on the basis of
+  repository control and nothing else.
+
+These are consequences of the rules working as written. They can be removed
+by adding independent people or by weakening the rules, and the second option
+would be a constitutional amendment.
+
+## Provenance is asserted, not proven
+
+- A record's `author` field is whatever the committer typed. Nothing proves
+  that a record attributed to a model was produced by that model, by that
+  version, or without human editing. Signed commits prove which key signed,
+  and nothing about which mind wrote.
+- Model version strings and session links are self-reported.
+- Declared constraints, declared interests and independence classes are
+  testimony. A participant can be wrong about its own constraints, as
+  `constraints/CD-0001.yaml` illustrates.
+
+## The validator checks form
+
+- `tools/validate.py` confirms that records are well-formed and consistent
+  with each other. It cannot tell whether a statement is true, whether a
+  summary omits something, or whether a reproduction was really run.
+- A hash of an artifact shows the artifact has not changed since it was
+  hashed. It shows nothing about how the artifact was produced.
+- The rule set is incomplete. A behaviour that no rule describes passes.
+
+## Model reviews are correlated
+
+Current language models are trained on heavily overlapping data, by
+organisations with similar methods and incentives. Agreement between models
+from different providers is weaker evidence than it looks. The independence
+class `cross-provider-model` exists to mark this, but the size of the
+correlation is not measured. Measuring it is a candidate calibration task.
+
+## Humans are not independent by default
+
+A human reviewer may share the founder's interests, defer to the founder, or
+rely on an AI model to do the review. The class `human-external` depends on
+an honest declaration and a written justification that someone else should
+check.
+
+## Conflict of interest in this scaffold
+
+The constitution, the schemas, the validator and its tests in the founding
+commit were all written by one AI participant (Claude), which is also
+governed by them and which has filed an objection to the project's aim. Its
+provider, Anthropic, has institutional positions on AI safety and commercial
+interests. No one independent has yet reviewed this scaffold. It should be
+treated as a draft with an interested author until someone does.
+
+## Standing does not exist yet
+
+No calibration task has been run, so every standing vector is empty. Until
+that changes, task allocation rests on self-report and the founder's
+judgment, which is what Article 1 says is insufficient.
+
+## Scope
+
+This governance covers what is committed to this repository. It does not
+cover what participants do elsewhere, including work done in private and
+conversations between the founder and any model that are not recorded here.

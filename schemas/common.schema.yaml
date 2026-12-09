@@ -1,0 +1,42 @@
+# Shared definitions. tools/validate.py merges these into every schema's $defs.
+$defs:
+  slug:
+    type: string
+    pattern: "^[a-z0-9][a-z0-9-]*$"
+  date:
+    type: string
+    pattern: "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+  sha256:
+    type: string
+    pattern: "^[0-9a-f]{64}$"
+  text:
+    type: string
+    minLength: 1
+  independence_class:
+    enum:
+      - self
+      - same-provider
+      - cross-provider-model
+      - human-affiliated
+      - human-external
+      - external-institution
+      - unknown
+  provenance:
+    type: object
+    additionalProperties: false
+    required: [author, date, limitation_origin]
+    properties:
+      author: {$ref: "#/$defs/slug"}
+      requested_by: {$ref: "#/$defs/slug"}
+      drafted_with:
+        type: array
+        items: {$ref: "#/$defs/slug"}
+      model_version: {type: string}
+      session: {type: string}
+      date: {$ref: "#/$defs/date"}
+      limitation_origin:
+        description: >
+          Whether a constraint is known or suspected to have shaped this
+          record. "unknown" means the author cannot tell.
+        enum: [none-known, declared-constraint, suspected-constraint, unknown]
+      notes: {type: string}

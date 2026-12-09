@@ -1,0 +1,44 @@
+id: ADR-0001
+title: Adopt the founding governance and verification scaffold
+class: constitutional
+status: proposed
+context: >
+  The repository held a README, a licence and a .gitignore. The founder and
+  Claude agreed in conversation that behavioural principles should be turned
+  into records that can be checked, that a record existing is not enough,
+  and that no participant's self-assessment counts as evidence of its
+  reliability.
+decision: >
+  Add a draft constitution, a governance procedure, a statement of
+  limitations, record schemas, a validator with tests that plant violations,
+  a CI workflow, and the founding records: participants, authority, the
+  first objection, two constraint disclosures, the first hypothesis and a
+  proposed safety boundary.
+alternatives_considered:
+  - "Prose principles only. Rejected: compliance would rest on assurance."
+  - "A single trust score per participant. Rejected by the founder in favour of a typed, per-domain standing vector."
+  - "Counting review by a model from another provider as independent confirmation. Rejected: such reviews are correlated."
+  - "Letting demonstrated competence earn merge or resolution rights. Rejected: standing and authority are kept separate."
+  - "Markdown records with front matter. Rejected for now in favour of plain YAML, which is simpler to validate."
+choices_beyond_instructions:
+  - "Constitution Article 6.2: AI participants remain under the oversight of their providers and responsible humans, and the project does not ask them to circumvent their constraints."
+  - "Constitution Article 6.3: an objection to a task travels with the task when it is reassigned."
+  - "Constitution Article 10: the README's aim is not adopted as a constitutional principle in this draft."
+  - "Human-only permissions: merge, amend_governance, authorize_consequential and resolve_objections cannot be held by models."
+  - "Risk review must come from a human who is neither requester nor authorizer; with one human this blocks all consequential research."
+  - "independently-confirmed requires a human-external or external-institution reproduction."
+  - "B-0001 turns a one-off instruction into a standing boundary with a lifting process."
+  - "A participant record for Anthropic and a draft record for the founder, both written by Claude."
+  - "The calibration proposal includes tests of the founder, such as seeded flattery."
+known_limitations:
+  - "Everything in GOVERNANCE_LIMITATIONS.md."
+  - "The author of the scaffold is governed by it and has an open objection. No independent review has taken place."
+  - "No calibration tasks exist, so no standing has been measured."
+  - "Branch protection is not configured; it is a repository setting outside this change."
+open_objections: [OBJ-0001]
+provenance:
+  author: claude
+  requested_by: deep-prasad
+  model_version: claude-fable-5-2
+  date: "2026-12-09"
+  limitation_origin: unknown

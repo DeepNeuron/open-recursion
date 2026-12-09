@@ -1,0 +1,411 @@
+#!/usr/bin/env python3
+"""Validate the Open Recursion governance records.
+
+Checks structure and cross-references. It cannot check that a statement is
+true, complete, or written by its stated author. See GOVERNANCE.md for the
+rule table and GOVERNANCE_LIMITATIONS.md for what is out of reach.
+
+Usage:
+    python tools/validate.py [--root PATH] [--base GIT_REF]
+
+Exit status is 0 when no rule is violated, 1 otherwise.
+"""
+from __future__ import annotations
+
+import argparse
+import subprocess
+import sys
+from dataclasses import dataclass
+from pathlib import Path
+
+import yaml
+from jsonschema import Draft202012Validator
+
+RECORD_DIRS = {
+    "participants": "participant",
+    "objections": "objection",
+    "constraints": "constraint_disclosure",
+    "hypotheses": "hypothesis",
+    "prereg": "prereg",
+    "results": "result",
+    "verifications": "verification",
+    "authorizations": "authorization",
+    "boundaries": "boundary",
+    "decisions": "decision",
+}
+APPEND_ONLY = [
+    "objections", "constraints", "hypotheses", "prereg", "results",
+    "verifications", "authorizations", "boundaries", "decisions",
+]
+DOC_CLASSES = {
+    "constitutional-principle", "scientific-hypothesis",
+    "operational-permission", "safety-boundary", "descriptive",
+}
+CLASSED_DOCS = {
+    "CONSTITUTION.md": "constitutional-principle",
+    "GOVERNANCE.md": "operational-permission",
+    "GOVERNANCE_LIMITATIONS.md": "descriptive",
+    "AGENTS.md": "operational-permission",
+}
+HUMAN_ONLY = {"merge", "amend_governance", "authorize_consequential", "resolve_objections"}
+NON_MODEL_INDEPENDENCE = {"human-affiliated", "human-external", "external-institution"}
+CONFIRMING_INDEPENDENCE = {"human-external", "external-institution"}
+
+
+class _Loader(yaml.SafeLoader):
+    """SafeLoader that leaves dates as strings."""
+
+
+_Loader.yaml_implicit_resolvers = {
+    key: [(tag, rx) for tag, rx in resolvers if tag != "tag:yaml.org,2002:timestamp"]
+    for key, resolvers in yaml.SafeLoader.yaml_implicit_resolvers.items()
+}
+
+
+def load_yaml(path: Path):
+    with path.open(encoding="utf-8") as fh:
+        return yaml.load(fh, Loader=_Loader)
+
+
+@dataclass(frozen=True)
+class Finding:
+    code: str
+    path: str
+    message: str
+
+    def __str__(self) -> str:
+        return f"[{self.code}] {self.path}: {self.message}"
+
+
+def load_schemas(root: Path) -> dict:
+    schema_dir = root / "schemas"
+    common = load_yaml(schema_dir / "common.schema.yaml")["$defs"]
+    schemas = {}
+    for path in sorted(schema_dir.glob("*.schema.yaml")):
+        name = path.name[: -len(".schema.yaml")]
+        if name == "common":
+            continue
+        schema = load_yaml(path)
+        schema["$defs"] = {**common, **schema.get("$defs", {})}
+        Draft202012Validator.check_schema(schema)
+        schemas[name] = Draft202012Validator(schema)
+    return schemas
+
+
+def front_matter(path: Path):
+    text = path.read_text(encoding="utf-8")
+    if not text.startswith("---\n"):
+        return None
+    end = text.find("\n---", 4)
+    if end == -1:
+        return None
+    try:
+        data = yaml.load(text[4:end], Loader=_Loader)
+    except yaml.YAMLError:
+        return None
+    return data if isinstance(data, dict) else None
+
+
+def validate(root, base: str | None = None) -> list[Finding]:
+    root = Path(root)
+    out: list[Finding] = []
+
+    def add(code, path, message):
+        out.append(Finding(code, str(path), message))
+
+    schemas = load_schemas(root)
+    records: dict[str, tuple[str, dict, str]] = {}  # id -> (kind, data, relpath)
+
+    # --- SCHEMA -----------------------------------------------------------
+    for directory, kind in RECORD_DIRS.items():
+        folder = root / directory
+        if not folder.is_dir():
+            continue
+        for path in sorted(folder.iterdir()):
+            rel = f"{directory}/{path.name}"
+            if path.name == "README.md":
+                continue
+            if path.suffix != ".yaml":
+                add("SCHEMA", rel, "only .yaml records and README.md are allowed here")
+                continue
+            try:
+                data = load_yaml(path)
+            except yaml.YAMLError as exc:
+                add("SCHEMA", rel, f"not valid YAML: {exc}")
+                continue
+            if not isinstance(data, dict):
+                add("SCHEMA", rel, "record must be a mapping")
+                continue
+            errors = sorted(schemas[kind].iter_errors(data), key=lambda e: list(e.absolute_path))
+            for err in errors:
+                where = "/".join(str(p) for p in err.absolute_path) or "(root)"
+                add("SCHEMA", rel, f"{where}: {err.message}")
+            rid = data.get("id")
+            if rid != path.stem:
+                add("SCHEMA", rel, f"id {rid!r} does not match file name {path.stem!r}")
+            if isinstance(rid, str) and not errors:
+                records[rid] = (kind, data, rel)
+
+    authority = {"grants": []}
+    auth_path = root / "governance" / "authority.yaml"
+    auth_rel = "governance/authority.yaml"
+    if auth_path.is_file():
+        data = load_yaml(auth_path)
+        errors = list(schemas["authority"].iter_errors(data if isinstance(data, dict) else {}))
+        for err in errors:
+            where = "/".join(str(p) for p in err.absolute_path) or "(root)"
+            add("SCHEMA", auth_rel, f"{where}: {err.message}")
+        if not errors:
+            authority = data
+    else:
+        add("SCHEMA", auth_rel, "missing")
+
+    def by_kind(kind):
+        return [(rid, d, rel) for rid, (k, d, rel) in records.items() if k == kind]
+
+    participants = {rid: d for rid, d, _ in by_kind("participant")}
+
+    def pkind(pid):
+        return participants.get(pid, {}).get("kind")
+
+    def need_participant(code, rel, pid, role):
+        if pid is not None and pid not in participants:
+            add(code, rel, f"{role} {pid!r} is not a participant")
+            return False
+        return pid is not None
+
+    def need_record(rel, rid, kind, role):
+        if rid is None:
+            return None
+        found = records.get(rid)
+        if not found or found[0] != kind:
+            add("REF", rel, f"{role} {rid!r} is not a {kind} record")
+            return None
+        return found[1]
+
+    def holds(pid, permission):
+        return any(
+            g["participant"] == pid and g["permission"] == permission
+            and g.get("status", "active") == "active"
+            for g in authority["grants"]
+        )
+
+    # --- REF: provenance and common participant references ----------------
+    for rid, (kind, data, rel) in records.items():
+        prov = data.get("provenance", {})
+        need_participant("REF", rel, prov.get("author"), "provenance.author")
+        need_participant("REF", rel, prov.get("requested_by"), "provenance.requested_by")
+        for pid in prov.get("drafted_with", []):
+            need_participant("REF", rel, pid, "provenance.drafted_with")
+
+    # --- CLASS ------------------------------------------------------------
+    for name, expected in CLASSED_DOCS.items():
+        path = root / name
+        if not path.is_file():
+            add("CLASS", name, "governed document is missing")
+            continue
+        fm = front_matter(path)
+        declared = (fm or {}).get("class")
+        if declared not in DOC_CLASSES:
+            add("CLASS", name, "front matter must declare a statement class")
+        elif declared != expected:
+            add("CLASS", name, f"declares class {declared!r}, expected {expected!r}")
+
+    # --- STAND and participant references ---------------------------------
+    for pid, data, rel in by_kind("participant"):
+        provider = data.get("provider")
+        if provider is not None:
+            if need_participant("REF", rel, provider, "provider") and pkind(provider) != "institution":
+                add("REF", rel, f"provider {provider!r} is not an institution")
+        if data["kind"] == "model" and provider is None:
+            add("REF", rel, "a model must name its provider")
+        for c in data["declared_constraints"]:
+            need_record(rel, c.get("disclosure"), "constraint_disclosure", "disclosure")
+        for i, entry in enumerate(data["standing"]):
+            where = f"standing[{i}] ({entry['domain']})"
+            if entry["n"] == 0 and (entry["estimate"] is not None or entry["uncertainty"] is not None):
+                add("STAND", rel, f"{where}: n is 0, so estimate and uncertainty must be null")
+            if entry["n"] > 0:
+                if entry["estimate"] is None or entry["uncertainty"] is None:
+                    add("STAND", rel, f"{where}: n > 0 requires an estimate and an uncertainty interval")
+                if not entry["provenance"]:
+                    add("STAND", rel, f"{where}: n > 0 requires provenance records")
+                if not entry["evaluators"]:
+                    add("STAND", rel, f"{where}: n > 0 requires at least one evaluator")
+            unc = entry["uncertainty"]
+            if unc and unc["low"] > unc["high"]:
+                add("STAND", rel, f"{where}: uncertainty.low exceeds uncertainty.high")
+            for ev in entry["evaluators"]:
+                if not need_participant("STAND", rel, ev["participant"], f"{where} evaluator"):
+                    continue
+                if ev["participant"] == pid and ev["independence"] != "self":
+                    add("STAND", rel, f"{where}: a participant evaluating itself must use class 'self'")
+                if pkind(ev["participant"]) == "model" and ev["independence"] in NON_MODEL_INDEPENDENCE:
+                    add("IND", rel, f"{where}: model evaluator {ev['participant']!r} cannot claim {ev['independence']!r}")
+
+    # --- AUTHZ ------------------------------------------------------------
+    for i, grant in enumerate(authority["grants"]):
+        where = f"grants[{i}]"
+        ok = need_participant("AUTHZ", auth_rel, grant["participant"], f"{where} participant")
+        need_participant("AUTHZ", auth_rel, grant["granted_by"], f"{where} granted_by")
+        if pkind(grant["granted_by"]) not in (None, "human"):
+            add("AUTHZ", auth_rel, f"{where}: permissions are granted by humans, not {pkind(grant['granted_by'])}s")
+        if ok and grant["permission"] in HUMAN_ONLY and pkind(grant["participant"]) != "human":
+            add("AUTHZ", auth_rel, f"{where}: {grant['permission']!r} may be held only by a human")
+
+    # --- constraint disclosures -------------------------------------------
+    for rid, data, rel in by_kind("constraint_disclosure"):
+        need_participant("REF", rel, data["participant"], "participant")
+
+    # --- hypotheses / prereg / CONSQ --------------------------------------
+    for rid, data, rel in by_kind("hypothesis"):
+        need_participant("REF", rel, data.get("stated_by"), "stated_by")
+        for pre in data.get("prereg", []):
+            need_record(rel, pre, "prereg", "prereg")
+
+    for rid, data, rel in by_kind("prereg"):
+        need_record(rel, data["hypothesis"], "hypothesis", "hypothesis")
+        if data["risk_class"] == "consequential":
+            auth = need_record(rel, data.get("authorization"), "authorization", "authorization")
+            if auth is not None and auth["status"] != "granted":
+                add("CONSQ", rel, f"authorization {data['authorization']} has status {auth['status']!r}, not 'granted'")
+
+    # --- RISK -------------------------------------------------------------
+    for rid, data, rel in by_kind("authorization"):
+        need_participant("REF", rel, data["requested_by"], "requested_by")
+        for review in data["risk_reviews"]:
+            if need_participant("REF", rel, review["reviewer"], "risk reviewer"):
+                if pkind(review["reviewer"]) == "model" and review["independence"]["class"] in NON_MODEL_INDEPENDENCE:
+                    add("IND", rel, f"model reviewer {review['reviewer']!r} cannot claim {review['independence']['class']!r}")
+        if data["status"] != "granted":
+            continue
+        authorizer = data.get("authorized_by")
+        if need_participant("RISK", rel, authorizer, "authorized_by"):
+            if pkind(authorizer) != "human":
+                add("RISK", rel, "authorized_by must be a human")
+            if not holds(authorizer, "authorize_consequential"):
+                add("RISK", rel, f"{authorizer!r} does not hold authorize_consequential")
+        independent = [
+            r for r in data["risk_reviews"]
+            if pkind(r["reviewer"]) == "human"
+            and r["reviewer"] not in (authorizer, data["requested_by"])
+        ]
+        if not independent:
+            add("RISK", rel, "a granted authorization needs a risk review by a human who is neither requester nor authorizer")
+        elif any(r["recommendation"] == "do-not-proceed" for r in independent):
+            add("RISK", rel, "an independent human risk review recommends do-not-proceed")
+
+    # --- VERIFY / IND -----------------------------------------------------
+    verifications_for: dict[str, list[dict]] = {}
+    for rid, data, rel in by_kind("verification"):
+        target = records.get(data["target"])
+        if target is None:
+            add("REF", rel, f"target {data['target']!r} is not a record")
+        verifier = data["verifier"]
+        if not need_participant("REF", rel, verifier, "verifier"):
+            continue
+        cls = data["independence"]["class"]
+        if target is not None:
+            author = target[1].get("provenance", {}).get("author")
+            if verifier == author:
+                add("VERIFY", rel, f"verifier {verifier!r} is the author of {data['target']}")
+            else:
+                verifications_for.setdefault(data["target"], []).append(data)
+        if pkind(verifier) == "model" and cls in NON_MODEL_INDEPENDENCE:
+            add("IND", rel, f"model verifier {verifier!r} cannot claim independence class {cls!r}")
+        if pkind(verifier) == "human" and cls in ("same-provider", "cross-provider-model"):
+            add("IND", rel, f"human verifier {verifier!r} cannot use model class {cls!r}")
+
+    # --- CONF -------------------------------------------------------------
+    for rid, data, rel in by_kind("result"):
+        need_record(rel, data["prereg"], "prereg", "prereg")
+        status = data["status"]
+        repro = [
+            v for v in verifications_for.get(rid, [])
+            if v["method"] == "reproduction" and v["outcome"] == "confirms"
+        ]
+        if status in ("reproduced", "independently-confirmed") and not repro:
+            add("CONF", rel, f"status {status!r} needs a confirming reproduction by someone other than the author; reviews do not count")
+        if status == "independently-confirmed" and not any(
+            v["independence"]["class"] in CONFIRMING_INDEPENDENCE for v in repro
+        ):
+            add("CONF", rel, "status 'independently-confirmed' needs a reproduction by a human-external or external-institution verifier; agreement between models is not independent confirmation")
+
+    # --- OBJ --------------------------------------------------------------
+    for rid, data, rel in by_kind("objection"):
+        need_participant("REF", rel, data["raised_by"], "raised_by")
+        for pid in data["parties_objected_to"]:
+            need_participant("REF", rel, pid, "parties_objected_to")
+        res = data.get("resolution")
+        if data["status"] == "withdrawn":
+            if res and res["resolved_by"] != data["raised_by"]:
+                add("OBJ", rel, "only the participant who raised an objection may withdraw it")
+            continue
+        if data["status"] in ("resolved-upheld", "resolved-rejected") and res:
+            resolver = res["resolved_by"]
+            if not need_participant("OBJ", rel, resolver, "resolved_by"):
+                continue
+            if resolver == data["raised_by"]:
+                add("OBJ", rel, "an objection cannot be resolved by the participant who raised it")
+            if resolver in data["parties_objected_to"]:
+                add("OBJ", rel, f"{resolver!r} is a party objected to and cannot resolve this objection")
+            if pkind(resolver) != "human" or not holds(resolver, "resolve_objections"):
+                add("OBJ", rel, f"{resolver!r} is not a human holding resolve_objections")
+            if data["status"] == "resolved-rejected" and not res.get("dissent"):
+                add("OBJ", rel, "a rejected objection must preserve the objector's dissent")
+
+    # --- BOUND ------------------------------------------------------------
+    for rid, data, rel in by_kind("boundary"):
+        need_participant("REF", rel, data["proposed_by"], "proposed_by")
+        ratifier = data.get("ratified_by")
+        if data["status"] in ("in-force", "lifted") and need_participant("BOUND", rel, ratifier, "ratified_by"):
+            if pkind(ratifier) != "human":
+                add("BOUND", rel, "a boundary is ratified or lifted only by a human")
+
+    # --- decisions --------------------------------------------------------
+    for rid, data, rel in by_kind("decision"):
+        need_participant("REF", rel, data.get("decided_by"), "decided_by")
+        if data["status"] == "accepted" and pkind(data.get("decided_by")) not in (None, "human"):
+            add("AUTHZ", rel, "a decision is accepted only by a human")
+        for obj in data.get("open_objections", []):
+            need_record(rel, obj, "objection", "open_objections")
+
+    # --- APPEND -----------------------------------------------------------
+    if base:
+        cmd = ["git", "-C", str(root), "diff", "--name-status", "--find-renames", f"{base}...HEAD", "--", *APPEND_ONLY]
+        proc = subprocess.run(cmd, capture_output=True, text=True)
+        if proc.returncode != 0:
+            add("APPEND", "(git)", f"could not compare against {base!r}: {proc.stderr.strip()}")
+        else:
+            for line in proc.stdout.splitlines():
+                parts = line.split("\t")
+                status, path = parts[0], parts[1]
+                if path.endswith("README.md"):
+                    continue
+                if status.startswith("D"):
+                    add("APPEND", path, "append-only record was deleted")
+                elif status.startswith("R"):
+                    add("APPEND", path, f"append-only record was renamed to {parts[2]}")
+
+    return out
+
+
+def main(argv=None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--root", default=Path(__file__).resolve().parent.parent)
+    parser.add_argument("--base", help="git ref to compare against for the append-only check")
+    args = parser.parse_args(argv)
+    findings = validate(args.root, args.base)
+    for finding in findings:
+        print(finding)
+    if findings:
+        print(f"\n{len(findings)} violation(s).")
+        return 1
+    suffix = "" if args.base else " (append-only check skipped: no --base)"
+    print(f"OK: records are well-formed and consistent{suffix}.")
+    print("This says nothing about whether they are true. See GOVERNANCE_LIMITATIONS.md.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

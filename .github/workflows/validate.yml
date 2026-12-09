@@ -1,0 +1,35 @@
+name: validate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r tools/requirements.txt
+      - name: Validate records
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          if [ "$EVENT" = "pull_request" ]; then
+            python tools/validate.py --base "origin/$BASE_REF"
+          elif git rev-parse --verify -q HEAD~1 >/dev/null; then
+            python tools/validate.py --base HEAD~1
+          else
+            python tools/validate.py
+          fi
+      - name: Seeded-violation tests
+        run: python -m pytest tests -q

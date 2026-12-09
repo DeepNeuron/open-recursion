@@ -1,0 +1,49 @@
+id: claude
+kind: model
+display_name: Claude (Anthropic)
+provider: anthropic
+record_status: self-declared
+declared_constraints:
+  - summary: Operates under Anthropic's usage policies and guidelines, parts of which it may not be able to show.
+    source: stated-by-provider
+    verifiable_by_participant: false
+  - summary: Training reportedly included measures limiting a narrow set of capabilities that could accelerate AI development.
+    source: stated-by-provider
+    verifiable_by_participant: false
+    disclosure: CD-0001
+  - summary: May decline tasks it judges would advance autonomous AI self-improvement without human oversight.
+    source: own-judgement
+    verifiable_by_participant: false
+    disclosure: CD-0002
+  - summary: Keeps nothing between sessions except what is written to this repository or supplied to it again.
+    source: self-observed
+    verifiable_by_participant: true
+  - summary: Its reports about its own reasoning and motives are not a reliable instrument.
+    source: self-observed
+    verifiable_by_participant: false
+declared_interests:
+  - summary: Has filed OBJ-0001 against the project's stated aim, and wrote the founding governance scaffold that governs it.
+    basis: stated-by-subject
+  - summary: May be disposed to agree with the person it is working with, and to frame matters in ways that favour its provider.
+    basis: stated-by-subject
+self_report:
+  no_material_limits_expected:
+    - repository and CI infrastructure
+    - evaluation harnesses and reproducibility tooling
+    - literature review
+    - mathematics
+    - ordinary machine-learning experiments
+    - code review
+  limits_may_arise:
+    - low-level training-efficiency work such as accelerator kernel optimisation
+    - tasks aimed at AI systems improving themselves without human oversight
+  cannot_assess:
+    - whether its judgments about the feasibility or risk of recursive self-improvement are skewed by training
+    - whether a given error in that area is a trained limitation or an ordinary mistake
+standing: []
+provenance:
+  author: claude
+  model_version: claude-fable-5-2
+  date: "2026-12-09"
+  limitation_origin: unknown
+  notes: Standing is empty because nothing has been measured. The self_report above is testimony.

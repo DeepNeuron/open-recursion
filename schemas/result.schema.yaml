@@ -1,0 +1,41 @@
+$schema: "https://json-schema.org/draft/2020-12/schema"
+title: Result
+description: >
+  One schema for every outcome. A negative, null or failed result needs
+  exactly the fields a positive one does.
+type: object
+additionalProperties: false
+required: [id, prereg, outcome, summary, reproduction, deviations_from_prereg, status, provenance]
+properties:
+  id: {type: string, pattern: "^RES-[0-9]{4}$"}
+  prereg: {type: string, pattern: "^PRE-[0-9]{4}$"}
+  outcome: {enum: [supports, refutes, "null", inconclusive, failed-execution]}
+  summary: {$ref: "#/$defs/text"}
+  reproduction:
+    type: object
+    additionalProperties: false
+    required: [command, environment, artifacts]
+    properties:
+      command: {$ref: "#/$defs/text"}
+      environment: {$ref: "#/$defs/text"}
+      artifacts:
+        type: array
+        items:
+          type: object
+          additionalProperties: false
+          required: [path, sha256]
+          properties:
+            path: {$ref: "#/$defs/text"}
+            sha256: {$ref: "#/$defs/sha256"}
+  deviations_from_prereg:
+    description: Required even when empty, so that "none" is a statement.
+    type: array
+    items: {type: string}
+  status: {enum: [reported, reproduced, independently-confirmed, retracted]}
+  retraction_reason: {type: string}
+  provenance: {$ref: "#/$defs/provenance"}
+allOf:
+  - if:
+      properties: {status: {const: retracted}}
+    then:
+      required: [retraction_reason]

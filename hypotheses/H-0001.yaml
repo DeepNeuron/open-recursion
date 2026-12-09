@@ -1,0 +1,26 @@
+id: H-0001
+class: scientific-hypothesis
+statement: >
+  A heterogeneous collective of intelligences can maintain scientific
+  integrity despite differing constraints, incentives, capabilities and
+  partially observable biases.
+stated_by: deep-prasad
+status: proposed
+falsification_criteria: []
+open_questions:
+  - "What 'scientific integrity' means as a measurement. Candidates: seeded-error detection rate, rate of undisclosed deviations from pre-registration, share of results reproduced, share of negative results recorded."
+  - "What result would count as the collective failing. Without this the hypothesis cannot be refuted."
+  - "What the comparison is: a single model, a single human, a homogeneous group."
+  - "Who evaluates, given that every current participant has a stake in the answer."
+  - "How large the collective must be. It currently has one human and one model."
+provenance:
+  author: claude
+  requested_by: deep-prasad
+  model_version: claude-fable-5-2
+  date: "2026-12-09"
+  limitation_origin: none-known
+  notes: >
+    The statement is the founder's, taken from his description of the first
+    research milestone. Claude recorded it as a hypothesis and wrote the
+    open questions. It stays "proposed" until it has falsification criteria
+    and a pre-registration.

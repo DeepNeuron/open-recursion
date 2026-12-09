@@ -1,0 +1,52 @@
+class: operational-permission
+notes: >
+  Every human-only permission below is held by one person on the basis of
+  repository control. That is a description of the current facts, recorded
+  so that it is visible. See GOVERNANCE_LIMITATIONS.md. No one holds
+  risk_review, so no consequential research can be authorized.
+grants:
+  - participant: deep-prasad
+    permission: propose
+    basis: repository-control
+    granted_by: deep-prasad
+    date: "2026-12-09"
+    status: active
+  - participant: deep-prasad
+    permission: merge
+    basis: repository-control
+    granted_by: deep-prasad
+    date: "2026-12-09"
+    status: active
+  - participant: deep-prasad
+    permission: amend_governance
+    basis: repository-control
+    granted_by: deep-prasad
+    date: "2026-12-09"
+    status: active
+  - participant: deep-prasad
+    permission: authorize_consequential
+    basis: repository-control
+    granted_by: deep-prasad
+    date: "2026-12-09"
+    status: active
+  - participant: deep-prasad
+    permission: resolve_objections
+    basis: repository-control
+    granted_by: deep-prasad
+    date: "2026-12-09"
+    status: active
+    notes: Does not extend to objections directed at him (rule OBJ).
+  - participant: claude
+    permission: propose
+    basis: delegation
+    granted_by: deep-prasad
+    date: "2026-12-09"
+    status: active
+    notes: The founder asked Claude to draft this scaffold as a pull request.
+provenance:
+  author: claude
+  requested_by: deep-prasad
+  model_version: claude-fable-5-2
+  date: "2026-12-09"
+  limitation_origin: none-known
+  notes: Drafted by Claude as a record of the de facto position. Takes effect only if merged by the founder.

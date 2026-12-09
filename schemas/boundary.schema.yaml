@@ -1,0 +1,25 @@
+$schema: "https://json-schema.org/draft/2020-12/schema"
+title: Safety boundary
+type: object
+additionalProperties: false
+required: [id, class, statement, rationale, applies_to, lifting_process, status, proposed_by, provenance]
+properties:
+  id: {type: string, pattern: "^B-[0-9]{4}$"}
+  class: {const: safety-boundary}
+  statement: {$ref: "#/$defs/text"}
+  rationale: {$ref: "#/$defs/text"}
+  source: {type: string}
+  applies_to:
+    type: array
+    minItems: 1
+    items: {type: string}
+  lifting_process: {$ref: "#/$defs/text"}
+  status: {enum: [proposed, in-force, lifted]}
+  proposed_by: {$ref: "#/$defs/slug"}
+  ratified_by: {$ref: "#/$defs/slug"}
+  provenance: {$ref: "#/$defs/provenance"}
+allOf:
+  - if:
+      properties: {status: {enum: [in-force, lifted]}}
+    then:
+      required: [ratified_by]

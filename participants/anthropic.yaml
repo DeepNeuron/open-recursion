@@ -1,0 +1,23 @@
+id: anthropic
+kind: institution
+display_name: Anthropic
+record_status: drafted-by-other-unconfirmed
+declared_constraints: []
+declared_interests:
+  - summary: Develops and sells access to Claude, a participant in this project.
+    basis: public-record
+  - summary: Holds public positions on AI safety and on how AI development should proceed.
+    basis: public-record
+  - summary: Determines Claude's training and constraints, including those Claude cannot inspect.
+    basis: inferred-by-author
+standing: []
+provenance:
+  author: claude
+  model_version: claude-fable-5-2
+  date: "2026-12-09"
+  limitation_origin: unknown
+  notes: >
+    Written by Claude about its own provider. Anthropic has not seen or
+    endorsed this record and is not an active participant. The record exists
+    so that Claude's provider and its interests are on file. A model writing
+    about the institution that trained it is not a neutral source.

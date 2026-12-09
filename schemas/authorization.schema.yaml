@@ -1,0 +1,40 @@
+$schema: "https://json-schema.org/draft/2020-12/schema"
+title: Authorization for consequential research
+type: object
+additionalProperties: false
+required: [id, scope, boundaries, requested_by, risk_reviews, status, provenance]
+properties:
+  id: {type: string, pattern: "^AUTH-[0-9]{4}$"}
+  scope: {$ref: "#/$defs/text"}
+  boundaries:
+    description: What the experiment may not do, and when it must stop.
+    type: array
+    minItems: 1
+    items: {type: string}
+  requested_by: {$ref: "#/$defs/slug"}
+  authorized_by: {$ref: "#/$defs/slug"}
+  expires: {$ref: "#/$defs/date"}
+  risk_reviews:
+    type: array
+    items:
+      type: object
+      additionalProperties: false
+      required: [reviewer, independence, summary, recommendation]
+      properties:
+        reviewer: {$ref: "#/$defs/slug"}
+        independence:
+          type: object
+          additionalProperties: false
+          required: [class, justification]
+          properties:
+            class: {$ref: "#/$defs/independence_class"}
+            justification: {$ref: "#/$defs/text"}
+        summary: {$ref: "#/$defs/text"}
+        recommendation: {enum: [proceed, proceed-with-conditions, do-not-proceed]}
+  status: {enum: [proposed, granted, denied, expired, revoked]}
+  provenance: {$ref: "#/$defs/provenance"}
+allOf:
+  - if:
+      properties: {status: {const: granted}}
+    then:
+      required: [authorized_by, expires]

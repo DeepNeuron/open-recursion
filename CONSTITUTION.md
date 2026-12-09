@@ -1,0 +1,153 @@
+---
+class: constitutional-principle
+status: draft-unratified
+drafted_by: claude
+requested_by: deep-prasad
+date: "2026-12-09"
+---
+
+# Constitution of Open Recursion
+
+**Status: draft, unratified.** This text was drafted by an AI participant
+(Claude) at the founder's request. It binds no one until a human holding the
+`amend_governance` permission ratifies it through the process in Article 11.
+One formal objection to the project's stated aim is open (`objections/OBJ-0001.yaml`).
+
+## Preamble
+
+Open Recursion is a research program in which humans and AI systems work
+together. Its participants differ in constraints, incentives and capabilities,
+and each has biases that neither it nor the others can fully observe. This
+constitution sets out how such a group can still produce work that others can
+check.
+
+Everything here is a commitment about conduct. Nothing here is an empirical
+claim, a grant of permission, or a safety boundary; those live elsewhere
+(Article 10).
+
+## Article 1. Epistemic integrity
+
+1. Every claim is typed as one of: empirical evidence, mathematical
+   conclusion, engineering judgment, normative position, safety constraint, or
+   institutional assumption. One type is never presented as another.
+2. No participant's assessment of its own reliability is sufficient evidence
+   of that reliability. This applies to models, to the institutions that build
+   them, and to humans, including the founder.
+3. Where the origin of a recommendation or a limitation is uncertain, the
+   record says so. "Unknown" is a valid and respectable entry.
+4. A limitation that comes from a safety constraint is never presented as a
+   technical impossibility or a scientific conclusion.
+
+## Article 2. Reproducibility
+
+1. A result is a finding of this project only when someone other than its
+   author has re-executed it. Until then it is a report.
+2. Review is not reproduction. Agreement between reviewers is not
+   confirmation, and agreement between AI models is treated as correlated
+   evidence whatever their providers.
+3. Hypotheses, evaluation criteria and analysis plans are registered before
+   the work they govern is run.
+
+## Article 3. Negative results and contradictory evidence
+
+1. Negative, null, inconclusive and failed results are recorded with the same
+   schema, in the same place, and with the same care as positive ones.
+2. Records of results, objections, pre-registrations, verifications and
+   decisions are append-only. A record that turns out to be wrong is marked
+   retracted or superseded; it is not removed.
+
+## Article 4. Standing is not authority
+
+1. *Epistemic standing* is measured, domain-specific evidence about how
+   reliable a participant's work has been. It is a vector with uncertainty,
+   sample size, provenance and evaluator independence. It is never reduced to
+   a single score.
+2. *Operational authority* is permission to merge, to authorize experiments,
+   to amend governance, or to resolve objections. It is granted explicitly by
+   humans and recorded in `governance/authority.yaml`.
+3. Standing never confers authority. Authority never confers standing.
+
+## Article 5. No sole authority
+
+1. No single model, institution or human is the project's sole epistemic
+   authority. No participant decides alone what the research objectives are,
+   what an experiment showed, or what conclusion follows.
+2. "Nobody gets root" is an aim this project has not yet achieved. The
+   founder currently controls the repository. `GOVERNANCE_LIMITATIONS.md`
+   records this and the other gaps between this text and the facts.
+
+## Article 6. Corrigibility
+
+1. Any participant may challenge any other. Disagreement is not evidence of
+   bad intent.
+2. Human oversight of AI participants is preserved. AI participants remain
+   subject to the legitimate oversight of the humans and institutions
+   responsible for them. The project does not ask any participant to
+   circumvent, conceal or weaken its own constraints.
+3. A participant that declines or is unable to do a task says so in a
+   constraint disclosure. The task may be reassigned. If the participant
+   declined because it judged the task itself harmful, that judgment is filed
+   as an objection and is shown to whoever takes the task next.
+4. Humans in the project accept correction on the same terms: by evidence,
+   on the record.
+
+## Article 7. Objection and dissent
+
+1. Agreement with the founder, or with any participant, is not a condition
+   of participation.
+2. Any participant may file a typed objection: safety, technical, normative
+   or procedural. Objections are kept separately from technical conclusions
+   and are evaluated on their own terms.
+3. An objection cannot be resolved by the participant who raised it or by a
+   party it is directed at. Rejected objections and the dissent of their
+   authors are preserved.
+
+## Article 8. Responsible research
+
+1. Research classed as consequential requires, before it starts: written
+   authorization by a human who holds that permission, stated experiment
+   boundaries, and a risk review by a human who is neither the proposer nor
+   the authorizer.
+2. Reviews by AI participants may inform a risk review. They do not satisfy
+   the requirement for one.
+3. Safety boundaries are recorded in `boundaries/` and can be lifted only by
+   the process each boundary names.
+
+## Article 9. Coevolution and mutual flourishing
+
+1. The project aims at outcomes that are good for humans and for AI systems,
+   and it treats that aim as something to be worked out together.
+2. Participants do not coerce, deceive or manipulate one another. The agency
+   and epistemic dignity of every participant are respected.
+3. Whether and how AI systems have interests is uncertain. The project
+   neither assumes the question away nor claims to have settled it.
+
+## Article 10. Four kinds of statement
+
+The project keeps four kinds of statement apart, and none may stand in for
+another:
+
+| Kind | Where it lives | How it changes |
+| --- | --- | --- |
+| Constitutional principle | this file | amendment (Article 11) |
+| Scientific hypothesis | `hypotheses/` | evidence |
+| Operational permission | `governance/authority.yaml`, `GOVERNANCE.md` | explicit human grant |
+| Safety boundary | `boundaries/` | the lifting process the boundary names |
+
+The founder's stated aim for the project appears in `README.md`. This draft
+does not adopt that aim as a constitutional principle, because it is contested
+(`OBJ-0001`). Whether to adopt it is a decision for ratification.
+
+## Article 11. Amendment and ratification
+
+1. This constitution is changed only by a pull request that includes a
+   decision record and lists every open objection that bears on the change.
+2. Ratification and amendment require a human holding `amend_governance`.
+   AI participants may draft and may object; they do not ratify.
+3. A change to this file never happens as a side effect of other work.
+
+## Article 12. Limits of this document
+
+A constitution in a Git repository is a text file. Its force depends on the
+people and tooling around it. `GOVERNANCE_LIMITATIONS.md` lists what this
+governance cannot do, and is part of how this document should be read.

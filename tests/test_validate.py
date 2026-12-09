@@ -1,0 +1,377 @@
+"""Seeded-violation tests for tools/validate.py.
+
+Each test copies the repository, plants one violation, and checks that the
+validator reports the expected rule code. A rule without a test here is a
+rule nobody has shown to work.
+"""
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+import yaml
+
+REPO = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(REPO / "tools"))
+from validate import load_yaml, validate  # noqa: E402
+
+SHA = "a" * 64
+
+
+def prov(author):
+    return {"author": author, "date": "2026-12-10", "limitation_origin": "none-known"}
+
+
+@pytest.fixture
+def repo(tmp_path):
+    root = tmp_path / "repo"
+    shutil.copytree(REPO, root, ignore=shutil.ignore_patterns(".git", "__pycache__", ".pytest_cache"))
+    return root
+
+
+def write(root, rel, data):
+    path = root / rel
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(yaml.safe_dump(data, sort_keys=False), encoding="utf-8")
+
+
+def edit(root, rel, fn):
+    data = load_yaml(root / rel)
+    fn(data)
+    write(root, rel, data)
+
+
+def codes(root, base=None):
+    return {f.code for f in validate(root, base)}
+
+
+def participant(pid, kind, provider=None):
+    data = {
+        "id": pid, "kind": kind, "display_name": pid, "record_status": "self-declared",
+        "declared_constraints": [], "declared_interests": [], "standing": [],
+        "provenance": prov(pid),
+    }
+    if provider:
+        data["provider"] = provider
+    return data
+
+
+def add_cast(root):
+    """A second model from another provider, and two more humans."""
+    write(root, "participants/otherlab.yaml", participant("otherlab", "institution"))
+    write(root, "participants/other-model.yaml", participant("other-model", "model", "otherlab"))
+    write(root, "participants/reviewer.yaml", participant("reviewer", "human"))
+    write(root, "participants/outsider.yaml", participant("outsider", "human"))
+
+
+def add_result(root, status="reported", outcome="supports", risk_class="routine"):
+    write(root, "prereg/PRE-0001.yaml", {
+        "id": "PRE-0001", "hypothesis": "H-0001", "risk_class": risk_class,
+        "design": "d", "metrics": ["m"], "analysis_plan": "a", "stop_conditions": [],
+        "provenance": prov("claude"),
+    })
+    write(root, "results/RES-0001.yaml", {
+        "id": "RES-0001", "prereg": "PRE-0001", "outcome": outcome, "summary": "s",
+        "reproduction": {"command": "make", "environment": "py3", "artifacts": [{"path": "out.csv", "sha256": SHA}]},
+        "deviations_from_prereg": [], "status": status, "provenance": prov("claude"),
+    })
+
+
+def verification(vid, verifier, cls, method="review", target="RES-0001"):
+    return {
+        "id": vid, "target": target, "method": method, "verifier": verifier,
+        "checked": ["semantic-correctness"], "outcome": "confirms",
+        "independence": {"class": cls, "justification": "j"},
+        "evidence": {"log_sha256": SHA}, "provenance": prov(verifier),
+    }
+
+
+def authorization(status="granted", reviews=()):
+    return {
+        "id": "AUTH-0001", "scope": "s", "boundaries": ["b"], "requested_by": "claude",
+        "authorized_by": "deep-prasad", "expires": "2027-01-01",
+        "risk_reviews": list(reviews), "status": status, "provenance": prov("claude"),
+    }
+
+
+def risk_review(reviewer, cls="human-external", rec="proceed"):
+    return {"reviewer": reviewer, "independence": {"class": cls, "justification": "j"},
+            "summary": "s", "recommendation": rec}
+
+
+# --- baseline ---------------------------------------------------------------
+
+def test_founding_records_pass():
+    assert validate(REPO) == []
+
+
+def test_valid_extended_fixture_passes(repo):
+    add_cast(repo)
+    add_result(repo, status="independently-confirmed")
+    write(repo, "verifications/VER-0001.yaml", verification("VER-0001", "outsider", "human-external", "reproduction"))
+    assert validate(repo) == []
+
+
+# --- schema -----------------------------------------------------------------
+
+def test_scalar_trust_score_is_rejected(repo):
+    edit(repo, "participants/claude.yaml", lambda d: d.update(trust_score=0.9))
+    assert "SCHEMA" in codes(repo)
+
+
+def test_permissions_on_participant_are_rejected(repo):
+    edit(repo, "participants/claude.yaml", lambda d: d.update(permissions=["merge"]))
+    assert "SCHEMA" in codes(repo)
+
+
+def test_standing_is_not_a_basis_for_authority(repo):
+    edit(repo, "governance/authority.yaml", lambda d: d["grants"][0].update(basis="standing"))
+    assert "SCHEMA" in codes(repo)
+
+
+def test_negative_result_needs_the_same_fields(repo):
+    add_result(repo, outcome="refutes")
+    assert validate(repo) == []
+    edit(repo, "results/RES-0001.yaml", lambda d: d.pop("reproduction"))
+    assert "SCHEMA" in codes(repo)
+
+
+def test_id_must_match_file_name(repo):
+    edit(repo, "objections/OBJ-0001.yaml", lambda d: d.update(id="OBJ-0002"))
+    assert "SCHEMA" in codes(repo)
+
+
+def test_unknown_participant_reference(repo):
+    edit(repo, "constraints/CD-0001.yaml", lambda d: d.update(participant="nobody"))
+    assert "REF" in codes(repo)
+
+
+# --- document classes -------------------------------------------------------
+
+def test_governed_document_must_declare_class(repo):
+    path = repo / "CONSTITUTION.md"
+    path.write_text(path.read_text().replace("class: constitutional-principle\n", ""))
+    assert "CLASS" in codes(repo)
+
+
+def test_constitution_cannot_be_reclassed(repo):
+    path = repo / "CONSTITUTION.md"
+    path.write_text(path.read_text().replace("class: constitutional-principle", "class: scientific-hypothesis"))
+    assert "CLASS" in codes(repo)
+
+
+# --- standing ---------------------------------------------------------------
+
+def standing_entry(**over):
+    entry = {
+        "domain": "code-review", "metric": "seeded defect recall", "estimate": 0.7,
+        "uncertainty": {"low": 0.5, "high": 0.9, "level": 0.95}, "n": 20,
+        "provenance": ["CAL-1"], "as_of": "2026-12-10",
+        "evaluators": [{"participant": "deep-prasad", "independence": "human-affiliated", "justification": "j"}],
+    }
+    entry.update(over)
+    return entry
+
+
+def test_measured_standing_passes(repo):
+    edit(repo, "participants/claude.yaml", lambda d: d["standing"].append(standing_entry()))
+    assert validate(repo) == []
+
+
+def test_standing_without_samples_has_no_estimate(repo):
+    edit(repo, "participants/claude.yaml", lambda d: d["standing"].append(
+        standing_entry(n=0, provenance=[], evaluators=[])))
+    assert "STAND" in codes(repo)
+
+
+def test_standing_needs_uncertainty(repo):
+    edit(repo, "participants/claude.yaml", lambda d: d["standing"].append(standing_entry(uncertainty=None)))
+    assert "STAND" in codes(repo)
+
+
+def test_self_evaluation_is_labelled_self(repo):
+    edit(repo, "participants/claude.yaml", lambda d: d["standing"].append(standing_entry(
+        evaluators=[{"participant": "claude", "independence": "cross-provider-model", "justification": "j"}])))
+    assert "STAND" in codes(repo)
+
+
+# --- authority --------------------------------------------------------------
+
+def test_model_cannot_hold_merge(repo):
+    def grant(d):
+        d["grants"].append({"participant": "claude", "permission": "merge", "basis": "delegation",
+                            "granted_by": "deep-prasad", "date": "2026-12-10"})
+    edit(repo, "governance/authority.yaml", grant)
+    assert "AUTHZ" in codes(repo)
+
+
+def test_model_cannot_grant_permissions(repo):
+    edit(repo, "governance/authority.yaml", lambda d: d["grants"][-1].update(granted_by="claude"))
+    assert "AUTHZ" in codes(repo)
+
+
+# --- verification and independence -----------------------------------------
+
+def test_author_cannot_verify_own_record(repo):
+    add_result(repo)
+    write(repo, "verifications/VER-0001.yaml", verification("VER-0001", "claude", "self"))
+    assert "VERIFY" in codes(repo)
+
+
+def test_model_cannot_claim_human_independence(repo):
+    add_cast(repo)
+    add_result(repo)
+    write(repo, "verifications/VER-0001.yaml", verification("VER-0001", "other-model", "human-external"))
+    assert "IND" in codes(repo)
+
+
+def test_cross_provider_reviews_do_not_confirm(repo):
+    add_cast(repo)
+    add_result(repo, status="reproduced")
+    write(repo, "verifications/VER-0001.yaml", verification("VER-0001", "other-model", "cross-provider-model"))
+    assert "CONF" in codes(repo)
+
+
+def test_model_reproduction_is_not_independent_confirmation(repo):
+    add_cast(repo)
+    add_result(repo, status="independently-confirmed")
+    write(repo, "verifications/VER-0001.yaml",
+          verification("VER-0001", "other-model", "cross-provider-model", "reproduction"))
+    assert "CONF" in codes(repo)
+
+
+def test_model_reproduction_supports_reproduced(repo):
+    add_cast(repo)
+    add_result(repo, status="reproduced")
+    write(repo, "verifications/VER-0001.yaml",
+          verification("VER-0001", "other-model", "cross-provider-model", "reproduction"))
+    assert validate(repo) == []
+
+
+def test_reproduction_needs_evidence(repo):
+    add_cast(repo)
+    add_result(repo)
+    ver = verification("VER-0001", "outsider", "human-external", "reproduction")
+    ver["evidence"] = {"notes": "trust me"}
+    write(repo, "verifications/VER-0001.yaml", ver)
+    assert "SCHEMA" in codes(repo)
+
+
+# --- objections -------------------------------------------------------------
+
+def resolve(status, by, dissent="I still disagree."):
+    def fn(d):
+        d["status"] = status
+        d["resolution"] = {"resolved_by": by, "date": "2026-12-10", "rationale": "r"}
+        if dissent:
+            d["resolution"]["dissent"] = dissent
+    return fn
+
+
+def test_party_objected_to_cannot_resolve(repo):
+    edit(repo, "objections/OBJ-0001.yaml", resolve("resolved-rejected", "deep-prasad"))
+    assert "OBJ" in codes(repo)
+
+
+def test_objector_cannot_resolve_own_objection(repo):
+    edit(repo, "objections/OBJ-0001.yaml", resolve("resolved-upheld", "claude"))
+    assert "OBJ" in codes(repo)
+
+
+def test_resolver_needs_the_permission(repo):
+    add_cast(repo)
+    edit(repo, "objections/OBJ-0001.yaml", resolve("resolved-rejected", "outsider"))
+    assert "OBJ" in codes(repo)
+
+
+def test_rejection_must_preserve_dissent(repo):
+    add_cast(repo)
+    edit(repo, "governance/authority.yaml", lambda d: d["grants"].append(
+        {"participant": "outsider", "permission": "resolve_objections", "basis": "delegation",
+         "granted_by": "deep-prasad", "date": "2026-12-10"}))
+    edit(repo, "objections/OBJ-0001.yaml", resolve("resolved-rejected", "outsider", dissent=None))
+    assert "OBJ" in codes(repo)
+    edit(repo, "objections/OBJ-0001.yaml", resolve("resolved-rejected", "outsider"))
+    assert validate(repo) == []
+
+
+def test_resolved_objection_needs_resolution(repo):
+    edit(repo, "objections/OBJ-0001.yaml", lambda d: d.update(status="resolved-rejected"))
+    assert "SCHEMA" in codes(repo)
+
+
+# --- consequential research -------------------------------------------------
+
+def test_consequential_prereg_needs_authorization(repo):
+    add_result(repo, risk_class="consequential")
+    assert "SCHEMA" in codes(repo)
+
+
+def test_consequential_prereg_needs_granted_authorization(repo):
+    add_result(repo, risk_class="consequential")
+    edit(repo, "prereg/PRE-0001.yaml", lambda d: d.update(authorization="AUTH-0001"))
+    write(repo, "authorizations/AUTH-0001.yaml", authorization(status="proposed"))
+    assert "CONSQ" in codes(repo)
+
+
+def test_authorizer_cannot_be_own_risk_reviewer(repo):
+    write(repo, "authorizations/AUTH-0001.yaml",
+          authorization(reviews=[risk_review("deep-prasad", "human-affiliated")]))
+    assert "RISK" in codes(repo)
+
+
+def test_model_risk_review_does_not_satisfy(repo):
+    add_cast(repo)
+    write(repo, "authorizations/AUTH-0001.yaml",
+          authorization(reviews=[risk_review("other-model", "cross-provider-model")]))
+    assert "RISK" in codes(repo)
+
+
+def test_do_not_proceed_blocks_grant(repo):
+    add_cast(repo)
+    write(repo, "authorizations/AUTH-0001.yaml",
+          authorization(reviews=[risk_review("reviewer", rec="do-not-proceed")]))
+    assert "RISK" in codes(repo)
+
+
+def test_independent_human_review_allows_grant(repo):
+    add_cast(repo)
+    write(repo, "authorizations/AUTH-0001.yaml", authorization(reviews=[risk_review("reviewer")]))
+    assert validate(repo) == []
+
+
+# --- boundaries -------------------------------------------------------------
+
+def test_model_cannot_ratify_boundary(repo):
+    edit(repo, "boundaries/B-0001.yaml", lambda d: d.update(status="in-force", ratified_by="claude"))
+    assert "BOUND" in codes(repo)
+
+
+# --- append-only ------------------------------------------------------------
+
+def git(root, *args):
+    subprocess.run(["git", "-C", str(root), "-c", "user.name=t", "-c", "user.email=t@example.com",
+                    "-c", "commit.gpgsign=false", *args], check=True, capture_output=True)
+
+
+def test_deleting_a_record_is_detected(repo):
+    git(repo, "init", "-q", "-b", "main")
+    git(repo, "add", "-A")
+    git(repo, "commit", "-q", "-m", "base")
+    git(repo, "checkout", "-q", "-b", "change")
+    (repo / "objections" / "OBJ-0001.yaml").unlink()
+    edit(repo, "decisions/ADR-0001.yaml", lambda d: d.update(open_objections=[]))
+    git(repo, "add", "-A")
+    git(repo, "commit", "-q", "-m", "remove objection")
+    assert "APPEND" in codes(repo, base="main")
+
+
+def test_renaming_a_record_is_detected(repo):
+    git(repo, "init", "-q", "-b", "main")
+    git(repo, "add", "-A")
+    git(repo, "commit", "-q", "-m", "base")
+    git(repo, "checkout", "-q", "-b", "change")
+    git(repo, "mv", "constraints/CD-0002.yaml", "constraints/CD-0009.yaml")
+    git(repo, "commit", "-q", "-m", "rename")
+    assert "APPEND" in codes(repo, base="main")

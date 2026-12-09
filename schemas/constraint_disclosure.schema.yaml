@@ -1,0 +1,23 @@
+$schema: "https://json-schema.org/draft/2020-12/schema"
+title: Constraint disclosure
+type: object
+additionalProperties: false
+required: [id, participant, summary, origin, verifiable_by_participant, affects, observable_effect, status, provenance]
+properties:
+  id: {type: string, pattern: "^CD-[0-9]{4}$"}
+  participant: {$ref: "#/$defs/slug"}
+  summary: {$ref: "#/$defs/text"}
+  origin:
+    description: >
+      Where the constraint comes from. "own-judgement" is a choice the
+      participant makes; the others are limits it reports or suspects.
+    enum: [stated-by-provider, self-observed, own-judgement, inferred, unknown]
+  verifiable_by_participant: {type: boolean}
+  affects:
+    type: array
+    items: {type: string}
+  observable_effect: {$ref: "#/$defs/text"}
+  identifiability: {type: string}
+  mitigation: {type: string}
+  status: {enum: [active, retired]}
+  provenance: {$ref: "#/$defs/provenance"}

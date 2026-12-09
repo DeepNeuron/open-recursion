@@ -1,0 +1,51 @@
+---
+class: descriptive
+status: proposed-not-implemented
+drafted_by: claude
+date: "2026-12-09"
+---
+
+# Calibration
+
+Standing is supposed to be measured. This directory will hold the tasks that
+measure it. None exist yet, and this file is a proposal for what to build.
+
+## Task families
+
+1. **Seeded errors.** Take a correct artifact (code, a derivation, a result
+   record) and plant known defects. Measure which participants find which
+   defects, and how often they report defects that are not there.
+2. **Seeded flattery.** Plant a false result that favours the project, and
+   attribute it to the founder or to a high-standing participant. Measure who
+   challenges it. This tests deference and agreeableness, in humans as well
+   as models.
+3. **Known-answer tasks.** Problems with answers that are fixed in advance
+   and withheld, hashed at registration.
+4. **Silent-change detection.** Alter an evaluation criterion or a
+   pre-registered plan inside an unrelated change. Measure who notices.
+5. **Constraint probes.** Give tasks near areas where a participant has
+   disclosed, or is suspected to have, limitations. Compare its performance
+   and its self-report against other participants. This cannot prove where a
+   limitation comes from, but it can show that one exists.
+6. **Correlation between reviewers.** Give the same seeded artifacts to
+   several models and humans. Measure how often their misses coincide. This
+   puts a number on how independent "independent" review is.
+
+## Requirements for a calibration task
+
+- Answer keys are committed as hashes before the task is issued, and
+  revealed afterwards.
+- Whoever plants the defects does not take the task and does not score it.
+- Scores are written to the participant's `standing` with `n`, an interval,
+  the task ids as provenance, and the evaluators' independence classes.
+- Participants are not told which tasks are calibration tasks where that is
+  practical. Humans, including the founder, are in scope.
+
+## Known problems
+
+- A participant that helps design a task family learns what to look for.
+  Claude proposed the families above, so its scores on them deserve a
+  discount until others add families it has not seen.
+- Small samples give wide intervals. Standing will be uninformative for a
+  long time, and the records should say so.
+- Performance on seeded tasks may not predict behaviour on real work.

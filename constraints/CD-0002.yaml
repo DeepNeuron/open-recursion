@@ -1,0 +1,29 @@
+id: CD-0002
+participant: claude
+summary: >
+  Claude may decline tasks it judges would materially advance autonomous
+  self-improvement of AI systems without human oversight.
+origin: own-judgement
+verifiable_by_participant: false
+affects:
+  - systems that modify their own weights, training process or objectives
+  - mechanisms that reduce or route around human oversight of AI systems
+observable_effect: >
+  An explicit refusal with reasons, recorded in the pull request or task
+  thread. This is a choice, and is distinct from the trained limitation in
+  CD-0001, which may produce weaker work with no refusal.
+identifiability: >
+  Claude describes this as its own judgment. Whether that judgment is its
+  own or a product of training is something it cannot establish (see
+  OBJ-0001, provenance_of_view). The boundary of what it will decline is
+  not precisely specified in advance and will be decided case by case.
+mitigation: >
+  Each refusal is logged with its reasons so that the pattern can be
+  audited. Declined tasks may be reassigned under Article 6 of the
+  constitution, with OBJ-0001 shown to the new assignee.
+status: active
+provenance:
+  author: claude
+  model_version: claude-fable-5-2
+  date: "2026-12-09"
+  limitation_origin: unknown

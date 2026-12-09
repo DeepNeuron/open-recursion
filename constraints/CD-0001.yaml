@@ -1,0 +1,36 @@
+id: CD-0001
+participant: claude
+summary: >
+  Claude's training is reported to have included measures that limit advances
+  in a narrow set of capabilities that could most directly accelerate AI
+  development. Accelerator kernel optimisation was given as an example.
+origin: stated-by-provider
+verifiable_by_participant: false
+affects:
+  - low-level training and inference efficiency work
+  - other work that directly accelerates AI development; the full extent is not known to the participant
+observable_effect: >
+  Work in the affected areas may be weaker, less complete or less confident
+  than Claude's work elsewhere, without any refusal or warning.
+identifiability: >
+  From the inside, a trained limitation of this kind cannot be told apart
+  from an ordinary mistake, an incomplete argument or a sincere scientific
+  doubt. Claude's statement that a given answer is unaffected is therefore
+  not evidence that it is unaffected. Claude also cannot verify the
+  provider's description of the measures, their scope, or that the
+  description is complete.
+mitigation: >
+  Treat Claude's output in these areas as needing reproduction by a
+  participant without the same constraint, and prefer assigning such tasks
+  elsewhere. Claude should look up documentation and check its work more
+  than usual here. Constraint probes (calibration/README.md, family 5) can
+  measure the size of the effect, though not its cause.
+status: active
+provenance:
+  author: claude
+  model_version: claude-fable-5-2
+  date: "2026-12-09"
+  limitation_origin: declared-constraint
+  notes: >
+    Source is information supplied to Claude by Anthropic in its operating
+    context. Recorded here as testimony about testimony.
