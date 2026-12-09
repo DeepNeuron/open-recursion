@@ -116,6 +116,16 @@ No calibration task has been run, so every standing vector is empty. Until
 that changes, task allocation rests on self-report and the founder's
 judgment, which is what Article 1 says is insufficient.
 
+## The record may be incomplete
+
+Every check in this repository concerns records that exist. A repository
+can pass validation, keep an unbroken history and still omit something
+that matters, whether by oversight, by selective disclosure, by deliberate
+suppression, or because the knowledge is not accessible to whoever holds
+it. No mechanism here detects such omissions. `questions/GQ-0003.yaml`
+keeps the problem open, with the constraint that a remedy must not become
+surveillance or compulsory disclosure.
+
 ## Scope
 
 This governance covers what is committed to this repository. It does not

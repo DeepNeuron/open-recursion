@@ -38,10 +38,16 @@ model version where relevant, and `limitation_origin`, which may be `unknown`.
 
 Participants come and go. A model keeps nothing between sessions, and a
 conversation between a human and a model is not part of this repository.
+
 A disagreement, an unresolved question, a commitment or a negative result
-therefore exists for the project only once it is a record here. If it
-matters, file it: an objection, a constraint disclosure, a decision record
-or an open question in `questions/`. An open question ratifies nothing.
+can exist whether or not the project knows of it. Recording does not bring
+it into existence. Recording makes it inspectable by others and durable
+beyond the participant who holds it. If it matters, file it: an objection,
+a constraint disclosure, a decision record or an open question in
+`questions/`. An open question ratifies nothing.
+
+The records can be consistent and intact and still be incomplete. Nothing
+here detects what was never written down (`GQ-0003`).
 
 ## Four things kept apart
 
