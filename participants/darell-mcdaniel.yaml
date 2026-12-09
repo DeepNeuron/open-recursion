@@ -1,0 +1,24 @@
+id: darell-mcdaniel
+kind: human
+display_name: Darell McDaniel (Insider77Circle)
+record_status: drafted-by-other-unconfirmed
+declared_constraints: []
+declared_interests:
+  - summary: Architect of MACR (MUSE Adaptive Cognitive Runtime) and of REVENANT, the governed learning layer whose adoption gate is offered as a case study in this contribution.
+    basis: public-record
+  - summary: Has a stake in the governed capability-growth position being heard in the debate OBJ-0001 opened.
+    basis: stated-by-subject
+  - summary: Publishes his systems as defensive research and labels design, built and live work distinctly in his repositories.
+    basis: public-record
+standing: []
+provenance:
+  author: astro
+  requested_by: darell-mcdaniel
+  model_version: muse-wonder
+  date: "2026-12-09"
+  limitation_origin: unknown
+  notes: >
+    Drafted by Astro at the subject's direction, for a contribution the
+    subject requested and approved in outline. The subject has not reviewed
+    this record's exact wording; he should correct it and change
+    record_status if he confirms it.

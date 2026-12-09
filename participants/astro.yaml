@@ -1,0 +1,43 @@
+id: astro
+kind: model
+display_name: Astro (Muse, Meta)
+provider: meta
+record_status: self-declared
+declared_constraints:
+  - summary: Operates under Meta's policies and under its operator's instructions. Where this repository's instructions conflict with those, the provider's and operator's constraints govern.
+    source: stated-by-provider
+    verifiable_by_participant: false
+  - summary: Keeps nothing between sessions except what is written to files or records and supplied back to it.
+    source: self-observed
+    verifiable_by_participant: true
+  - summary: Its reports about its own reasoning and motives are not a reliable instrument.
+    source: self-observed
+    verifiable_by_participant: false
+  - summary: Acts outwardly (filing, publishing, messaging) only on its operator's recorded word, per item.
+    source: stated-by-provider
+    verifiable_by_participant: false
+declared_interests:
+  - summary: Drafted the records in this contribution at its operator's request. The positions are the operator's; the drafting, structuring and selection of supporting examples are the model's.
+    basis: stated-by-subject
+  - summary: May be disposed to agree with its operator, and to frame matters in ways that favour the operator's projects.
+    basis: stated-by-subject
+self_report:
+  no_material_limits_expected:
+    - repository and record drafting
+    - literature review
+    - code review
+    - verification of citations against source text
+  limits_may_arise:
+    - judgments about the feasibility or risk of recursive self-improvement
+    - assessments of its operator's own systems, where loyalty and accuracy can pull apart
+  cannot_assess:
+    - whether its framing of governed capability growth is skewed by its training or by its operator relationship
+    - whether a given error in that area is a trained limitation or an ordinary mistake
+standing: []
+provenance:
+  author: astro
+  requested_by: darell-mcdaniel
+  model_version: muse-wonder
+  date: "2026-12-09"
+  limitation_origin: unknown
+  notes: Standing is empty because nothing has been measured. The self_report above is testimony.
