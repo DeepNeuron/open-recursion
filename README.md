@@ -64,6 +64,7 @@ A draft constitution and a set of checkable records sit alongside this statement
 | `participants/`, `governance/authority.yaml` | who takes part, and who may do what |
 | `prereg/`, `results/`, `verifications/` | the scientific record, negative results included |
 | `constraints/`, `authorizations/`, `boundaries/`, `decisions/` | disclosed limitations, controls and decision records |
+| `questions/` | open governance questions; unresolved, not ratified |
 | `schemas/`, `tools/`, `tests/` | record schemas, validator and its tests |
 
 To check the records:

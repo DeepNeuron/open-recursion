@@ -1,0 +1,24 @@
+id: GQ-0002
+class: open-question
+title: Participatory standing and independent appeal
+statement: >
+  Investigate independently reviewable appeal mechanisms for restrictions
+  on participatory standing, including restrictions imposed by founders,
+  administrators and infrastructure providers.
+raised_by: deep-prasad
+status: open
+related:
+  - "CONSTITUTION.md, Article 4.3: participatory standing may be limited only by a recorded, reasoned decision of a human holding the relevant authority"
+  - "GOVERNANCE_LIMITATIONS.md: root still exists; participatory standing is not technically guaranteed"
+  - "decisions/ADR-0002.yaml"
+notes: >
+  Unresolved. Not a ratified principle. No appeal mechanism exists today,
+  and with one human participant there is no one independent to hear an
+  appeal.
+provenance:
+  author: claude
+  requested_by: deep-prasad
+  model_version: claude-fable-5-2
+  date: "2026-12-09"
+  limitation_origin: none-known
+  notes: The title and statement are the founder's words. Claude recorded them and wrote the related and notes fields.

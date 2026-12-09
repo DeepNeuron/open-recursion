@@ -1,0 +1,31 @@
+$schema: "https://json-schema.org/draft/2020-12/schema"
+title: Open governance question
+description: >
+  An unresolved question about how the project should be governed. A
+  question is not a principle, a permission or a boundary, and recording
+  one ratifies nothing. It exists so that the question outlives the
+  conversation or session in which it was raised.
+type: object
+additionalProperties: false
+required: [id, class, title, statement, raised_by, status, provenance]
+properties:
+  id: {type: string, pattern: "^GQ-[0-9]{4}$"}
+  class: {const: open-question}
+  title: {$ref: "#/$defs/text"}
+  statement: {$ref: "#/$defs/text"}
+  raised_by: {$ref: "#/$defs/slug"}
+  status: {enum: [open, under-investigation, answered, withdrawn]}
+  related:
+    type: array
+    items: {type: string}
+  notes: {type: string}
+  answered_by:
+    description: The decision record that answers the question.
+    type: string
+    pattern: "^ADR-[0-9]{4}$"
+  provenance: {$ref: "#/$defs/provenance"}
+allOf:
+  - if:
+      properties: {status: {const: answered}}
+    then:
+      required: [answered_by]

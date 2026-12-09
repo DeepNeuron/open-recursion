@@ -159,6 +159,20 @@ def test_unknown_participant_reference(repo):
     assert "REF" in codes(repo)
 
 
+def test_answered_question_needs_decision_record(repo):
+    edit(repo, "questions/GQ-0001.yaml", lambda d: d.update(status="answered"))
+    assert "SCHEMA" in codes(repo)
+    edit(repo, "questions/GQ-0001.yaml", lambda d: d.update(answered_by="ADR-0099"))
+    assert "REF" in codes(repo)
+    edit(repo, "questions/GQ-0001.yaml", lambda d: d.update(answered_by="ADR-0002"))
+    assert validate(repo) == []
+
+
+def test_question_cannot_be_reclassed_as_principle(repo):
+    edit(repo, "questions/GQ-0002.yaml", lambda d: d.update(**{"class": "constitutional-principle"}))
+    assert "SCHEMA" in codes(repo)
+
+
 # --- document classes -------------------------------------------------------
 
 def test_governed_document_must_declare_class(repo):

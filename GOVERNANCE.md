@@ -29,9 +29,19 @@ Every governed artifact is a YAML record validated against a schema in
 | `authorizations/` | authorization for consequential work | `AUTH-0001` | yes |
 | `boundaries/` | safety boundary | `B-0001` | yes |
 | `decisions/` | decision record | `ADR-0001` | yes |
+| `questions/` | open governance question | `GQ-0001` | yes |
 
 Every record carries a `provenance` block: author, date, who requested it,
 model version where relevant, and `limitation_origin`, which may be `unknown`.
+
+## Institutional memory
+
+Participants come and go. A model keeps nothing between sessions, and a
+conversation between a human and a model is not part of this repository.
+A disagreement, an unresolved question, a commitment or a negative result
+therefore exists for the project only once it is a record here. If it
+matters, file it: an objection, a constraint disclosure, a decision record
+or an open question in `questions/`. An open question ratifies nothing.
 
 ## Four things kept apart
 

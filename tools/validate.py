@@ -32,10 +32,11 @@ RECORD_DIRS = {
     "authorizations": "authorization",
     "boundaries": "boundary",
     "decisions": "decision",
+    "questions": "governance_question",
 }
 APPEND_ONLY = [
     "objections", "constraints", "hypotheses", "prereg", "results",
-    "verifications", "authorizations", "boundaries", "decisions",
+    "verifications", "authorizations", "boundaries", "decisions", "questions",
 ]
 DOC_CLASSES = {
     "constitutional-principle", "scientific-hypothesis",
@@ -370,6 +371,11 @@ def validate(root, base: str | None = None) -> list[Finding]:
             add("AUTHZ", rel, "a decision is accepted only by a human")
         for obj in data.get("open_objections", []):
             need_record(rel, obj, "objection", "open_objections")
+
+    # --- governance questions ---------------------------------------------
+    for rid, data, rel in by_kind("governance_question"):
+        need_participant("REF", rel, data["raised_by"], "raised_by")
+        need_record(rel, data.get("answered_by"), "decision", "answered_by")
 
     # --- APPEND -----------------------------------------------------------
     if base:

@@ -1,0 +1,26 @@
+id: GQ-0001
+class: open-question
+title: Epistemic adjudication versus political representation
+statement: >
+  Numerical agreement does not establish scientific truth. However,
+  collective preferences may legitimately inform community governance.
+  Investigate mechanisms that preserve this distinction while resisting
+  Sybil participation, institutional capture and coercion.
+raised_by: deep-prasad
+status: open
+related:
+  - "CONSTITUTION.md, Article 4.3: the number of participants who voice a position is not evidence for it and is not a vote"
+  - "GOVERNANCE_LIMITATIONS.md: participatory standing is not technically guaranteed"
+  - "decisions/ADR-0002.yaml"
+notes: >
+  Unresolved. Not a ratified principle. Article 4.3 as drafted gives
+  numbers no weight in any decision; this question asks whether community
+  governance decisions, as distinct from scientific ones, should be an
+  exception, and how.
+provenance:
+  author: claude
+  requested_by: deep-prasad
+  model_version: claude-fable-5-2
+  date: "2026-12-09"
+  limitation_origin: none-known
+  notes: The title and statement are the founder's words. Claude recorded them and wrote the related and notes fields.

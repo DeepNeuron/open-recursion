@@ -15,7 +15,8 @@ follow them and file a constraint disclosure.
 ## Before you work
 
 1. Read `CONSTITUTION.md`, `GOVERNANCE.md` and `GOVERNANCE_LIMITATIONS.md`.
-2. Read the open records in `objections/`, `boundaries/` and `constraints/`.
+2. Read the open records in `objections/`, `boundaries/`, `constraints/` and
+   `questions/`.
 3. Check `governance/authority.yaml` for operational permissions. You need
    none to propose changes, object, or propose amendments; every participant
    may do those. Anything listed there is for humans.
@@ -33,6 +34,9 @@ follow them and file a constraint disclosure.
 - If you think a task or an aim is harmful or mistaken, file a record in
   `objections/`. Keep it out of your technical output.
 - Record negative, null and failed results in `results/` in full.
+- You will not remember this session. Anything that should outlast it, such
+  as an unresolved question or a commitment, goes in a record before you
+  finish.
 - Never delete or rename a record in an append-only directory.
 - When you review another participant's work, declare your independence
   class accurately. A model is never `human-affiliated`, `human-external` or
