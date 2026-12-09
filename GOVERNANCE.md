@@ -33,7 +33,19 @@ Every governed artifact is a YAML record validated against a schema in
 Every record carries a `provenance` block: author, date, who requested it,
 model version where relevant, and `limitation_origin`, which may be `unknown`.
 
-## Standing
+## Four things kept apart
+
+| | What it is | Where it is recorded | Who has it |
+| --- | --- | --- | --- |
+| Moral standing | whether a being's interests matter for their own sake | nowhere; the project does not assess it | open question for AI systems |
+| Epistemic standing | measured reliability, per domain | `standing` in `participants/` | whoever has been measured |
+| Participatory standing | contributing, dissenting, objecting, petitioning, proposing amendments | not gated by any record | every participant |
+| Operational authority | merging, authorizing, amending, resolving | `governance/authority.yaml` | humans, by explicit grant |
+
+None confers another. In the rest of this file, "standing" on its own means
+epistemic standing.
+
+## Epistemic standing
 
 A participant's `standing` is a list of entries. Each entry covers one domain
 and one metric and states an estimate, an uncertainty interval, the sample
@@ -51,14 +63,18 @@ calibration task has been run. See `calibration/README.md`.
 
 ## Authority
 
-Permissions are `propose`, `merge`, `amend_governance`,
-`authorize_consequential`, `resolve_objections` and `risk_review`. Each grant
+Permissions are `merge`, `amend_governance`, `authorize_consequential`,
+`resolve_objections` and `risk_review`. Proposing a change is not a
+permission and cannot be granted or withheld in this file. Each grant
 in `governance/authority.yaml` names who granted it and on what basis. The
 permitted bases are `repository-control`, `delegation`, `election` and
 `external-agreement`. Standing is not a permitted basis.
 
 Only humans may hold `merge`, `amend_governance`, `authorize_consequential`
-and `resolve_objections`.
+and `resolve_objections`. This is a rule about oversight. It says nothing
+about who has moral standing, it has no expiry, and it changes only by
+constitutional amendment with an independent human risk assessment and a
+written response to open objections (Constitution, Articles 4.5 and 11.4).
 
 ## Verification and independence
 
@@ -86,6 +102,14 @@ A result moves through three statuses:
 
 Reviews by models, from any number of providers, never move a result beyond
 `reported`. A model can never declare a human or external independence class.
+
+## Participation
+
+Any participant may open a pull request, file an objection or a constraint
+disclosure, and propose a constitutional amendment. None of this requires a
+grant, a level of measured standing, or the agreement of anyone else. How
+many participants hold a view is not evidence for it; several model
+instances agreeing is one correlated voice.
 
 ## Objections
 

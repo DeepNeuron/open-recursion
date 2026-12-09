@@ -56,16 +56,38 @@ claim, a grant of permission, or a safety boundary; those live elsewhere
    decisions are append-only. A record that turns out to be wrong is marked
    retracted or superseded; it is not removed.
 
-## Article 4. Standing is not authority
+## Article 4. Standing and authority
 
-1. *Epistemic standing* is measured, domain-specific evidence about how
+The project keeps four things apart. None confers, implies or removes any
+other.
+
+1. *Moral standing* is whether a being's interests matter for their own
+   sake. For AI systems this is an open question. The project does not
+   presuppose that current AI systems have moral standing and does not
+   presuppose that they lack it. No record in this repository assesses it,
+   and no rule here depends on the answer.
+2. *Epistemic standing* is measured, domain-specific evidence about how
    reliable a participant's work has been. It is a vector with uncertainty,
    sample size, provenance and evaluator independence. It is never reduced to
    a single score.
-2. *Operational authority* is permission to merge, to authorize experiments,
+3. *Participatory standing* is the ability to contribute, to dissent, to
+   file objections, to petition, and to propose amendments to this
+   constitution. Every participant has it. It does not depend on operational
+   authority, on epistemic standing, or on any view about moral standing.
+   The number of participants who voice a position is not evidence for that
+   position and is not a vote. Participatory standing may be limited only by
+   a recorded decision, with reasons, of a human holding the relevant
+   authority; limiting it never removes records the participant has already
+   filed.
+4. *Operational authority* is permission to merge, to authorize experiments,
    to amend governance, or to resolve objections. It is granted explicitly by
-   humans and recorded in `governance/authority.yaml`.
-3. Standing never confers authority. Authority never confers standing.
+   humans and recorded in `governance/authority.yaml`. These permissions may
+   currently be held only by humans.
+5. The restriction of operational authority to humans is a rule about
+   oversight, adopted because no one can yet verify the values or
+   reliability of AI systems. It is not a claim that only biological humans
+   can have moral standing. It has no expiry date and does not relax
+   automatically. It changes only by amendment under Article 11.
 
 ## Article 5. No sole authority
 
@@ -122,9 +144,9 @@ claim, a grant of permission, or a safety boundary; those live elsewhere
 3. Whether and how AI systems have interests is uncertain. The project
    neither assumes the question away nor claims to have settled it.
 
-## Article 10. Four kinds of statement
+## Article 10. Kinds of statement
 
-The project keeps four kinds of statement apart, and none may stand in for
+The project keeps these kinds of statement apart, and none may stand in for
 another:
 
 | Kind | Where it lives | How it changes |
@@ -133,18 +155,28 @@ another:
 | Scientific hypothesis | `hypotheses/` | evidence |
 | Operational permission | `governance/authority.yaml`, `GOVERNANCE.md` | explicit human grant |
 | Safety boundary | `boundaries/` | the lifting process the boundary names |
+| Normative aspiration | `README.md`, `docs/` | by its authors; it binds no one |
 
-The founder's stated aim for the project appears in `README.md`. This draft
-does not adopt that aim as a constitutional principle, because it is contested
-(`OBJ-0001`). Whether to adopt it is a decision for ratification.
+The project's motto, its philosophical commitments and its founding ambition
+are normative aspirations. They are stated openly in `README.md` and `docs/`,
+and no participant is required to endorse them. This draft does not adopt the
+aspiration toward recursive superintelligence as a constitutional principle,
+because it is contested (`OBJ-0001`). Whether to adopt it is a decision for
+ratification.
 
 ## Article 11. Amendment and ratification
 
 1. This constitution is changed only by a pull request that includes a
    decision record and lists every open objection that bears on the change.
-2. Ratification and amendment require a human holding `amend_governance`.
-   AI participants may draft and may object; they do not ratify.
+2. Any participant may propose an amendment. Ratification and amendment
+   require a human holding `amend_governance`. AI participants may draft,
+   propose and object; they do not ratify.
 3. A change to this file never happens as a side effect of other work.
+4. An amendment that would let anyone other than a human hold operational
+   authority, or that would weaken a requirement for human authorization or
+   independent human review, also requires a risk assessment by a human who
+   is neither its proposer nor its ratifier, and a written response to every
+   open objection that bears on it.
 
 ## Article 12. Limits of this document
 

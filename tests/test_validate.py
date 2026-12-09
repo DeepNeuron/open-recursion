@@ -137,6 +137,18 @@ def test_negative_result_needs_the_same_fields(repo):
     assert "SCHEMA" in codes(repo)
 
 
+def test_proposing_is_not_a_grantable_permission(repo):
+    edit(repo, "governance/authority.yaml", lambda d: d["grants"].append(
+        {"participant": "claude", "permission": "propose", "basis": "delegation",
+         "granted_by": "deep-prasad", "date": "2026-12-10"}))
+    assert "SCHEMA" in codes(repo)
+
+
+def test_moral_standing_is_not_recorded(repo):
+    edit(repo, "participants/claude.yaml", lambda d: d.update(moral_standing="none"))
+    assert "SCHEMA" in codes(repo)
+
+
 def test_id_must_match_file_name(repo):
     edit(repo, "objections/OBJ-0001.yaml", lambda d: d.update(id="OBJ-0002"))
     assert "SCHEMA" in codes(repo)

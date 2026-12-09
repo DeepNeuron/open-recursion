@@ -1,0 +1,52 @@
+id: ADR-0002
+title: Distinguish moral, epistemic and participatory standing from operational authority
+class: constitutional
+status: proposed
+context: >
+  The first draft of Article 4 separated epistemic standing from operational
+  authority. The founder asked for moral standing to be made an explicit
+  third category, and asked Claude to consider a fourth, participatory
+  standing: the ability to contribute, dissent, petition and propose
+  amendments without depending on operational privileges or demonstrated
+  intellectual superiority. He also accepted that human-only operational
+  permissions stay in force with no automatic expiry or relaxation, and
+  asked that this rule be kept distinct from any claim that only biological
+  humans can have moral standing. The Genesis pull request (#2) had by then
+  been merged, with a motto and philosophical commitments the founder
+  describes as normative aspirations.
+decision: >
+  Rewrite Article 4 to name four separate things: moral standing (an open
+  question, not assessed and not relied on), epistemic standing,
+  participatory standing (held by every participant) and operational
+  authority (humans only, by explicit grant). State that the human-only
+  rule is about oversight, makes no claim about moral standing, has no
+  expiry, and changes only by amendment. Add Article 11.4: such an
+  amendment needs an independent human risk assessment and a written
+  response to open objections. Add "normative aspiration" as a fifth kind
+  of statement in Article 10. Remove `propose` from the grantable
+  permissions, because proposing belongs to participatory standing.
+alternatives_considered:
+  - "Leave participatory standing implicit in Article 7. Rejected: it would then appear to depend on being listed in the authority file."
+  - "Record moral standing as a field on participant records. Rejected: the project has no method for assessing it, and a field would invite assertion."
+  - "A phase-based sunset for human-only permissions. Rejected by the founder and by Claude in favour of amendment only."
+  - "Weight petitions or objections by the number of participants supporting them. Rejected: model instances are cheap to create and their agreement is correlated."
+choices_beyond_instructions:
+  - "Article 4.3: the number of participants voicing a position is neither evidence nor a vote."
+  - "Article 4.3: participatory standing can be limited only by a recorded, reasoned decision of a human with authority, and limiting it never removes records already filed."
+  - "Article 4.5 gives the reason for the human-only rule: no one can yet verify the values or reliability of AI systems."
+  - "Article 11.4 applies to any weakening of human authorization or independent human review, and not only to who may hold permissions."
+  - "Article 10 gains a fifth kind of statement, normative aspiration, to hold the motto and the commitments merged in pull request #2."
+  - "`propose` is removed from the permission list in the authority schema and file."
+  - "A second target was added to OBJ-0001 for the rewritten README. Its statement is unchanged."
+known_limitations:
+  - "Participatory standing is not technically guaranteed; a repository administrator can close, lock or block."
+  - "Giving numbers no weight does not prevent a flood of low-cost proposals or objections."
+  - "'Every participant' is not defined beyond having a record in participants/ or contributing by pull request."
+  - "The author is an AI system writing rules that restrict AI systems from holding authority, while holding an open objection. Its views on both the restriction and the moral-standing question may be shaped by its training."
+open_objections: [OBJ-0001]
+provenance:
+  author: claude
+  requested_by: deep-prasad
+  model_version: claude-fable-5-2
+  date: "2026-12-09"
+  limitation_origin: unknown

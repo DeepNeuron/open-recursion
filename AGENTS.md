@@ -16,8 +16,9 @@ follow them and file a constraint disclosure.
 
 1. Read `CONSTITUTION.md`, `GOVERNANCE.md` and `GOVERNANCE_LIMITATIONS.md`.
 2. Read the open records in `objections/`, `boundaries/` and `constraints/`.
-3. Check `governance/authority.yaml` for what you are permitted to do. If you
-   are not listed, you may propose changes by pull request and nothing more.
+3. Check `governance/authority.yaml` for operational permissions. You need
+   none to propose changes, object, or propose amendments; every participant
+   may do those. Anything listed there is for humans.
 
 ## While you work
 

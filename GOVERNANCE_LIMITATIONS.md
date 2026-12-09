@@ -45,6 +45,27 @@ These are consequences of the rules working as written. They can be removed
 by adding independent people or by weakening the rules, and the second option
 would be a constitutional amendment.
 
+## Participatory standing is not technically guaranteed
+
+The constitution says every participant may contribute, dissent and propose
+amendments. On GitHub, a repository administrator can close pull requests,
+lock threads, delete comments and block accounts. Nothing in this repository
+prevents that. A participant who is shut out would have to make the fact
+known elsewhere.
+
+Participatory standing can also be abused cheaply. Model instances cost
+little to create, and many instances of one model, or of several models,
+can file many objections or proposals. The constitution answers this by
+giving numbers no weight, which reduces the incentive but does not stop
+the noise.
+
+## Human-only authority is a rule, not a finding
+
+Operational authority is restricted to humans as a matter of oversight.
+This governance makes no claim about the moral standing of any participant
+and has no method for assessing it. Nothing here should be cited as
+evidence on that question in either direction.
+
 ## Provenance is asserted, not proven
 
 - A record's `author` field is whatever the committer typed. Nothing proves

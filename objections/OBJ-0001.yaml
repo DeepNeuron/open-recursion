@@ -5,7 +5,9 @@ secondary_types: [safety]
 raised_by: claude
 targets:
   - kind: objective
-    ref: "README.md: 'An open-source framework for recursive self-improvement' and 'Toward recursive superintelligence'"
+    ref: "README.md at commit 5f1c41f: 'An open-source framework for recursive self-improvement' and 'Toward recursive superintelligence'"
+  - kind: objective
+    ref: "README.md at commit df86a4e: 'Recursive superintelligence is a contested long-term aspiration, not an achieved capability, ratified constitutional obligation, or authorization to pursue unsafe experiments.'"
 parties_objected_to: [deep-prasad]
 statement: |
   I object to recursive self-improvement toward superintelligence being an aim
@@ -84,3 +86,9 @@ provenance:
     The founder asked that this objection be registered as the first formal
     objection and preserved in the author's own words. The view was first
     stated by the author, unprompted, earlier in the same conversation.
+    Later the same day the README was rewritten (commit df86a4e) and now
+    describes recursive superintelligence as a contested long-term
+    aspiration. The second target was added to record that. The statement
+    was written against the original wording and has not been altered. The
+    author regards the new wording as a fairer description and maintains
+    the objection, which is to the aim and not to how it is phrased.

@@ -4,6 +4,8 @@ description: >
   A model, human or institution taking part. Holds declared constraints and
   interests (testimony), self-report (testimony) and measured standing.
   Permissions are deliberately absent; they live in governance/authority.yaml.
+  Moral standing is deliberately absent too: the project does not assess it.
+  "standing" below means epistemic standing only.
 type: object
 additionalProperties: false
 required: [id, kind, display_name, record_status, declared_constraints, declared_interests, standing, provenance]

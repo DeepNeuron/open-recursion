@@ -2,6 +2,9 @@ $schema: "https://json-schema.org/draft/2020-12/schema"
 title: Authority
 description: >
   Operational permissions. Standing is not a permitted basis for a grant.
+  Proposing, objecting and petitioning are not permissions: they belong to
+  participatory standing (Constitution, Article 4.3) and cannot be granted
+  or withheld here.
 type: object
 additionalProperties: false
 required: [class, grants, provenance]
@@ -17,7 +20,7 @@ properties:
       properties:
         participant: {$ref: "#/$defs/slug"}
         permission:
-          enum: [propose, merge, amend_governance, authorize_consequential, resolve_objections, risk_review]
+          enum: [merge, amend_governance, authorize_consequential, resolve_objections, risk_review]
         basis:
           enum: [repository-control, delegation, election, external-agreement]
         granted_by: {$ref: "#/$defs/slug"}

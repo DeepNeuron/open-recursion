@@ -39,7 +39,8 @@ APPEND_ONLY = [
 ]
 DOC_CLASSES = {
     "constitutional-principle", "scientific-hypothesis",
-    "operational-permission", "safety-boundary", "descriptive",
+    "operational-permission", "safety-boundary", "normative-aspiration",
+    "descriptive",
 }
 CLASSED_DOCS = {
     "CONSTITUTION.md": "constitutional-principle",
