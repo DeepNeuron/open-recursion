@@ -252,6 +252,40 @@ def test_model_cannot_claim_human_independence(repo):
     assert "IND" in codes(repo)
 
 
+def add_same_provider_model(root):
+    write(root, "participants/claude-two.yaml", participant("claude-two", "model", "anthropic"))
+
+
+def test_same_provider_model_cannot_claim_cross_provider(repo):
+    add_same_provider_model(repo)
+    add_result(repo)
+    write(repo, "verifications/VER-0001.yaml", verification("VER-0001", "claude-two", "cross-provider-model"))
+    assert "IND" in codes(repo)
+
+
+def test_different_provider_model_cannot_claim_same_provider(repo):
+    add_cast(repo)
+    add_result(repo)
+    write(repo, "verifications/VER-0001.yaml", verification("VER-0001", "other-model", "same-provider"))
+    assert "IND" in codes(repo)
+
+
+def test_non_author_cannot_claim_self_independence(repo):
+    add_cast(repo)
+    add_result(repo)
+    write(repo, "verifications/VER-0001.yaml", verification("VER-0001", "outsider", "self"))
+    assert "IND" in codes(repo)
+
+
+def test_provider_matching_independence_classes_pass(repo):
+    add_cast(repo)
+    add_same_provider_model(repo)
+    add_result(repo)
+    write(repo, "verifications/VER-0001.yaml", verification("VER-0001", "claude-two", "same-provider"))
+    write(repo, "verifications/VER-0002.yaml", verification("VER-0002", "other-model", "cross-provider-model"))
+    assert validate(repo) == []
+
+
 def test_cross_provider_reviews_do_not_confirm(repo):
     add_cast(repo)
     add_result(repo, status="reproduced")

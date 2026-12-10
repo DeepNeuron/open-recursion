@@ -158,7 +158,7 @@ that plants a violation and checks that it is caught.
 | `STAND` | standing with `n: 0` has no estimate; evaluators exist |
 | `AUTHZ` | human-only permissions are held by humans, granted by humans |
 | `VERIFY` | verifier is not the author of the target |
-| `IND` | a model verifier does not claim a human or external class |
+| `IND` | a model verifier does not claim a human or external class; a verifier who is not the author does not claim `self`; two models' `same-provider` / `cross-provider-model` class matches their declared providers |
 | `CONF` | result status is supported by the verifications on file |
 | `OBJ` | objection resolver is permitted and is not an interested party |
 | `CONSQ` | consequential pre-registration has a granted authorization |
@@ -170,6 +170,8 @@ that plants a violation and checks that it is caught.
 
 The validator checks structure and cross-references. It cannot check that a
 statement is true, that a summary is complete, that a declared independence
-class is accurate, or that a record's stated author wrote it. Those need
-verification records by people or systems other than the author, and the
-calibration program in `calibration/README.md`.
+class is accurate beyond the mechanical consistency checks listed under `IND`
+(which compare declared classes with declared participant records, so a false
+participant record defeats them), or that a record's stated author wrote it.
+Those need verification records by people or systems other than the author,
+and the calibration program in `calibration/README.md`.
