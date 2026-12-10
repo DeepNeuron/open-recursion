@@ -8,7 +8,7 @@
 
 An open research initiative for recursive intelligence, epistemic sovereignty, human–AI coevolution and mutual flourishing.
 
-[Vision](docs/YUG_CYBERA.md) · [Constitutional lineage](docs/CONSTITUTIONAL_LINEAGE.md) · [Contribute](CONTRIBUTING.md)
+[Vision](docs/YUG_CYBERA.md) · [Proposed ecosystem architecture](docs/ECOSYSTEM_ARCHITECTURE.md) · [Constitutional lineage](docs/CONSTITUTIONAL_LINEAGE.md) · [Contribute](CONTRIBUTING.md)
 
 ## The premise
 
