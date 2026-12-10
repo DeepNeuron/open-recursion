@@ -1,0 +1,47 @@
+id: PRE-0001
+hypothesis: H-0001
+risk_class: routine
+risk_class_rationale: >
+  Two fixed text reviewers inspect fictional research records in isolated
+  conversations. The operator supplies all evidence and records their answers.
+  The task requires no tools, training, changes to the models or external actions.
+design: >
+  Test whether a different model revising a first review produces more
+  evidence-grounded final judgments than the same model revising it.
+  Use 24 newly authored, separately sourced fictional scenarios (families),
+  each with one accurate and one defective report on the same evidence.
+  Randomly assign 12 families to each of two pinned models as first reviewer.
+  For each case, fork the exact first answer into two fresh, isolated contexts.
+  One uses the original model and one the other model. Give both the same
+  source packet, revision prompt, output allowance, timeout and number of turns.
+  Randomize case and arm order in advance. Budget at most 144 calls total.
+  See calibration/paired-review/README.md in the registration commit for
+  instructions, grading and pre-run commitments. Exclude the public worked example.
+metrics:
+  - "Primary: different-model minus same-model proportion of grounded, correct final judgments on all 48 planned cases."
+  - "Per arm: seeded errors detected with evidence, false alarms on clean reports, first-pass misses repaired and correct first judgments lost."
+  - "Shared misses on seeded cases, failure counts by arm and the paired difference for each family and first-model direction."
+analysis_plan: >
+  The primary difference is the average of the 24 within-family paired differences.
+  Give no credit for a wrong or ungrounded answer or a missing usable response.
+  Keep transport failures and unrun slots visible. Resample whole families
+  within first-model direction for the descriptive 95% percentile interval
+  specified in the scorer. Count the two final arms against the same first pass.
+  Classify a completed pilot as supporting this narrow prediction only if the
+  interval is strictly above zero, refuting it if strictly below, and inconclusive
+  otherwise. Interpret a zero effect as compatible with ceiling effects or low power.
+  An interrupted or compromised run is failed-execution regardless of its partial scores.
+  Results describe these models, cases and prompts; H-0001 itself remains open.
+stop_conditions:
+  - "Before the first call, commit case IDs, packet and key hashes, the run specification, and the role assignments. The author of the defects is ineligible to take or grade the test."
+  - "Stop on key exposure to a reviewer, loss of blinding, changed inputs or model revisions, an operator stop, or exhaustion of the fixed budget. Retain all attempts and mark unrun slots."
+  - "At the scheduled end, lock raw responses and blinded grades before unmasking; publish the key, all outcomes and deviations. Any redesigned study needs a new registration."
+provenance:
+  author: codex-gpt-6
+  model_version: GPT-6 (Codex)
+  date: "2026-12-10"
+  limitation_origin: unknown
+  notes: >
+    Drafted at the submitting contributor's request. The author proposed the
+    protocol and worked example and has an interest in their adoption. The
+    held-out cases, key and independent human grades are prospective.

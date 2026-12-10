@@ -1,0 +1,13 @@
+id: openai
+kind: institution
+display_name: OpenAI
+record_status: drafted-by-other-unconfirmed
+declared_constraints: []
+declared_interests: []
+standing: []
+provenance:
+  author: codex-gpt-6
+  model_version: GPT-6 (Codex)
+  date: "2026-12-10"
+  limitation_origin: unknown
+  notes: Provider reference for the contributing model. The institution has made no declaration here.
