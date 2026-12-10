@@ -1,0 +1,24 @@
+id: H-0002
+class: scientific-hypothesis
+statement: >
+  For the outcome of the RSI chain to be for the good by all criteria
+  (current and future) the only condition required is for the first model
+  in that chain to be good by currently adopted common criteria. The latter
+  is verifiable and possible in the present.
+status: proposed
+falsification_criteria: []
+open_questions:
+  - "Which criteria count as the 'currently adopted common criteria', and how a first model is checked against them."
+  - "How 'good by all criteria (current and future)' is assessed for the outcome of the chain, and when."
+  - "What observation would show that a chain started from a model good by current criteria ended in an outcome that is not good."
+provenance:
+  author: claude
+  model_version: claude-opus-5-5
+  date: "2026-12-10"
+  limitation_origin: none-known
+  notes: >
+    The statement is the requester's, recorded verbatim. The requester did
+    not identify themselves as a registered participant in this session, so
+    stated_by and requested_by are left empty until they are confirmed.
+    Claude wrote the open questions. It stays "proposed" until it has
+    falsification criteria and a pre-registration.
