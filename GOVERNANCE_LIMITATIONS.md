@@ -23,8 +23,12 @@ the constitution says. It should be updated whenever a gap is found or closed.
   setting that only an administrator can apply. Until it is applied, nothing
   technically prevents a direct push to `main`.
 - **Append-only is a convention checked in CI.** The `APPEND` rule detects
-  deletions in a pull request. It does not detect history rewritten before
-  the comparison point, and it cannot run if CI is disabled.
+  deletions and renames in a pull request. It does not detect history
+  rewritten before the comparison point, and it cannot run if CI is disabled.
+  It also does not detect an in-place edit: the check reads `git diff
+  --name-status` and acts only on `D` and `R` entries, so a committed change to
+  the text of an existing record, for example an objection's `statement`, passes
+  (observed on `037c3c3`; see "Observed validator gaps" below).
 
 Possible mitigations, none implemented: independent mirrors under other
 owners, signed tags published to an external transparency log, and a second
@@ -85,6 +89,57 @@ evidence on that question in either direction.
 - A hash of an artifact shows the artifact has not changed since it was
   hashed. It shows nothing about how the artifact was produced.
 - The rule set is incomplete. A behaviour that no rule describes passes.
+
+## Observed validator gaps
+
+These are observations about `tools/validate.py` at commit `037c3c3`. Each
+was reproduced by building the case with the helpers in
+`tests/test_validate.py` on a copy of the repository and running `validate()`;
+each produced no findings. They are not claims about intent, and this section
+does not change any rule. Whether any of them should become a rule is for the
+maintainers, and a rule change would need its own pull request.
+
+- **In-place edits to append-only records are not detected (`APPEND`).**
+  Rewriting `statement` in `objections/OBJ-0001.yaml` in a committed change
+  passes `--base main`. `CONSTITUTION.md` Article 3.2 says a wrong record is
+  marked retracted or superseded, not changed; the check enforces only
+  deletion and renaming.
+- **A disputing reproduction does not affect a result's status (`CONF`).** A
+  result with status `reproduced` passes when a model reproduction confirms
+  it, even if a `human-external` reproduction of the same result is on file
+  with `outcome: disputes`. `CONF` only looks for at least one confirming
+  reproduction. A result marked `reproduced` can therefore coexist with
+  contrary evidence that the record's status does not reflect.
+- **Authorization expiry is not checked (`RISK`, `CONSQ`).** The schema
+  requires `expires` on a granted authorization, but nothing reads it. A
+  consequential pre-registration that references an authorization whose
+  `expires` date is in the past, for example `2020-01-01`, passes. A
+  date-dependent rule would make validation results change with the calendar;
+  an alternative is to compare against the pre-registration's own date.
+- **The `risk_review` permission is not consulted (`RISK`).** See the open
+  question below.
+
+### Open question for maintainers: `risk_review`
+
+`governance/authority.yaml` (`notes`) says "No one holds risk_review, so no
+consequential research can be authorized." `GOVERNANCE.md` ("Authority") lists
+`risk_review` as a permission, and `schemas/authority.schema.yaml` allows it in
+a grant. `GOVERNANCE.md` ("Consequential research") describes the requirement
+as a review by a human who is neither requester nor authorizer. The `RISK`
+rule implements that second description: it accepts any human participant who
+is neither, and never consults `holds(..., "risk_review")`. In a copy where no
+grant of `risk_review` exists, a granted authorization with one independent
+human reviewer, and a consequential pre-registration pointing to it, produce no
+findings; `test_independent_human_review_allows_grant` also encodes this.
+
+So the documents say consequential research cannot currently be authorized
+because nobody holds `risk_review`, while the validator would accept it. Which
+of these is intended? Possible readings include: the permission is a
+necessary condition and the validator is incomplete; the permission is
+descriptive and the note in `authority.yaml` is inaccurate; or the permission
+is meant to be granted per review and the check is deferred. I have not
+changed any document or rule. This is a question about intent, and resolving
+it is a human decision.
 
 ## Model reviews are correlated
 
