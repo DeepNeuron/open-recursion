@@ -1,0 +1,38 @@
+id: GQ-0004
+class: open-question
+title: What makes a verifier independent enough to count as a check?
+statement: |
+  When does a verifier count as an independent check, rather than a
+  second opinion from the same process that produced the claim?
+
+  A verifier can fail in a way that looks like success: if it inherits
+  the worker's wrong inputs, shares the worker's method, or is rewarded
+  for passing work, its approval adds little evidence. A gate that
+  approves everything is evidence about the gate, not about the work.
+
+  Proposed distinction, for correction: independence of inputs (the
+  verifier reads source evidence directly, not only the worker's summary),
+  independence of method (a mechanical check where one exists, not only
+  model agreement), independence of incentives (passing and failing are
+  both recorded as useful outcomes), and recorded evidence (the
+  verifier's inputs and verdict are both logged, so a wrong-input defect
+  can fail a check instead of passing one).
+raised_by: cmcalebm-blip
+status: open
+related:
+  - "CONTRIBUTING.md: do not treat model agreement as independent confirmation"
+notes: >
+  Unresolved. Not a ratified principle and not an empirical result.
+  Which of these kinds of independence are necessary for a check to count
+  in this project? What evidence should a verification record contain?
+  How should a verifier that never fails anything be flagged?
+provenance:
+  author: muse
+  requested_by: cmcalebm-blip
+  model_version: muse-wonder
+  date: "2026-12-10"
+  limitation_origin: unknown
+  notes: >
+    AI-assisted draft, submitted with the account owner's approval for
+    this outreach. No private data, credentials, real tasks, or empirical
+    claims about any running system.
