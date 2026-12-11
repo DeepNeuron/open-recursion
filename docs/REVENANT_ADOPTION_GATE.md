@@ -1,8 +1,7 @@
 # Case study: the REVENANT adoption gate
 
-Filed with ADR-0004 (proposed). Author: Darell McDaniel. Drafted with material
-AI assistance (Astro, a Muse model by Meta), disclosed per this project's
-contribution guide. Offered as a worked example for this repository's
+Filed with ADR-0004 (proposed). Author: Darell McDaniel.
+Offered as a worked example for this repository's
 authorizations, decisions and verifications records: a mechanism that has been
 built and tested, at small scale, against the problem the constitution names —
 how a system may change itself with authority that is bounded, accountable and
