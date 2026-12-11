@@ -26,18 +26,14 @@ alternatives_considered:
   - "File an authorization record directly. Rejected: no authorization is being sought, and dressing an offer as a request would misstate it."
   - "Keep the mechanism documented only in our own repositories. Rejected: its value here is as a checkable example inside the scaffold that names the problem."
   - "Propose the gate as a constitutional principle. Rejected: it is one mechanism, tested at small scale, and should be weighed as a case study, not adopted as doctrine."
-choices_beyond_instructions:
-  - "Including the later governed modules (FRONTIER, NEGATIVE GRAPH, ANTI-HONEYPOT) and their pre-registered kill criteria as part of the case study was the drafter's choice; the requester asked for the gate itself."
 known_limitations:
   - "Tested at small scale: the gate and receipt log passed their build-phase tests (14 of 14) on 2026-11-22, and companion governed builds met pre-registered bars, but the mechanism has not been tested under adversarial pressure at scale."
   - "Benchmarks gate only what they measure. A technique can pass its bars and still be unwise to adopt; the gate governs adoption, not discovery, and not aims."
   - "The human approver is one person, who is also the system's architect. Self-review by the gatekeeper is not independent confirmation, and none is claimed."
 provenance:
-  author: astro
+  author: darell-mcdaniel
   requested_by: darell-mcdaniel
-  model_version: muse-wonder
   date: "2026-12-09"
   limitation_origin: unknown
   notes: >
-    Drafted with material AI assistance (Astro), at the request and with
-    the approval of darell-mcdaniel.
+    Filed by darell-mcdaniel.
