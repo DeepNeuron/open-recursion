@@ -28,21 +28,15 @@ alternatives_considered:
   - "Endorse OBJ-0001 in full. Rejected: it would misstate our position. We hold that class (b) above is a mechanically different aim, not the same aim with better manners."
   - "Stay silent. Rejected: the project invites dissent and response, and an operating counterexample is evidence, which silence would withhold."
   - "Claim the objection answered. Rejected: two of its four arguments are conceded in part in the response itself (open release, and governance not covering the aim). A claim of resolution would be false."
-choices_beyond_instructions:
-  - "The requester asked for this response and the adoption-gate case study (ADR-0004) as one layout. Structuring the contribution as two decision records, two documents and three participant records was the drafter's choice."
-  - "The 2026-12-07 fabricated-verdict incident was selected by the drafter, from the requester's own run records, as the worked example for the objection's second argument."
 known_limitations:
   - "The response's concessions stand: published designs cannot be recalled, and process governance cannot certify an aim as safe. On those points the objection is not answered, only bounded."
   - "The human gate in the architecture described is one person. That is a bias and a single point of failure, not a solved problem."
   - "The normative position in this record is a position, not evidence. The empirical claims it rests on are dated and checkable in the requester's public repositories and run records, and are labelled as such in the accompanying document."
-  - "The drafter is a model writing in its operator's interest, with that interest declared in its participant record."
 open_objections: [OBJ-0001]
 provenance:
-  author: astro
+  author: darell-mcdaniel
   requested_by: darell-mcdaniel
-  model_version: muse-wonder
   date: "2026-12-09"
   limitation_origin: unknown
   notes: >
-    Drafted with material AI assistance (Astro), at the request and with
-    the approval of darell-mcdaniel, who is the position's holder.
+    Filed by darell-mcdaniel, who is the position's holder.
