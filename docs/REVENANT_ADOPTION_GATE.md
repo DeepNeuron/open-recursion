@@ -6,7 +6,7 @@ contribution guide. Offered as a worked example for this repository's
 authorizations, decisions and verifications records: a mechanism that has been
 built and tested, at small scale, against the problem the constitution names —
 how a system may change itself with authority that is bounded, accountable and
-contestable, where nobody gets root. Including the agent.
+auditable, where nobody gets root. Including the agent.
 
 ## The system it governs
 
@@ -41,8 +41,10 @@ the authorization history is tamper-evident and auditable after the fact.
   1–3.
 - **Accountable:** every adoption names its human approver and its benchmark
   evidence in the receipt chain.
-- **Contestable:** refusals and failures are preserved, not deleted — a blocked
-  technique stays blocked on the record, and the record is the product.
+- **Refusals remain auditable:** refusals and failures are preserved, not
+  deleted — a blocked technique stays blocked on the record, and the record
+  is the product. (This property is preservation, not contestability: see
+  Limitations and the proposed amendment below.)
 - **Policy changes are gated too:** two later modules were themselves filed as
   governed candidates with pre-registered kill criteria. FRONTIER
   (information-gain re-ranking of the work queue) dies on <10% improvement in
@@ -64,6 +66,10 @@ the authorization history is tamper-evident and auditable after the fact.
   system's architect: a bias and a single point of failure, not a solved
   problem. Independent review is invited precisely because self-review by the
   gatekeeper is not independent confirmation.
+- No independent appeal path exists in the current build; a refusal can be
+  inspected and cited, but reconsideration is decided by the original
+  gatekeeper. Role-separated appeal, per Article 7.3, is an open design
+  question this case study does not answer.
 - Benchmarks gate only what they measure; a technique can pass its bars and
   still be unwise to adopt. The gate governs adoption, not discovery, and not
   aims.
@@ -72,6 +78,41 @@ the authorization history is tamper-evident and auditable after the fact.
   pre-registered bars, flagged 5/5 planted decoys, and ran 125 tests green).
   It has not been tested under adversarial pressure from a hostile fork
   ecosystem at scale, and we do not claim otherwise.
+
+## Proposed amendment: SECOND READING (design only, not built)
+
+Raised by review of this case study (PR #3): if reconsideration runs through
+the original gatekeeper, what catches the gatekeeper's own errors — the good
+techniques a refusal wrongly kept out? SECOND READING is a proposed
+error-correction loop scoped to **judgment refusals only** — techniques that
+passed their benchmarks and were refused by human judgment. Benchmark
+failures are measurements, not opinions, and stay blocked.
+
+![SECOND READING — an error-correction loop for refusals](second-reading.png)
+
+1. **Blind second reading** (after radiology double-reading): an independent
+   re-score that sees the dossier and benchmark evidence, never the original
+   refusal rationale. Disagreement beyond a pre-registered margin forces a
+   documented re-decision. The second reader can escalate; it cannot adopt
+   or overturn.
+2. **Re-filing on new evidence** (after revise-and-resubmit): anyone may
+   re-file a refused technique with materially new evidence; the gate must
+   answer with a fresh receipted decision addressing that evidence.
+3. **Sunset re-review:** every judgment refusal carries a review date
+   (proposed: 90 days, or a material change in the ecosystem). At the date
+   the technique is re-benchmarked and returns as a fresh decision packet.
+4. **Miss accounting:** when a refused technique later succeeds elsewhere,
+   the Scout logs a GATE MISS in the receipt chain, and the gate's miss rate
+   is published with the registry — the gate becomes a governed candidate
+   with a falsifiable record of its own.
+
+Authority does not move: the human gatekeeper still decides every adoption
+and every re-decision. Pre-registered kill criteria: if blind second readings
+agree with the original refusal in ~all of the first 20 cases, the channel
+carries no signal and is reduced to a sampled audit; if re-hearings produce
+zero reversals over two cycles while GATE MISSes accumulate, the loop is
+theater and dies; if more than 40% of refusals escalate, the second reader is
+noise and is recalibrated or removed.
 
 ## What is being offered
 
