@@ -318,9 +318,18 @@ def validate(root, base: str | None = None) -> list[Finding]:
         if pkind(verifier) == "human" and cls in ("same-provider", "cross-provider-model"):
             add("IND", rel, f"human verifier {verifier!r} cannot use model class {cls!r}")
 
-    # --- CONF -------------------------------------------------------------
+    # --- result artifacts and CONF ----------------------------------------
     for rid, data, rel in by_kind("result"):
         need_record(rel, data["prereg"], "prereg", "prereg")
+        artifacts = data["reproduction"]["artifacts"]
+        first_index_by_path = {}
+        for index, artifact in enumerate(artifacts):
+            path = artifact["path"]
+            first = first_index_by_path.setdefault(path, index)
+            if artifact["sha256"] != artifacts[first]["sha256"]:
+                add("ARTIFACT", rel, f"reproduction.artifacts[{index}] and [{first}] "
+                                     f"give different SHA-256 digests for {path!r}")
+
         status = data["status"]
         repro = [
             v for v in verifications_for.get(rid, [])
