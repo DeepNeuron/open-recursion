@@ -267,21 +267,28 @@ def test_model_reproduction_is_not_independent_confirmation(repo):
     assert "CONF" in codes(repo)
 
 
-def test_model_reproduction_supports_reproduced(repo):
+@pytest.mark.parametrize("evidence", [
+    {"log_sha256": SHA},
+    {"ci_run": "build-143"},
+    {"log_sha256": SHA, "ci_run": ""},
+])
+def test_model_reproduction_supports_reproduced(repo, evidence):
     add_cast(repo)
     add_result(repo, status="reproduced")
-    write(repo, "verifications/VER-0001.yaml",
-          verification("VER-0001", "other-model", "cross-provider-model", "reproduction"))
+    ver = verification("VER-0001", "other-model", "cross-provider-model", "reproduction")
+    ver["evidence"] = evidence
+    write(repo, "verifications/VER-0001.yaml", ver)
     assert validate(repo) == []
 
 
-def test_reproduction_needs_evidence(repo):
+@pytest.mark.parametrize("evidence", [{"notes": "trust me"}, {"ci_run": ""}, {"ci_run": " \t\n"}])
+def test_reproduction_needs_evidence(repo, evidence):
     add_cast(repo)
-    add_result(repo)
+    add_result(repo, status="reproduced")
     ver = verification("VER-0001", "outsider", "human-external", "reproduction")
-    ver["evidence"] = {"notes": "trust me"}
+    ver["evidence"] = evidence
     write(repo, "verifications/VER-0001.yaml", ver)
-    assert "SCHEMA" in codes(repo)
+    assert {"SCHEMA", "CONF"} <= codes(repo)
 
 
 # --- objections -------------------------------------------------------------
