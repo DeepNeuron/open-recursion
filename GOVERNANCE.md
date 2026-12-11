@@ -70,6 +70,7 @@ how independent they were.
 
 - There is no aggregate score, and the schema rejects one.
 - An entry with `n: 0` has no estimate.
+- A measured estimate, its uncertainty bounds and its interval level must be finite numbers.
 - A participant's own view of its reliability goes in `self_report`. It is
   testimony and is never copied into `standing`.
 - Standing is intended to inform who is asked to do what. It grants nothing.
