@@ -263,7 +263,10 @@ def validate(root, base: str | None = None) -> list[Finding]:
     for rid, data, rel in by_kind("hypothesis"):
         need_participant("REF", rel, data.get("stated_by"), "stated_by")
         for pre in data.get("prereg", []):
-            need_record(rel, pre, "prereg", "prereg")
+            registration = need_record(rel, pre, "prereg", "prereg")
+            if registration is not None and registration["hypothesis"] != rid:
+                add("REF", rel, f"prereg {pre!r} names hypothesis {registration['hypothesis']!r}, "
+                                f"expected {rid!r}")
 
     for rid, data, rel in by_kind("prereg"):
         need_record(rel, data["hypothesis"], "hypothesis", "hypothesis")

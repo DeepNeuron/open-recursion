@@ -327,7 +327,23 @@ def test_resolved_objection_needs_resolution(repo):
     assert "SCHEMA" in codes(repo)
 
 
-# --- consequential research -------------------------------------------------
+# --- pre-registration and consequential research ----------------------------
+
+def test_listed_prereg_must_name_the_hypothesis(repo):
+    add_result(repo)  # PRE-0001 names H-0001.
+    other = "hypotheses/H-0099.yaml"
+    hypothesis = load_yaml(repo / "hypotheses/H-0001.yaml")
+    hypothesis.update(id="H-0099", status="preregistered", prereg=["PRE-0001"],
+                      falsification_criteria=["The measured difference is zero."])
+    write(repo, other, hypothesis)
+
+    findings = validate(repo)
+    assert [(f.code, f.path) for f in findings] == [("REF", other)]
+    assert "PRE-0001" in findings[0].message and "H-0001" in findings[0].message
+
+    edit(repo, "prereg/PRE-0001.yaml", lambda d: d.update(hypothesis="H-0099"))
+    assert validate(repo) == []
+
 
 def test_consequential_prereg_needs_authorization(repo):
     add_result(repo, risk_class="consequential")
