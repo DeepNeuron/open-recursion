@@ -6,14 +6,18 @@ context: >
   The repository's authorizations, decisions and verifications records
   define the shapes of accountable action but, in the foundational phase,
   contain no worked mechanism: no instance of a system changing itself
-  under bounded, accountable and contestable authority. REVENANT, a
+  under bounded, accountable and auditable authority. REVENANT, a
   governed learning layer over the ARTEX autonomous pentest agent, has run
   such a mechanism since 2026-11-22: a candidate-technique registry (96
   techniques, all still candidates), clean-room reimplementation, and an
   adoption gate that refuses unless a per-technique flag is on (default
   off), a pre-registered benchmark has passed, and a named human approval
   is recorded, with every gate decision written to a hash-chained receipt
-  log. The full case study is in docs/REVENANT_ADOPTION_GATE.md.
+  log. What the gate demonstrates today is auditability, not
+  contestability: a refusal can be inspected and cited, but
+  reconsideration is decided by the original gatekeeper, and no
+  independent appeal path exists in the current build. The full
+  case study is in docs/REVENANT_ADOPTION_GATE.md.
 decision: >
   Offer the gate's design contract and hash-chained receipt format as a
   documented case study the project may adapt into its authorization and
