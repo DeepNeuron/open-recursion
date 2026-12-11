@@ -277,6 +277,19 @@ def test_non_author_cannot_claim_self_independence(repo):
     assert "IND" in codes(repo)
 
 
+def test_missing_providers_give_no_provider_class_finding(repo):
+    write(repo, "participants/model-one.yaml", participant("model-one", "model"))
+    write(repo, "participants/model-two.yaml", participant("model-two", "model"))
+    add_result(repo)
+    edit(repo, "results/RES-0001.yaml", lambda d: d.update(provenance=prov("model-one")))
+    write(repo, "verifications/VER-0001.yaml", verification("VER-0001", "model-two", "cross-provider-model"))
+    findings = validate(repo)
+    assert sorted((f.code, f.path, f.message) for f in findings) == [
+        ("REF", "participants/model-one.yaml", "a model must name its provider"),
+        ("REF", "participants/model-two.yaml", "a model must name its provider"),
+    ]
+
+
 def test_provider_matching_independence_classes_pass(repo):
     add_cast(repo)
     add_same_provider_model(repo)

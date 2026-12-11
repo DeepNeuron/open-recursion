@@ -321,8 +321,13 @@ def validate(root, base: str | None = None) -> list[Finding]:
         if author is not None and verifier != author:
             if cls == "self":
                 add("IND", rel, f"verifier {verifier!r} is not the author of {data['target']}, so cannot use class 'self'")
-            if pkind(verifier) == "model" and pkind(author) == "model":
-                same = participants[verifier].get("provider") == participants[author].get("provider")
+            v_provider = participants.get(verifier, {}).get("provider")
+            a_provider = participants.get(author, {}).get("provider")
+            if (pkind(verifier) == "model" and pkind(author) == "model"
+                    and pkind(v_provider) == "institution" and pkind(a_provider) == "institution"):
+                # Compare only when both providers resolve to institution
+                # records; otherwise REF already reports what to repair.
+                same = v_provider == a_provider
                 if same and cls == "cross-provider-model":
                     add("IND", rel, f"{verifier!r} and {author!r} share a provider; the class is 'same-provider'")
                 if not same and cls == "same-provider":
