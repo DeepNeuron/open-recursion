@@ -90,7 +90,9 @@ def load_schemas(root: Path) -> dict:
         schema = load_yaml(path)
         schema["$defs"] = {**common, **schema.get("$defs", {})}
         Draft202012Validator.check_schema(schema)
-        schemas[name] = Draft202012Validator(schema)
+        schemas[name] = Draft202012Validator(
+            schema, format_checker=Draft202012Validator.FORMAT_CHECKER
+        )
     return schemas
 
 

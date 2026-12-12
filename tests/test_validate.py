@@ -115,6 +115,22 @@ def test_valid_extended_fixture_passes(repo):
 
 # --- schema -----------------------------------------------------------------
 
+def test_impossible_calendar_dates_are_reported(repo):
+    question = "questions/GQ-0001.yaml"
+    authority = "governance/authority.yaml"
+    edit(repo, question, lambda d: d["provenance"].update(date="2025-02-29"))
+    edit(repo, authority, lambda d: d["grants"][0].update(date="2026-04-31"))
+
+    findings = [(f.path, f.message) for f in validate(repo) if f.code == "SCHEMA"]
+    assert any(path == question and "provenance/date" in message for path, message in findings)
+    assert any(path == authority and "grants/0/date" in message for path, message in findings)
+
+
+def test_leap_day_is_a_valid_provenance_date(repo):
+    edit(repo, "questions/GQ-0001.yaml", lambda d: d["provenance"].update(date="2024-02-29"))
+    assert validate(repo) == []
+
+
 def test_scalar_trust_score_is_rejected(repo):
     edit(repo, "participants/claude.yaml", lambda d: d.update(trust_score=0.9))
     assert "SCHEMA" in codes(repo)
