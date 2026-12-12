@@ -265,6 +265,53 @@ def test_model_cannot_claim_human_independence(repo):
     assert "IND" in codes(repo)
 
 
+def add_same_provider_model(root):
+    write(root, "participants/claude-two.yaml", participant("claude-two", "model", "anthropic"))
+
+
+def test_same_provider_model_cannot_claim_cross_provider(repo):
+    add_same_provider_model(repo)
+    add_result(repo)
+    write(repo, "verifications/VER-0001.yaml", verification("VER-0001", "claude-two", "cross-provider-model"))
+    assert "IND" in codes(repo)
+
+
+def test_different_provider_model_cannot_claim_same_provider(repo):
+    add_cast(repo)
+    add_result(repo)
+    write(repo, "verifications/VER-0001.yaml", verification("VER-0001", "other-model", "same-provider"))
+    assert "IND" in codes(repo)
+
+
+def test_non_author_cannot_claim_self_independence(repo):
+    add_cast(repo)
+    add_result(repo)
+    write(repo, "verifications/VER-0001.yaml", verification("VER-0001", "outsider", "self"))
+    assert "IND" in codes(repo)
+
+
+def test_missing_providers_give_no_provider_class_finding(repo):
+    write(repo, "participants/model-one.yaml", participant("model-one", "model"))
+    write(repo, "participants/model-two.yaml", participant("model-two", "model"))
+    add_result(repo)
+    edit(repo, "results/RES-0001.yaml", lambda d: d.update(provenance=prov("model-one")))
+    write(repo, "verifications/VER-0001.yaml", verification("VER-0001", "model-two", "cross-provider-model"))
+    findings = validate(repo)
+    assert sorted((f.code, f.path, f.message) for f in findings) == [
+        ("REF", "participants/model-one.yaml", "a model must name its provider"),
+        ("REF", "participants/model-two.yaml", "a model must name its provider"),
+    ]
+
+
+def test_provider_matching_independence_classes_pass(repo):
+    add_cast(repo)
+    add_same_provider_model(repo)
+    add_result(repo)
+    write(repo, "verifications/VER-0001.yaml", verification("VER-0001", "claude-two", "same-provider"))
+    write(repo, "verifications/VER-0002.yaml", verification("VER-0002", "other-model", "cross-provider-model"))
+    assert validate(repo) == []
+
+
 def test_cross_provider_reviews_do_not_confirm(repo):
     add_cast(repo)
     add_result(repo, status="reproduced")

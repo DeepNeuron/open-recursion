@@ -321,6 +321,21 @@ def validate(root, base: str | None = None) -> list[Finding]:
             add("IND", rel, f"model verifier {verifier!r} cannot claim independence class {cls!r}")
         if pkind(verifier) == "human" and cls in ("same-provider", "cross-provider-model"):
             add("IND", rel, f"human verifier {verifier!r} cannot use model class {cls!r}")
+        author = target[1].get("provenance", {}).get("author") if target is not None else None
+        if author is not None and verifier != author:
+            if cls == "self":
+                add("IND", rel, f"verifier {verifier!r} is not the author of {data['target']}, so cannot use class 'self'")
+            v_provider = participants.get(verifier, {}).get("provider")
+            a_provider = participants.get(author, {}).get("provider")
+            if (pkind(verifier) == "model" and pkind(author) == "model"
+                    and pkind(v_provider) == "institution" and pkind(a_provider) == "institution"):
+                # Compare only when both providers resolve to institution
+                # records; otherwise REF already reports what to repair.
+                same = v_provider == a_provider
+                if same and cls == "cross-provider-model":
+                    add("IND", rel, f"{verifier!r} and {author!r} share a provider; the class is 'same-provider'")
+                if not same and cls == "same-provider":
+                    add("IND", rel, f"{verifier!r} and {author!r} have different providers; the class is 'cross-provider-model'")
 
     # --- CONF -------------------------------------------------------------
     for rid, data, rel in by_kind("result"):
