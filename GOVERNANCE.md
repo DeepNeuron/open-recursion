@@ -160,6 +160,7 @@ that plants a violation and checks that it is caught.
 | `VERIFY` | verifier is not the author of the target |
 | `IND` | a model verifier does not claim a human or external class; a verifier who is not the author does not claim `self`; two models' `same-provider` / `cross-provider-model` class matches their declared providers |
 | `CONF` | result status is supported by the verifications on file |
+| `ARTIFACT` | entries with the same path in one result's reproduction manifest agree on the SHA-256 digest |
 | `OBJ` | objection resolver is permitted and is not an interested party |
 | `CONSQ` | consequential pre-registration has a granted authorization |
 | `RISK` | granted authorization has an independent human risk review |

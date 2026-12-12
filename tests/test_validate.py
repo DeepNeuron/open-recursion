@@ -150,6 +150,32 @@ def test_negative_result_needs_the_same_fields(repo):
     assert "SCHEMA" in codes(repo)
 
 
+def test_result_reports_conflicting_digests_for_one_artifact_path(repo):
+    add_result(repo)
+    rel = "results/RES-0001.yaml"
+    edit(repo, rel, lambda d: d["reproduction"]["artifacts"].append(
+        {"path": "out.csv", "sha256": "b" * 64}))
+    findings = validate(repo)
+    assert [(f.code, f.path) for f in findings] == [("ARTIFACT", rel)]
+    assert "out.csv" in findings[0].message
+    assert "[0]" in findings[0].message and "[1]" in findings[0].message
+
+
+def test_artifact_digests_are_scoped_to_path_and_result(repo):
+    add_result(repo)
+    rel = "results/RES-0001.yaml"
+    second = load_yaml(repo / rel)
+    second["id"] = "RES-0002"
+    second["reproduction"]["artifacts"][0]["sha256"] = "b" * 64
+    write(repo, "results/RES-0002.yaml", second)
+    edit(repo, rel, lambda d: d["reproduction"]["artifacts"].extend([
+        {"path": "out.csv", "sha256": SHA},
+        {"path": "copy.csv", "sha256": SHA},
+        {"path": "other/out.csv", "sha256": "c" * 64},
+    ]))
+    assert validate(repo) == []
+
+
 def test_proposing_is_not_a_grantable_permission(repo):
     edit(repo, "governance/authority.yaml", lambda d: d["grants"].append(
         {"participant": "claude", "permission": "propose", "basis": "delegation",
