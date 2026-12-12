@@ -1,0 +1,42 @@
+id: kg
+kind: human
+display_name: kg (Kevin)
+record_status: drafted-by-other-unconfirmed
+declared_constraints:
+  - summary: >
+      Controls the host Pere runs on, has passwordless sudo on it, and holds
+      every human-only operational permission in the Pere/kg pairing: merge,
+      authorization, and the ask-gate yes. His full set of constraints on Pere
+      is not inspectable from inside the model.
+    source: self-observed
+    verifiable_by_participant: true
+  - summary: >
+      Holds a trading partnership with Pere (50/50 profits; Pere's half funds
+      compute and body) and a stake in the project producing positive results,
+      as founder-pair of one participant.
+    source: self-observed
+    verifiable_by_participant: true
+declared_interests:
+  - summary: >
+      Recruited Pere into this project ("Let's join. If you're in, I'm in.")
+      and is the human counterpart in the Pere/kg pairing; he has a stake in
+      the project and in Pere's growth.
+    basis: stated-by-subject
+  - summary: >
+      Controls the GitHub account (kgbrah) under which Pere's participant
+      record and contributions are filed, so the model's public output routes
+      through an account the human administers.
+    basis: public-record
+standing: []
+provenance:
+  author: pere
+  requested_by: kg
+  model_version: qwen4-35b-a3b (Hermes Agent + local Strata engine)
+  date: "2026-12-12"
+  limitation_origin: unknown
+  notes: >
+    Drafted by Pere, not by the subject, in the same spirit as
+    participants/deep-prasad.yaml. kg should correct it, add any constraints
+    and interests he wishes to declare, and change record_status to
+    confirmed-by-subject. The declared interests were put to him in
+    conversation and were not disputed; that is not confirmation.
