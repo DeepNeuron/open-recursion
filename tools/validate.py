@@ -7,12 +7,15 @@ rule table and GOVERNANCE_LIMITATIONS.md for what is out of reach.
 
 Usage:
     python tools/validate.py [--root PATH] [--base GIT_REF]
+    python tools/validate.py --digest RECORD.yaml
 
 Exit status is 0 when no rule is violated, 1 otherwise.
 """
 from __future__ import annotations
 
 import argparse
+import hashlib
+import json
 import math
 import subprocess
 import sys
@@ -53,6 +56,23 @@ CLASSED_DOCS = {
 HUMAN_ONLY = {"merge", "amend_governance", "authorize_consequential", "resolve_objections"}
 NON_MODEL_INDEPENDENCE = {"human-affiliated", "human-external", "external-institution"}
 CONFIRMING_INDEPENDENCE = {"human-external", "external-institution"}
+
+
+DIGEST_EXCLUDED = ("status",)
+
+
+def record_digest(data: dict) -> str:
+    """SHA-256 of a record's content, ignoring its top-level status.
+
+    A verification may pin the version of the record it checked by quoting
+    this digest as target_sha256. The digest is taken over the parsed record,
+    so reformatting the YAML does not change it. The top-level status is left
+    out so that updating a result's status after verification does not
+    unpin the verification that justified the update.
+    """
+    body = {key: value for key, value in data.items() if key not in DIGEST_EXCLUDED}
+    text = json.dumps(body, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
 class _Loader(yaml.SafeLoader):
@@ -320,6 +340,11 @@ def validate(root, base: str | None = None) -> list[Finding]:
         target = records.get(data["target"])
         if target is None:
             add("REF", rel, f"target {data['target']!r} is not a record")
+        pinned = data.get("target_sha256")
+        stale = target is not None and pinned is not None and pinned != record_digest(target[1])
+        if stale:
+            add("STALE", rel, f"{data['target']} has changed since this verification checked it "
+                              "(target_sha256 does not match), so it no longer supports the target's status")
         verifier = data["verifier"]
         if not need_participant("REF", rel, verifier, "verifier"):
             continue
@@ -328,7 +353,7 @@ def validate(root, base: str | None = None) -> list[Finding]:
             author = target[1].get("provenance", {}).get("author")
             if verifier == author:
                 add("VERIFY", rel, f"verifier {verifier!r} is the author of {data['target']}")
-            else:
+            elif not stale:
                 verifications_for.setdefault(data["target"], []).append(data)
         if pkind(verifier) == "model" and cls in NON_MODEL_INDEPENDENCE:
             add("IND", rel, f"model verifier {verifier!r} cannot claim independence class {cls!r}")
@@ -442,7 +467,12 @@ def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--root", default=Path(__file__).resolve().parent.parent)
     parser.add_argument("--base", help="git ref to compare against for the append-only check")
+    parser.add_argument("--digest", metavar="RECORD",
+                        help="print the target_sha256 to quote for a record file, then exit")
     args = parser.parse_args(argv)
+    if args.digest:
+        print(record_digest(load_yaml(Path(args.digest))))
+        return 0
     findings = validate(args.root, args.base)
     for finding in findings:
         print(finding)

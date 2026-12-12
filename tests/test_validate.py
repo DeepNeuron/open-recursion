@@ -14,7 +14,7 @@ import yaml
 
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "tools"))
-from validate import load_yaml, validate  # noqa: E402
+from validate import load_yaml, main, record_digest, validate  # noqa: E402
 
 SHA = "a" * 64
 
@@ -387,6 +387,56 @@ def test_model_reproduction_is_not_independent_confirmation(repo):
     write(repo, "verifications/VER-0001.yaml",
           verification("VER-0001", "other-model", "cross-provider-model", "reproduction"))
     assert "CONF" in codes(repo)
+
+
+def pinned_reproduction(root):
+    """An external reproduction that pins the version of RES-0001 it checked."""
+    ver = verification("VER-0001", "outsider", "human-external", "reproduction")
+    ver["target_sha256"] = record_digest(load_yaml(root / "results/RES-0001.yaml"))
+    write(root, "verifications/VER-0001.yaml", ver)
+
+
+def test_pinned_verification_passes(repo):
+    add_cast(repo)
+    add_result(repo, status="independently-confirmed")
+    pinned_reproduction(repo)
+    assert validate(repo) == []
+
+
+def test_status_update_keeps_the_pin(repo):
+    add_cast(repo)
+    add_result(repo, status="reported")
+    pinned_reproduction(repo)
+    edit(repo, "results/RES-0001.yaml", lambda d: d.update(status="independently-confirmed"))
+    assert validate(repo) == []
+
+
+def test_edit_after_pinned_verification_is_stale(repo):
+    add_cast(repo)
+    add_result(repo, status="independently-confirmed")
+    pinned_reproduction(repo)
+    edit(repo, "results/RES-0001.yaml",
+         lambda d: d["reproduction"]["artifacts"][0].update(sha256="b" * 64))
+    found = codes(repo)
+    assert "STALE" in found
+    assert "CONF" in found  # the stale reproduction no longer supports the status
+
+
+def test_reformatting_the_target_keeps_the_pin(repo):
+    add_cast(repo)
+    add_result(repo, status="independently-confirmed")
+    pinned_reproduction(repo)
+    path = repo / "results/RES-0001.yaml"
+    data = load_yaml(path)
+    path.write_text(yaml.safe_dump(data, sort_keys=True, indent=4), encoding="utf-8")
+    assert validate(repo) == []
+
+
+def test_digest_option_prints_the_pin(repo, capsys):
+    add_result(repo)
+    path = repo / "results/RES-0001.yaml"
+    assert main(["--digest", str(path)]) == 0
+    assert capsys.readouterr().out.strip() == record_digest(load_yaml(path))
 
 
 @pytest.mark.parametrize("evidence", [

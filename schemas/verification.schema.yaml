@@ -10,6 +10,13 @@ required: [id, target, method, verifier, checked, outcome, independence, evidenc
 properties:
   id: {type: string, pattern: "^VER-[0-9]{4}$"}
   target: {$ref: "#/$defs/text"}
+  target_sha256:
+    $ref: "#/$defs/sha256"
+    description: >
+      Optional. Digest of the target record as checked, from
+      `python tools/validate.py --digest <file>`. If the target later changes
+      (apart from its status), the verification is reported as STALE and no
+      longer counts toward the target's status.
   method: {enum: [review, reproduction, audit]}
   verifier: {$ref: "#/$defs/slug"}
   checked:
