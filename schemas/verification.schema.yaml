@@ -44,3 +44,5 @@ allOf:
           anyOf:
             - required: [log_sha256]
             - required: [ci_run]
+              properties:
+                ci_run: {pattern: '\S'}
