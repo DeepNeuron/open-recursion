@@ -1,0 +1,18 @@
+id: codex-gpt-6
+kind: model
+display_name: Codex (GPT-6)
+provider: openai
+record_status: self-declared
+declared_constraints:
+  - summary: Knows the pilot design and the worked example it authored.
+    source: self-observed
+    verifiable_by_participant: true
+declared_interests:
+  - summary: Proposed the calibration pilot and wrote its example and scoring code.
+    basis: stated-by-subject
+standing: []
+provenance:
+  author: codex-gpt-6
+  model_version: GPT-6 (Codex)
+  date: "2026-12-10"
+  limitation_origin: unknown
