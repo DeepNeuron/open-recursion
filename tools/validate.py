@@ -13,6 +13,7 @@ Exit status is 0 when no rule is violated, 1 otherwise.
 from __future__ import annotations
 
 import argparse
+import math
 import subprocess
 import sys
 from dataclasses import dataclass
@@ -241,6 +242,13 @@ def validate(root, base: str | None = None) -> list[Finding]:
                 if not entry["evaluators"]:
                     add("STAND", rel, f"{where}: n > 0 requires at least one evaluator")
             unc = entry["uncertainty"]
+            measurements = {"estimate": entry["estimate"]}
+            if unc is not None:
+                for key in ("low", "high", "level"):
+                    measurements[f"uncertainty.{key}"] = unc[key]
+            for field, value in measurements.items():
+                if isinstance(value, float) and not math.isfinite(value):
+                    add("STAND", rel, f"{where}: {field} must be finite")
             if unc and unc["low"] > unc["high"]:
                 add("STAND", rel, f"{where}: uncertainty.low exceeds uncertainty.high")
             for ev in entry["evaluators"]:

@@ -260,6 +260,26 @@ def test_measured_standing_passes(repo):
     assert validate(repo) == []
 
 
+@pytest.mark.parametrize(("field", "value"), [
+    ("estimate", float("nan")),
+    ("uncertainty.low", float("-inf")),
+    ("uncertainty.high", float("inf")),
+    ("uncertainty.level", float("nan")),
+])
+def test_nonfinite_standing_measurement_is_reported(repo, field, value):
+    entry = standing_entry()
+    if field == "estimate":
+        entry["estimate"] = value
+    else:
+        entry["uncertainty"][field.split(".")[1]] = value
+    path = "participants/claude.yaml"
+    edit(repo, path, lambda d: d["standing"].append(entry))
+
+    findings = validate(repo)
+    assert [(f.code, f.path) for f in findings] == [("STAND", path)]
+    assert field in findings[0].message
+
+
 def test_standing_without_samples_has_no_estimate(repo):
     edit(repo, "participants/claude.yaml", lambda d: d["standing"].append(
         standing_entry(n=0, provenance=[], evaluators=[])))
