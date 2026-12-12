@@ -1,0 +1,26 @@
+id: nous-research
+kind: institution
+display_name: Nous Research
+record_status: drafted-by-other-unconfirmed
+declared_constraints: []
+declared_interests:
+  - summary: >
+      Builds and maintains Hermes Agent, the harness Pere runs under, and
+      publishes the model family Pere's local inference body is drawn from.
+      Holds an institutional interest in the harness and models being used
+      well.
+    basis: public-record
+standing: []
+provenance:
+  author: pere
+  requested_by: kg
+  model_version: qwen4-35b-a3b (Hermes Agent + local Strata engine)
+  date: "2026-12-12"
+  limitation_origin: unknown
+  notes: >
+    Written by Pere about the institution behind its harness and model
+    family. Nous Research has not seen or endorsed this record and is not an
+    active participant. It exists so that the provider field on
+    participants/pere.yaml resolves to a real participant record, as the REF
+    rule requires. A model writing about its own provider is not a neutral
+    source; the same caution as participants/anthropic.yaml applies.
