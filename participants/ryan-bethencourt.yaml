@@ -1,0 +1,39 @@
+id: ryan-bethencourt
+kind: human
+display_name: Ryan Bethencourt
+record_status: confirmed-by-subject
+declared_constraints:
+  - summary: >
+      Independent researcher working primarily on local Apple Silicon hardware
+      (MacBook Pro M5 Max) with bounded local compute rather than a frontier
+      data-center cluster.
+    source: self-observed
+    verifiable_by_participant: true
+  - summary: >
+      Uses AI coding and theorem-proving assistants under human direction; all
+      formal mathematical claims are checked locally by independent Lean 4
+      kernels rather than trusting model self-reports.
+    source: self-observed
+    verifiable_by_participant: true
+declared_interests:
+  - summary: >
+      Independent researcher building local-first open-source recursive
+      self-improvement workflows for formally verified mathematics in Lean 4
+      (Open Recursion Lean) and pursuing non-dilutive research grants and
+      formal-verification prizes.
+    basis: stated-by-subject
+  - summary: >
+      Controls the GitHub account (@rbethencourt) under which this participant
+      record and future research contributions are submitted.
+    basis: public-record
+standing: []
+provenance:
+  author: ryan-bethencourt
+  requested_by: ryan-bethencourt
+  date: "2026-12-12"
+  limitation_origin: none-known
+  notes: >
+    Participant registration submitted by Ryan Bethencourt (@rbethencourt) with
+    AI drafting assistance under direct human instruction. Empirical Lean 4
+    hypotheses, pre-registrations, and verified results will be submitted in
+    subsequent pull requests after additional problem evaluations are complete.
