@@ -130,6 +130,19 @@ def test_standing_is_not_a_basis_for_authority(repo):
     assert "SCHEMA" in codes(repo)
 
 
+def test_malformed_authority_yaml_reports_other_findings(repo):
+    (repo / "governance/authority.yaml").write_text("notes: 'unfinished\n", encoding="utf-8")
+    edit(repo, "constraints/CD-0001.yaml", lambda d: d.update(participant="nobody"))
+
+    result = subprocess.run(
+        [sys.executable, str(REPO / "tools/validate.py"), "--root", str(repo)],
+        capture_output=True, text=True,
+    )
+    assert result.returncode == 1
+    assert "[SCHEMA] governance/authority.yaml: not valid YAML" in result.stdout
+    assert "[REF] constraints/CD-0001.yaml:" in result.stdout
+
+
 def test_negative_result_needs_the_same_fields(repo):
     add_result(repo, outcome="refutes")
     assert validate(repo) == []

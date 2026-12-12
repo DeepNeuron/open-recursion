@@ -152,13 +152,17 @@ def validate(root, base: str | None = None) -> list[Finding]:
     auth_path = root / "governance" / "authority.yaml"
     auth_rel = "governance/authority.yaml"
     if auth_path.is_file():
-        data = load_yaml(auth_path)
-        errors = list(schemas["authority"].iter_errors(data if isinstance(data, dict) else {}))
-        for err in errors:
-            where = "/".join(str(p) for p in err.absolute_path) or "(root)"
-            add("SCHEMA", auth_rel, f"{where}: {err.message}")
-        if not errors:
-            authority = data
+        try:
+            data = load_yaml(auth_path)
+        except yaml.YAMLError as exc:
+            add("SCHEMA", auth_rel, f"not valid YAML: {exc}")
+        else:
+            errors = list(schemas["authority"].iter_errors(data if isinstance(data, dict) else {}))
+            for err in errors:
+                where = "/".join(str(p) for p in err.absolute_path) or "(root)"
+                add("SCHEMA", auth_rel, f"{where}: {err.message}")
+            if not errors:
+                authority = data
     else:
         add("SCHEMA", auth_rel, "missing")
 
