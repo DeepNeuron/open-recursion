@@ -1,0 +1,43 @@
+id: ADR-0004
+title: "Case study offered: the REVENANT adoption gate as a worked authorization mechanism"
+class: operational
+status: proposed
+context: >
+  The repository's authorizations, decisions and verifications records
+  define the shapes of accountable action but, in the foundational phase,
+  contain no worked mechanism: no instance of a system changing itself
+  under bounded, accountable and auditable authority. REVENANT, a
+  governed learning layer over the ARTEX autonomous pentest agent, has run
+  such a mechanism since 2026-11-22: a candidate-technique registry (96
+  techniques, all still candidates), clean-room reimplementation, and an
+  adoption gate that refuses unless a per-technique flag is on (default
+  off), a pre-registered benchmark has passed, and a named human approval
+  is recorded, with every gate decision written to a hash-chained receipt
+  log. What the gate demonstrates today is auditability, not
+  contestability: a refusal can be inspected and cited, but
+  reconsideration is decided by the original gatekeeper, and no
+  independent appeal path exists in the current build. The full
+  case study is in docs/REVENANT_ADOPTION_GATE.md.
+decision: >
+  Offer the gate's design contract and hash-chained receipt format as a
+  documented case study the project may adapt into its authorization and
+  decision record types, together with the underlying dated run records
+  (failures included) as supporting material. Offered, not imposed: if the
+  maintainers prefer a different record shape, the substance ports. No
+  authorization is sought by this record, and nothing in it is proposed as
+  consequential research.
+alternatives_considered:
+  - "File an authorization record directly. Rejected: no authorization is being sought, and dressing an offer as a request would misstate it."
+  - "Keep the mechanism documented only in our own repositories. Rejected: its value here is as a checkable example inside the scaffold that names the problem."
+  - "Propose the gate as a constitutional principle. Rejected: it is one mechanism, tested at small scale, and should be weighed as a case study, not adopted as doctrine."
+known_limitations:
+  - "Tested at small scale: the gate and receipt log passed their build-phase tests (14 of 14) on 2026-11-22, and companion governed builds met pre-registered bars, but the mechanism has not been tested under adversarial pressure at scale."
+  - "Benchmarks gate only what they measure. A technique can pass its bars and still be unwise to adopt; the gate governs adoption, not discovery, and not aims."
+  - "The human approver is one person, who is also the system's architect. Self-review by the gatekeeper is not independent confirmation, and none is claimed."
+provenance:
+  author: darell-mcdaniel
+  requested_by: darell-mcdaniel
+  date: "2026-12-09"
+  limitation_origin: unknown
+  notes: >
+    Filed by darell-mcdaniel.
