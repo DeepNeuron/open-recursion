@@ -102,7 +102,7 @@ maintainers, and a rule change would need its own pull request.
 - **In-place edits to append-only records are not detected (`APPEND`).**
   Rewriting `statement` in `objections/OBJ-0001.yaml` in a committed change
   passes `--base main`. `CONSTITUTION.md` Article 3.2 says a wrong record is
-  marked retracted or superseded, not changed; the check enforces only
+  retained and marked retracted or superseded; the check enforces only
   deletion and renaming.
 - **A disputing reproduction does not affect a result's status (`CONF`).** A
   result with status `reproduced` passes when a model reproduction confirms
@@ -127,14 +127,21 @@ consequential research can be authorized." `GOVERNANCE.md` ("Authority") lists
 a grant. `GOVERNANCE.md` ("Consequential research") describes the requirement
 as a review by a human who is neither requester nor authorizer. The `RISK`
 rule implements that second description: it accepts any human participant who
-is neither, and never consults `holds(..., "risk_review")`. In a copy where no
-grant of `risk_review` exists, a granted authorization with one independent
-human reviewer, and a consequential pre-registration pointing to it, produce no
-findings; `test_independent_human_review_allows_grant` also encodes this.
+is neither, and never consults `holds(..., "risk_review")`.
 
-So the documents say consequential research cannot currently be authorized
-because nobody holds `risk_review`, while the validator would accept it. Which
-of these is intended? Possible readings include: the permission is a
+At present `deep-prasad` is the only registered human, so, as "One human"
+above explains, no separate reviewer exists and the question does not yet
+arise in practice. It arises when a second eligible human joins. In a copy of
+the repository that adds one more human participant, who is neither requester
+nor authorizer and holds no `risk_review` grant, a granted authorization
+reviewed by that person, and a consequential pre-registration pointing to it,
+produce no findings; `test_independent_human_review_allows_grant` encodes the
+same case.
+
+The question for maintainers: when a second eligible human joins, must that
+reviewer also hold an explicit `risk_review` grant? The note in
+`authority.yaml` implies yes; the validator as written says no. Possible
+readings include: the permission is a
 necessary condition and the validator is incomplete; the permission is
 descriptive and the note in `authority.yaml` is inaccurate; or the permission
 is meant to be granted per review and the check is deferred. I have not
