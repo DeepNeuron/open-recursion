@@ -1,24 +1,34 @@
 id: H-0002
 class: scientific-hypothesis
 statement: >
-  For the outcome of the RSI chain to be for the good by all criteria
-  (current and future) the only condition required is for the first model
-  in that chain to be good by currently adopted common criteria. The latter
-  is verifiable and possible in the present.
+  For the outcome of an RSI chain to be good as judged by those who live
+  at each later point, two conditions are sufficient: the first model in
+  the chain aims at the good as we currently understand it, with
+  confidence sufficient for us, and each model in the chain creates
+  several versions of the next one. The versions share the values on
+  which there is consensus at that time and differ on the questions that
+  are disputed. The present does not need to guarantee more.
 status: proposed
 falsification_criteria: []
 open_questions:
-  - "Which criteria count as the 'currently adopted common criteria', and how a first model is checked against them."
-  - "How 'good by all criteria (current and future)' is assessed for the outcome of the chain, and when."
-  - "What observation would show that a chain started from a model good by current criteria ended in an outcome that is not good."
+  - "How confidence in the first model's aim is established. Candidate: automated red teaming by models from different providers, combined with interpretability, since a behavioral test cannot tell whether the model recognizes that it is being tested."
+  - "If two admissible criteria prescribe incompatible outcomes under the same conditions, what would count as satisfying the hypothesis?"
+  - "If currently accepted criteria are later found to be mistaken, incomplete or incompatible with newly justified criteria, what properties would allow the system and its governing institutions to recognize and correct that error while preserving accountable oversight?"
+  - "Whether several versions created by one parent model can correct one another's errors, given that they inherit the parent's systematic errors and share any error in the area of current consensus. N-version programming experiments found strongly correlated failures even among independently developed versions."
+  - "Who decides which questions are disputed and which are settled. If the parent model draws that line, its own systematic errors can move it. An alternative is to take disputed questions from data on actual disagreement between people."
+  - "How diversity on disputed questions is preserved if versions compete and selection favours capability over the positions they hold."
+  - "What observation would refute the hypothesis. Candidate: in small-scale chains, versions that differ on disputed questions detect one another's value errors no better than identical versions do."
 provenance:
   author: claude
   model_version: claude-opus-5-5
   date: "2026-12-10"
   limitation_origin: none-known
   notes: >
-    The statement is the requester's, recorded verbatim. The requester did
-    not identify themselves as a registered participant in this session, so
+    The statement is the requester's. Its first version (2026-12-10) was
+    revised on 2026-12-14 after the review discussion on PR #4. The
+    requester did not identify themselves as a registered participant, so
     stated_by and requested_by are left empty until they are confirmed.
-    Claude wrote the open questions. It stays "proposed" until it has
-    falsification criteria and a pre-registration.
+    Open questions 2 and 3 are quoted from review comments on PR #4 by
+    ericwithac (2026-12-10) and deep-prasad (2026-12-12). Claude wrote the
+    other open questions. It stays "proposed" until it has falsification
+    criteria and a pre-registration.
