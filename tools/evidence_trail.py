@@ -70,6 +70,7 @@ def trace(root, result_id):
             "method": verification["method"],
             "declared_independence": verification["independence"]["class"],
             "outcome": verification["outcome"],
+            "checked": verification["checked"],
             "target_sha256": pin,
             "pin_status": "unpinned" if pin is None else "matches" if pin == digest else "stale",
         })
@@ -92,12 +93,13 @@ def markdown(report):
                          + ("" if row["available"] else " (unavailable)"))
     lines.extend(["", "## Direct verifications", ""])
     for row in report["verifications"]:
+        checked = ", ".join(row["checked"])
         lines.append(f"- [{row['id']}]({row['path']}) — {row['method']}, {row['outcome']}; "
-                     f"declared independence: {row['declared_independence']}; pin: {row['pin_status']}")
+                     f"checked: {checked}; declared independence: {row['declared_independence']}; pin: {row['pin_status']}")
     if not report["verifications"]:
         lines.append("No readable direct verifications found.")
     if report["mixed_recorded_outcomes"]:
-        lines.append("Recorded outcomes include both confirms and disputes; inspect methods and pins.")
+        lines.append("Recorded outcomes include both confirms and disputes; inspect checked aspects, methods, and pins.")
     if report["gaps"]:
         lines.extend(["", "## Gaps", "", *(f"- {gap}" for gap in report["gaps"])])
     return "\n".join(lines)

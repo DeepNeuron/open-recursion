@@ -58,3 +58,19 @@ def test_missing_result_and_bad_id_have_distinct_exit_codes(repo):
     invalid = run(repo, result="../RES-0001")
     assert invalid.returncode == 2
     assert "invalid result ID" in invalid.stderr
+
+
+def test_check_scope_distinguishes_otherwise_identical_verifications(repo):
+    add_result(repo)
+    entry = verification("VER-0001", "reviewer", "human-affiliated", method="review")
+    entry["outcome"] = "confirms"
+
+    for checked in (["provenance"], ["semantic-correctness", "completeness"]):
+        entry["checked"] = checked
+        write(repo, "verifications/VER-0001.yaml", entry)
+        structured = run(repo, "--format", "json")
+        rendered = run(repo)
+        assert structured.returncode == 0, structured.stderr
+        assert rendered.returncode == 0, rendered.stderr
+        assert json.loads(structured.stdout)["verifications"][0]["checked"] == checked
+        assert f"review, confirms; checked: {', '.join(checked)};" in rendered.stdout

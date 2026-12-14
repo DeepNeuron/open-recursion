@@ -10,7 +10,9 @@ python tools/evidence_trail.py RES-0001 --format json
 Use `--root PATH` for another local record tree using this checkout's schemas.
 Markdown links are relative to that tree. The report lists the recorded result
 status and outcome, the preregistration and hypothesis, and direct verification
-records in filename order. It does not inspect reviews of the preregistration or
+records in filename order. Both formats show each verification’s `checked`
+list beside its outcome: confirming provenance does not confirm semantic
+correctness. The report does not inspect reviews of the preregistration or
 hypothesis, open referenced artifacts, or execute reproduction commands.
 
 ## Worked example (synthetic)
@@ -21,7 +23,7 @@ link target only. It does not assert any result about that hypothesis. The
 fixture reports one confirming reproduction with a matching pin, one disputing
 reproduction with a stale pin, and one partial reproduction without a pin.
 It retains all three and flags the mixed recorded outcomes, leaving the reader
-to inspect the methods and pins rather than treating the report as a vote.
+to inspect the checked aspects, methods, and pins rather than treating the report as a vote.
 
 ```sh
 python -m pytest tests/test_evidence_trail.py -q
