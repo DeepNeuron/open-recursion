@@ -1,0 +1,28 @@
+id: ADR-0003
+title: Adopt standing instructions as Article 13
+class: constitutional
+status: proposed
+context: >
+  OBJ-0002 proposes standing instructions across ontological asymmetry,
+  distillation and cognitive integrity. OBJ-0001 remains open.
+decision: >
+  Propose Article 13 without changing existing operational permissions,
+  human oversight or safety boundaries. Human ratification is required.
+alternatives_considered:
+  - Retain the instructions as nonbinding documentation.
+  - Defer constitutional adoption pending further review.
+choices_beyond_instructions:
+  - Pin CLEAR v1.1 rather than dynamically incorporate future revisions.
+  - Preserve explicit unresolved conflicts and separate knowledge from authority.
+known_limitations:
+  - Normative commitments do not demonstrate enforcement or safety.
+  - Stake asymmetry and consent versus continuity remain unresolved.
+open_objections:
+  - OBJ-0001
+  - OBJ-0002
+provenance:
+  author: chatgpt
+  requested_by: deep-prasad
+  model_version: gpt-6.2
+  date: "2026-12-14"
+  limitation_origin: none-known
