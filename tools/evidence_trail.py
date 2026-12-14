@@ -7,7 +7,7 @@ from pathlib import Path
 
 import yaml
 
-from validate import load_schemas, load_yaml, record_digest
+from validate import load_schemas, load_yaml, pin_status, record_digest
 
 ROOT = Path(__file__).resolve().parent.parent
 NOTICE = ("This report describes records on disk. Pins check the recorded target, "
@@ -72,7 +72,7 @@ def trace(root, result_id):
             "outcome": verification["outcome"],
             "checked": verification["checked"],
             "target_sha256": pin,
-            "pin_status": "unpinned" if pin is None else "matches" if pin == digest else "stale",
+            "pin_status": pin_status("result", result, pin, digest=digest),
         })
 
     outcomes = {row["outcome"] for row in report["verifications"]}
@@ -98,6 +98,9 @@ def markdown(report):
                      f"checked: {checked}; declared independence: {row['declared_independence']}; pin: {row['pin_status']}")
     if not report["verifications"]:
         lines.append("No readable direct verifications found.")
+    if any(row["pin_status"] == "historical" for row in report["verifications"]):
+        lines.extend(["", "Historical pins match the result without the retraction reason. "
+                      "They carry no credit for the current record."])
     if report["mixed_recorded_outcomes"]:
         lines.append("Recorded outcomes include both confirms and disputes; inspect checked aspects, methods, and pins.")
     if report["gaps"]:
