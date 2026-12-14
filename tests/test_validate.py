@@ -508,6 +508,38 @@ def test_resolved_objection_needs_resolution(repo):
 
 # --- pre-registration and consequential research ----------------------------
 
+@pytest.mark.parametrize(("rel", "field"), [
+    ("hypotheses/H-0001.yaml", "falsification_criteria"),
+    ("prereg/PRE-0001.yaml", "metrics"),
+])
+@pytest.mark.parametrize(("values", "bad_index"), [
+    ([""], 0),
+    ([" \t\n"], 0),
+    (["Recall below 0.5", "\u2003"], 1),
+])
+def test_research_items_cannot_be_blank(repo, rel, field, values, bad_index):
+    add_result(repo)
+    edit(repo, "hypotheses/H-0001.yaml", lambda d: d.update(
+        status="preregistered", prereg=["PRE-0001"], falsification_criteria=["Recall below 0.5"],
+    ))
+    edit(repo, rel, lambda d: d.update({field: values}))
+    findings = [f for f in validate(repo) if f.code == "SCHEMA"]
+    assert len(findings) == 1 and findings[0].path == rel
+    assert f"{field}/{bad_index}:" in findings[0].message
+
+
+def test_research_items_allow_text_and_an_open_proposal(repo):
+    add_result(repo)
+    edit(repo, "prereg/PRE-0001.yaml", lambda d: d.update(metrics=["  Recall\n", "False alarms"]))
+    rel = "hypotheses/H-0001.yaml"
+    edit(repo, rel, lambda d: d.update(status="proposed", falsification_criteria=[]))
+    assert validate(repo) == []
+    edit(repo, rel, lambda d: d.update(
+        status="preregistered", prereg=["PRE-0001"], falsification_criteria=["\nRecall below 0.5\n"],
+    ))
+    assert validate(repo) == []
+
+
 def test_listed_prereg_must_name_the_hypothesis(repo):
     add_result(repo)  # PRE-0001 names H-0001.
     other = "hypotheses/H-0099.yaml"
