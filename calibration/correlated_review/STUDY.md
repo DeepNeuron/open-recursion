@@ -1,0 +1,66 @@
+# Summarize a locked pilot
+
+This offline prototype implements the [proposed comparison](README.md).
+It makes no model calls. Only a separate evaluator with the disclosed key
+and the locked logs should score an actual study. No study is registered here.
+
+From the repository root on Python 3.12, after disclosure, run
+
+```sh
+python -m calibration.correlated_review.study plan.json responses.json \
+  --plan-sha256 "$PRECOMMITTED_PLAN_SHA256" --run-status completed > summary.json
+```
+
+The plan is a JSON object containing `salt` (32 secret random bytes encoded
+as 64 lowercase hex characters) and `families` (an array of 24 objects).
+An example family looks like this.
+
+```json
+{"id":"f01","rule":"replacement","truth":13,"claim":17,"focal":"A1"}
+```
+
+Use opaque IDs containing ASCII letters, digits, hyphens or underscores.
+The rule is `replacement`, `cutoff` or `eligibility`. The altered claim is
+above the truth for an extra entry and below for an omission. The clean
+claim always equals truth. Each rule and direction needs two A1 and two B1
+families. Publish the SHA-256 of the exact salted plan bytes before collection.
+Keep the file secret until logs are locked. Preserve the separate commitments
+to prompts, packets and runtime settings. The script checks byte agreement,
+and cannot attest to publication time, entropy or the quality of the key.
+
+Supply one JSON array with 384 rows like these illustrative entries.
+
+```json
+[
+  ["f01/altered/A1","reported","17"],
+  ["f01/clean/B2","failed",null],
+  ["f01/altered/cited","reported","13"]
+]
+```
+
+Each family has both `clean` and `altered` reports. Each report has A1, A2,
+B1, B2, reread, bare, cited and misleading slots. Use the original text for
+`reported`, including malformed answers. Use null for `failed` (including
+timeouts and truncation), `unrun` and `withheld`. Preserve stop reasons, raw
+logs, timing and deviations separately. An unusable focal answer requires
+four unrun revisions. Other unusable answers still earn zero correctness
+credit. No retry or deletion is implied.
+
+* Exit 0 means a summary is available. Read `primary.interpretation` for
+  the direction of the contrast. Even a fully accounted set of failed
+  attempts can yield an inconclusive comparison with no usable pairs.
+* Exit 1 retains the coverage audit and suppresses the primary comparison.
+  This includes missing, extra or repeated slots, withheld data, inconsistent
+  attempts and operator-declared failure. Use `--run-status failed-execution`
+  for interrupted or compromised collection even with complete logs.
+* Exit 2 signals invalid input or a plan hash mismatch.
+
+The primary contrast uses only altered siblings. The 10,000 draws resample
+whole families within sorted (rule, direction, focal) cells using direction
+labels `extra` and `omitted`. Every paired difference is included. Secondary
+summaries show counts and rates for each sibling type, rule and focal model.
+Zero denominators give null rates. Descriptive counts cannot establish
+independence, assess a reviewer or change standing.
+
+For reproducible synthetic controls, run
+`python -m pytest tests/test_correlated_study.py -q`.
