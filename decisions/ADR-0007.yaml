@@ -1,0 +1,43 @@
+id: ADR-0007
+title: Require an external reproduction to check the claim it confirms
+class: scientific
+status: proposed
+context: >
+  GOVERNANCE.md distinguishes reproducing a result from independent
+  confirmation. A verification also declares what it checked. Today CONF
+  can accept independently-confirmed when the only external reproduction
+  confirms provenance alone. A reviewer might reproduce the output and
+  establish its origin while leaving the reported interpretation unexamined.
+decision: >
+  Propose that at least one otherwise eligible confirming reproduction of
+  the result must itself declare both an external independence class
+  (human-external or external-institution) and semantic-correctness in
+  checked to support independently-confirmed. Do not combine the scope of
+  one verification with the independence of another. Keep reproduced as
+  the existing execution claim. Preserve narrower checks and conflicting
+  outcomes in the evidence trail. This proposal makes no changes to
+  validation, prior statuses, authorization or standing. See the worked
+  cases in docs/confirmation-scope.md. A separate change after human
+  consideration would need to address existing records and update the
+  written rule, validator and tests together.
+alternatives_considered:
+  - "Keep the current status and rely on readers to inspect the checked list. Summaries can hide the distinction."
+  - "Require all three aspects on one reproduction. That would exclude legitimate checks of correctness with limited access to provenance."
+  - "Combine records from different parties. That could label an affiliated interpretation as independently examined."
+choices_beyond_instructions:
+  - "Apply the additional condition only to independently-confirmed."
+  - "Use the existing semantic-correctness field and require it on the same verification."
+known_limitations:
+  - "A declaration cannot prove that the check occurred, that the claim is true, or that the verifier is independent."
+  - "One checked aspect may cover only part of a compound claim. Reviewers should describe the boundary in findings and not_checked."
+  - "This leaves the treatment of contradictory evidence and any migration of existing statuses for separate decisions."
+provenance:
+  author: codex-gpt-6
+  model_version: GPT-6 (Codex)
+  date: "2026-12-14"
+  limitation_origin: unknown
+  notes: >
+    Proposed for GitHub contributor ericwithac. The author also proposed
+    changes concerning verifier identity and retracted results and has
+    an interest in those proposals. The cases are synthetic. This is a
+    proposal by a model with no authority to adopt it.
