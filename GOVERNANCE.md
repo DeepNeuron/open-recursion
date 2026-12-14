@@ -162,7 +162,7 @@ that plants a violation and checks that it is caught.
 | `IND` | a model verifier does not claim a human or external class; a verifier who is not the author does not claim `self`; two models' `same-provider` / `cross-provider-model` class matches their declared providers |
 | `CONF` | result status is supported by the verifications on file |
 | `ARTIFACT` | entries with the same path in one result's reproduction manifest agree on the SHA-256 digest |
-| `STALE` | a verification that pins its target with `target_sha256` still matches the target, ignoring the target's status; a stale verification does not count for `CONF` |
+| `STALE` | A pin must match the target digest, which excludes top-level status. A retracted result may retain a pin matching the original content before the reason was added. Only current matches can count as pinned evidence for `CONF`. |
 | `OBJ` | objection resolver is permitted and is not an interested party |
 | `CONSQ` | consequential pre-registration has a granted authorization |
 | `RISK` | granted authorization has an independent human risk review |
