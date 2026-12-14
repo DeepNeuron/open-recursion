@@ -135,6 +135,10 @@ participants it is directed at. It is resolved only by a human who holds
 `resolve_objections`, who did not raise it, and who is not a party it is
 directed at. If no such person exists the objection stays open.
 
+When an objection is rejected, `resolution.dissent` must preserve the
+objector's dissent (Constitution, Article 7.3). `OBJ` checks for nonblank
+text. Reviewers still need to check that the text is faithful to the objection.
+
 ## Consequential research
 
 A pre-registration declares `risk_class: routine` or `consequential`. Work is

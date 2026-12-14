@@ -419,8 +419,8 @@ def validate(root, base: str | None = None) -> list[Finding]:
                 add("OBJ", rel, f"{resolver!r} is a party objected to and cannot resolve this objection")
             if pkind(resolver) != "human" or not holds(resolver, "resolve_objections"):
                 add("OBJ", rel, f"{resolver!r} is not a human holding resolve_objections")
-            if data["status"] == "resolved-rejected" and not res.get("dissent"):
-                add("OBJ", rel, "a rejected objection must preserve the objector's dissent")
+            if data["status"] == "resolved-rejected" and not res.get("dissent", "").strip():
+                add("OBJ", rel, "a rejected objection must preserve the objector's dissent in nonblank text")
 
     # --- BOUND ------------------------------------------------------------
     for rid, data, rel in by_kind("boundary"):
