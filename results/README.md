@@ -34,7 +34,8 @@ python tools/check_coverage.py roster.json ledger.json --roster-sha256 "$PREREGI
 
 For the example, the report lists `p04` as missing and counts each of the other
 three statuses once. Missing, unexpected or duplicate IDs produce exit 1.
-Exactly one entry per planned ID produces exit 0, even if all runs failed.
+Exit 0 requires exactly one entry per planned ID and no extra IDs. A ledger
+where every planned run failed can still meet that condition.
 Invalid input or a digest mismatch produces exit 2. Read the digest from the
 pre-run commitment. The checker cannot establish when a digest was published,
 why a slot is missing, whether its status is true, or what the roster omitted.
