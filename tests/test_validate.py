@@ -159,6 +159,62 @@ def test_malformed_authority_yaml_reports_other_findings(repo):
     assert "[REF] constraints/CD-0001.yaml:" in result.stdout
 
 
+def test_unreadable_records_do_not_hide_other_findings(repo):
+    (repo / "results/RES-0001.yaml").write_bytes(b"id: \xff\n")
+    (repo / "results/RES-0002.yaml").mkdir()
+    (repo / "results/RES-0003.yaml").write_text("id: [", encoding="utf-8")
+    edit(repo, "constraints/CD-0001.yaml", lambda d: d.update(participant="nobody"))
+
+    result = subprocess.run(
+        [sys.executable, str(REPO / "tools/validate.py"), "--root", str(repo)],
+        capture_output=True, text=True, timeout=15,
+    )
+    assert result.returncode == 1
+    assert result.stderr == ""
+    assert "[SCHEMA] results/RES-0001.yaml: invalid UTF-8" in result.stdout
+    assert "[SCHEMA] results/RES-0002.yaml: expected a regular file" in result.stdout
+    assert "[SCHEMA] results/RES-0003.yaml: not valid YAML" in result.stdout
+    assert "[REF] constraints/CD-0001.yaml:" in result.stdout
+    assert result.stdout.endswith("4 violation(s).\n")
+
+
+def test_file_open_error_is_local_to_the_record(repo, monkeypatch):
+    target = repo / "results/RES-0001.yaml"
+    target.write_text("id: RES-0001\n", encoding="utf-8")
+    original = Path.open
+
+    def denied(path, *args, **kwargs):
+        if path == target:
+            raise PermissionError(13, "Permission denied", str(path))
+        return original(path, *args, **kwargs)
+
+    monkeypatch.setattr(Path, "open", denied)
+    finding, = validate(repo)
+    assert (finding.code, finding.path) == ("SCHEMA", "results/RES-0001.yaml")
+    assert "Permission denied" in finding.message
+
+
+def test_unreadable_authority_and_governed_document(repo):
+    (repo / "governance/authority.yaml").write_bytes(b"\xff")
+    (repo / "GOVERNANCE.md").write_bytes(b"\xff")
+    findings = {(f.code, f.path) for f in validate(repo) if "invalid UTF-8" in f.message}
+    assert findings == {("SCHEMA", "governance/authority.yaml"), ("CLASS", "GOVERNANCE.md")}
+
+
+@pytest.mark.parametrize("directory", [False, True])
+def test_unreadable_digest_input_prints_no_pin(tmp_path, capsys, directory):
+    path = tmp_path / "RES-0001.yaml"
+    if directory:
+        path.mkdir()
+    else:
+        path.write_bytes(b"\xff")
+    assert main(["--digest", str(path)]) == 1
+    result = capsys.readouterr()
+    assert not result.out
+    assert "Cannot read input" in result.err
+    assert "Traceback" not in result.err
+
+
 def test_negative_result_needs_the_same_fields(repo):
     add_result(repo, outcome="refutes")
     assert validate(repo) == []
