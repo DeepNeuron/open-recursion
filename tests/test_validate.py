@@ -374,6 +374,46 @@ def test_provider_matching_independence_classes_pass(repo):
     assert validate(repo) == []
 
 
+@pytest.mark.parametrize(("verifier", "cls"), [
+    ("outsider", "external-institution"),
+    ("otherlab", "human-external"),
+    ("other-model", "human-external"),
+])
+def test_wrong_verifier_kind_cannot_confirm(repo, verifier, cls):
+    add_cast(repo)
+    add_result(repo, status="independently-confirmed")
+    write(repo, "verifications/VER-0001.yaml", verification("VER-0001", verifier, cls, "reproduction"))
+    findings = validate(repo)
+    assert {(f.code, f.path) for f in findings} == {
+        ("IND", "verifications/VER-0001.yaml"), ("CONF", "results/RES-0001.yaml"),
+    }
+
+    # A separate valid reproduction supports the result without hiding the bad label.
+    write(repo, "verifications/VER-0002.yaml",
+          verification("VER-0002", "otherlab", "external-institution", "reproduction"))
+    assert codes(repo) == {"IND"}
+
+
+@pytest.mark.parametrize("cls", ["human-affiliated", "same-provider", "cross-provider-model"])
+def test_institution_cannot_claim_a_person_or_model_class(repo, cls):
+    add_cast(repo)
+    add_result(repo)
+    write(repo, "verifications/VER-0001.yaml", verification("VER-0001", "otherlab", cls))
+    assert codes(repo) == {"IND"}
+
+
+@pytest.mark.parametrize(("verifier", "cls", "status"), [
+    ("outsider", "human-external", "independently-confirmed"),
+    ("otherlab", "external-institution", "independently-confirmed"),
+    ("otherlab", "unknown", "reproduced"),
+])
+def test_verifier_kind_matches_class(repo, verifier, cls, status):
+    add_cast(repo)
+    add_result(repo, status=status)
+    write(repo, "verifications/VER-0001.yaml", verification("VER-0001", verifier, cls, "reproduction"))
+    assert validate(repo) == []
+
+
 def test_cross_provider_reviews_do_not_confirm(repo):
     add_cast(repo)
     add_result(repo, status="reproduced")
