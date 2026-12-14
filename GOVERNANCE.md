@@ -70,6 +70,7 @@ how independent they were.
 
 - There is no aggregate score, and the schema rejects one.
 - An entry with `n: 0` has no estimate.
+- A measured estimate, its uncertainty bounds and its interval level must be finite numbers.
 - A participant's own view of its reliability goes in `self_report`. It is
   testimony and is never copied into `standing`.
 - Standing is intended to inform who is asked to do what. It grants nothing.
@@ -158,8 +159,10 @@ that plants a violation and checks that it is caught.
 | `STAND` | standing with `n: 0` has no estimate; evaluators exist |
 | `AUTHZ` | human-only permissions are held by humans, granted by humans |
 | `VERIFY` | verifier is not the author of the target |
-| `IND` | a model verifier does not claim a human or external class |
+| `IND` | a model verifier does not claim a human or external class; a verifier who is not the author does not claim `self`; two models' `same-provider` / `cross-provider-model` class matches their declared providers |
 | `CONF` | result status is supported by the verifications on file |
+| `ARTIFACT` | entries with the same path in one result's reproduction manifest agree on the SHA-256 digest |
+| `STALE` | a verification that pins its target with `target_sha256` still matches the target, ignoring the target's status; a stale verification does not count for `CONF` |
 | `OBJ` | objection resolver is permitted and is not an interested party |
 | `CONSQ` | consequential pre-registration has a granted authorization |
 | `RISK` | granted authorization has an independent human risk review |
@@ -170,6 +173,8 @@ that plants a violation and checks that it is caught.
 
 The validator checks structure and cross-references. It cannot check that a
 statement is true, that a summary is complete, that a declared independence
-class is accurate, or that a record's stated author wrote it. Those need
-verification records by people or systems other than the author, and the
-calibration program in `calibration/README.md`.
+class is accurate beyond the mechanical consistency checks listed under `IND`
+(which compare declared classes with declared participant records, so a false
+participant record defeats them), or that a record's stated author wrote it.
+Those need verification records by people or systems other than the author,
+and the calibration program in `calibration/README.md`.

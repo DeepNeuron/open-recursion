@@ -14,7 +14,7 @@ import yaml
 
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "tools"))
-from validate import load_yaml, validate  # noqa: E402
+from validate import load_yaml, main, record_digest, validate  # noqa: E402
 
 SHA = "a" * 64
 
@@ -115,6 +115,22 @@ def test_valid_extended_fixture_passes(repo):
 
 # --- schema -----------------------------------------------------------------
 
+def test_impossible_calendar_dates_are_reported(repo):
+    question = "questions/GQ-0001.yaml"
+    authority = "governance/authority.yaml"
+    edit(repo, question, lambda d: d["provenance"].update(date="2025-02-29"))
+    edit(repo, authority, lambda d: d["grants"][0].update(date="2026-04-31"))
+
+    findings = [(f.path, f.message) for f in validate(repo) if f.code == "SCHEMA"]
+    assert any(path == question and "provenance/date" in message for path, message in findings)
+    assert any(path == authority and "grants/0/date" in message for path, message in findings)
+
+
+def test_leap_day_is_a_valid_provenance_date(repo):
+    edit(repo, "questions/GQ-0001.yaml", lambda d: d["provenance"].update(date="2024-02-29"))
+    assert validate(repo) == []
+
+
 def test_scalar_trust_score_is_rejected(repo):
     edit(repo, "participants/claude.yaml", lambda d: d.update(trust_score=0.9))
     assert "SCHEMA" in codes(repo)
@@ -130,11 +146,50 @@ def test_standing_is_not_a_basis_for_authority(repo):
     assert "SCHEMA" in codes(repo)
 
 
+def test_malformed_authority_yaml_reports_other_findings(repo):
+    (repo / "governance/authority.yaml").write_text("notes: 'unfinished\n", encoding="utf-8")
+    edit(repo, "constraints/CD-0001.yaml", lambda d: d.update(participant="nobody"))
+
+    result = subprocess.run(
+        [sys.executable, str(REPO / "tools/validate.py"), "--root", str(repo)],
+        capture_output=True, text=True,
+    )
+    assert result.returncode == 1
+    assert "[SCHEMA] governance/authority.yaml: not valid YAML" in result.stdout
+    assert "[REF] constraints/CD-0001.yaml:" in result.stdout
+
+
 def test_negative_result_needs_the_same_fields(repo):
     add_result(repo, outcome="refutes")
     assert validate(repo) == []
     edit(repo, "results/RES-0001.yaml", lambda d: d.pop("reproduction"))
     assert "SCHEMA" in codes(repo)
+
+
+def test_result_reports_conflicting_digests_for_one_artifact_path(repo):
+    add_result(repo)
+    rel = "results/RES-0001.yaml"
+    edit(repo, rel, lambda d: d["reproduction"]["artifacts"].append(
+        {"path": "out.csv", "sha256": "b" * 64}))
+    findings = validate(repo)
+    assert [(f.code, f.path) for f in findings] == [("ARTIFACT", rel)]
+    assert "out.csv" in findings[0].message
+    assert "[0]" in findings[0].message and "[1]" in findings[0].message
+
+
+def test_artifact_digests_are_scoped_to_path_and_result(repo):
+    add_result(repo)
+    rel = "results/RES-0001.yaml"
+    second = load_yaml(repo / rel)
+    second["id"] = "RES-0002"
+    second["reproduction"]["artifacts"][0]["sha256"] = "b" * 64
+    write(repo, "results/RES-0002.yaml", second)
+    edit(repo, rel, lambda d: d["reproduction"]["artifacts"].extend([
+        {"path": "out.csv", "sha256": SHA},
+        {"path": "copy.csv", "sha256": SHA},
+        {"path": "other/out.csv", "sha256": "c" * 64},
+    ]))
+    assert validate(repo) == []
 
 
 def test_proposing_is_not_a_grantable_permission(repo):
@@ -205,6 +260,26 @@ def test_measured_standing_passes(repo):
     assert validate(repo) == []
 
 
+@pytest.mark.parametrize(("field", "value"), [
+    ("estimate", float("nan")),
+    ("uncertainty.low", float("-inf")),
+    ("uncertainty.high", float("inf")),
+    ("uncertainty.level", float("nan")),
+])
+def test_nonfinite_standing_measurement_is_reported(repo, field, value):
+    entry = standing_entry()
+    if field == "estimate":
+        entry["estimate"] = value
+    else:
+        entry["uncertainty"][field.split(".")[1]] = value
+    path = "participants/claude.yaml"
+    edit(repo, path, lambda d: d["standing"].append(entry))
+
+    findings = validate(repo)
+    assert [(f.code, f.path) for f in findings] == [("STAND", path)]
+    assert field in findings[0].message
+
+
 def test_standing_without_samples_has_no_estimate(repo):
     edit(repo, "participants/claude.yaml", lambda d: d["standing"].append(
         standing_entry(n=0, provenance=[], evaluators=[])))
@@ -252,6 +327,53 @@ def test_model_cannot_claim_human_independence(repo):
     assert "IND" in codes(repo)
 
 
+def add_same_provider_model(root):
+    write(root, "participants/claude-two.yaml", participant("claude-two", "model", "anthropic"))
+
+
+def test_same_provider_model_cannot_claim_cross_provider(repo):
+    add_same_provider_model(repo)
+    add_result(repo)
+    write(repo, "verifications/VER-0001.yaml", verification("VER-0001", "claude-two", "cross-provider-model"))
+    assert "IND" in codes(repo)
+
+
+def test_different_provider_model_cannot_claim_same_provider(repo):
+    add_cast(repo)
+    add_result(repo)
+    write(repo, "verifications/VER-0001.yaml", verification("VER-0001", "other-model", "same-provider"))
+    assert "IND" in codes(repo)
+
+
+def test_non_author_cannot_claim_self_independence(repo):
+    add_cast(repo)
+    add_result(repo)
+    write(repo, "verifications/VER-0001.yaml", verification("VER-0001", "outsider", "self"))
+    assert "IND" in codes(repo)
+
+
+def test_missing_providers_give_no_provider_class_finding(repo):
+    write(repo, "participants/model-one.yaml", participant("model-one", "model"))
+    write(repo, "participants/model-two.yaml", participant("model-two", "model"))
+    add_result(repo)
+    edit(repo, "results/RES-0001.yaml", lambda d: d.update(provenance=prov("model-one")))
+    write(repo, "verifications/VER-0001.yaml", verification("VER-0001", "model-two", "cross-provider-model"))
+    findings = validate(repo)
+    assert sorted((f.code, f.path, f.message) for f in findings) == [
+        ("REF", "participants/model-one.yaml", "a model must name its provider"),
+        ("REF", "participants/model-two.yaml", "a model must name its provider"),
+    ]
+
+
+def test_provider_matching_independence_classes_pass(repo):
+    add_cast(repo)
+    add_same_provider_model(repo)
+    add_result(repo)
+    write(repo, "verifications/VER-0001.yaml", verification("VER-0001", "claude-two", "same-provider"))
+    write(repo, "verifications/VER-0002.yaml", verification("VER-0002", "other-model", "cross-provider-model"))
+    assert validate(repo) == []
+
+
 def test_cross_provider_reviews_do_not_confirm(repo):
     add_cast(repo)
     add_result(repo, status="reproduced")
@@ -267,21 +389,78 @@ def test_model_reproduction_is_not_independent_confirmation(repo):
     assert "CONF" in codes(repo)
 
 
-def test_model_reproduction_supports_reproduced(repo):
+def pinned_reproduction(root):
+    """An external reproduction that pins the version of RES-0001 it checked."""
+    ver = verification("VER-0001", "outsider", "human-external", "reproduction")
+    ver["target_sha256"] = record_digest(load_yaml(root / "results/RES-0001.yaml"))
+    write(root, "verifications/VER-0001.yaml", ver)
+
+
+def test_pinned_verification_passes(repo):
     add_cast(repo)
-    add_result(repo, status="reproduced")
-    write(repo, "verifications/VER-0001.yaml",
-          verification("VER-0001", "other-model", "cross-provider-model", "reproduction"))
+    add_result(repo, status="independently-confirmed")
+    pinned_reproduction(repo)
     assert validate(repo) == []
 
 
-def test_reproduction_needs_evidence(repo):
+def test_status_update_keeps_the_pin(repo):
     add_cast(repo)
+    add_result(repo, status="reported")
+    pinned_reproduction(repo)
+    edit(repo, "results/RES-0001.yaml", lambda d: d.update(status="independently-confirmed"))
+    assert validate(repo) == []
+
+
+def test_edit_after_pinned_verification_is_stale(repo):
+    add_cast(repo)
+    add_result(repo, status="independently-confirmed")
+    pinned_reproduction(repo)
+    edit(repo, "results/RES-0001.yaml",
+         lambda d: d["reproduction"]["artifacts"][0].update(sha256="b" * 64))
+    found = codes(repo)
+    assert "STALE" in found
+    assert "CONF" in found  # the stale reproduction no longer supports the status
+
+
+def test_reformatting_the_target_keeps_the_pin(repo):
+    add_cast(repo)
+    add_result(repo, status="independently-confirmed")
+    pinned_reproduction(repo)
+    path = repo / "results/RES-0001.yaml"
+    data = load_yaml(path)
+    path.write_text(yaml.safe_dump(data, sort_keys=True, indent=4), encoding="utf-8")
+    assert validate(repo) == []
+
+
+def test_digest_option_prints_the_pin(repo, capsys):
     add_result(repo)
-    ver = verification("VER-0001", "outsider", "human-external", "reproduction")
-    ver["evidence"] = {"notes": "trust me"}
+    path = repo / "results/RES-0001.yaml"
+    assert main(["--digest", str(path)]) == 0
+    assert capsys.readouterr().out.strip() == record_digest(load_yaml(path))
+
+
+@pytest.mark.parametrize("evidence", [
+    {"log_sha256": SHA},
+    {"ci_run": "build-143"},
+    {"log_sha256": SHA, "ci_run": ""},
+])
+def test_model_reproduction_supports_reproduced(repo, evidence):
+    add_cast(repo)
+    add_result(repo, status="reproduced")
+    ver = verification("VER-0001", "other-model", "cross-provider-model", "reproduction")
+    ver["evidence"] = evidence
     write(repo, "verifications/VER-0001.yaml", ver)
-    assert "SCHEMA" in codes(repo)
+    assert validate(repo) == []
+
+
+@pytest.mark.parametrize("evidence", [{"notes": "trust me"}, {"ci_run": ""}, {"ci_run": " \t\n"}])
+def test_reproduction_needs_evidence(repo, evidence):
+    add_cast(repo)
+    add_result(repo, status="reproduced")
+    ver = verification("VER-0001", "outsider", "human-external", "reproduction")
+    ver["evidence"] = evidence
+    write(repo, "verifications/VER-0001.yaml", ver)
+    assert {"SCHEMA", "CONF"} <= codes(repo)
 
 
 # --- objections -------------------------------------------------------------
@@ -327,7 +506,23 @@ def test_resolved_objection_needs_resolution(repo):
     assert "SCHEMA" in codes(repo)
 
 
-# --- consequential research -------------------------------------------------
+# --- pre-registration and consequential research ----------------------------
+
+def test_listed_prereg_must_name_the_hypothesis(repo):
+    add_result(repo)  # PRE-0001 names H-0001.
+    other = "hypotheses/H-0099.yaml"
+    hypothesis = load_yaml(repo / "hypotheses/H-0001.yaml")
+    hypothesis.update(id="H-0099", status="preregistered", prereg=["PRE-0001"],
+                      falsification_criteria=["The measured difference is zero."])
+    write(repo, other, hypothesis)
+
+    findings = validate(repo)
+    assert [(f.code, f.path) for f in findings] == [("REF", other)]
+    assert "PRE-0001" in findings[0].message and "H-0001" in findings[0].message
+
+    edit(repo, "prereg/PRE-0001.yaml", lambda d: d.update(hypothesis="H-0099"))
+    assert validate(repo) == []
+
 
 def test_consequential_prereg_needs_authorization(repo):
     add_result(repo, risk_class="consequential")
