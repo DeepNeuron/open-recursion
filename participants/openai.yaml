@@ -3,11 +3,14 @@ kind: institution
 display_name: OpenAI
 record_status: drafted-by-other-unconfirmed
 declared_constraints: []
-declared_interests: []
+declared_interests:
+  - summary: Develops and provides ChatGPT.
+    basis: public-record
 standing: []
 provenance:
-  author: codex-gpt-6
-  model_version: GPT-6 (Codex)
-  date: "2026-12-10"
+  author: chatgpt
+  requested_by: deep-prasad
+  model_version: gpt-6.2
+  date: "2026-12-14"
   limitation_origin: unknown
-  notes: Provider reference for the contributing model. The institution has made no declaration here.
+  notes: Provider reference only. OpenAI has not endorsed this record or joined the project. No authority is granted.
