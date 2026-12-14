@@ -214,6 +214,30 @@ def test_unknown_participant_reference(repo):
     assert "REF" in codes(repo)
 
 
+@pytest.mark.parametrize("rel", ["governance/authority.yaml", "questions/GQ-0001.yaml"])
+def test_provenance_references_identify_each_missing_participant(repo, rel):
+    edit(repo, rel, lambda d: d["provenance"].update(
+        author="missing-author", requested_by="missing-requester",
+        drafted_with=["claude", "missing-drafter"],
+    ))
+    findings = validate(repo)
+    assert sorted((f.code, f.path, f.message) for f in findings) == [
+        ("REF", rel, "provenance.author 'missing-author' is not a participant"),
+        ("REF", rel, "provenance.drafted_with 'missing-drafter' is not a participant"),
+        ("REF", rel, "provenance.requested_by 'missing-requester' is not a participant"),
+    ]
+
+
+def test_authority_provenance_optional_participants(repo):
+    rel = "governance/authority.yaml"
+    edit(repo, rel, lambda d: d.update(provenance=prov("claude")))
+    assert validate(repo) == []
+    edit(repo, rel, lambda d: d["provenance"].update(
+        requested_by="deep-prasad", drafted_with=["deep-prasad", "claude"],
+    ))
+    assert validate(repo) == []
+
+
 def test_answered_question_needs_decision_record(repo):
     edit(repo, "questions/GQ-0001.yaml", lambda d: d.update(status="answered"))
     assert "SCHEMA" in codes(repo)

@@ -220,12 +220,17 @@ def validate(root, base: str | None = None) -> list[Finding]:
         )
 
     # --- REF: provenance and common participant references ----------------
-    for rid, (kind, data, rel) in records.items():
+    def check_provenance(rel, data):
         prov = data.get("provenance", {})
         need_participant("REF", rel, prov.get("author"), "provenance.author")
         need_participant("REF", rel, prov.get("requested_by"), "provenance.requested_by")
         for pid in prov.get("drafted_with", []):
             need_participant("REF", rel, pid, "provenance.drafted_with")
+
+    for _, data, rel in records.values():
+        check_provenance(rel, data)
+    # The authority file has no record ID, so it is loaded separately.
+    check_provenance(auth_rel, authority)
 
     # --- CLASS ------------------------------------------------------------
     for name, expected in CLASSED_DOCS.items():

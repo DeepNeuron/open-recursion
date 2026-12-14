@@ -33,6 +33,8 @@ Every governed artifact is a YAML record validated against a schema in
 
 Every record carries a `provenance` block: author, date, who requested it,
 model version where relevant, and `limitation_origin`, which may be `unknown`.
+`REF` checks the participant IDs in `author`, `requested_by` and `drafted_with`
+for all records, including `governance/authority.yaml`.
 
 ## Institutional memory
 
