@@ -16,7 +16,9 @@ properties:
       Optional. Digest of the target record as checked, from
       `python tools/validate.py --digest <file>`. If the target later changes
       (apart from its status), the verification is reported as STALE and no
-      longer counts toward the target's status.
+      longer counts toward the target's status. A retracted result may retain
+      a pin matching the original result without its retraction_reason as
+      historical evidence only.
   method: {enum: [review, reproduction, audit]}
   verifier: {$ref: "#/$defs/slug"}
   checked:
