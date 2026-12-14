@@ -524,6 +524,24 @@ def test_listed_prereg_must_name_the_hypothesis(repo):
     assert validate(repo) == []
 
 
+@pytest.mark.parametrize("risk_class", ["routine", "consequential"])
+def test_named_authorization_must_exist(repo, risk_class):
+    add_result(repo, risk_class=risk_class)
+    pre = "prereg/PRE-0001.yaml"
+    edit(repo, pre, lambda d: d.update(authorization="AUTH-0099"))
+    findings = validate(repo)
+    assert [(f.code, f.path) for f in findings] == [("REF", pre)]
+    assert "AUTH-0099" in findings[0].message
+
+
+def test_routine_prereg_can_omit_authorization_or_link_a_proposal(repo):
+    add_result(repo)
+    assert validate(repo) == []
+    write(repo, "authorizations/AUTH-0001.yaml", authorization(status="proposed"))
+    edit(repo, "prereg/PRE-0001.yaml", lambda d: d.update(authorization="AUTH-0001"))
+    assert validate(repo) == []
+
+
 def test_consequential_prereg_needs_authorization(repo):
     add_result(repo, risk_class="consequential")
     assert "SCHEMA" in codes(repo)
