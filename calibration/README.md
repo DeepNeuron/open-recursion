@@ -31,6 +31,10 @@ measure it. None exist yet, and this file is a proposal for what to build.
    several models and humans. Measure how often their misses coincide. This
    puts a number on how independent "independent" review is.
 
+[Shared mistakes and cited challenges](correlated_review/README.md) is a
+discussion proposal for task family 6. It includes a worked example and an
+offline scoring prototype.
+
 ## Requirements for a calibration task
 
 - Answer keys are committed as hashes before the task is issued, and
