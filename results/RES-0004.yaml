@@ -1,0 +1,44 @@
+id: RES-0004
+prereg: PRE-0002
+outcome: inconclusive
+summary: >
+  Honest negative/withdrawn outcome from the same 4-problem WOWII pilot batch:
+  Formal Lean 4 proof of Written on the Wall II Conjecture 137
+  (rbethencourt/wowii-137-proof) PASSED full external Palomar mechanical
+  verification (GitHub Actions run 49008918124, zero sorry, zero native_decide,
+  standard axioms only), but was WITHDRAWN after independent Palomar editorial
+  review determined that the result follows too routinely as a corollary of
+  Seinsche's theorem on P_4-free graphs to meet the registry's research-interest
+  threshold. Recorded in full per AGENTS.md: mechanical soundness in a formal
+  kernel is necessary but not sufficient for mathematical research significance,
+  illustrating why Open Recursion separates formal correctness checks from
+  independent scientific evaluation.
+reproduction:
+  command: >
+    git clone https://github.com/rbethencourt/wowii-137-proof &&
+    cd wowii-137-proof &&
+    git checkout 084a9788e457fefcda2b19d299f5e35ae291e246 &&
+    lake build && lake env lean Solution.lean
+  environment: >
+    Lean 4 + Mathlib (pinned in lean-toolchain and lake-manifest.json at commit
+    084a9788e457fefcda2b19d299f5e35ae291e246); mechanically verified in Palomar
+    CI run 49008918124, then withdrawn following editorial review.
+  artifacts:
+    - path: "https://github.com/rbethencourt/wowii-137-proof/blob/084a9788e457fefcda2b19d299f5e35ae291e246/Challenge.lean"
+      sha256: "c5824a089dd075d114c2f71767f62efb30a73936fe499540404154c13ff8759d"
+    - path: "https://github.com/rbethencourt/wowii-137-proof/blob/084a9788e457fefcda2b19d299f5e35ae291e246/Solution.lean"
+      sha256: "7b9597c92efb015ac9ab8394a1a90c01557a334da7bf123fffeebe0b55854bad"
+deviations_from_prereg:
+  - "PRE-0002 was recorded retrospectively after the December 12-15, 2026 public WOWII pilot batch completed external Palomar review."
+  - "Submission was voluntarily withdrawn from Palomar Registry following editorial feedback rather than registered."
+status: reported
+provenance:
+  author: ryan-bethencourt
+  requested_by: ryan-bethencourt
+  model_version: gemini-neon
+  date: "2026-12-14"
+  limitation_origin: declared-constraint
+  notes: >
+    Recorded in full to prevent survivorship bias across the 4-problem pilot
+    batch (3 registered acceptances + 1 editorial withdrawal despite clean
+    mechanical verification). Public repository remains accessible for audit.

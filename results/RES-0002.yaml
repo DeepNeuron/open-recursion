@@ -1,0 +1,45 @@
+id: RES-0002
+prereg: PRE-0002
+outcome: supports
+summary: >
+  Formal Lean 4 proof of Written on the Wall II Conjecture 434d
+  (WrittenOnTheWallII.GraphConjecture434d.conjecture434d), permanently
+  registered on the Palomar Registry as PALOMAR-2026-12-14-000066
+  (https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-14-000066&version=1;
+  Palomar CI run 48995335538) and linked to google-deepmind/formal-conjectures
+  via PR #10540. Verified with zero sorry, zero native_decide, and standard
+  axioms only [propext, Classical.choice, Quot.sound]. Demonstrates repeatable
+  local-first proof synthesis on an independent open graph-invariant inequality
+  involving maximum-eccentricity vertices, closed neighborhoods, and the
+  Szekeres-Wilf number.
+reproduction:
+  command: >
+    git clone https://github.com/rbethencourt/wowii-434d-proof &&
+    cd wowii-434d-proof &&
+    git checkout 7331f349f784468c793ece40770215d3821a7b3f &&
+    lake build && lake env lean Solution.lean
+  environment: >
+    Lean 4 + Mathlib (pinned in lean-toolchain and lake-manifest.json at commit
+    7331f349f784468c793ece40770215d3821a7b3f); locally checked on Apple Silicon
+    M5 Max and externally verified by Palomar Registry CI run 48995335538
+    (PALOMAR-2026-12-14-000066).
+  artifacts:
+    - path: "https://github.com/rbethencourt/wowii-434d-proof/blob/7331f349f784468c793ece40770215d3821a7b3f/Challenge.lean"
+      sha256: "6bfb034571d2555ce981b27bce7c8da2db3df8f812de2939e0f0399746977266"
+    - path: "https://github.com/rbethencourt/wowii-434d-proof/blob/7331f349f784468c793ece40770215d3821a7b3f/Solution.lean"
+      sha256: "1d3468245f756a82cde4fda790bcf4666ddee15ea3c7280efa0ee295c9c2fb1e"
+deviations_from_prereg:
+  - "PRE-0002 was recorded retrospectively after the December 12-15, 2026 public WOWII pilot batch completed external Palomar review."
+status: reported
+provenance:
+  author: ryan-bethencourt
+  requested_by: ryan-bethencourt
+  model_version: gemini-neon
+  date: "2026-12-14"
+  limitation_origin: declared-constraint
+  notes: >
+    Attribution: Ryan Bethencourt, with support and orchestration from Gemini
+    Neon. Public Palomar entry: PALOMAR-2026-12-14-000066; DeepMind PR:
+    https://github.com/google-deepmind/formal-conjectures/pull/10540. Status
+    kept at 'reported' pending an independent Open Recursion participant
+    reproduction record (VER-NNNN).

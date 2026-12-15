@@ -1,0 +1,50 @@
+id: PRE-0002
+hypothesis: H-0003
+risk_class: routine
+risk_class_rationale: >
+  Pure formal mathematics verification on public open graph-theory conjectures
+  using local consumer hardware (Apple Silicon M5 Max) and public read-only
+  Lean 4 kernels; involves no autonomous self-modification, training runs, or
+  external system side effects beyond public open-source proof submissions.
+design: >
+  Evaluate a four-problem pilot batch of open graph-theory conjectures from
+  E. DeLaVina's Written on the Wall II (WOWII) list as formalized in
+  google-deepmind/formal-conjectures (pinned commit
+  9c07ad104a66d835e6318480010d5c17f904adec): Conjectures 418b, 434d, 402, and
+  137. Each conjecture is attacked with a two-stage local-first workflow:
+  (1) falsification-first computational search on small connected graphs to
+  surface explicit counterexamples before attempting a proof, and (2) closed-loop
+  Lean 4 proof synthesis treating the Lean 4 kernel (0 sorry, 0 native_decide,
+  standard axioms [propext, Classical.choice, Quot.sound] only) as a strict
+  oracle. Every candidate proof is audited for exact statement fidelity against
+  formal-conjectures and submitted to the independent Palomar Registry for
+  multi-kernel mechanical verification and editorial review. All outcomes—both
+  registered acceptances and editorial withdrawals—are recorded in full in
+  results/RES-0001 through RES-0004.
+metrics:
+  - "External mechanical verification pass rate (Palomar multi-kernel Lean 4 CI, standard axioms only, zero sorry, zero native_decide)."
+  - "Independent editorial acceptance and permanent Palomar Registry registration rate."
+  - "Exact statement-fidelity match to google-deepmind/formal-conjectures and downstream PR acceptance (CLA + CI checks)."
+  - "Full disclosure of negative/withdrawn outcomes where mechanical correctness does not meet editorial significance."
+analysis_plan: >
+  Record one append-only result file (RES-0001 through RES-0004) per submitted
+  conjecture with exact GitHub commit SHAs, SHA-256 digests of Challenge.lean
+  and Solution.lean, Palomar verification run references, permanent registry
+  IDs where minted, and explicit failure/withdrawal rationale where rejected.
+  Results remain status 'reported' until an independent participant files a
+  confirming reproduction verification record.
+stop_conditions:
+  - "Stop submission if any candidate proof relies on sorryAx, native_decide, Lean.trustCompiler, or custom axioms."
+  - "Withdraw immediately if external editorial review flags a statement mismatch or determines the result is too routine for the registry."
+provenance:
+  author: ryan-bethencourt
+  requested_by: ryan-bethencourt
+  model_version: gemini-neon
+  date: "2026-12-14"
+  limitation_origin: declared-constraint
+  notes: >
+    Retrospective registration of the initial 4-problem WOWII public Lean 4
+    pilot batch submitted December 12-15, 2026 (all four outcomes—3 registered
+    acceptances and 1 editorial withdrawal—are disclosed in full as required by
+    AGENTS.md). Because this record is documented after execution, deviations
+    explicitly note its retrospective preregistration status.
