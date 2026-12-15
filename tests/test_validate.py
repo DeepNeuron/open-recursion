@@ -635,7 +635,7 @@ def resolve(status, by, dissent="I still disagree."):
     def fn(d):
         d["status"] = status
         d["resolution"] = {"resolved_by": by, "date": "2026-12-10", "rationale": "r"}
-        if dissent:
+        if dissent is not None:
             d["resolution"]["dissent"] = dissent
     return fn
 
@@ -656,15 +656,27 @@ def test_resolver_needs_the_permission(repo):
     assert "OBJ" in codes(repo)
 
 
-def test_rejection_must_preserve_dissent(repo):
+@pytest.mark.parametrize(("status", "dissent", "valid"), [
+    ("resolved-rejected", None, False),
+    ("resolved-rejected", "", False),
+    ("resolved-rejected", " \t\n", False),
+    ("resolved-rejected", "\u2003", False),
+    ("resolved-rejected", "\n  I still disagree.  \n", True),
+    ("resolved-upheld", None, True),
+])
+def test_rejection_must_preserve_dissent(repo, status, dissent, valid):
     add_cast(repo)
     edit(repo, "governance/authority.yaml", lambda d: d["grants"].append(
         {"participant": "outsider", "permission": "resolve_objections", "basis": "delegation",
          "granted_by": "deep-prasad", "date": "2026-12-10"}))
-    edit(repo, "objections/OBJ-0001.yaml", resolve("resolved-rejected", "outsider", dissent=None))
-    assert "OBJ" in codes(repo)
-    edit(repo, "objections/OBJ-0001.yaml", resolve("resolved-rejected", "outsider"))
-    assert validate(repo) == []
+    rel = "objections/OBJ-0001.yaml"
+    edit(repo, rel, resolve(status, "outsider", dissent=dissent))
+    findings = validate(repo)
+    if valid:
+        assert findings == []
+    else:
+        assert [(f.code, f.path) for f in findings] == [("OBJ", rel)]
+        assert "dissent" in findings[0].message
 
 
 def test_resolved_objection_needs_resolution(repo):
