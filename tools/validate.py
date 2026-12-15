@@ -17,6 +17,7 @@ import argparse
 import hashlib
 import json
 import math
+import re
 import subprocess
 import sys
 from dataclasses import dataclass
@@ -56,6 +57,8 @@ CLASSED_DOCS = {
 HUMAN_ONLY = {"merge", "amend_governance", "authorize_consequential", "resolve_objections"}
 NON_MODEL_INDEPENDENCE = {"human-affiliated", "human-external", "external-institution"}
 CONFIRMING_INDEPENDENCE = {"human-external", "external-institution"}
+LEAN4_STANDARD_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
+PALOMAR_ID_RE = re.compile(r"^PALOMAR-[0-9]{4}-[0-9]{2}-[0-9]{2}-[0-9]{6}$")
 
 
 DIGEST_EXCLUDED = ("status",)
@@ -386,6 +389,29 @@ def validate(root, base: str | None = None) -> list[Finding]:
             if artifact["sha256"] != artifacts[first]["sha256"]:
                 add("ARTIFACT", rel, f"reproduction.artifacts[{index}] and [{first}] "
                                      f"give different SHA-256 digests for {path!r}")
+
+        fv = data["reproduction"].get("formal_verification")
+        if fv is not None:
+            for field in ("toolchain", "repository"):
+                if not fv[field].strip():
+                    add("FORMAL", rel, f"reproduction.formal_verification.{field} must not be blank")
+            for idx, thm in enumerate(fv.get("theorems", [])):
+                if not thm.strip():
+                    add("FORMAL", rel, f"reproduction.formal_verification.theorems[{idx}] must not be blank")
+            axioms = fv.get("axioms")
+            if axioms is not None:
+                for idx, ax in enumerate(axioms):
+                    if not ax.strip():
+                        add("FORMAL", rel, f"reproduction.formal_verification.axioms[{idx}] must not be blank")
+            if fv["prover"] == "lean4" and fv["standard_axioms_only"] and axioms is not None:
+                non_standard = sorted(ax for ax in axioms if ax not in LEAN4_STANDARD_AXIOMS)
+                if non_standard:
+                    add("FORMAL", rel, "standard_axioms_only is true for lean4, but non-standard "
+                                       f"axiom(s) are listed: {', '.join(non_standard)}")
+            reg_id = fv.get("registry_id")
+            if reg_id is not None and reg_id.upper().startswith("PALOMAR-"):
+                if not PALOMAR_ID_RE.match(reg_id):
+                    add("FORMAL", rel, f"registry_id {reg_id!r} does not match PALOMAR-YYYY-MM-DD-XXXXXX")
 
         status = data["status"]
         repro = [
