@@ -411,7 +411,13 @@ def validate(root, base: str | None = None) -> list[Finding]:
             add("REF", rel, f"target {data['target']!r} is not a record")
         pinned = data.get("target_sha256")
         stale = target is not None and pinned is not None and pinned != record_digest(target[1])
-        if stale:
+        # A retraction adds a required reason. Keep a pin of the original
+        # result as history only, never as evidence for the revised record.
+        historical = (
+            stale and target[0] == "result" and target[1]["status"] == "retracted"
+            and pinned == record_digest({k: v for k, v in target[1].items() if k != "retraction_reason"})
+        )
+        if stale and not historical:
             add("STALE", rel, f"{data['target']} has changed since this verification checked it "
                               "(target_sha256 does not match), so it no longer supports the target's status")
         verifier = data["verifier"]

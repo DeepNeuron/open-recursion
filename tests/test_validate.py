@@ -588,6 +588,48 @@ def test_edit_after_pinned_verification_is_stale(repo):
     assert "CONF" in found  # the stale reproduction no longer supports the status
 
 
+def test_retraction_preserves_original_verification_and_digests_the_reason(repo):
+    add_cast(repo)
+    add_result(repo, status="independently-confirmed")
+    pinned_reproduction(repo)
+    result = "results/RES-0001.yaml"
+    verification_path = repo / "verifications/VER-0001.yaml"
+    original = verification_path.read_bytes()
+    pin = load_yaml(verification_path)["target_sha256"]
+
+    edit(repo, result, lambda d: d.update(status="retracted", retraction_reason="Wrong units."))
+    assert record_digest(load_yaml(repo / result)) != pin
+    assert validate(repo) == []
+    assert verification_path.read_bytes() == original
+
+    edit(repo, result, lambda d: d.update(summary="A different claim."))
+    assert codes(repo) == {"STALE"}
+
+
+def test_pin_of_retracted_result_still_covers_its_reason(repo):
+    add_cast(repo)
+    add_result(repo, status="retracted")
+    result = "results/RES-0001.yaml"
+    edit(repo, result, lambda d: d.update(retraction_reason="Wrong units."))
+    pinned_reproduction(repo)
+    assert validate(repo) == []
+    edit(repo, result, lambda d: d.update(retraction_reason="Wrong input file."))
+    assert codes(repo) == {"STALE"}
+
+
+def test_reason_on_active_result_cannot_bypass_stale_check(repo):
+    add_cast(repo)
+    add_result(repo, status="independently-confirmed")
+    pinned_reproduction(repo)
+    edit(repo, "results/RES-0001.yaml", lambda d: d.update(retraction_reason="Wrong units."))
+    assert {"STALE", "CONF"} <= codes(repo)
+
+
+def test_retraction_still_requires_a_reason(repo):
+    add_result(repo, status="retracted")
+    assert "SCHEMA" in codes(repo)
+
+
 def test_reformatting_the_target_keeps_the_pin(repo):
     add_cast(repo)
     add_result(repo, status="independently-confirmed")
