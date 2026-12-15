@@ -31,5 +31,5 @@ jobs:
           else
             python tools/validate.py
           fi
-      - name: Seeded-violation tests
-        run: python -m pytest tests -q
+      - name: Governance and public instrument tests
+        run: python -m pytest tests docs/public-instruments -q

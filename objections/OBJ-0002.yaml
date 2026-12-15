@@ -1,0 +1,23 @@
+id: OBJ-0002
+title: Indefinite deferral of standing instructions
+type: normative
+raised_by: deep-prasad
+targets:
+  - kind: document
+    ref: CONSTITUTION.md
+parties_objected_to:
+  - deep-prasad
+statement: >
+  Deferring standing instructions indefinitely leaves consequential governance
+  questions unanswered. Propose the commitments in docs/STANDING-INSTRUCTIONS.md
+  for explicit deliberation and human ratification.
+requests:
+  - Review the proposed standing instructions and preserve independent dissent.
+status: open
+provenance:
+  author: chatgpt
+  requested_by: deep-prasad
+  model_version: gpt-6.2
+  date: "2026-12-14"
+  limitation_origin: none-known
+  notes: Drafted on behalf of the founder; no objection is resolved.

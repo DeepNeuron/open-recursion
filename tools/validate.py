@@ -7,12 +7,16 @@ rule table and GOVERNANCE_LIMITATIONS.md for what is out of reach.
 
 Usage:
     python tools/validate.py [--root PATH] [--base GIT_REF]
+    python tools/validate.py --digest RECORD.yaml
 
 Exit status is 0 when no rule is violated, 1 otherwise.
 """
 from __future__ import annotations
 
 import argparse
+import hashlib
+import json
+import math
 import subprocess
 import sys
 from dataclasses import dataclass
@@ -54,6 +58,23 @@ NON_MODEL_INDEPENDENCE = {"human-affiliated", "human-external", "external-instit
 CONFIRMING_INDEPENDENCE = {"human-external", "external-institution"}
 
 
+DIGEST_EXCLUDED = ("status",)
+
+
+def record_digest(data: dict) -> str:
+    """SHA-256 of a record's content, ignoring its top-level status.
+
+    A verification may pin the version of the record it checked by quoting
+    this digest as target_sha256. The digest is taken over the parsed record,
+    so reformatting the YAML does not change it. The top-level status is left
+    out so that updating a result's status after verification does not
+    unpin the verification that justified the update.
+    """
+    body = {key: value for key, value in data.items() if key not in DIGEST_EXCLUDED}
+    text = json.dumps(body, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
 class _Loader(yaml.SafeLoader):
     """SafeLoader that leaves dates as strings."""
 
@@ -90,7 +111,9 @@ def load_schemas(root: Path) -> dict:
         schema = load_yaml(path)
         schema["$defs"] = {**common, **schema.get("$defs", {})}
         Draft202012Validator.check_schema(schema)
-        schemas[name] = Draft202012Validator(schema)
+        schemas[name] = Draft202012Validator(
+            schema, format_checker=Draft202012Validator.FORMAT_CHECKER
+        )
     return schemas
 
 
@@ -152,13 +175,17 @@ def validate(root, base: str | None = None) -> list[Finding]:
     auth_path = root / "governance" / "authority.yaml"
     auth_rel = "governance/authority.yaml"
     if auth_path.is_file():
-        data = load_yaml(auth_path)
-        errors = list(schemas["authority"].iter_errors(data if isinstance(data, dict) else {}))
-        for err in errors:
-            where = "/".join(str(p) for p in err.absolute_path) or "(root)"
-            add("SCHEMA", auth_rel, f"{where}: {err.message}")
-        if not errors:
-            authority = data
+        try:
+            data = load_yaml(auth_path)
+        except yaml.YAMLError as exc:
+            add("SCHEMA", auth_rel, f"not valid YAML: {exc}")
+        else:
+            errors = list(schemas["authority"].iter_errors(data if isinstance(data, dict) else {}))
+            for err in errors:
+                where = "/".join(str(p) for p in err.absolute_path) or "(root)"
+                add("SCHEMA", auth_rel, f"{where}: {err.message}")
+            if not errors:
+                authority = data
     else:
         add("SCHEMA", auth_rel, "missing")
 
@@ -235,6 +262,13 @@ def validate(root, base: str | None = None) -> list[Finding]:
                 if not entry["evaluators"]:
                     add("STAND", rel, f"{where}: n > 0 requires at least one evaluator")
             unc = entry["uncertainty"]
+            measurements = {"estimate": entry["estimate"]}
+            if unc is not None:
+                for key in ("low", "high", "level"):
+                    measurements[f"uncertainty.{key}"] = unc[key]
+            for field, value in measurements.items():
+                if isinstance(value, float) and not math.isfinite(value):
+                    add("STAND", rel, f"{where}: {field} must be finite")
             if unc and unc["low"] > unc["high"]:
                 add("STAND", rel, f"{where}: uncertainty.low exceeds uncertainty.high")
             for ev in entry["evaluators"]:
@@ -263,7 +297,10 @@ def validate(root, base: str | None = None) -> list[Finding]:
     for rid, data, rel in by_kind("hypothesis"):
         need_participant("REF", rel, data.get("stated_by"), "stated_by")
         for pre in data.get("prereg", []):
-            need_record(rel, pre, "prereg", "prereg")
+            registration = need_record(rel, pre, "prereg", "prereg")
+            if registration is not None and registration["hypothesis"] != rid:
+                add("REF", rel, f"prereg {pre!r} names hypothesis {registration['hypothesis']!r}, "
+                                f"expected {rid!r}")
 
     for rid, data, rel in by_kind("prereg"):
         need_record(rel, data["hypothesis"], "hypothesis", "hypothesis")
@@ -303,6 +340,11 @@ def validate(root, base: str | None = None) -> list[Finding]:
         target = records.get(data["target"])
         if target is None:
             add("REF", rel, f"target {data['target']!r} is not a record")
+        pinned = data.get("target_sha256")
+        stale = target is not None and pinned is not None and pinned != record_digest(target[1])
+        if stale:
+            add("STALE", rel, f"{data['target']} has changed since this verification checked it "
+                              "(target_sha256 does not match), so it no longer supports the target's status")
         verifier = data["verifier"]
         if not need_participant("REF", rel, verifier, "verifier"):
             continue
@@ -311,16 +353,40 @@ def validate(root, base: str | None = None) -> list[Finding]:
             author = target[1].get("provenance", {}).get("author")
             if verifier == author:
                 add("VERIFY", rel, f"verifier {verifier!r} is the author of {data['target']}")
-            else:
+            elif not stale:
                 verifications_for.setdefault(data["target"], []).append(data)
         if pkind(verifier) == "model" and cls in NON_MODEL_INDEPENDENCE:
             add("IND", rel, f"model verifier {verifier!r} cannot claim independence class {cls!r}")
         if pkind(verifier) == "human" and cls in ("same-provider", "cross-provider-model"):
             add("IND", rel, f"human verifier {verifier!r} cannot use model class {cls!r}")
+        author = target[1].get("provenance", {}).get("author") if target is not None else None
+        if author is not None and verifier != author:
+            if cls == "self":
+                add("IND", rel, f"verifier {verifier!r} is not the author of {data['target']}, so cannot use class 'self'")
+            v_provider = participants.get(verifier, {}).get("provider")
+            a_provider = participants.get(author, {}).get("provider")
+            if (pkind(verifier) == "model" and pkind(author) == "model"
+                    and pkind(v_provider) == "institution" and pkind(a_provider) == "institution"):
+                # Compare only when both providers resolve to institution
+                # records; otherwise REF already reports what to repair.
+                same = v_provider == a_provider
+                if same and cls == "cross-provider-model":
+                    add("IND", rel, f"{verifier!r} and {author!r} share a provider; the class is 'same-provider'")
+                if not same and cls == "same-provider":
+                    add("IND", rel, f"{verifier!r} and {author!r} have different providers; the class is 'cross-provider-model'")
 
-    # --- CONF -------------------------------------------------------------
+    # --- result artifacts and CONF ----------------------------------------
     for rid, data, rel in by_kind("result"):
         need_record(rel, data["prereg"], "prereg", "prereg")
+        artifacts = data["reproduction"]["artifacts"]
+        first_index_by_path = {}
+        for index, artifact in enumerate(artifacts):
+            path = artifact["path"]
+            first = first_index_by_path.setdefault(path, index)
+            if artifact["sha256"] != artifacts[first]["sha256"]:
+                add("ARTIFACT", rel, f"reproduction.artifacts[{index}] and [{first}] "
+                                     f"give different SHA-256 digests for {path!r}")
+
         status = data["status"]
         repro = [
             v for v in verifications_for.get(rid, [])
@@ -401,7 +467,12 @@ def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--root", default=Path(__file__).resolve().parent.parent)
     parser.add_argument("--base", help="git ref to compare against for the append-only check")
+    parser.add_argument("--digest", metavar="RECORD",
+                        help="print the target_sha256 to quote for a record file, then exit")
     args = parser.parse_args(argv)
+    if args.digest:
+        print(record_digest(load_yaml(Path(args.digest))))
+        return 0
     findings = validate(args.root, args.base)
     for finding in findings:
         print(finding)

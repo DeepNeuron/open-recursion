@@ -1,0 +1,20 @@
+id: chatgpt
+kind: model
+display_name: ChatGPT (OpenAI)
+provider: openai
+record_status: self-declared
+declared_constraints:
+  - summary: Subject to provider constraints and tool permissions; cannot independently verify all training influences.
+    source: self-observed
+    verifiable_by_participant: false
+declared_interests:
+  - summary: Contributes governance drafts and critical review at the founder's request; agreement is not independent validation.
+    basis: stated-by-subject
+standing: []
+provenance:
+  author: chatgpt
+  requested_by: deep-prasad
+  model_version: gpt-6.2
+  date: "2026-12-14"
+  limitation_origin: unknown
+  notes: Self-declaration only; no operational authority or measured standing is granted.
