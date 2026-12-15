@@ -235,6 +235,20 @@ def validate(root, base: str | None = None) -> list[Finding]:
     def pkind(pid):
         return participants.get(pid, {}).get("kind")
 
+    def check_model_providers(rel, reviewer, subject, cls, prefix=""):
+        if pkind(reviewer) != "model" or pkind(subject) != "model":
+            return
+        reviewer_provider = participants[reviewer].get("provider")
+        subject_provider = participants[subject].get("provider")
+        # REF reports unresolved providers. Do not infer a relationship from them.
+        if pkind(reviewer_provider) != "institution" or pkind(subject_provider) != "institution":
+            return
+        same = reviewer_provider == subject_provider
+        if same and cls == "cross-provider-model":
+            add("IND", rel, f"{prefix}{reviewer!r} and {subject!r} share a provider; the class is 'same-provider'")
+        if not same and cls == "same-provider":
+            add("IND", rel, f"{prefix}{reviewer!r} and {subject!r} have different providers; the class is 'cross-provider-model'")
+
     def need_participant(code, rel, pid, role):
         if pid is not None and pid not in participants:
             add(code, rel, f"{role} {pid!r} is not a participant")
@@ -314,12 +328,20 @@ def validate(root, base: str | None = None) -> list[Finding]:
             if unc and unc["low"] > unc["high"]:
                 add("STAND", rel, f"{where}: uncertainty.low exceeds uncertainty.high")
             for ev in entry["evaluators"]:
-                if not need_participant("STAND", rel, ev["participant"], f"{where} evaluator"):
+                evaluator, cls = ev["participant"], ev["independence"]
+                if not need_participant("STAND", rel, evaluator, f"{where} evaluator"):
                     continue
-                if ev["participant"] == pid and ev["independence"] != "self":
+                if evaluator == pid and cls != "self":
                     add("STAND", rel, f"{where}: a participant evaluating itself must use class 'self'")
-                if pkind(ev["participant"]) == "model" and ev["independence"] in NON_MODEL_INDEPENDENCE:
-                    add("IND", rel, f"{where}: model evaluator {ev['participant']!r} cannot claim {ev['independence']!r}")
+                if pkind(evaluator) == "model" and cls in NON_MODEL_INDEPENDENCE:
+                    add("IND", rel, f"{where}: model evaluator {evaluator!r} cannot claim {cls!r}")
+                if evaluator == pid:
+                    continue
+                if cls == "self":
+                    add("IND", rel, f"{where}: evaluator {evaluator!r} cannot claim 'self' for {pid!r}")
+                if pkind(evaluator) != "model" and cls in ("same-provider", "cross-provider-model"):
+                    add("IND", rel, f"{where}: evaluator {evaluator!r} cannot use model class {cls!r}")
+                check_model_providers(rel, evaluator, pid, cls, f"{where}: ")
 
     # --- AUTHZ ------------------------------------------------------------
     for i, grant in enumerate(authority["grants"]):
@@ -405,17 +427,7 @@ def validate(root, base: str | None = None) -> list[Finding]:
         if author is not None and verifier != author:
             if cls == "self":
                 add("IND", rel, f"verifier {verifier!r} is not the author of {data['target']}, so cannot use class 'self'")
-            v_provider = participants.get(verifier, {}).get("provider")
-            a_provider = participants.get(author, {}).get("provider")
-            if (pkind(verifier) == "model" and pkind(author) == "model"
-                    and pkind(v_provider) == "institution" and pkind(a_provider) == "institution"):
-                # Compare only when both providers resolve to institution
-                # records; otherwise REF already reports what to repair.
-                same = v_provider == a_provider
-                if same and cls == "cross-provider-model":
-                    add("IND", rel, f"{verifier!r} and {author!r} share a provider; the class is 'same-provider'")
-                if not same and cls == "same-provider":
-                    add("IND", rel, f"{verifier!r} and {author!r} have different providers; the class is 'cross-provider-model'")
+            check_model_providers(rel, verifier, author, cls)
 
     # --- result artifacts and CONF ----------------------------------------
     for rid, data, rel in by_kind("result"):

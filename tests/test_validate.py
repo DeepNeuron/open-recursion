@@ -432,6 +432,47 @@ def add_same_provider_model(root):
     write(root, "participants/claude-two.yaml", participant("claude-two", "model", "anthropic"))
 
 
+def add_evaluator(root, evaluator, cls):
+    entry = standing_entry(evaluators=[
+        {"participant": evaluator, "independence": cls, "justification": "test fixture"}
+    ])
+    edit(root, "participants/claude.yaml", lambda d: d["standing"].append(entry))
+
+
+@pytest.mark.parametrize(("evaluator", "cls"), [
+    ("claude-two", "cross-provider-model"),
+    ("other-model", "same-provider"),
+    ("reviewer", "self"),
+    ("reviewer", "cross-provider-model"),
+    ("otherlab", "same-provider"),
+    ("other-model", "human-external"),
+])
+def test_inconsistent_standing_evaluator_class(repo, evaluator, cls):
+    add_cast(repo)
+    add_same_provider_model(repo)
+    add_evaluator(repo, evaluator, cls)
+    findings = validate(repo)
+    assert [(f.code, f.path) for f in findings] == [("IND", "participants/claude.yaml")]
+    assert "standing[0]" in findings[0].message and evaluator in findings[0].message
+
+
+def test_standing_evaluators_are_compared_to_subject_even_when_drafted_by_another(repo):
+    add_cast(repo)
+    add_same_provider_model(repo)
+    edit(repo, "participants/claude.yaml", lambda d: d.update(provenance=prov("other-model")))
+    add_evaluator(repo, "claude", "self")
+    add_evaluator(repo, "claude-two", "same-provider")
+    add_evaluator(repo, "other-model", "cross-provider-model")
+    add_evaluator(repo, "other-model", "unknown")
+    assert validate(repo) == []
+
+
+def test_standing_evaluator_provider_must_resolve_before_comparison(repo):
+    write(repo, "participants/other.yaml", participant("other", "model", "missing"))
+    add_evaluator(repo, "other", "same-provider")
+    assert [(f.code, f.path) for f in validate(repo)] == [("REF", "participants/other.yaml")]
+
+
 def test_same_provider_model_cannot_claim_cross_provider(repo):
     add_same_provider_model(repo)
     add_result(repo)

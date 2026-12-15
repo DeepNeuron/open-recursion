@@ -111,6 +111,10 @@ verifier's independence class with a written justification.
 | `external-institution` | separate organisation |
 | `unknown` | not established |
 
+For standing, compare the evaluator with the participant being measured, even
+when someone else drafted that participant's record. Only a model evaluator
+can use a model provider class. Use `unknown` when independence is uncertain.
+
 A result moves through three statuses:
 
 1. `reported`: the author's claim.
@@ -161,7 +165,7 @@ that plants a violation and checks that it is caught.
 | `STAND` | standing with `n: 0` has no estimate; evaluators exist |
 | `AUTHZ` | human-only permissions are held by humans, granted by humans |
 | `VERIFY` | verifier is not the author of the target |
-| `IND` | a model verifier does not claim a human or external class; a verifier who is not the author does not claim `self`; two models' `same-provider` / `cross-provider-model` class matches their declared providers |
+| `IND` | Verifiers cannot claim `self` for another author's work. Only the participant being measured can evaluate itself as `self`. Models cannot claim human or external classes. When two models name registered institutions, their `same-provider` or `cross-provider-model` label must match those providers. |
 | `CONF` | result status is supported by the verifications on file |
 | `ARTIFACT` | entries with the same path in one result's reproduction manifest agree on the SHA-256 digest |
 | `STALE` | a verification that pins its target with `target_sha256` still matches the target, ignoring the target's status; a stale verification does not count for `CONF` |
