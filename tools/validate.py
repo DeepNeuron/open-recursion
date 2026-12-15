@@ -141,6 +141,12 @@ def load_schemas(root: Path) -> dict:
     return schemas
 
 
+def read_error(exc: OSError | UnicodeDecodeError) -> str:
+    if isinstance(exc, UnicodeDecodeError):
+        return "invalid UTF-8"
+    return f"cannot read file: {exc.strerror or type(exc).__name__}"
+
+
 def front_matter(path: Path):
     text = path.read_text(encoding="utf-8")
     if not text.startswith("---\n"):
@@ -178,7 +184,13 @@ def validate(root, base: str | None = None) -> list[Finding]:
                 add("SCHEMA", rel, "only .yaml records and README.md are allowed here")
                 continue
             try:
+                if not path.is_file():
+                    add("SCHEMA", rel, "expected a regular file")
+                    continue
                 data = load_yaml(path)
+            except (OSError, UnicodeDecodeError) as exc:
+                add("SCHEMA", rel, read_error(exc))
+                continue
             except yaml.YAMLError as exc:
                 add("SCHEMA", rel, f"not valid YAML: {exc}")
                 continue
@@ -201,6 +213,8 @@ def validate(root, base: str | None = None) -> list[Finding]:
     if auth_path.is_file():
         try:
             data = load_yaml(auth_path)
+        except (OSError, UnicodeDecodeError) as exc:
+            add("SCHEMA", auth_rel, read_error(exc))
         except yaml.YAMLError as exc:
             add("SCHEMA", auth_rel, f"not valid YAML: {exc}")
         else:
@@ -257,7 +271,11 @@ def validate(root, base: str | None = None) -> list[Finding]:
         if not path.is_file():
             add("CLASS", name, "governed document is missing")
             continue
-        fm = front_matter(path)
+        try:
+            fm = front_matter(path)
+        except (OSError, UnicodeDecodeError) as exc:
+            add("CLASS", name, read_error(exc))
+            continue
         declared = (fm or {}).get("class")
         if declared not in DOC_CLASSES:
             add("CLASS", name, "front matter must declare a statement class")
@@ -488,6 +506,15 @@ def validate(root, base: str | None = None) -> list[Finding]:
 
 
 def main(argv=None) -> int:
+    try:
+        return run_cli(argv)
+    except (OSError, UnicodeDecodeError) as exc:
+        # A digest or a required input such as a schema can fail outside the record scan.
+        print(f"Cannot read input: {exc}", file=sys.stderr)
+        return 1
+
+
+def run_cli(argv) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--root", default=Path(__file__).resolve().parent.parent)
     parser.add_argument("--base", help="git ref to compare against for the append-only check")
