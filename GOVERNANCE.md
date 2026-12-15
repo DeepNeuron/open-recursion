@@ -169,6 +169,14 @@ that plants a violation and checks that it is caught.
 | `BOUND` | a boundary in force was ratified by a human |
 | `APPEND` | no append-only record is deleted or renamed |
 
+Rule modes and `--replay` in `tools/validate.py` are non-binding
+experimental infrastructure. Every rule above remains binding in ordinary
+validation, `ARTIFACT` included. A rule's findings are reported as shadow —
+measurement only, never a violation — only inside a `--replay` run, which
+constructs that mode locally for the run, or when a caller passes
+`--shadow CODE` explicitly. Shadow findings change no rule's status, and
+nothing here promotes or demotes a rule.
+
 ## What is not machine-checked
 
 The validator checks structure and cross-references. It cannot check that a
