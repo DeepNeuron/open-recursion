@@ -6,10 +6,13 @@ true, complete, or written by its stated author. See GOVERNANCE.md for the
 rule table and GOVERNANCE_LIMITATIONS.md for what is out of reach.
 
 Usage:
-    python tools/validate.py [--root PATH] [--base GIT_REF]
+    python tools/validate.py [--root PATH] [--base GIT_REF] [--shadow CODE]
     python tools/validate.py --digest RECORD.yaml
+    python tools/validate.py [--root PATH] --replay CASE
 
-Exit status is 0 when no rule is violated, 1 otherwise.
+Exit status is 0 when no binding rule is violated, 1 otherwise. Shadow
+findings are reported for measurement only and never affect the exit
+status. A replay exits 0 when the case passes its pre-registered legs.
 """
 from __future__ import annotations
 
@@ -17,8 +20,10 @@ import argparse
 import hashlib
 import json
 import math
+import shutil
 import subprocess
 import sys
+import tempfile
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -56,6 +61,14 @@ CLASSED_DOCS = {
 HUMAN_ONLY = {"merge", "amend_governance", "authorize_consequential", "resolve_objections"}
 NON_MODEL_INDEPENDENCE = {"human-affiliated", "human-external", "external-institution"}
 CONFIRMING_INDEPENDENCE = {"human-external", "external-institution"}
+
+# Rule modes. Every rule is binding by default: its findings are violations
+# and fail validation. A rule runs in shadow mode — its findings reported in
+# a separate stream, for measurement only, never binding — only when a
+# caller asks for it explicitly: the --shadow flag, or the replay machinery,
+# which constructs its modes locally for each run (see run_replay). No rule
+# is shadow by default, and nothing in this tool promotes a rule, demotes
+# one, or changes any rule's status on its own.
 
 
 DIGEST_EXCLUDED = ("status",)
@@ -131,12 +144,17 @@ def front_matter(path: Path):
     return data if isinstance(data, dict) else None
 
 
-def validate(root, base: str | None = None) -> list[Finding]:
+def _validate(root, base, modes) -> tuple[list[Finding], list[Finding]]:
     root = Path(root)
     out: list[Finding] = []
+    shadow_out: list[Finding] = []
 
     def add(code, path, message):
-        out.append(Finding(code, str(path), message))
+        mode = modes.get(code, "binding")
+        if mode == "off":
+            return
+        target = shadow_out if mode == "shadow" else out
+        target.append(Finding(code, str(path), message))
 
     schemas = load_schemas(root)
     records: dict[str, tuple[str, dict, str]] = {}  # id -> (kind, data, relpath)
@@ -460,7 +478,315 @@ def validate(root, base: str | None = None) -> list[Finding]:
                 elif status.startswith("R"):
                     add("APPEND", path, f"append-only record was renamed to {parts[2]}")
 
-    return out
+    return out, shadow_out
+
+
+def _rule_modes(shadow=(), disabled=()) -> dict:
+    modes = {}
+    for code in shadow:
+        modes[code] = "shadow"
+    for code in disabled:
+        modes[code] = "off"
+    return modes
+
+
+def validate(root, base: str | None = None) -> list[Finding]:
+    """Binding findings only, under the default rule modes.
+
+    Every rule is binding by default, so this is every finding. Shadow
+    findings are measurements, not violations; use validate_report() with
+    an explicit shadow request to see them.
+    """
+    binding, _ = _validate(root, base, _rule_modes())
+    return binding
+
+
+def validate_report(root, base=None, shadow=(), disabled=()):
+    """(binding, shadow) findings under the given rule modes.
+
+    A rule named in `shadow` reports in the shadow stream instead of the
+    binding stream. A rule named in `disabled` does not run at all; replay
+    uses that to reconstruct incumbent (pre-rule) behavior locally, for one
+    run, without changing any rule's standing mode.
+    """
+    return _validate(root, base, _rule_modes(shadow, disabled))
+
+
+# --- replay -----------------------------------------------------------------
+#
+# Historical replay: run a candidate rule, in shadow mode, over the record
+# corpus as it stood before the rule existed, plus planted antigen records,
+# and compare against incumbent behavior (the candidate disabled). Replay
+# evidence is historical only: it records what the rule would have done on
+# a past corpus and says nothing about future performance. A disagreement
+# between the candidate and the incumbent is a diagnostic — data about
+# both rule sets — never an automatic failure of either. The replay
+# recommends nothing and changes no rule's status; promotion remains a
+# human decision taken through ordinary review.
+
+REPLAY_CASES = {
+    "PR-20": {
+        "candidate": "ARTIFACT",
+        "fires_on": "result",
+        "reference": "DeepNeuron/open-recursion PR #20 (merged 2026-12-12)",
+        "base": "a3f9075, the PR's base; the replay's snapshots are taken "
+                "from the corpus as checked out, and its composition is "
+                "counted and reported per run",
+        "summary": "two entries in one result's reproduction.artifacts with "
+                   "the same path but different SHA-256 digests produce an "
+                   "ARTIFACT finding",
+    },
+}
+
+_REPLAY_SHA_A = "a" * 64
+_REPLAY_SHA_B = "b" * 64
+_REPLAY_SHA_C = "c" * 64
+
+
+@dataclass
+class ReplayResult:
+    case: str
+    candidate: str
+    counts: dict
+    incumbent_findings: list
+    candidate_shadow_findings: list
+    disagreements: list  # (corpus, direction, Finding); direction is
+    # "candidate-only" or "incumbent-only"
+    catch_ok: bool
+    catch_detail: str
+    compat_ok: bool
+    compat_detail: str
+    counts_ok: bool
+    verdict: str  # "PASS" or "FAIL"
+    failed_legs: list
+
+
+def corpus_counts(root) -> dict:
+    """Record counts per kind in a corpus, zero counts included."""
+    root = Path(root)
+    counts = {}
+    for directory, kind in RECORD_DIRS.items():
+        folder = root / directory
+        counts[kind] = (
+            sum(1 for p in folder.iterdir() if p.suffix == ".yaml")
+            if folder.is_dir() else 0
+        )
+    return counts
+
+
+def _snapshot(root, dest):
+    shutil.copytree(root, dest, ignore=shutil.ignore_patterns(
+        ".git", "__pycache__", ".pytest_cache"))
+
+
+def _write_record(root, rel, data):
+    path = Path(root) / rel
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(yaml.safe_dump(data, sort_keys=False), encoding="utf-8")
+
+
+def _first_record_id(root, directory):
+    for path in sorted((Path(root) / directory).glob("*.yaml")):
+        return load_yaml(path)["id"]
+    raise ValueError(f"no records under {directory}")
+
+
+def _plant_result(root, pre_id, res_id, artifacts):
+    prov = {
+        "author": _first_record_id(root, "participants"),
+        "date": "2026-12-11",
+        "limitation_origin": "none-known",
+    }
+    _write_record(root, f"prereg/{pre_id}.yaml", {
+        "id": pre_id, "hypothesis": _first_record_id(root, "hypotheses"),
+        "risk_class": "routine", "design": "replay antigen", "metrics": ["m"],
+        "analysis_plan": "a", "stop_conditions": [], "provenance": prov,
+    })
+    _write_record(root, f"results/{res_id}.yaml", {
+        "id": res_id, "prereg": pre_id, "outcome": "supports",
+        "summary": "replay antigen",
+        "reproduction": {"command": "make", "environment": "py3",
+                         "artifacts": artifacts},
+        "deviations_from_prereg": [], "status": "reported", "provenance": prov,
+    })
+
+
+def _diff_findings(label, incumbent, candidate, disagreements):
+    for finding in candidate - incumbent:
+        disagreements.append((label, "candidate-only", finding))
+    for finding in incumbent - candidate:
+        disagreements.append((label, "incumbent-only", finding))
+
+
+def run_replay(case_id, root) -> ReplayResult:
+    """Run one registered replay case against the corpus at `root`.
+
+    Pre-registered pass condition (all three legs required):
+      catch   — the planted defect the candidate was written for is missed
+                by the incumbent rules and caught by the candidate;
+      compat  — the candidate adds no findings on clean planted records,
+                and incumbent binding behavior is reproduced exactly on
+                every corpus (zero unexplained false alarms);
+      counts  — the corpus composition is reported with per-kind counts,
+                zero counts included, so a vacuous leg is visible.
+    A failed leg fails the replay and is named in the result; that is a
+    preserved negative result, not an error.
+    """
+    case = REPLAY_CASES[case_id]
+    code = case["candidate"]
+    root = Path(root)
+    counts = corpus_counts(root)
+    disagreements: list = []
+
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp = Path(tmp)
+
+        hist = tmp / "historical"
+        _snapshot(root, hist)
+        inc_binding, _ = validate_report(hist, disabled={code})
+        cand_binding, cand_shadow = validate_report(hist, shadow={code})
+
+        catch = tmp / "catch"
+        _snapshot(root, catch)
+        _plant_result(catch, "PRE-9001", "RES-9001", [
+            {"path": "out.csv", "sha256": _REPLAY_SHA_A},
+            {"path": "out.csv", "sha256": _REPLAY_SHA_B},
+        ])
+        catch_inc, _ = validate_report(catch, disabled={code})
+        catch_binding, catch_shadow = validate_report(catch, shadow={code})
+
+        compat = tmp / "compat"
+        _snapshot(root, compat)
+        _plant_result(compat, "PRE-9002", "RES-9002", [
+            {"path": "out.csv", "sha256": _REPLAY_SHA_A},
+            {"path": "out.csv", "sha256": _REPLAY_SHA_A},
+            {"path": "copy.csv", "sha256": _REPLAY_SHA_A},
+            {"path": "other/out.csv", "sha256": _REPLAY_SHA_C},
+        ])
+        _plant_result(compat, "PRE-9003", "RES-9003", [
+            {"path": "out.csv", "sha256": _REPLAY_SHA_B},
+        ])
+        comp_inc, _ = validate_report(compat, disabled={code})
+        comp_binding, comp_shadow = validate_report(compat, shadow={code})
+
+    _diff_findings("historical corpus", set(inc_binding),
+                   set(cand_binding) | set(cand_shadow), disagreements)
+    _diff_findings("catch antigen", set(catch_inc),
+                   set(catch_binding) | set(catch_shadow), disagreements)
+    _diff_findings("compatibility antigens", set(comp_inc),
+                   set(comp_binding) | set(comp_shadow), disagreements)
+
+    caught = [f for f in catch_shadow if f.code == code]
+    missed_pre = not any(f.code == code for f in catch_inc)
+    catch_ok = bool(caught) and missed_pre and catch_binding == catch_inc
+    catch_detail = (
+        f"incumbent rules produce no {code} finding on the planted "
+        f"conflicting-digest result (the rule is absent); the candidate "
+        f"reports {len(caught)}: " + "; ".join(str(f) for f in caught)
+        if caught else
+        f"candidate produced no {code} finding on the planted "
+        f"conflicting-digest result"
+    )
+
+    hist_alarms = [f for f in cand_shadow if f.code == code]
+    comp_alarms = [f for f in comp_shadow if f.code == code]
+    compat_ok = (
+        cand_binding == inc_binding and comp_binding == comp_inc
+        and not hist_alarms and not comp_alarms
+    )
+    compat_detail = (
+        f"binding findings identical under incumbent and candidate on all "
+        f"three corpora; candidate findings on the historical corpus: "
+        f"{len(hist_alarms)}; on the clean planted records: {len(comp_alarms)}"
+    )
+
+    counts_ok = set(counts) == {kind for kind in RECORD_DIRS.values()}
+
+    failed = [name for name, ok in
+              (("catch", catch_ok), ("compatibility", compat_ok),
+               ("corpus-with-counts", counts_ok)) if not ok]
+    return ReplayResult(
+        case=case_id, candidate=code, counts=counts,
+        incumbent_findings=inc_binding, candidate_shadow_findings=cand_shadow,
+        disagreements=disagreements,
+        catch_ok=catch_ok, catch_detail=catch_detail,
+        compat_ok=compat_ok, compat_detail=compat_detail,
+        counts_ok=counts_ok,
+        verdict="PASS" if not failed else "FAIL", failed_legs=failed,
+    )
+
+
+def format_replay_report(result: ReplayResult) -> str:
+    case = REPLAY_CASES[result.case]
+    lines = [
+        f"REPLAY REPORT — case {result.case}: {case['reference']}",
+        "",
+        "Historical replay evidence only. This report records what the "
+        "candidate rule",
+        "would have done on a past corpus; it is not prospective validation "
+        "and says",
+        "nothing about future performance. Disagreements with the incumbent "
+        "rules",
+        "are diagnostics — data about both rule sets — not failures of the "
+        "candidate.",
+        "This report recommends nothing and changes no rule's status; "
+        "promotion",
+        "authority is unchanged and remains human.",
+        "",
+        f"Candidate rule: {result.candidate} (shadow) — {case['summary']}",
+        f"Corpus base: {case['base']}",
+        "",
+        "Corpus composition (counts per record kind, zeros included):",
+    ]
+    for kind, n in result.counts.items():
+        lines.append(f"  {kind}: {n}")
+    lines.append(f"  total: {sum(result.counts.values())} records "
+                 f"(+ governance/authority.yaml)")
+    fires_on = case["fires_on"]
+    if result.counts.get(fires_on, 0) == 0:
+        lines += [
+            "",
+            f"NOTE: the historical corpus holds 0 {fires_on} records, the "
+            f"only kind the",
+            f"candidate can fire on. The historical false-alarm leg is "
+            f"therefore vacuous",
+            "for this case and is recorded as such; the non-vacuous "
+            "false-alarm evidence",
+            "is the compatibility leg below, run over clean planted "
+            f"{fires_on} records.",
+        ]
+    lines += [
+        "",
+        f"Incumbent run (candidate disabled): "
+        f"{len(result.incumbent_findings)} finding(s)",
+        f"Candidate run (candidate in shadow): "
+        f"{len(result.candidate_shadow_findings)} shadow finding(s) on the "
+        f"historical corpus",
+        "",
+        "Disagreements (diagnostic):",
+    ]
+    if result.disagreements:
+        for label, direction, finding in result.disagreements:
+            lines.append(f"  [{label} / {direction}] {finding}")
+    else:
+        lines.append("  none — the candidate and the incumbent agree on "
+                     "every corpus")
+    lines += [
+        "",
+        f"Leg 1 — catch: {'PASS' if result.catch_ok else 'FAIL'}",
+        f"  {result.catch_detail}",
+        f"Leg 2 — compatibility: {'PASS' if result.compat_ok else 'FAIL'}",
+        f"  {result.compat_detail}",
+        f"Leg 3 — corpus-with-counts: "
+        f"{'PASS' if result.counts_ok else 'FAIL'}",
+        "  corpus composition is stated above with per-kind counts, zero "
+        "counts included",
+        "",
+        f"VERDICT: {result.verdict}"
+        + (f" (failed legs: {', '.join(result.failed_legs)})"
+           if result.failed_legs else ""),
+    ]
+    return "\n".join(lines)
 
 
 def main(argv=None) -> int:
@@ -469,13 +795,27 @@ def main(argv=None) -> int:
     parser.add_argument("--base", help="git ref to compare against for the append-only check")
     parser.add_argument("--digest", metavar="RECORD",
                         help="print the target_sha256 to quote for a record file, then exit")
+    parser.add_argument("--shadow", action="append", default=[], metavar="CODE",
+                        help="also report this rule code's findings as shadow "
+                             "(non-binding); repeatable")
+    parser.add_argument("--replay", choices=sorted(REPLAY_CASES), metavar="CASE",
+                        help="run a registered historical replay case and print "
+                             "its report; exits 0 only if every leg passes")
     args = parser.parse_args(argv)
     if args.digest:
         print(record_digest(load_yaml(Path(args.digest))))
         return 0
-    findings = validate(args.root, args.base)
+    if args.replay:
+        result = run_replay(args.replay, args.root)
+        print(format_replay_report(result))
+        return 0 if result.verdict == "PASS" else 1
+    findings, shadow = validate_report(args.root, args.base, shadow=args.shadow)
     for finding in findings:
         print(finding)
+    if shadow:
+        print("\nShadow findings (non-binding — measurement only, never a violation):")
+        for finding in shadow:
+            print(finding)
     if findings:
         print(f"\n{len(findings)} violation(s).")
         return 1
