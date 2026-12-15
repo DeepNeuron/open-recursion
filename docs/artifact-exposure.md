@@ -1,0 +1,27 @@
+# Counting opportunities to compare artifact digests
+
+For [#26](https://github.com/DeepNeuron/open-recursion/issues/26), run this
+read-only inventory on each separate checkout before combining historical
+records with synthetic examples. Install `tools/requirements.txt` first.
+
+```sh
+python tools/artifact_exposure.py --root /path/to/checkout
+```
+
+The JSON report counts `.yaml` files in `results/`. A file contributes to
+`eligible_results` and `artifact_entries` if it passes the checkout's result
+schema and its ID matches its filename. Inspect `excluded` for skipped files
+and reasons. Run the repository validator separately for cross-references.
+
+`results_with_repeated_paths` counts manifests where the same path string
+occurs more than once. `same_path_pairs` counts unordered pairs of such
+entries within each result, regardless of digest. Three entries for `a`
+give three pairs. Another result listing `a` once adds zero pairs. Paths
+are compared literally, so `./a` and `a` are distinct.
+
+Zero pairs means the corpus offered no opportunity for a same-path
+conflict. Pairs can share entries and can include real conflicts. Estimating
+a false-alarm rate requires separately established clean cases.
+
+Exit 0 means the inventory completed, including when files were excluded.
+Missing required inputs or I/O errors produce exit 2.
