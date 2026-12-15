@@ -14,7 +14,7 @@ import yaml
 
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "tools"))
-from validate import load_yaml, main, record_digest, validate  # noqa: E402
+from validate import corpus_counts, load_yaml, main, record_digest, run_replay, validate, validate_report  # noqa: E402
 
 SHA = "a" * 64
 
@@ -596,3 +596,81 @@ def test_renaming_a_record_is_detected(repo):
     git(repo, "mv", "constraints/CD-0002.yaml", "constraints/CD-0009.yaml")
     git(repo, "commit", "-q", "-m", "rename")
     assert "APPEND" in codes(repo, base="main")
+
+
+# --- shadow rules -----------------------------------------------------------
+
+def test_artifact_is_binding_by_default_and_shadow_only_on_request(repo):
+    add_result(repo)
+    edit(repo, "results/RES-0001.yaml", lambda d: d["reproduction"]["artifacts"].append(
+        {"path": "out.csv", "sha256": "b" * 64}))
+    # ARTIFACT is binding on main: the default report and validate() both
+    # return the finding, and the shadow stream is empty.
+    assert [(f.code, f.path) for f in validate(repo)] == [("ARTIFACT", "results/RES-0001.yaml")]
+    binding, shadow = validate_report(repo)
+    assert [(f.code, f.path) for f in binding] == [("ARTIFACT", "results/RES-0001.yaml")]
+    assert shadow == []
+    # Shadow reporting happens only when a caller asks for it explicitly.
+    binding, shadow = validate_report(repo, shadow={"ARTIFACT"})
+    assert binding == []
+    assert [(f.code, f.path) for f in shadow] == [("ARTIFACT", "results/RES-0001.yaml")]
+    assert "[0]" in shadow[0].message and "[1]" in shadow[0].message
+
+
+def test_shadow_artifact_digests_are_scoped_to_path_and_result(repo):
+    add_result(repo)
+    rel = "results/RES-0001.yaml"
+    second = load_yaml(repo / rel)
+    second["id"] = "RES-0002"
+    second["reproduction"]["artifacts"][0]["sha256"] = "b" * 64
+    write(repo, "results/RES-0002.yaml", second)
+    edit(repo, rel, lambda d: d["reproduction"]["artifacts"].extend([
+        {"path": "out.csv", "sha256": SHA},
+        {"path": "copy.csv", "sha256": SHA},
+        {"path": "other/out.csv", "sha256": "c" * 64},
+    ]))
+    assert validate_report(repo) == ([], [])
+
+
+def test_shadow_mode_can_be_requested_for_a_binding_rule(repo):
+    edit(repo, "objections/OBJ-0001.yaml", lambda d: d.update(id="OBJ-0002"))
+    assert "SCHEMA" in codes(repo)
+    binding, shadow = validate_report(repo, shadow={"SCHEMA"})
+    assert "SCHEMA" not in {f.code for f in binding}
+    assert {f.code for f in shadow} == {"SCHEMA"}
+
+
+def test_cli_conflicting_manifest_exits_1(repo, capsys):
+    # The R1 regression test: the historical shadow setting lives only
+    # inside --replay, so ordinary CLI validation of a conflicting
+    # artifact manifest is a violation and exits 1.
+    add_result(repo)
+    edit(repo, "results/RES-0001.yaml", lambda d: d["reproduction"]["artifacts"].append(
+        {"path": "out.csv", "sha256": "b" * 64}))
+    assert main(["--root", str(repo)]) == 1
+    assert "ARTIFACT" in capsys.readouterr().out
+
+
+# --- replay -----------------------------------------------------------------
+
+def test_corpus_counts_include_zero_kinds():
+    counts = corpus_counts(REPO)
+    assert counts["participant"] == 6
+    assert counts["result"] == 0
+    assert counts["verification"] == 0
+
+
+def test_replay_pr20_reproduces_known_behavior():
+    result = run_replay("PR-20", REPO)
+    assert result.catch_ok
+    assert result.compat_ok
+    assert result.counts_ok
+    assert result.verdict == "PASS"
+    # the corpus composition is part of the result, zero counts included,
+    # so the vacuous historical false-alarm leg is visible as vacuous
+    assert result.counts["result"] == 0
+    # the one disagreement — the candidate catches what the incumbent
+    # cannot — is recorded as a diagnostic and does not fail the replay
+    assert [(label, direction, f.code) for label, direction, f in result.disagreements] == [
+        ("catch antigen", "candidate-only", "ARTIFACT")
+    ]
