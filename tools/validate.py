@@ -380,10 +380,9 @@ def validate(root, base: str | None = None) -> list[Finding]:
 
     for rid, data, rel in by_kind("prereg"):
         need_record(rel, data["hypothesis"], "hypothesis", "hypothesis")
-        if data["risk_class"] == "consequential":
-            auth = need_record(rel, data.get("authorization"), "authorization", "authorization")
-            if auth is not None and auth["status"] != "granted":
-                add("CONSQ", rel, f"authorization {data['authorization']} has status {auth['status']!r}, not 'granted'")
+        auth = need_record(rel, data.get("authorization"), "authorization", "authorization")
+        if data["risk_class"] == "consequential" and auth is not None and auth["status"] != "granted":
+            add("CONSQ", rel, f"authorization {data['authorization']} has status {auth['status']!r}, not 'granted'")
 
     # --- RISK -------------------------------------------------------------
     for rid, data, rel in by_kind("authorization"):
