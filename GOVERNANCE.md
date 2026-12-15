@@ -125,6 +125,11 @@ A result moves through three statuses:
 3. `independently-confirmed`: a reproduction by a `human-external` or
    `external-institution` verifier.
 
+The verifier's registered kind must match any human, institution or model
+class it claims. A mismatch raises `IND` and that verification cannot support
+a result's status under `CONF`. A matching kind alone cannot establish
+whether a human or institution is actually independent.
+
 Reviews by models, from any number of providers, never move a result beyond
 `reported`. A model can never declare a human or external independence class.
 

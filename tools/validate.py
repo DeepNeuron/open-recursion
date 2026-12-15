@@ -57,6 +57,13 @@ CLASSED_DOCS = {
 HUMAN_ONLY = {"merge", "amend_governance", "authorize_consequential", "resolve_objections"}
 NON_MODEL_INDEPENDENCE = {"human-affiliated", "human-external", "external-institution"}
 CONFIRMING_INDEPENDENCE = {"human-external", "external-institution"}
+VERIFIER_KIND = {
+    "human-affiliated": "human",
+    "human-external": "human",
+    "external-institution": "institution",
+    "same-provider": "model",
+    "cross-provider-model": "model",
+}
 
 
 DIGEST_EXCLUDED = ("status",)
@@ -424,16 +431,17 @@ def validate(root, base: str | None = None) -> list[Finding]:
         if not need_participant("REF", rel, verifier, "verifier"):
             continue
         cls = data["independence"]["class"]
+        # 'self' is checked against authorship below. 'unknown' asserts no kind.
+        expected = VERIFIER_KIND.get(cls)
+        kind_matches = expected is None or pkind(verifier) == expected
+        if not kind_matches:
+            add("IND", rel, f"{pkind(verifier)} verifier {verifier!r} cannot claim independence class {cls!r}")
         if target is not None:
             author = target[1].get("provenance", {}).get("author")
             if verifier == author:
                 add("VERIFY", rel, f"verifier {verifier!r} is the author of {data['target']}")
-            elif not stale:
+            elif not stale and kind_matches:
                 verifications_for.setdefault(data["target"], []).append(data)
-        if pkind(verifier) == "model" and cls in NON_MODEL_INDEPENDENCE:
-            add("IND", rel, f"model verifier {verifier!r} cannot claim independence class {cls!r}")
-        if pkind(verifier) == "human" and cls in ("same-provider", "cross-provider-model"):
-            add("IND", rel, f"human verifier {verifier!r} cannot use model class {cls!r}")
         author = target[1].get("provenance", {}).get("author") if target is not None else None
         if author is not None and verifier != author:
             if cls == "self":
