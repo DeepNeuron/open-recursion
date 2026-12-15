@@ -27,6 +27,41 @@ properties:
           properties:
             path: {$ref: "#/$defs/text"}
             sha256: {$ref: "#/$defs/sha256"}
+      formal_verification:
+        description: >
+          Optional machine-checkable formal proof receipt pinning the prover,
+          toolchain, repository commit, axiom footprint, and external registry
+          record (such as Palomar) for formally verified mathematical results.
+        type: object
+        additionalProperties: false
+        required: [prover, toolchain, repository, commit_sha, standard_axioms_only]
+        properties:
+          prover:
+            enum: [lean4, coq, rocq, isabelle, agda, metamath, hol-light, other]
+          toolchain: {$ref: "#/$defs/text"}
+          repository: {$ref: "#/$defs/text"}
+          commit_sha:
+            type: string
+            pattern: "^[0-9a-f]{40}$"
+          theorems:
+            type: array
+            minItems: 1
+            uniqueItems: true
+            items: {$ref: "#/$defs/text"}
+          axioms:
+            type: array
+            uniqueItems: true
+            items: {$ref: "#/$defs/text"}
+          standard_axioms_only: {type: boolean}
+          registry_id:
+            type: string
+            pattern: "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+          registry_url:
+            type: string
+            pattern: "^https://\\S+$"
+          ci_run:
+            type: string
+            pattern: "^https://\\S+$"
   deviations_from_prereg:
     description: Required even when empty, so that "none" is a statement.
     type: array
