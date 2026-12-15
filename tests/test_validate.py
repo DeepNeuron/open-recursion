@@ -115,6 +115,51 @@ def test_valid_extended_fixture_passes(repo):
 
 # --- schema -----------------------------------------------------------------
 
+def test_duplicate_outcome_cannot_be_validated_or_pinned(repo, capsys):
+    add_result(repo)
+    path = repo / "results/RES-0001.yaml"
+    path.write_text('"outcome": refutes\n' + path.read_text(encoding="utf-8"), encoding="utf-8")
+
+    findings = validate(repo)
+    assert [(f.code, f.path) for f in findings] == [("SCHEMA", "results/RES-0001.yaml")]
+    assert "duplicate key 'outcome'" in findings[0].message
+    assert main(["--digest", str(path)]) == 1
+    output = capsys.readouterr()
+    assert not output.out
+    assert "duplicate key 'outcome'" in output.err
+    assert "line 1" in output.err
+
+
+def test_duplicate_nested_keys_and_authority_are_both_reported(repo):
+    for rel in ("participants/claude.yaml", "governance/authority.yaml"):
+        path = repo / rel
+        text = path.read_text(encoding="utf-8")
+        path.write_text(text.replace("provenance:\n", "provenance:\n  author: claude\n"),
+                        encoding="utf-8")
+
+    duplicates = {f.path for f in validate(repo)
+                  if f.code == "SCHEMA" and "duplicate key 'author'" in f.message}
+    assert duplicates == {"participants/claude.yaml", "governance/authority.yaml"}
+
+
+@pytest.mark.parametrize("mapping", [
+    "{id: abc, id: abc}",
+    "{true: abc, yes: abc}",  # These resolve to the same key in SafeLoader.
+    "{<<: {id: abc, id: def}}",
+])
+def test_duplicate_keys_in_flow_mappings_are_rejected(tmp_path, mapping):
+    path = tmp_path / "nested.yaml"
+    path.write_text(f"entries: [{mapping}]\n", encoding="utf-8")
+    with pytest.raises(yaml.YAMLError, match="duplicate key"):
+        load_yaml(path)
+
+
+def test_unique_keys_are_scoped_to_each_mapping(tmp_path):
+    path = tmp_path / "dates.yaml"
+    path.write_text("- &first {date: 2026-01-01}\n- {<<: *first, date: 2026-02-01}\n", encoding="utf-8")
+    assert load_yaml(path) == [{"date": "2026-01-01"}, {"date": "2026-02-01"}]
+
+
 def test_impossible_calendar_dates_are_reported(repo):
     question = "questions/GQ-0001.yaml"
     authority = "governance/authority.yaml"

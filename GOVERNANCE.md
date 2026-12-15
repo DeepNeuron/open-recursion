@@ -14,7 +14,9 @@ procedure cannot guarantee is in `GOVERNANCE_LIMITATIONS.md`.
 ## Records
 
 Every governed artifact is a YAML record validated against a schema in
-`schemas/`. One record per file; the file name is the record id.
+`schemas/`. Each file holds one record and takes its name from the record id.
+Each key must be unique within its YAML mapping. Both validation and
+`--digest` reject repeated keys, even when the values agree.
 
 | Directory | Record | Id | Append-only |
 | --- | --- | --- | --- |

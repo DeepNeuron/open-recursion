@@ -19,6 +19,7 @@ import json
 import math
 import subprocess
 import sys
+from collections.abc import Hashable
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -76,7 +77,30 @@ def record_digest(data: dict) -> str:
 
 
 class _Loader(yaml.SafeLoader):
-    """SafeLoader that leaves dates as strings."""
+    """Leave dates as strings and reject ambiguous mappings before merging defaults."""
+
+    def compose_mapping_node(self, anchor):
+        node = super().compose_mapping_node(anchor)
+        # Check each source mapping once, before SafeLoader expands << aliases.
+        # An explicit override of an inherited default is still a single local key.
+        first = {}
+        for key, _ in node.value:
+            if not isinstance(key, yaml.ScalarNode):
+                continue  # SafeLoader handles unhashable keys.
+            if key.tag == "tag:yaml.org,2002:merge":
+                name = (key.tag, key.value)  # Distinct from a quoted "<<" field.
+            elif key.tag == "tag:yaml.org,2002:value":
+                name = key.value  # SafeLoader treats a bare "=" as a string.
+            else:
+                name = self.construct_object(key)
+                if not isinstance(name, Hashable):
+                    continue  # Let SafeLoader report the invalid key.
+            if name in first:
+                raise yaml.constructor.ConstructorError(
+                    "first occurrence", first[name], f"duplicate key {key.value!r}", key.start_mark
+                )
+            first[name] = key.start_mark
+        return node
 
 
 _Loader.yaml_implicit_resolvers = {
@@ -470,10 +494,14 @@ def main(argv=None) -> int:
     parser.add_argument("--digest", metavar="RECORD",
                         help="print the target_sha256 to quote for a record file, then exit")
     args = parser.parse_args(argv)
-    if args.digest:
-        print(record_digest(load_yaml(Path(args.digest))))
-        return 0
-    findings = validate(args.root, args.base)
+    try:
+        if args.digest:
+            print(record_digest(load_yaml(Path(args.digest))))
+            return 0
+        findings = validate(args.root, args.base)
+    except yaml.YAMLError as exc:
+        print(f"Invalid YAML: {exc}", file=sys.stderr)
+        return 1
     for finding in findings:
         print(finding)
     if findings:
