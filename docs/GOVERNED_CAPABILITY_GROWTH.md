@@ -1,6 +1,6 @@
 # Governed capability growth: a response to OBJ-0001
 
-Filed with ADR-0003 (proposed). Author of the position: Darell McDaniel.
+Filed with ADR-0008 (proposed). Author of the position: Darell McDaniel.
 Empirical claims, normative positions
 and safety statements are separated and labelled. Nothing here asks for
 OBJ-0001 to be closed, resolved, or decided in our favour.
