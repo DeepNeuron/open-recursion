@@ -181,6 +181,19 @@ def front_matter(path: Path):
     return data if isinstance(data, dict) else None
 
 
+def _check_artifacts(add, data, rel):
+    """The ARTIFACT rule: within one result, one artifact path must not
+    carry two different SHA-256 digests."""
+    artifacts = data["reproduction"]["artifacts"]
+    first_index_by_path = {}
+    for index, artifact in enumerate(artifacts):
+        path = artifact["path"]
+        first = first_index_by_path.setdefault(path, index)
+        if artifact["sha256"] != artifacts[first]["sha256"]:
+            add("ARTIFACT", rel, f"reproduction.artifacts[{index}] and [{first}] "
+                                 f"give different SHA-256 digests for {path!r}")
+
+
 def _validate(root, base, modes) -> tuple[list[Finding], list[Finding]]:
     root = Path(root)
     out: list[Finding] = []
@@ -468,14 +481,11 @@ def _validate(root, base, modes) -> tuple[list[Finding], list[Finding]]:
     # --- result artifacts and CONF ----------------------------------------
     for rid, data, rel in by_kind("result"):
         need_record(rel, data["prereg"], "prereg", "prereg")
-        artifacts = data["reproduction"]["artifacts"]
-        first_index_by_path = {}
-        for index, artifact in enumerate(artifacts):
-            path = artifact["path"]
-            first = first_index_by_path.setdefault(path, index)
-            if artifact["sha256"] != artifacts[first]["sha256"]:
-                add("ARTIFACT", rel, f"reproduction.artifacts[{index}] and [{first}] "
-                                     f"give different SHA-256 digests for {path!r}")
+        # A disabled rule is skipped, not run-and-filtered: the check is
+        # guarded here, before any of it executes, so a disabled rule can
+        # neither report nor fail inside a run that claims to exclude it.
+        if modes.get("ARTIFACT", "binding") != "off":
+            _check_artifacts(add, data, rel)
 
         status = data["status"]
         repro = [
@@ -620,6 +630,10 @@ class ReplayResult:
     case: str
     candidate: str
     counts: dict
+    exposure: dict | None  # artifact exposure of the historical corpus,
+    # in the sense of tools/artifact_exposure.py (#35); None when the
+    # case's record kind has no exposure count or it cannot be taken
+    fixture_problems: list  # SCHEMA findings on planted records, either run
     incumbent_findings: list
     candidate_shadow_findings: list
     disagreements: list  # (corpus, direction, Finding); direction is
@@ -690,24 +704,66 @@ def _diff_findings(label, incumbent, candidate, disagreements):
         disagreements.append((label, "incumbent-only", finding))
 
 
+def _fixture_problems(planted_paths, *finding_lists):
+    """SCHEMA findings on planted records, deduplicated across runs.
+
+    A planted record the schema rejects is excluded from validation
+    before the candidate rule can see it, so a leg scored over it would
+    be scored over nothing. Such a record is an unusable fixture: the
+    replay must name it and its error instead of scoring the leg.
+    """
+    problems = {
+        finding for findings in finding_lists for finding in findings
+        if finding.code == "SCHEMA" and finding.path in planted_paths
+    }
+    return sorted(problems, key=str)
+
+
+def _result_exposure(root):
+    """Artifact exposure of the corpus at `root`, counted as in
+    tools/artifact_exposure.py (#35): result files seen, files excluded
+    (with reasons), eligible results, artifact entries, same-path pairs.
+
+    The import is deferred: artifact_exposure imports load_schemas and
+    load_yaml from this module. Returns None when the count cannot be
+    taken, so the report can say so rather than fall back to raw counts.
+    """
+    try:
+        from artifact_exposure import artifact_exposure
+    except ImportError:
+        return None
+    try:
+        return artifact_exposure(Path(root))
+    except (OSError, ValueError, yaml.YAMLError):
+        return None
+
+
 def run_replay(case_id, root) -> ReplayResult:
     """Run one registered replay case against the corpus at `root`.
 
     Pre-registered pass condition (all three legs required):
       catch   — the planted defect the candidate was written for is missed
-                by the incumbent rules and caught by the candidate;
-      compat  — the candidate adds no findings on clean planted records,
-                and incumbent binding behavior is reproduced exactly on
-                every corpus (zero unexplained false alarms);
+                by the incumbent rules and caught by the candidate, on
+                the planted catch record itself (results/RES-9001.yaml);
+      compat  — the candidate adds no findings on the clean planted
+                records (results/RES-9002.yaml, results/RES-9003.yaml),
+                none on the historical corpus, and incumbent binding
+                behavior is reproduced exactly on every corpus (zero
+                unexplained false alarms);
       counts  — the corpus composition is reported with per-kind counts,
                 zero counts included, so a vacuous leg is visible.
-    A failed leg fails the replay and is named in the result; that is a
-    preserved negative result, not an error.
+    Before any leg is scored, the planted records are checked for SCHEMA
+    findings in both runs: a planted record the schema rejects never
+    reaches the candidate, so a leg depending on it cannot be scored —
+    it fails, and the result names the record and the error. A failed
+    leg fails the replay and is named in the result; that is a preserved
+    negative result, not an error.
     """
     case = REPLAY_CASES[case_id]
     code = case["candidate"]
     root = Path(root)
     counts = corpus_counts(root)
+    exposure = _result_exposure(root) if case["fires_on"] == "result" else None
     disagreements: list = []
 
     with tempfile.TemporaryDirectory() as tmp:
@@ -741,6 +797,15 @@ def run_replay(case_id, root) -> ReplayResult:
         comp_inc, _ = validate_report(compat, disabled={code})
         comp_binding, comp_shadow = validate_report(compat, shadow={code})
 
+    catch_problems = _fixture_problems(
+        {"prereg/PRE-9001.yaml", "results/RES-9001.yaml"},
+        catch_inc, catch_binding, catch_shadow)
+    compat_problems = _fixture_problems(
+        {"prereg/PRE-9002.yaml", "results/RES-9002.yaml",
+         "prereg/PRE-9003.yaml", "results/RES-9003.yaml"},
+        comp_inc, comp_binding, comp_shadow)
+    fixture_problems = sorted({*catch_problems, *compat_problems}, key=str)
+
     _diff_findings("historical corpus", set(inc_binding),
                    set(cand_binding) | set(cand_shadow), disagreements)
     _diff_findings("catch antigen", set(catch_inc),
@@ -748,7 +813,12 @@ def run_replay(case_id, root) -> ReplayResult:
     _diff_findings("compatibility antigens", set(comp_inc),
                    set(comp_binding) | set(comp_shadow), disagreements)
 
-    caught = [f for f in catch_shadow if f.code == code]
+    # The catch is credited only on the planted catch record itself. A
+    # candidate finding on any other record in the catch snapshot (a
+    # historical record with conflicting digests, say) is not this leg's
+    # evidence; it is scored by the historical part of compatibility.
+    caught = [f for f in catch_shadow
+              if f.code == code and f.path == "results/RES-9001.yaml"]
     missed_pre = not any(f.code == code for f in catch_inc)
     catch_ok = bool(caught) and missed_pre and catch_binding == catch_inc
     catch_detail = (
@@ -759,9 +829,20 @@ def run_replay(case_id, root) -> ReplayResult:
         f"candidate produced no {code} finding on the planted "
         f"conflicting-digest result"
     )
+    if catch_problems:
+        catch_ok = False
+        catch_detail = (
+            "the planted catch fixture is unusable, so this leg cannot "
+            "be scored: " + "; ".join(str(f) for f in catch_problems)
+        )
 
     hist_alarms = [f for f in cand_shadow if f.code == code]
-    comp_alarms = [f for f in comp_shadow if f.code == code]
+    # Clean findings are counted only on the clean planted records. A
+    # candidate finding anywhere else in the compatibility snapshot
+    # belongs to the historical corpus and is counted there, above.
+    comp_alarms = [f for f in comp_shadow
+                   if f.code == code and f.path in (
+                       "results/RES-9002.yaml", "results/RES-9003.yaml")]
     compat_ok = (
         cand_binding == inc_binding and comp_binding == comp_inc
         and not hist_alarms and not comp_alarms
@@ -769,16 +850,25 @@ def run_replay(case_id, root) -> ReplayResult:
     compat_detail = (
         f"binding findings identical under incumbent and candidate on all "
         f"three corpora; candidate findings on the historical corpus: "
-        f"{len(hist_alarms)}; on the clean planted records: {len(comp_alarms)}"
+        f"{len(hist_alarms)}; on the clean planted records "
+        f"(RES-9002, RES-9003): {len(comp_alarms)}"
     )
+    if compat_problems:
+        compat_ok = False
+        compat_detail = (
+            "a planted compatibility fixture is unusable, so this leg "
+            "cannot be scored: " + "; ".join(str(f) for f in compat_problems)
+        )
 
     counts_ok = set(counts) == {kind for kind in RECORD_DIRS.values()}
 
     failed = [name for name, ok in
-              (("catch", catch_ok), ("compatibility", compat_ok),
+              (("fixture-validity", not fixture_problems),
+               ("catch", catch_ok), ("compatibility", compat_ok),
                ("corpus-with-counts", counts_ok)) if not ok]
     return ReplayResult(
-        case=case_id, candidate=code, counts=counts,
+        case=case_id, candidate=code, counts=counts, exposure=exposure,
+        fixture_problems=fixture_problems,
         incumbent_findings=inc_binding, candidate_shadow_findings=cand_shadow,
         disagreements=disagreements,
         catch_ok=catch_ok, catch_detail=catch_detail,
@@ -815,16 +905,48 @@ def format_replay_report(result: ReplayResult) -> str:
     lines.append(f"  total: {sum(result.counts.values())} records "
                  f"(+ governance/authority.yaml)")
     fires_on = case["fires_on"]
-    if result.counts.get(fires_on, 0) == 0:
+    if result.exposure is not None:
+        exp = result.exposure
         lines += [
             "",
-            f"NOTE: the historical corpus holds 0 {fires_on} records, the "
-            f"only kind the",
-            f"candidate can fire on. The historical false-alarm leg is "
-            f"therefore vacuous",
-            "for this case and is recorded as such; the non-vacuous "
-            "false-alarm evidence",
-            "is the compatibility leg below, run over clean planted "
+            "Artifact exposure on the historical corpus (counted as in "
+            "tools/artifact_exposure.py, #35):",
+            f"  {fires_on} files: {exp['result_files']}",
+            f"  eligible {fires_on} records: {exp['eligible_results']}",
+            f"  artifact entries in eligible records: "
+            f"{exp['artifact_entries']}",
+            f"  same-path digest pairs (opportunities for the candidate "
+            f"to compare): {exp['same_path_pairs']}",
+        ]
+        if exp["excluded"]:
+            lines.append("  excluded files (not eligible):")
+            for name, reason in sorted(exp["excluded"].items()):
+                lines.append(f"    {name}: {reason}")
+        eligible = exp["eligible_results"]
+    else:
+        lines += [
+            "",
+            "Artifact exposure on the historical corpus could not be "
+            "counted;",
+            "eligibility below falls back to the raw file count.",
+        ]
+        eligible = result.counts.get(fires_on, 0)
+    if eligible == 0:
+        if result.counts.get(fires_on, 0) == 0:
+            held = f"holds 0 {fires_on} records"
+        else:
+            held = (f"holds {result.counts.get(fires_on, 0)} {fires_on} "
+                    f"file(s), of which 0 are eligible records")
+        lines += [
+            "",
+            f"NOTE: the historical corpus {held}, and {fires_on} records "
+            f"are the",
+            "only kind the candidate can fire on. The historical "
+            "false-alarm leg is",
+            "therefore vacuous for this case and is recorded as such; "
+            "the non-vacuous",
+            "false-alarm evidence is the compatibility leg below, run "
+            "over clean planted",
             f"{fires_on} records.",
         ]
     lines += [
@@ -843,6 +965,19 @@ def format_replay_report(result: ReplayResult) -> str:
     else:
         lines.append("  none — the candidate and the incumbent agree on "
                      "every corpus")
+    lines += [
+        "",
+        f"Fixture validity: "
+        f"{'FAIL' if result.fixture_problems else 'PASS'}",
+    ]
+    if result.fixture_problems:
+        lines.append("  planted records must validate in both runs "
+                     "before any leg is scored; these do not:")
+        for problem in result.fixture_problems:
+            lines.append(f"  {problem}")
+    else:
+        lines.append("  every planted record validates in both runs; "
+                     "the legs below are scored over usable fixtures")
     lines += [
         "",
         f"Leg 1 — catch: {'PASS' if result.catch_ok else 'FAIL'}",
