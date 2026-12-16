@@ -72,7 +72,7 @@ properties:
         provenance:
           description: Ids of the records the estimate was computed from.
           type: array
-          items: {type: string}
+          items: {type: string, pattern: '\S'}
         evaluators:
           type: array
           items:
