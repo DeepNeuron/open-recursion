@@ -10,8 +10,9 @@ properties:
   stated_by: {$ref: "#/$defs/slug"}
   status: {enum: [proposed, preregistered, supported, refuted, inconclusive, abandoned]}
   falsification_criteria:
+    description: A proposal may leave the list empty. Each listed criterion needs text.
     type: array
-    items: {type: string}
+    items: {type: string, pattern: '\S'}
   open_questions:
     type: array
     items: {type: string}
