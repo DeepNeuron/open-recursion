@@ -14,7 +14,7 @@ import yaml
 
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "tools"))
-from validate import corpus_counts, load_yaml, main, record_digest, run_replay, validate, validate_report  # noqa: E402
+from validate import RECORD_DIRS, corpus_counts, format_replay_report, load_yaml, main, record_digest, run_replay, validate, validate_report  # noqa: E402
 
 SHA = "a" * 64
 
@@ -963,15 +963,50 @@ def test_cli_conflicting_manifest_exits_1(repo, capsys):
 
 # --- replay -----------------------------------------------------------------
 
-def test_corpus_counts_include_zero_kinds():
-    counts = corpus_counts(REPO)
-    assert counts["participant"] == 6
+def controlled_corpus(tmp_path):
+    """A minimal corpus assembled by the test, so counts and replay
+    outcomes do not depend on which records the checkout happens to
+    hold. The schemas, the authority file, the governed documents, the
+    participants and the hypothesis are copied from the real corpus
+    (they validate clean there); every other record directory starts
+    empty, so the result count is zero by construction, not by the
+    checkout's current state."""
+    root = tmp_path / "corpus"
+    shutil.copytree(REPO / "schemas", root / "schemas")
+    (root / "governance").mkdir(parents=True)
+    shutil.copy2(REPO / "governance" / "authority.yaml",
+                 root / "governance" / "authority.yaml")
+    for name in ("CONSTITUTION.md", "GOVERNANCE.md",
+                 "GOVERNANCE_LIMITATIONS.md", "AGENTS.md"):
+        if (REPO / name).is_file():
+            shutil.copy2(REPO / name, root / name)
+    for directory in RECORD_DIRS:
+        (root / directory).mkdir(exist_ok=True)
+    for directory in ("participants", "hypotheses"):
+        for path in sorted((REPO / directory).glob("*.yaml")):
+            shutil.copy2(path, root / directory / path.name)
+    return root
+
+
+def test_corpus_counts_include_zero_kinds(tmp_path):
+    # A controlled corpus, not the checkout: this test asserted the
+    # checkout's participant count and broke whenever a participant
+    # record was added. One participant file and empty directories for
+    # every other kind are enough.
+    root = tmp_path / "corpus"
+    for directory in RECORD_DIRS:
+        (root / directory).mkdir(parents=True)
+    write(root, "participants/someone.yaml", participant("someone", "human"))
+    counts = corpus_counts(root)
+    assert counts["participant"] == 1
     assert counts["result"] == 0
     assert counts["verification"] == 0
+    assert set(counts) == set(RECORD_DIRS.values())
+    assert sum(counts.values()) == 1
 
 
-def test_replay_pr20_reproduces_known_behavior():
-    result = run_replay("PR-20", REPO)
+def test_replay_pr20_reproduces_known_behavior(tmp_path):
+    result = run_replay("PR-20", controlled_corpus(tmp_path))
     assert result.catch_ok
     assert result.compat_ok
     assert result.counts_ok
@@ -979,8 +1014,91 @@ def test_replay_pr20_reproduces_known_behavior():
     # the corpus composition is part of the result, zero counts included,
     # so the vacuous historical false-alarm leg is visible as vacuous
     assert result.counts["result"] == 0
+    assert result.exposure["eligible_results"] == 0
     # the one disagreement — the candidate catches what the incumbent
     # cannot — is recorded as a diagnostic and does not fail the replay
     assert [(label, direction, f.code) for label, direction, f in result.disagreements] == [
         ("catch antigen", "candidate-only", "ARTIFACT")
     ]
+
+
+# --- replay review regressions (PR #53) -------------------------------------
+
+def test_disabled_rule_is_skipped_not_filtered(repo, monkeypatch):
+    add_result(repo)
+    edit(repo, "results/RES-0001.yaml", lambda d: d["reproduction"]["artifacts"].append(
+        {"path": "out.csv", "sha256": "b" * 64}))
+
+    def forbidden(*args):
+        raise AssertionError("a disabled rule's check must not execute")
+
+    # If the ARTIFACT check ran at all under disabled={"ARTIFACT"}, this
+    # raises: a disabled rule is skipped before execution, not run and
+    # then filtered out of the findings.
+    monkeypatch.setattr("validate._check_artifacts", forbidden)
+    binding, shadow = validate_report(repo, disabled={"ARTIFACT"})
+    assert not any(f.code == "ARTIFACT" for f in binding + shadow)
+    # Positive control: the same corpus, checked with the rule enabled,
+    # does report the finding.
+    monkeypatch.undo()
+    binding, shadow = validate_report(repo)
+    assert [(f.code, f.path) for f in binding] == [("ARTIFACT", "results/RES-0001.yaml")]
+
+
+def test_replay_catch_is_pinned_to_the_planted_record(repo):
+    # A historical record with conflicting digests is not a second
+    # planted catch: the catch leg credits only RES-9001, and the
+    # historical hit is scored by the historical part of compatibility.
+    add_result(repo)
+    edit(repo, "results/RES-0001.yaml", lambda d: d["reproduction"]["artifacts"].append(
+        {"path": "out.csv", "sha256": "b" * 64}))
+    result = run_replay("PR-20", repo)
+    assert result.catch_ok
+    assert "reports 1" in result.catch_detail
+    assert "results/RES-9001.yaml" in result.catch_detail
+    assert not result.compat_ok
+    assert "on the historical corpus: 1" in result.compat_detail
+    assert "(RES-9002, RES-9003): 0" in result.compat_detail
+
+
+def test_replay_fails_when_a_schema_change_swallows_the_clean_fixture(repo):
+    # Reviewer's control: cap artifacts at 2 and RES-9002's four entries
+    # fail the schema in both runs, so the artifact loop never sees its
+    # same-path pair. The replay must not report a full PASS over a
+    # fixture that was never exercised.
+    edit(repo, "schemas/result.schema.yaml",
+         lambda d: d["properties"]["reproduction"]["properties"]["artifacts"].update(maxItems=2))
+    result = run_replay("PR-20", repo)
+    assert result.verdict == "FAIL"
+    assert not result.compat_ok
+    assert any(f.path == "results/RES-9002.yaml" for f in result.fixture_problems)
+    assert "results/RES-9002.yaml" in result.compat_detail
+
+
+def test_replay_catch_cannot_pass_on_a_historical_record_alone(repo):
+    # The schema rejects only the planted catch record; a conflicting
+    # historical record is also present. The catch leg must fail — it
+    # may not pass on the historical record's finding instead.
+    add_result(repo)
+    edit(repo, "results/RES-0001.yaml", lambda d: d["reproduction"]["artifacts"].append(
+        {"path": "out.csv", "sha256": "b" * 64}))
+    edit(repo, "schemas/result.schema.yaml", lambda d: d.update(
+        {"not": {"properties": {"id": {"const": "RES-9001"}}, "required": ["id"]}}))
+    result = run_replay("PR-20", repo)
+    assert result.verdict == "FAIL"
+    assert not result.catch_ok
+    assert any(f.path == "results/RES-9001.yaml" for f in result.fixture_problems)
+
+
+def test_replay_vacuity_follows_eligible_results_not_file_count(repo):
+    # One malformed result file raises the raw count to 1 while leaving
+    # zero eligible results: the exposure counts say so, and the
+    # historical leg is still recorded as vacuous.
+    (repo / "results" / "RES-0001.yaml").write_text("id: [\n", encoding="utf-8")
+    result = run_replay("PR-20", repo)
+    assert result.verdict == "PASS"
+    assert result.counts["result"] == 1
+    assert result.exposure["result_files"] == 1
+    assert result.exposure["eligible_results"] == 0
+    assert "RES-0001.yaml" in result.exposure["excluded"]
+    assert "vacuous" in format_replay_report(result)
