@@ -630,20 +630,32 @@ def _write_record(root, rel, data):
         yaml.safe_dump(data, stream, sort_keys=False)
 
 
-def _first_record_id(root, directory):
-    for path in sorted((Path(root) / directory).glob("*.yaml")):
-        return load_yaml(path)["id"]
-    raise ValueError(f"no records under {directory}")
+def _fixture_sources(hist, *runs):
+    """Use the same first participant and hypothesis in both fixture groups."""
+    invalid = {f.path for run in runs for f in run if f.code == "SCHEMA"}
+    ids, problems = {}, []
+    for field, directory in (("author", "participants"), ("hypothesis", "hypotheses")):
+        first = min((hist / directory).glob("*.yaml"), default=None)
+        if first is None:
+            problems.append(Finding("FIXTURE", directory + "/", f"no record for {field}"))
+            continue
+        rel = first.relative_to(hist).as_posix()
+        if rel in invalid:
+            problems.append(Finding("FIXTURE", rel, f"cannot use {field} record with a SCHEMA finding"))
+            continue
+        # The historical scan already checked the ID against the filename.
+        ids[field] = first.stem
+    return ids, problems
 
 
-def _plant_result(root, pre_id, res_id, artifacts):
+def _plant_result(root, pre_id, res_id, artifacts, *, author, hypothesis):
     prov = {
-        "author": _first_record_id(root, "participants"),
+        "author": author,
         "date": "2026-12-11",
         "limitation_origin": "none-known",
     }
     _write_record(root, f"prereg/{pre_id}.yaml", {
-        "id": pre_id, "hypothesis": _first_record_id(root, "hypotheses"),
+        "id": pre_id, "hypothesis": hypothesis,
         "risk_class": "routine", "design": "replay antigen", "metrics": ["m"],
         "analysis_plan": "a", "stop_conditions": [], "provenance": prov,
     })
@@ -687,7 +699,7 @@ def _compare_pr20(root):
     return incumbent, binding, shadow
 
 
-def _run_fixture(hist, dest, fixtures):
+def _run_fixture(hist, dest, sources, source_problems, fixtures):
     """Check the whole group before planting any of its records.
 
     Replacing a historical record could invalidate a pin in both runs
@@ -698,12 +710,12 @@ def _run_fixture(hist, dest, fixtures):
              for path in (f"prereg/{pre_id}.yaml", f"results/{res_id}.yaml")}
     occupied = [Finding("FIXTURE", path, "path already occupied in historical corpus")
                 for path in sorted(paths) if (hist / path).exists()]
-    if occupied:
-        return [], [], [], occupied
+    if occupied or source_problems:
+        return [], [], [], occupied + source_problems
 
     _snapshot(hist, dest)
     for pre_id, res_id, artifacts in fixtures:
-        _plant_result(dest, pre_id, res_id, artifacts)
+        _plant_result(dest, pre_id, res_id, artifacts, **sources)
     incumbent, binding, shadow = _compare_pr20(dest)
     problems = _fixture_problems(paths, incumbent, binding, shadow)
     return incumbent, binding, shadow, problems
@@ -742,6 +754,9 @@ def run_replay(case_id, root) -> ReplayResult:
                 unexplained false alarms);
       counts  — the corpus composition is reported with per-kind counts,
                 zero counts included, so a vacuous leg is visible.
+    Missing or schema-invalid sources for the shared author or hypothesis
+    prevent both fixture groups from running. Unrelated historical findings
+    remain available for comparison.
     An occupied fixture path fails its leg before any records for that
     leg are planted. The planted records are also checked for SCHEMA
     findings in both runs: a planted record the schema rejects never
@@ -763,16 +778,17 @@ def run_replay(case_id, root) -> ReplayResult:
         counts = corpus_counts(hist)
         exposure = _result_exposure(hist) if case["fires_on"] == "result" else None
         inc_binding, cand_binding, cand_shadow = _compare_pr20(hist)
+        sources, source_problems = _fixture_sources(hist, inc_binding, cand_binding)
 
         catch_inc, catch_binding, catch_shadow, catch_problems = _run_fixture(
-            hist, tmp / "catch", [
+            hist, tmp / "catch", sources, source_problems, [
                 ("PRE-9001", "RES-9001", [
                     {"path": "out.csv", "sha256": _REPLAY_SHA_A},
                     {"path": "out.csv", "sha256": _REPLAY_SHA_B},
                 ]),
             ])
         comp_inc, comp_binding, comp_shadow, compat_problems = _run_fixture(
-            hist, tmp / "compat", [
+            hist, tmp / "compat", sources, source_problems, [
                 ("PRE-9002", "RES-9002", [
                     {"path": "out.csv", "sha256": _REPLAY_SHA_A},
                     {"path": "out.csv", "sha256": _REPLAY_SHA_A},

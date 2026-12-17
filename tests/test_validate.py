@@ -1203,3 +1203,50 @@ def test_replay_reports_all_collisions_before_planting(tmp_path, monkeypatch, ca
     assert "prereg/PRE-9003.yaml" in report
     assert "false-alarm evidence is the compatibility leg" not in report
     assert "VERDICT: FAIL" in report
+
+
+@pytest.mark.parametrize("directory", ["participants", "hypotheses"])
+@pytest.mark.parametrize("problem", ["missing", "null", "id-only"])
+def test_replay_needs_a_usable_first_record_for_each_reference(tmp_path, directory, problem):
+    root = controlled_corpus(tmp_path)
+    folder = root / directory
+    first = min(folder.glob("*.yaml"))
+    if problem == "missing":
+        shutil.rmtree(folder)
+        expected = directory + "/"
+    else:
+        # An ID alone is enough to copy, but cannot resolve as a record.
+        write(root, first.relative_to(root), {"id": first.stem} if problem == "id-only" else None)
+        expected = first.relative_to(root).as_posix()
+
+    result = run_replay("PR-20", root)
+    assert [(f.code, f.path) for f in result.fixture_problems] == [("FIXTURE", expected)]
+    assert result.verdict == "FAIL" and result.counts_ok
+    assert not result.catch_ok and not result.compat_ok
+    assert result.disagreements == []
+
+
+def test_replay_lists_bad_sources_and_occupied_paths_before_writing(tmp_path, monkeypatch, capsys):
+    root = controlled_corpus(tmp_path)
+    first = min((root / "participants").glob("*.yaml"))
+    first.write_bytes(b"\xff")
+    (root / "hypotheses/H-0001.yaml").write_text("id: [", encoding="utf-8")
+    write(root, "results/RES-9002.yaml", {})
+
+    def forbidden(*args, **kwargs):
+        pytest.fail("a shared fixture source is unusable")
+
+    monkeypatch.setattr("validate._plant_result", forbidden)
+    assert main(["--root", str(root), "--replay", "PR-20"]) == 1
+    report = capsys.readouterr().out
+    assert "Fixture validity: FAIL" in report and "VERDICT: FAIL" in report
+    for name in (first.relative_to(root).as_posix(), "hypotheses/H-0001.yaml", "results/RES-9002.yaml"):
+        assert name in report
+
+
+def test_replay_keeps_unrelated_historical_errors_separate(tmp_path):
+    root = controlled_corpus(tmp_path)
+    write(root, "hypotheses/H-9999.yaml", {})
+    result = run_replay("PR-20", root)
+    assert any(f.path == "hypotheses/H-9999.yaml" for f in result.incumbent_findings)
+    assert result.verdict == "PASS" and not result.fixture_problems
