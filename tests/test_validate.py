@@ -207,6 +207,7 @@ def test_malformed_authority_yaml_reports_other_findings(repo):
 @pytest.mark.parametrize("scalar", [
     "!!bool maybe", "!!int +", "!!int unknown", '!!float ""', "!!float unknown",
     "!!timestamp never", "!!timestamp 2026-02-30",
+    pytest.param("!!float 1" + ":00" * 174 + ".0", id="base-60-overflow"),
 ])
 def test_invalid_tagged_scalar_cannot_be_pinned(tmp_path, capsys, scalar):
     path = tmp_path / "record.yaml"
@@ -221,12 +222,15 @@ def test_invalid_tagged_scalar_cannot_be_pinned(tmp_path, capsys, scalar):
 
 def test_invalid_tagged_scalars_do_not_hide_other_findings(repo):
     (repo / "results/RES-0001.yaml").write_text("!!int +: value\n", encoding="utf-8")
+    # PyYAML also infers base-60 floats without an explicit tag.
+    (repo / "results/RES-0002.yaml").write_text("value: 1" + ":00" * 174 + ".0\n", encoding="utf-8")
     (repo / "governance/authority.yaml").write_text("grants: !!bool maybe\n", encoding="utf-8")
     (repo / "GOVERNANCE.md").write_text("---\nclass: !!float unknown\n---\n", encoding="utf-8")
     edit(repo, "constraints/CD-0001.yaml", lambda d: d.update(participant="nobody"))
 
     assert {(f.code, f.path) for f in validate(repo)} == {
         ("SCHEMA", "results/RES-0001.yaml"),
+        ("SCHEMA", "results/RES-0002.yaml"),
         ("SCHEMA", "governance/authority.yaml"),
         ("CLASS", "GOVERNANCE.md"),
         ("REF", "constraints/CD-0001.yaml"),
@@ -235,7 +239,7 @@ def test_invalid_tagged_scalars_do_not_hide_other_findings(repo):
 
 def test_valid_tagged_scalars_keep_safe_loader_types(tmp_path):
     path = tmp_path / "types.yaml"
-    text = "[!!bool yes, !!int 0xA, !!float 1.25, !!timestamp 2024-02-29]"
+    text = "[!!bool yes, !!int 0xA, !!float 1.25, 1:02.5, !!timestamp 2024-02-29]"
     path.write_text(text, encoding="utf-8")
     assert load_yaml(path) == yaml.safe_load(text)
 

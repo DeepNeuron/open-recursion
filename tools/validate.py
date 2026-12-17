@@ -118,7 +118,7 @@ _Loader.yaml_implicit_resolvers = {
 
 def _register_scalar(kind, errors):
     # PyYAML's built-in scalar constructors can raise plain Python exceptions
-    # on malformed explicit tags. Keep these errors local to the offending file.
+    # on invalid values, including inferred tags. Keep them local to the file.
     tag = f"tag:yaml.org,2002:{kind}"
     constructor = yaml.SafeLoader.yaml_constructors[tag]
 
@@ -135,7 +135,7 @@ def _register_scalar(kind, errors):
 
 _register_scalar("bool", KeyError)
 _register_scalar("int", (ValueError, IndexError))
-_register_scalar("float", (ValueError, IndexError))
+_register_scalar("float", (ValueError, IndexError, OverflowError))
 _register_scalar("timestamp", (ValueError, AttributeError))
 
 
