@@ -179,10 +179,19 @@ def validate(root, base: str | None = None) -> list[Finding]:
     schemas = load_schemas(root)
     records: dict[str, tuple[str, dict, str]] = {}  # id -> (kind, data, relpath)
 
-    def check_regular_file(code, rel, missing_message):
+    def directory_names(directory):
+        try:
+            return {path.name for path in (root / directory).iterdir()}
+        except OSError as exc:
+            add("SCHEMA", directory, f"cannot list directory: {exc.strerror or type(exc).__name__}")
+            return None  # Still check accessible files for other diagnostics.
+
+    def check_regular_file(code, rel, missing_message, *, names=None):
+        # A fixed path can open a differently spelled file on some systems.
+        path = root / rel
         # Path.is_file() can hide stat errors as False on newer Python.
         try:
-            if S_ISREG((root / rel).stat().st_mode):
+            if (names is None or path.name in names) and S_ISREG(path.stat().st_mode):
                 return True
         except (FileNotFoundError, NotADirectoryError):
             pass
@@ -195,12 +204,8 @@ def validate(root, base: str | None = None) -> list[Finding]:
     # --- SCHEMA -----------------------------------------------------------
     # Opening verifications/ can also open Verifications/ on some systems.
     # Match Git's spelling and flag a second tree even if both names exist.
-    try:
-        root_names = {path.name for path in root.iterdir()}
-    except OSError as exc:
-        add("SCHEMA", ".", f"cannot list directory: {exc.strerror or type(exc).__name__}")
-        root_names = None  # Still check the individual directories we can reach.
-    else:
+    root_names = directory_names(".")
+    if root_names is not None:
         for name in sorted(root_names):
             expected = name.casefold()
             if name != expected and expected in RECORD_DIRS:
@@ -249,7 +254,11 @@ def validate(root, base: str | None = None) -> list[Finding]:
 
     authority = {"grants": []}
     auth_rel = "governance/authority.yaml"
-    if check_regular_file("SCHEMA", auth_rel, "missing"):
+    if root_names is None or "governance" in root_names:
+        governance_names = directory_names("governance")
+    else:
+        governance_names = set()
+    if check_regular_file("SCHEMA", auth_rel, "missing", names=governance_names):
         try:
             data = load_yaml(root / auth_rel)
         except (OSError, UnicodeDecodeError) as exc:
@@ -323,7 +332,7 @@ def validate(root, base: str | None = None) -> list[Finding]:
 
     # --- CLASS ------------------------------------------------------------
     for name, expected in CLASSED_DOCS.items():
-        if not check_regular_file("CLASS", name, "governed document is missing"):
+        if not check_regular_file("CLASS", name, "governed document is missing", names=root_names):
             continue
         try:
             fm = front_matter(root / name)

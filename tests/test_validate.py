@@ -266,6 +266,27 @@ def test_wrong_case_directory_cannot_supply_confirmation(repo, monkeypatch):
     assert any(f.code == "CONF" and f.path == "results/RES-0001.yaml" for f in findings)
 
 
+@pytest.mark.parametrize(("rel", "code", "expected"), [
+    ("governance", "SCHEMA", "governance/authority.yaml"),
+    ("governance/authority.yaml", "SCHEMA", "governance/authority.yaml"),
+    ("GOVERNANCE.md", "CLASS", "GOVERNANCE.md"),
+])
+def test_required_path_needs_the_listed_spelling(repo, monkeypatch, rel, code, expected):
+    # A case-insensitive lookup still finds the original file.
+    original = Path.iterdir
+
+    def listing(path):
+        for entry in original(path):
+            if entry == repo / rel:
+                entry = entry.with_name(entry.name.swapcase())
+            yield entry
+
+    monkeypatch.setattr(Path, "iterdir", listing)
+    finding, = validate(repo)
+    assert (finding.code, finding.path) == (code, expected)
+    assert "missing" in finding.message
+
+
 def test_misplaced_sibling_does_not_hide_canonical_records(repo, monkeypatch):
     # A case-sensitive checkout can contain both spellings.
     original = Path.iterdir
@@ -282,7 +303,7 @@ def test_misplaced_sibling_does_not_hide_canonical_records(repo, monkeypatch):
     }
 
 
-@pytest.mark.parametrize("folder", [".", "verifications"])
+@pytest.mark.parametrize("folder", [".", "governance", "verifications"])
 def test_record_directory_read_error_does_not_hide_other_findings(repo, monkeypatch, capsys, folder):
     original = Path.iterdir
 
