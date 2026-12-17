@@ -174,12 +174,23 @@ def unique(pairs):
     return obj
 
 
+class ConsistentValue(argparse.Action):
+    """Do not let a later flag silently replace a commitment or failure."""
+
+    def __call__(self, parser, namespace, values, option_string=None):
+        previous = getattr(namespace, self.dest)
+        if previous is not None and values != previous:
+            raise argparse.ArgumentError(self, "conflicting values")
+        setattr(namespace, self.dest, values)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("plan", type=Path)
     parser.add_argument("ledger", type=Path)
-    parser.add_argument("--plan-sha256", required=True)
-    parser.add_argument("--run-status", choices=["completed", "failed-execution"], required=True)
+    parser.add_argument("--plan-sha256", action=ConsistentValue, required=True)
+    parser.add_argument("--run-status", action=ConsistentValue, required=True,
+                        choices=["completed", "failed-execution"])
     args = parser.parse_args(argv)
     try:
         raw = args.plan.read_bytes()

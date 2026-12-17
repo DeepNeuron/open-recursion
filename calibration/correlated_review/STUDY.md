@@ -56,7 +56,9 @@ credit. No retry or deletion is implied.
   data, inconsistent attempts and operator-declared failure. Use
   `--run-status failed-execution` for interrupted or compromised collection
   even with complete logs.
-* Exit 2 signals invalid input or a plan hash mismatch.
+* Exit 2 signals invalid input or a plan hash mismatch. Conflicting values
+  for the plan hash or run status stop the command before scoring.
+  Repeating the same value is allowed.
 
 The primary contrast uses only altered siblings. The 10,000 draws resample
 whole families within sorted (rule, direction, focal) cells using direction

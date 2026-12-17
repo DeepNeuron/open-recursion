@@ -150,13 +150,19 @@ def test_reject_bad_slot_and_unbalanced_plan(fixture):
         study(plan, ledger, completed=True)
 
 
-def test_cli_checks_exact_plan_bytes(fixture, tmp_path, capsys):
+@pytest.fixture
+def command(fixture, tmp_path):
     plan, ledger = fixture
     p, l = tmp_path / "plan", tmp_path / "ledger"
     p.write_text(json.dumps(plan))
     l.write_text(json.dumps(ledger))
     args = [str(p), str(l), "--plan-sha256", hashlib.sha256(p.read_bytes()).hexdigest(),
             "--run-status", "completed"]
+    return args, (p, l)
+
+
+def test_cli_checks_exact_plan_bytes(command, capsys):
+    args, (p, l) = command
     assert main(args) == 0
     assert json.loads(capsys.readouterr().out)["primary"]["wins"] == 24
     l.write_text("[]")
@@ -165,3 +171,17 @@ def test_cli_checks_exact_plan_bytes(fixture, tmp_path, capsys):
     with pytest.raises(SystemExit) as err:
         main(args)
     assert err.value.code == 2
+
+
+@pytest.mark.parametrize("option", ["--run-status", "--plan-sha256"])
+def test_cli_rejects_conflicting_values_in_either_order(command, option, capsys):
+    args, _ = command
+    other = "failed-execution" if option == "--run-status" else "0" * 64
+    for conflict in ([option, other, *args], [*args, f"{option}={other}"]):
+        with pytest.raises(SystemExit) as exc:
+            main(conflict)
+        output = capsys.readouterr()
+        assert exc.value.code == 2 and not output.out
+        assert option in output.err and "conflict" in output.err.lower()
+
+    assert main([*args, option, args[args.index(option) + 1]]) == 0
