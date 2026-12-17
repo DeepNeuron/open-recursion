@@ -24,18 +24,40 @@ def findings(root):
     return sorted((f.code, f.path) for f in validate(root))
 
 
-def test_partial_distillation_across_providers_does_not_change_credit(repo):
+@pytest.fixture
+def documented_independence(tmp_path):
+    readme = (REPO / "verifications/README.md").read_text(encoding="utf-8")
+    example = readme.split("```yaml\n", 1)[1].split("```", 1)[0]
+    path = tmp_path / "example.yaml"
+    path.write_text(example, encoding="utf-8")
+    return load_yaml(path)["independence"]
+
+
+def test_partial_distillation_across_providers_does_not_change_credit(repo, documented_independence):
     v = reproduction(repo)
-    v["independence"].update(
-        lineage={"relationship": "distillation", "direction": "verifier-from-author",
-                 "source": "Fictional release note", "notes": "Partial, extent unknown."},
-        procedure={"method": "separate", "inputs": "shared", "prior_outputs": "seen",
-                   "notes": "The verifier saw the original scores."},
-    )
+    v["independence"] = documented_independence
+    assert documented_independence["class"] == "cross-provider-model"
+    assert documented_independence["lineage"]["relationship"] == "distillation"
+    assert documented_independence["procedure"]["prior_outputs"] == "seen"
     write(repo, VER, v)
     assert validate(repo) == []
     edit(repo, RESULT, lambda r: r.update(status="independently-confirmed"))
     assert findings(repo) == [("CONF", RESULT)]
+
+
+@pytest.mark.parametrize("section", ["lineage", "procedure"])
+def test_only_the_audit_pin_becomes_stale_after_disclosure(repo, documented_independence, section):
+    v = reproduction(repo)
+    write(repo, VER, v)
+    audit = verification("VER-0002", "outsider", "human-external", "audit", target=v["id"])
+    audit["target_sha256"] = record_digest(v)
+    path = "verifications/VER-0002.yaml"
+    write(repo, path, audit)
+    assert validate(repo) == []
+
+    v["independence"][section] = documented_independence[section]
+    write(repo, VER, v)
+    assert findings(repo) == [("STALE", path)]
 
 
 @pytest.mark.parametrize("provider", [None, "unregistered-lab", "outsider"])

@@ -78,3 +78,13 @@ The schema checks the form of these statements. Reviewers must assess
 their basis. Read the verification itself for this context. These fields
 give no estimate of correlation and carry no additional credit. See
 [ADR-0010](../decisions/ADR-0010.yaml) for the proposal.
+
+**Existing pins**
+
+Existing verifications need no edits. Suppose `VER-0001` pins the result
+it reproduced and an audit, `VER-0002`, pins `VER-0001`. Adding either
+section to `VER-0001` changes its digest. Its pin on the result still
+matches, but the audit now refers to an earlier version. The result's
+evidence trail lists only direct checks, so run `python tools/validate.py`
+to see the `STALE` finding on `VER-0002`. Keep the audit's original pin
+as a record of what the auditor checked.
