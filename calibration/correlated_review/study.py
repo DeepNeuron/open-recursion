@@ -1,0 +1,189 @@
+"""Summarize a locked ADR-0006 pilot offline, after key disclosure.
+
+Provenance: Codex (OpenAI GPT-6) for ericwithac, 2026-12-14.
+Limitation origin: unknown. Written by the proposal author.
+"""
+import argparse
+from collections import defaultdict
+import hashlib
+import json
+from pathlib import Path
+import random
+import re
+
+from tools.check_coverage import coverage
+from .score import ARMS, FIRST, parse_answer, score_case
+
+
+RULES = ("replacement", "cutoff", "eligibility")
+SIBLINGS = ("clean", "altered")
+SLOTS = FIRST + ARMS
+
+
+def cells(plan):
+    if not isinstance(plan, dict) or set(plan) != {"salt", "families"}:
+        raise ValueError("expected salt and families")
+    if not isinstance(plan["salt"], str) or not re.fullmatch("[0-9a-f]{64}", plan["salt"]):
+        raise ValueError("expected a 32-byte salt in lowercase hex")
+    if not isinstance(plan["families"], list) or len(plan["families"]) != 24:
+        raise ValueError("expected 24 families")
+    groups = defaultdict(list)
+    seen = set()
+    for row in plan["families"]:
+        if not isinstance(row, dict) or set(row) != {"id", "truth", "claim", "rule", "focal"}:
+            raise ValueError("invalid family fields")
+        name, truth, claim = row["id"], row["truth"], row["claim"]
+        if not isinstance(name, str) or not re.fullmatch("[A-Za-z0-9_-]+", name) or name in seen:
+            raise ValueError("invalid or repeated family ID")
+        seen.add(name)
+        if (any(type(x) is not int or not 0 <= x <= 999999 for x in (truth, claim))
+                or truth == claim):
+            raise ValueError("expected distinct integer totals from 0 to 999999")
+        if row["rule"] not in RULES or row["focal"] not in ("A1", "B1"):
+            raise ValueError("unknown rule or focal slot")
+        direction = "extra" if claim > truth else "omitted"
+        groups[row["rule"], direction, row["focal"]].append(name)
+    if any(len(group) != 2 for group in groups.values()):
+        raise ValueError("expected two families per rule, direction and focal slot")
+    return [sorted(groups[key]) for key in sorted(groups)]
+
+
+def contrast(groups, differences):
+    # One delta per whole family. Never draw siblings or answers independently.
+    rng = random.Random(41)
+    samples = sorted(
+        sum(differences[rng.choice(group)] for group in groups for _ in group) / 24
+        for _ in range(10_000)
+    )
+    lo, hi = samples[249], samples[9749]
+    values = list(differences.values())
+    return dict(mean=sum(values) / 24, wins=values.count(1), ties=values.count(0),
+                losses=values.count(-1), paired_differences=differences,
+                interval=[lo, hi], interpretation=(
+                    "supports" if lo > 0 else "against" if hi < 0 else "inconclusive"
+                ))
+
+
+def summarize(rows):
+    def rate(k, n):
+        return k / n if n else None
+
+    def pairs(kind):
+        counts = {k: sum(row[kind][k] for row in rows)
+                  for k in ("planned", "usable", "both_wrong", "same_wrong")}
+        for k in ("both_wrong", "same_wrong"):
+            counts[k + "_rate"] = rate(counts[k], counts["usable"])
+        return counts
+
+    def accuracy(slot):
+        hits = sum(row["correct"][slot] for row in rows)
+        return dict(correct=hits, accuracy=rate(hits, len(rows)),
+                    unusable=sum(slot in row["missing"] for row in rows))
+
+    def changes(arm):
+        count = sum(arm in row[event] for row in subset)
+        return {event: count, "rate": rate(count, len(subset)),
+                "unusable": sum(arm in row["missing"] for row in subset)}
+
+    if rows[0]["altered"]:
+        subset = [r for r in rows if r["shared_miss"]]
+        label, event = "shared_misses", "repaired"
+    else:
+        subset = [r for r in rows if r["correct"][r["focal"]]]
+        label, event = "initially_correct", "spoiled"
+    return {
+        "planned": len(rows), "within": pairs("within"), "across": pairs("across"),
+        "slots": {slot: accuracy(slot) for slot in SLOTS},
+        label: {"count": len(subset), "arms": {arm: changes(arm) for arm in ARMS}},
+        "mean_cited_minus_bare": rate(sum(r["cited_minus_bare"] for r in rows), len(rows)),
+    }
+
+
+def study(plan, ledger, *, completed):
+    groups = cells(plan)
+    families = plan["families"]
+    roster = [f"{f['id']}/{s}/{k}" for f in families for s in SIBLINGS for k in SLOTS]
+    if not isinstance(ledger, list):
+        raise ValueError("expected an array of responses")
+    for row in ledger:
+        if not isinstance(row, list) or len(row) != 3:
+            raise ValueError("expected [slot, status, text or null]")
+        _, status, raw = row
+        if (status == "reported" and not isinstance(raw, str)) or (
+                status != "reported" and raw is not None):
+            raise ValueError("reported slots require text and all other slots require null")
+    audit = coverage(roster, [row[:2] for row in ledger])
+    report = {"coverage": audit, "primary": None, "issues": []}
+    if any(audit[key] for key in ("missing", "unexpected", "duplicates")):
+        report["issues"].append("inconsistent ledger")
+        return report
+
+    responses = {name: (status, raw) for name, status, raw in ledger}
+    if not completed:
+        report["issues"].append("failed execution")
+    if audit["status_counts"]["withheld"]:
+        report["issues"].append("withheld data")
+    report["unusable"] = {name: status if status != "reported" else "malformed"
+                          for name, (status, raw) in responses.items() if parse_answer(raw) is None}
+    differences = {}
+    for sibling in SIBLINGS:
+        rows = []
+        for f in families:
+            prefix = f"{f['id']}/{sibling}/"
+            focal, truth = f["focal"], f["truth"]
+            status = {k: responses[prefix + k][0] for k in SLOTS}
+            raw = {k: responses[prefix + k][1] for k in SLOTS}
+            usable = parse_answer(raw[focal]) is not None
+            unrun = {k for k in SLOTS if status[k] == "unrun"}
+            if not usable and not unrun.issuperset(ARMS):
+                report["issues"].append(prefix + "unusable focal requires four unrun revisions")
+                return report
+            if unrun.intersection(FIRST) or (usable and unrun):
+                report["issues"].append(prefix + "unexpected unrun slot")
+            row = score_case(truth=truth, claim=truth if sibling == "clean" else f["claim"],
+                             focal=focal, first={k: raw[k] for k in FIRST},
+                             revisions={k: raw[k] for k in ARMS})
+            row["correct"].update({k: parse_answer(raw[k]) == truth for k in FIRST})
+            row.update(focal=focal, rule=f["rule"], missing=row["missing_first"] + row["missing_final"])
+            rows.append(row)
+            if sibling == "altered":
+                differences[f["id"]] = row["cited_minus_bare"]
+        report[sibling] = {
+            "overall": summarize(rows),
+            "by_rule": {k: summarize([r for r in rows if r["rule"] == k]) for k in RULES},
+            "by_focal": {k: summarize([r for r in rows if r["focal"] == k]) for k in ("A1", "B1")},
+        }
+    if not report["issues"]:
+        report["primary"] = contrast(groups, differences)
+    return report
+
+
+def unique(pairs):
+    obj = dict(pairs)
+    if len(obj) != len(pairs):
+        raise ValueError("duplicate JSON key")
+    return obj
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("plan", type=Path)
+    parser.add_argument("ledger", type=Path)
+    parser.add_argument("--plan-sha256", required=True)
+    parser.add_argument("--run-status", choices=["completed", "failed-execution"], required=True)
+    args = parser.parse_args(argv)
+    try:
+        raw = args.plan.read_bytes()
+        if hashlib.sha256(raw).hexdigest() != args.plan_sha256:
+            raise ValueError("plan differs from commitment")
+        report = study(json.loads(raw, object_pairs_hook=unique), json.loads(args.ledger.read_bytes()),
+                       completed=args.run_status == "completed")
+    except (OSError, ValueError) as exc:
+        parser.error(str(exc))
+    report.update(plan_sha256=args.plan_sha256, run_status=args.run_status)
+    print(json.dumps(report, indent=2, sort_keys=True))
+    return int(bool(report["issues"]))
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
