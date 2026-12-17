@@ -25,7 +25,7 @@ from pathlib import Path
 
 import yaml
 from jsonschema import Draft202012Validator
-from jsonschema.exceptions import SchemaError
+from jsonschema.exceptions import SchemaError, ValidationError
 from referencing import Registry
 from referencing.exceptions import Unresolvable
 
@@ -151,6 +151,27 @@ class SchemaInputError(ValueError):
     """A schema could not be used to check records."""
 
 
+def _object_key_error(document) -> ValidationError | None:
+    """YAML can read an unquoted key like on as True. JSON object keys must be strings."""
+    pending = [(document, ())]
+    seen = set()
+    while pending:
+        value, path = pending.pop()
+        if not isinstance(value, (list, dict)) or id(value) in seen:
+            continue
+        seen.add(id(value))  # YAML aliases can share or revisit a container.
+        mapping = isinstance(value, dict)
+        items = value.items() if mapping else enumerate(value)
+        for key, child in items:
+            if mapping and not isinstance(key, str):
+                return ValidationError(
+                    f"expected a string key, got {key!r}. Quote the key in YAML.", path=path,
+                )
+            if isinstance(child, (dict, list)):
+                pending.append((child, (*path, key)))
+    return None
+
+
 class SchemaSet(dict):
     """Compiled validators keyed by record kind."""
 
@@ -160,6 +181,10 @@ class SchemaSet(dict):
         schema = self.get(kind)
         if schema is None:
             raise SchemaInputError(f"missing schemas/{kind}.schema.yaml")
+        error = _object_key_error(record)
+        if error is not None:
+            yield error
+            return
         try:
             yield from schema.iter_errors(record)
         except Unresolvable as exc:
@@ -173,6 +198,9 @@ def _schema_document(path: Path) -> dict:
         raise SchemaInputError(f"{path}: invalid YAML: {exc}") from exc
     if not isinstance(schema, dict):
         raise SchemaInputError(f"{path}: expected a schema mapping")
+    error = _object_key_error(schema)
+    if error is not None:
+        raise SchemaInputError(f"{path}: {error.json_path}: {error.message}")
     if not isinstance(schema.get("$defs", {}), dict):
         raise SchemaInputError(f"{path}: expected a mapping for $defs")
     return schema

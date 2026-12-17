@@ -83,3 +83,37 @@ def test_uri_defined_in_the_schema_still_resolves_locally(repo):
         assert not list(schemas.iter_errors("result", 12))
         assert list(schemas.iter_errors("result", "twelve"))
     retrieve.assert_not_called()
+
+
+@pytest.mark.parametrize("kind,content", [
+    ("common", "$defs: {1: {type: string}}"),
+    ("result", "allOf: [{properties: {on: {type: boolean}}}]"),
+    ("result", "patternProperties: {null: {type: string}}"),
+])
+def test_schema_requires_string_keys_even_in_nested_objects(repo, kind, content):
+    path = repo / "schemas" / f"{kind}.schema.yaml"
+    path.write_text(content, encoding="utf-8")
+    with pytest.raises(SchemaInputError) as exc:
+        load_schemas(repo)
+    assert path.name in str(exc.value) and "string" in str(exc.value)
+
+
+def test_unquoted_record_key_does_not_interrupt_pattern_checks(repo):
+    # PyYAML reads an unquoted 'on' as True. Neither a pattern nor a
+    # property named "on" can safely be applied to a boolean key.
+    (repo / "schemas/result.schema.yaml").write_text(
+        'properties:\n  flags: {type: array, items: {patternProperties: {"on": {type: boolean}}}}\n',
+        encoding="utf-8",
+    )
+    (repo / "results/RES-0001.yaml").write_text(
+        "id: RES-0001\nflags: [{on: true}]\n", encoding="utf-8",
+    )
+    (repo / "results/RES-0002.yaml").write_text(
+        'id: RES-0002\nflags: [{"on": 7}]\n', encoding="utf-8",
+    )
+    proc = run(repo, "validate.py")
+    assert proc.returncode == 1 and not proc.stderr
+    assert "[SCHEMA] results/RES-0001.yaml: flags/0: expected a string key" in proc.stdout
+    assert "[SCHEMA] results/RES-0002.yaml: flags/0/on:" in proc.stdout
+    schemas = load_schemas(repo)
+    assert not list(schemas.iter_errors("result", {"flags": [{"on": True}]}))
