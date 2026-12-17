@@ -31,6 +31,7 @@ def test_positive_control_counts_and_clean_harm(fixture):
     report = study(*fixture, completed=True)
     assert report["coverage"]["accounted_once"] == 384
     assert report["primary"]["wins"] == 24
+    assert report["altered"]["overall"]["mean_cited_minus_bare"] == report["primary"]["mean"] == 1
     assert report["primary"]["interval"] == [1, 1]
     assert report["primary"]["interpretation"] == "supports"
     clean = report["clean"]["overall"]["initially_correct"]
@@ -114,11 +115,24 @@ def test_no_inference_for_partial_or_inconsistent_data(fixture):
     for bad in [ledger[1:], ledger + [ledger[0]], ledger + [extra]]:
         out = study(plan, bad, completed=True)
         assert out["primary"] is None and out["issues"]
-    assert study(plan, ledger, completed=False)["primary"] is None
-    for slot, status in [("A2", "withheld"), ("cited", "unrun"), ("A1", "failed")]:
-        replace(ledger, "x00/clean/" + slot, status)
-        assert study(plan, ledger, completed=True)["primary"] is None
-        replace(ledger, "x00/clean/" + slot, "reported", "10")
+        assert "clean" not in out and "altered" not in out
+
+
+@pytest.mark.parametrize("slot, status", [
+    (None, None),  # Operator declared failure despite a complete ledger.
+    ("x00/clean/A2", "withheld"),
+    ("x23/altered/cited", "unrun"),
+    ("x23/altered/B1", "failed"),  # Unusable focal with revisions on file.
+])
+def test_invalid_run_keeps_diagnostics_without_partial_scores(fixture, slot, status):
+    plan, ledger = fixture
+    if slot:
+        replace(ledger, slot, status)
+    report = study(plan, ledger, completed=slot is not None)
+    assert report["primary"] is None and report["issues"]
+    assert report["coverage"]["accounted_once"] == 384
+    assert report["unusable"] == ({slot: status} if slot else {})
+    assert "clean" not in report and "altered" not in report
 
 
 def test_reject_bad_slot_and_unbalanced_plan(fixture):

@@ -125,21 +125,28 @@ def study(plan, ledger, *, completed):
         report["issues"].append("withheld data")
     report["unusable"] = {name: status if status != "reported" else "malformed"
                           for name, (status, raw) in responses.items() if parse_answer(raw) is None}
+
+    # The altered summary repeats the primary mean. Check both siblings
+    # before scoring either one, even if the last slot is the only problem.
+    for sibling in SIBLINGS:
+        for f in families:
+            prefix = f"{f['id']}/{sibling}/"
+            usable = (prefix + f["focal"]) not in report["unusable"]
+            unrun = {k for k in SLOTS if responses[prefix + k][0] == "unrun"}
+            if not usable and not unrun.issuperset(ARMS):
+                report["issues"].append(prefix + "unusable focal requires four unrun revisions")
+            if unrun.intersection(FIRST) or (usable and unrun):
+                report["issues"].append(prefix + "unexpected unrun slot")
+    if report["issues"]:
+        return report
+
     differences = {}
     for sibling in SIBLINGS:
         rows = []
         for f in families:
             prefix = f"{f['id']}/{sibling}/"
             focal, truth = f["focal"], f["truth"]
-            status = {k: responses[prefix + k][0] for k in SLOTS}
             raw = {k: responses[prefix + k][1] for k in SLOTS}
-            usable = parse_answer(raw[focal]) is not None
-            unrun = {k for k in SLOTS if status[k] == "unrun"}
-            if not usable and not unrun.issuperset(ARMS):
-                report["issues"].append(prefix + "unusable focal requires four unrun revisions")
-                return report
-            if unrun.intersection(FIRST) or (usable and unrun):
-                report["issues"].append(prefix + "unexpected unrun slot")
             row = score_case(truth=truth, claim=truth if sibling == "clean" else f["claim"],
                              focal=focal, first={k: raw[k] for k in FIRST},
                              revisions={k: raw[k] for k in ARMS})
@@ -153,8 +160,7 @@ def study(plan, ledger, *, completed):
             "by_rule": {k: summarize([r for r in rows if r["rule"] == k]) for k in RULES},
             "by_focal": {k: summarize([r for r in rows if r["focal"] == k]) for k in ("A1", "B1")},
         }
-    if not report["issues"]:
-        report["primary"] = contrast(groups, differences)
+    report["primary"] = contrast(groups, differences)
     return report
 
 

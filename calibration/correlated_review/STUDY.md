@@ -49,10 +49,13 @@ credit. No retry or deletion is implied.
 * Exit 0 means a summary is available. Read `primary.interpretation` for
   the direction of the contrast. Even a fully accounted set of failed
   attempts can yield an inconclusive comparison with no usable pairs.
-* Exit 1 retains the coverage audit and suppresses the primary comparison.
-  This includes missing, extra or repeated slots, withheld data, inconsistent
-  attempts and operator-declared failure. Use `--run-status failed-execution`
-  for interrupted or compromised collection even with complete logs.
+* Exit 1 retains the coverage audit and lists issues. The report sets
+  `primary` to null and omits both `clean` and `altered` summaries. With
+  exactly one row per planned slot and no extras, it also lists unusable
+  responses. This exit covers missing, extra or repeated slots, withheld
+  data, inconsistent attempts and operator-declared failure. Use
+  `--run-status failed-execution` for interrupted or compromised collection
+  even with complete logs.
 * Exit 2 signals invalid input or a plan hash mismatch.
 
 The primary contrast uses only altered siblings. The 10,000 draws resample
