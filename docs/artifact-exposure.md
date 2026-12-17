@@ -8,6 +8,10 @@ records with synthetic examples. Install `tools/requirements.txt` first.
 python tools/artifact_exposure.py --root /path/to/checkout
 ```
 
+The tool lists the checkout root and requires the exact names `schemas/`
+and `results/`. An empty `results/` gives zero counts. If only `Results/`
+exists, the tool exits 2 without a report, even on a case-insensitive disk.
+
 The JSON report counts `.yaml` files in `results/`. A file contributes to
 `eligible_results` and `artifact_entries` if it passes the checkout's result
 schema and its ID matches its filename. Inspect `excluded` for skipped files

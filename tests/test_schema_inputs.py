@@ -30,6 +30,24 @@ def test_schema_pipe_is_rejected_before_waiting_for_a_writer(repo, kind):
     assert "Traceback" not in proc.stderr
 
 
+@pytest.mark.parametrize("name", ["schemas", "results"])
+def test_inventory_requires_exact_snapshot_directories(repo, monkeypatch, name):
+    from artifact_exposure import artifact_exposure
+
+    # Even if a lower-case lookup succeeds, only the listed spelling counts.
+    iterdir = Path.iterdir
+
+    def listing(path):
+        for entry in iterdir(path):
+            if path == repo and entry.name == name:
+                entry = entry.with_name(name.title())
+            yield entry
+
+    monkeypatch.setattr(Path, "iterdir", listing)
+    with pytest.raises(ValueError, match=f"missing .*{name}"):
+        artifact_exposure(repo)
+
+
 def test_shared_definitions_require_the_exact_filename(repo, monkeypatch):
     # Simulate a case-insensitive checkout even on Linux. Opening the
     # lowercase name works, but the directory lists only the uppercase one.
