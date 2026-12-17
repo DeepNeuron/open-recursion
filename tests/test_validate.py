@@ -130,6 +130,42 @@ def test_duplicate_outcome_cannot_be_validated_or_pinned(repo, capsys):
     assert "line 1" in output.err
 
 
+@pytest.mark.parametrize("fields", [
+    "!!str {=: outcome}: refutes\noutcome: supports",
+    "outcome: supports\n!!str {=: outcome}: refutes",
+    "outcome: supports\n!!value {=: outcome}: supports",
+])
+def test_tagged_duplicate_outcome_cannot_be_pinned(repo, capsys, fields):
+    add_result(repo)
+    path = repo / "results/RES-0001.yaml"
+    text = path.read_text(encoding="utf-8").replace("outcome: supports", fields)
+    path.write_text(text, encoding="utf-8")
+
+    finding, = validate(repo)
+    assert (finding.code, finding.path) == ("SCHEMA", "results/RES-0001.yaml")
+    assert "duplicate key 'outcome'" in finding.message
+    assert main(["--digest", str(path)]) == 1
+    output = capsys.readouterr()
+    assert not output.out
+    assert "duplicate key 'outcome'" in output.err
+
+
+def test_unique_tagged_keys_and_local_overrides_still_work(tmp_path):
+    path = tmp_path / "defaults.yaml"
+    text = ("defaults: &defaults {outcome: refutes}\n"
+            "result: {<<: *defaults, !!str {=: outcome}: supports, '<<': literal}\n")
+    path.write_text(text, encoding="utf-8")
+    assert load_yaml(path)["result"] == {"outcome": "supports", "<<": "literal"}
+
+
+@pytest.mark.parametrize("key", ["[a, b]", "{a: b}"])
+def test_unhashable_keys_still_report_yaml_errors(tmp_path, key):
+    path = tmp_path / "mapping.yaml"
+    path.write_text(f"? {key}\n: value\n", encoding="utf-8")
+    with pytest.raises(yaml.YAMLError, match="unhashable key"):
+        load_yaml(path)
+
+
 def test_duplicate_nested_keys_and_authority_are_both_reported(repo):
     for rel in ("participants/claude.yaml", "governance/authority.yaml"):
         path = repo / rel
@@ -206,7 +242,7 @@ def test_malformed_authority_yaml_reports_other_findings(repo):
 
 @pytest.mark.parametrize("scalar", [
     "!!bool maybe", "!!int +", "!!int unknown", '!!float ""', "!!float unknown",
-    "!!timestamp never", "!!timestamp 2026-02-30",
+    "!!timestamp never", "!!timestamp 2026-02-30", "!!timestamp {=: 2026-12-17}",
     pytest.param("!!float 1" + ":00" * 174 + ".0", id="base-60-overflow"),
 ])
 def test_invalid_tagged_scalar_cannot_be_pinned(tmp_path, capsys, scalar):
@@ -224,6 +260,7 @@ def test_invalid_tagged_scalars_do_not_hide_other_findings(repo):
     (repo / "results/RES-0001.yaml").write_text("!!int +: value\n", encoding="utf-8")
     # PyYAML also infers base-60 floats without an explicit tag.
     (repo / "results/RES-0002.yaml").write_text("value: 1" + ":00" * 174 + ".0\n", encoding="utf-8")
+    (repo / "results/RES-0003.yaml").write_text("!!timestamp {=: 2026-12-17}: value\n", encoding="utf-8")
     (repo / "governance/authority.yaml").write_text("grants: !!bool maybe\n", encoding="utf-8")
     (repo / "GOVERNANCE.md").write_text("---\nclass: !!float unknown\n---\n", encoding="utf-8")
     edit(repo, "constraints/CD-0001.yaml", lambda d: d.update(participant="nobody"))
@@ -231,6 +268,7 @@ def test_invalid_tagged_scalars_do_not_hide_other_findings(repo):
     assert {(f.code, f.path) for f in validate(repo)} == {
         ("SCHEMA", "results/RES-0001.yaml"),
         ("SCHEMA", "results/RES-0002.yaml"),
+        ("SCHEMA", "results/RES-0003.yaml"),
         ("SCHEMA", "governance/authority.yaml"),
         ("CLASS", "GOVERNANCE.md"),
         ("REF", "constraints/CD-0001.yaml"),

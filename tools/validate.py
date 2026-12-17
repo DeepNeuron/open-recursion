@@ -92,19 +92,22 @@ class _Loader(yaml.SafeLoader):
         # An explicit override of an inherited default is still a single local key.
         first = {}
         for key, _ in node.value:
-            if not isinstance(key, yaml.ScalarNode):
-                continue  # SafeLoader handles unhashable keys.
+            # SafeLoader can construct a scalar from a tagged mapping such
+            # as !!str {=: outcome}. Compare the actual keys, not node types.
             if key.tag == "tag:yaml.org,2002:merge":
+                if not isinstance(key, yaml.ScalarNode):
+                    continue  # SafeLoader expands the merge without constructing a key.
                 name = (key.tag, key.value)  # Distinct from a quoted "<<" field.
             elif key.tag == "tag:yaml.org,2002:value":
-                name = key.value  # SafeLoader treats a bare "=" as a string.
+                name = self.construct_scalar(key)  # SafeLoader retags this as a string.
             else:
                 name = self.construct_object(key)
                 if not isinstance(name, Hashable):
                     continue  # Let SafeLoader report the invalid key.
             if name in first:
+                label = key.value if isinstance(key, yaml.ScalarNode) else name
                 raise yaml.constructor.ConstructorError(
-                    "first occurrence", first[name], f"duplicate key {key.value!r}", key.start_mark
+                    "first occurrence", first[name], f"duplicate key {label!r}", key.start_mark
                 )
             first[name] = key.start_mark
         return node
@@ -136,7 +139,7 @@ def _register_scalar(kind, errors):
 _register_scalar("bool", KeyError)
 _register_scalar("int", (ValueError, IndexError))
 _register_scalar("float", (ValueError, IndexError, OverflowError))
-_register_scalar("timestamp", (ValueError, AttributeError))
+_register_scalar("timestamp", (ValueError, AttributeError, TypeError))
 
 
 def load_yaml(path: Path):
