@@ -22,6 +22,11 @@ publish an array of `[id, status]` pairs. For the four-observation example:
 [["p01", "reported"], ["p02", "failed"], ["p03", "withheld"]]
 ```
 
+Use nonempty Unicode strings without leading or trailing whitespace for
+slot IDs. A character and its JSON escape sequence identify the same slot.
+The checker rejects undecoded surrogate code units, which can make distinct
+IDs print identically. It does not normalize case or accents.
+
 Here `reported` includes positive, negative, null and inconclusive outcomes.
 `failed` means an attempted observation failed. `unrun` means it was never
 attempted. `withheld` accounts for an observation whose details the contributor

@@ -39,6 +39,45 @@ def test_malformed_inputs(roster, ledger):
         coverage(roster, ledger)
 
 
+@pytest.mark.parametrize("bad", ["slot-\ud83e", "slot-\uddea", "slot-\ud83e\uddea"])
+def test_surrogate_code_units_cannot_identify_a_slot(bad):
+    with pytest.raises(ValueError, match="roster entry 2"):
+        coverage(["first", bad], [])
+    with pytest.raises(ValueError, match="ledger row 2"):
+        coverage(["first"], [["first", "reported"], [bad, "failed"]])
+
+
+def test_cli_distinguishes_json_escapes_from_malformed_slot_ids(tmp_path):
+    roster, ledger = tmp_path / "roster.json", tmp_path / "ledger.json"
+
+    def run(planned, rows):
+        roster.write_bytes(planned)
+        ledger.write_bytes(json.dumps(rows, ensure_ascii=False).encode("utf-8", "surrogatepass"))
+        return subprocess.run(
+            [sys.executable, str(TOOLS / "check_coverage.py"), str(roster), str(ledger),
+             "--roster-sha256", hashlib.sha256(planned).hexdigest()],
+            capture_output=True, text=True,
+        )
+
+    # A JSON escape pair in the roster matches a literal UTF-8 character.
+    slot = "slot-\U0001f9ea"
+    planned = br'["slot-\ud83e\uddea"]'
+    rows = [[slot, "reported"]]
+    valid = run(planned, rows)
+    assert valid.returncode == 0
+    assert json.loads(valid.stdout)["accounted_once"] == 1
+
+    # Two separately encoded halves can otherwise count as another slot
+    # even though both IDs serialize to the same key in the report.
+    broken = "slot-\ud83e\uddea"
+    both = json.dumps([slot, broken], ensure_ascii=False).encode("utf-8", "surrogatepass")
+    rows.append([broken, "failed"])
+    for raw in (both, planned):
+        result = run(raw, rows)
+        assert result.returncode == 2 and not result.stdout
+        assert "Traceback" not in result.stderr
+
+
 def test_cli_distinguishes_missing_row_from_changed_roster(tmp_path):
     roster, ledger = tmp_path / "roster.json", tmp_path / "ledger.json"
     roster.write_bytes(b'["x"]\n')
