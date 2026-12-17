@@ -36,6 +36,7 @@ def test_empty_corpus(snapshot):
     assert report == {
         "result_files": 0, "eligible_results": 0, "artifact_entries": 0,
         "results_with_repeated_paths": 0, "same_path_pairs": 0,
+        "entries_after_first_for_path": 0,
         "matching_digest_pairs": 0, "conflicting_digest_pairs": 0,
         "results_with_digest_conflicts": 0, "excluded": {},
     }
@@ -68,6 +69,7 @@ def test_pairs_stay_within_each_result_and_exact_path(snapshot):
     assert artifact_exposure(snapshot) == {
         "result_files": 3, "eligible_results": 3, "artifact_entries": 7,
         "results_with_repeated_paths": 1, "same_path_pairs": 4,
+        "entries_after_first_for_path": 3,
         "matching_digest_pairs": 4, "conflicting_digest_pairs": 0,
         "results_with_digest_conflicts": 0, "excluded": {},
     }
@@ -89,6 +91,7 @@ def test_digest_pairs_and_validator_findings(repo, digests, matching, conflictin
     report = json.loads(run.stdout)
     expected = {
         "same_path_pairs": 3,
+        "entries_after_first_for_path": 2,
         "matching_digest_pairs": matching,
         "conflicting_digest_pairs": conflicting,
         "results_with_digest_conflicts": int(conflicting > 0),
@@ -98,6 +101,24 @@ def test_digest_pairs_and_validator_findings(repo, digests, matching, conflictin
 
     # Only the validator compares later entries against the first digest.
     assert [(f.code, f.path) for f in validate(repo)] == [("ARTIFACT", RESULT)] * findings
+
+
+@pytest.mark.parametrize("paths, repeats", [("abacad", 2), ("abcabc", 3)])
+def test_equal_pair_counts_can_have_different_numbers_of_repeats(repo, paths, repeats):
+    add_result(repo)
+    baseline = artifact_exposure(repo)
+    result = load_yaml(repo / RESULT)
+    # Each digest is distinct, so every occurrence after the first must
+    # give one finding. Both manifests have three conflicting pairs.
+    result["reproduction"]["artifacts"] = [
+        {"path": path, "sha256": str(i) * 64} for i, path in enumerate(paths)
+    ]
+    write(repo, RESULT, result)
+    report = artifact_exposure(repo)
+    for key in ("same_path_pairs", "conflicting_digest_pairs"):
+        assert report[key] - baseline[key] == 3
+    assert report["entries_after_first_for_path"] - baseline["entries_after_first_for_path"] == repeats
+    assert [(f.code, f.path) for f in validate(repo)] == [("ARTIFACT", RESULT)] * repeats
 
 
 def test_conflicts_count_each_eligible_result_once(snapshot):
@@ -113,6 +134,7 @@ def test_conflicts_count_each_eligible_result_once(snapshot):
         write(snapshot, f"results/{result['id']}.yaml", result)
     report = artifact_exposure(snapshot)
     assert report["excluded"] == {"RES-0003.yaml": "fails result schema"}
+    assert report["entries_after_first_for_path"] == 3
     assert report["results_with_digest_conflicts"] == 2
     assert report["conflicting_digest_pairs"] == report["same_path_pairs"] == 3
     assert report["matching_digest_pairs"] == 0

@@ -10,9 +10,9 @@ from jsonschema.exceptions import SchemaError
 from validate import load_schemas, load_yaml
 
 
-def _pair_count(keys):
+def _pair_count(counts):
     # Each group of n equal keys contributes n choose 2 unordered pairs.
-    return sum(n * (n - 1) // 2 for n in Counter(keys).values())
+    return sum(n * (n - 1) // 2 for n in counts.values())
 
 
 def artifact_exposure(root):
@@ -23,6 +23,7 @@ def artifact_exposure(root):
     excluded = {}
     entries = 0
     repeated_path_results = 0
+    entries_after_first = 0
     same_path_pairs = 0
     matching_digest_pairs = 0
     results_with_digest_conflicts = 0
@@ -42,11 +43,14 @@ def artifact_exposure(root):
 
         artifacts = result["reproduction"]["artifacts"]
         entries += len(artifacts)
-        pairs = _pair_count(item["path"] for item in artifacts)
+        paths = Counter(item["path"] for item in artifacts)
+        # Each distinct path starts its own group within this result.
+        entries_after_first += len(artifacts) - len(paths)
+        pairs = _pair_count(paths)
         same_path_pairs += pairs
         if pairs:
             repeated_path_results += 1
-            matching = _pair_count((item["path"], item["sha256"]) for item in artifacts)
+            matching = _pair_count(Counter((item["path"], item["sha256"]) for item in artifacts))
             matching_digest_pairs += matching
             if matching < pairs:
                 results_with_digest_conflicts += 1
@@ -56,6 +60,7 @@ def artifact_exposure(root):
         "eligible_results": len(files) - len(excluded),
         "artifact_entries": entries,
         "results_with_repeated_paths": repeated_path_results,
+        "entries_after_first_for_path": entries_after_first,
         "same_path_pairs": same_path_pairs,
         "matching_digest_pairs": matching_digest_pairs,
         "conflicting_digest_pairs": same_path_pairs - matching_digest_pairs,
