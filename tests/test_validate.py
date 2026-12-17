@@ -1,6 +1,6 @@
 """Seeded-violation tests for tools/validate.py.
 
-Seeded tests use temporary copies with their own results and verifications.
+Seeded tests use temporary copies with their own research records.
 The baseline test validates the full checkout. A rule without a test here is a
 rule nobody has shown to work.
 """
@@ -24,17 +24,24 @@ def prov(author):
 
 
 def copy_test_repo(source, dest):
-    # Tests reuse fixed result IDs. Their verifications must also be local
-    # to the fixture so a real pin cannot refer to a synthetic result.
+    # Tests reuse fixed IDs. Keep linked records together so a real hypothesis
+    # cannot point to a seeded plan or a real verification pin a seeded result.
+    seeded_dirs = {"hypotheses", "prereg", "authorizations", "results", "verifications"}
     ignore_caches = shutil.ignore_patterns(".git", "__pycache__", ".pytest_cache")
 
     def ignore(directory, names):
         skipped = ignore_caches(directory, names)
-        if Path(directory) in (source / "results", source / "verifications"):
+        path = Path(directory)
+        if path.parent == source and path.name in seeded_dirs:
             skipped.update(name for name in names if name.endswith(".yaml"))
         return skipped
 
-    return shutil.copytree(source, dest, ignore=ignore)
+    shutil.copytree(source, dest, ignore=ignore)
+    write(dest, "hypotheses/H-0001.yaml", {
+        "id": "H-0001", "class": "scientific-hypothesis", "statement": "Synthetic hypothesis.",
+        "status": "proposed", "falsification_criteria": [], "provenance": prov("claude"),
+    })
+    return dest
 
 
 @pytest.fixture
@@ -133,6 +140,25 @@ def test_fixture_isolates_existing_results_and_verifications(repo, tmp_path):
     assert not (isolated / "verifications/VER-0001.yaml").exists()
     assert (repo / "results/RES-0002.yaml").is_file()
     assert (repo / "verifications/VER-0001.yaml").is_file()
+    assert validate(repo) == []
+
+
+def test_fixture_can_reuse_a_preregistration_id_for_another_hypothesis(repo, tmp_path):
+    add_result(repo)
+    other = load_yaml(repo / "hypotheses/H-0001.yaml")
+    other.update(id="H-0098", prereg=["PRE-0001"])
+    write(repo, "hypotheses/H-0098.yaml", other)
+    write(repo, "authorizations/AUTH-0099.yaml", dict(authorization("proposed"), id="AUTH-0099"))
+    edit(repo, "prereg/PRE-0001.yaml", lambda d: d.update(
+        hypothesis="H-0098", authorization="AUTH-0099",
+    ))
+    assert validate(repo) == []
+
+    isolated = copy_test_repo(repo, tmp_path / "isolated")
+    assert not (isolated / "prereg/PRE-0001.yaml").exists()
+    assert not (isolated / "authorizations/AUTH-0099.yaml").exists()
+    add_result(isolated)  # PRE-0001 now names H-0001.
+    assert validate(isolated) == []
     assert validate(repo) == []
 
 
