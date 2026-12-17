@@ -25,6 +25,10 @@ def trace(root, result_id):
         rel = Path(directory) / f"{rid}.yaml"
         path = root / rel
         try:
+            # Opening a path can accept the wrong case. Verification names
+            # already come from the directory listing below.
+            if kind != "verification" and not any(p.name == path.name for p in path.parent.iterdir()):
+                raise FileNotFoundError(path)
             data = load_yaml(path)
         except FileNotFoundError:
             gaps.append(f"Missing {rel.as_posix()}")

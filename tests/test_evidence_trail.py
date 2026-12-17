@@ -147,3 +147,31 @@ def test_broken_verification_directory_link_is_a_scan_error(tmp_path):
     assert proc.returncode == 2
     assert "verifications" in proc.stderr
     assert proc.stdout == ""
+
+
+def test_reference_names_must_match_even_on_case_insensitive_filesystems(tmp_path, monkeypatch):
+    import evidence_trail
+
+    add_result(tmp_path)
+    hypothesis = "hypotheses/H-0001.yaml"
+    write(tmp_path, hypothesis, load_yaml(REPO / hypothesis))
+    (tmp_path / "verifications").mkdir()
+
+    # Simulate a case-insensitive open even on Linux CI.
+    def load_case_insensitive(path):
+        for entry in path.parent.iterdir():
+            if entry.name.lower() == path.name.lower():
+                return load_yaml(entry)
+        raise FileNotFoundError(path)
+
+    monkeypatch.setattr(evidence_trail, "load_yaml", load_case_insensitive)
+    for key, rel in (("result", "results/RES-0001.yaml"),
+                     ("preregistration", "prereg/PRE-0001.yaml"),
+                     ("hypothesis", hypothesis)):
+        path = tmp_path / rel
+        alias = path.rename(path.with_name(path.name.lower()))
+        report = evidence_trail.trace(tmp_path, "RES-0001")
+        assert not report[key]["available"]
+        assert report["gaps"] == [f"Missing {rel}"]
+        alias.rename(path)
+        assert evidence_trail.trace(tmp_path, "RES-0001")["gaps"] == []

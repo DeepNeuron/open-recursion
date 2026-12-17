@@ -40,6 +40,11 @@ When reviewing a partial checkout, look for `Missing verifications/` under
 gaps. An empty directory produces no such gap. A broken directory link or
 failed listing exits 2 with an error on stderr and no report.
 
+The result, preregistration and hypothesis must have the exact filenames
+shown in the report. For example, `results/res-0001.yaml` leaves a
+`Missing results/RES-0001.yaml` gap even on a case-insensitive filesystem.
+The command needs permission to list these directories.
+
 Only `VER-NNNN.yaml` entries are read as reviews. The scan ignores
 `README.md` and lists other names under gaps, including a review saved
 with a `.yml` extension. Unexpected names use percent encoding for special
