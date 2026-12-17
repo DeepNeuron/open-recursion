@@ -118,3 +118,65 @@ def test_cli_cannot_replace_a_committed_roster_with_a_shorter_one(tmp_path):
     repeated = check(shorter, shorter)
     assert repeated.returncode == 0
     assert json.loads(repeated.stdout)["accounted_once"] == 1
+
+
+@pytest.fixture
+def compare_ledgers(tmp_path):
+    def run(roster, first, second, *options):
+        paths = [tmp_path / name for name in ("roster", "first", "second")]
+        for path, data in zip(paths, (roster, first, second)):
+            path.write_bytes(json.dumps(data).encode())
+        digest = hashlib.sha256(paths[0].read_bytes()).hexdigest()
+        return subprocess.run(
+            [sys.executable, str(TOOLS / "check_coverage.py"), *paths[:2],
+             "--roster-sha256", digest, "--compare-with", paths[2], *options],
+            capture_output=True, text=True,
+        )
+
+    return run
+
+
+def test_equal_totals_can_hide_zero_overlap(compare_ledgers):
+    roster = ["a", "b"]
+    first = [["a", "reported"], ["b", "failed"]]
+    aligned = compare_ledgers(roster, first, first[::-1])
+    disjoint = compare_ledgers(roster, first, [["b", "reported"], ["a", "failed"]])
+    assert aligned.returncode == disjoint.returncode == 0
+    same, different = json.loads(aligned.stdout), json.loads(disjoint.stdout)
+    assert same["first"] == same["second"] == different["first"] == different["second"]
+    assert same["status_pairs"]["reported"]["reported"] == 1
+    assert different["status_pairs"]["reported"]["reported"] == 0
+    assert different["status_pairs"]["reported"]["failed"] == 1
+    assert different["status_pairs"]["failed"]["reported"] == 1
+
+
+def test_pairing_keeps_each_planned_id_once_even_with_gaps(compare_ledgers):
+    roster = ["a", "b", "c", "d", "e"]
+    first = [["a", "reported"], ["b", "withheld"], ["c", "failed"], ["c", "reported"]]
+    second = [["other", "reported"], ["b", "unrun"], ["c", "reported"], ["d", "failed"]]
+    run = compare_ledgers(roster, first, second)
+    assert run.returncode == 1
+    report = json.loads(run.stdout)
+    assert report["first"] == coverage(roster, first)
+    assert report["second"] == coverage(roster, second)
+    pairs = report["status_pairs"]
+    assert sum(sum(row.values()) for row in pairs.values()) == len(roster)
+    assert pairs["reported"]["missing"] == pairs["withheld"]["unrun"] == 1
+    assert pairs["duplicate"]["reported"] == 1
+    assert pairs["missing"]["failed"] == pairs["missing"]["missing"] == 1
+    assert pairs["reported"]["reported"] == 0
+
+
+def test_comparison_checks_both_ledgers_and_rejects_conflicting_paths(compare_ledgers):
+    only = [["a", "reported"]]
+    unexpected = only + [["extra", "unrun"]]
+    for left, right in [(only, unexpected), (unexpected, only)]:
+        run = compare_ledgers(["a"], left, right)
+        assert run.returncode == 1
+        assert json.loads(run.stdout)["status_pairs"]["reported"]["reported"] == 1
+    invalid = compare_ledgers(["a"], only, [["a", "missing"]])
+    assert invalid.returncode == 2 and not invalid.stdout
+    assert "unknown status" in invalid.stderr
+    conflict = compare_ledgers(["a"], only, only, "--compare-with", "different")
+    assert conflict.returncode == 2 and not conflict.stdout
+    assert "conflicting --compare-with" in conflict.stderr
