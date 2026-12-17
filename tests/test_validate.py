@@ -223,6 +223,43 @@ def test_unreadable_records_do_not_hide_other_findings(repo):
     assert result.stdout.endswith("4 violation(s).\n")
 
 
+@pytest.mark.parametrize("kind", ["file", "broken link"])
+def test_record_directory_may_be_absent_but_not_invalid(repo, tmp_path, kind):
+    partial = tmp_path / "partial"
+    shutil.copytree(repo, partial, ignore=shutil.ignore_patterns("verifications"))
+    # Other records may legitimately refer to the missing verifications.
+    assert not any(f.path == "verifications" for f in validate(partial))
+
+    directory = partial / "verifications"
+    if kind == "file":
+        directory.write_text("misplaced content", encoding="utf-8")
+    else:
+        if sys.platform == "win32":
+            pytest.skip("symlink creation may require privileges")
+        directory.symlink_to("absent", target_is_directory=True)
+    finding, = [f for f in validate(partial) if f.path == "verifications"]
+    assert finding.code == "SCHEMA"
+    assert "cannot list" in finding.message
+
+
+def test_record_directory_read_error_does_not_hide_other_findings(repo, monkeypatch, capsys):
+    original = Path.iterdir
+
+    def denied(path):
+        if path == repo / "verifications":
+            raise PermissionError(13, "Permission denied", str(path))
+        return original(path)
+
+    monkeypatch.setattr(Path, "iterdir", denied)
+    edit(repo, "questions/GQ-0001.yaml", lambda d: d.update(raised_by="absent-user"))
+    assert main(["--root", str(repo)]) == 1
+    output = capsys.readouterr()
+    assert output.err == ""
+    assert "[SCHEMA] verifications: cannot list" in output.out
+    assert "Permission denied" in output.out
+    assert "[REF] questions/GQ-0001.yaml:" in output.out
+
+
 def test_file_open_error_is_local_to_the_record(repo, monkeypatch):
     target = repo / "results/RES-0001.yaml"
     target.write_text("id: RES-0001\n", encoding="utf-8")

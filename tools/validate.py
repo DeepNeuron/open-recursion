@@ -181,9 +181,16 @@ def validate(root, base: str | None = None) -> list[Finding]:
     # --- SCHEMA -----------------------------------------------------------
     for directory, kind in RECORD_DIRS.items():
         folder = root / directory
-        if not folder.is_dir():
+        try:
+            paths = sorted(folder.iterdir())
+        except OSError as exc:
+            # A partial checkout may omit a directory. A broken link or
+            # an unreadable directory must not look like an empty one.
+            if isinstance(exc, FileNotFoundError) and not folder.is_symlink():
+                continue
+            add("SCHEMA", directory, f"cannot list directory: {exc.strerror or type(exc).__name__}")
             continue
-        for path in sorted(folder.iterdir()):
+        for path in paths:
             rel = f"{directory}/{path.name}"
             if path.name == "README.md":
                 continue
