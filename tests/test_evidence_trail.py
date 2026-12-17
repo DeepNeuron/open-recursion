@@ -175,3 +175,50 @@ def test_reference_names_must_match_even_on_case_insensitive_filesystems(tmp_pat
         assert report["gaps"] == [f"Missing {rel}"]
         alias.rename(path)
         assert evidence_trail.trace(tmp_path, "RES-0001")["gaps"] == []
+
+
+def test_directory_case_matters_even_if_the_filesystem_accepts_it(tmp_path):
+    import evidence_trail
+
+    add_result(tmp_path)
+    hypothesis = "hypotheses/H-0001.yaml"
+    write(tmp_path, hypothesis, load_yaml(REPO / hypothesis))
+    write(tmp_path, "verifications/VER-0001.yaml", verification("VER-0001", "reviewer", "human-affiliated"))
+    baseline = evidence_trail.trace(tmp_path, "RES-0001")
+    assert not baseline["gaps"] and len(baseline["verifications"]) == 1
+
+    for name, field in (("results", "result"), ("prereg", "preregistration"),
+                        ("hypotheses", "hypothesis"), ("verifications", "verifications")):
+        directory = tmp_path / name
+        alias = directory.rename(tmp_path / name.title())
+        report = evidence_trail.trace(tmp_path, "RES-0001")
+        assert f"Skipped {alias.name} (expected {name}/)" in report["gaps"]
+        if name == "verifications":
+            assert "Missing verifications/" in report["gaps"]
+            assert not report[field]
+        else:
+            assert not report[field]["available"]
+        alias.rename(directory)
+        assert evidence_trail.trace(tmp_path, "RES-0001") == baseline
+
+
+def test_second_verification_directory_does_not_hide_a_gap(tmp_path, monkeypatch):
+    import evidence_trail
+
+    add_result(tmp_path)
+    hypothesis = "hypotheses/H-0001.yaml"
+    write(tmp_path, hypothesis, load_yaml(REPO / hypothesis))
+    write(tmp_path, "verifications/VER-0001.yaml", verification("VER-0001", "reviewer", "human-affiliated"))
+    # A case-sensitive tree can contain both names. Simulate its listing on any host.
+    original = type(tmp_path).iterdir
+
+    def listing(path):
+        yield from original(path)
+        if path == tmp_path:
+            yield path / "Verifications"
+
+    monkeypatch.setattr(type(tmp_path), "iterdir", listing)
+    report = evidence_trail.trace(tmp_path, "RES-0001")
+    assert [v["id"] for v in report["verifications"]] == ["VER-0001"]
+    assert report["gaps"] == ["Skipped Verifications (expected verifications/)"]
+    assert report["gaps"][0] in evidence_trail.markdown(report)

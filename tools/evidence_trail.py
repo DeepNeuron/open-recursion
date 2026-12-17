@@ -18,6 +18,16 @@ NOTICE = ("This report describes records on disk. Pins check the recorded target
 def trace(root, result_id):
     schemas = load_schemas(ROOT)
     gaps = []
+    # A checkout can contain both verifications/ and Verifications/. Never
+    # combine them or let a case-insensitive lookup choose which to read.
+    try:
+        root_names = {path.name for path in root.iterdir()}
+    except FileNotFoundError:
+        root_names = set()
+    for name in sorted(root_names):
+        expected = name.casefold()
+        if name != expected and expected in {"results", "prereg", "hypotheses", "verifications"}:
+            gaps.append(f"Skipped {name} (expected {expected}/)")
 
     def read(directory, kind, rid, pattern):
         if not re.fullmatch(pattern, rid):
@@ -27,6 +37,8 @@ def trace(root, result_id):
         try:
             # Opening a path can accept the wrong case. Verification names
             # already come from the directory listing below.
+            if directory not in root_names:
+                raise FileNotFoundError(path)
             if kind != "verification" and not any(p.name == path.name for p in path.parent.iterdir()):
                 raise FileNotFoundError(path)
             data = load_yaml(path)
@@ -62,16 +74,11 @@ def trace(root, result_id):
         report["hypothesis"] = reference("hypotheses", hyp_id, hyp)
 
     # glob can silently suppress directory read errors, hiding reviews.
-    directory = root / "verifications"
-    try:
-        paths = sorted(directory.iterdir())
-    except FileNotFoundError:
-        if directory.is_symlink():
-            raise  # A broken link is a failed scan, not an omitted directory.
+    if "verifications" not in root_names:
         gaps.append("Missing verifications/")
         return report
 
-    for path in paths:
+    for path in sorted((root / "verifications").iterdir()):
         if path.name == "README.md":
             continue
         if not re.fullmatch(r"VER-[0-9]{4}\.yaml", path.name):

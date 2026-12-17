@@ -43,7 +43,14 @@ failed listing exits 2 with an error on stderr and no report.
 The result, preregistration and hypothesis must have the exact filenames
 shown in the report. For example, `results/res-0001.yaml` leaves a
 `Missing results/RES-0001.yaml` gap even on a case-insensitive filesystem.
-The command needs permission to list these directories.
+The command needs permission to list the checkout root and the record
+directories it visits.
+
+Directory names also count. If one review is in `verifications/` and
+another is in `Verifications/`, the report reads only the first directory
+and lists the skipped spelling under gaps. It cannot tell whether the
+skipped directory contains a dispute. Check that directory before drawing
+conclusions from the listed reviews.
 
 Only `VER-NNNN.yaml` entries are read as reviews. The scan ignores
 `README.md` and lists other names under gaps, including a review saved
