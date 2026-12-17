@@ -26,6 +26,11 @@ proposal or `refs/heads/pr/3` for the local branch. You can also use a
 commit ID. The checker exits 2 without a report if Git warns about an
 ambiguous ref or if repeated `--base` values differ.
 
+Use the same target for the validator with
+`python tools/validate.py --base refs/remotes/origin/main`.
+Both tools need a unique merge base. The validator reports an `APPEND`
+finding if it cannot establish which commits to compare.
+
 The checker reads committed filenames in the [record directories](GOVERNANCE.md#records).
 It compares additions since each proposal's merge base, including IDs that
 landed on the target branch in the meantime. Identical files shared by

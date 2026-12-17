@@ -21,6 +21,7 @@ import subprocess
 import sys
 from collections.abc import Hashable
 from dataclasses import dataclass
+from os import environ
 from pathlib import Path
 
 import yaml
@@ -165,6 +166,31 @@ def read_error(exc: OSError | UnicodeDecodeError) -> str:
     if isinstance(exc, UnicodeDecodeError):
         return "invalid UTF-8"
     return f"cannot read file: {exc.strerror or type(exc).__name__}"
+
+
+def git_output(*args, root=None, resolving=None):
+    result = subprocess.run(["git", *args], cwd=root, capture_output=True,
+                            env={**environ, "LC_ALL": "C"})
+    if result.returncode:
+        detail = result.stderr.decode(errors="replace").strip()
+        raise ValueError(f"git {' '.join(args)}: {detail or 'comparison failed'}")
+    # rev-parse can exit 0 and choose one of several refs. Keep unrelated
+    # stderr (for example GIT_TRACE) separate from this C-locale warning.
+    if resolving is not None and b"warning: refname " in result.stderr:
+        raise ValueError(f"ambiguous ref {resolving!r}, use a full ref name or commit ID")
+    return result.stdout.decode(errors="surrogateescape")
+
+
+def resolve_commit(ref, *, root=None):
+    return git_output("-c", "core.warnAmbiguousRefs=true", "rev-parse", "--verify",
+                      "--end-of-options", f"{ref}^{{commit}}", root=root, resolving=ref).strip()
+
+
+def unique_merge_base(left, right, *, root=None):
+    ancestors = git_output("merge-base", "--all", left, right, root=root).splitlines()
+    if len(ancestors) != 1:
+        raise ValueError(f"{left} and {right} have multiple merge bases")
+    return ancestors[0]
 
 
 def front_matter(path: Path):
@@ -526,12 +552,16 @@ def validate(root, base: str | None = None) -> list[Finding]:
 
     # --- APPEND -----------------------------------------------------------
     if base:
-        cmd = ["git", "-C", str(root), "diff", "--name-status", "--find-renames", f"{base}...HEAD", "--", *APPEND_ONLY]
-        proc = subprocess.run(cmd, capture_output=True, text=True)
-        if proc.returncode != 0:
-            add("APPEND", "(git)", f"could not compare against {base!r}: {proc.stderr.strip()}")
+        try:
+            target = resolve_commit(base, root=root)
+            tip = resolve_commit("HEAD", root=root)
+            ancestor = unique_merge_base(target, tip, root=root)
+            changes = git_output("diff", "--name-status", "--find-renames", ancestor, tip,
+                                 "--", *APPEND_ONLY, root=root)
+        except (OSError, ValueError) as exc:
+            add("APPEND", "(git)", f"could not compare against {base!r}: {exc}")
         else:
-            for line in proc.stdout.splitlines():
+            for line in changes.splitlines():
                 parts = line.split("\t")
                 status, path = parts[0], parts[1]
                 if path.endswith("README.md"):

@@ -903,6 +903,39 @@ def git(root, *args):
                     "-c", "commit.gpgsign=false", *args], check=True, capture_output=True)
 
 
+def test_ambiguous_base_cannot_hide_a_committed_deletion(repo):
+    git(repo, "init", "-q", "-b", "proposal")
+    git(repo, "commit", "-qm", "Before result", "--allow-empty")
+    git(repo, "branch", "origin/main")
+    add_result(repo)
+    git(repo, "add", "prereg", "results")
+    git(repo, "commit", "-qm", "Add synthetic result")
+    git(repo, "update-ref", "refs/remotes/origin/main", "HEAD")
+    git(repo, "rm", "results/RES-0001.yaml")
+    git(repo, "commit", "-qm", "Remove synthetic result")
+    git(repo, "config", "core.warnAmbiguousRefs", "false")
+
+    findings = validate(repo, base="origin/main")
+    assert any(f.code == "APPEND" and "ambiguous ref" in f.message for f in findings)
+    assert validate(repo, base="refs/heads/origin/main") == []
+    findings = validate(repo, base="refs/remotes/origin/main")
+    assert [(f.code, f.path) for f in findings] == [("APPEND", "results/RES-0001.yaml")]
+
+
+def test_append_does_not_choose_between_two_merge_bases(repo):
+    git(repo, "init", "-q", "-b", "main")
+    git(repo, "commit", "-qm", "Start", "--allow-empty")
+    for branch in ("left", "right"):
+        git(repo, "checkout", "-qb", branch, "main")
+        git(repo, "commit", "-qm", branch, "--allow-empty")
+    git(repo, "merge", "-qm", "Right merges left", "left")
+    git(repo, "checkout", "-q", "left")
+    git(repo, "merge", "-qm", "Left merges original right", "right^")
+
+    findings = validate(repo, base="right")
+    assert any(f.code == "APPEND" and "multiple merge bases" in f.message for f in findings)
+
+
 def test_deleting_a_record_is_detected(repo):
     git(repo, "init", "-q", "-b", "main")
     git(repo, "add", "-A")

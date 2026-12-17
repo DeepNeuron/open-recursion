@@ -1,33 +1,14 @@
 """Report potential record ID collisions across local Git refs."""
 import argparse
 from collections import defaultdict
-import os
 from pathlib import PurePosixPath
-import subprocess
 
-from validate import RECORD_DIRS
-
-
-def git(*args, resolving=None):
-    result = subprocess.run(["git", *args], capture_output=True, env={**os.environ, "LC_ALL": "C"})
-    if result.returncode:
-        detail = result.stderr.decode(errors="replace").strip()
-        raise ValueError(f"git {' '.join(args)}: {detail or 'comparison failed'}")
-    # rev-parse can exit 0 and choose one of several refs. Keep unrelated
-    # stderr (for example GIT_TRACE) separate from this C-locale warning.
-    if resolving is not None and b"warning: refname " in result.stderr:
-        raise ValueError(f"ambiguous ref {resolving!r}, use a full ref name or commit ID")
-    return result.stdout.decode(errors="surrogateescape")
-
-
-def resolve(ref):
-    return git("-c", "core.warnAmbiguousRefs=true", "rev-parse", "--verify",
-               "--end-of-options", f"{ref}^{{commit}}", resolving=ref).strip()
+from validate import RECORD_DIRS, git_output, resolve_commit, unique_merge_base
 
 
 def records(commit):
     """Map governed filenames to blob IDs without checking out a proposal."""
-    tree = git("ls-tree", "--full-tree", "-r", "-z", commit, "--", *RECORD_DIRS)
+    tree = git_output("ls-tree", "--full-tree", "-r", "-z", commit, "--", *RECORD_DIRS)
     files = {}
     for entry in tree.split("\0"):
         if not entry:
@@ -40,14 +21,11 @@ def records(commit):
 
 
 def collisions(base, refs):
-    base_commit = resolve(base)
+    base_commit = resolve_commit(base)
     claims = defaultdict(dict)
     for ref in dict.fromkeys(refs):
-        tip = resolve(ref)
-        ancestors = git("merge-base", "--all", base_commit, tip).splitlines()
-        if len(ancestors) != 1:
-            raise ValueError(f"{base} and {ref} have multiple merge bases")
-        previous = records(ancestors[0])
+        tip = resolve_commit(ref)
+        previous = records(unique_merge_base(base_commit, tip))
         for path, blob in records(tip).items():
             if path not in previous:
                 claims[path.stem].setdefault((path, blob), []).append(ref)
