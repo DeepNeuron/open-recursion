@@ -179,5 +179,6 @@ assert row["cited_minus_bare"] == 1
 
 Run `python -m pytest tests/test_correlated_review.py -q`.
 The tests use synthetic responses only. They cover the worked example,
-missing pairs, correction, harm and invalid inputs. Aggregation, key
-commitment and model execution are outside this per-case prototype.
+missing pairs, correction, harm and invalid inputs. For the full 24-family
+summary, coverage audit and stratified interval, see the separate
+[offline study tool](STUDY.md). Neither tool runs models.
