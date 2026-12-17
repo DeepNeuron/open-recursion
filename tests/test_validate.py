@@ -584,16 +584,15 @@ def test_question_cannot_be_reclassed_as_principle(repo):
 # --- document classes -------------------------------------------------------
 
 def test_governed_document_must_declare_class(repo):
-    path = repo / "CONSTITUTION.md"
-    path.write_text(path.read_text().replace("class: constitutional-principle\n", ""))
-    assert "CLASS" in codes(repo)
+    # A valid checkout may quote the class or spell the header differently.
+    # Write the intended violation directly in the temporary copy.
+    (repo / "CONSTITUTION.md").write_text("---\nstatus: draft-unratified\n---\n", encoding="utf-8")
+    assert [(f.code, f.path) for f in validate(repo)] == [("CLASS", "CONSTITUTION.md")]
 
 
 @pytest.mark.parametrize("value", ["[constitutional-principle]", "{name: constitutional-principle}"])
 def test_collection_class_does_not_hide_later_findings(repo, value, capsys):
-    path = repo / "CONSTITUTION.md"
-    text = path.read_text(encoding="utf-8")
-    path.write_text(text.replace("class: constitutional-principle", f"class: {value}"), encoding="utf-8")
+    (repo / "CONSTITUTION.md").write_text(f"---\nclass: {value}\n---\n", encoding="utf-8")
     edit(repo, "participants/claude.yaml", lambda d: d.update(provider="unlisted"))
 
     assert main(["--root", str(repo)]) == 1
@@ -625,9 +624,10 @@ def test_class_header_ends_before_the_body(repo, end):
 
 
 def test_constitution_cannot_be_reclassed(repo):
-    path = repo / "CONSTITUTION.md"
-    path.write_text(path.read_text().replace("class: constitutional-principle", "class: scientific-hypothesis"))
-    assert "CLASS" in codes(repo)
+    (repo / "CONSTITUTION.md").write_text("---\nclass: scientific-hypothesis\n---\n", encoding="utf-8")
+    finding, = validate(repo)
+    assert (finding.code, finding.path) == ("CLASS", "CONSTITUTION.md")
+    assert "scientific-hypothesis" in finding.message
 
 
 # --- standing ---------------------------------------------------------------
