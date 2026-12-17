@@ -29,10 +29,17 @@ def evaluate_polynomial(coefficients, x):
 
 def reference_review(records, identifier, expected_kind):
     """Check identity/type only. Never certify truth or source trust."""
+    if not isinstance(identifier, str) or not identifier.strip():
+        return "unresolved"
     matches = [r for r in records if r.identifier == identifier]
     if len(matches) != 1:
         return "unresolved"
-    return "type_match" if matches[0].kind == expected_kind else "type_mismatch"
+    try:
+        actual = Kind(matches[0].kind)
+        expected = Kind(expected_kind)
+    except ValueError:
+        return "unresolved"
+    return "type_match" if actual == expected else "type_mismatch"
 
 def compare_values(left, right):
     """Compare values without merging identities or elevating source standing."""
