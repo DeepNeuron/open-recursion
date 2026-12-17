@@ -68,6 +68,9 @@ def summarize(rows, arm, case):
 
 
 def report(keys, assignments, replies, *, completed):
+    """Pass completed=False for a failed execution, even with a full ledger."""
+    if not isinstance(completed, bool):
+        raise ValueError("completed must be True or False")
     slots = schedule(keys, assignments)
     if not isinstance(replies, list):
         raise ValueError("expected a response array")

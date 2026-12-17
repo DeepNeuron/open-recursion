@@ -89,6 +89,12 @@ def test_lost_baseline_blocks_interpretation_even_when_both_note_arms_are_intact
     assert result["status"] == "failed-execution" and result["interpretation"] is None
 
 
+@pytest.mark.parametrize("flag", ["failed-execution", "false", 1, None])
+def test_python_caller_must_supply_a_boolean_completion_flag(run, flag):
+    with pytest.raises(ValueError, match="completed"):
+        report(*run, completed=flag)
+
+
 def test_operator_failure_and_inconsistent_ledger(run):
     keys, assignments, replies = run
     result = report(*run, completed=False)
