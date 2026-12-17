@@ -113,6 +113,40 @@ def test_all_entries_including_conflicting_repeats(repo):
     assert rows[0]["actual"] == SHA
 
 
+def test_mapped_and_relative_paths_share_one_digest_per_run(tmp_path, monkeypatch, capsys):
+    import verify_artifacts
+
+    other = b"second version"
+    other_sha = hashlib.sha256(other).hexdigest()
+    add_result(tmp_path)
+    edit(tmp_path, RESULT, lambda r: r["reproduction"].update(artifacts=[
+        {"path": PREFIX + "sub/data", "sha256": SHA},
+        {"path": "sub/data", "sha256": other_sha},
+        {"path": "data", "sha256": other_sha},
+    ]))
+    root = tmp_path / "bundle"
+    (root / "sub").mkdir(parents=True)
+    (root / "data").write_bytes(other)
+    args = [str(tmp_path / RESULT), "--artifact-root", str(root), "--url-prefix", PREFIX]
+    measured = []
+    measure = verify_artifacts.local_sha256
+
+    def observe(fd, name, **kwargs):
+        measured.append(name)
+        return measure(fd, name, **kwargs)
+
+    monkeypatch.setattr(verify_artifacts, "local_sha256", observe)
+    for content, expected in [(DATA, ["matches", "mismatch", "matches"]),
+                              (other, ["mismatch", "matches", "matches"])]:
+        measured.clear()
+        (root / "sub/data").write_bytes(content)
+        assert verify_artifacts.main(args) == 1
+        rows = json.loads(capsys.readouterr().out)["artifacts"]
+        assert [r["status"] for r in rows] == expected
+        assert rows[0]["actual"] == rows[1]["actual"]
+        assert measured == ["sub/data", "data"]
+
+
 def test_stays_inside_bundle_and_refuses_special_files(repo):
     root = repo / "bundle"
     root.mkdir()

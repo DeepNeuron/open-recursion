@@ -58,6 +58,12 @@ Each row reports the expected SHA-256 and, when readable, the actual digest
 of the raw bytes. Status is `matches`, `mismatch`, `missing` or `unreadable`.
 A refused path counts as unreadable. Extra files are ignored.
 
+Within one run, the checker reuses the first successful digest for each
+exact local path. If a URL maps to `sub/data` and another row lists
+`sub/data` directly, both rows compare their own expected values with
+the same digest. A failed read leaves later rows free to retry. Keep the
+bundle stable throughout the check. The checker takes no snapshot.
+
 * Exit 0 requires a nonempty manifest with every entry matching.
 * Exit 1 covers any failed entry or an empty manifest.
 * Exit 2 means the invocation, URL prefix, result schema, filename, platform

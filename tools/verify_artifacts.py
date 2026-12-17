@@ -65,7 +65,7 @@ def url_directory(value):
     return value
 
 
-def check(root_fd, item, url_prefix=None, *, listings=None):
+def check(root_fd, item, url_prefix=None, *, listings=None, digests=None):
     name = item["path"]
     row = {"path": name, "expected": item["sha256"]}
     try:
@@ -76,7 +76,13 @@ def check(root_fd, item, url_prefix=None, *, listings=None):
             if "?" in name or "#" in name:
                 raise ValueError("URL query and fragment are unsupported")
             row["local_path"] = name
-        row["actual"] = local_sha256(root_fd, name, listings=listings)
+        # Compare every declaration for this exact local path with the
+        # same observed bytes. Only successful reads populate the cache.
+        if digests is None:
+            digests = {}
+        if name not in digests:
+            digests[name] = local_sha256(root_fd, name, listings=listings)
+        row["actual"] = digests[name]
     except FileNotFoundError:
         row["status"] = "missing"
     except (OSError, ValueError) as exc:
@@ -115,7 +121,8 @@ def main(argv=None):
         parser.error(str(exc))
     try:
         listings = {}
-        rows = [check(root, item, prefix, listings=listings)
+        digests = {}
+        rows = [check(root, item, prefix, listings=listings, digests=digests)
                 for item in result["reproduction"]["artifacts"]]
     finally:
         os.close(root)
