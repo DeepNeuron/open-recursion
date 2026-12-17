@@ -276,6 +276,28 @@ def test_file_open_error_is_local_to_the_record(repo, monkeypatch):
     assert "Permission denied" in finding.message
 
 
+@pytest.mark.parametrize(("code", "rel"), [
+    ("SCHEMA", "questions/GQ-0001.yaml"),
+    ("SCHEMA", "governance/authority.yaml"),
+    ("CLASS", "GOVERNANCE.md"),
+])
+def test_stat_error_does_not_hide_other_findings(repo, monkeypatch, capsys, code, rel):
+    original = Path.stat
+
+    def denied(path, *args, **kwargs):
+        if path == repo / rel:
+            raise PermissionError(13, "Permission denied", str(path))
+        return original(path, *args, **kwargs)
+
+    (repo / "results/extra.txt").write_text("unexpected", encoding="utf-8")
+    monkeypatch.setattr(Path, "stat", denied)
+    assert main(["--root", str(repo)]) == 1
+    output = capsys.readouterr()
+    assert output.err == ""
+    assert f"[{code}] {rel}: cannot read file: Permission denied" in output.out
+    assert "[SCHEMA] results/extra.txt:" in output.out
+
+
 def test_unreadable_authority_and_governed_document(repo):
     (repo / "governance/authority.yaml").write_bytes(b"\xff")
     (repo / "GOVERNANCE.md").write_bytes(b"\xff")

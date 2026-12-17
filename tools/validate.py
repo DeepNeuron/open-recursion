@@ -22,6 +22,7 @@ import sys
 from collections.abc import Hashable
 from dataclasses import dataclass
 from pathlib import Path
+from stat import S_ISREG
 
 import yaml
 from jsonschema import Draft202012Validator
@@ -178,6 +179,19 @@ def validate(root, base: str | None = None) -> list[Finding]:
     schemas = load_schemas(root)
     records: dict[str, tuple[str, dict, str]] = {}  # id -> (kind, data, relpath)
 
+    def check_regular_file(code, rel, missing_message):
+        # Path.is_file() can hide stat errors as False on newer Python.
+        try:
+            if S_ISREG((root / rel).stat().st_mode):
+                return True
+        except (FileNotFoundError, NotADirectoryError):
+            pass
+        except OSError as exc:
+            add(code, rel, read_error(exc))
+            return False
+        add(code, rel, missing_message)
+        return False
+
     # --- SCHEMA -----------------------------------------------------------
     for directory, kind in RECORD_DIRS.items():
         folder = root / directory
@@ -197,10 +211,9 @@ def validate(root, base: str | None = None) -> list[Finding]:
             if path.suffix != ".yaml":
                 add("SCHEMA", rel, "only .yaml records and README.md are allowed here")
                 continue
+            if not check_regular_file("SCHEMA", rel, "expected a regular file"):
+                continue
             try:
-                if not path.is_file():
-                    add("SCHEMA", rel, "expected a regular file")
-                    continue
                 data = load_yaml(path)
             except (OSError, UnicodeDecodeError) as exc:
                 add("SCHEMA", rel, read_error(exc))
@@ -222,11 +235,10 @@ def validate(root, base: str | None = None) -> list[Finding]:
                 records[rid] = (kind, data, rel)
 
     authority = {"grants": []}
-    auth_path = root / "governance" / "authority.yaml"
     auth_rel = "governance/authority.yaml"
-    if auth_path.is_file():
+    if check_regular_file("SCHEMA", auth_rel, "missing"):
         try:
-            data = load_yaml(auth_path)
+            data = load_yaml(root / auth_rel)
         except (OSError, UnicodeDecodeError) as exc:
             add("SCHEMA", auth_rel, read_error(exc))
         except yaml.YAMLError as exc:
@@ -238,8 +250,6 @@ def validate(root, base: str | None = None) -> list[Finding]:
                 add("SCHEMA", auth_rel, f"{where}: {err.message}")
             if not errors:
                 authority = data
-    else:
-        add("SCHEMA", auth_rel, "missing")
 
     def by_kind(kind):
         return [(rid, d, rel) for rid, (k, d, rel) in records.items() if k == kind]
@@ -300,12 +310,10 @@ def validate(root, base: str | None = None) -> list[Finding]:
 
     # --- CLASS ------------------------------------------------------------
     for name, expected in CLASSED_DOCS.items():
-        path = root / name
-        if not path.is_file():
-            add("CLASS", name, "governed document is missing")
+        if not check_regular_file("CLASS", name, "governed document is missing"):
             continue
         try:
-            fm = front_matter(path)
+            fm = front_matter(root / name)
         except (OSError, UnicodeDecodeError) as exc:
             add("CLASS", name, read_error(exc))
             continue
