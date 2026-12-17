@@ -197,6 +197,39 @@ def test_same_class_can_have_different_independence_justifications(tmp_path):
     assert "Lineage unknown." in second and "teacher" not in second
 
 
+def test_lineage_and_procedure_stay_with_the_declaring_verifier(tmp_path):
+    from evidence_trail import _verification_row, markdown, trace
+
+    add_result(tmp_path)
+    report = trace(tmp_path, "RES-0001")
+    entries = [verification(f"VER-{i:04}", "other-model", "cross-provider-model", "reproduction")
+               for i in range(1, 4)]
+    lineage = {"relationship": "distillation", "direction": "verifier-from-author",
+               "source": "Release notes.\n## Gaps", "notes": "Shared `teacher`."}
+    procedure = {"method": "separate", "inputs": "shared", "prior_outputs": "seen",
+                 "notes": "New code.\nSame table."}
+    entries[0]["independence"].update(lineage=lineage, procedure=procedure)
+    entries[1]["independence"]["procedure"] = dict(procedure, prior_outputs="not-seen", inputs="unknown")
+    report["verifications"] = [_verification_row(entry, "unpinned") for entry in entries]
+    first, second, third = report["verifications"]
+    assert first["lineage"] == lineage and first["procedure"] == procedure
+    assert "lineage" not in second and second["procedure"]["prior_outputs"] == "not-seen"
+    assert "lineage" not in third and "procedure" not in third
+    before, rest = markdown(report).split("- [VER-0002]")
+    middle, after = rest.split("- [VER-0003]")
+    assert "**Model lineage** — ` distillation `" in before
+    assert "**Lineage direction** — ` verifier-from-author `" in before
+    assert "**Lineage source** — ` Release notes. ## Gaps `" in before
+    assert "**Lineage notes** — `` Shared `teacher`. ``" in before
+    assert "**Method overlap** — ` separate `" in before
+    assert "**Input overlap** — ` shared `" in before
+    assert "**Prior outputs** — ` seen `" in before
+    assert "**Procedure notes** — ` New code. Same table. `" in before
+    assert "**Model lineage**" not in middle and "**Prior outputs** — ` not-seen `" in middle
+    assert "**Input overlap** — ` unknown `" in middle
+    assert "**Model lineage**" not in after and "**Prior outputs**" not in after
+
+
 def test_log_and_ci_references_stay_with_their_verification(tmp_path):
     add_result(tmp_path)
     first = verification("VER-0001", "reviewer", "human-affiliated", method="reproduction")

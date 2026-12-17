@@ -52,6 +52,21 @@ JSON preserves each supplied note as written. Markdown quotes it on one
 line and marks a blank entry. An omitted note stays absent. Silence about
 a check leaves its scope unknown.
 
+### Did the verifier see earlier answers?
+
+A verifier can write new code, reuse the original table and see the
+original scores before running the code. Compare the method, inputs
+and prior outputs separately. Model lineage describes a different
+relationship. A verifier may report learning from the author's model
+even when their providers differ.
+
+JSON keeps each declared `independence.lineage` and
+`independence.procedure` object as `lineage` and `procedure` on that
+verification. Markdown labels their fields separately. Only a
+reproduction can supply a procedure. An explicit `unknown` stays visible
+and an omitted section stays absent. These declarations carry no extra
+credit. See the [example](../verifications/README.md#describing-a-verification).
+
 ## Which evidence did the verifier cite?
 
 A reproduction cites a log digest, a CI run or both. Compare these

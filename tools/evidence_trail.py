@@ -14,6 +14,28 @@ NOTICE = ("This report describes records on disk. Pins check the recorded target
           "not artifact contents, independence, completeness, or truth.")
 
 
+def reference(directory, rid, data):
+    return {"id": rid, "path": f"{directory}/{rid}.yaml", "available": data is not None}
+
+
+def _verification_row(verification, state):
+    independence = verification["independence"]
+    return {
+        **reference("verifications", verification["id"], verification),
+        "verifier": verification["verifier"],
+        "method": verification["method"],
+        "declared_independence": independence["class"],
+        "independence_justification": independence["justification"],
+        **{key: independence[key] for key in ("lineage", "procedure") if key in independence},
+        "outcome": verification["outcome"],
+        "checked": verification["checked"],
+        "evidence": verification["evidence"],
+        **{key: verification[key] for key in ("findings", "not_checked") if key in verification},
+        "target_sha256": verification.get("target_sha256"),
+        "pin_status": state,
+    }
+
+
 def trace(root, result_id):
     schemas = load_schemas(ROOT)
     gaps = []
@@ -35,9 +57,6 @@ def trace(root, result_id):
             gaps.append(f"Invalid record: {rel.as_posix()}")
             return None
         return data
-
-    def reference(directory, rid, data):
-        return {"id": rid, "path": f"{directory}/{rid}.yaml", "available": data is not None}
 
     result = read("results", "result", result_id, r"RES-[0-9]{4}")
     report = {"notice": NOTICE, "result": reference("results", result_id, result),
@@ -70,19 +89,7 @@ def trace(root, result_id):
             state = "unpinned" if pin is None else "target-unavailable"
         else:
             state = pin_status("result", result, pin, digest=digest)
-        report["verifications"].append({
-            **reference("verifications", path.stem, verification),
-            "verifier": verification["verifier"],
-            "method": verification["method"],
-            "declared_independence": verification["independence"]["class"],
-            "independence_justification": verification["independence"]["justification"],
-            "outcome": verification["outcome"],
-            "checked": verification["checked"],
-            "evidence": verification["evidence"],
-            **{key: verification[key] for key in ("findings", "not_checked") if key in verification},
-            "target_sha256": pin,
-            "pin_status": state,
-        })
+        report["verifications"].append(_verification_row(verification, state))
 
     outcomes = {row["outcome"] for row in report["verifications"]}
     report["mixed_recorded_outcomes"] = {"confirms", "disputes"} <= outcomes
@@ -129,9 +136,19 @@ def markdown(report):
         lines.append(f"- [{row['id']}]({row['path']}) — {row['method']}, {row['outcome']}; "
                      f"checked: {checked}; verifier: {_declaration_text(row['verifier'])}; "
                      f"declared independence: {row['declared_independence']}; pin: {row['pin_status']}")
+        lineage = row.get("lineage", {})
+        procedure = row.get("procedure", {})
         evidence = row["evidence"]
         for source, key, label in (
             (row, "independence_justification", "Independence justification"),
+            (lineage, "relationship", "Model lineage"),
+            (lineage, "direction", "Lineage direction"),
+            (lineage, "source", "Lineage source"),
+            (lineage, "notes", "Lineage notes"),
+            (procedure, "method", "Method overlap"),
+            (procedure, "inputs", "Input overlap"),
+            (procedure, "prior_outputs", "Prior outputs"),
+            (procedure, "notes", "Procedure notes"),
             (evidence, "log_sha256", "Log SHA-256"),
             (evidence, "ci_run", "CI run"),
             (evidence, "notes", "Evidence notes"),
