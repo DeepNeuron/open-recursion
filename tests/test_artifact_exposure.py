@@ -35,7 +35,9 @@ def test_empty_corpus(snapshot):
     report = json.loads(run.stdout)
     assert report == {
         "result_files": 0, "eligible_results": 0, "artifact_entries": 0,
-        "results_with_repeated_paths": 0, "same_path_pairs": 0, "excluded": {},
+        "results_with_repeated_paths": 0, "same_path_pairs": 0,
+        "matching_digest_pairs": 0, "conflicting_digest_pairs": 0,
+        "results_with_digest_conflicts": 0, "excluded": {},
     }
 
 
@@ -65,8 +67,47 @@ def test_pairs_stay_within_each_result_and_exact_path(snapshot):
 
     assert artifact_exposure(snapshot) == {
         "result_files": 3, "eligible_results": 3, "artifact_entries": 7,
-        "results_with_repeated_paths": 1, "same_path_pairs": 4, "excluded": {},
+        "results_with_repeated_paths": 1, "same_path_pairs": 4,
+        "matching_digest_pairs": 4, "conflicting_digest_pairs": 0,
+        "results_with_digest_conflicts": 0, "excluded": {},
     }
+
+
+@pytest.mark.parametrize("digests, matching, conflicting", [
+    ("aaa", 3, 0), ("aab", 1, 2), ("baa", 1, 2), ("abc", 0, 3),
+])
+def test_digest_pairs_do_not_depend_on_the_first_entry(snapshot, digests, matching, conflicting):
+    add_result(snapshot)
+    result = load_yaml(snapshot / RESULT)
+    result["reproduction"]["artifacts"] = [
+        {"path": "out.csv", "sha256": digit * 64} for digit in digests
+    ]
+    write(snapshot, RESULT, result)
+    run = run_inventory(snapshot)
+    assert run.returncode == 0, run.stderr
+    report = json.loads(run.stdout)
+    assert report["same_path_pairs"] == 3
+    assert report["matching_digest_pairs"] == matching
+    assert report["conflicting_digest_pairs"] == conflicting
+    assert report["results_with_digest_conflicts"] == int(conflicting > 0)
+
+
+def test_conflicts_count_each_eligible_result_once(snapshot):
+    add_result(snapshot)
+    result = load_yaml(snapshot / RESULT)
+    for i, paths in enumerate(["abab", "aa", "aa"], 1):
+        result["id"] = f"RES-{i:04d}"
+        result["reproduction"]["artifacts"] = [
+            {"path": path, "sha256": str(index) * 64} for index, path in enumerate(paths)
+        ]
+        if i == 3:
+            del result["reproduction"]["artifacts"][1]["sha256"]
+        write(snapshot, f"results/{result['id']}.yaml", result)
+    report = artifact_exposure(snapshot)
+    assert report["excluded"] == {"RES-0003.yaml": "fails result schema"}
+    assert report["results_with_digest_conflicts"] == 2
+    assert report["conflicting_digest_pairs"] == report["same_path_pairs"] == 3
+    assert report["matching_digest_pairs"] == 0
 
 
 def test_invalid_records_do_not_mask_valid_neighbors(snapshot):
