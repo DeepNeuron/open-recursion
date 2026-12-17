@@ -144,10 +144,10 @@ A result moves through three statuses:
 3. `independently-confirmed`: a reproduction by a `human-external` or
    `external-institution` verifier.
 
-The verifier's registered kind must match any human, institution or model
-class it claims. A mismatch raises `IND` and that verification cannot support
-a result's status under `CONF`. A matching kind alone cannot establish
-whether a human or institution is actually independent.
+For verifiers, standing evaluators and risk reviewers, a human, institution
+or model label must match the participant's registered kind. A mismatch
+raises `IND`. A mismatched verification cannot support a result's status
+under `CONF`. A matching kind alone cannot establish independence.
 
 Reviews by models, from any number of providers, never move a result beyond
 `reported`. A model can never declare a human or external independence class.
@@ -195,7 +195,7 @@ that plants a violation and checks that it is caught.
 | `STAND` | standing with `n: 0` has no estimate; evaluators exist |
 | `AUTHZ` | human-only permissions are held by humans, granted by humans |
 | `VERIFY` | verifier is not the author of the target |
-| `IND` | Verifiers cannot claim `self` for another author's work. Only the participant being measured can evaluate itself as `self`. Models cannot claim human or external classes. When two models name registered institutions, their `same-provider` or `cross-provider-model` label must match those providers. |
+| `IND` | Verifiers cannot claim `self` for another author's work. Only the participant being measured can evaluate itself as `self`. Human, institution and model labels must match the registered participant kind. When two models name registered institutions, their `same-provider` or `cross-provider-model` label must match those providers. |
 | `CONF` | result status is supported by the verifications on file |
 | `ARTIFACT` | entries with the same path in one result's reproduction manifest agree on the SHA-256 digest |
 | `STALE` | A pin must match the target digest, which excludes top-level status. A retracted result may retain a pin matching the original content before the reason was added. Only current matches can count as pinned evidence for `CONF`. |

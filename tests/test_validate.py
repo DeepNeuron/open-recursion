@@ -572,6 +572,56 @@ def test_inconsistent_standing_evaluator_class(repo, evaluator, cls):
     assert "standing[0]" in findings[0].message and evaluator in findings[0].message
 
 
+@pytest.mark.parametrize(("pid", "cls"), [
+    ("reviewer", "external-institution"),
+    ("reviewer", "same-provider"),
+    ("reviewer", "cross-provider-model"),
+    ("otherlab", "human-affiliated"),
+    ("otherlab", "human-external"),
+    ("otherlab", "same-provider"),
+    ("otherlab", "cross-provider-model"),
+    ("other-model", "human-affiliated"),
+    ("other-model", "human-external"),
+    ("other-model", "external-institution"),
+])
+def test_mismatched_participant_kind_is_reported_in_each_role(repo, pid, cls):
+    add_cast(repo)
+    add_result(repo)
+    add_evaluator(repo, pid, cls)
+    write(repo, "verifications/VER-0001.yaml", verification("VER-0001", pid, cls))
+    write(repo, "authorizations/AUTH-0001.yaml",
+          authorization(status="proposed", reviews=[risk_review(pid, cls)]))
+
+    findings = validate(repo)
+    assert sorted((f.code, f.path) for f in findings) == [
+        ("IND", "authorizations/AUTH-0001.yaml"),
+        ("IND", "participants/claude.yaml"),
+        ("IND", "verifications/VER-0001.yaml"),
+    ]
+    assert all(pid in f.message and cls in f.message for f in findings)
+
+
+def test_matching_and_unknown_labels_in_standing_and_risk_reviews(repo):
+    add_cast(repo)
+    labels = [("reviewer", "human-affiliated"), ("outsider", "human-external"),
+              ("otherlab", "external-institution"), ("other-model", "cross-provider-model"),
+              ("reviewer", "unknown")]
+    for pid, cls in labels:
+        add_evaluator(repo, pid, cls)
+    write(repo, "authorizations/AUTH-0001.yaml",
+          authorization(status="proposed", reviews=[risk_review(*pair) for pair in labels]))
+    assert validate(repo) == []
+
+
+def test_mislabeled_human_review_still_reports_do_not_proceed(repo):
+    add_cast(repo)
+    review = risk_review("reviewer", "external-institution", rec="do-not-proceed")
+    write(repo, "authorizations/AUTH-0001.yaml", authorization(reviews=[review]))
+    findings = validate(repo)
+    assert sorted(f.code for f in findings) == ["IND", "RISK"]
+    assert any(f.code == "RISK" and "do-not-proceed" in f.message for f in findings)
+
+
 def test_standing_evaluators_are_compared_to_subject_even_when_drafted_by_another(repo):
     add_cast(repo)
     add_same_provider_model(repo)

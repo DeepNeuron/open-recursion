@@ -55,9 +55,8 @@ CLASSED_DOCS = {
     "AGENTS.md": "operational-permission",
 }
 HUMAN_ONLY = {"merge", "amend_governance", "authorize_consequential", "resolve_objections"}
-NON_MODEL_INDEPENDENCE = {"human-affiliated", "human-external", "external-institution"}
 CONFIRMING_INDEPENDENCE = {"human-external", "external-institution"}
-VERIFIER_KIND = {
+INDEPENDENCE_KIND = {
     "human-affiliated": "human",
     "human-external": "human",
     "external-institution": "institution",
@@ -256,6 +255,14 @@ def validate(root, base: str | None = None) -> list[Finding]:
     def pkind(pid):
         return participants.get(pid, {}).get("kind")
 
+    def check_independence_kind(rel, pid, cls, role, prefix=""):
+        # 'self' concerns identity. 'unknown' makes no claim about kind.
+        expected = INDEPENDENCE_KIND.get(cls)
+        if expected is None or pkind(pid) == expected:
+            return True
+        add("IND", rel, f"{prefix}{pkind(pid)} {role} {pid!r} cannot claim independence class {cls!r}")
+        return False
+
     def check_model_providers(rel, reviewer, subject, cls, prefix=""):
         """Return False only when the registered providers contradict the label."""
         if pkind(reviewer) != "model" or pkind(subject) != "model":
@@ -369,14 +376,11 @@ def validate(root, base: str | None = None) -> list[Finding]:
                     continue
                 if evaluator == pid and cls != "self":
                     add("STAND", rel, f"{where}: a participant evaluating itself must use class 'self'")
-                if pkind(evaluator) == "model" and cls in NON_MODEL_INDEPENDENCE:
-                    add("IND", rel, f"{where}: model evaluator {evaluator!r} cannot claim {cls!r}")
+                check_independence_kind(rel, evaluator, cls, "evaluator", f"{where}: ")
                 if evaluator == pid:
                     continue
                 if cls == "self":
                     add("IND", rel, f"{where}: evaluator {evaluator!r} cannot claim 'self' for {pid!r}")
-                if pkind(evaluator) != "model" and cls in ("same-provider", "cross-provider-model"):
-                    add("IND", rel, f"{where}: evaluator {evaluator!r} cannot use model class {cls!r}")
                 check_model_providers(rel, evaluator, pid, cls, f"{where}: ")
 
     # --- AUTHZ ------------------------------------------------------------
@@ -413,9 +417,9 @@ def validate(root, base: str | None = None) -> list[Finding]:
         authorizer = data.get("authorized_by")
         need_participant("REF", rel, data["requested_by"], "requested_by")
         for review in data["risk_reviews"]:
-            if need_participant("REF", rel, review["reviewer"], "risk reviewer"):
-                if pkind(review["reviewer"]) == "model" and review["independence"]["class"] in NON_MODEL_INDEPENDENCE:
-                    add("IND", rel, f"model reviewer {review['reviewer']!r} cannot claim {review['independence']['class']!r}")
+            reviewer = review["reviewer"]
+            if need_participant("REF", rel, reviewer, "risk reviewer"):
+                check_independence_kind(rel, reviewer, review["independence"]["class"], "risk reviewer")
         if data["status"] != "granted":
             need_participant("REF", rel, authorizer, "authorized_by")
             continue
@@ -451,11 +455,7 @@ def validate(root, base: str | None = None) -> list[Finding]:
         if not need_participant("REF", rel, verifier, "verifier"):
             continue
         cls = data["independence"]["class"]
-        # 'self' is checked against authorship below. 'unknown' asserts no kind.
-        expected = VERIFIER_KIND.get(cls)
-        kind_matches = expected is None or pkind(verifier) == expected
-        if not kind_matches:
-            add("IND", rel, f"{pkind(verifier)} verifier {verifier!r} cannot claim independence class {cls!r}")
+        kind_matches = check_independence_kind(rel, verifier, cls, "verifier")
         if target is not None:
             author = target[1].get("provenance", {}).get("author")
             if verifier == author:
