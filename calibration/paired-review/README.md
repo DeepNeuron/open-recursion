@@ -100,6 +100,17 @@ example command above **without** `--example`, supplying the pre-run key
 digest, revealed key and mapped grades. The scorer checks the digest, full
 case roster against the key, and the balanced family design.
 
+When reproducing a published score, you can also pass
+`--grades-sha256 "$GRADES_SHA256"` with the published lowercase SHA-256 of
+the **mapped** grades file. The scorer checks the exact bytes, including
+whitespace, and includes `grades_sha256` in the report on a match. If the
+bytes differ or repeated flags disagree, the command exits 2 without a
+report. Omit the flag to score without this check.
+
+The mapped file is produced after unblinding. Its digest cannot verify
+the earlier blind grade sheet or whether the mapping was correct. Those
+checks still need the original sheet and assignment map.
+
 The primary score gives one point per correct, evidence-grounded answer and
 zero to all other planned slots. A clean-case challenge counts as a false
 alarm even with a poor explanation. A shared miss means neither revision

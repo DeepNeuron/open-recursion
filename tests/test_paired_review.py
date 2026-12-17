@@ -55,6 +55,45 @@ def test_conflicting_key_digests_never_produce_scores(tmp_path, matching_last):
     assert "conflicting --key-sha256" in result.stderr
 
 
+def test_mapped_grades_digest_checks_the_file_used_for_scoring(tmp_path):
+    key = PILOT / "example/key.json"
+    raw = (PILOT / "example/grades.json").read_bytes()
+    digest = hashlib.sha256(raw).hexdigest()
+    mapped = tmp_path / "grades.json"
+    mapped.write_bytes(raw)
+    command = [sys.executable, str(PILOT / "score.py"), str(key), str(mapped),
+               "--example", "--key-sha256", hashlib.sha256(key.read_bytes()).hexdigest()]
+    original = json.loads(subprocess.check_output(command))
+    assert "grades_sha256" not in original
+    checked = command + ["--grades-sha256", digest]
+    expected = {**original, "grades_sha256": digest}
+    assert json.loads(subprocess.check_output(checked)) == expected
+    assert json.loads(subprocess.check_output(checked + [f"--grades-sha256={digest}"])) == expected
+
+    # The case IDs and answer key still match after a grade changes.
+    changed = json.loads(raw)
+    changed["demo-02"]["different"] = "support-grounded"
+    mapped.write_bytes(json.dumps(changed).encode())
+    assert json.loads(subprocess.check_output(command))["different_minus_same"] == 0.5
+    for replacement in (mapped.read_bytes(), raw + b"\n", b"not JSON"):
+        mapped.write_bytes(replacement)
+        result = subprocess.run(checked, capture_output=True, text=True)
+        assert result.returncode == 2 and not result.stdout
+        assert "grades SHA-256" in result.stderr
+
+
+def test_conflicting_grades_digests_stop_before_reading_inputs(tmp_path):
+    for first, second in (("a", "b"), ("b", "a")):
+        result = subprocess.run(
+            [sys.executable, str(PILOT / "score.py"), str(tmp_path / "missing-key"),
+             str(tmp_path / "missing-grades"), "--key-sha256", "0" * 64,
+             "--grades-sha256", first * 64, "--grades-sha256", second * 64],
+            capture_output=True, text=True,
+        )
+        assert result.returncode == 2 and not result.stdout
+        assert "conflicting --grades-sha256" in result.stderr
+
+
 def test_failed_calls_stay_in_denominator():
     key, grades = example()
     grades["demo-01"] = {"first": "timeout", "same": "unrun", "different": "unrun"}
