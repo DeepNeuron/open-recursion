@@ -26,6 +26,7 @@ from pathlib import Path
 import yaml
 from jsonschema import Draft202012Validator
 from jsonschema.exceptions import SchemaError
+from referencing import Registry
 from referencing.exceptions import Unresolvable
 
 RECORD_DIRS = {
@@ -196,8 +197,10 @@ def load_schemas(root: Path) -> SchemaSet:
             Draft202012Validator.check_schema(schema)
         except SchemaError as exc:
             raise SchemaInputError(f"{path}: {exc.message}") from exc
+        # An explicit registry keeps local references and bundled specifications
+        # available without letting jsonschema fetch missing documents.
         schemas[name] = Draft202012Validator(
-            schema, format_checker=Draft202012Validator.FORMAT_CHECKER
+            schema, registry=Registry(), format_checker=Draft202012Validator.FORMAT_CHECKER
         )
     return schemas
 

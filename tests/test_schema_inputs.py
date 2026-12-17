@@ -2,10 +2,12 @@
 import os
 import subprocess
 import sys
+from unittest.mock import patch
 
 import pytest
 
 from test_validate import add_result, repo  # noqa: F401
+from validate import SchemaInputError, load_schemas
 
 
 def run(repo, tool, *args):
@@ -57,3 +59,27 @@ def test_missing_result_schema_or_definition_never_produces_a_report(repo, tool,
     assert path.name in proc.stderr
     if content:
         assert "absent" in proc.stderr
+
+
+def test_unresolved_schema_reference_never_fetches_a_document(repo):
+    uri = "https://example.invalid/result.schema.json"
+    (repo / "schemas/result.schema.yaml").write_text(f'$ref: "{uri}"', encoding="utf-8")
+    with patch("urllib.request.urlopen", side_effect=OSError("offline")) as retrieve:
+        schemas = load_schemas(repo)
+        with pytest.raises(SchemaInputError) as exc:
+            list(schemas.iter_errors("result", {}))
+    retrieve.assert_not_called()
+    assert "result.schema.yaml" in str(exc.value) and uri in str(exc.value)
+
+
+def test_uri_defined_in_the_schema_still_resolves_locally(repo):
+    (repo / "schemas/result.schema.yaml").write_text(
+        '$defs:\n  total: {$id: "https://example.invalid/total", type: integer}\n'
+        '$ref: "https://example.invalid/total"\n',
+        encoding="utf-8",
+    )
+    with patch("urllib.request.urlopen", side_effect=OSError("offline")) as retrieve:
+        schemas = load_schemas(repo)
+        assert not list(schemas.iter_errors("result", 12))
+        assert list(schemas.iter_errors("result", "twelve"))
+    retrieve.assert_not_called()
