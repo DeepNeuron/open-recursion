@@ -24,6 +24,7 @@ import sys
 from collections.abc import Hashable
 from dataclasses import dataclass
 from pathlib import Path
+from stat import S_ISREG
 
 import yaml
 from jsonschema import Draft202012Validator
@@ -566,7 +567,7 @@ def run_cli(argv) -> int:
     parser = argparse.ArgumentParser(
         description=__doc__.splitlines()[0],
         epilog="Repeated values for --root, --base or --digest must agree. "
-               "Use --digest separately from --root and --base.",
+               "Use --digest with a regular file, separately from --root and --base.",
     )
     parser.add_argument("--root", action="append", help="repository to validate")
     parser.add_argument("--base", action="append", help="git ref to compare against for the append-only check")
@@ -583,7 +584,12 @@ def run_cli(argv) -> int:
             args.root = Path(__file__).resolve().parent.parent
 
         if args.digest:
-            data = load_yaml(Path(args.digest))
+            path = Path(args.digest)
+            # Opening a named pipe can wait indefinitely for a writer.
+            if not S_ISREG(path.stat().st_mode):
+                print(f"Cannot read input: {path}: expected a regular file", file=sys.stderr)
+                return 1
+            data = load_yaml(path)
             if not isinstance(data, dict):
                 print(f"Cannot digest {args.digest}: record must be a mapping", file=sys.stderr)
                 return 1

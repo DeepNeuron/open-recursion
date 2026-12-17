@@ -4,6 +4,7 @@ Each test copies the repository, plants one violation, and checks that the
 validator reports the expected rule code. A rule without a test here is a
 rule nobody has shown to work.
 """
+import os
 import shutil
 import subprocess
 import sys
@@ -287,6 +288,25 @@ def test_ambiguous_cli_inputs_stop_before_reading_files(args, capsys):
     for arg in args:
         if arg.startswith("--"):
             assert arg.split("=")[0] in message
+
+
+@pytest.mark.skipif(not hasattr(os, "mkfifo"), reason="requires named pipes")
+@pytest.mark.parametrize("via_link", [False, True])
+def test_digest_rejects_named_pipes_before_reading(tmp_path, monkeypatch, capsys, via_link):
+    pipe = tmp_path / "pipe.yaml"
+    os.mkfifo(pipe)
+    path = tmp_path / "alias.yaml" if via_link else pipe
+    if via_link:
+        path.symlink_to(pipe)
+
+    def unexpected_read(record):
+        pytest.fail(f"opening {record} would wait for a writer")
+
+    monkeypatch.setattr("validate.load_yaml", unexpected_read)
+    assert main(["--digest", str(path)]) == 1
+    output = capsys.readouterr()
+    assert not output.out
+    assert str(path) in output.err and "regular file" in output.err
 
 
 def test_same_digest_argument_can_be_repeated(tmp_path, capsys):
