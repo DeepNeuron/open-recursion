@@ -115,6 +115,17 @@ def test_valid_extended_fixture_passes(repo):
 
 # --- schema -----------------------------------------------------------------
 
+def test_evaluation_digest_block_must_strip_final_newline(repo):
+    add_result(repo)
+    path = repo / "prereg/PRE-0001.yaml"
+    original = path.read_text(encoding="utf-8")
+    path.write_text(original + f"evaluation_data_sha256: |-\n  {SHA}\n", encoding="utf-8")
+    assert validate(repo) == []
+
+    path.write_text(original + f"evaluation_data_sha256: |\n  {SHA}\n", encoding="utf-8")
+    assert any(f.code == "SCHEMA" and f.path == "prereg/PRE-0001.yaml" for f in validate(repo))
+
+
 def test_duplicate_outcome_cannot_be_validated_or_pinned(repo, capsys):
     add_result(repo)
     path = repo / "results/RES-0001.yaml"
@@ -624,6 +635,19 @@ def test_pinned_verification_passes(repo):
     add_result(repo, status="independently-confirmed")
     pinned_reproduction(repo)
     assert validate(repo) == []
+
+
+@pytest.mark.parametrize("field", ["target_sha256", "log_sha256"])
+def test_verification_digest_with_final_newline_cannot_support_confirmation(repo, field):
+    add_cast(repo)
+    add_result(repo, status="independently-confirmed")
+    pinned_reproduction(repo)
+    path = "verifications/VER-0001.yaml"
+    ver = load_yaml(repo / path)
+    container = ver if field == "target_sha256" else ver["evidence"]
+    container[field] += "\n"
+    write(repo, path, ver)
+    assert codes(repo) == {"SCHEMA", "CONF"}
 
 
 def test_status_update_keeps_the_pin(repo):
