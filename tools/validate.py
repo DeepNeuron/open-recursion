@@ -170,11 +170,21 @@ def front_matter(path: Path):
     text = path.read_text(encoding="utf-8")
     if not text.startswith("---\n"):
         return None
-    end = text.find("\n---", 4)
-    if end == -1:
+    # Check the first line too. An empty header must not borrow a class
+    # from the body. A YAML key like "---draft" is not a closing marker.
+    header = []
+    for line in text[4:].split("\n"):
+        if line == "---":
+            break
+        if line.startswith(("--- ", "---\t")):
+            tail = line[3:].lstrip(" \t")
+            if not tail or tail.startswith("#"):
+                break
+        header.append(line)
+    else:
         return None
     try:
-        data = yaml.load(text[4:end], Loader=_Loader)
+        data = yaml.load("\n".join(header), Loader=_Loader)
     except yaml.YAMLError:
         return None
     return data if isinstance(data, dict) else None
@@ -328,7 +338,7 @@ def validate(root, base: str | None = None) -> list[Finding]:
             add("CLASS", name, read_error(exc))
             continue
         declared = (fm or {}).get("class")
-        if declared not in DOC_CLASSES:
+        if not isinstance(declared, str) or declared not in DOC_CLASSES:
             add("CLASS", name, "front matter must declare a statement class")
         elif declared != expected:
             add("CLASS", name, f"declares class {declared!r}, expected {expected!r}")
