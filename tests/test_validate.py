@@ -1168,6 +1168,7 @@ def test_resolved_objection_needs_resolution(repo):
     ("prereg/PRE-0001.yaml", "metrics"),
     ("prereg/PRE-0001.yaml", "stop_conditions"),
     ("authorizations/AUTH-0001.yaml", "boundaries"),
+    ("boundaries/B-0001.yaml", "applies_to"),
 ])
 @pytest.mark.parametrize(("values", "bad_index"), [
     ([""], 0),
