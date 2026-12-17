@@ -256,18 +256,22 @@ def validate(root, base: str | None = None) -> list[Finding]:
         return participants.get(pid, {}).get("kind")
 
     def check_model_providers(rel, reviewer, subject, cls, prefix=""):
+        """Return False only when the registered providers contradict the label."""
         if pkind(reviewer) != "model" or pkind(subject) != "model":
-            return
+            return True
         reviewer_provider = participants[reviewer].get("provider")
         subject_provider = participants[subject].get("provider")
         # REF reports unresolved providers. Do not infer a relationship from them.
         if pkind(reviewer_provider) != "institution" or pkind(subject_provider) != "institution":
-            return
+            return True
         same = reviewer_provider == subject_provider
         if same and cls == "cross-provider-model":
             add("IND", rel, f"{prefix}{reviewer!r} and {subject!r} share a provider; the class is 'same-provider'")
+            return False
         if not same and cls == "same-provider":
             add("IND", rel, f"{prefix}{reviewer!r} and {subject!r} have different providers; the class is 'cross-provider-model'")
+            return False
+        return True
 
     def need_participant(code, rel, pid, role):
         if pid is not None and pid not in participants:
@@ -448,13 +452,14 @@ def validate(root, base: str | None = None) -> list[Finding]:
             author = target[1].get("provenance", {}).get("author")
             if verifier == author:
                 add("VERIFY", rel, f"verifier {verifier!r} is the author of {data['target']}")
-            elif not stale and kind_matches:
-                verifications_for.setdefault(data["target"], []).append(data)
-        author = target[1].get("provenance", {}).get("author") if target is not None else None
-        if author is not None and verifier != author:
+                continue
             if cls == "self":
                 add("IND", rel, f"verifier {verifier!r} is not the author of {data['target']}, so cannot use class 'self'")
-            check_model_providers(rel, verifier, author, cls)
+                continue
+            # Report a provider mismatch even if the pin is also stale.
+            providers_ok = check_model_providers(rel, verifier, author, cls)
+            if not stale and kind_matches and providers_ok:
+                verifications_for.setdefault(data["target"], []).append(data)
 
     # --- result artifacts and CONF ----------------------------------------
     for rid, data, rel in by_kind("result"):

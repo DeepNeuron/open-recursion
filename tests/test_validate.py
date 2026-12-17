@@ -535,6 +535,37 @@ def test_non_author_cannot_claim_self_independence(repo):
     assert "IND" in codes(repo)
 
 
+@pytest.mark.parametrize("verifier, cls", [
+    ("outsider", "self"),
+    ("claude-two", "cross-provider-model"),
+    ("other-model", "same-provider"),
+])
+def test_contradictory_independence_label_cannot_support_reproduced(repo, verifier, cls):
+    add_cast(repo)
+    add_same_provider_model(repo)
+    add_result(repo, status="reproduced")
+    record = verification("VER-0001", verifier, cls, method="reproduction")
+    record["target_sha256"] = record_digest(load_yaml(repo / "results/RES-0001.yaml"))
+    write(repo, "verifications/VER-0001.yaml", record)
+    assert {(f.code, f.path) for f in validate(repo)} == {
+        ("IND", "verifications/VER-0001.yaml"), ("CONF", "results/RES-0001.yaml"),
+    }
+
+    # A second reproduction can support the result without fixing the first label.
+    write(repo, "verifications/VER-0002.yaml",
+          verification("VER-0002", "claude-two", "same-provider", method="reproduction"))
+    assert codes(repo) == {"IND"}
+
+
+def test_stale_reproduction_still_reports_provider_mismatch(repo):
+    add_cast(repo)
+    add_result(repo, status="reproduced")
+    record = verification("VER-0001", "other-model", "same-provider", method="reproduction")
+    record["target_sha256"] = SHA
+    write(repo, "verifications/VER-0001.yaml", record)
+    assert codes(repo) == {"STALE", "IND", "CONF"}
+
+
 def test_missing_providers_give_no_provider_class_finding(repo):
     write(repo, "participants/model-one.yaml", participant("model-one", "model"))
     write(repo, "participants/model-two.yaml", participant("model-two", "model"))
