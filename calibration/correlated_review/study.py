@@ -189,6 +189,8 @@ def main(argv=None):
     parser.add_argument("plan", type=Path)
     parser.add_argument("ledger", type=Path)
     parser.add_argument("--plan-sha256", action=ConsistentValue, required=True)
+    parser.add_argument("--responses-sha256", action=ConsistentValue,
+                        help="optional SHA-256 recorded when the response file was locked")
     parser.add_argument("--run-status", action=ConsistentValue, required=True,
                         choices=["completed", "failed-execution"])
     args = parser.parse_args(argv)
@@ -196,8 +198,14 @@ def main(argv=None):
         raw = args.plan.read_bytes()
         if hashlib.sha256(raw).hexdigest() != args.plan_sha256:
             raise ValueError("plan differs from commitment")
-        report = study(json.loads(raw, object_pairs_hook=unique), json.loads(args.ledger.read_bytes()),
-                       completed=args.run_status == "completed")
+        plan = json.loads(raw, object_pairs_hook=unique)
+        responses = args.ledger.read_bytes()
+        if (args.responses_sha256 is not None
+                and hashlib.sha256(responses).hexdigest() != args.responses_sha256):
+            raise ValueError("responses differ from the supplied SHA-256")
+        report = study(plan, json.loads(responses), completed=args.run_status == "completed")
+        if args.responses_sha256 is not None:
+            report["responses_sha256"] = args.responses_sha256
     except (OSError, ValueError) as exc:
         parser.error(str(exc))
     report.update(plan_sha256=args.plan_sha256, run_status=args.run_status)

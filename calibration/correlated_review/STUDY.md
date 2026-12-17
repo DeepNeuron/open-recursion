@@ -11,6 +11,20 @@ python -m calibration.correlated_review.study plan.json responses.json \
   --plan-sha256 "$PRECOMMITTED_PLAN_SHA256" --run-status completed > summary.json
 ```
 
+## Checking the locked response file
+
+Two files can cover the same slots and give different results. If you
+recorded the SHA-256 of `responses.json` when locking the responses, add
+`--responses-sha256 "$RESPONSES_SHA256"` using that saved lowercase
+hex digest. The check covers the exact file bytes, including whitespace
+and row order. A mismatch exits 2 before scoring and produces no report.
+
+A matching check adds `responses_sha256` to the JSON. Without this
+option the tool makes no such check. Computing a fresh digest from the
+file being scored cannot establish which version was locked.
+
+## Plan and responses
+
 The plan is a JSON object containing `salt` (32 secret random bytes encoded
 as 64 lowercase hex characters) and `families` (an array of 24 objects).
 An example family looks like this.
