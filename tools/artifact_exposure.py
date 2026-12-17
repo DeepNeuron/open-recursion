@@ -7,6 +7,7 @@ from pathlib import Path
 import yaml
 from jsonschema.exceptions import SchemaError
 
+from cli_paths import nonempty_path
 from validate import load_schemas, load_yaml
 
 
@@ -54,7 +55,7 @@ def artifact_exposure(root):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1],
+    parser.add_argument("--root", type=nonempty_path, default=Path(__file__).resolve().parents[1],
                         help="checkout containing results/ and schemas/")
     args = parser.parse_args()
     try:
