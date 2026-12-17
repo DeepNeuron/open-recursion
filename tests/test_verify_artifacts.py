@@ -16,12 +16,14 @@ SHA = hashlib.sha256(DATA).hexdigest()
 PREFIX = "https://example.org/proof/blob/" + "a" * 40 + "/"
 
 
-def run(repo, items, code=1, *, url_prefix=None):
+def run(repo, items, code=1, *, url_prefix=None, repeat_prefix=None):
     add_result(repo)
     edit(repo, RESULT, lambda r: r["reproduction"].update(
         command="touch EXECUTED", artifacts=[{"path": p, "sha256": h} for p, h in items]
     ))
     options = [] if url_prefix is None else ["--url-prefix", url_prefix]
+    if repeat_prefix is not None:
+        options.append(f"--url-prefix={repeat_prefix}")
     before = (repo / RESULT).read_bytes()
     result = subprocess.run(
         [sys.executable, str(REPO / "tools/verify_artifacts.py"), RESULT,
@@ -32,7 +34,10 @@ def run(repo, items, code=1, *, url_prefix=None):
     assert result.returncode == code, result.stderr
     if code == 2:
         assert "Traceback" not in result.stderr
-        if url_prefix is not None:
+        assert not result.stdout
+        if repeat_prefix is not None:
+            assert "conflicting --url-prefix" in result.stderr
+        elif url_prefix is not None:
             assert "expected an HTTPS directory" in result.stderr
         return
     report = json.loads(result.stdout)
@@ -120,3 +125,13 @@ def test_url_mapping_preserves_local_path_checks(repo):
 def test_invalid_url_prefix_is_an_input_error(repo, prefix):
     (repo / "bundle").mkdir()
     run(repo, [("data", SHA)], 2, url_prefix=prefix)
+
+
+def test_later_url_prefix_cannot_replace_a_different_revision(repo):
+    (repo / "bundle").mkdir()
+    (repo / "bundle/data").write_bytes(DATA)
+    items = [(PREFIX + "data", SHA)]
+    other = PREFIX.replace("a" * 40, "b" * 40)
+    run(repo, items, 0, url_prefix=PREFIX, repeat_prefix=PREFIX)
+    for first, last in [(other, PREFIX), (PREFIX, other)]:
+        run(repo, items, 2, url_prefix=first, repeat_prefix=last)

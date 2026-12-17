@@ -72,11 +72,14 @@ def check(root_fd, item, url_prefix=None):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--url-prefix", type=url_directory, action="append",
+                        help="map an exact HTTPS directory prefix to the artifact root, offline")
     parser.add_argument("result", type=Path)
     parser.add_argument("--artifact-root", type=Path, required=True)
-    parser.add_argument("--url-prefix", type=url_directory,
-                        help="map an exact HTTPS directory prefix to the artifact root, offline")
     args = parser.parse_args(argv)
+    if args.url_prefix and len(set(args.url_prefix)) > 1:
+        parser.error("conflicting --url-prefix values")
+    prefix = args.url_prefix[0] if args.url_prefix else None
     if not hasattr(os, "O_NOFOLLOW") or not hasattr(os, "O_DIRECTORY"):
         parser.error("requires POSIX directory descriptors and O_NOFOLLOW")
     schema = load_schemas(Path(__file__).resolve().parents[1])["result"]
@@ -91,7 +94,7 @@ def main(argv=None):
     except (OSError, ValueError, yaml.YAMLError) as exc:
         parser.error(str(exc))
     try:
-        rows = [check(root, item, args.url_prefix) for item in result["reproduction"]["artifacts"]]
+        rows = [check(root, item, prefix) for item in result["reproduction"]["artifacts"]]
     finally:
         os.close(root)
     ok = bool(rows) and all(row["status"] == "matches" for row in rows)

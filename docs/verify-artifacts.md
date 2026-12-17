@@ -27,11 +27,14 @@ python tools/verify_artifacts.py results/RES-0001.yaml --artifact-root ./bundle 
 ```
 
 Include the trailing slash and any pinned revision in the prefix. Matching
-is literal and case-sensitive. The checker strips just that prefix and
-applies the same local file checks to the remaining path. It preserves
-subdirectories and never decodes percent escapes. Unmatched URLs, queries
-and fragments are unreadable. Without this option HTTPS URLs stay unreadable.
-Relative paths work as before.
+is literal and case-sensitive. If a wrapper repeats `--url-prefix`, the
+values must match exactly or the command exits 2 without a report.
+
+The checker strips just that prefix and applies the same local file checks
+to the remaining path. It preserves subdirectories and never decodes
+percent escapes. Unmatched URLs, queries and fragments are unreadable.
+Without this option HTTPS URLs stay unreadable. Relative paths work as
+before.
 
 Mapped rows keep the original URL in `path` and show the attempted relative
 path in `local_path`. The checker cannot tell where the local copy came from
