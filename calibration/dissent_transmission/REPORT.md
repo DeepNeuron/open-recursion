@@ -77,7 +77,7 @@ file being scored cannot establish which version was locked.
   as well as the correct decision, row IDs and total. Malformed text earns
   zero credit and stays in the denominator.
 * **Exit 1** reports `failed-execution` and leaves `interpretation` null.
-  Explicitly lost slots retain partial scores. Use
+  A complete ledger with explicitly lost slots retains partial scores. Use
   `--run-status failed-execution` for any known interruption or compromise,
   even if every row is present. Missing, duplicate or extra rows give a
   coverage audit without scores. Mismatched commitments identify the
@@ -85,6 +85,15 @@ file being scored cannot establish which version was locked.
 * **Exit 2** indicates a file or input format error. Conflicting values
   for the same commitment or run status stop the command before scoring.
   Repeating the same value is allowed.
+
+When rows are missing, repeated or extra, `partial_dispositions` groups the
+planned slots by sibling and arm. Each group still totals 24. A missing
+row counts as `missing`, distinct from a recorded `unrun`. A repeated
+slot counts once as `duplicate` even if the replies agree. Extra IDs only
+appear in the coverage audit. For slots recorded exactly once, `parsed`
+means the reply matches the expected format. The `unusable` map lists
+the IDs of malformed replies and the exact reasons for lost slots. No
+answer is scored on this path.
 
 Matching bytes cannot establish when they were committed, whether the
 keys or prompts are correct, or what was actually sent to a reviewer.

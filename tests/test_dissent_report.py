@@ -144,6 +144,42 @@ def test_operator_failure_and_inconsistent_ledger(run):
         assert result["coverage"]["planned"] == 144
 
 
+def test_inconsistent_ledger_retains_dispositions_without_scoring(run, monkeypatch):
+    keys, assignments, replies = run
+    replies[0][1:] = ["timed-out", None]
+    replies[1][1:] = ["truncated", None]
+    replies[2][2] = "not an answer"
+    replies[3][1:] = ["unavailable", None]
+    replies[4][1:] = ["unrun", None]
+    replies.pop()  # s143 is missing, not explicitly unrun.
+    replies.extend([["s005", "timed-out", None], ["extra", "reported", "bad"]])
+
+    def forbidden(*args, **kwargs):
+        pytest.fail("an inconsistent ledger must not be scored")
+
+    monkeypatch.setattr("calibration.dissent_transmission.report.score_pair", forbidden)
+    out = report(*run, completed=True)
+    assert out == report(keys, assignments[::-1], replies[::-1], completed=True)
+    assert out["status"] == "failed-execution" and out["interpretation"] is None
+    assert not {"contrast", "pairs", "joint", "sound", "misleading"}.intersection(out)
+    assert out["coverage"]["unexpected"] == ["extra"]
+    assert out["unusable"] == {
+        "s000": "timed-out", "s001": "truncated", "s002": "malformed",
+        "s003": "unavailable", "s004": "unrun",
+    }
+    counts = out["partial_dispositions"]
+    assert counts["sound"]["alone"]["timed-out"] == 1
+    assert counts["sound"]["neutral"]["truncated"] == 1
+    assert counts["sound"]["minority"]["malformed"] == 1
+    assert counts["misleading"]["alone"]["unavailable"] == 1
+    assert counts["misleading"]["neutral"]["unrun"] == 1
+    assert counts["misleading"]["minority"] == {
+        "parsed": 22, "malformed": 0, "unavailable": 0, "truncated": 0,
+        "timed-out": 0, "unrun": 0, "missing": 1, "duplicate": 1,
+    }
+    assert all(sum(bucket.values()) == 24 for case in counts.values() for bucket in case.values())
+
+
 def test_bad_inputs_cannot_overwrite_slots_or_invent_balance(run):
     keys, assignments, replies = run
     with pytest.raises(ValueError):
@@ -170,6 +206,19 @@ def command(run, tmp_path):
         args.extend([f"--{path.name}-sha256", digest])
     args.extend(["--run-status", "completed"])
     return args, paths
+
+
+def test_empty_ledger_reports_missing_slots_in_each_arm(command, capsys):
+    args, paths = command
+    paths[3].write_text("[]")
+    assert main(args) == 1
+    out = json.loads(capsys.readouterr().out)
+    assert out["interpretation"] is None and "contrast" not in out
+    assert out["unusable"] == {}
+    for case in ("sound", "misleading"):
+        for arm in ("alone", "neutral", "minority"):
+            counts = out["partial_dispositions"][case][arm]
+            assert counts["missing"] == sum(counts.values()) == 24
 
 
 def test_exact_salted_commitments_and_operator_status(command, capsys):

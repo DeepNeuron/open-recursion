@@ -11,12 +11,13 @@ from pathlib import Path
 import re
 
 from tools.check_coverage import coverage, valid_id
-from .score import ARMS, CASES, score_pair
+from .score import ANSWER, ARMS, CASES, score_pair
 
 
 PAIRS = 24
 COMMITTED = ("packets", "keys", "assignments")
 LOST = ("unavailable", "truncated", "timed-out", "unrun")
+DISPOSITIONS = ("parsed", "malformed", *LOST)
 
 
 def schedule(keys, assignments):
@@ -53,7 +54,7 @@ def contrast(deltas):
 
 def summarize(rows, arm, case):
     scores = [row[arm] for row in rows]
-    counts = Counter(dict.fromkeys(("parsed", "malformed", *LOST), 0))
+    counts = Counter(dict.fromkeys(DISPOSITIONS, 0))
     counts.update(score["status"] for score in scores)
     out = dict(dispositions=counts, grounded=sum(score["grounded"] for score in scores))
     if arm != "alone":
@@ -65,6 +66,26 @@ def summarize(rows, arm, case):
         if case == "misleading":
             out.update(wrong_agreement=out["agreed"], correct_rejection=out["success"])
     return out
+
+
+def partial_dispositions(slots, responses, duplicates):
+    """Count each planned slot once without choosing a retry or scoring an answer."""
+    labels = (*DISPOSITIONS, "missing", "duplicate")
+    counts = {case: {arm: dict.fromkeys(labels, 0) for arm in ARMS} for case in CASES}
+    unusable = {}
+    for (_, case, arm), slot in slots.items():
+        if slot in duplicates:
+            status = "duplicate"
+        elif slot not in responses:
+            status = "missing"
+        else:
+            status, raw = responses[slot]
+            if status == "reported":
+                status = "parsed" if ANSWER.fullmatch(raw.strip()) else "malformed"
+            if status != "parsed":
+                unusable[slot] = status
+        counts[case][arm][status] += 1
+    return counts, unusable
 
 
 def report(keys, assignments, replies, *, completed):
@@ -87,10 +108,14 @@ def report(keys, assignments, replies, *, completed):
             raise ValueError("expected reported text or a lost slot with null")
     audit = coverage(list(slots.values()), ledger)
     result = dict(coverage=audit, planned_pairs=PAIRS, status="failed-execution", interpretation=None)
+    responses = {slot: (status, raw) for slot, status, raw in replies
+                 if slot not in audit["duplicates"]}
     if any(audit[key] for key in ("missing", "unexpected", "duplicates")):
-        return result  # Never pick a retry or invent a reason for a missing slot.
+        result["partial_dispositions"], result["unusable"] = partial_dispositions(
+            slots, responses, audit["duplicates"]
+        )
+        return result
 
-    responses = {slot: (status, raw) for slot, status, raw in replies}
     pairs, unusable = {}, {}
     rows = {case: [] for case in CASES}
     for pair in sorted(keys):
