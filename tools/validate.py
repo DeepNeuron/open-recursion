@@ -152,15 +152,26 @@ class SchemaInputError(ValueError):
     """A schema could not be used to check records."""
 
 
-def _object_key_error(document) -> ValidationError | None:
-    """YAML can read an unquoted key like on as True. JSON object keys must be strings."""
+def _structure_error(document) -> ValidationError | None:
+    """Check for cyclic YAML aliases and non-string keys before JSON Schema runs."""
     pending = [(document, ())]
-    seen = set()
+    active = set()
+    finished = set()
     while pending:
         value, path = pending.pop()
-        if not isinstance(value, (list, dict)) or id(value) in seen:
+        identity = id(value)
+        if path is None:
+            active.remove(identity)
+            finished.add(identity)
             continue
-        seen.add(id(value))  # YAML aliases can share or revisit a container.
+        if not isinstance(value, (list, dict)) or identity in finished:
+            continue
+        # Only a reference to an ancestor makes a cycle. A sibling may
+        # reuse a container after its children have been checked.
+        if identity in active:
+            return ValidationError("cyclic YAML alias", path=path)
+        active.add(identity)
+        pending.append((value, None))  # Leave this container after its children.
         mapping = isinstance(value, dict)
         items = value.items() if mapping else enumerate(value)
         for key, child in items:
@@ -183,7 +194,7 @@ class SchemaSet(dict):
         schema = self.get(kind)
         if schema is None:
             raise SchemaInputError(f"missing {path}")
-        error = _object_key_error(record)
+        error = _structure_error(record)
         if error is not None:
             yield error
             return
@@ -216,7 +227,7 @@ def _schema_document(path: Path) -> dict:
         raise SchemaInputError(f"{path}: invalid YAML: {exc}") from exc
     if not isinstance(schema, dict):
         raise SchemaInputError(f"{path}: expected a schema mapping")
-    error = _object_key_error(schema)
+    error = _structure_error(schema)
     if error is not None:
         raise SchemaInputError(f"{path}: {error.json_path}: {error.message}")
     if not isinstance(schema.get("$defs", {}), dict):

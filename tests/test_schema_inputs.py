@@ -8,7 +8,7 @@ from unittest.mock import patch
 import pytest
 
 from test_validate import add_result, repo  # noqa: F401
-from validate import SchemaInputError, load_schemas
+from validate import SchemaInputError, load_schemas, load_yaml
 
 
 def run(repo, tool, *args):
@@ -92,7 +92,8 @@ def test_unusable_result_schema_never_produces_a_report(repo, tool, args, conten
     ('allOf: [true]\n$ref: "#/allOf/type"', "cannot evaluate"),
     ('$ref: "#missing"', "#missing"),
     ('$ref: "#"', "recursion"),
-    ('&node {allOf: [*node]}', "recursion"),
+    ('&node {allOf: [*node]}', "cyclic YAML alias"),
+    ('examples: &items [*items]', "cyclic YAML alias"),
 ])
 def test_unusable_reference_names_the_affected_schema(repo, content, detail):
     path = repo / "schemas/result.schema.yaml"
@@ -101,6 +102,21 @@ def test_unusable_reference_names_the_affected_schema(repo, content, detail):
         schemas = load_schemas(repo)
         list(schemas.iter_errors("result", {"id": "RES-0001"}))
     assert path.name in str(exc.value) and detail in str(exc.value)
+
+
+def test_cyclic_record_is_a_record_error_and_shared_aliases_are_valid(repo):
+    (repo / "schemas/result.schema.yaml").write_text(
+        'properties: {left: &child {type: object}, right: *child}\n', encoding="utf-8",
+    )
+    schemas = load_schemas(repo)
+    path = repo / "results/RES-0001.yaml"
+    path.write_text("left: &item {}\nright: *item\n", encoding="utf-8")
+    assert not list(schemas.iter_errors("result", load_yaml(path)))
+
+    path.write_text("left: &item {nested: [*item]}\n", encoding="utf-8")
+    error, = schemas.iter_errors("result", load_yaml(path))
+    assert list(error.path) == ["left", "nested", 0]
+    assert "cyclic YAML alias" in error.message
 
 
 def test_recursive_and_boolean_schemas_still_check_records(repo):
