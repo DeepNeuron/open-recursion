@@ -14,6 +14,13 @@ links. Use a dedicated local copy without hard links to sensitive files or
 nested mounts. No downloads, archive extraction, or reproduction commands
 are involved. This is an opt-in check outside validation and CI.
 
+Every directory and filename inside the bundle must match the spelling
+listed on disk. If only `Proofs/Summary.csv` exists, `proofs/Summary.csv`
+and `Proofs/summary.csv` are both `missing`, even on a case-insensitive
+filesystem. This also applies to different Unicode spellings. The checker
+lists each directory it visits once per run. Keep the bundle unchanged
+until the command finishes.
+
 ## When a manifest uses HTTPS URLs
 
 If you already have a local copy of the files, use `--url-prefix` to

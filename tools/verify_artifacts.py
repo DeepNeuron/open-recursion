@@ -14,20 +14,36 @@ import yaml
 from validate import load_schemas, load_yaml
 
 
-def local_sha256(root_fd, name):
+def require_entry(parent, name, listings):
+    """Check exact spelling even when the filesystem accepts aliases."""
+    # Descriptors can be reused between rows. Cache by directory identity
+    # for this one stable bundle, never by descriptor number.
+    info = os.fstat(parent)
+    key = (info.st_dev, info.st_ino)
+    if key not in listings:
+        listings[key] = set(os.listdir(parent))
+    if name not in listings[key]:
+        raise FileNotFoundError(name)
+
+
+def local_sha256(root_fd, name, *, listings=None):
     """Walk from an open directory without following links in the manifest."""
     parts = name.split("/")
     if (PureWindowsPath(name).drive or "\\" in name or "\0" in name
             or any(p in ("", ".", "..") for p in parts)):
         raise ValueError("expected a relative file path")
 
+    if listings is None:
+        listings = {}
     flags = os.O_RDONLY | os.O_NOFOLLOW
     with ExitStack() as stack:
         parent = root_fd
         for part in parts[:-1]:
+            require_entry(parent, part, listings)
             parent = os.open(part, flags | os.O_DIRECTORY, dir_fd=parent)
             stack.callback(os.close, parent)
         leaf = parts[-1]
+        require_entry(parent, leaf, listings)
         info = os.stat(leaf, dir_fd=parent, follow_symlinks=False)
         if not stat.S_ISREG(info.st_mode):
             raise ValueError("expected a regular file")
@@ -49,7 +65,7 @@ def url_directory(value):
     return value
 
 
-def check(root_fd, item, url_prefix=None):
+def check(root_fd, item, url_prefix=None, *, listings=None):
     name = item["path"]
     row = {"path": name, "expected": item["sha256"]}
     try:
@@ -60,7 +76,7 @@ def check(root_fd, item, url_prefix=None):
             if "?" in name or "#" in name:
                 raise ValueError("URL query and fragment are unsupported")
             row["local_path"] = name
-        row["actual"] = local_sha256(root_fd, name)
+        row["actual"] = local_sha256(root_fd, name, listings=listings)
     except FileNotFoundError:
         row["status"] = "missing"
     except (OSError, ValueError) as exc:
@@ -80,7 +96,8 @@ def main(argv=None):
     if args.url_prefix and len(set(args.url_prefix)) > 1:
         parser.error("conflicting --url-prefix values")
     prefix = args.url_prefix[0] if args.url_prefix else None
-    if not hasattr(os, "O_NOFOLLOW") or not hasattr(os, "O_DIRECTORY"):
+    if (not hasattr(os, "O_NOFOLLOW") or not hasattr(os, "O_DIRECTORY")
+            or os.listdir not in os.supports_fd):
         parser.error("requires POSIX directory descriptors and O_NOFOLLOW")
     schema = load_schemas(Path(__file__).resolve().parents[1])["result"]
     try:
@@ -94,7 +111,9 @@ def main(argv=None):
     except (OSError, ValueError, yaml.YAMLError) as exc:
         parser.error(str(exc))
     try:
-        rows = [check(root, item, prefix) for item in result["reproduction"]["artifacts"]]
+        listings = {}
+        rows = [check(root, item, prefix, listings=listings)
+                for item in result["reproduction"]["artifacts"]]
     finally:
         os.close(root)
     ok = bool(rows) and all(row["status"] == "matches" for row in rows)

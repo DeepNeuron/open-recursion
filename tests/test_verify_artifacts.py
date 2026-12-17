@@ -53,6 +53,35 @@ def test_reads_raw_bytes_under_explicit_root(repo):
     assert rows == [dict(path="sub/data", expected=SHA, actual=SHA, status="matches")]
 
 
+@pytest.mark.parametrize("prefix", ["", PREFIX])
+def test_manifest_requires_exact_directory_and_file_names(repo, prefix):
+    folder = repo / "bundle/Proofs"
+    folder.mkdir(parents=True)
+    (folder / "Summary.csv").write_bytes(DATA)
+    names = ["Proofs/Summary.csv", "proofs/Summary.csv", "Proofs/summary.csv", "Proofs/Summary.csv"]
+    rows = run(repo, [(prefix + name, SHA) for name in names], url_prefix=prefix or None)
+    assert [r["status"] for r in rows] == ["matches", "missing", "missing", "matches"]
+    assert all("actual" not in r for r in rows[1:3])
+    if prefix:
+        assert [r["local_path"] for r in rows] == names
+
+
+def test_available_bytes_do_not_override_the_listed_spelling(tmp_path, monkeypatch):
+    from verify_artifacts import check
+
+    # Simulate an alias even on a case-sensitive checkout. The leaf can be
+    # opened under either spelling, but the directory lists just one.
+    (tmp_path / "data").write_bytes(DATA)
+    (tmp_path / "DATA").write_bytes(DATA)
+    root = os.open(tmp_path, os.O_RDONLY | os.O_DIRECTORY)
+    try:
+        monkeypatch.setattr(os, "listdir", lambda fd: ["data"])
+        assert check(root, {"path": "DATA", "sha256": SHA})["status"] == "missing"
+        assert check(root, {"path": "data", "sha256": SHA})["status"] == "matches"
+    finally:
+        os.close(root)
+
+
 def test_all_entries_including_conflicting_repeats(repo):
     (repo / "bundle").mkdir()
     (repo / "bundle/x").write_bytes(DATA)
