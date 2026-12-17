@@ -104,3 +104,46 @@ def test_failed_verification_scan_does_not_emit_an_empty_report(tmp_path):
         assert "verifications" in proc.stderr
         assert "Traceback" not in proc.stderr
         assert proc.stdout == ""
+
+
+def test_misnamed_reviews_are_gaps_and_never_count_as_evidence(tmp_path):
+    add_result(tmp_path)
+    hypothesis = "hypotheses/H-0001.yaml"
+    write(tmp_path, hypothesis, load_yaml(REPO / hypothesis))
+    directory = tmp_path / "verifications"
+    write(directory, "VER-0001.yaml", verification("VER-0001", "reviewer", "human-affiliated"))
+    other = verification("VER-0002", "outsider", "human-external")
+    other["outcome"] = "disputes"
+    write(directory, "VER-0002.yml", other)
+    # A bad suffix with a valid sibling's stem must not cause a second read.
+    write(directory, "VER-0001.bak", other)
+    write(directory, "[copy](review).yaml", other)
+    (directory / "README.md").write_text("Notes", encoding="utf-8")
+
+    proc = run(tmp_path, "--format", "json")
+    assert proc.returncode == 0, proc.stderr
+    report = json.loads(proc.stdout)
+    assert [v["id"] for v in report["verifications"]] == ["VER-0001"]
+    assert not report["mixed_recorded_outcomes"]
+    assert sorted(report["gaps"]) == [
+        "Invalid verification filename: verifications/%5Bcopy%5D%28review%29.yaml",
+        "Invalid verification filename: verifications/VER-0001.bak",
+        "Invalid verification filename: verifications/VER-0002.yml",
+    ]
+    assert "verifications/VER-0002.yml" in run(tmp_path).stdout
+
+    write(directory, "VER-0002.yaml", other)
+    assert json.loads(run(tmp_path, "--format", "json").stdout)["mixed_recorded_outcomes"]
+
+
+def test_broken_verification_directory_link_is_a_scan_error(tmp_path):
+    if sys.platform == "win32":
+        import pytest
+        pytest.skip("symlink creation may require privileges")
+
+    add_result(tmp_path)
+    (tmp_path / "verifications").symlink_to("absent", target_is_directory=True)
+    proc = run(tmp_path, "--format", "json")
+    assert proc.returncode == 2
+    assert "verifications" in proc.stderr
+    assert proc.stdout == ""

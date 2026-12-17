@@ -37,9 +37,13 @@ verification whose intended target cannot be determined. The report cannot
 detect unrecorded evidence or determine which claim is true.
 
 When reviewing a partial checkout, look for `Missing verifications/` under
-gaps. An empty directory produces no such gap. If the directory exists but
-cannot be listed, the command exits 2 and writes the error to stderr without
-printing a report.
+gaps. An empty directory produces no such gap. A broken directory link or
+failed listing exits 2 with an error on stderr and no report.
+
+Only `VER-NNNN.yaml` entries are read as reviews. The scan ignores
+`README.md` and lists other names under gaps, including a review saved
+with a `.yml` extension. Unexpected names use percent encoding for special
+characters so each gap stays on one line.
 
 Exit 0 means the requested result was readable, not that the trail is complete.
 Exit 1 means the result was missing or invalid. Exit 2 means invalid input or

@@ -4,6 +4,7 @@ import json
 import re
 import sys
 from pathlib import Path
+from urllib.parse import quote
 
 import yaml
 
@@ -57,16 +58,22 @@ def trace(root, result_id):
         report["hypothesis"] = reference("hypotheses", hyp_id, hyp)
 
     # glob can silently suppress directory read errors, hiding reviews.
+    directory = root / "verifications"
     try:
-        directory = root / "verifications"
-        paths = sorted(p for p in directory.iterdir() if p.name.endswith(".yaml"))
+        paths = sorted(directory.iterdir())
     except FileNotFoundError:
+        if directory.is_symlink():
+            raise  # A broken link is a failed scan, not an omitted directory.
         gaps.append("Missing verifications/")
         return report
 
     for path in paths:
-        if not re.fullmatch(r"VER-[0-9]{4}", path.stem):
-            gaps.append(f"Invalid verification filename: verifications/{path.name}")
+        if path.name == "README.md":
+            continue
+        if not re.fullmatch(r"VER-[0-9]{4}\.yaml", path.name):
+            # Keep unexpected names on one line and literal in Markdown.
+            name = quote(path.name, errors="surrogateescape")
+            gaps.append(f"Invalid verification filename: verifications/{name}")
             continue
         verification = read("verifications", "verification", path.stem, r"VER-[0-9]{4}")
         if verification is None or verification["target"] != result_id:
