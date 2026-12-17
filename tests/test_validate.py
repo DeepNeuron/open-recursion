@@ -24,14 +24,21 @@ def prov(author):
 
 
 def copy_test_repo(source, dest):
+    from validate import CLASSED_DOCS, RECORD_DIRS
+
+    # Copy only validator inputs and the tools used by CLI tests. Local
+    # files and virtual environments do not belong in temporary checkouts.
+    inputs = {*CLASSED_DOCS, *RECORD_DIRS, "schemas", "governance", "tools"}
     # Tests reuse fixed IDs. Keep linked records together so a real hypothesis
     # cannot point to a seeded plan or a real verification pin a seeded result.
     seeded_dirs = {"hypotheses", "prereg", "authorizations", "results", "verifications"}
     ignore_caches = shutil.ignore_patterns(".git", "__pycache__", ".pytest_cache")
 
     def ignore(directory, names):
-        skipped = ignore_caches(directory, names)
         path = Path(directory)
+        if path == source:
+            return set(names) - inputs
+        skipped = ignore_caches(directory, names)
         if path.parent == source and path.name in seeded_dirs:
             skipped.update(name for name in names if name.endswith(".yaml"))
         return skipped
@@ -123,6 +130,18 @@ def risk_review(reviewer, cls="human-external", rec="proceed"):
 
 def test_founding_records_pass():
     assert validate(REPO) == []
+
+
+def test_fixture_leaves_unrelated_checkout_files_behind(repo, tmp_path):
+    (repo / ".env").write_text("synthetic", encoding="utf-8")
+    (repo / ".venv").mkdir()
+    (repo / ".venv/local.txt").write_text("synthetic", encoding="utf-8")
+
+    isolated = copy_test_repo(repo, tmp_path / "isolated")
+    assert not (isolated / ".env").exists()
+    assert not (isolated / ".venv").exists()
+    assert (isolated / "tools/validate.py").is_file()
+    assert validate(isolated) == []
 
 
 def test_fixture_isolates_existing_results_and_verifications(repo, tmp_path):
