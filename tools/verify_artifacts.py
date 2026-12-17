@@ -10,8 +10,8 @@ from pathlib import Path, PureWindowsPath
 
 import yaml
 
-from cli_paths import ReportRoot
-from validate import load_schemas, load_yaml
+from cli_paths import ReportRoot, load_yaml
+from validate import load_schemas
 
 
 def local_sha256(root_fd, name):

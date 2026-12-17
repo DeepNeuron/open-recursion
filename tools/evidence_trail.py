@@ -7,8 +7,8 @@ from pathlib import Path
 
 import yaml
 
-from cli_paths import ReportRoot
-from validate import load_schemas, load_yaml, pin_status, record_digest
+from cli_paths import ReportRoot, load_yaml
+from validate import load_schemas, pin_status, record_digest
 
 ROOT = Path(__file__).resolve().parent.parent
 NOTICE = ("This report describes records on disk. Pins check the recorded target, "

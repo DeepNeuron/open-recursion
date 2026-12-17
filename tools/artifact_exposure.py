@@ -7,8 +7,8 @@ from pathlib import Path
 import yaml
 from jsonschema.exceptions import SchemaError
 
-from cli_paths import ReportRoot
-from validate import load_schemas, load_yaml
+from cli_paths import ReportRoot, load_yaml
+from validate import load_schemas
 
 
 def artifact_exposure(root):
