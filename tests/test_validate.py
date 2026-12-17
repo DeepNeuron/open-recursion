@@ -171,6 +171,38 @@ def test_unpaired_surrogate_cannot_be_validated_or_pinned(repo, capsys, escape):
     assert "unpaired Unicode surrogate" in output.err
 
 
+@pytest.mark.parametrize("escape", [r"\U00110000", r"\UFFFFFFFF"])
+def test_out_of_range_escape_does_not_abort_validation(repo, capsys, escape):
+    path = repo / "results/RES-0001.yaml"
+    path.write_text(f'id: RES-0001\nsummary: "{escape}"\n', encoding="utf-8")
+    edit(repo, "constraints/CD-0001.yaml", lambda d: d.update(participant="nobody"))
+
+    findings = validate(repo)
+    assert {(f.code, f.path) for f in findings} == {
+        ("SCHEMA", "results/RES-0001.yaml"), ("REF", "constraints/CD-0001.yaml"),
+    }
+    assert main(["--digest", str(path)]) == 1
+    output = capsys.readouterr()
+    assert not output.out
+    assert "Unicode escape" in output.err and "line 2" in output.err
+
+
+def test_unicode_escape_upper_bound_and_literal_backslash(tmp_path):
+    path = tmp_path / "record.yaml"
+    path.write_text(r'["\U0010FFFF", "\\U00110000"]', encoding="utf-8")
+    assert load_yaml(path) == [chr(0x10FFFF), r"\U00110000"]
+
+
+def test_invalid_utf8_inside_a_quoted_scalar_is_still_a_read_error(repo):
+    path = repo / "results/RES-0001.yaml"
+    # Reach another stream read while the scanner is inside the scalar.
+    path.write_bytes(b'summary: "' + b"x" * 32768 + b'\xff"\n')
+    finding, = validate(repo)
+    assert (finding.code, finding.path, finding.message) == (
+        "SCHEMA", "results/RES-0001.yaml", "invalid UTF-8",
+    )
+
+
 def test_unique_keys_are_scoped_to_each_mapping(tmp_path):
     path = tmp_path / "dates.yaml"
     path.write_text("- &first {date: 2026-01-01}\n- {<<: *first, date: 2026-02-01}\n", encoding="utf-8")

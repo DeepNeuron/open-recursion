@@ -86,6 +86,18 @@ def record_digest(data: dict) -> str:
 class _Loader(yaml.SafeLoader):
     """Leave dates as strings and reject ambiguous mappings before merging defaults."""
 
+    def scan_flow_scalar_non_spaces(self, double, start_mark):
+        # PyYAML converts eight-digit escapes with chr() before composition.
+        try:
+            return super().scan_flow_scalar_non_spaces(double, start_mark)
+        except (ValueError, OverflowError) as exc:
+            if not double or isinstance(exc, UnicodeError):
+                raise  # Preserve stream decoding errors for read_error().
+            raise yaml.scanner.ScannerError(
+                "while scanning a double-quoted scalar", start_mark,
+                "Unicode escape outside the range U+0000 to U+10FFFF", self.get_mark(),
+            ) from exc
+
     def compose_scalar_node(self, anchor):
         node = super().compose_scalar_node(anchor)
         if node.style == '"' and not node.value.isascii():
