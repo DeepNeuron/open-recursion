@@ -20,7 +20,15 @@ def artifact_exposure(root):
     schemas = load_schemas(root)
     if "result" not in schemas:
         raise ValueError(f"missing {root / 'schemas/result.schema.yaml'}")
-    files = sorted(p for p in (root / "results").iterdir() if p.suffix == ".yaml")
+
+    files = []
+    unexpected = []
+    for path in sorted((root / "results").iterdir(), key=lambda p: p.name):
+        if path.suffix == ".yaml":
+            files.append(path)
+        elif path.name != "README.md":
+            unexpected.append(path.name)
+
     excluded = {}
     entries = 0
     repeated_path_results = 0
@@ -48,7 +56,7 @@ def artifact_exposure(root):
         if pairs:
             repeated_path_results += 1
 
-    return {
+    report = {
         "result_files": len(files),
         "eligible_results": len(files) - len(excluded),
         "artifact_entries": entries,
@@ -56,6 +64,9 @@ def artifact_exposure(root):
         "same_path_pairs": same_path_pairs,
         "excluded": excluded,
     }
+    if unexpected:
+        report["unexpected_entries"] = unexpected
+    return report
 
 
 def main():

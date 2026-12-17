@@ -20,6 +20,13 @@ The JSON report counts `.yaml` files in `results/`. A file contributes to
 schema and its ID matches its filename. Inspect `excluded` for skipped files
 and reasons. Run the repository validator separately for cross-references.
 
+Check `unexpected_entries` for other names directly under `results/`,
+such as `RES-0001.yml` or `RES-0001.YAML`. The inventory lists these
+entries without opening them. They contribute to neither `result_files`
+nor `excluded`. The list omits `README.md` and appears only when nonempty.
+Review both fields before interpreting a zero count. A skipped file
+could contain a conflict.
+
 `results_with_repeated_paths` counts manifests where the same path string
 occurs more than once. `same_path_pairs` counts unordered pairs of such
 entries within each result, regardless of digest. Three entries for `a`
@@ -27,8 +34,9 @@ give three pairs. Another result listing `a` once adds zero pairs. Paths
 are compared literally, so `./a` and `a` are distinct.
 
 Zero pairs means the corpus offered no opportunity for a same-path
-conflict. Pairs can share entries and can include real conflicts. Estimating
-a false-alarm rate requires separately established clean cases.
+conflict among eligible results. Pairs can share entries and can include
+real conflicts. Estimating a false-alarm rate requires separately
+established clean cases.
 
 Exit 0 means the inventory completed, including when files were excluded.
 Missing required inputs or I/O errors produce exit 2.
