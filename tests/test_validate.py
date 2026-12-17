@@ -979,6 +979,26 @@ def test_append_does_not_choose_between_two_merge_bases(repo):
     assert any(f.code == "APPEND" and "multiple merge bases" in f.message for f in findings)
 
 
+def test_append_keeps_rename_and_deletion_with_unquoted_unicode(repo):
+    git(repo, "init", "-q", "-b", "main")
+    git(repo, "config", "core.quotePath", "false")
+    add_result(repo)
+    git(repo, "add", "constraints", "prereg", "results")
+    git(repo, "commit", "-qm", "Base")
+    git(repo, "checkout", "-qb", "proposal")
+    # Git may print a literal Unicode line separator in a filename.
+    git(repo, "mv", "constraints/CD-0002.yaml", "constraints/notes\u2028draft.yaml")
+    git(repo, "rm", "results/RES-0001.yaml")
+    git(repo, "commit", "-qm", "Rename and delete")
+
+    changes = {f.path: f.message for f in validate(repo, "main") if f.code == "APPEND"}
+    assert set(changes) == {"constraints/CD-0002.yaml", "results/RES-0001.yaml"}
+    assert "renamed to" in changes["constraints/CD-0002.yaml"]
+    assert "draft.yaml" in changes["constraints/CD-0002.yaml"]
+    assert len(changes["constraints/CD-0002.yaml"].splitlines()) == 1
+    assert "deleted" in changes["results/RES-0001.yaml"]
+
+
 def test_deleting_a_record_is_detected(repo):
     git(repo, "init", "-q", "-b", "main")
     git(repo, "add", "-A")

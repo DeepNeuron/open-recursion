@@ -188,6 +188,11 @@ def git_output(*args, root=None, resolving=None):
     return result.stdout.decode(errors="surrogateescape")
 
 
+def display_git_path(path):
+    """Keep an APPEND finding on one line, even with control characters."""
+    return path if path.isprintable() else repr(path)
+
+
 def resolve_commit(ref, *, root=None):
     return git_output("-c", "core.warnAmbiguousRefs=true", "rev-parse", "--verify",
                       "--end-of-options", f"{ref}^{{commit}}", root=root, resolving=ref).strip()
@@ -577,20 +582,22 @@ def validate(root, base: str | None = None) -> list[Finding]:
             target = resolve_commit(base, root=root)
             tip = resolve_commit("HEAD", root=root)
             ancestor = unique_merge_base(target, tip, root=root)
-            changes = git_output("diff", "--name-status", "--find-renames", ancestor, tip,
-                                 "--", *APPEND_ONLY, root=root)
+            changes = git_output("diff", "--name-status", "-z", "--find-renames", "--diff-filter=DR",
+                                 ancestor, tip, "--", *APPEND_ONLY, root=root)
         except (OSError, ValueError) as exc:
             add("APPEND", "(git)", f"could not compare against {base!r}: {exc}")
         else:
-            for line in changes.splitlines():
-                parts = line.split("\t")
-                status, path = parts[0], parts[1]
-                if path.endswith("README.md"):
-                    continue
-                if status.startswith("D"):
-                    add("APPEND", path, "append-only record was deleted")
-                elif status.startswith("R"):
-                    add("APPEND", path, f"append-only record was renamed to {parts[2]}")
+            # With -z, only NUL separates fields, regardless of core.quotePath.
+            fields = iter(changes.split("\0"))
+            while status := next(fields):
+                path = next(fields)
+                if status.startswith("R"):
+                    destination = display_git_path(next(fields))
+                    message = f"append-only record was renamed to {destination}"
+                else:
+                    message = "append-only record was deleted"
+                if not path.endswith("README.md"):
+                    add("APPEND", display_git_path(path), message)
 
     return out
 
