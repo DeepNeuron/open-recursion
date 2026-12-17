@@ -21,7 +21,7 @@ In practice, we repeatedly observed four distinct ways this failure arises:
 
 ---
 
-## Four practices that eliminated false positives in our Lean 4 workflow
+## Four practices that caught false positives in our observed Lean 4 workflow
 
 ### 1. Strict four-layer verification progression
 
@@ -30,8 +30,8 @@ We enforce a hard gate between four distinct epistemic states; an agent may neve
 | Layer | Artifact | What it actually proves |
 | --- | --- | --- |
 | **L1 — Discovery signal** | Floating-point solver estimate (`prim`, `dual`) | Suggestive lead only; **never** reported as solved. |
-| **L2 — Witness sanity gate** | Candidate inequality evaluated on an adversarial bank of exact finite structures (regular, irregular, extremal, and boundary witnesses) to `≤ 10⁻¹⁵` | Rejects unsound lemmas *before* they touch a solver. |
-| **L3 — Exact-arithmetic dual certificate** | Strict cone projection + exact rational (`ℚ`/`ℤ`) or compensated (`math.fsum`) dual bound strictly `< 0` | Rigorous numerical proof candidate ready for formalization. |
+| **L2 — Witness sanity gate** | Candidate inequality evaluated on an adversarial bank of exact finite structures (regular, irregular, extremal, and boundary witnesses) to `≤ 10⁻¹⁵` | No counterexample detected on the tested witnesses at the stated tolerance; passing a finite bank leaves untested cases open and does not rule out exact violations smaller than the tolerance. |
+| **L3 — Certified dual bound** | Verified dual feasibility (strict cone projection and checked constraint residuals) plus either exact rational/integer evaluation (`ℚ`/`ℤ`) or a certified upper bound strictly `< 0` that rigorously bounds all roundoff error from forming and summing the terms (not merely compensated floating-point summation such as `math.fsum`, which does not prevent rounding errors when forming products prior to summation) | Rigorous dual proof candidate ready for formalization. |
 | **L4 — Multi-kernel formal proof** | Modular Lean 4 proof checked with `0 sorry`, `0 native_decide`, standard axioms `[propext, Classical.choice, Quot.sound]` only, exact canonical statement match, and independent multi-kernel verification (e.g., Palomar Registry) | Independently verified mathematical theorem. |
 
 ### 2. Falsification-first finite search before proof synthesis
@@ -47,7 +47,7 @@ Recursive AI systems without persistent negative memory tend to rediscover the s
 For multi-part or case-split proofs, progress is reported strictly across three separate buckets rather than a single blended percentage:
 
 1. **Compiled in formal kernel** (Lean 4 checked, standard axioms only, zero `sorry`).
-2. **Exact-arithmetic dual-certified** (strictly verified in exact rational/compensated arithmetic, awaiting formal export).
+2. **Certified dual bound (L3)** (verified dual feasibility plus exact rational/integer evaluation or a certified upper bound strictly below threshold accounting for all term-formation and summation error, awaiting formal export).
 3. **Still open** (anything whose exact rigorous bound has not crossed the threshold — even if floating-point estimates look favorable).
 
 ---
