@@ -1,7 +1,7 @@
 """Seeded-violation tests for tools/validate.py.
 
-Each test copies the repository, plants one violation, and checks that the
-validator reports the expected rule code. A rule without a test here is a
+Seeded tests use temporary copies with their own results and verifications.
+The baseline test validates the full checkout. A rule without a test here is a
 rule nobody has shown to work.
 """
 import shutil
@@ -23,11 +23,23 @@ def prov(author):
     return {"author": author, "date": "2026-12-10", "limitation_origin": "none-known"}
 
 
+def copy_test_repo(source, dest):
+    # Tests reuse fixed result IDs. Their verifications must also be local
+    # to the fixture so a real pin cannot refer to a synthetic result.
+    ignore_caches = shutil.ignore_patterns(".git", "__pycache__", ".pytest_cache")
+
+    def ignore(directory, names):
+        skipped = ignore_caches(directory, names)
+        if Path(directory) in (source / "results", source / "verifications"):
+            skipped.update(name for name in names if name.endswith(".yaml"))
+        return skipped
+
+    return shutil.copytree(source, dest, ignore=ignore)
+
+
 @pytest.fixture
 def repo(tmp_path):
-    root = tmp_path / "repo"
-    shutil.copytree(REPO, root, ignore=shutil.ignore_patterns(".git", "__pycache__", ".pytest_cache"))
-    return root
+    return copy_test_repo(REPO, tmp_path / "repo")
 
 
 def write(root, rel, data):
@@ -104,6 +116,24 @@ def risk_review(reviewer, cls="human-external", rec="proceed"):
 
 def test_founding_records_pass():
     assert validate(REPO) == []
+
+
+def test_fixture_isolates_existing_results_and_verifications(repo, tmp_path):
+    add_cast(repo)
+    add_result(repo)
+    pinned_reproduction(repo)
+    second = load_yaml(repo / "results/RES-0001.yaml")
+    second["id"] = "RES-0002"
+    write(repo, "results/RES-0002.yaml", second)
+
+    isolated = copy_test_repo(repo, tmp_path / "isolated")
+    # The unreadable-record test needs this exact path to be a directory.
+    (isolated / "results/RES-0002.yaml").mkdir()
+    assert not (isolated / "results/RES-0001.yaml").exists()
+    assert not (isolated / "verifications/VER-0001.yaml").exists()
+    assert (repo / "results/RES-0002.yaml").is_file()
+    assert (repo / "verifications/VER-0001.yaml").is_file()
+    assert validate(repo) == []
 
 
 def test_valid_extended_fixture_passes(repo):
