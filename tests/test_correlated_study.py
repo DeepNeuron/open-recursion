@@ -124,6 +124,38 @@ def test_no_inference_for_partial_or_inconsistent_data(fixture):
         assert "clean" not in out and "altered" not in out
 
 
+def test_inconsistent_ledger_preserves_known_issues_and_unusable_slots(fixture, monkeypatch):
+    plan, ledger = fixture
+    replace(ledger, "x00/clean/A2", "withheld")
+    replace(ledger, "x00/altered/cited", "reported", "10 units")
+    replace(ledger, "x01/clean/B2", "failed")
+    replace(ledger, "x01/altered/bare", "unrun")
+    ledger.pop()
+    ledger.extend([["x00/clean/B1", "failed", None], ["other", "failed", None]])
+
+    def forbidden(*args, **kwargs):
+        pytest.fail("an inconsistent ledger must not be scored")
+
+    monkeypatch.setattr("calibration.correlated_review.study.score_case", forbidden)
+    out = study(plan, ledger, completed=False)
+    assert out == study(plan, ledger[::-1], completed=False)
+    assert out["primary"] is None and "clean" not in out and "altered" not in out
+    assert out["issues"] == ["inconsistent ledger", "failed execution", "withheld data"]
+    assert out["unusable"] == {
+        "x00/clean/A2": "withheld", "x00/altered/cited": "malformed",
+        "x01/clean/B2": "failed", "x01/altered/bare": "unrun",
+    }
+    assert study(plan, ledger, completed=True)["issues"] == ["inconsistent ledger", "withheld data"]
+
+
+def test_extra_and_duplicate_rows_do_not_establish_withholding(fixture):
+    plan, ledger = fixture
+    ledger.extend([["x00/clean/A2", "withheld", None], ["other", "withheld", None]])
+    out = study(plan, ledger, completed=True)
+    assert out["issues"] == ["inconsistent ledger"]
+    assert out["unusable"] == {}
+
+
 @pytest.mark.parametrize("slot, status", [
     (None, None),  # Operator declared failure despite a complete ledger.
     ("x00/clean/A2", "withheld"),

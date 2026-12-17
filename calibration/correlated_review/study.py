@@ -117,17 +117,20 @@ def study(plan, ledger, *, completed):
             raise ValueError("reported slots require text and all other slots require null")
     audit = coverage(roster, [row[:2] for row in ledger])
     report = {"coverage": audit, "primary": None, "issues": []}
-    if any(audit[key] for key in ("missing", "unexpected", "duplicates")):
+    inconsistent = any(audit[key] for key in ("missing", "unexpected", "duplicates"))
+    if inconsistent:
         report["issues"].append("inconsistent ledger")
-        return report
-
-    responses = {name: (status, raw) for name, status, raw in ledger}
     if not completed:
         report["issues"].append("failed execution")
     if audit["status_counts"]["withheld"]:
         report["issues"].append("withheld data")
+    # Keep known failures even if a different slot is missing or repeated.
+    unique_slots = set(roster).difference(audit["duplicates"])
+    responses = {name: (status, raw) for name, status, raw in ledger if name in unique_slots}
     report["unusable"] = {name: status if status != "reported" else "malformed"
                           for name, (status, raw) in responses.items() if parse_answer(raw) is None}
+    if inconsistent:
+        return report
 
     # The altered summary repeats the primary mean. Check both siblings
     # before scoring either one, even if the last slot is the only problem.

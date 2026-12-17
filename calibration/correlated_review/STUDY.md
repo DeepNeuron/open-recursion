@@ -64,10 +64,12 @@ credit. No retry or deletion is implied.
   the direction of the contrast. Even a fully accounted set of failed
   attempts can yield an inconclusive comparison with no usable pairs.
 * Exit 1 retains the coverage audit and lists issues. The report sets
-  `primary` to null and omits both `clean` and `altered` summaries. With
-  exactly one row per planned slot and no extras, it also lists unusable
-  responses. This exit covers missing, extra or repeated slots, withheld
-  data, inconsistent attempts and operator-declared failure. Use
+  `primary` to null and omits both `clean` and `altered` summaries.
+  Even if some rows are missing, repeated or extra, `issues` retains
+  operator-declared failure and `unusable` lists failures, malformed
+  answers, unrun slots and withheld data for planned IDs recorded exactly
+  once. The coverage audit lists ambiguous and unexpected IDs separately.
+  The tool checks revision scheduling only on a complete roster. Use
   `--run-status failed-execution` for interrupted or compromised collection
   even with complete logs.
 * Exit 2 signals invalid input or a plan hash mismatch. Conflicting values
