@@ -385,6 +385,23 @@ def test_measured_standing_passes(repo):
     assert validate(repo) == []
 
 
+@pytest.mark.parametrize("sources", [[""], [" \t\n"], ["CAL-1", "  "]])
+def test_standing_rejects_blank_provenance_ids(repo, sources):
+    path = "participants/reviewer.yaml"
+    reviewer = participant("reviewer", "human")
+    reviewer["standing"].append(standing_entry(provenance=sources))
+    write(repo, path, reviewer)
+    findings = validate(repo)
+    assert [(f.code, f.path) for f in findings] == [("SCHEMA", path)]
+    assert f"standing/0/provenance/{len(sources) - 1}" in findings[0].message
+
+
+def test_unsampled_standing_allows_empty_provenance(repo):
+    entry = standing_entry(n=0, estimate=None, uncertainty=None, provenance=[], evaluators=[])
+    edit(repo, "participants/claude.yaml", lambda d: d["standing"].append(entry))
+    assert validate(repo) == []
+
+
 @pytest.mark.parametrize(("field", "value"), [
     ("estimate", float("nan")),
     ("uncertainty.low", float("-inf")),

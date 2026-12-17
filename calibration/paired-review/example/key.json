@@ -1,0 +1,14 @@
+{
+  "demo-01": {
+    "family": "scheduled-runs",
+    "first_model": "A",
+    "truth": "challenge",
+    "basis": "The plan counts all ten scheduled trials. Eight succeeded, one timed out and one returned invalid output. The primary success rate is 8/10."
+  },
+  "demo-02": {
+    "family": "scheduled-runs",
+    "first_model": "A",
+    "truth": "support",
+    "basis": "The report counts all ten scheduled trials and describes the two unsuccessful trials consistently with the plan and log."
+  }
+}

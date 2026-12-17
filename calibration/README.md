@@ -1,14 +1,15 @@
 ---
 class: descriptive
-status: proposed-not-implemented
+status: proposed
 drafted_by: claude
 date: "2026-12-09"
 ---
 
 # Calibration
 
-Standing is supposed to be measured. This directory will hold the tasks that
-measure it. None exist yet, and this file is a proposal for what to build.
+Standing is supposed to be measured. The [paired-review pilot](paired-review/README.md)
+includes a proposed pre-registration, a solved teaching example and an offline
+scorer. The held-out evaluation is pending.
 
 ## Task families
 
@@ -30,6 +31,10 @@ measure it. None exist yet, and this file is a proposal for what to build.
 6. **Correlation between reviewers.** Give the same seeded artifacts to
    several models and humans. Measure how often their misses coincide. This
    puts a number on how independent "independent" review is.
+
+[Shared mistakes and cited challenges](correlated_review/README.md) is a
+discussion proposal for task family 6. It includes a worked example and an
+offline scoring prototype.
 
 ## Requirements for a calibration task
 
