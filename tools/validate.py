@@ -548,8 +548,23 @@ def validate(root, base: str | None = None) -> list[Finding]:
             add("CONF", rel, "status 'independently-confirmed' needs a reproduction by a human-external or external-institution verifier; agreement between models is not independent confirmation")
 
     # --- OBJ --------------------------------------------------------------
+    def check_objection_target(rel, target, role):
+        import re
+
+        # The same field also holds prose, historical citations and paths.
+        kind, ref = target["kind"], target["ref"]
+        numbered = is_numbered_record_id(ref)
+        if kind == "participant" and (numbered or re.fullmatch(r"[a-z0-9][a-z0-9-]*", ref)):
+            need_participant("REF", rel, ref, role)
+        elif kind == "decision" and numbered:
+            need_record(rel, ref, "decision", role)
+        elif kind == "record" and numbered and ref not in records:
+            add("REF", rel, f"{role} {ref!r} is not a record")
+
     for rid, data, rel in by_kind("objection"):
         need_participant("REF", rel, data["raised_by"], "raised_by")
+        for i, target in enumerate(data["targets"]):
+            check_objection_target(rel, target, f"targets[{i}].ref")
         for pid in data["parties_objected_to"]:
             need_participant("REF", rel, pid, "parties_objected_to")
         res = data.get("resolution")
