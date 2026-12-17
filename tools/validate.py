@@ -86,6 +86,19 @@ def record_digest(data: dict) -> str:
 class _Loader(yaml.SafeLoader):
     """Leave dates as strings and reject ambiguous mappings before merging defaults."""
 
+    def compose_scalar_node(self, anchor):
+        node = super().compose_scalar_node(anchor)
+        if node.style == '"' and not node.value.isascii():
+            # PyYAML leaves JSON surrogate pairs as two code units. Decode
+            # them before duplicate-key checks and UTF-8 record hashing.
+            try:
+                node.value = node.value.encode("utf-16-le", "surrogatepass").decode("utf-16-le")
+            except UnicodeDecodeError as exc:
+                raise yaml.constructor.ConstructorError(
+                    None, None, "unpaired Unicode surrogate", node.start_mark
+                ) from exc
+        return node
+
     def compose_mapping_node(self, anchor):
         node = super().compose_mapping_node(anchor)
         # Check each source mapping once, before SafeLoader expands << aliases.

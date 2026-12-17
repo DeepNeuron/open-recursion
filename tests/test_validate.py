@@ -146,12 +146,29 @@ def test_duplicate_nested_keys_and_authority_are_both_reported(repo):
     "{id: abc, id: abc}",
     "{true: abc, yes: abc}",  # These resolve to the same key in SafeLoader.
     "{<<: {id: abc, id: def}}",
+    r'{"🚀": abc, "\ud83d\ude80": def}',  # Same key in literal and escaped form.
 ])
 def test_duplicate_keys_in_flow_mappings_are_rejected(tmp_path, mapping):
     path = tmp_path / "nested.yaml"
     path.write_text(f"entries: [{mapping}]\n", encoding="utf-8")
     with pytest.raises(yaml.YAMLError, match="duplicate key"):
         load_yaml(path)
+
+
+@pytest.mark.parametrize("escape", [r"\ud83d", r"\ude80", r"\ud83dX\ude80"])
+def test_unpaired_surrogate_cannot_be_validated_or_pinned(repo, capsys, escape):
+    add_result(repo)
+    path = repo / "results/RES-0001.yaml"
+    text = path.read_text(encoding="utf-8").replace("summary: s", f'summary: "{escape}"')
+    path.write_text(text, encoding="utf-8")
+
+    finding, = validate(repo)
+    assert (finding.code, finding.path) == ("SCHEMA", "results/RES-0001.yaml")
+    assert "unpaired Unicode surrogate" in finding.message
+    assert main(["--digest", str(path)]) == 1
+    output = capsys.readouterr()
+    assert not output.out
+    assert "unpaired Unicode surrogate" in output.err
 
 
 def test_unique_keys_are_scoped_to_each_mapping(tmp_path):
