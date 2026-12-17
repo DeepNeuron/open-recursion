@@ -22,6 +22,7 @@ import sys
 from collections.abc import Hashable
 from dataclasses import dataclass
 from pathlib import Path
+from stat import S_ISREG
 
 import yaml
 from jsonschema import Draft202012Validator
@@ -205,6 +206,10 @@ class SchemaSet(dict):
 
 
 def _schema_document(path: Path) -> dict:
+    # Opening a named pipe can wait indefinitely. Preserve stat errors for
+    # missing or inaccessible files instead of treating them as bad YAML.
+    if not S_ISREG(path.stat().st_mode):
+        raise SchemaInputError(f"{path}: expected a regular file")
     try:
         schema = load_yaml(path)
     except (UnicodeDecodeError, yaml.YAMLError) as exc:
@@ -221,12 +226,17 @@ def _schema_document(path: Path) -> dict:
 
 def load_schemas(root: Path) -> SchemaSet:
     schema_dir = root / "schemas"
+    paths = sorted(schema_dir.iterdir())
     common_path = schema_dir / "common.schema.yaml"
+    # Like the per-record schemas, require the exact spelling on disk even
+    # if the filesystem accepts other capitalizations when opening a path.
+    if not any(path.name == common_path.name for path in paths):
+        raise SchemaInputError(f"missing {common_path}")
     common = _schema_document(common_path)
     if "$defs" not in common:
         raise SchemaInputError(f"{common_path}: missing $defs")
     schemas = SchemaSet()
-    for path in sorted(schema_dir.iterdir()):
+    for path in paths:
         if not path.name.endswith(".schema.yaml"):
             continue
         name = path.name[: -len(".schema.yaml")]

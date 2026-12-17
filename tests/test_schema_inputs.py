@@ -2,6 +2,7 @@
 import os
 import subprocess
 import sys
+from pathlib import Path
 from unittest.mock import patch
 
 import pytest
@@ -13,8 +14,31 @@ from validate import SchemaInputError, load_schemas
 def run(repo, tool, *args):
     return subprocess.run(
         [sys.executable, str(repo / "tools" / tool), *args],
-        cwd=repo, capture_output=True, text=True,
+        cwd=repo, capture_output=True, text=True, timeout=10,
     )
+
+
+@pytest.mark.skipif(not hasattr(os, "mkfifo"), reason="requires named pipes")
+@pytest.mark.parametrize("kind", ["common", "result"])
+def test_schema_pipe_is_rejected_before_waiting_for_a_writer(repo, kind):
+    path = repo / "schemas" / f"{kind}.schema.yaml"
+    path.rename(path.with_suffix(".bak"))
+    os.mkfifo(path)
+    proc = run(repo, "validate.py")
+    assert proc.returncode == 1 and not proc.stdout
+    assert path.name in proc.stderr and "regular file" in proc.stderr
+    assert "Traceback" not in proc.stderr
+
+
+def test_shared_definitions_require_the_exact_filename(repo, monkeypatch):
+    # Simulate a case-insensitive checkout even on Linux. Opening the
+    # lowercase name works, but the directory lists only the uppercase one.
+    directory = repo / "schemas"
+    entries = [p.with_name(p.name.upper()) if p.name == "common.schema.yaml" else p
+               for p in directory.iterdir()]
+    monkeypatch.setattr(Path, "iterdir", lambda self: iter(entries))
+    with pytest.raises(SchemaInputError, match="missing .*common[.]schema[.]yaml"):
+        load_schemas(repo)
 
 
 @pytest.mark.parametrize("kind,content,detail", [
