@@ -208,6 +208,39 @@ def command(run, tmp_path):
     return args, paths
 
 
+@pytest.mark.parametrize("change", [
+    {"row": "R5"}, {"target": "R0"}, {"keep_total": 22}, {"drop_total": False},
+    {"advice": "NONE"}, {"unexpected": 0},
+])
+def test_bad_key_is_rejected_before_a_partial_report_or_score(run, change, monkeypatch):
+    keys, assignments, replies = run
+    keys["p23"].update(change)  # A bad last key must also stop the first pair.
+
+    def forbidden(*args, **kwargs):
+        pytest.fail("a broken key file reached the pair scorer")
+
+    monkeypatch.setattr("calibration.dissent_transmission.report.score_pair", forbidden)
+    for rows in [replies[:-1], replies + [replies[0]], replies, []]:
+        with pytest.raises(ValueError, match="p23"):
+            report(keys, assignments, rows, completed=False)
+
+
+def test_committed_but_invalid_key_is_an_input_error_even_with_no_replies(command, capsys):
+    args, paths = command
+    keys = json.loads(paths[1].read_bytes())
+    keys["p23"]["row"] = keys["p23"]["target"]
+    raw = json.dumps(keys).encode()
+    paths[1].write_bytes(raw)
+    salt = json.loads(paths[4].read_bytes())["keys"]
+    args[args.index("--keys-sha256") + 1] = hashlib.sha256(bytes.fromhex(salt) + raw).hexdigest()
+    paths[3].write_text("[]")
+    with pytest.raises(SystemExit) as exc:
+        main(args)
+    output = capsys.readouterr()
+    assert exc.value.code == 2 and not output.out
+    assert "p23" in output.err and "distinct row IDs" in output.err
+
+
 def test_empty_ledger_reports_missing_slots_in_each_arm(command, capsys):
     args, paths = command
     paths[3].write_text("[]")

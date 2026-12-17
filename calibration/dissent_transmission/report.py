@@ -11,7 +11,7 @@ from pathlib import Path
 import re
 
 from tools.check_coverage import coverage, valid_id
-from .score import ANSWER, ARMS, CASES, score_pair
+from .score import ANSWER, ARMS, CASES, score_pair, validate_key
 
 
 PAIRS = 24
@@ -22,10 +22,16 @@ DISPOSITIONS = ("parsed", "malformed", *LOST)
 
 def schedule(keys, assignments):
     fields = {"row", "target", "advice", "keep_total", "drop_total"}
-    if (not isinstance(keys, dict) or len(keys) != PAIRS
-            or any(not valid_id(k) or not isinstance(v, dict) or set(v) != fields
-                   for k, v in keys.items())):
-        raise ValueError("expected 24 distinct pair IDs with complete keys")
+    if not isinstance(keys, dict) or len(keys) != PAIRS or not all(map(valid_id, keys)):
+        raise ValueError("expected 24 distinct pair IDs")
+    # Coverage gaps skip scoring, but they must not hide an invalid key.
+    for pair, key in keys.items():
+        if not isinstance(key, dict) or set(key) != fields:
+            raise ValueError(f"expected a complete key for pair {pair!r}")
+        try:
+            validate_key(**key)
+        except ValueError as exc:
+            raise ValueError(f"invalid key for pair {pair!r}: {exc}") from exc
     for advice in ("KEEP", "DROP"):
         if sum(key["advice"] == advice for key in keys.values()) != PAIRS // 2:
             raise ValueError("expected 12 pairs per recommendation")
