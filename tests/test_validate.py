@@ -321,6 +321,37 @@ def test_id_must_match_file_name(repo):
     assert "SCHEMA" in codes(repo)
 
 
+def test_misnamed_copy_cannot_change_which_result_a_pin_checks(repo):
+    add_cast(repo)
+    add_result(repo, status="independently-confirmed")
+    pinned_reproduction(repo)
+    target = "results/RES-0001.yaml"
+    copy = "results/RES-0002.yaml"
+    original = load_yaml(repo / target)
+
+    # A later-sorting copy with the same ID must not make the pin look stale.
+    write(repo, copy, {**original, "summary": "Different claim"})
+    assert [(f.code, f.path) for f in validate(repo)] == [("SCHEMA", copy)]
+
+    # Nor may a copy with the original digest mask a change to the real file.
+    write(repo, copy, original)
+    edit(repo, target, lambda d: d.update(summary="Different claim"))
+    assert {(f.code, f.path) for f in validate(repo)} == {
+        ("SCHEMA", copy), ("STALE", "verifications/VER-0001.yaml"), ("CONF", target),
+    }
+
+
+def test_misnamed_record_cannot_supply_a_missing_target(repo):
+    add_cast(repo)
+    add_result(repo)
+    edit(repo, "results/RES-0001.yaml", lambda d: d.update(id="RES-0099"))
+    write(repo, "verifications/VER-0001.yaml",
+          verification("VER-0001", "reviewer", "human-affiliated", target="RES-0099"))
+    assert {(f.code, f.path) for f in validate(repo)} == {
+        ("SCHEMA", "results/RES-0001.yaml"), ("REF", "verifications/VER-0001.yaml"),
+    }
+
+
 def test_unknown_participant_reference(repo):
     edit(repo, "constraints/CD-0001.yaml", lambda d: d.update(participant="nobody"))
     assert "REF" in codes(repo)
