@@ -631,11 +631,28 @@ def _write_record(root, rel, data):
 
 
 def _fixture_sources(hist, *runs):
-    """Use the same first participant and hypothesis in both fixture groups."""
+    """Check shared paths and choose the same sources for both fixture groups."""
     invalid = {f.path for run in runs for f in run if f.code == "SCHEMA"}
     ids, problems = {}, []
-    for field, directory in (("author", "participants"), ("hypothesis", "hypotheses")):
-        first = min((hist / directory).glob("*.yaml"), default=None)
+    # A case-insensitive lookup can read or plant records under a
+    # different name from the directory the validator scans.
+    names = {path.name for path in hist.iterdir()}
+    inputs = {"participants": "author", "hypotheses": "hypothesis"}
+    for directory in (*inputs, "prereg", "results"):
+        folder = hist / directory
+        if directory not in names:
+            aliases = sorted(name for name in names if name.casefold() == directory)
+            if aliases:
+                for name in aliases:
+                    problems.append(Finding("FIXTURE", name + "/", f"expected {directory}/"))
+                continue
+        elif not folder.is_dir():
+            problems.append(Finding("FIXTURE", directory, "expected a directory"))
+            continue
+        if directory not in inputs:
+            continue  # A missing output directory can be created in the copy.
+        field = inputs[directory]
+        first = min(folder.glob("*.yaml"), default=None) if directory in names else None
         if first is None:
             problems.append(Finding("FIXTURE", directory + "/", f"no record for {field}"))
             continue
@@ -755,8 +772,10 @@ def run_replay(case_id, root) -> ReplayResult:
       counts  — the corpus composition is reported with per-kind counts,
                 zero counts included, so a vacuous leg is visible.
     Missing or schema-invalid sources for the shared author or hypothesis
-    prevent both fixture groups from running. Unrelated historical findings
-    remain available for comparison.
+    prevent both fixture groups from running. The same applies to misnamed
+    or obstructed fixture directories. Missing output directories can be
+    created in the copies. Unrelated historical findings remain available
+    for comparison.
     An occupied fixture path fails its leg before any records for that
     leg are planted. The planted records are also checked for SCHEMA
     findings in both runs: a planted record the schema rejects never

@@ -1226,6 +1226,40 @@ def test_replay_needs_a_usable_first_record_for_each_reference(tmp_path, directo
     assert result.disagreements == []
 
 
+@pytest.mark.parametrize("directory", ["participants", "hypotheses", "prereg", "results"])
+def test_replay_rejects_misnamed_fixture_directories(tmp_path, directory, monkeypatch):
+    root = controlled_corpus(tmp_path)
+    actual = directory.capitalize()
+    (root / directory).rename(root / actual)
+
+    def forbidden(*args, **kwargs):
+        pytest.fail("the fixture would use a differently spelled directory")
+
+    monkeypatch.setattr("validate._plant_result", forbidden)
+    result = run_replay("PR-20", root)
+    assert result.verdict == "FAIL" and not result.catch_ok and not result.compat_ok
+    problem, = result.fixture_problems
+    assert problem.code == "FIXTURE" and problem.path == actual + "/"
+    assert directory + "/" in problem.message
+
+
+@pytest.mark.parametrize("occupied", [False, True])
+def test_replay_can_create_absent_output_directories_but_not_replace_files(tmp_path, occupied):
+    root = controlled_corpus(tmp_path)
+    for directory in ("prereg", "results"):
+        (root / directory).rmdir()
+        if occupied:
+            (root / directory).write_text("occupied", encoding="utf-8")
+
+    result = run_replay("PR-20", root)
+    if occupied:
+        assert result.verdict == "FAIL"
+        assert {f.path for f in result.fixture_problems} == {"prereg", "results"}
+    else:
+        assert result.verdict == "PASS"
+        assert not (root / "prereg").exists() and not (root / "results").exists()
+
+
 def test_replay_lists_bad_sources_and_occupied_paths_before_writing(tmp_path, monkeypatch, capsys):
     root = controlled_corpus(tmp_path)
     first = min((root / "participants").glob("*.yaml"))
