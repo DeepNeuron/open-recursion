@@ -74,3 +74,33 @@ def test_check_scope_distinguishes_otherwise_identical_verifications(repo):
         assert rendered.returncode == 0, rendered.stderr
         assert json.loads(structured.stdout)["verifications"][0]["checked"] == checked
         assert f"review, confirms; checked: {', '.join(checked)};" in rendered.stdout
+
+
+def test_missing_verification_directory_is_distinct_from_an_empty_one(tmp_path):
+    add_result(tmp_path)
+    hypothesis = "hypotheses/H-0001.yaml"
+    write(tmp_path, hypothesis, load_yaml(REPO / hypothesis))
+
+    missing = run(tmp_path, "--format", "json")
+    assert missing.returncode == 0, missing.stderr
+    report = json.loads(missing.stdout)
+    assert report["hypothesis"]["available"]
+    assert report["verifications"] == []
+    assert report["gaps"] == ["Missing verifications/"]
+    assert "## Gaps\n\n- Missing verifications/" in run(tmp_path).stdout
+
+    (tmp_path / "verifications").mkdir()
+    empty = run(tmp_path, "--format", "json")
+    assert empty.returncode == 0, empty.stderr
+    assert json.loads(empty.stdout) == {**report, "gaps": []}
+
+
+def test_failed_verification_scan_does_not_emit_an_empty_report(tmp_path):
+    add_result(tmp_path)
+    (tmp_path / "verifications").write_text("not a directory", encoding="utf-8")
+    for args in [(), ("--format", "json")]:
+        proc = run(tmp_path, *args)
+        assert proc.returncode == 2
+        assert "verifications" in proc.stderr
+        assert "Traceback" not in proc.stderr
+        assert proc.stdout == ""
