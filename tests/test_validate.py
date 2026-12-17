@@ -270,6 +270,32 @@ def test_empty_cli_value_is_not_an_omitted_option(option, capsys):
     assert option in output.err and "nonempty" in output.err
 
 
+@pytest.mark.parametrize("args", [
+    ["--base", "main", "--base=HEAD"],
+    ["--root=missing", "--root", "."],
+    ["--digest", "one.yaml", "--digest=two.yaml"],
+    ["--base", "main", "--digest=one.yaml"],
+    ["--digest=one.yaml", "--root", "."],
+])
+def test_ambiguous_cli_inputs_stop_before_reading_files(args, capsys):
+    with pytest.raises(SystemExit) as exc:
+        main(args)
+    assert exc.value.code == 2
+    output = capsys.readouterr()
+    assert not output.out
+    message = output.err.splitlines()[-1]
+    for arg in args:
+        if arg.startswith("--"):
+            assert arg.split("=")[0] in message
+
+
+def test_same_digest_argument_can_be_repeated(tmp_path, capsys):
+    path = tmp_path / "with spaces.yaml"
+    write(tmp_path, path.name, {"id": "RES-0001"})
+    assert main(["--digest", str(path), f"--digest={path}"]) == 0
+    assert capsys.readouterr().out.strip() == record_digest({"id": "RES-0001"})
+
+
 @pytest.mark.parametrize("text", [
     "", "RES-0001", "- id: RES-0001",  # Not a record mapping.
     "date: !!timestamp 2026-01-01", "payload: !!binary YQ==", "items: !!set {x, y}",

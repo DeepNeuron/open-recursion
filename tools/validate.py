@@ -5,6 +5,8 @@ Checks structure and cross-references. It cannot check that a statement is
 true, complete, or written by its stated author. See GOVERNANCE.md for the
 rule table and GOVERNANCE_LIMITATIONS.md for what is out of reach.
 
+Empty or conflicting argument values are usage errors (exit status 2).
+
 Usage:
     python tools/validate.py [--root PATH] [--base GIT_REF]
     python tools/validate.py --digest RECORD.yaml
@@ -545,19 +547,35 @@ def main(argv=None) -> int:
 
 
 def run_cli(argv) -> int:
-    def nonempty(value):
-        # An empty shell variable must not silently select a different check.
-        if value == "":
-            raise argparse.ArgumentTypeError("expected a nonempty value")
-        return value
+    def single(option, values):
+        # A wrapper must not silently replace the caller's input or skip a check.
+        if not values:
+            return None
+        if "" in values:
+            parser.error(f"{option} expects a nonempty value")
+        if len(set(values)) > 1:
+            parser.error(f"conflicting {option} values")
+        return values[0]
 
-    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--root", type=nonempty, default=Path(__file__).resolve().parent.parent)
-    parser.add_argument("--base", type=nonempty, help="git ref to compare against for the append-only check")
-    parser.add_argument("--digest", type=nonempty, metavar="RECORD",
+    parser = argparse.ArgumentParser(
+        description=__doc__.splitlines()[0],
+        epilog="Repeated values for --root, --base or --digest must agree. "
+               "Use --digest separately from --root and --base.",
+    )
+    parser.add_argument("--root", action="append", help="repository to validate")
+    parser.add_argument("--base", action="append", help="git ref to compare against for the append-only check")
+    parser.add_argument("--digest", action="append", metavar="RECORD",
                         help="print the target_sha256 to quote for a record file, then exit")
     args = parser.parse_args(argv)
     try:
+        args.root = single("--root", args.root)
+        args.base = single("--base", args.base)
+        args.digest = single("--digest", args.digest)
+        if args.digest and (args.root or args.base):
+            parser.error("--digest cannot be combined with --root or --base")
+        if args.root is None:
+            args.root = Path(__file__).resolve().parent.parent
+
         if args.digest:
             data = load_yaml(Path(args.digest))
             if not isinstance(data, dict):
