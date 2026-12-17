@@ -49,15 +49,42 @@ def initial(repo):
     return head(repo)
 
 
-@pytest.mark.parametrize("event", ["push", "pull_request"])
-def test_workflow_checks_deletions_before_the_last_commit(repo, initial, event):
-    git(repo, "update-ref", "refs/remotes/origin/main", initial)
+def test_push_checks_deletions_before_the_last_commit(repo, initial):
     git(repo, "rm", "questions/GQ-9999.yaml")
     git(repo, "commit", "-qm", "Remove a question")
     git(repo, "commit", "--allow-empty", "-qm", "Unrelated change")
-    proc = step(repo, event=event, before=initial if event == "push" else "")
+    proc = step(repo, before=initial)
     assert proc.returncode == 1
     assert "[APPEND] questions/GQ-9999.yaml" in proc.stdout, proc.stderr
+
+
+@pytest.mark.parametrize("remove", [False, True])
+def test_same_pr_merge_gives_same_result_after_main_moves(repo, initial, remove):
+    git(repo, "checkout", "-qb", "proposal")
+    if remove:
+        git(repo, "rm", "questions/GQ-9999.yaml")
+        git(repo, "commit", "-qm", "Remove a question")
+    git(repo, "commit", "--allow-empty", "-qm", "Unrelated change")
+    git(repo, "checkout", "-q", "main")
+    git(repo, "merge", "--no-ff", "-qm", "PR test merge", "proposal")
+
+    # A rerun can fetch a base branch that now contains the proposal.
+    for tip in (initial, "proposal"):
+        git(repo, "update-ref", "refs/remotes/origin/main", tip)
+        proc = step(repo, event="pull_request")
+        assert proc.returncode == int(remove), proc.stderr
+        if remove:
+            assert "[APPEND] questions/GQ-9999.yaml" in proc.stdout
+        else:
+            assert "OK:" in proc.stdout and "skipped" not in proc.stdout
+
+
+def test_pr_without_a_merge_cannot_report_a_clean_comparison(repo, initial):
+    git(repo, "update-ref", "refs/remotes/origin/main", initial)
+    git(repo, "commit", "--allow-empty", "-qm", "Head only")
+    proc = step(repo, event="pull_request")
+    assert proc.returncode != 0
+    assert "Expected a pull request merge" in proc.stdout and "OK:" not in proc.stdout
 
 
 def test_push_cannot_substitute_last_parent_for_missing_history(repo, initial):
