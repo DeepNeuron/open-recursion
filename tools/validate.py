@@ -235,8 +235,19 @@ def _schema_document(path: Path) -> dict:
     return schema
 
 
-def load_schemas(root: Path) -> SchemaSet:
+def load_schemas(root: Path, *, findings: list[Finding] | None = None) -> SchemaSet:
+    """Require exact schema paths. Only validation can retain a listing error as a finding."""
     schema_dir = root / "schemas"
+    try:
+        if not any(path.name == schema_dir.name for path in root.iterdir()):
+            raise SchemaInputError(f"missing {schema_dir}")
+    except PermissionError as exc:
+        # A searchable directory need not be listable. Validation can still
+        # diagnose accessible records, but cannot certify this spelling.
+        if findings is None:
+            raise
+        findings.append(Finding("SCHEMA", "schemas", f"cannot verify directory name: {exc}"))
+
     paths = sorted(schema_dir.iterdir())
     common_path = schema_dir / "common.schema.yaml"
     # Like the per-record schemas, require the exact spelling on disk even
@@ -296,7 +307,7 @@ def validate(root, base: str | None = None) -> list[Finding]:
     def add(code, path, message):
         out.append(Finding(code, str(path), message))
 
-    schemas = load_schemas(root)
+    schemas = load_schemas(root, findings=out)
     records: dict[str, tuple[str, dict, str]] = {}  # id -> (kind, data, relpath)
 
     # --- SCHEMA -----------------------------------------------------------

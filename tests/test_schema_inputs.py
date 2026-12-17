@@ -30,33 +30,55 @@ def test_schema_pipe_is_rejected_before_waiting_for_a_writer(repo, kind):
     assert "Traceback" not in proc.stderr
 
 
+def show_alias(monkeypatch, entry):
+    original = Path.iterdir
+
+    def listing(path):
+        for item in original(path):
+            yield item.with_name(item.name.upper()) if item == entry else item
+
+    monkeypatch.setattr(Path, "iterdir", listing)
+
+
 @pytest.mark.parametrize("name", ["schemas", "results"])
 def test_inventory_requires_exact_snapshot_directories(repo, monkeypatch, name):
     from artifact_exposure import artifact_exposure
 
-    # Even if a lower-case lookup succeeds, only the listed spelling counts.
-    iterdir = Path.iterdir
-
-    def listing(path):
-        for entry in iterdir(path):
-            if path == repo and entry.name == name:
-                entry = entry.with_name(name.title())
-            yield entry
-
-    monkeypatch.setattr(Path, "iterdir", listing)
+    # The lowercase path can still open on a case-insensitive filesystem.
+    show_alias(monkeypatch, repo / name)
     with pytest.raises(ValueError, match=f"missing .*{name}"):
         artifact_exposure(repo)
 
 
-def test_shared_definitions_require_the_exact_filename(repo, monkeypatch):
-    # Simulate a case-insensitive checkout even on Linux. Opening the
-    # lowercase name works, but the directory lists only the uppercase one.
-    directory = repo / "schemas"
-    entries = [p.with_name(p.name.upper()) if p.name == "common.schema.yaml" else p
-               for p in directory.iterdir()]
-    monkeypatch.setattr(Path, "iterdir", lambda self: iter(entries))
-    with pytest.raises(SchemaInputError, match="missing .*common[.]schema[.]yaml"):
+@pytest.mark.parametrize("rel", ["schemas", "schemas/common.schema.yaml"])
+def test_loader_requires_exact_schema_paths(repo, monkeypatch, rel):
+    path = repo / rel
+    show_alias(monkeypatch, path)
+    with pytest.raises(SchemaInputError) as exc:
         load_schemas(repo)
+    assert str(exc.value) == f"missing {path}"
+
+
+def test_unlistable_root_prevents_a_report_but_keeps_record_diagnostics(repo, monkeypatch):
+    from validate import validate
+
+    original = Path.iterdir
+
+    def denied(path):
+        if path == repo:
+            raise PermissionError(13, "Permission denied", str(path))
+        return original(path)
+
+    monkeypatch.setattr(Path, "iterdir", denied)
+    with pytest.raises(PermissionError):
+        load_schemas(repo)
+
+    rel = "results/RES-0001.yaml"
+    (repo / rel).write_text("id: [", encoding="utf-8")
+    findings = validate(repo)
+    assert any(f.code == "SCHEMA" and f.path == "schemas" and "Permission denied" in f.message
+               for f in findings)
+    assert any(f.code == "SCHEMA" and f.path == rel for f in findings)
 
 
 @pytest.mark.parametrize("kind,content,detail", [
