@@ -32,7 +32,7 @@ def artifact_exposure(root):
         except (ValueError, yaml.YAMLError):
             excluded[path.name] = "unreadable YAML"
             continue
-        if any(schemas.iter_errors("result", result)):
+        if schemas.first_error("result", result) is not None:
             excluded[path.name] = "fails result schema"
             continue
         if result["id"] != path.stem:

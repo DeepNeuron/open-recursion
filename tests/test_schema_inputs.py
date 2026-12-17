@@ -127,6 +127,10 @@ def test_validator_names_the_unusable_schema(repo, kind, content, detail):
 @pytest.mark.parametrize("content,detail", [
     (None, "missing"),
     ('$ref: "#/$defs/absent"', "absent"),
+    # A record error can precede an unresolved reference. A report must
+    # discover the broken schema in either property order.
+    ('properties: {id: {type: integer}, summary: {$ref: "#/$defs/absent"}}', "absent"),
+    ('properties: {summary: {$ref: "#/$defs/absent"}, id: {type: integer}}', "absent"),
     ('required: [id]\n$ref: "#/required"', "cannot evaluate"),
 ])
 @pytest.mark.parametrize("tool,args", [
@@ -147,6 +151,14 @@ def test_unusable_result_schema_never_produces_a_report(repo, tool, args, conten
     assert proc.returncode == (1 if tool == "validate.py" else 2)
     assert proc.stdout == "" and "Traceback" not in proc.stderr
     assert path.name in proc.stderr and detail in proc.stderr
+
+
+def test_wrong_record_id_does_not_mask_a_broken_schema_in_the_trail(repo):
+    (repo / "results/RES-0001.yaml").write_text("id: RES-0002\n", encoding="utf-8")
+    (repo / "schemas/result.schema.yaml").write_text('$ref: "#/$defs/absent"', encoding="utf-8")
+    proc = run(repo, "evidence_trail.py", "RES-0001")
+    assert proc.returncode == 2 and not proc.stdout
+    assert "result.schema.yaml" in proc.stderr and "absent" in proc.stderr
 
 
 @pytest.mark.parametrize("content,detail", [

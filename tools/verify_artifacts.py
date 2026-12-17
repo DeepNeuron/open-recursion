@@ -64,7 +64,7 @@ def main(argv=None):
     try:
         schemas = load_schemas(Path(__file__).resolve().parents[1])
         result = load_yaml(args.result)
-        error = next(schemas.iter_errors("result", result), None)
+        error = schemas.first_error("result", result)
         if error:
             parser.error(f"invalid result at {error.json_path}: {error.message}")
         if args.result.name != result["id"] + ".yaml":

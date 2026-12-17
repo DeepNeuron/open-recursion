@@ -187,6 +187,16 @@ def _structure_error(document) -> ValidationError | None:
 class SchemaSet(dict):
     """Compiled validators keyed by record kind."""
 
+    def first_error(self, kind, record) -> ValidationError | None:
+        """Finish the check even when a report needs only the first finding."""
+        # A later property can expose a broken schema reference. Stopping at
+        # the first record error would make the report depend on field order.
+        first = None
+        for error in self.iter_errors(kind, record):
+            if first is None:
+                first = error
+        return first
+
     def iter_errors(self, kind, record):
         # Only require a schema when a tool actually needs it. References
         # can fail here even after check_schema accepted the document.
