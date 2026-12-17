@@ -39,6 +39,7 @@ RECORD_DIRS = {
     "decisions": "decision",
     "questions": "governance_question",
 }
+NUMBERED_RECORD_PREFIXES = {"OBJ", "CD", "H", "PRE", "RES", "VER", "AUTH", "B", "ADR", "GQ"}
 APPEND_ONLY = [
     "objections", "constraints", "hypotheses", "prereg", "results",
     "verifications", "authorizations", "boundaries", "decisions", "questions",
@@ -306,6 +307,13 @@ def validate(root, base: str | None = None) -> list[Finding]:
             return None
         return found[1]
 
+    def check_standing_source(rel, source, role):
+        # Calibration task IDs can also come from outside this registry.
+        prefix, _, number = source.partition("-")
+        if (prefix in NUMBERED_RECORD_PREFIXES and len(number) == 4
+                and number.isascii() and number.isdigit() and source not in records):
+            add("REF", rel, f"{role} {source!r} is not a record")
+
     def holds(pid, permission):
         return any(
             g["participant"] == pid and g["permission"] == permission
@@ -370,6 +378,8 @@ def validate(root, base: str | None = None) -> list[Finding]:
                     add("STAND", rel, f"{where}: n > 0 requires provenance records")
                 if not entry["evaluators"]:
                     add("STAND", rel, f"{where}: n > 0 requires at least one evaluator")
+            for j, source in enumerate(entry["provenance"]):
+                check_standing_source(rel, source, f"standing[{i}].provenance[{j}]")
             unc = entry["uncertainty"]
             measurements = {"estimate": entry["estimate"]}
             if unc is not None:
