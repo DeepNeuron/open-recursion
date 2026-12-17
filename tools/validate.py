@@ -211,6 +211,7 @@ def validate(root, base: str | None = None) -> list[Finding]:
             rid = data.get("id")
             if rid != path.stem:
                 add("SCHEMA", rel, f"id {rid!r} does not match file name {path.stem!r}")
+                continue  # A misnamed file cannot supply or replace a reference target.
             if isinstance(rid, str) and not errors:
                 records[rid] = (kind, data, rel)
 
