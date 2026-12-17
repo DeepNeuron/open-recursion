@@ -61,10 +61,10 @@ def main(argv=None):
     args = parser.parse_args(argv)
     if not hasattr(os, "O_NOFOLLOW") or not hasattr(os, "O_DIRECTORY"):
         parser.error("requires POSIX directory descriptors and O_NOFOLLOW")
-    schema = load_schemas(Path(__file__).resolve().parents[1])["result"]
     try:
+        schemas = load_schemas(Path(__file__).resolve().parents[1])
         result = load_yaml(args.result)
-        error = next(schema.iter_errors(result), None)
+        error = next(schemas.iter_errors("result", result), None)
         if error:
             parser.error(f"invalid result at {error.json_path}: {error.message}")
         if args.result.name != result["id"] + ".yaml":

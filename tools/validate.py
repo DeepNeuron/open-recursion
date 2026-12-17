@@ -25,6 +25,8 @@ from pathlib import Path
 
 import yaml
 from jsonschema import Draft202012Validator
+from jsonschema.exceptions import SchemaError
+from referencing.exceptions import Unresolvable
 
 RECORD_DIRS = {
     "participants": "participant",
@@ -144,17 +146,56 @@ class Finding:
         return f"[{self.code}] {self.path}: {self.message}"
 
 
-def load_schemas(root: Path) -> dict:
+class SchemaInputError(ValueError):
+    """A schema could not be used to check records."""
+
+
+class SchemaSet(dict):
+    """Compiled validators keyed by record kind."""
+
+    def iter_errors(self, kind, record):
+        # Only require a schema when a tool actually needs it. References
+        # can fail here even after check_schema accepted the document.
+        schema = self.get(kind)
+        if schema is None:
+            raise SchemaInputError(f"missing schemas/{kind}.schema.yaml")
+        try:
+            yield from schema.iter_errors(record)
+        except Unresolvable as exc:
+            raise SchemaInputError(f"schemas/{kind}.schema.yaml: cannot resolve {exc.ref!r}") from exc
+
+
+def _schema_document(path: Path) -> dict:
+    try:
+        schema = load_yaml(path)
+    except (UnicodeDecodeError, yaml.YAMLError) as exc:
+        raise SchemaInputError(f"{path}: invalid YAML: {exc}") from exc
+    if not isinstance(schema, dict):
+        raise SchemaInputError(f"{path}: expected a schema mapping")
+    if not isinstance(schema.get("$defs", {}), dict):
+        raise SchemaInputError(f"{path}: expected a mapping for $defs")
+    return schema
+
+
+def load_schemas(root: Path) -> SchemaSet:
     schema_dir = root / "schemas"
-    common = load_yaml(schema_dir / "common.schema.yaml")["$defs"]
-    schemas = {}
-    for path in sorted(schema_dir.glob("*.schema.yaml")):
+    common_path = schema_dir / "common.schema.yaml"
+    common = _schema_document(common_path)
+    if "$defs" not in common:
+        raise SchemaInputError(f"{common_path}: missing $defs")
+    schemas = SchemaSet()
+    for path in sorted(schema_dir.iterdir()):
+        if not path.name.endswith(".schema.yaml"):
+            continue
         name = path.name[: -len(".schema.yaml")]
         if name == "common":
             continue
-        schema = load_yaml(path)
-        schema["$defs"] = {**common, **schema.get("$defs", {})}
-        Draft202012Validator.check_schema(schema)
+        schema = _schema_document(path)
+        schema["$defs"] = {**common["$defs"], **schema.get("$defs", {})}
+        try:
+            Draft202012Validator.check_schema(schema)
+        except SchemaError as exc:
+            raise SchemaInputError(f"{path}: {exc.message}") from exc
         schemas[name] = Draft202012Validator(
             schema, format_checker=Draft202012Validator.FORMAT_CHECKER
         )
@@ -217,7 +258,7 @@ def validate(root, base: str | None = None) -> list[Finding]:
             if not isinstance(data, dict):
                 add("SCHEMA", rel, "record must be a mapping")
                 continue
-            errors = sorted(schemas[kind].iter_errors(data), key=lambda e: list(e.absolute_path))
+            errors = sorted(schemas.iter_errors(kind, data), key=lambda e: list(e.absolute_path))
             for err in errors:
                 where = "/".join(str(p) for p in err.absolute_path) or "(root)"
                 add("SCHEMA", rel, f"{where}: {err.message}")
@@ -238,7 +279,7 @@ def validate(root, base: str | None = None) -> list[Finding]:
         except yaml.YAMLError as exc:
             add("SCHEMA", auth_rel, f"not valid YAML: {exc}")
         else:
-            errors = list(schemas["authority"].iter_errors(data if isinstance(data, dict) else {}))
+            errors = list(schemas.iter_errors("authority", data if isinstance(data, dict) else {}))
             for err in errors:
                 where = "/".join(str(p) for p in err.absolute_path) or "(root)"
                 add("SCHEMA", auth_rel, f"{where}: {err.message}")
@@ -547,7 +588,7 @@ def validate(root, base: str | None = None) -> list[Finding]:
 def main(argv=None) -> int:
     try:
         return run_cli(argv)
-    except (OSError, UnicodeDecodeError) as exc:
+    except (OSError, UnicodeDecodeError, SchemaInputError) as exc:
         # A digest or a required input such as a schema can fail outside the record scan.
         print(f"Cannot read input: {exc}", file=sys.stderr)
         return 1

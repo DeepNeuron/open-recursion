@@ -5,15 +5,14 @@ import json
 from pathlib import Path
 
 import yaml
-from jsonschema.exceptions import SchemaError
 
 from validate import load_schemas, load_yaml
 
 
 def artifact_exposure(root):
-    schema = load_schemas(root).get("result")
-    if schema is None:
-        raise ValueError(f"missing result schema in {root / 'schemas'}")
+    schemas = load_schemas(root)
+    if "result" not in schemas:
+        raise ValueError(f"missing {root / 'schemas/result.schema.yaml'}")
     files = sorted(p for p in (root / "results").iterdir() if p.suffix == ".yaml")
     excluded = {}
     entries = 0
@@ -26,7 +25,7 @@ def artifact_exposure(root):
         except (ValueError, yaml.YAMLError):
             excluded[path.name] = "unreadable YAML"
             continue
-        if not schema.is_valid(result):
+        if any(schemas.iter_errors("result", result)):
             excluded[path.name] = "fails result schema"
             continue
         if result["id"] != path.stem:
@@ -59,7 +58,7 @@ def main():
     args = parser.parse_args()
     try:
         report = artifact_exposure(args.root)
-    except (OSError, ValueError, yaml.YAMLError, SchemaError) as exc:
+    except (OSError, ValueError, yaml.YAMLError) as exc:
         parser.exit(2, f"{parser.prog}: {exc}\n")
     print(json.dumps(report, indent=2, sort_keys=True))
 
