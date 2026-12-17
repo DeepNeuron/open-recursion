@@ -339,6 +339,39 @@ def test_authority_provenance_optional_participants(repo):
     assert validate(repo) == []
 
 
+def test_disclosure_names_the_participant_even_with_a_different_drafter(repo):
+    write(repo, "participants/outsider.yaml", participant("outsider", "human"))
+    path = "participants/reviewer.yaml"
+    record = participant("reviewer", "human")
+    record["provenance"] = prov("outsider")
+    record["record_status"] = "drafted-by-other-unconfirmed"
+    constraint = {"summary": "Test limit.", "source": "unknown", "verifiable_by_participant": False}
+    record["declared_constraints"] = [constraint, {**constraint, "disclosure": "CD-0099"}]
+    write(repo, path, record)
+    disclosure = "constraints/CD-0099.yaml"
+    missing = validate(repo)
+    assert [(f.code, f.path) for f in missing] == [("REF", path)]
+    assert "CD-0099" in missing[0].message
+
+    write(repo, disclosure, {
+        "id": "CD-0099", "participant": "outsider", "summary": "Test limit.",
+        "origin": "unknown", "verifiable_by_participant": False, "affects": [],
+        "observable_effect": "Unknown.", "status": "active", "provenance": prov("outsider"),
+    })
+
+    findings = validate(repo)
+    assert [(f.code, f.path) for f in findings] == [("REF", path)]
+    assert "declared_constraints[1].disclosure" in findings[0].message
+    assert all(name in findings[0].message for name in ("CD-0099", "outsider", "reviewer"))
+
+    # An unknown subject already gets a finding on the disclosure itself.
+    edit(repo, disclosure, lambda d: d.update(participant="unlisted"))
+    assert [(f.code, f.path) for f in validate(repo)] == [("REF", disclosure)]
+
+    edit(repo, disclosure, lambda d: d.update(participant="reviewer"))
+    assert validate(repo) == []
+
+
 def test_answered_question_needs_decision_record(repo):
     edit(repo, "questions/GQ-0001.yaml", lambda d: d.update(status="answered"))
     assert "SCHEMA" in codes(repo)

@@ -38,6 +38,11 @@ model version where relevant, and `limitation_origin`, which may be `unknown`.
 `REF` checks the participant IDs in `author`, `requested_by` and `drafted_with`
 for all records, including `governance/authority.yaml`.
 
+A participant may link a declared constraint to a disclosure in
+`constraints/`. When the disclosure and its subject both resolve, `REF`
+checks that the disclosure names the participant who lists it. Someone
+else may have drafted either record.
+
 ## Institutional memory
 
 Participants come and go. A model keeps nothing between sessions, and a

@@ -333,8 +333,14 @@ def validate(root, base: str | None = None) -> list[Finding]:
                 add("REF", rel, f"provider {provider!r} is not an institution")
         if data["kind"] == "model" and provider is None:
             add("REF", rel, "a model must name its provider")
-        for c in data["declared_constraints"]:
-            need_record(rel, c.get("disclosure"), "constraint_disclosure", "disclosure")
+        for i, constraint in enumerate(data["declared_constraints"]):
+            ref = constraint.get("disclosure")
+            disclosure = need_record(rel, ref, "constraint_disclosure", "disclosure")
+            if disclosure is None or disclosure["participant"] not in participants:
+                continue  # REF reports missing records and unknown subjects separately.
+            if disclosure["participant"] != pid:
+                add("REF", rel, f"declared_constraints[{i}].disclosure {ref!r} names participant "
+                                f"{disclosure['participant']!r}, expected {pid!r}")
         for i, entry in enumerate(data["standing"]):
             where = f"standing[{i}] ({entry['domain']})"
             if entry["n"] == 0 and (entry["estimate"] is not None or entry["uncertainty"] is not None):
