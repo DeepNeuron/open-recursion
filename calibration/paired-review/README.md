@@ -79,6 +79,11 @@ Archive the exact inputs, outputs, settings, error details and call order.
 
 ## Grade and re-score
 
+Use nonblank Unicode strings for case and family IDs. A character and its
+JSON escape sequence denote the same ID. The scorer rejects leftover
+surrogate code units so that two family results cannot share a JSON key.
+It preserves case, whitespace and accent distinctions.
+
 Give the grader the packet, keyed verdict and required facts, plus shuffled
 answers under opaque answer IDs. Conceal first-model direction and arm. For
 each parsed verdict, append `-grounded` only when the explanation supplies
