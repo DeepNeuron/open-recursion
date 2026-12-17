@@ -49,6 +49,8 @@ def trace(root, result_id):
     digest = record_digest(result)
     report["result"].update(status=result["status"], outcome=result["outcome"], digest=digest)
     report["result"]["deviations_from_prereg"] = result["deviations_from_prereg"]
+    if result["status"] == "retracted":
+        report["result"]["retraction_reason"] = result["retraction_reason"]
     pre_id = result["prereg"]
     pre = read("prereg", "prereg", pre_id, r"PRE-[0-9]{4}")
     report["preregistration"] = reference("prereg", pre_id, pre)
@@ -81,7 +83,7 @@ def trace(root, result_id):
     return report
 
 
-def _deviation_text(note):
+def _declaration_text(note):
     """Quote a declaration as one literal Markdown list item."""
     text = " ".join(note.split())
     if not text:
@@ -99,6 +101,8 @@ def markdown(report):
              f"- Result: [{result['id']}]({result['path']})"]
     if result["available"]:
         lines[-1] += f" — {result['status']}, {result['outcome']}"
+        if "retraction_reason" in result:
+            lines.append(f"- **Retraction reason** — {_declaration_text(result['retraction_reason'])}")
     for label, key in (("Preregistration", "preregistration"), ("Hypothesis", "hypothesis")):
         row = report[key]
         if row:
@@ -108,7 +112,7 @@ def markdown(report):
         notes = result["deviations_from_prereg"]
         lines.extend(["", "## Declared deviations from the plan", ""])
         if notes:
-            lines.extend(f"- {_deviation_text(note)}" for note in notes)
+            lines.extend(f"- {_declaration_text(note)}" for note in notes)
         else:
             lines.append("No deviations declared.")
     lines.extend(["", "## Direct verifications", ""])

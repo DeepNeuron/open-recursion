@@ -27,6 +27,14 @@ order, including repeated entries. Markdown folds whitespace for display
 and flags blank entries. “No deviations declared” means the author supplied
 an empty list. An unreadable or missing result makes no such declaration.
 
+## Why was the result retracted?
+
+For a readable result marked `retracted`, Markdown shows the recorded
+reason beside the result, even if there are no verifications. JSON preserves
+the original text in `result.retraction_reason`. Other statuses omit this
+field from the report. A historical pin matches the content with that
+field removed. It gives no evidence for the explanation itself.
+
 ## Reading a verification pin
 
 Markdown and JSON use the same four labels as the validator's comparison.

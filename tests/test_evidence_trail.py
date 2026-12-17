@@ -66,9 +66,12 @@ def test_historical_and_current_pins_follow_the_validator(repo):
     rendered = run(repo).stdout
     assert "pin: historical" in rendered and "pin: matches" in rendered
     assert "no credit for the current record" in rendered
+    assert "Wrong units." in rendered
 
     edit(repo, path, lambda r: r.update(retraction_reason="Wrong input file."))
     assert statuses() == ["historical", "stale"]
+    rendered = run(repo).stdout
+    assert "Wrong input file." in rendered and "Wrong units." not in rendered
     assert codes(repo) == {"STALE"}
 
     edit(repo, path, lambda r: r.update(summary="A different claim."))
@@ -83,8 +86,26 @@ def test_active_record_with_a_reason_gets_no_historical_exception(repo):
     add_result(repo, status="independently-confirmed")
     pinned_reproduction(repo)
     edit(repo, "results/RES-0001.yaml", lambda r: r.update(retraction_reason="Wrong units."))
-    assert "pin: stale" in run(repo).stdout
+    rendered = run(repo).stdout
+    assert "pin: stale" in rendered
+    assert "Retraction reason" not in rendered
+    assert "retraction_reason" not in json.loads(run(repo, "--format", "json").stdout)["result"]
     assert {"STALE", "CONF"} <= codes(repo)
+
+
+def test_retraction_reason_is_literal_and_visible_without_a_verification(repo):
+    add_result(repo)
+    reason = "Wrong units.\n## Gaps\n[link](example.org)"
+    edit(repo, "results/RES-0001.yaml", lambda r: r.update(
+        status="retracted", retraction_reason=reason, deviations_from_prereg=["One case omitted."]))
+    report = json.loads(run(repo, "--format", "json").stdout)
+    assert report["result"]["retraction_reason"] == reason
+    assert report["verifications"] == []
+    rendered = run(repo).stdout
+    assert "Retraction reason" in rendered
+    assert "` Wrong units. ## Gaps [link](example.org) `" in rendered
+    assert "\n## Gaps" not in rendered
+    assert rendered.index("Wrong units.") < rendered.index("One case omitted.")
 
 
 def test_deviations_remain_visible_without_the_plan(repo):
