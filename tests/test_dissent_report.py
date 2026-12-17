@@ -154,9 +154,46 @@ def test_exact_salted_commitments_and_operator_status(command, capsys):
     assert exc.value.code == 2 and "duplicate JSON key" in capsys.readouterr().err
 
 
-@pytest.mark.parametrize("option", ["--run-status", "--packets-sha256", "--keys-sha256", "--assignments-sha256"])
+def test_optional_response_digest_checks_the_bytes_used_for_scoring(command, capsys):
+    args, paths = command
+    ledger = paths[3]
+    original = ledger.read_bytes()
+    digest = hashlib.sha256(original).hexdigest()
+    assert main(args) == 0
+    baseline = json.loads(capsys.readouterr().out)
+    assert "responses_sha256" not in baseline
+    checked = [*args, "--responses-sha256", digest]
+    assert main(checked) == 0
+    assert json.loads(capsys.readouterr().out) == {**baseline, "responses_sha256": digest}
+
+    args[-1] = "failed-execution"
+    assert main([*args, "--responses-sha256", digest]) == 1
+    failed = json.loads(capsys.readouterr().out)
+    assert failed["responses_sha256"] == digest and failed["interpretation"] is None
+
+    rows = json.loads(original)
+    rows[0][2] = "changed answer"
+    for different in (json.dumps(rows).encode(), original + b"\n", b"not JSON"):
+        ledger.write_bytes(different)
+        with pytest.raises(SystemExit) as exc:
+            main(checked)
+        output = capsys.readouterr()
+        assert exc.value.code == 2 and not output.out
+        assert "responses" in output.err
+
+    paths[0].write_bytes(b"changed packets")
+    assert main(checked) == 1
+    rejected = json.loads(capsys.readouterr().out)
+    assert rejected["commitment_mismatches"] == ["packets"] and "responses_sha256" not in rejected
+
+
+@pytest.mark.parametrize("option", [
+    "--run-status", "--packets-sha256", "--keys-sha256", "--assignments-sha256", "--responses-sha256",
+])
 def test_cli_rejects_conflicting_values_in_either_order(command, option, capsys):
-    args, _ = command
+    args, paths = command
+    if option == "--responses-sha256":
+        args.extend([option, hashlib.sha256(paths[3].read_bytes()).hexdigest()])
     other = "failed-execution" if option == "--run-status" else "0" * 64
     for conflict in ([option, other, *args], [*args, f"{option}={other}"]):
         with pytest.raises(SystemExit) as exc:

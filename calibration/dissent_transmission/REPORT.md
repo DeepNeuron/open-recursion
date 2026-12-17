@@ -54,6 +54,20 @@ python -m calibration.dissent_transmission.report \
   --assignments-sha256 "$ASSIGNMENTS_SHA256" --run-status completed
 ```
 
+## Checking the locked response file
+
+Two files can cover the same slots and give different results. If you
+recorded the SHA-256 of `replies.json` when locking the responses, add
+`--responses-sha256 "$RESPONSES_SHA256"` using that saved lowercase
+hex digest. The check covers the exact file bytes, including whitespace
+and row order. A mismatch exits 2 before scoring and produces no report.
+
+The three salted commitments are checked first. If any fails, the command
+skips the response file and returns the commitment failure as usual.
+A matching response check adds `responses_sha256` to the JSON. Without this
+option the tool makes no such check. Computing a fresh digest from the
+file being scored cannot establish which version was locked.
+
 ## Reading the output
 
 * **Exit 0** gives the joint counts and the minority minus neutral contrast

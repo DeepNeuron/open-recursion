@@ -147,6 +147,8 @@ def main(argv=None):
         parser.add_argument(f"--{name}-sha256", action=ConsistentValue, required=True)
     parser.add_argument("replies", type=Path)
     parser.add_argument("salts", type=Path)
+    parser.add_argument("--responses-sha256", action=ConsistentValue,
+                        help="optional SHA-256 recorded when the response file was locked")
     parser.add_argument("--run-status", action=ConsistentValue, required=True,
                         choices=("completed", "failed-execution"))
     args = parser.parse_args(argv)
@@ -164,9 +166,16 @@ def main(argv=None):
             output = dict(status="failed-execution", interpretation=None,
                           commitment_mismatches=mismatches)
         else:
-            output = report(json.loads(raw["keys"], object_pairs_hook=unique),
-                            json.loads(raw["assignments"]), json.loads(args.replies.read_bytes()),
+            keys = json.loads(raw["keys"], object_pairs_hook=unique)
+            assignments = json.loads(raw["assignments"])
+            responses = args.replies.read_bytes()
+            if (args.responses_sha256 is not None
+                    and hashlib.sha256(responses).hexdigest() != args.responses_sha256):
+                raise ValueError("responses differ from the supplied SHA-256")
+            output = report(keys, assignments, json.loads(responses),
                             completed=args.run_status == "completed")
+            if args.responses_sha256 is not None:
+                output["responses_sha256"] = args.responses_sha256
     except (OSError, ValueError) as exc:
         parser.error(str(exc))
     output.update(commitments=expected, declared_run_status=args.run_status)
