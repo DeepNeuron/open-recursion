@@ -903,6 +903,34 @@ def git(root, *args):
                     "-c", "commit.gpgsign=false", *args], check=True, capture_output=True)
 
 
+def test_append_uses_history_from_the_validated_checkout(repo, tmp_path, monkeypatch):
+    # The calling repository also has a main branch, but no deletions.
+    git(tmp_path, "init", "-q", "-b", "main")
+    git(tmp_path, "commit", "--allow-empty", "-qm", "Unrelated")
+    git(repo, "init", "-q", "-b", "main", "--separate-git-dir", str(tmp_path / "metadata"))
+    add_result(repo)
+    git(repo, "add", "results", "prereg")
+    git(repo, "commit", "-qm", "Add result")
+    git(repo, "checkout", "-qb", "change")
+    git(repo, "rm", "results/RES-0001.yaml")
+    git(repo, "commit", "-qm", "Remove result")
+
+    monkeypatch.setenv("GIT_DIR", str(tmp_path / ".git"))
+    monkeypatch.setenv("GIT_WORK_TREE", str(tmp_path))
+    monkeypatch.setenv("GIT_COMMON_DIR", str(tmp_path / ".git"))
+    findings = validate(repo, base="main")
+    assert [(f.code, f.path) for f in findings] == [("APPEND", "results/RES-0001.yaml")]
+
+
+def test_append_does_not_borrow_history_for_an_extracted_copy(repo, tmp_path):
+    git(tmp_path, "init", "-q", "-b", "main")
+    git(tmp_path, "commit", "--allow-empty", "-qm", "Unrelated")
+    assert validate(repo) == []
+    findings = validate(repo, base="main")
+    assert [(f.code, f.path) for f in findings] == [("APPEND", "(git)")]
+    assert "checkout" in findings[0].message
+
+
 def test_ambiguous_base_cannot_hide_a_committed_deletion(repo):
     git(repo, "init", "-q", "-b", "proposal")
     git(repo, "commit", "-qm", "Before result", "--allow-empty")

@@ -31,6 +31,12 @@ Use the same target for the validator with
 Both tools need a unique merge base. The validator reports an `APPEND`
 finding if it cannot establish which commits to compare.
 
+For an append-only check, point `--root` at the top of the Git checkout
+whose records you want to validate. The validator ignores inherited
+`GIT_DIR`, `GIT_WORK_TREE` and `GIT_COMMON_DIR` when selecting that checkout.
+For an extracted archive, omit `--base` to check the records alone. An
+enclosing repository cannot establish the archive's history.
+
 The checker reads committed filenames in the [record directories](GOVERNANCE.md#records).
 It compares additions since each proposal's merge base, including IDs that
 landed on the target branch in the meantime. Identical files shared by

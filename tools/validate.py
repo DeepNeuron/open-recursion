@@ -169,8 +169,13 @@ def read_error(exc: OSError | UnicodeDecodeError) -> str:
 
 
 def git_output(*args, root=None, resolving=None):
-    result = subprocess.run(["git", *args], cwd=root, capture_output=True,
-                            env={**environ, "LC_ALL": "C"})
+    env = {**environ, "LC_ALL": "C"}
+    if root is not None:
+        # A hook or wrapper may have exported its own repository. Changing
+        # cwd alone does not make Git use the checkout whose records we read.
+        for key in ("GIT_DIR", "GIT_WORK_TREE", "GIT_COMMON_DIR"):
+            env.pop(key, None)
+    result = subprocess.run(["git", *args], cwd=root, capture_output=True, env=env)
     if result.returncode:
         detail = result.stderr.decode(errors="replace").strip()
         raise ValueError(f"git {' '.join(args)}: {detail or 'comparison failed'}")
@@ -553,6 +558,10 @@ def validate(root, base: str | None = None) -> list[Finding]:
     # --- APPEND -----------------------------------------------------------
     if base:
         try:
+            # An archive inside another repository has no history of its own.
+            top = git_output("rev-parse", "--show-toplevel", root=root).removesuffix("\n")
+            if not root.samefile(top):
+                raise ValueError("--base requires the root of the checkout being validated")
             target = resolve_commit(base, root=root)
             tip = resolve_commit("HEAD", root=root)
             ancestor = unique_merge_base(target, tip, root=root)
