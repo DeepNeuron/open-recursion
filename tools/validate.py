@@ -178,9 +178,10 @@ class SchemaSet(dict):
     def iter_errors(self, kind, record):
         # Only require a schema when a tool actually needs it. References
         # can fail here even after check_schema accepted the document.
+        path = f"schemas/{kind}.schema.yaml"
         schema = self.get(kind)
         if schema is None:
-            raise SchemaInputError(f"missing schemas/{kind}.schema.yaml")
+            raise SchemaInputError(f"missing {path}")
         error = _object_key_error(record)
         if error is not None:
             yield error
@@ -188,7 +189,19 @@ class SchemaSet(dict):
         try:
             yield from schema.iter_errors(record)
         except Unresolvable as exc:
-            raise SchemaInputError(f"schemas/{kind}.schema.yaml: cannot resolve {exc.ref!r}") from exc
+            # For a missing anchor, ref is just the URI before the fragment.
+            ref = f"{exc.ref}#{exc.anchor}" if hasattr(exc, "anchor") else exc.ref
+            raise SchemaInputError(f"{path}: cannot resolve {ref!r}") from exc
+        except RecursionError as exc:
+            raise SchemaInputError(
+                f"{path}: recursion limit during evaluation, check for circular references"
+            ) from exc
+        except (AttributeError, TypeError, ValueError) as exc:
+            # A pointer can resolve to a list like #/required instead of a
+            # schema, or use a nonnumeric array index. Neither is a record error.
+            raise SchemaInputError(
+                f"{path}: cannot evaluate schema (check reference targets): {exc}"
+            ) from exc
 
 
 def _schema_document(path: Path) -> dict:
@@ -225,6 +238,8 @@ def load_schemas(root: Path) -> SchemaSet:
             Draft202012Validator.check_schema(schema)
         except SchemaError as exc:
             raise SchemaInputError(f"{path}: {exc.message}") from exc
+        except RecursionError as exc:
+            raise SchemaInputError(f"{path}: recursion limit checking schema") from exc
         # An explicit registry keeps local references and bundled specifications
         # available without letting jsonschema fetch missing documents.
         schemas[name] = Draft202012Validator(

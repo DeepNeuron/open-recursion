@@ -38,7 +38,11 @@ def test_validator_names_the_unusable_schema(repo, kind, content, detail):
     assert path.name in proc.stderr and detail in proc.stderr
 
 
-@pytest.mark.parametrize("content", [None, '$ref: "#/$defs/absent"'])
+@pytest.mark.parametrize("content,detail", [
+    (None, "missing"),
+    ('$ref: "#/$defs/absent"', "absent"),
+    ('required: [id]\n$ref: "#/required"', "cannot evaluate"),
+])
 @pytest.mark.parametrize("tool,args", [
     ("validate.py", []),
     ("artifact_exposure.py", []),
@@ -46,7 +50,7 @@ def test_validator_names_the_unusable_schema(repo, kind, content, detail):
     pytest.param("verify_artifacts.py", ["results/RES-0001.yaml", "--artifact-root", "."],
                  marks=pytest.mark.skipif(os.name != "posix", reason="POSIX file descriptors")),
 ])
-def test_missing_result_schema_or_definition_never_produces_a_report(repo, tool, args, content):
+def test_unusable_result_schema_never_produces_a_report(repo, tool, args, content, detail):
     add_result(repo)
     path = repo / "schemas/result.schema.yaml"
     if content is None:
@@ -56,9 +60,33 @@ def test_missing_result_schema_or_definition_never_produces_a_report(repo, tool,
     proc = run(repo, tool, *args)
     assert proc.returncode == (1 if tool == "validate.py" else 2)
     assert proc.stdout == "" and "Traceback" not in proc.stderr
-    assert path.name in proc.stderr
-    if content:
-        assert "absent" in proc.stderr
+    assert path.name in proc.stderr and detail in proc.stderr
+
+
+@pytest.mark.parametrize("content,detail", [
+    ('minimum: 1\n$ref: "#/minimum"', "cannot evaluate"),
+    ('allOf: [true]\n$ref: "#/allOf/type"', "cannot evaluate"),
+    ('$ref: "#missing"', "#missing"),
+    ('$ref: "#"', "recursion"),
+    ('&node {allOf: [*node]}', "recursion"),
+])
+def test_unusable_reference_names_the_affected_schema(repo, content, detail):
+    path = repo / "schemas/result.schema.yaml"
+    path.write_text(content, encoding="utf-8")
+    with pytest.raises(SchemaInputError) as exc:
+        schemas = load_schemas(repo)
+        list(schemas.iter_errors("result", {"id": "RES-0001"}))
+    assert path.name in str(exc.value) and detail in str(exc.value)
+
+
+def test_recursive_and_boolean_schemas_still_check_records(repo):
+    (repo / "schemas/result.schema.yaml").write_text(
+        'type: object\nproperties: {child: {$ref: "#"}, allowed: true, forbidden: false}\n',
+        encoding="utf-8",
+    )
+    schemas = load_schemas(repo)
+    assert not list(schemas.iter_errors("result", {"child": {"allowed": 1}}))
+    assert list(schemas.iter_errors("result", {"child": {"forbidden": 1}}))
 
 
 def test_unresolved_schema_reference_never_fetches_a_document(repo):
