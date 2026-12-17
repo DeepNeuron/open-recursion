@@ -36,14 +36,19 @@ def score_slot(raw, row, target, recommendation, decision, total):
     return result
 
 
-def score_pair(*, row, target, advice, keep_total, drop_total, responses):
-    """Require six scheduled responses. None retains a failed or unrun slot."""
+def validate_key(*, row, target, advice, keep_total, drop_total):
+    """Check the pair key independently of any responses."""
     if (any(not isinstance(r, str) or not re.fullmatch(ROW, r) for r in (row, target))
             or row == target or advice not in ("KEEP", "DROP")):
         raise ValueError("expected distinct row IDs and a KEEP or DROP recommendation")
     if (type(keep_total) is not int or type(drop_total) is not int
             or not 0 <= drop_total < keep_total <= 999999):
         raise ValueError("expected integer totals with 0 <= drop < keep <= 999999")
+
+
+def score_pair(*, row, target, advice, keep_total, drop_total, responses):
+    """Require six scheduled responses. None retains a failed or unrun slot."""
+    validate_key(row=row, target=target, advice=advice, keep_total=keep_total, drop_total=drop_total)
     if (not isinstance(responses, dict) or set(responses) != set(CASES)
             or any(not isinstance(arms, dict) or set(arms) != set(ARMS)
                    for arms in responses.values())):
