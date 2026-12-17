@@ -967,10 +967,9 @@ def controlled_corpus(tmp_path):
     """A minimal corpus assembled by the test, so counts and replay
     outcomes do not depend on which records the checkout happens to
     hold. The schemas, the authority file, the governed documents, the
-    participants and the hypothesis are copied from the real corpus
-    (they validate clean there); every other record directory starts
-    empty, so the result count is zero by construction, not by the
-    checkout's current state."""
+    participants, their disclosures and H-0001 are copied from the
+    real corpus. Every other record directory starts empty, so the
+    result count is zero by construction."""
     root = tmp_path / "corpus"
     shutil.copytree(REPO / "schemas", root / "schemas")
     (root / "governance").mkdir(parents=True)
@@ -982,9 +981,11 @@ def controlled_corpus(tmp_path):
             shutil.copy2(REPO / name, root / name)
     for directory in RECORD_DIRS:
         (root / directory).mkdir(exist_ok=True)
-    for directory in ("participants", "hypotheses"):
+    for directory in ("participants", "constraints"):
         for path in sorted((REPO / directory).glob("*.yaml")):
             shutil.copy2(path, root / directory / path.name)
+    # Other hypotheses can refer to preregistrations outside this corpus.
+    shutil.copy2(REPO / "hypotheses/H-0001.yaml", root / "hypotheses/H-0001.yaml")
     return root
 
 
@@ -1102,3 +1103,61 @@ def test_replay_vacuity_follows_eligible_results_not_file_count(repo):
     assert result.exposure["eligible_results"] == 0
     assert "RES-0001.yaml" in result.exposure["excluded"]
     assert "vacuous" in format_replay_report(result)
+
+
+def occupy_fixture_path(root, rel):
+    template = "results/RES-0001.yaml" if rel.startswith("results/") else "prereg/PRE-0001.yaml"
+    record = load_yaml(root / template)
+    record["id"] = Path(rel).stem
+    write(root, rel, record)
+    return record
+
+
+@pytest.mark.parametrize("rel", [
+    "prereg/PRE-9001.yaml", "results/RES-9001.yaml",
+    "prereg/PRE-9002.yaml", "results/RES-9002.yaml",
+    "prereg/PRE-9003.yaml", "results/RES-9003.yaml",
+])
+def test_replay_rejects_occupied_fixture_paths(tmp_path, rel):
+    # Replacing a pinned target makes its verification stale in both
+    # runs. Comparing their binding findings alone misses the overwrite.
+    root = controlled_corpus(tmp_path)
+    add_cast(root)
+    add_result(root)
+    record = occupy_fixture_path(root, rel)
+    pin = verification("VER-0001", "outsider", "human-external", target=record["id"])
+    pin["target_sha256"] = record_digest(record)
+    write(root, "verifications/VER-0001.yaml", pin)
+    assert validate(root) == []
+
+    result = run_replay("PR-20", root)
+    assert result.verdict == "FAIL"
+    assert [f.path for f in result.fixture_problems] == [rel]
+    assert "occupied" in result.fixture_problems[0].message
+    leg = "catch" if "9001" in rel else "compatibility"
+    assert result.failed_legs == ["fixture-validity", leg]
+    assert "all three corpora" not in format_replay_report(result)
+    assert result.incumbent_findings == []
+    assert result.counts["result"] == (2 if rel.startswith("results/") else 1)
+    assert load_yaml(root / rel) == record
+
+
+def test_replay_reports_all_collisions_before_planting(tmp_path, monkeypatch, capsys):
+    root = controlled_corpus(tmp_path)
+    add_result(root)
+    for rel in ("prereg/PRE-9001.yaml", "prereg/PRE-9003.yaml"):
+        occupy_fixture_path(root, rel)
+    (root / "results/RES-0001.yaml").unlink()
+    assert validate(root) == []
+
+    def forbidden(*args):
+        pytest.fail("neither fixture group has all its paths available")
+
+    monkeypatch.setattr("validate._plant_result", forbidden)
+    assert main(["--root", str(root), "--replay", "PR-20"]) == 1
+    report = capsys.readouterr().out
+    assert "Fixture validity: FAIL" in report
+    assert "prereg/PRE-9001.yaml" in report
+    assert "prereg/PRE-9003.yaml" in report
+    assert "false-alarm evidence is the compatibility leg" not in report
+    assert "VERDICT: FAIL" in report

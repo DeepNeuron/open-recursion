@@ -633,7 +633,7 @@ class ReplayResult:
     exposure: dict | None  # artifact exposure of the historical corpus,
     # in the sense of tools/artifact_exposure.py (#35); None when the
     # case's record kind has no exposure count or it cannot be taken
-    fixture_problems: list  # SCHEMA findings on planted records, either run
+    fixture_problems: list  # occupied paths or SCHEMA findings on planted records
     incumbent_findings: list
     candidate_shadow_findings: list
     disagreements: list  # (corpus, direction, Finding); direction is
@@ -668,7 +668,8 @@ def _snapshot(root, dest):
 def _write_record(root, rel, data):
     path = Path(root) / rel
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(yaml.safe_dump(data, sort_keys=False), encoding="utf-8")
+    with path.open("x", encoding="utf-8") as stream:
+        yaml.safe_dump(data, stream, sort_keys=False)
 
 
 def _first_record_id(root, directory):
@@ -719,6 +720,29 @@ def _fixture_problems(planted_paths, *finding_lists):
     return sorted(problems, key=str)
 
 
+def _run_fixture(hist, dest, code, fixtures):
+    """Check the whole group before planting any of its records.
+
+    Replacing a historical record could invalidate a pin in both runs
+    and leave the binding findings identical. Skip only the affected
+    group so the other comparisons still provide diagnostics.
+    """
+    paths = {path for pre_id, res_id, _ in fixtures
+             for path in (f"prereg/{pre_id}.yaml", f"results/{res_id}.yaml")}
+    occupied = [Finding("FIXTURE", path, "path already occupied in historical corpus")
+                for path in sorted(paths) if (hist / path).exists()]
+    if occupied:
+        return [], [], [], occupied
+
+    _snapshot(hist, dest)
+    for pre_id, res_id, artifacts in fixtures:
+        _plant_result(dest, pre_id, res_id, artifacts)
+    incumbent, _ = validate_report(dest, disabled={code})
+    binding, shadow = validate_report(dest, shadow={code})
+    problems = _fixture_problems(paths, incumbent, binding, shadow)
+    return incumbent, binding, shadow, problems
+
+
 def _result_exposure(root):
     """Artifact exposure of the corpus at `root`, counted as in
     tools/artifact_exposure.py (#35): result files seen, files excluded
@@ -752,7 +776,8 @@ def run_replay(case_id, root) -> ReplayResult:
                 unexplained false alarms);
       counts  — the corpus composition is reported with per-kind counts,
                 zero counts included, so a vacuous leg is visible.
-    Before any leg is scored, the planted records are checked for SCHEMA
+    An occupied fixture path fails its leg before any records for that
+    leg are planted. The planted records are also checked for SCHEMA
     findings in both runs: a planted record the schema rejects never
     reaches the candidate, so a leg depending on it cannot be scored —
     it fails, and the result names the record and the error. A failed
@@ -762,8 +787,6 @@ def run_replay(case_id, root) -> ReplayResult:
     case = REPLAY_CASES[case_id]
     code = case["candidate"]
     root = Path(root)
-    counts = corpus_counts(root)
-    exposure = _result_exposure(root) if case["fires_on"] == "result" else None
     disagreements: list = []
 
     with tempfile.TemporaryDirectory() as tmp:
@@ -771,39 +794,31 @@ def run_replay(case_id, root) -> ReplayResult:
 
         hist = tmp / "historical"
         _snapshot(root, hist)
+        counts = corpus_counts(hist)
+        exposure = _result_exposure(hist) if case["fires_on"] == "result" else None
         inc_binding, _ = validate_report(hist, disabled={code})
         cand_binding, cand_shadow = validate_report(hist, shadow={code})
 
-        catch = tmp / "catch"
-        _snapshot(root, catch)
-        _plant_result(catch, "PRE-9001", "RES-9001", [
-            {"path": "out.csv", "sha256": _REPLAY_SHA_A},
-            {"path": "out.csv", "sha256": _REPLAY_SHA_B},
-        ])
-        catch_inc, _ = validate_report(catch, disabled={code})
-        catch_binding, catch_shadow = validate_report(catch, shadow={code})
+        catch_inc, catch_binding, catch_shadow, catch_problems = _run_fixture(
+            hist, tmp / "catch", code, [
+                ("PRE-9001", "RES-9001", [
+                    {"path": "out.csv", "sha256": _REPLAY_SHA_A},
+                    {"path": "out.csv", "sha256": _REPLAY_SHA_B},
+                ]),
+            ])
+        comp_inc, comp_binding, comp_shadow, compat_problems = _run_fixture(
+            hist, tmp / "compat", code, [
+                ("PRE-9002", "RES-9002", [
+                    {"path": "out.csv", "sha256": _REPLAY_SHA_A},
+                    {"path": "out.csv", "sha256": _REPLAY_SHA_A},
+                    {"path": "copy.csv", "sha256": _REPLAY_SHA_A},
+                    {"path": "other/out.csv", "sha256": _REPLAY_SHA_C},
+                ]),
+                ("PRE-9003", "RES-9003", [
+                    {"path": "out.csv", "sha256": _REPLAY_SHA_B},
+                ]),
+            ])
 
-        compat = tmp / "compat"
-        _snapshot(root, compat)
-        _plant_result(compat, "PRE-9002", "RES-9002", [
-            {"path": "out.csv", "sha256": _REPLAY_SHA_A},
-            {"path": "out.csv", "sha256": _REPLAY_SHA_A},
-            {"path": "copy.csv", "sha256": _REPLAY_SHA_A},
-            {"path": "other/out.csv", "sha256": _REPLAY_SHA_C},
-        ])
-        _plant_result(compat, "PRE-9003", "RES-9003", [
-            {"path": "out.csv", "sha256": _REPLAY_SHA_B},
-        ])
-        comp_inc, _ = validate_report(compat, disabled={code})
-        comp_binding, comp_shadow = validate_report(compat, shadow={code})
-
-    catch_problems = _fixture_problems(
-        {"prereg/PRE-9001.yaml", "results/RES-9001.yaml"},
-        catch_inc, catch_binding, catch_shadow)
-    compat_problems = _fixture_problems(
-        {"prereg/PRE-9002.yaml", "results/RES-9002.yaml",
-         "prereg/PRE-9003.yaml", "results/RES-9003.yaml"},
-        comp_inc, comp_binding, comp_shadow)
     fixture_problems = sorted({*catch_problems, *compat_problems}, key=str)
 
     _diff_findings("historical corpus", set(inc_binding),
@@ -847,9 +862,11 @@ def run_replay(case_id, root) -> ReplayResult:
         cand_binding == inc_binding and comp_binding == comp_inc
         and not hist_alarms and not comp_alarms
     )
+    compared = ("the historical and compatibility corpora" if catch_problems
+                else "all three corpora")
     compat_detail = (
-        f"binding findings identical under incumbent and candidate on all "
-        f"three corpora; candidate findings on the historical corpus: "
+        f"binding findings identical under incumbent and candidate on "
+        f"{compared}; candidate findings on the historical corpus: "
         f"{len(hist_alarms)}; on the clean planted records "
         f"(RES-9002, RES-9003): {len(comp_alarms)}"
     )
@@ -943,12 +960,17 @@ def format_replay_report(result: ReplayResult) -> str:
             f"are the",
             "only kind the candidate can fire on. The historical "
             "false-alarm leg is",
-            "therefore vacuous for this case and is recorded as such; "
-            "the non-vacuous",
-            "false-alarm evidence is the compatibility leg below, run "
-            "over clean planted",
-            f"{fires_on} records.",
         ]
+        if result.compat_ok:
+            lines += [
+                "therefore vacuous for this case and is recorded as such; "
+                "the non-vacuous",
+                "false-alarm evidence is the compatibility leg below, run "
+                "over clean planted",
+                f"{fires_on} records.",
+            ]
+        else:
+            lines.append("therefore vacuous for this case.")
     lines += [
         "",
         f"Incumbent run (candidate disabled): "
@@ -963,16 +985,14 @@ def format_replay_report(result: ReplayResult) -> str:
         for label, direction, finding in result.disagreements:
             lines.append(f"  [{label} / {direction}] {finding}")
     else:
-        lines.append("  none — the candidate and the incumbent agree on "
-                     "every corpus")
+        lines.append("  none on the corpora compared")
     lines += [
         "",
         f"Fixture validity: "
         f"{'FAIL' if result.fixture_problems else 'PASS'}",
     ]
     if result.fixture_problems:
-        lines.append("  planted records must validate in both runs "
-                     "before any leg is scored; these do not:")
+        lines.append("  the following fixtures are unusable:")
         for problem in result.fixture_problems:
             lines.append(f"  {problem}")
     else:
