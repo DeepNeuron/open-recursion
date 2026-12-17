@@ -788,6 +788,8 @@ def test_resolved_objection_needs_resolution(repo):
 @pytest.mark.parametrize(("rel", "field"), [
     ("hypotheses/H-0001.yaml", "falsification_criteria"),
     ("prereg/PRE-0001.yaml", "metrics"),
+    ("prereg/PRE-0001.yaml", "stop_conditions"),
+    ("authorizations/AUTH-0001.yaml", "boundaries"),
 ])
 @pytest.mark.parametrize(("values", "bad_index"), [
     ([""], 0),
@@ -799,6 +801,8 @@ def test_research_items_cannot_be_blank(repo, rel, field, values, bad_index):
     edit(repo, "hypotheses/H-0001.yaml", lambda d: d.update(
         status="preregistered", prereg=["PRE-0001"], falsification_criteria=["Recall below 0.5"],
     ))
+    if field == "boundaries":
+        write(repo, rel, authorization(status="proposed"))
     edit(repo, rel, lambda d: d.update({field: values}))
     findings = [f for f in validate(repo) if f.code == "SCHEMA"]
     assert len(findings) == 1 and findings[0].path == rel
@@ -813,6 +817,29 @@ def test_research_items_allow_text_and_an_open_proposal(repo):
     assert validate(repo) == []
     edit(repo, rel, lambda d: d.update(
         status="preregistered", prereg=["PRE-0001"], falsification_criteria=["\nRecall below 0.5\n"],
+    ))
+    assert validate(repo) == []
+
+
+def test_granted_authorization_requires_scope_text(repo):
+    add_cast(repo)
+    rel = "authorizations/AUTH-0001.yaml"
+    grant = authorization(reviews=[risk_review("reviewer")])
+    grant["scope"] = " \t\n"
+    write(repo, rel, grant)
+    assert [(f.code, f.path, f.message.split(":")[0]) for f in validate(repo)] == [
+        ("SCHEMA", rel, "scope"),
+    ]
+
+
+def test_limits_allow_multiline_text_and_preserve_empty_stop_list(repo):
+    add_result(repo)
+    auth = authorization(status="proposed")
+    auth.update(scope="\nFictional cases only.\n", boundaries=["No tools.\nStop after 10 calls."])
+    write(repo, "authorizations/AUTH-0001.yaml", auth)
+    assert validate(repo) == []  # add_result declares stop_conditions: []
+    edit(repo, "prereg/PRE-0001.yaml", lambda d: d.update(
+        stop_conditions=["\nStop on key exposure.\n", "Stop after 10 calls."],
     ))
     assert validate(repo) == []
 
