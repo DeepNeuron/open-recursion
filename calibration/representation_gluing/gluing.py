@@ -6,7 +6,7 @@ Synthetic mathematical instrument; not a measure of verifier independence.
 from collections import deque
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
-from typing import Literal
+from typing import Literal, Optional
 
 Edge = tuple[str, str]
 Face = tuple[str, str, str]
@@ -34,7 +34,7 @@ class GluingReport:
     triangles: tuple[TriangleCheck, ...]
     cycles: tuple[CycleCheck, ...]
     # Exists only if all overlaps are explained by one set of chart origins.
-    global_origins: tuple[tuple[str, int], ...] | None
+    global_origins: Optional[tuple[tuple[str, int], ...]]
 
 
 def _vertices(values: Iterable[str]) -> tuple[str, ...]:
@@ -58,7 +58,7 @@ def _simplex(simplex: tuple, size: int, names: set[str]) -> tuple[str, ...]:
     return tuple(sorted(simplex))
 
 
-def _tree_path(start: str, end: str, parent: dict[str, str | None]) -> tuple[str, ...]:
+def _tree_path(start: str, end: str, parent: dict[str, Optional[str]]) -> tuple[str, ...]:
     """Unique path in a rooted tree, from start to end (same component)."""
     def ancestors(v):
         path = [v]
@@ -119,7 +119,7 @@ def analyze_gluing(
         adjacency[v].append(u)
     # Deterministic spanning forest; each root fixes a free origin to zero.
     potential: dict[str, int] = {}
-    parent: dict[str, str | None] = {}
+    parent: dict[str, Optional[str]] = {}
     forest: set[Edge] = set()
     components = 0
     for root in verts:
