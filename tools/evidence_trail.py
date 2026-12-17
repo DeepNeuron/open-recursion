@@ -74,6 +74,7 @@ def trace(root, result_id):
             "declared_independence": verification["independence"]["class"],
             "outcome": verification["outcome"],
             "checked": verification["checked"],
+            **{key: verification[key] for key in ("findings", "not_checked") if key in verification},
             "target_sha256": pin,
             "pin_status": pin_status("result", result, pin, digest=digest),
         })
@@ -119,14 +120,19 @@ def markdown(report):
     for row in report["verifications"]:
         checked = ", ".join(row["checked"])
         lines.append(f"- [{row['id']}]({row['path']}) — {row['method']}, {row['outcome']}; "
-                     f"checked: {checked}; declared independence: {row['declared_independence']}; pin: {row['pin_status']}")
+                     f"checked: {checked}; verifier: {_declaration_text(row['verifier'])}; "
+                     f"declared independence: {row['declared_independence']}; pin: {row['pin_status']}")
+        for key, label in (("findings", "Findings"), ("not_checked", "Not checked")):
+            if key in row:
+                lines.append(f"  - **{label}** — {_declaration_text(row[key])}")
     if not report["verifications"]:
         lines.append("No readable direct verifications found.")
     if any(row["pin_status"] == "historical" for row in report["verifications"]):
         lines.extend(["", "Historical pins match the result without the retraction reason. "
                       "They carry no credit for the current record."])
     if report["mixed_recorded_outcomes"]:
-        lines.append("Recorded outcomes include both confirms and disputes; inspect checked aspects, methods, and pins.")
+        lines.extend(["", "Recorded outcomes include both confirms and disputes; "
+                      "inspect checked aspects, methods, and pins."])
     if report["gaps"]:
         lines.extend(["", "## Gaps", "", *(f"- {gap}" for gap in report["gaps"])])
     return "\n".join(lines)

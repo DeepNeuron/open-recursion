@@ -138,6 +138,42 @@ def test_empty_declaration_is_distinct_from_an_unavailable_result(repo):
     assert "No deviations declared." not in missing.stdout
 
 
+def test_verification_notes_stay_with_their_own_outcome(tmp_path):
+    add_result(tmp_path)
+    first = verification("VER-0001", "reviewer", "human-affiliated")
+    first.update(findings="Recomputed the mean.", not_checked="Variance.\n`Outliers`.")
+    second = verification("VER-0002", "outsider", "human-external")
+    second.update(outcome="disputes", findings="Different sample.\n## Gaps")
+    write(tmp_path, "verifications/VER-0001.yaml", first)
+    write(tmp_path, "verifications/VER-0002.yaml", second)
+
+    report = json.loads(run(tmp_path, "--format", "json").stdout)
+    a, b = report["verifications"]
+    assert a["findings"] == first["findings"] and a["not_checked"] == first["not_checked"]
+    assert b["findings"] == second["findings"] and "not_checked" not in b
+    assert report["mixed_recorded_outcomes"]
+
+    rendered = run(tmp_path).stdout
+    before, after = rendered.split("- [VER-0002]")
+    assert "verifier: ` reviewer `" in before and "verifier: ` outsider `" in after
+    assert "**Findings** — ` Recomputed the mean. `" in before
+    assert "**Not checked** — `` Variance. `Outliers`. ``" in before
+    assert "**Not checked**" not in after
+    assert "**Findings** — ` Different sample. ## Gaps `\n\nRecorded outcomes" in after
+
+
+def test_blank_verification_note_is_distinct_from_an_omitted_one(tmp_path):
+    add_result(tmp_path)
+    entry = verification("VER-0001", "reviewer", "human-affiliated")
+    entry["not_checked"] = " \t"
+    write(tmp_path, "verifications/VER-0001.yaml", entry)
+    rendered = run(tmp_path).stdout
+    assert "**Not checked** — _Blank entry_" in rendered
+    assert "**Findings**" not in rendered
+    row = json.loads(run(tmp_path, "--format", "json").stdout)["verifications"][0]
+    assert row["not_checked"] == " \t" and "findings" not in row
+
+
 def test_deviation_text_cannot_add_report_sections(repo):
     add_result(repo)
     notes = ["\n## Gaps\n```\n[link](example.org)", "\t ", "\x1b[31mtext"]

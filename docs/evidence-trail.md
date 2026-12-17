@@ -35,6 +35,17 @@ the original text in `result.retraction_reason`. Other statuses omit this
 field from the report. A historical pin matches the content with that
 field removed. It gives no evidence for the explanation itself.
 
+## What did each verifier check?
+
+A reviewer might confirm the reported mean while leaving the variance
+unchecked. Both formats show the declared verifier ID and keep optional
+`findings` and `not_checked` notes with that verification. The same ID
+can appear more than once. The report does not authenticate it.
+
+JSON preserves each supplied note as written. Markdown quotes it on one
+line and marks a blank entry. An omitted note stays absent. Silence about
+a check leaves its scope unknown.
+
 ## Reading a verification pin
 
 Markdown and JSON use the same four labels as the validator's comparison.
