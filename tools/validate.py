@@ -553,7 +553,17 @@ def run_cli(argv) -> int:
     args = parser.parse_args(argv)
     try:
         if args.digest:
-            print(record_digest(load_yaml(Path(args.digest))))
+            data = load_yaml(Path(args.digest))
+            if not isinstance(data, dict):
+                print(f"Cannot digest {args.digest}: record must be a mapping", file=sys.stderr)
+                return 1
+            try:
+                digest = record_digest(data)
+            except (TypeError, ValueError) as exc:
+                # YAML can represent values and cycles that JSON cannot encode.
+                print(f"Cannot digest {args.digest}: {exc}", file=sys.stderr)
+                return 1
+            print(digest)
             return 0
         findings = validate(args.root, args.base)
     except yaml.YAMLError as exc:

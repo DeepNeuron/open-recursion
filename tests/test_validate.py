@@ -260,6 +260,22 @@ def test_unreadable_digest_input_prints_no_pin(tmp_path, capsys, directory):
     assert "Traceback" not in result.err
 
 
+@pytest.mark.parametrize("text", [
+    "", "RES-0001", "- id: RES-0001",  # Not a record mapping.
+    "date: !!timestamp 2026-01-01", "payload: !!binary YQ==", "items: !!set {x, y}",
+    "items: &items [*items]",  # A YAML cycle has no JSON representation.
+    "id: RES-0001\n1: value",  # Mixed key types cannot be sorted together.
+])
+def test_unsupported_digest_input_prints_no_pin(tmp_path, capsys, text):
+    path = tmp_path / "record.yaml"
+    path.write_text(text, encoding="utf-8")
+    assert main(["--digest", str(path)]) == 1
+    output = capsys.readouterr()
+    assert not output.out
+    assert f"Cannot digest {path}:" in output.err
+    assert "Traceback" not in output.err
+
+
 def test_negative_result_needs_the_same_fields(repo):
     add_result(repo, outcome="refutes")
     assert validate(repo) == []
