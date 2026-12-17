@@ -376,6 +376,26 @@ def test_collection_class_does_not_hide_later_findings(repo, value, capsys):
     assert output.out.endswith("2 violation(s).\n")
 
 
+@pytest.mark.parametrize("header", [
+    # The first closing marker ends an empty header. The class is in the body.
+    "---\nclass: constitutional-principle\n---",
+    # A key beginning with three hyphens cannot hide a duplicate class.
+    "class: constitutional-principle\n---draft: true\nclass: descriptive\n---",
+    "class: constitutional-principle\n---\u00a0#draft: true\nclass: descriptive\n---",
+    "class: constitutional-principle\n----",
+])
+def test_governed_class_requires_a_complete_header(repo, header):
+    (repo / "CONSTITUTION.md").write_text(f"---\n{header}\n", encoding="utf-8")
+    assert [(f.code, f.path) for f in validate(repo)] == [("CLASS", "CONSTITUTION.md")]
+
+
+@pytest.mark.parametrize("end", ["---", "---  \t", "--- # end of header"])
+def test_class_header_ends_before_the_body(repo, end):
+    text = f"---\nclass: constitutional-principle\n{end}\nclass: descriptive\n---\n"
+    (repo / "CONSTITUTION.md").write_text(text, encoding="utf-8")
+    assert validate(repo) == []
+
+
 def test_constitution_cannot_be_reclassed(repo):
     path = repo / "CONSTITUTION.md"
     path.write_text(path.read_text().replace("class: constitutional-principle", "class: scientific-hypothesis"))
