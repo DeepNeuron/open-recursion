@@ -43,21 +43,19 @@ def trace(root, result_id):
     report = {"notice": NOTICE, "result": reference("results", result_id, result),
               "preregistration": None, "hypothesis": None, "verifications": [],
               "mixed_recorded_outcomes": False, "gaps": gaps}
-    if result is None:
-        return report
-
-    digest = record_digest(result)
-    report["result"].update(status=result["status"], outcome=result["outcome"], digest=digest)
-    report["result"]["deviations_from_prereg"] = result["deviations_from_prereg"]
-    if result["status"] == "retracted":
-        report["result"]["retraction_reason"] = result["retraction_reason"]
-    pre_id = result["prereg"]
-    pre = read("prereg", "prereg", pre_id, r"PRE-[0-9]{4}")
-    report["preregistration"] = reference("prereg", pre_id, pre)
-    if pre is not None:
-        hyp_id = pre["hypothesis"]
-        hyp = read("hypotheses", "hypothesis", hyp_id, r"H-[0-9]{4}")
-        report["hypothesis"] = reference("hypotheses", hyp_id, hyp)
+    if result is not None:
+        digest = record_digest(result)
+        report["result"].update(status=result["status"], outcome=result["outcome"], digest=digest)
+        report["result"]["deviations_from_prereg"] = result["deviations_from_prereg"]
+        if result["status"] == "retracted":
+            report["result"]["retraction_reason"] = result["retraction_reason"]
+        pre_id = result["prereg"]
+        pre = read("prereg", "prereg", pre_id, r"PRE-[0-9]{4}")
+        report["preregistration"] = reference("prereg", pre_id, pre)
+        if pre is not None:
+            hyp_id = pre["hypothesis"]
+            hyp = read("hypotheses", "hypothesis", hyp_id, r"H-[0-9]{4}")
+            report["hypothesis"] = reference("hypotheses", hyp_id, hyp)
 
     for path in sorted((root / "verifications").glob("*.yaml")):
         if not re.fullmatch(r"VER-[0-9]{4}", path.stem):
@@ -67,6 +65,11 @@ def trace(root, result_id):
         if verification is None or verification["target"] != result_id:
             continue
         pin = verification.get("target_sha256")
+        # A verification names its target even in a partial checkout.
+        if result is None:
+            state = "unpinned" if pin is None else "target-unavailable"
+        else:
+            state = pin_status("result", result, pin, digest=digest)
         report["verifications"].append({
             **reference("verifications", path.stem, verification),
             "verifier": verification["verifier"],
@@ -76,7 +79,7 @@ def trace(root, result_id):
             "checked": verification["checked"],
             **{key: verification[key] for key in ("findings", "not_checked") if key in verification},
             "target_sha256": pin,
-            "pin_status": pin_status("result", result, pin, digest=digest),
+            "pin_status": state,
         })
 
     outcomes = {row["outcome"] for row in report["verifications"]}
@@ -104,6 +107,8 @@ def markdown(report):
         lines[-1] += f" — {result['status']}, {result['outcome']}"
         if "retraction_reason" in result:
             lines.append(f"- **Retraction reason** — {_declaration_text(result['retraction_reason'])}")
+    else:
+        lines[-1] += " (unavailable)"
     for label, key in (("Preregistration", "preregistration"), ("Hypothesis", "hypothesis")):
         row = report[key]
         if row:

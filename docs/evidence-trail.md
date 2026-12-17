@@ -48,11 +48,19 @@ a check leaves its scope unknown.
 
 ## Reading a verification pin
 
-Markdown and JSON use the same four labels as the validator's comparison.
+A partial checkout may include a dispute but omit the result it names.
+If the result is missing or invalid, the command still lists readable
+verifications that name the requested ID and exits 1. It leaves the
+result digest, plan and hypothesis unavailable. Mixed outcomes describe
+the declarations for that ID, even when their pins cannot be compared.
+
+For a readable result both formats use the validator's four labels.
+The report adds `target-unavailable` for a supplied pin it cannot compare.
 
 | Pin | Meaning |
 | --- | --- |
 | `unpinned` | The verification gives no target digest. |
+| `target-unavailable` | A digest is recorded, but the result is missing or invalid. |
 | `matches` | The digest agrees with the current record, including any retraction reason. |
 | `historical` | On a retracted result only, the digest agrees after removing just the retraction reason. |
 | `stale` | The digest differs in another way, such as a changed summary. |

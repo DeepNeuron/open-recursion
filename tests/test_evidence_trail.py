@@ -138,6 +138,48 @@ def test_empty_declaration_is_distinct_from_an_unavailable_result(repo):
     assert "No deviations declared." not in missing.stdout
 
 
+def test_missing_result_keeps_direct_verifications(tmp_path):
+    check_unavailable_target(tmp_path, "Missing results/RES-0001.yaml")
+
+
+def test_invalid_result_keeps_direct_verifications(tmp_path):
+    write(tmp_path, "results/RES-0001.yaml", {"id": "RES-0001"})
+    check_unavailable_target(tmp_path, "Invalid record: results/RES-0001.yaml")
+
+
+def test_unreadable_result_keeps_direct_verifications(tmp_path):
+    (tmp_path / "results").mkdir()
+    (tmp_path / "results/RES-0001.yaml").write_text("id: [", encoding="utf-8")
+    check_unavailable_target(tmp_path, "Unreadable YAML: results/RES-0001.yaml")
+
+
+def check_unavailable_target(tmp_path, gap):
+    dispute = verification("VER-0001", "outsider", "human-external")
+    dispute.update(outcome="disputes", target_sha256="a" * 64, findings="The total differs.")
+    write(tmp_path, "verifications/VER-0001.yaml", dispute)
+    write(tmp_path, "verifications/VER-0002.yaml", verification("VER-0002", "second", "unknown"))
+    write(tmp_path, "verifications/VER-0003.yaml",
+          verification("VER-0003", "third", "unknown", target="RES-0002"))
+
+    proc = run(tmp_path, "--format", "json")
+    assert proc.returncode == 1, proc.stderr
+    report = json.loads(proc.stdout)
+    assert report["gaps"] == [gap]
+    assert not report["result"]["available"] and "digest" not in report["result"]
+    assert report["preregistration"] is report["hypothesis"] is None
+    first, second = report["verifications"]
+    assert first["id"] == "VER-0001" and first["target_sha256"] == dispute["target_sha256"]
+    assert first["pin_status"] == "target-unavailable"
+    assert second["id"] == "VER-0002" and second["pin_status"] == "unpinned"
+    assert report["mixed_recorded_outcomes"]
+
+    rendered = run(tmp_path)
+    assert rendered.returncode == 1, rendered.stderr
+    assert "(unavailable)" in rendered.stdout and "pin: target-unavailable" in rendered.stdout
+    assert "The total differs." in rendered.stdout and "VER-0003" not in rendered.stdout
+    assert "No readable direct verifications" not in rendered.stdout
+
+
 def test_verification_notes_stay_with_their_own_outcome(tmp_path):
     add_result(tmp_path)
     first = verification("VER-0001", "reviewer", "human-affiliated")
