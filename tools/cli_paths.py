@@ -3,8 +3,15 @@ import argparse
 from pathlib import Path
 
 
-def nonempty_path(value: str) -> Path:
-    # Path("") becomes ".", which can produce a valid report for the wrong tree.
-    if value == "":
-        raise argparse.ArgumentTypeError("expected a nonempty path (use '.' for the current directory)")
-    return Path(value)
+class ReportRoot(argparse.Action):
+    """Require a nonempty directory argument and reject conflicting repeats."""
+
+    def __call__(self, parser, namespace, value, option_string=None):
+        # Path("") selects the current directory before the tool can tell.
+        if value == "":
+            raise argparse.ArgumentError(self, "expected a nonempty path (use '.' for the current directory)")
+        path = Path(value)
+        previous = getattr(namespace, self.dest)
+        if previous is not self.default and path != previous:
+            raise argparse.ArgumentError(self, "conflicting directory arguments")
+        setattr(namespace, self.dest, path)

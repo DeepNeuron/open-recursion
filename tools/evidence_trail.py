@@ -7,7 +7,7 @@ from pathlib import Path
 
 import yaml
 
-from cli_paths import nonempty_path
+from cli_paths import ReportRoot
 from validate import load_schemas, load_yaml, pin_status, record_digest
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -112,7 +112,7 @@ def markdown(report):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("result_id")
-    parser.add_argument("--root", type=nonempty_path, default=ROOT, help="record tree (default: this checkout)")
+    parser.add_argument("--root", action=ReportRoot, default=ROOT, help="record tree (default: this checkout)")
     parser.add_argument("--format", choices=("markdown", "json"), default="markdown")
     args = parser.parse_args(argv)
     try:
