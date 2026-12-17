@@ -87,6 +87,46 @@ def test_active_record_with_a_reason_gets_no_historical_exception(repo):
     assert {"STALE", "CONF"} <= codes(repo)
 
 
+def test_deviations_remain_visible_without_the_plan(repo):
+    add_result(repo)
+    path = "results/RES-0001.yaml"
+    notes = ["Recorded after collection.", "Case 2\nwas withdrawn.", "Recorded after collection."]
+    edit(repo, path, lambda d: d.update(deviations_from_prereg=notes))
+    (repo / "prereg/PRE-0001.yaml").unlink()
+    original = (repo / path).read_bytes()
+    proc = run(repo, "--format", "json")
+    assert proc.returncode == 0, proc.stderr
+    report = json.loads(proc.stdout)
+    assert report["result"]["deviations_from_prereg"] == notes
+    assert report["result"]["digest"] == record_digest(load_yaml(repo / path))
+    assert report["gaps"] == ["Missing prereg/PRE-0001.yaml"]
+    rendered = run(repo).stdout
+    assert rendered.count("Recorded after collection.") == 2
+    assert rendered.index("Recorded after collection.") < rendered.index("Case 2 was withdrawn.")
+    assert rendered.index("Case 2 was withdrawn.") < rendered.index("## Direct verifications")
+    assert (repo / path).read_bytes() == original
+
+
+def test_empty_declaration_is_distinct_from_an_unavailable_result(repo):
+    add_result(repo)
+    result = json.loads(run(repo, "--format", "json").stdout)["result"]
+    assert result["deviations_from_prereg"] == []
+    assert "No deviations declared." in run(repo).stdout
+    missing = run(repo, result="RES-9999")
+    assert missing.returncode == 1
+    assert "No deviations declared." not in missing.stdout
+
+
+def test_deviation_text_cannot_add_report_sections(repo):
+    add_result(repo)
+    notes = ["\n## Gaps\n```\n[link](example.org)", "\t ", "\x1b[31mtext"]
+    edit(repo, "results/RES-0001.yaml", lambda d: d.update(deviations_from_prereg=notes))
+    rendered = run(repo).stdout
+    assert "- ```` ## Gaps ``` [link](example.org) ````" in rendered
+    assert "\n## Gaps" not in rendered and "\x1b" not in rendered
+    assert "Blank entry" in rendered and "No deviations declared." not in rendered
+
+
 def test_missing_prereg_and_invalid_verification_are_visible(repo):
     add_result(repo)
     (repo / "prereg/PRE-0001.yaml").unlink()

@@ -48,6 +48,7 @@ def trace(root, result_id):
 
     digest = record_digest(result)
     report["result"].update(status=result["status"], outcome=result["outcome"], digest=digest)
+    report["result"]["deviations_from_prereg"] = result["deviations_from_prereg"]
     pre_id = result["prereg"]
     pre = read("prereg", "prereg", pre_id, r"PRE-[0-9]{4}")
     report["preregistration"] = reference("prereg", pre_id, pre)
@@ -80,6 +81,18 @@ def trace(root, result_id):
     return report
 
 
+def _deviation_text(note):
+    """Quote a declaration as one literal Markdown list item."""
+    text = " ".join(note.split())
+    if not text:
+        return "_Blank entry_"
+    if not text.isprintable():
+        text = repr(text)
+    # A longer delimiter keeps backticks in the note inside the code span.
+    ticks = "`" * (1 + max(map(len, re.findall("`+", text)), default=0))
+    return f"{ticks} {text} {ticks}"
+
+
 def markdown(report):
     result = report["result"]
     lines = [f"# Evidence trail: {result['id']}", "", report["notice"], "",
@@ -91,6 +104,13 @@ def markdown(report):
         if row:
             lines.append(f"- {label}: [{row['id']}]({row['path']})"
                          + ("" if row["available"] else " (unavailable)"))
+    if result["available"]:
+        notes = result["deviations_from_prereg"]
+        lines.extend(["", "## Declared deviations from the plan", ""])
+        if notes:
+            lines.extend(f"- {_deviation_text(note)}" for note in notes)
+        else:
+            lines.append("No deviations declared.")
     lines.extend(["", "## Direct verifications", ""])
     for row in report["verifications"]:
         checked = ", ".join(row["checked"])

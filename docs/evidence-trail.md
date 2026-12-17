@@ -15,6 +15,18 @@ list beside its outcome: confirming provenance does not confirm semantic
 correctness. The report does not inspect reviews of the preregistration or
 hypothesis, open referenced artifacts, or execute reproduction commands.
 
+## Declared deviations from the plan
+
+A link to a pre-registration does not establish when it was written. For
+example, a result might disclose that its plan was recorded after data
+collection. The trail shows the author's declarations even if the plan
+itself is missing. It makes no judgment about the timing.
+
+For an available result, JSON preserves `result.deviations_from_prereg` in
+order, including repeated entries. Markdown folds whitespace for display
+and flags blank entries. “No deviations declared” means the author supplied
+an empty list. An unreadable or missing result makes no such declaration.
+
 ## Reading a verification pin
 
 Markdown and JSON use the same four labels as the validator's comparison.
