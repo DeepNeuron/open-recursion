@@ -296,9 +296,26 @@ def test_same_digest_argument_can_be_repeated(tmp_path, capsys):
     assert capsys.readouterr().out.strip() == record_digest({"id": "RES-0001"})
 
 
+@pytest.mark.parametrize("key,quoted", [("on", "true"), ("1", "1"), ("null", "null")])
+def test_digest_must_not_coerce_yaml_keys_to_strings(tmp_path, capsys, key, quoted):
+    path = tmp_path / "record.yaml"
+    path.write_text(f'items: [{{"{quoted}": entry}}]\n', encoding="utf-8")
+    assert main(["--digest", str(path)]) == 0
+    pin = capsys.readouterr().out.strip()
+    assert pin == record_digest({"items": [{quoted: "entry"}]})
+
+    # JSON would silently give this different mapping the same pin.
+    path.write_text(f"items: [{{{key}: entry}}]\n", encoding="utf-8")
+    assert main(["--digest", str(path)]) == 1
+    output = capsys.readouterr()
+    assert not output.out and "string" in output.err
+
+
 @pytest.mark.parametrize("text", [
     "", "RES-0001", "- id: RES-0001",  # Not a record mapping.
     "date: !!timestamp 2026-01-01", "payload: !!binary YQ==", "items: !!set {x, y}",
+    "estimate: .nan", "estimate: .inf", "estimate: -.inf",
+    "items: !!pairs [{key: value}]",  # Tuples would turn into ordinary arrays.
     "items: &items [*items]",  # A YAML cycle has no JSON representation.
     "id: RES-0001\n1: value",  # Mixed key types cannot be sorted together.
 ])

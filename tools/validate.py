@@ -71,17 +71,23 @@ VERIFIER_KIND = {
 DIGEST_EXCLUDED = ("status",)
 
 
-def record_digest(data: dict) -> str:
+def record_digest(data: dict, *, check_input: bool = False) -> str:
     """SHA-256 of a record's content, ignoring its top-level status.
 
     A verification may pin the version of the record it checked by quoting
     this digest as target_sha256. The digest is taken over the parsed record,
     so reformatting the YAML does not change it. The top-level status is left
     out so that updating a result's status after verification does not
-    unpin the verification that justified the update.
+    unpin the verification that justified the update. Set check_input for
+    raw YAML that has not passed the record schema checks.
     """
     body = {key: value for key, value in data.items() if key not in DIGEST_EXCLUDED}
-    text = json.dumps(body, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+    text = json.dumps(body, sort_keys=True, separators=(",", ":"), ensure_ascii=False,
+                      allow_nan=not check_input)
+    # --digest reads unvalidated YAML. JSON can silently stringify mapping
+    # keys and turn tagged pairs into arrays, giving distinct inputs one pin.
+    if check_input and json.loads(text) != body:
+        raise ValueError("use string keys and values representable in JSON without conversion")
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
@@ -582,7 +588,7 @@ def run_cli(argv) -> int:
                 print(f"Cannot digest {args.digest}: record must be a mapping", file=sys.stderr)
                 return 1
             try:
-                digest = record_digest(data)
+                digest = record_digest(data, check_input=True)
             except (TypeError, ValueError) as exc:
                 # YAML can represent values and cycles that JSON cannot encode.
                 print(f"Cannot digest {args.digest}: {exc}", file=sys.stderr)
