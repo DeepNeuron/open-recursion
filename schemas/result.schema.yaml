@@ -10,14 +10,14 @@ properties:
   id: {type: string, pattern: "^RES-[0-9]{4}$"}
   prereg: {type: string, pattern: "^PRE-[0-9]{4}$"}
   outcome: {enum: [supports, refutes, "null", inconclusive, failed-execution]}
-  summary: {$ref: "#/$defs/text"}
+  summary: {type: string, pattern: '\S'}
   reproduction:
     type: object
     additionalProperties: false
     required: [command, environment, artifacts]
     properties:
-      command: {$ref: "#/$defs/text"}
-      environment: {$ref: "#/$defs/text"}
+      command: {type: string, pattern: '\S'}
+      environment: {type: string, pattern: '\S'}
       artifacts:
         type: array
         items:

@@ -278,6 +278,32 @@ def test_negative_result_needs_the_same_fields(repo):
     assert "SCHEMA" in codes(repo)
 
 
+@pytest.mark.parametrize("outcome", ["supports", "refutes", "null", "inconclusive", "failed-execution"])
+def test_result_summary_and_reproduction_need_text(repo, outcome):
+    add_result(repo, outcome=outcome)
+    rel = "results/RES-0001.yaml"
+    record = load_yaml(repo / rel)
+    record["summary"] = " "
+    record["reproduction"].update(command="\t\n", environment="\u00a0")
+    write(repo, rel, record)
+    findings = validate(repo)
+    assert {f.message.split(":", 1)[0] for f in findings if f.code == "SCHEMA" and f.path == rel} == {
+        "summary", "reproduction/command", "reproduction/environment",
+    }
+
+
+def test_failed_execution_can_describe_an_attempt_without_artifacts(repo):
+    add_result(repo, outcome="failed-execution")
+    rel = "results/RES-0001.yaml"
+    record = load_yaml(repo / rel)
+    record["summary"] = "\nStopped before writing output.\n"
+    record["reproduction"] = {
+        "command": "  python run.py\n", "environment": "Linux\nPython 3.12\n", "artifacts": [],
+    }
+    write(repo, rel, record)
+    assert validate(repo) == []
+
+
 def test_result_reports_conflicting_digests_for_one_artifact_path(repo):
     add_result(repo)
     rel = "results/RES-0001.yaml"

@@ -2,6 +2,12 @@
 
 One `RES-NNNN.yaml` per result. Negative, null, inconclusive and failed results are recorded here with the same schema as positive ones. Schema: `schemas/result.schema.yaml`. Append-only; a wrong result is marked `retracted`, never removed.
 
+Give a summary, the command used and the environment for every outcome.
+Each needs at least one non-whitespace character. If an attempt failed
+before producing files, describe where it stopped, record the command
+and environment you tried, and use `artifacts: []`. Validation checks
+that these fields contain text. It cannot establish that a command ran.
+
 ## Checking which planned observations have an entry
 
 For a study that chooses to publish its planned observations, a reader can
