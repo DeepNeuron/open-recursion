@@ -98,6 +98,12 @@ from different providers is weaker evidence than it looks. The independence
 class `cross-provider-model` exists to mark this, but the size of the
 correlation is not measured. Measuring it is a candidate calibration task.
 
+The provider comparison uses registered institution IDs. It cannot establish
+how two models were trained or what the verifier saw. A declaration of no
+known shared ancestry depends on the sources available to its author.
+Missing or private information can leave that question open. No disclosure
+of private lineage is required for participation.
+
 ## Humans are not independent by default
 
 A human reviewer may share the founder's interests, defer to the founder, or
