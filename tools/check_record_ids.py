@@ -1,22 +1,28 @@
 """Report potential record ID collisions across local Git refs."""
 import argparse
 from collections import defaultdict
+import os
 from pathlib import PurePosixPath
 import subprocess
 
 from validate import RECORD_DIRS
 
 
-def git(*args):
-    result = subprocess.run(["git", *args], capture_output=True)
+def git(*args, resolving=None):
+    result = subprocess.run(["git", *args], capture_output=True, env={**os.environ, "LC_ALL": "C"})
     if result.returncode:
         detail = result.stderr.decode(errors="replace").strip()
         raise ValueError(f"git {' '.join(args)}: {detail or 'comparison failed'}")
+    # rev-parse can exit 0 and choose one of several refs. Keep unrelated
+    # stderr (for example GIT_TRACE) separate from this C-locale warning.
+    if resolving is not None and b"warning: refname " in result.stderr:
+        raise ValueError(f"ambiguous ref {resolving!r}, use a full ref name or commit ID")
     return result.stdout.decode(errors="surrogateescape")
 
 
 def resolve(ref):
-    return git("rev-parse", "--verify", "--end-of-options", f"{ref}^{{commit}}").strip()
+    return git("-c", "core.warnAmbiguousRefs=true", "rev-parse", "--verify",
+               "--end-of-options", f"{ref}^{{commit}}", resolving=ref).strip()
 
 
 def records(commit):
@@ -56,11 +62,13 @@ def collisions(base, refs):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--base", default="origin/main", help="target ref (default: origin/main)")
+    parser.add_argument("--base", action="append", help="target ref (default: origin/main)")
     parser.add_argument("refs", nargs="+", help="proposal branches, fetched PR refs or commit IDs")
     args = parser.parse_args()
+    if args.base and len(set(args.base)) > 1:
+        parser.error("conflicting --base values")
     try:
-        conflicts = collisions(args.base, args.refs)
+        conflicts = collisions(args.base[0] if args.base else "origin/main", args.refs)
     except (OSError, ValueError) as exc:
         parser.exit(2, f"{parser.prog}: could not compare proposals: {exc}\n")
 

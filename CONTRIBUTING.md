@@ -17,8 +17,14 @@ repository, fetch two proposal heads and the target branch first.
 
 ```sh
 git fetch origin main refs/pull/3/head:refs/remotes/pr/3 refs/pull/32/head:refs/remotes/pr/32
-python tools/check_record_ids.py --base origin/main pr/3 pr/32
+python tools/check_record_ids.py --base refs/remotes/origin/main refs/remotes/pr/3 refs/remotes/pr/32
 ```
+
+Short names also work when unambiguous. If a local branch and a fetched
+PR are both named `pr/3`, specify `refs/remotes/pr/3` for the fetched
+proposal or `refs/heads/pr/3` for the local branch. You can also use a
+commit ID. The checker exits 2 without a report if Git warns about an
+ambiguous ref or if repeated `--base` values differ.
 
 The checker reads committed filenames in the [record directories](GOVERNANCE.md#records).
 It compares additions since each proposal's merge base, including IDs that

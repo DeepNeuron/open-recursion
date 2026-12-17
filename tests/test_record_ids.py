@@ -75,3 +75,41 @@ def test_unknown_ref_is_an_incomplete_scan(history):
     assert result.returncode == 2
     assert "unfetched" in result.stderr
     assert not result.stdout
+
+
+def test_local_branch_does_not_hide_fetched_proposal(history):
+    path = history / "decisions/ADR-0002.yaml"
+    git(history, "branch", "pr/3")
+    git(history, "checkout", "-qb", "one")
+    commit(history, path, "First proposal")
+    git(history, "update-ref", "refs/remotes/pr/3", "HEAD")
+    git(history, "checkout", "-qb", "two", "main")
+    commit(history, path, "Second proposal")
+    git(history, "config", "core.warnAmbiguousRefs", "false")
+
+    ambiguous = check(history, "pr/3", "two")
+    assert ambiguous.returncode == 2
+    assert not ambiguous.stdout
+    assert "pr/3" in ambiguous.stderr and "full ref" in ambiguous.stderr
+
+    fetched = check(history, "refs/remotes/pr/3", "two")
+    assert fetched.returncode == 0, fetched.stderr
+    assert "ADR-0002" in fetched.stdout
+    assert "collisions: 0" in check(history, "refs/heads/pr/3", "two").stdout
+
+
+def test_tag_cannot_silently_replace_target_branch(history):
+    git(history, "tag", "main")
+    result = check(history, "HEAD")
+    assert result.returncode == 2
+    assert "main" in result.stderr and "full ref" in result.stderr
+    assert not result.stdout
+
+
+def test_conflicting_base_options_are_incomplete_comparisons(history):
+    git(history, "branch", "other")
+    result = check(history, "--base=other", "HEAD")
+    assert result.returncode == 2
+    assert "conflicting --base" in result.stderr
+    assert not result.stdout
+    assert check(history, "--base=main", "HEAD").returncode == 0
