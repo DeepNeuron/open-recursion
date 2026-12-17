@@ -42,6 +42,12 @@ unchecked. Both formats show the declared verifier ID and keep optional
 `findings` and `not_checked` notes with that verification. The same ID
 can appear more than once. The report does not authenticate it.
 
+Two verifiers can both declare `cross-provider-model`. One might report
+a shared teacher while the other knows little about model lineage. Read
+the justification beside each class. JSON keeps the class in
+`declared_independence` and the verifier's explanation in
+`independence_justification`. Both are declarations.
+
 JSON preserves each supplied note as written. Markdown quotes it on one
 line and marks a blank entry. An omitted note stays absent. Silence about
 a check leaves its scope unknown.

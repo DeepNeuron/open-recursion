@@ -75,6 +75,7 @@ def trace(root, result_id):
             "verifier": verification["verifier"],
             "method": verification["method"],
             "declared_independence": verification["independence"]["class"],
+            "independence_justification": verification["independence"]["justification"],
             "outcome": verification["outcome"],
             "checked": verification["checked"],
             **{key: verification[key] for key in ("findings", "not_checked") if key in verification},
@@ -127,7 +128,8 @@ def markdown(report):
         lines.append(f"- [{row['id']}]({row['path']}) — {row['method']}, {row['outcome']}; "
                      f"checked: {checked}; verifier: {_declaration_text(row['verifier'])}; "
                      f"declared independence: {row['declared_independence']}; pin: {row['pin_status']}")
-        for key, label in (("findings", "Findings"), ("not_checked", "Not checked")):
+        for key, label in (("independence_justification", "Independence justification"),
+                           ("findings", "Findings"), ("not_checked", "Not checked")):
             if key in row:
                 lines.append(f"  - **{label}** — {_declaration_text(row[key])}")
     if not report["verifications"]:

@@ -180,6 +180,23 @@ def check_unavailable_target(tmp_path, gap):
     assert "No readable direct verifications" not in rendered.stdout
 
 
+def test_same_class_can_have_different_independence_justifications(tmp_path):
+    add_result(tmp_path)
+    reasons = ["Different providers.\nShared `teacher`.", "Different providers. Lineage unknown."]
+    for number, reason in enumerate(reasons, 1):
+        vid = f"VER-{number:04}"
+        entry = verification(vid, "other-model", "cross-provider-model")
+        entry["independence"]["justification"] = reason
+        write(tmp_path, f"verifications/{vid}.yaml", entry)
+
+    rows = json.loads(run(tmp_path, "--format", "json").stdout)["verifications"]
+    assert [r["independence_justification"] for r in rows] == reasons
+    assert all(r["declared_independence"] == "cross-provider-model" for r in rows)
+    first, second = run(tmp_path).stdout.split("- [VER-0002]")
+    assert "**Independence justification** — `` Different providers. Shared `teacher`. ``" in first
+    assert "Lineage unknown." in second and "teacher" not in second
+
+
 def test_verification_notes_stay_with_their_own_outcome(tmp_path):
     add_result(tmp_path)
     first = verification("VER-0001", "reviewer", "human-affiliated")
