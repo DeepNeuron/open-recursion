@@ -193,14 +193,27 @@ def validate(root, base: str | None = None) -> list[Finding]:
         return False
 
     # --- SCHEMA -----------------------------------------------------------
+    # Opening verifications/ can also open Verifications/ on some systems.
+    # Match Git's spelling and flag a second tree even if both names exist.
+    try:
+        root_names = {path.name for path in root.iterdir()}
+    except OSError as exc:
+        add("SCHEMA", ".", f"cannot list directory: {exc.strerror or type(exc).__name__}")
+        root_names = None  # Still check the individual directories we can reach.
+    else:
+        for name in sorted(root_names):
+            expected = name.casefold()
+            if name != expected and expected in RECORD_DIRS:
+                add("SCHEMA", name, f"expected record directory {expected!r}, skipping {name!r}")
+
     for directory, kind in RECORD_DIRS.items():
+        if root_names is not None and directory not in root_names:
+            continue  # A partial checkout may omit a record directory.
         folder = root / directory
         try:
             paths = sorted(folder.iterdir())
         except OSError as exc:
-            # A partial checkout may omit a directory. A broken link or
-            # an unreadable directory must not look like an empty one.
-            if isinstance(exc, FileNotFoundError) and not folder.is_symlink():
+            if root_names is None and isinstance(exc, FileNotFoundError) and not folder.is_symlink():
                 continue
             add("SCHEMA", directory, f"cannot list directory: {exc.strerror or type(exc).__name__}")
             continue

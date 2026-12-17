@@ -8,6 +8,15 @@ Submit changes through pull requests. Seek independent human review for conseque
 
 The project is in its foundational phase. This guide does not authorize consequential experiments, autonomous self-modification, or training infrastructure. Follow applicable governance and safety boundaries; raise ambiguities before acting.
 
+## Use the recorded directory names
+
+Match the [record directories](GOVERNANCE.md#records) exactly. For example,
+Git treats `Verifications/VER-0001.yaml` and `verifications/VER-0001.yaml`
+as different paths even when your filesystem opens either spelling.
+The validator lists the checkout root and reports a `SCHEMA` finding for
+case variants of record directory names. It reads only the expected spelling.
+A partial checkout can omit a directory entirely.
+
 ## Check proposed record IDs
 
 Concurrent proposals can each add a different record with the same ID.

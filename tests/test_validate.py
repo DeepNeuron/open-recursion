@@ -242,11 +242,52 @@ def test_record_directory_may_be_absent_but_not_invalid(repo, tmp_path, kind):
     assert "cannot list" in finding.message
 
 
-def test_record_directory_read_error_does_not_hide_other_findings(repo, monkeypatch, capsys):
+def test_wrong_case_directory_cannot_supply_confirmation(repo, monkeypatch):
+    add_cast(repo)
+    add_result(repo, status="independently-confirmed")
+    write(repo, "verifications/VER-0001.yaml",
+          verification("VER-0001", "outsider", "human-external", "reproduction"))
+    assert validate(repo) == []
+
+    # Simulate a checkout where opening verifications/ still succeeds.
+    # A case-sensitive reader of the same tree cannot see this evidence.
+    original = Path.iterdir
+
+    def listing(path):
+        for entry in original(path):
+            if path == repo and entry.name == "verifications":
+                yield repo / "Verifications"
+            else:
+                yield entry
+
+    monkeypatch.setattr(Path, "iterdir", listing)
+    findings = validate(repo)
+    assert any(f.code == "SCHEMA" and f.path == "Verifications" for f in findings)
+    assert any(f.code == "CONF" and f.path == "results/RES-0001.yaml" for f in findings)
+
+
+def test_misplaced_sibling_does_not_hide_canonical_records(repo, monkeypatch):
+    # A case-sensitive checkout can contain both spellings.
+    original = Path.iterdir
+
+    def listing(path):
+        yield from original(path)
+        if path == repo:
+            yield repo / "Questions"
+
+    monkeypatch.setattr(Path, "iterdir", listing)
+    edit(repo, "questions/GQ-0001.yaml", lambda d: d.update(raised_by="absent-user"))
+    assert {(f.code, f.path) for f in validate(repo)} == {
+        ("SCHEMA", "Questions"), ("REF", "questions/GQ-0001.yaml"),
+    }
+
+
+@pytest.mark.parametrize("folder", [".", "verifications"])
+def test_record_directory_read_error_does_not_hide_other_findings(repo, monkeypatch, capsys, folder):
     original = Path.iterdir
 
     def denied(path):
-        if path == repo / "verifications":
+        if path == repo / folder:
             raise PermissionError(13, "Permission denied", str(path))
         return original(path)
 
@@ -255,7 +296,7 @@ def test_record_directory_read_error_does_not_hide_other_findings(repo, monkeypa
     assert main(["--root", str(repo)]) == 1
     output = capsys.readouterr()
     assert output.err == ""
-    assert "[SCHEMA] verifications: cannot list" in output.out
+    assert f"[SCHEMA] {folder}: cannot list" in output.out
     assert "Permission denied" in output.out
     assert "[REF] questions/GQ-0001.yaml:" in output.out
 
