@@ -115,6 +115,18 @@ verifier's independence class with a written justification.
 | `external-institution` | separate organisation |
 | `unknown` | not established |
 
+For a verification between models, the provider class compares the verifier
+with the target's author. Use `unknown` if the relationship cannot be
+established. Both provider IDs must resolve to registered institutions for
+the comparison. A missing or unresolved model provider still raises `REF`.
+
+Two [optional declarations](verifications/README.md#describing-a-verification)
+record model lineage and how a reproduction was conducted. Neither affects
+the provider comparison or the evidence thresholds. Under Article 2, even
+several models from distinct providers with no known shared ancestry supply
+correlated evidence. Their reproductions alone cannot support
+`independently-confirmed`.
+
 For standing, compare the evaluator with the participant being measured, even
 when someone else drafted that participant's record. Only a model evaluator
 can use a model provider class. Use `unknown` when independence is uncertain.
