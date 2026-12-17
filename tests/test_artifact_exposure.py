@@ -8,7 +8,7 @@ import pytest
 
 from test_validate import REPO, SHA, add_result, load_yaml, repo, write
 from artifact_exposure import artifact_exposure
-from validate import main as validate_main
+from validate import main as validate_main, validate
 
 
 RESULT = "results/RES-0001.yaml"
@@ -73,23 +73,31 @@ def test_pairs_stay_within_each_result_and_exact_path(snapshot):
     }
 
 
-@pytest.mark.parametrize("digests, matching, conflicting", [
-    ("aaa", 3, 0), ("aab", 1, 2), ("baa", 1, 2), ("abc", 0, 3),
+@pytest.mark.parametrize("digests, matching, conflicting, findings", [
+    ("aaa", 3, 0, 0), ("aab", 1, 2, 1), ("baa", 1, 2, 2), ("abc", 0, 3, 2),
 ])
-def test_digest_pairs_do_not_depend_on_the_first_entry(snapshot, digests, matching, conflicting):
-    add_result(snapshot)
-    result = load_yaml(snapshot / RESULT)
+def test_digest_pairs_and_validator_findings(repo, digests, matching, conflicting, findings):
+    add_result(repo)
+    baseline = artifact_exposure(repo)
+    result = load_yaml(repo / RESULT)
     result["reproduction"]["artifacts"] = [
         {"path": "out.csv", "sha256": digit * 64} for digit in digests
     ]
-    write(snapshot, RESULT, result)
-    run = run_inventory(snapshot)
+    write(repo, RESULT, result)
+    run = run_inventory(repo)
     assert run.returncode == 0, run.stderr
     report = json.loads(run.stdout)
-    assert report["same_path_pairs"] == 3
-    assert report["matching_digest_pairs"] == matching
-    assert report["conflicting_digest_pairs"] == conflicting
-    assert report["results_with_digest_conflicts"] == int(conflicting > 0)
+    expected = {
+        "same_path_pairs": 3,
+        "matching_digest_pairs": matching,
+        "conflicting_digest_pairs": conflicting,
+        "results_with_digest_conflicts": int(conflicting > 0),
+    }
+    for key, count in expected.items():
+        assert report[key] - baseline[key] == count, key
+
+    # Only the validator compares later entries against the first digest.
+    assert [(f.code, f.path) for f in validate(repo)] == [("ARTIFACT", RESULT)] * findings
 
 
 def test_conflicts_count_each_eligible_result_once(snapshot):
