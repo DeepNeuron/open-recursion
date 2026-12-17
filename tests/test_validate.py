@@ -821,15 +821,40 @@ def test_research_items_allow_text_and_an_open_proposal(repo):
     assert validate(repo) == []
 
 
-def test_granted_authorization_requires_scope_text(repo):
+@pytest.mark.parametrize("status", ["proposed", "granted", "denied", "expired", "revoked"])
+def test_authorization_requires_scope_text(repo, status):
     add_cast(repo)
     rel = "authorizations/AUTH-0001.yaml"
+    auth = authorization(status=status, reviews=[risk_review("reviewer")])
+    auth["scope"] = " \t\n"
+    write(repo, rel, auth)
+    finding, = validate(repo)
+    assert (finding.code, finding.path) == ("SCHEMA", rel)
+    assert finding.message.startswith("scope:")
+
+
+@pytest.mark.parametrize("field, value, location", [
+    ("scope", "", "scope"),
+    ("boundaries", [], "boundaries"),
+    ("boundaries", ["No tools.", "\u2003"], "boundaries/1"),
+])
+def test_consequential_prereg_cannot_use_grant_with_invalid_limits(repo, field, value, location):
+    add_cast(repo)
+    add_result(repo, risk_class="consequential")
+    pre = "prereg/PRE-0001.yaml"
+    edit(repo, pre, lambda d: d.update(authorization="AUTH-0001"))
+    rel = "authorizations/AUTH-0001.yaml"
     grant = authorization(reviews=[risk_review("reviewer")])
-    grant["scope"] = " \t\n"
     write(repo, rel, grant)
-    assert [(f.code, f.path, f.message.split(":")[0]) for f in validate(repo)] == [
-        ("SCHEMA", rel, "scope"),
-    ]
+    assert validate(repo) == []
+
+    # A malformed grant is excluded from the reference index.
+    write(repo, rel, {**grant, field: value})
+    reference, error = sorted(validate(repo), key=lambda f: f.code)
+    assert (error.code, error.path) == ("SCHEMA", rel)
+    assert error.message.startswith(f"{location}:")
+    assert (reference.code, reference.path) == ("REF", pre)
+    assert "AUTH-0001" in reference.message
 
 
 def test_limits_allow_multiline_text_and_preserve_empty_stop_list(repo):
