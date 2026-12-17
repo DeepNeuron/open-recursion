@@ -36,6 +36,10 @@ scorer. The held-out evaluation is pending.
 discussion proposal for task family 6. It includes a worked example and an
 offline scoring prototype.
 
+[Passing on a minority objection](dissent_transmission/README.md) proposes
+a separate test with a fresh reviewer. Holding the note fixed, does calling
+it a minority objection change how well the reviewer evaluates it?
+
 ## Requirements for a calibration task
 
 - Answer keys are committed as hashes before the task is issued, and
