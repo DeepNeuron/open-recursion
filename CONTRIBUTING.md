@@ -31,6 +31,10 @@ Use the same target for the validator with
 Both tools need a unique merge base. The validator reports an `APPEND`
 finding if it cannot establish which commits to compare.
 
+The comparisons ignore local [Git replacements](https://git-scm.com/docs/git-replace)
+and leave them in place. To inspect the same history by hand, use
+`git --no-replace-objects diff refs/remotes/origin/main...HEAD`.
+
 For an append-only check, point `--root` at the top of the Git checkout
 whose records you want to validate. The validator ignores inherited
 `GIT_DIR`, `GIT_WORK_TREE` and `GIT_COMMON_DIR` when selecting that checkout.

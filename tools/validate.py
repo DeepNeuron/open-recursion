@@ -175,7 +175,9 @@ def git_output(*args, root=None, resolving=None):
         # cwd alone does not make Git use the checkout whose records we read.
         for key in ("GIT_DIR", "GIT_WORK_TREE", "GIT_COMMON_DIR"):
             env.pop(key, None)
-    result = subprocess.run(["git", *args], cwd=root, capture_output=True, env=env)
+    # A local replacement can change a commit's tree or parents even when
+    # the caller supplies the full commit ID.
+    result = subprocess.run(["git", "--no-replace-objects", *args], cwd=root, capture_output=True, env=env)
     if result.returncode:
         detail = result.stderr.decode(errors="replace").strip()
         raise ValueError(f"git {' '.join(args)}: {detail or 'comparison failed'}")

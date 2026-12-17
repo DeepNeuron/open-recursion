@@ -98,6 +98,18 @@ def test_local_branch_does_not_hide_fetched_proposal(history):
     assert "collisions: 0" in check(history, "refs/heads/pr/3", "two").stdout
 
 
+def test_local_replacement_cannot_hide_a_record_id_collision(history):
+    for branch in ("one", "two"):
+        git(history, "checkout", "-qb", branch, "main")
+        commit(history, history / "decisions/ADR-0002.yaml", branch)
+    git(history, "replace", "one", "two")
+
+    result = check(history, "one", "two")
+    assert result.returncode == 0, result.stderr
+    assert "collisions: 1" in result.stdout
+    assert result.stdout.count("decisions/ADR-0002.yaml") == 2
+
+
 def test_tag_cannot_silently_replace_target_branch(history):
     git(history, "tag", "main")
     result = check(history, "HEAD")

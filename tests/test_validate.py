@@ -950,6 +950,21 @@ def test_ambiguous_base_cannot_hide_a_committed_deletion(repo):
     assert [(f.code, f.path) for f in findings] == [("APPEND", "results/RES-0001.yaml")]
 
 
+def test_append_uses_original_commit_even_with_local_replacement(repo):
+    git(repo, "init", "-q", "-b", "main")
+    git(repo, "commit", "--allow-empty", "-qm", "Before result")
+    add_result(repo)
+    git(repo, "add", "prereg", "results")
+    git(repo, "commit", "-qm", "Add result")
+    git(repo, "checkout", "-qb", "proposal")
+    git(repo, "rm", "results/RES-0001.yaml")
+    git(repo, "commit", "-qm", "Remove result")
+    git(repo, "replace", "main", "main^")
+
+    findings = validate(repo, base="main")
+    assert [(f.code, f.path) for f in findings] == [("APPEND", "results/RES-0001.yaml")]
+
+
 def test_append_does_not_choose_between_two_merge_bases(repo):
     git(repo, "init", "-q", "-b", "main")
     git(repo, "commit", "-qm", "Start", "--allow-empty")
