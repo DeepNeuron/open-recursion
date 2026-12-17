@@ -187,6 +187,12 @@ who is neither the requester nor the authorizer.
 `tools/validate.py` enforces the following. Each rule has a test in `tests/`
 that plants a violation and checks that it is caught.
 
+Fields using the shared `text` definition must contain at least one
+non-whitespace character. This includes a hypothesis statement, the design
+and analysis plan in a pre-registration, and each risk review summary.
+The check preserves line breaks and surrounding spaces. Artifact paths
+remain literal, nonempty strings.
+
 | Code | Rule |
 | --- | --- |
 | `SCHEMA` | record matches its schema; file name matches id |
