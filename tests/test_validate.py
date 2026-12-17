@@ -361,6 +361,21 @@ def test_governed_document_must_declare_class(repo):
     assert "CLASS" in codes(repo)
 
 
+@pytest.mark.parametrize("value", ["[constitutional-principle]", "{name: constitutional-principle}"])
+def test_collection_class_does_not_hide_later_findings(repo, value, capsys):
+    path = repo / "CONSTITUTION.md"
+    text = path.read_text(encoding="utf-8")
+    path.write_text(text.replace("class: constitutional-principle", f"class: {value}"), encoding="utf-8")
+    edit(repo, "participants/claude.yaml", lambda d: d.update(provider="unlisted"))
+
+    assert main(["--root", str(repo)]) == 1
+    output = capsys.readouterr()
+    assert output.err == ""
+    assert "[CLASS] CONSTITUTION.md:" in output.out
+    assert "[REF] participants/claude.yaml:" in output.out
+    assert output.out.endswith("2 violation(s).\n")
+
+
 def test_constitution_cannot_be_reclassed(repo):
     path = repo / "CONSTITUTION.md"
     path.write_text(path.read_text().replace("class: constitutional-principle", "class: scientific-hypothesis"))

@@ -303,7 +303,7 @@ def validate(root, base: str | None = None) -> list[Finding]:
             add("CLASS", name, read_error(exc))
             continue
         declared = (fm or {}).get("class")
-        if declared not in DOC_CLASSES:
+        if not isinstance(declared, str) or declared not in DOC_CLASSES:
             add("CLASS", name, "front matter must declare a statement class")
         elif declared != expected:
             add("CLASS", name, f"declares class {declared!r}, expected {expected!r}")
