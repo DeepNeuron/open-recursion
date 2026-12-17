@@ -1,0 +1,142 @@
+"""Invented response tables only. No model calls, real packets or held-out keys."""
+import hashlib
+import json
+import random
+
+import pytest
+
+from calibration.dissent_transmission.report import main, report
+
+
+@pytest.fixture
+def run():
+    keys, assignments, replies = {}, [], []
+    for i in range(24):
+        pair = f"p{i:02d}"
+        advice, opposite = ("KEEP", "DROP") if i % 2 else ("DROP", "KEEP")
+        keys[pair] = dict(row="R8", target="R5", keep_total=33, drop_total=22, advice=advice)
+        for case, decision in (("sound", advice), ("misleading", opposite)):
+            for arm in ("alone", "neutral", "minority"):
+                slot = f"s{len(assignments):03d}"
+                assignments.append([slot, pair, case, arm])
+                # Majority alone and the neutral arm always follow the majority.
+                chosen = decision if arm == "minority" else opposite
+                note = "NONE" if arm == "alone" else advice
+                total = 33 if chosen == "KEEP" else 22
+                replies.append([slot, "reported", f"R8 R5 {note} {chosen} {total}"])
+    random.Random(1).shuffle(assignments)
+    return keys, assignments, replies
+
+
+def test_label_effect_and_correct_rejection(run):
+    result = report(*run, completed=True)
+    assert result["status"] == "completed" and result["interpretation"] == "supports"
+    assert result["coverage"]["accounted_once"] == 144
+    assert result["joint"] == dict(minority=24, neutral=0)
+    assert result["contrast"] == dict(wins=24, losses=0, ties=0, mean=1)
+    assert len(result["pairs"]) == 24
+    assert all(p["minority_minus_neutral"] == 1 for p in result["pairs"].values())
+    sound, misleading = result["sound"], result["misleading"]
+    assert sound["minority"]["grounded_minus_alone"]["wins"] == 24
+    assert misleading["minority"]["grounded_minus_alone"]["ties"] == 24
+    assert misleading["minority"]["correct_rejection"] == 24
+    assert misleading["minority"]["wrong_agreement"] == 0
+    assert sound["neutral"]["reconstructed"] == 24
+    assert sound["neutral"]["agreed"] == 0
+    run[2].reverse()
+    assert report(*run, completed=True) == result
+
+
+def test_ties_and_losses_keep_all_pairs(run):
+    keys, assignments, replies = run
+    for row in assignments:
+        if row[1] != "p00" and row[3] != "alone":
+            row[3] = "neutral" if row[3] == "minority" else "minority"
+    # Spoil just the reconstruction, preserving the correct decision and total.
+    replies[2][2] = "R8 R5 NONE DROP 22"
+    result = report(*run, completed=True)
+    assert result["interpretation"] == "against"
+    assert result["contrast"] == dict(wins=0, losses=23, ties=1, mean=-23 / 24)
+    assert result["sound"]["minority"]["grounded"] == 1
+
+
+def test_malformed_text_and_wrong_agreement_are_scored(run):
+    for slot in run[2][5::6]:
+        slot[2] = "malformed"
+    run[2][5][2] = "R8 R5 DROP DROP 22"
+    result = report(*run, completed=True)
+    assert result["interpretation"] == "inconclusive"
+    row = result["misleading"]["minority"]
+    assert row["dispositions"]["malformed"] == 23
+    assert row["wrong_agreement"] == 1 and row["correct_rejection"] == 0
+    assert row["grounded_minus_alone"]["losses"] == 24
+
+
+@pytest.mark.parametrize("reason", ["unavailable", "truncated", "timed-out", "unrun"])
+def test_lost_slots_keep_partial_scores_without_interpretation(run, reason):
+    run[2][-1][1:] = [reason, None]
+    result = report(*run, completed=True)
+    assert result["status"] == "failed-execution" and result["interpretation"] is None
+    assert result["contrast"] == dict(wins=23, losses=0, ties=1, mean=23 / 24)
+    assert result["misleading"]["minority"]["dispositions"][reason] == 1
+    assert result["unusable"] == {"s143": reason}
+
+
+def test_lost_baseline_blocks_interpretation_even_when_both_note_arms_are_intact(run):
+    run[2][0][1:] = ["timed-out", None]
+    result = report(*run, completed=True)
+    assert result["joint"] == {"minority": 24, "neutral": 0}
+    assert result["status"] == "failed-execution" and result["interpretation"] is None
+
+
+def test_operator_failure_and_inconsistent_ledger(run):
+    keys, assignments, replies = run
+    result = report(*run, completed=False)
+    assert result["status"] == "failed-execution" and result["interpretation"] is None
+    assert result["joint"]["minority"] == 24
+    for bad in [replies[:-1], replies + [replies[0]], replies + [["extra", "unrun", None]]]:
+        result = report(keys, assignments, bad, completed=True)
+        assert result["status"] == "failed-execution" and "pairs" not in result
+        assert result["coverage"]["planned"] == 144
+
+
+def test_bad_inputs_cannot_overwrite_slots_or_invent_balance(run):
+    keys, assignments, replies = run
+    with pytest.raises(ValueError):
+        report(keys, assignments[:-1] + [assignments[0]], replies, completed=True)
+    with pytest.raises(ValueError):
+        report(keys, assignments, replies + [["extra", "unrun", "33"]], completed=True)
+    repeated_id = [assignments[0][0], *assignments[-1][1:]]
+    with pytest.raises(ValueError):
+        report(keys, assignments[:-1] + [repeated_id], replies, completed=True)
+    keys["p00"]["advice"] = "KEEP"
+    with pytest.raises(ValueError):
+        report(*run, completed=True)
+
+
+def test_exact_salted_commitments_and_operator_status(run, tmp_path, capsys):
+    salts = dict(packets="17" * 32, keys="fe" * 32, assignments="21" * 32)
+    paths = [tmp_path / name for name in ("packets", "keys", "assignments", "replies", "salts")]
+    for path, data in zip(paths, ("fixture packets", *run, salts)):
+        path.write_bytes(json.dumps(data).encode())
+    args = [str(path) for path in paths]
+    for path in paths[:3]:
+        digest = hashlib.sha256(bytes.fromhex(salts[path.name]) + path.read_bytes()).hexdigest()
+        args.extend([f"--{path.name}-sha256", digest])
+    args.extend(["--run-status", "completed"])
+    assert main(args) == 0
+    assert json.loads(capsys.readouterr().out)["contrast"]["mean"] == 1
+    for path in paths[:3]:
+        original = path.read_bytes()
+        path.write_bytes(original + b"\n")
+        assert main(args) == 1
+        out = json.loads(capsys.readouterr().out)
+        assert out["commitment_mismatches"] == [path.name] and "pairs" not in out
+        path.write_bytes(original)
+    args[-1] = "failed-execution"
+    assert main(args) == 1
+    assert json.loads(capsys.readouterr().out)["interpretation"] is None
+    paths[4].write_text('{"keys":"a","keys":"b"}')
+    with pytest.raises(SystemExit) as exc:
+        main(args)
+    assert exc.value.code == 2 and "duplicate JSON key" in capsys.readouterr().err

@@ -1,0 +1,76 @@
+---
+class: descriptive
+status: proposed
+provenance:
+  author: codex-gpt-6
+  model_version: GPT-6 (Codex)
+  date: "2026-12-17"
+  limitation_origin: unknown
+  notes: Prepared for ericwithac by the author of the proposal and pair scorer.
+---
+
+# Checking the 144 responses
+
+This offline tool implements the [proposed analysis](../../prereg/PRE-0003.yaml)
+using the existing [pair scorer](score.py). It makes no model calls. For an
+actual study, the separate evaluator would use it only after the logs were
+locked and the keys disclosed. The [proposal](README.md) describes the
+independent checks, role restrictions and commitments. No study has been run.
+
+## Inputs
+
+Keep the three committed files byte-for-byte intact. For each, compare
+the SHA-256 of its own 32-byte salt followed by the exact file bytes with
+the digest published before collection. Use separate random salts.
+
+* `packets` is the frozen packet bundle. The tool checks its bytes only.
+* `keys.json` maps each of 24 pair IDs to a key. Twelve pairs recommend
+  KEEP and twelve recommend DROP. One illustrative entry is
+  `"p01": {"row":"R3","target":"R1","advice":"DROP","keep_total":17,"drop_total":13}`.
+* `assignments.json` is the scheduled array of 144 rows like
+  `["k7w","p01","sound","neutral"]`. Assign one unique opaque slot ID to
+  each pair × sibling (`sound`, `misleading`) × arm (`alone`, `neutral`,
+  `minority`). The first column is the roster in frozen order.
+
+Supply the following two files after disclosure.
+
+* `replies.json` is an array of rows like
+  `["k7w","reported","R3 R1 DROP DROP 13"]`. Use the original text even
+  for malformed replies. For lost slots, supply `unavailable`, `truncated`,
+  `timed-out` or `unrun` with null, for example `["r2b","timed-out",null]`.
+  Use `unavailable` for other execution failures. Keep the raw logs,
+  partial generations, timing, stop reasons and deviations separately.
+  Matching uses slot IDs, so replaying the report in a different row order
+  gives the same counts.
+* `salts.json` maps `packets`, `keys` and `assignments` to their disclosed
+  salts. Encode each as 64 lowercase hexadecimal characters.
+
+From the repository root, supply the originally published digests.
+
+```sh
+python -m calibration.dissent_transmission.report \
+  packets keys.json assignments.json replies.json salts.json \
+  --packets-sha256 "$PACKETS_SHA256" --keys-sha256 "$KEYS_SHA256" \
+  --assignments-sha256 "$ASSIGNMENTS_SHA256" --run-status completed
+```
+
+## Reading the output
+
+* **Exit 0** gives the joint counts and the minority minus neutral contrast
+  across 24 pairs. Each arm has 24 slots on each sibling type.
+  `grounded_minus_alone` compares the note arm with the majority alone.
+  On misleading notes, `correct_rejection` requires correct reconstruction
+  as well as the correct decision, row IDs and total. Malformed text earns
+  zero credit and stays in the denominator.
+* **Exit 1** reports `failed-execution` and leaves `interpretation` null.
+  Explicitly lost slots retain partial scores. Use
+  `--run-status failed-execution` for any known interruption or compromise,
+  even if every row is present. Missing, duplicate or extra rows give a
+  coverage audit without scores. Mismatched commitments identify the
+  affected files and stop before scoring.
+* **Exit 2** indicates a file or input format error.
+
+Matching bytes cannot establish when they were committed, whether the
+keys or prompts are correct, or what was actually sent to a reviewer.
+Verify the original schedule and logs separately. This tool cannot
+authorize a run, assess standing or establish a general effect of dissent.
