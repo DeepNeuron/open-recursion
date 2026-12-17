@@ -978,30 +978,42 @@ def test_cli_conflicting_manifest_exits_1(repo, capsys):
 
 # --- replay -----------------------------------------------------------------
 
-def controlled_corpus(tmp_path):
-    """A minimal corpus assembled by the test, so counts and replay
-    outcomes do not depend on which records the checkout happens to
-    hold. The schemas, the authority file, the governed documents, the
-    participants, their disclosures and H-0001 are copied from the
-    real corpus. Every other record directory starts empty, so the
-    result count is zero by construction."""
+def controlled_corpus(tmp_path, source=REPO):
+    """Use the checkout's schemas and governed documents with fixed test records."""
+    from validate import CLASSED_DOCS
+
     root = tmp_path / "corpus"
-    shutil.copytree(REPO / "schemas", root / "schemas")
-    (root / "governance").mkdir(parents=True)
-    shutil.copy2(REPO / "governance" / "authority.yaml",
-                 root / "governance" / "authority.yaml")
-    for name in ("CONSTITUTION.md", "GOVERNANCE.md",
-                 "GOVERNANCE_LIMITATIONS.md", "AGENTS.md"):
-        if (REPO / name).is_file():
-            shutil.copy2(REPO / name, root / name)
+    shutil.copytree(source / "schemas", root / "schemas")
+    for name in CLASSED_DOCS:
+        shutil.copy2(source / name, root / name)
     for directory in RECORD_DIRS:
-        (root / directory).mkdir(exist_ok=True)
-    for directory in ("participants", "constraints"):
-        for path in sorted((REPO / directory).glob("*.yaml")):
-            shutil.copy2(path, root / directory / path.name)
-    # Other hypotheses can refer to preregistrations outside this corpus.
-    shutil.copy2(REPO / "hypotheses/H-0001.yaml", root / "hypotheses/H-0001.yaml")
+        (root / directory).mkdir()
+
+    # add_result uses claude and H-0001. The checkout's hypothesis can
+    # reference a plan that this fixture deliberately leaves out.
+    write(root, "participants/anthropic.yaml", participant("anthropic", "institution"))
+    write(root, "participants/claude.yaml", participant("claude", "model", "anthropic"))
+    write(root, "governance/authority.yaml", {
+        "class": "operational-permission", "grants": [], "provenance": prov("claude"),
+    })
+    write(root, "hypotheses/H-0001.yaml", {
+        "id": "H-0001", "class": "scientific-hypothesis", "statement": "Test hypothesis.",
+        "status": "proposed", "falsification_criteria": [], "provenance": prov("claude"),
+    })
     return root
+
+
+def test_controlled_corpus_omits_checkout_plans_and_their_references(tmp_path):
+    checkout = controlled_corpus(tmp_path / "source")
+    add_result(checkout)
+    edit(checkout, "hypotheses/H-0001.yaml", lambda h: h.update(
+        status="preregistered", prereg=["PRE-0001"], falsification_criteria=["Synthetic mismatch."]))
+    assert validate(checkout) == []
+
+    root = controlled_corpus(tmp_path, source=checkout)
+    counts = corpus_counts(root)
+    assert counts["prereg"] == counts["result"] == 0
+    assert validate(root) == []
 
 
 def test_corpus_counts_include_zero_kinds(tmp_path):
