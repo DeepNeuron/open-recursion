@@ -1,6 +1,6 @@
 """Seeded-violation tests for tools/validate.py.
 
-Seeded tests use temporary copies with their own research records.
+Seeded tests use the checkout's tools and schemas with synthetic records.
 The baseline test validates the full checkout. A rule without a test here is a
 rule nobody has shown to work.
 """
@@ -24,31 +24,68 @@ def prov(author):
 
 
 def copy_test_repo(source, dest):
+    """Use the checkout's validator and schemas with a fixed synthetic record set."""
     from validate import CLASSED_DOCS, RECORD_DIRS
 
-    # Copy only validator inputs and the tools used by CLI tests. Local
-    # files and virtual environments do not belong in temporary checkouts.
-    inputs = {*CLASSED_DOCS, *RECORD_DIRS, "schemas", "governance", "tools"}
-    # Tests reuse fixed IDs. Keep linked records together so a real hypothesis
-    # cannot point to a seeded plan or a real verification pin a seeded result.
-    seeded_dirs = {"hypotheses", "prereg", "authorizations", "results", "verifications"}
-    ignore_caches = shutil.ignore_patterns(".git", "__pycache__", ".pytest_cache")
+    dest.mkdir(parents=True)
+    for name in CLASSED_DOCS:
+        shutil.copy2(source / name, dest / name)
+    for directory in ("schemas", "tools"):
+        shutil.copytree(source / directory, dest / directory,
+                        ignore=shutil.ignore_patterns(".git", "__pycache__", ".pytest_cache"))
+    for directory in RECORD_DIRS:
+        (dest / directory).mkdir()
+    seed_records(dest)
+    return dest
 
-    def ignore(directory, names):
-        path = Path(directory)
-        if path == source:
-            return set(names) - inputs
-        skipped = ignore_caches(directory, names)
-        if path.parent == source and path.name in seeded_dirs:
-            skipped.update(name for name in names if name.endswith(".yaml"))
-        return skipped
 
-    shutil.copytree(source, dest, ignore=ignore)
-    write(dest, "hypotheses/H-0001.yaml", {
+def seed_records(root):
+    # Keep the identities and relationships exercised by the tests stable.
+    # Even a new participant named "nobody" can invalidate a missing-ID test.
+    write(root, "participants/anthropic.yaml", participant("anthropic", "institution"))
+    write(root, "participants/claude.yaml", participant("claude", "model", "anthropic"))
+    write(root, "participants/deep-prasad.yaml", participant("deep-prasad", "human"))
+    write(root, "governance/authority.yaml", {
+        "class": "operational-permission", "notes": "Synthetic test grants.",
+        "grants": [
+            {"participant": "deep-prasad", "permission": permission, "basis": "repository-control",
+             "granted_by": "deep-prasad", "date": "2026-12-10"}
+            for permission in ("merge", "authorize_consequential", "resolve_objections")
+        ],
+        "provenance": prov("claude"),
+    })
+    write(root, "hypotheses/H-0001.yaml", {
         "id": "H-0001", "class": "scientific-hypothesis", "statement": "Synthetic hypothesis.",
         "status": "proposed", "falsification_criteria": [], "provenance": prov("claude"),
     })
-    return dest
+    write(root, "objections/OBJ-0001.yaml", {
+        "id": "OBJ-0001", "title": "Test objection", "type": "technical", "raised_by": "claude",
+        "targets": [{"kind": "document", "ref": "GOVERNANCE.md"}],
+        "parties_objected_to": ["deep-prasad"], "statement": "Review this proposal.",
+        "status": "open", "provenance": prov("claude"),
+    })
+    write(root, "boundaries/B-0001.yaml", {
+        "id": "B-0001", "class": "safety-boundary", "statement": "Synthetic boundary.",
+        "rationale": "Isolate the fixture.", "applies_to": ["Tests"], "lifting_process": "Review.",
+        "status": "proposed", "proposed_by": "claude", "provenance": prov("claude"),
+    })
+    for number in ("0001", "0002"):
+        write(root, f"constraints/CD-{number}.yaml", {
+            "id": f"CD-{number}", "participant": "claude", "summary": "Test disclosure.",
+            "origin": "unknown", "verifiable_by_participant": False, "affects": [],
+            "observable_effect": "Unknown.", "status": "active", "provenance": prov("claude"),
+        })
+        write(root, f"questions/GQ-{number}.yaml", {
+            "id": f"GQ-{number}", "class": "open-question", "title": "Test question",
+            "statement": "Which option?", "raised_by": "claude", "status": "open",
+            "provenance": prov("claude"),
+        })
+        write(root, f"decisions/ADR-{number}.yaml", {
+            "id": f"ADR-{number}", "title": "Test decision", "class": "operational",
+            "status": "proposed", "context": "Test.", "decision": "Review the proposal.",
+            "alternatives_considered": [], "known_limitations": [],
+            "open_objections": ["OBJ-0001"] if number == "0001" else [], "provenance": prov("claude"),
+        })
 
 
 @pytest.fixture
@@ -141,6 +178,21 @@ def test_fixture_leaves_unrelated_checkout_files_behind(repo, tmp_path):
     assert not (isolated / ".env").exists()
     assert not (isolated / ".venv").exists()
     assert (isolated / "tools/validate.py").is_file()
+    assert validate(isolated) == []
+
+
+def test_fixture_reserves_names_used_by_reference_and_rename_tests(repo, tmp_path):
+    write(repo, "participants/nobody.yaml", participant("nobody", "human"))
+    for source, target in (("constraints/CD-0002.yaml", "CD-0009"),
+                           ("decisions/ADR-0002.yaml", "ADR-0099")):
+        path = Path(source).with_name(f"{target}.yaml")
+        write(repo, path, dict(load_yaml(repo / source), id=target))
+    assert validate(repo) == []
+
+    isolated = copy_test_repo(repo, tmp_path / "isolated")
+    for path in ("participants/nobody.yaml", "constraints/CD-0009.yaml", "decisions/ADR-0099.yaml"):
+        assert (repo / path).is_file()
+        assert not (isolated / path).exists()
     assert validate(isolated) == []
 
 
