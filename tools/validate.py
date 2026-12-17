@@ -108,6 +108,36 @@ class _Loader(yaml.SafeLoader):
             first[name] = key.start_mark
         return node
 
+    def flatten_mapping(self, node, ancestors=()):
+        # PyYAML versions disagree on precedence, including when one
+        # source inherits from another. Resolve << before constructing values.
+        if node in ancestors:
+            raise yaml.constructor.ConstructorError(None, None, "cyclic YAML merge", node.start_mark)
+
+        local = []
+        inherited = {}
+        for key, value in node.value:
+            if key.tag != "tag:yaml.org,2002:merge":
+                local.append((key, value))
+                continue
+            if not isinstance(key, yaml.ScalarNode) or key.value != "<<":
+                raise yaml.constructor.ConstructorError(None, None, "expected << as merge key", key.start_mark)
+            sources = value.value if isinstance(value, yaml.SequenceNode) else [value]
+            for source in sources:
+                if not isinstance(source, yaml.MappingNode):
+                    raise yaml.constructor.ConstructorError(
+                        None, None, "expected a mapping as merge source", source.start_mark
+                    )
+                self.flatten_mapping(source, ancestors + (node,))
+                # Visit highest precedence first. Keep a shared pair of
+                # nodes once, even if several aliases lead to it.
+                for pair in reversed(source.value):
+                    inherited[pair] = None
+
+        # SafeLoader assigns in order, so local fields must come last.
+        node.value = list(reversed(inherited)) + local
+        super().flatten_mapping(node)
+
 
 _Loader.yaml_implicit_resolvers = {
     key: [(tag, rx) for tag, rx in resolvers if tag != "tag:yaml.org,2002:timestamp"]
