@@ -60,6 +60,44 @@ def test_ties_and_losses_keep_all_pairs(run):
     assert result["sound"]["minority"]["grounded"] == 1
 
 
+def test_same_success_counts_can_hide_different_pairings(run):
+    keys, assignments, replies = run
+    first = set(sorted(keys)[:12])
+    answers = {row[0]: row for row in replies}
+    # The fixture's minority answers are correct on both siblings.
+    correct = {(pair, case): answers[slot][2] for slot, pair, case, arm in assignments
+               if arm == "minority"}
+
+    def score(neutral_sound):
+        # Both note arms get 12 right on each sibling. Only the overlap varies.
+        successes = {
+            "minority": {"sound": first, "misleading": first},
+            "neutral": {"sound": neutral_sound, "misleading": set(keys) - first},
+        }
+        for slot, pair, case, arm in assignments:
+            if arm == "alone":
+                continue
+            text = correct[pair, case]
+            # Appending zero keeps a valid reply but changes the total.
+            answers[slot][2] = text if pair in successes[arm][case] else text + "0"
+        return report(*run, completed=True)
+
+    split = score(first)
+    aligned = score(set(keys) - first)
+    for case in ("sound", "misleading"):
+        assert split[case] == aligned[case]
+        assert split[case]["minority"]["success"] == split[case]["neutral"]["success"] == 12
+    for pair in keys:
+        assert split["pairs"][pair]["minority_minus_neutral"] == (1 if pair in first else 0)
+        assert aligned["pairs"][pair]["minority_minus_neutral"] == (1 if pair in first else -1)
+    assert split["joint"] == {"minority": 12, "neutral": 0}
+    assert split["contrast"] == dict(wins=12, losses=0, ties=12, mean=0.5)
+    assert split["interpretation"] == "supports"
+    assert aligned["joint"] == {"minority": 12, "neutral": 12}
+    assert aligned["contrast"] == dict(wins=12, losses=12, ties=0, mean=0)
+    assert aligned["interpretation"] == "inconclusive"
+
+
 def test_malformed_text_and_wrong_agreement_are_scored(run):
     for slot in run[2][5::6]:
         slot[2] = "malformed"

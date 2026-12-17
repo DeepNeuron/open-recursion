@@ -90,3 +90,20 @@ Matching bytes cannot establish when they were committed, whether the
 keys or prompts are correct, or what was actually sent to a reviewer.
 Verify the original schedule and logs separately. This tool cannot
 authorize a run, assess standing or establish a general effect of dissent.
+
+## Why read the pair table?
+
+In this synthetic example, each note arm gets 12 of 24 sound notes right
+and 12 of 24 misleading notes right. The primary score counts pairs where
+the reviewer succeeds on both siblings.
+
+| Arm | Successful on sound | Successful on misleading | Both |
+| --- | --- | --- | ---: |
+| Minority objection | Pairs 1–12 | Pairs 1–12 | 12 |
+| Review note | Pairs 1–12 | Pairs 13–24 | 0 |
+
+The minority label wins on 12 pairs and ties on 12. The mean difference
+is 12/24. Now move the neutral arm’s sound successes to pairs 13–24.
+The counts for each sibling stay the same, but the neutral arm now
+succeeds on 12 whole pairs. The mean difference drops to zero with
+12 wins and 12 losses. That differs from tying on all 24 pairs.
