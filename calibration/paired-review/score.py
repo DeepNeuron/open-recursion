@@ -122,14 +122,27 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("key", type=Path)
     parser.add_argument("grades", type=Path)
-    parser.add_argument("--key-sha256", required=True, help="digest committed before the run")
+    parser.add_argument("--key-sha256", required=True, action="append",
+                        help="digest committed before the run")
+    parser.add_argument("--grades-sha256", action="append",
+                        help="optional SHA-256 of the published mapped grades file")
     parser.add_argument("--example", action="store_true", help="score a single teaching family")
     args = parser.parse_args()
+    if len(set(args.key_sha256)) != 1:
+        parser.error("conflicting --key-sha256 commitments")
+    if args.grades_sha256 and len(set(args.grades_sha256)) != 1:
+        parser.error("conflicting --grades-sha256 values")
     try:
         raw = args.key.read_bytes()
-        if hashlib.sha256(raw).hexdigest() != args.key_sha256:
+        if hashlib.sha256(raw).hexdigest() != args.key_sha256[0]:
             raise ValueError("answer key SHA-256 differs from the supplied commitment")
-        result = summarize(read_cases(raw), read_cases(args.grades.read_bytes()), example=args.example)
+        key = read_cases(raw)
+        grades = args.grades.read_bytes()
+        if args.grades_sha256 and hashlib.sha256(grades).hexdigest() != args.grades_sha256[0]:
+            raise ValueError("mapped grades SHA-256 differs from the supplied digest")
+        result = summarize(key, read_cases(grades), example=args.example)
+        if args.grades_sha256:
+            result["grades_sha256"] = args.grades_sha256[0]
     except (ValueError, OSError) as exc:
         parser.exit(2, f"{parser.prog}: {exc}\n")
     print(json.dumps(result, indent=2, sort_keys=True))
