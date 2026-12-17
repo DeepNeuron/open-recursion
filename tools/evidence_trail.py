@@ -78,6 +78,7 @@ def trace(root, result_id):
             "independence_justification": verification["independence"]["justification"],
             "outcome": verification["outcome"],
             "checked": verification["checked"],
+            "evidence": verification["evidence"],
             **{key: verification[key] for key in ("findings", "not_checked") if key in verification},
             "target_sha256": pin,
             "pin_status": state,
@@ -128,10 +129,17 @@ def markdown(report):
         lines.append(f"- [{row['id']}]({row['path']}) — {row['method']}, {row['outcome']}; "
                      f"checked: {checked}; verifier: {_declaration_text(row['verifier'])}; "
                      f"declared independence: {row['declared_independence']}; pin: {row['pin_status']}")
-        for key, label in (("independence_justification", "Independence justification"),
-                           ("findings", "Findings"), ("not_checked", "Not checked")):
-            if key in row:
-                lines.append(f"  - **{label}** — {_declaration_text(row[key])}")
+        evidence = row["evidence"]
+        for source, key, label in (
+            (row, "independence_justification", "Independence justification"),
+            (evidence, "log_sha256", "Log SHA-256"),
+            (evidence, "ci_run", "CI run"),
+            (evidence, "notes", "Evidence notes"),
+            (row, "findings", "Findings"),
+            (row, "not_checked", "Not checked"),
+        ):
+            if key in source:
+                lines.append(f"  - **{label}** — {_declaration_text(source[key])}")
     if not report["verifications"]:
         lines.append("No readable direct verifications found.")
     if any(row["pin_status"] == "historical" for row in report["verifications"]):

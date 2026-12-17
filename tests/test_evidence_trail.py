@@ -197,6 +197,24 @@ def test_same_class_can_have_different_independence_justifications(tmp_path):
     assert "Lineage unknown." in second and "teacher" not in second
 
 
+def test_log_and_ci_references_stay_with_their_verification(tmp_path):
+    add_result(tmp_path)
+    first = verification("VER-0001", "reviewer", "human-affiliated", method="reproduction")
+    first.update(target_sha256="b" * 64, evidence={"log_sha256": "a" * 64})
+    second = verification("VER-0002", "outsider", "human-external", method="reproduction")
+    second["evidence"] = {"ci_run": "run-537", "notes": "Subset only.\n## Gaps"}
+    write(tmp_path, "verifications/VER-0001.yaml", first)
+    write(tmp_path, "verifications/VER-0002.yaml", second)
+
+    rows = json.loads(run(tmp_path, "--format", "json").stdout)["verifications"]
+    assert [row["evidence"] for row in rows] == [first["evidence"], second["evidence"]]
+    assert rows[0]["target_sha256"] == "b" * 64 and rows[0]["pin_status"] == "stale"
+    before, after = run(tmp_path).stdout.split("- [VER-0002]")
+    assert f"**Log SHA-256** — ` {'a' * 64} `" in before and "run-537" not in before
+    assert "**Log SHA-256**" not in after and "**CI run** — ` run-537 `" in after
+    assert "**Evidence notes** — ` Subset only. ## Gaps `" in after
+
+
 def test_verification_notes_stay_with_their_own_outcome(tmp_path):
     add_result(tmp_path)
     first = verification("VER-0001", "reviewer", "human-affiliated")

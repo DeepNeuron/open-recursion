@@ -52,6 +52,19 @@ JSON preserves each supplied note as written. Markdown quotes it on one
 line and marks a blank entry. An omitted note stays absent. Silence about
 a check leaves its scope unknown.
 
+## Which evidence did the verifier cite?
+
+A reproduction cites a log digest, a CI run or both. Compare these
+references when several verifications confirm the same result. Two
+records can cite the same log. Different digests alone cannot establish
+that the work was independent.
+
+JSON keeps each verification's `evidence` object, including any
+`log_sha256`, `ci_run` and `notes`. The log digest identifies the declared
+log bytes. The separate `target_sha256` pins the result that was checked.
+Markdown displays the supplied evidence fields as text. The report
+does not fetch logs, follow URLs or check the contents of a CI run.
+
 ## Reading a verification pin
 
 A partial checkout may include a dispute but omit the result it names.
