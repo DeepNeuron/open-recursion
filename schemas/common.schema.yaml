@@ -9,10 +9,14 @@ $defs:
     pattern: "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
   sha256:
     type: string
+    maxLength: 64  # The regex end anchor can match before a final newline.
     pattern: "^[0-9a-f]{64}$"
   text:
     type: string
     minLength: 1
+  independence_justification:
+    type: string
+    pattern: '\S'
   independence_class:
     enum:
       - self
