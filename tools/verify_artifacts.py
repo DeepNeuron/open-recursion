@@ -107,6 +107,9 @@ def main(argv=None):
             parser.error(f"invalid result at {error.json_path}: {error.message}")
         if args.result.name != result["id"] + ".yaml":
             parser.error("result filename must match the record id")
+        # The spelling supplied on the command line may be an alias.
+        if not any(p.name == args.result.name for p in args.result.parent.iterdir()):
+            parser.error("result filename must match the spelling on disk")
         root = os.open(args.artifact_root, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
     except (OSError, ValueError, yaml.YAMLError) as exc:
         parser.error(str(exc))

@@ -14,6 +14,10 @@ links. Use a dedicated local copy without hard links to sensitive files or
 nested mounts. No downloads, archive extraction, or reproduction commands
 are involved. This is an opt-in check outside validation and CI.
 
+The result filename must match the record ID plus `.yaml` both on disk
+and on the command line. The checker lists the result's parent directory
+to verify that spelling, so it needs permission to read that directory.
+
 Every directory and filename inside the bundle must match the spelling
 listed on disk. If only `Proofs/Summary.csv` exists, `proofs/Summary.csv`
 and `Proofs/summary.csv` are both `missing`, even on a case-insensitive

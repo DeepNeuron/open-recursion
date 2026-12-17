@@ -82,6 +82,29 @@ def test_available_bytes_do_not_override_the_listed_spelling(tmp_path, monkeypat
         os.close(root)
 
 
+@pytest.mark.parametrize("alias", ["res-0001.yaml", "RES-0001.YAML"])
+def test_result_filename_must_match_the_directory_entry(tmp_path, alias, monkeypatch, capsys):
+    import verify_artifacts
+
+    add_result(tmp_path)
+    edit(tmp_path, RESULT, lambda r: r["reproduction"]["artifacts"][0].update(sha256=SHA))
+    root = tmp_path / "bundle"
+    root.mkdir()
+    (root / "out.csv").write_bytes(DATA)
+    path = tmp_path / RESULT
+    actual = path.rename(path.with_name(alias))
+
+    # Simulate a case-insensitive open on Linux too. The command-line
+    # spelling matches the ID, but the file on disk has a different name.
+    load = verify_artifacts.load_yaml
+    monkeypatch.setattr(verify_artifacts, "load_yaml", lambda requested: load(actual))
+    with pytest.raises(SystemExit) as exc:
+        verify_artifacts.main([str(path), "--artifact-root", str(root)])
+    output = capsys.readouterr()
+    assert exc.value.code == 2 and not output.out
+    assert "result filename" in output.err and "Traceback" not in output.err
+
+
 def test_all_entries_including_conflicting_repeats(repo):
     (repo / "bundle").mkdir()
     (repo / "bundle/x").write_bytes(DATA)
