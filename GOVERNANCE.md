@@ -81,6 +81,11 @@ how independent they were.
 - An entry with `n: 0` has no estimate.
 - For `n > 0`, `provenance` must list at least one source record. Each ID
   in the list must contain a non-whitespace character.
+- A source that exactly matches a numbered ID in the [record table](#records),
+  such as `RES-0001`, must resolve to a local record (`REF`). Task IDs like
+  `CAL-1` and qualified external IDs like `other-project/RES-0001` stay
+  outside that lookup. A match says nothing about whether the cited record
+  supports the estimate.
 - A measured estimate, its uncertainty bounds and its interval level must be finite numbers.
 - A participant's own view of its reliability goes in `self_report`. It is
   testimony and is never copied into `standing`.

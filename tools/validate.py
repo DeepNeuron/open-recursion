@@ -39,6 +39,7 @@ RECORD_DIRS = {
     "decisions": "decision",
     "questions": "governance_question",
 }
+NUMBERED_RECORD_PREFIXES = {"OBJ", "CD", "H", "PRE", "RES", "VER", "AUTH", "B", "ADR", "GQ"}
 APPEND_ONLY = [
     "objections", "constraints", "hypotheses", "prereg", "results",
     "verifications", "authorizations", "boundaries", "decisions", "questions",
@@ -188,6 +189,13 @@ def load_schemas(root: Path) -> dict:
             schema, format_checker=Draft202012Validator.FORMAT_CHECKER
         )
     return schemas
+
+
+def is_numbered_record_id(ref: str) -> bool:
+    """Recognize a bare ID from the governance record table in a free-text field."""
+    prefix, _, number = ref.partition("-")
+    return (prefix in NUMBERED_RECORD_PREFIXES and len(number) == 4
+            and number.isascii() and number.isdigit())
 
 
 def read_error(exc: OSError | UnicodeDecodeError) -> str:
@@ -400,6 +408,9 @@ def validate(root, base: str | None = None) -> list[Finding]:
                     add("STAND", rel, f"{where}: n > 0 requires provenance records")
                 if not entry["evaluators"]:
                     add("STAND", rel, f"{where}: n > 0 requires at least one evaluator")
+            for j, source in enumerate(entry["provenance"]):
+                if is_numbered_record_id(source) and source not in records:
+                    add("REF", rel, f"standing[{i}].provenance[{j}] {source!r} is not a record")
             unc = entry["uncertainty"]
             measurements = {"estimate": entry["estimate"]}
             if unc is not None:

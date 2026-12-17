@@ -544,6 +544,39 @@ def test_standing_rejects_blank_provenance_ids(repo, sources):
     assert f"standing/0/provenance/{len(sources) - 1}" in findings[0].message
 
 
+def test_standing_reports_missing_record_sources_by_index(repo):
+    path = "participants/reviewer.yaml"
+    reviewer = participant("reviewer", "human")
+    reviewer["standing"] = [
+        standing_entry(),
+        standing_entry(provenance=["CAL-1", "RES-9999", "H-0001", "VER-9999"]),
+    ]
+    write(repo, path, reviewer)
+    findings = validate(repo)
+    assert [(f.code, f.path) for f in findings] == [("REF", path), ("REF", path)]
+    for finding, index, source in zip(findings, [1, 3], ["RES-9999", "VER-9999"]):
+        assert f"standing[1].provenance[{index}]" in finding.message
+        assert source in finding.message
+
+
+def test_standing_source_must_resolve_to_a_valid_record(repo):
+    path = "participants/reviewer.yaml"
+    reviewer = participant("reviewer", "human")
+    reviewer["standing"] = [standing_entry(provenance=["RES-9998"])]
+    write(repo, path, reviewer)
+    write(repo, "results/RES-9998.yaml", {"id": "RES-9998"})
+    findings = validate(repo)
+    assert any(f.code == "SCHEMA" and f.path == "results/RES-9998.yaml" for f in findings)
+    assert any(f.code == "REF" and f.path == path and "RES-9998" in f.message for f in findings)
+
+
+def test_standing_can_mix_local_records_and_calibration_task_ids(repo):
+    sources = ["H-0001", "CAL-1", "CAL-0001", "external/RES-9999"]
+    entry = standing_entry(provenance=sources)
+    edit(repo, "participants/claude.yaml", lambda d: d["standing"].append(entry))
+    assert validate(repo) == []
+
+
 def test_unsampled_standing_allows_empty_provenance(repo):
     entry = standing_entry(n=0, estimate=None, uncertainty=None, provenance=[], evaluators=[])
     edit(repo, "participants/claude.yaml", lambda d: d["standing"].append(entry))
