@@ -687,6 +687,17 @@ def test_retraction_still_requires_a_reason(repo):
     assert "SCHEMA" in codes(repo)
 
 
+@pytest.mark.parametrize("reason", ["", " \t\n", "\u00a0\u2007"])
+def test_retraction_rejects_blank_reason_even_with_original_pin(repo, reason):
+    add_cast(repo)
+    add_result(repo, status="independently-confirmed")
+    pinned_reproduction(repo)
+    path = "results/RES-0001.yaml"
+    edit(repo, path, lambda d: d.update(status="retracted", retraction_reason=reason))
+    assert any(f.code == "SCHEMA" and f.path == path and "retraction_reason" in f.message
+               for f in validate(repo))
+
+
 def test_reformatting_the_target_keeps_the_pin(repo):
     add_cast(repo)
     add_result(repo, status="independently-confirmed")

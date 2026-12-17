@@ -7,7 +7,8 @@ For a reproduction, record the log's SHA-256 digest in `evidence.log_sha256` or 
 ### Retracting a pinned result
 
 Keep the original verification and its `target_sha256`. Mark the result
-`retracted` and add `retraction_reason`. If the pin matches the result with
+`retracted` and explain why in `retraction_reason`. The reason must contain
+at least one non-whitespace character. If the pin matches the result with
 only that reason omitted from the digest input, validation accepts it as
 history. The pin says nothing about the reason or when the review occurred.
 Changing the underlying claim or artifacts still raises `STALE`.
