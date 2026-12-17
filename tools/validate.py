@@ -55,9 +55,8 @@ CLASSED_DOCS = {
     "AGENTS.md": "operational-permission",
 }
 HUMAN_ONLY = {"merge", "amend_governance", "authorize_consequential", "resolve_objections"}
-NON_MODEL_INDEPENDENCE = {"human-affiliated", "human-external", "external-institution"}
 CONFIRMING_INDEPENDENCE = {"human-external", "external-institution"}
-VERIFIER_KIND = {
+INDEPENDENCE_KIND = {
     "human-affiliated": "human",
     "human-external": "human",
     "external-institution": "institution",
@@ -171,11 +170,21 @@ def front_matter(path: Path):
     text = path.read_text(encoding="utf-8")
     if not text.startswith("---\n"):
         return None
-    end = text.find("\n---", 4)
-    if end == -1:
+    # Check the first line too. An empty header must not borrow a class
+    # from the body. A YAML key like "---draft" is not a closing marker.
+    header = []
+    for line in text[4:].split("\n"):
+        if line == "---":
+            break
+        if line.startswith(("--- ", "---\t")):
+            tail = line[3:].lstrip(" \t")
+            if not tail or tail.startswith("#"):
+                break
+        header.append(line)
+    else:
         return None
     try:
-        data = yaml.load(text[4:end], Loader=_Loader)
+        data = yaml.load("\n".join(header), Loader=_Loader)
     except yaml.YAMLError:
         return None
     return data if isinstance(data, dict) else None
@@ -224,6 +233,7 @@ def validate(root, base: str | None = None) -> list[Finding]:
             rid = data.get("id")
             if rid != path.stem:
                 add("SCHEMA", rel, f"id {rid!r} does not match file name {path.stem!r}")
+                continue  # A misnamed file cannot supply or replace a reference target.
             if isinstance(rid, str) and not errors:
                 records[rid] = (kind, data, rel)
 
@@ -255,19 +265,31 @@ def validate(root, base: str | None = None) -> list[Finding]:
     def pkind(pid):
         return participants.get(pid, {}).get("kind")
 
+    def check_independence_kind(rel, pid, cls, role, prefix=""):
+        # 'self' concerns identity. 'unknown' makes no claim about kind.
+        expected = INDEPENDENCE_KIND.get(cls)
+        if expected is None or pkind(pid) == expected:
+            return True
+        add("IND", rel, f"{prefix}{pkind(pid)} {role} {pid!r} cannot claim independence class {cls!r}")
+        return False
+
     def check_model_providers(rel, reviewer, subject, cls, prefix=""):
+        """Return False only when the registered providers contradict the label."""
         if pkind(reviewer) != "model" or pkind(subject) != "model":
-            return
+            return True
         reviewer_provider = participants[reviewer].get("provider")
         subject_provider = participants[subject].get("provider")
         # REF reports unresolved providers. Do not infer a relationship from them.
         if pkind(reviewer_provider) != "institution" or pkind(subject_provider) != "institution":
-            return
+            return True
         same = reviewer_provider == subject_provider
         if same and cls == "cross-provider-model":
             add("IND", rel, f"{prefix}{reviewer!r} and {subject!r} share a provider; the class is 'same-provider'")
+            return False
         if not same and cls == "same-provider":
             add("IND", rel, f"{prefix}{reviewer!r} and {subject!r} have different providers; the class is 'cross-provider-model'")
+            return False
+        return True
 
     def need_participant(code, rel, pid, role):
         if pid is not None and pid not in participants:
@@ -316,7 +338,7 @@ def validate(root, base: str | None = None) -> list[Finding]:
             add("CLASS", name, read_error(exc))
             continue
         declared = (fm or {}).get("class")
-        if declared not in DOC_CLASSES:
+        if not isinstance(declared, str) or declared not in DOC_CLASSES:
             add("CLASS", name, "front matter must declare a statement class")
         elif declared != expected:
             add("CLASS", name, f"declares class {declared!r}, expected {expected!r}")
@@ -329,8 +351,14 @@ def validate(root, base: str | None = None) -> list[Finding]:
                 add("REF", rel, f"provider {provider!r} is not an institution")
         if data["kind"] == "model" and provider is None:
             add("REF", rel, "a model must name its provider")
-        for c in data["declared_constraints"]:
-            need_record(rel, c.get("disclosure"), "constraint_disclosure", "disclosure")
+        for i, constraint in enumerate(data["declared_constraints"]):
+            ref = constraint.get("disclosure")
+            disclosure = need_record(rel, ref, "constraint_disclosure", "disclosure")
+            if disclosure is None or disclosure["participant"] not in participants:
+                continue  # REF reports missing records and unknown subjects separately.
+            if disclosure["participant"] != pid:
+                add("REF", rel, f"declared_constraints[{i}].disclosure {ref!r} names participant "
+                                f"{disclosure['participant']!r}, expected {pid!r}")
         for i, entry in enumerate(data["standing"]):
             where = f"standing[{i}] ({entry['domain']})"
             if entry["n"] == 0 and (entry["estimate"] is not None or entry["uncertainty"] is not None):
@@ -358,14 +386,11 @@ def validate(root, base: str | None = None) -> list[Finding]:
                     continue
                 if evaluator == pid and cls != "self":
                     add("STAND", rel, f"{where}: a participant evaluating itself must use class 'self'")
-                if pkind(evaluator) == "model" and cls in NON_MODEL_INDEPENDENCE:
-                    add("IND", rel, f"{where}: model evaluator {evaluator!r} cannot claim {cls!r}")
+                check_independence_kind(rel, evaluator, cls, "evaluator", f"{where}: ")
                 if evaluator == pid:
                     continue
                 if cls == "self":
                     add("IND", rel, f"{where}: evaluator {evaluator!r} cannot claim 'self' for {pid!r}")
-                if pkind(evaluator) != "model" and cls in ("same-provider", "cross-provider-model"):
-                    add("IND", rel, f"{where}: evaluator {evaluator!r} cannot use model class {cls!r}")
                 check_model_providers(rel, evaluator, pid, cls, f"{where}: ")
 
     # --- AUTHZ ------------------------------------------------------------
@@ -399,14 +424,15 @@ def validate(root, base: str | None = None) -> list[Finding]:
 
     # --- RISK -------------------------------------------------------------
     for rid, data, rel in by_kind("authorization"):
+        authorizer = data.get("authorized_by")
         need_participant("REF", rel, data["requested_by"], "requested_by")
         for review in data["risk_reviews"]:
-            if need_participant("REF", rel, review["reviewer"], "risk reviewer"):
-                if pkind(review["reviewer"]) == "model" and review["independence"]["class"] in NON_MODEL_INDEPENDENCE:
-                    add("IND", rel, f"model reviewer {review['reviewer']!r} cannot claim {review['independence']['class']!r}")
+            reviewer = review["reviewer"]
+            if need_participant("REF", rel, reviewer, "risk reviewer"):
+                check_independence_kind(rel, reviewer, review["independence"]["class"], "risk reviewer")
         if data["status"] != "granted":
+            need_participant("REF", rel, authorizer, "authorized_by")
             continue
-        authorizer = data.get("authorized_by")
         if need_participant("RISK", rel, authorizer, "authorized_by"):
             if pkind(authorizer) != "human":
                 add("RISK", rel, "authorized_by must be a human")
@@ -439,22 +465,19 @@ def validate(root, base: str | None = None) -> list[Finding]:
         if not need_participant("REF", rel, verifier, "verifier"):
             continue
         cls = data["independence"]["class"]
-        # 'self' is checked against authorship below. 'unknown' asserts no kind.
-        expected = VERIFIER_KIND.get(cls)
-        kind_matches = expected is None or pkind(verifier) == expected
-        if not kind_matches:
-            add("IND", rel, f"{pkind(verifier)} verifier {verifier!r} cannot claim independence class {cls!r}")
+        kind_matches = check_independence_kind(rel, verifier, cls, "verifier")
         if target is not None:
             author = target[1].get("provenance", {}).get("author")
             if verifier == author:
                 add("VERIFY", rel, f"verifier {verifier!r} is the author of {data['target']}")
-            elif not stale and kind_matches:
-                verifications_for.setdefault(data["target"], []).append(data)
-        author = target[1].get("provenance", {}).get("author") if target is not None else None
-        if author is not None and verifier != author:
+                continue
             if cls == "self":
                 add("IND", rel, f"verifier {verifier!r} is not the author of {data['target']}, so cannot use class 'self'")
-            check_model_providers(rel, verifier, author, cls)
+                continue
+            # Report a provider mismatch even if the pin is also stale.
+            providers_ok = check_model_providers(rel, verifier, author, cls)
+            if not stale and kind_matches and providers_ok:
+                verifications_for.setdefault(data["target"], []).append(data)
 
     # --- result artifacts and CONF ----------------------------------------
     for rid, data, rel in by_kind("result"):
@@ -502,12 +525,16 @@ def validate(root, base: str | None = None) -> list[Finding]:
                 add("OBJ", rel, f"{resolver!r} is not a human holding resolve_objections")
             if data["status"] == "resolved-rejected" and not res.get("dissent", "").strip():
                 add("OBJ", rel, "a rejected objection must preserve the objector's dissent in nonblank text")
+        elif res:
+            need_participant("REF", rel, res["resolved_by"], "resolution.resolved_by")
 
     # --- BOUND ------------------------------------------------------------
     for rid, data, rel in by_kind("boundary"):
         need_participant("REF", rel, data["proposed_by"], "proposed_by")
         ratifier = data.get("ratified_by")
-        if data["status"] in ("in-force", "lifted") and need_participant("BOUND", rel, ratifier, "ratified_by"):
+        if data["status"] == "proposed":
+            need_participant("REF", rel, ratifier, "ratified_by")
+        elif need_participant("BOUND", rel, ratifier, "ratified_by"):
             if pkind(ratifier) != "human":
                 add("BOUND", rel, "a boundary is ratified or lifted only by a human")
 

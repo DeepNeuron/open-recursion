@@ -90,6 +90,7 @@ def test_invalid_records_do_not_mask_valid_neighbors(snapshot):
     pytest.param({"path": "./out.csv", "sha256": FLIPPED}, 0, None, id="path-variant"),
     pytest.param({"path": "out.csv"}, 0, "SCHEMA", id="missing-digest"),
     pytest.param({"path": "out.csv", "sha256": SHA[:-1]}, 0, "SCHEMA", id="short-digest"),
+    pytest.param({"path": "out.csv", "sha256": SHA + "\n"}, 0, "SCHEMA", id="trailing-newline"),
 ])
 def test_exposure_and_binding_cli(repo, capsys, extra, expected_pairs, expected_rule):
     add_result(repo)

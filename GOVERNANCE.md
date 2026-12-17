@@ -38,6 +38,11 @@ model version where relevant, and `limitation_origin`, which may be `unknown`.
 `REF` checks the participant IDs in `author`, `requested_by` and `drafted_with`
 for all records, including `governance/authority.yaml`.
 
+A participant may link a declared constraint to a disclosure in
+`constraints/`. When the disclosure and its subject both resolve, `REF`
+checks that the disclosure names the participant who lists it. Someone
+else may have drafted either record.
+
 ## Institutional memory
 
 Participants come and go. A model keeps nothing between sessions, and a
@@ -115,6 +120,18 @@ verifier's independence class with a written justification.
 | `external-institution` | separate organisation |
 | `unknown` | not established |
 
+For a verification between models, the provider class compares the verifier
+with the target's author. Use `unknown` if the relationship cannot be
+established. Both provider IDs must resolve to registered institutions for
+the comparison. A missing or unresolved model provider still raises `REF`.
+
+Two [optional declarations](verifications/README.md#describing-a-verification)
+record model lineage and how a reproduction was conducted. Neither affects
+the provider comparison or the evidence thresholds. Under Article 2, even
+several models from distinct providers with no known shared ancestry supply
+correlated evidence. Their reproductions alone cannot support
+`independently-confirmed`.
+
 For standing, compare the evaluator with the participant being measured, even
 when someone else drafted that participant's record. Only a model evaluator
 can use a model provider class. Use `unknown` when independence is uncertain.
@@ -127,10 +144,10 @@ A result moves through three statuses:
 3. `independently-confirmed`: a reproduction by a `human-external` or
    `external-institution` verifier.
 
-The verifier's registered kind must match any human, institution or model
-class it claims. A mismatch raises `IND` and that verification cannot support
-a result's status under `CONF`. A matching kind alone cannot establish
-whether a human or institution is actually independent.
+For verifiers, standing evaluators and risk reviewers, a human, institution
+or model label must match the participant's registered kind. A mismatch
+raises `IND`. A mismatched verification cannot support a result's status
+under `CONF`. A matching kind alone cannot establish independence.
 
 Reviews by models, from any number of providers, never move a result beyond
 `reported`. A model can never declare a human or external independence class.
@@ -178,7 +195,7 @@ that plants a violation and checks that it is caught.
 | `STAND` | standing with `n: 0` has no estimate; evaluators exist |
 | `AUTHZ` | human-only permissions are held by humans, granted by humans |
 | `VERIFY` | verifier is not the author of the target |
-| `IND` | Verifiers cannot claim `self` for another author's work. Only the participant being measured can evaluate itself as `self`. Models cannot claim human or external classes. When two models name registered institutions, their `same-provider` or `cross-provider-model` label must match those providers. |
+| `IND` | Verifiers cannot claim `self` for another author's work. Only the participant being measured can evaluate itself as `self`. Human, institution and model labels must match the registered participant kind. When two models name registered institutions, their `same-provider` or `cross-provider-model` label must match those providers. |
 | `CONF` | result status is supported by the verifications on file |
 | `ARTIFACT` | entries with the same path in one result's reproduction manifest agree on the SHA-256 digest |
 | `STALE` | A pin must match the target digest, which excludes top-level status. A retracted result may retain a pin matching the original content before the reason was added. Only current matches can count as pinned evidence for `CONF`. |

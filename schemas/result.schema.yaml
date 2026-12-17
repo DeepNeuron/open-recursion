@@ -39,3 +39,5 @@ allOf:
       properties: {status: {const: retracted}}
     then:
       required: [retraction_reason]
+      properties:
+        retraction_reason: {pattern: '\S'}
