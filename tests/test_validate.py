@@ -204,6 +204,42 @@ def test_malformed_authority_yaml_reports_other_findings(repo):
     assert "[REF] constraints/CD-0001.yaml:" in result.stdout
 
 
+@pytest.mark.parametrize("scalar", [
+    "!!bool maybe", "!!int +", "!!int unknown", '!!float ""', "!!float unknown",
+    "!!timestamp never", "!!timestamp 2026-02-30",
+])
+def test_invalid_tagged_scalar_cannot_be_pinned(tmp_path, capsys, scalar):
+    path = tmp_path / "record.yaml"
+    path.write_text(f"id: RES-0001\nsummary: {scalar}\n", encoding="utf-8")
+    assert main(["--digest", str(path)]) == 1
+    output = capsys.readouterr()
+    assert not output.out
+    assert "Invalid YAML" in output.err
+    assert scalar.split()[0] in output.err
+    assert "line 2" in output.err
+
+
+def test_invalid_tagged_scalars_do_not_hide_other_findings(repo):
+    (repo / "results/RES-0001.yaml").write_text("!!int +: value\n", encoding="utf-8")
+    (repo / "governance/authority.yaml").write_text("grants: !!bool maybe\n", encoding="utf-8")
+    (repo / "GOVERNANCE.md").write_text("---\nclass: !!float unknown\n---\n", encoding="utf-8")
+    edit(repo, "constraints/CD-0001.yaml", lambda d: d.update(participant="nobody"))
+
+    assert {(f.code, f.path) for f in validate(repo)} == {
+        ("SCHEMA", "results/RES-0001.yaml"),
+        ("SCHEMA", "governance/authority.yaml"),
+        ("CLASS", "GOVERNANCE.md"),
+        ("REF", "constraints/CD-0001.yaml"),
+    }
+
+
+def test_valid_tagged_scalars_keep_safe_loader_types(tmp_path):
+    path = tmp_path / "types.yaml"
+    text = "[!!bool yes, !!int 0xA, !!float 1.25, !!timestamp 2024-02-29]"
+    path.write_text(text, encoding="utf-8")
+    assert load_yaml(path) == yaml.safe_load(text)
+
+
 def test_unreadable_records_do_not_hide_other_findings(repo):
     (repo / "results/RES-0001.yaml").write_bytes(b"id: \xff\n")
     (repo / "results/RES-0002.yaml").mkdir()
