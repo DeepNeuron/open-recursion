@@ -11,6 +11,9 @@ python tools/artifact_exposure.py --root /path/to/checkout
 The tool lists the checkout root and requires the exact names `schemas/`
 and `results/`. An empty `results/` gives zero counts. If only `Results/`
 exists, the tool exits 2 without a report, even on a case-insensitive disk.
+If both `results/` and `Results/` exist, the tool names both and exits 2.
+Check the two directories before rerunning the inventory. Counting only
+one could miss a conflict, and combining them could count a record twice.
 
 The JSON report counts `.yaml` files in `results/`. A file contributes to
 `eligible_results` and `artifact_entries` if it passes the checkout's result

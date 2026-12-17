@@ -50,6 +50,28 @@ def test_inventory_requires_exact_snapshot_directories(repo, monkeypatch, name):
         artifact_exposure(repo)
 
 
+@pytest.mark.parametrize("names", [("results", "Results"), ("RESULTS", "results")])
+def test_inventory_rejects_split_results(repo, monkeypatch, capsys, names):
+    from artifact_exposure import main
+
+    # A case-insensitive checkout cannot create both entries. Simulate
+    # either listing order, including a canonical but empty results/.
+    entries = [item for item in repo.iterdir() if item.name != "results"]
+    entries.extend(repo / name for name in names)
+    original = Path.iterdir
+
+    def listing(path):
+        return iter(entries) if path == repo else original(path)
+
+    monkeypatch.setattr(Path, "iterdir", listing)
+    monkeypatch.setattr(sys, "argv", ["artifact_exposure.py", "--root", str(repo)])
+    with pytest.raises(SystemExit) as exc:
+        main()
+    captured = capsys.readouterr()
+    assert exc.value.code == 2 and not captured.out
+    assert "ambiguous" in captured.err and ", ".join(sorted(names)) in captured.err
+
+
 @pytest.mark.parametrize("rel", ["schemas", "schemas/common.schema.yaml"])
 def test_loader_requires_exact_schema_paths(repo, monkeypatch, rel):
     path = repo / rel

@@ -11,8 +11,11 @@ from validate import load_schemas, load_yaml
 
 def artifact_exposure(root):
     # A case-insensitive lookup alone can read a different snapshot on disk.
-    if not any(path.name == "results" for path in root.iterdir()):
+    names = sorted(p.name for p in root.iterdir() if p.name.casefold() == "results")
+    if "results" not in names:
         raise ValueError(f"missing {root / 'results'}")
+    if len(names) > 1:
+        raise ValueError(f"ambiguous results directory in {root}: {', '.join(names)}")
 
     schemas = load_schemas(root)
     if "result" not in schemas:
