@@ -545,10 +545,16 @@ def main(argv=None) -> int:
 
 
 def run_cli(argv) -> int:
+    def nonempty(value):
+        # An empty shell variable must not silently select a different check.
+        if value == "":
+            raise argparse.ArgumentTypeError("expected a nonempty value")
+        return value
+
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--root", default=Path(__file__).resolve().parent.parent)
-    parser.add_argument("--base", help="git ref to compare against for the append-only check")
-    parser.add_argument("--digest", metavar="RECORD",
+    parser.add_argument("--root", type=nonempty, default=Path(__file__).resolve().parent.parent)
+    parser.add_argument("--base", type=nonempty, help="git ref to compare against for the append-only check")
+    parser.add_argument("--digest", type=nonempty, metavar="RECORD",
                         help="print the target_sha256 to quote for a record file, then exit")
     args = parser.parse_args(argv)
     try:

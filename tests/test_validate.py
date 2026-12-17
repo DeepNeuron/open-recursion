@@ -260,6 +260,16 @@ def test_unreadable_digest_input_prints_no_pin(tmp_path, capsys, directory):
     assert "Traceback" not in result.err
 
 
+@pytest.mark.parametrize("option", ["--digest", "--base", "--root"])
+def test_empty_cli_value_is_not_an_omitted_option(option, capsys):
+    with pytest.raises(SystemExit) as exc:
+        main([option, ""])
+    assert exc.value.code == 2
+    output = capsys.readouterr()
+    assert not output.out
+    assert option in output.err and "nonempty" in output.err
+
+
 @pytest.mark.parametrize("text", [
     "", "RES-0001", "- id: RES-0001",  # Not a record mapping.
     "date: !!timestamp 2026-01-01", "payload: !!binary YQ==", "items: !!set {x, y}",
