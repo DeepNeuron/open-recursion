@@ -13,6 +13,9 @@ $defs:
   text:
     type: string
     minLength: 1
+  independence_justification:
+    type: string
+    pattern: '\S'
   independence_class:
     enum:
       - self

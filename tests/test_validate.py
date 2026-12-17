@@ -380,6 +380,18 @@ def standing_entry(**over):
     return entry
 
 
+def test_standing_evaluator_requires_a_written_justification(repo):
+    path = "participants/reviewer.yaml"
+    reviewer = participant("reviewer", "human")
+    entry = standing_entry()
+    entry["evaluators"][0]["justification"] = "\t "
+    reviewer["standing"].append(entry)
+    write(repo, path, reviewer)
+    finding, = validate(repo)
+    assert (finding.code, finding.path) == ("SCHEMA", path)
+    assert "standing/0/evaluators/0/justification" in finding.message
+
+
 def test_measured_standing_passes(repo):
     edit(repo, "participants/claude.yaml", lambda d: d["standing"].append(standing_entry()))
     assert validate(repo) == []
@@ -617,6 +629,22 @@ def pinned_reproduction(root):
     ver = verification("VER-0001", "outsider", "human-external", "reproduction")
     ver["target_sha256"] = record_digest(load_yaml(root / "results/RES-0001.yaml"))
     write(root, "verifications/VER-0001.yaml", ver)
+
+
+@pytest.mark.parametrize("blank", [" ", "\t\n", "\u00a0"])
+def test_blank_independence_justification_cannot_support_confirmation(repo, blank):
+    add_cast(repo)
+    add_result(repo, status="independently-confirmed")
+    pinned_reproduction(repo)
+    path = "verifications/VER-0001.yaml"
+    edit(repo, path, lambda d: d["independence"].update(justification=blank))
+    findings = validate(repo)
+    assert any(f.code == "SCHEMA" and f.path == path and "independence/justification" in f.message
+               for f in findings)
+    assert any(f.code == "CONF" and f.path == "results/RES-0001.yaml" for f in findings)
+
+    edit(repo, path, lambda d: d["independence"].update(justification="\nNo affiliation.\n"))
+    assert validate(repo) == []
 
 
 def test_pinned_verification_passes(repo):
@@ -881,6 +909,17 @@ def test_do_not_proceed_blocks_grant(repo):
     write(repo, "authorizations/AUTH-0001.yaml",
           authorization(reviews=[risk_review("reviewer", rec="do-not-proceed")]))
     assert "RISK" in codes(repo)
+
+
+def test_each_risk_review_requires_a_written_justification(repo):
+    add_cast(repo)
+    path = "authorizations/AUTH-0001.yaml"
+    reviews = [risk_review("reviewer"), risk_review("outsider")]
+    reviews[1]["independence"]["justification"] = " \n"
+    write(repo, path, authorization(reviews=reviews))
+    finding, = validate(repo)
+    assert (finding.code, finding.path) == ("SCHEMA", path)
+    assert "risk_reviews/1/independence/justification" in finding.message
 
 
 def test_independent_human_review_allows_grant(repo):

@@ -28,7 +28,7 @@ properties:
           required: [class, justification]
           properties:
             class: {$ref: "#/$defs/independence_class"}
-            justification: {$ref: "#/$defs/text"}
+            justification: {$ref: "#/$defs/independence_justification"}
         summary: {$ref: "#/$defs/text"}
         recommendation: {enum: [proceed, proceed-with-conditions, do-not-proceed]}
   status: {enum: [proposed, granted, denied, expired, revoked]}
