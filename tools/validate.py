@@ -121,6 +121,19 @@ def load_yaml(path: Path):
         return yaml.load(fh, Loader=_Loader)
 
 
+def pin_status(kind: str, record: dict, pin: str | None, *, digest: str | None = None) -> str:
+    """Classify a verification against a schema-valid target, without awarding credit."""
+    if pin is None:
+        return "unpinned"
+    if pin == (digest if digest is not None else record_digest(record)):
+        return "matches"
+    if kind == "result" and record["status"] == "retracted":
+        original = {k: v for k, v in record.items() if k != "retraction_reason"}
+        if pin == record_digest(original):
+            return "historical"
+    return "stale"
+
+
 @dataclass(frozen=True)
 class Finding:
     code: str
@@ -416,14 +429,10 @@ def validate(root, base: str | None = None) -> list[Finding]:
         if target is None:
             add("REF", rel, f"target {data['target']!r} is not a record")
         pinned = data.get("target_sha256")
-        stale = target is not None and pinned is not None and pinned != record_digest(target[1])
-        # A retraction adds a required reason. Keep a pin of the original
-        # result as history only, never as evidence for the revised record.
-        historical = (
-            stale and target[0] == "result" and target[1]["status"] == "retracted"
-            and pinned == record_digest({k: v for k, v in target[1].items() if k != "retraction_reason"})
-        )
-        if stale and not historical:
+        state = pin_status(target[0], target[1], pinned) if target is not None else None
+        # Both kinds of outdated pins lose credit. Only a stale pin is a violation.
+        stale = state in ("historical", "stale")
+        if state == "stale":
             add("STALE", rel, f"{data['target']} has changed since this verification checked it "
                               "(target_sha256 does not match), so it no longer supports the target's status")
         verifier = data["verifier"]
