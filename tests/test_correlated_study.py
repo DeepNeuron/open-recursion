@@ -109,6 +109,12 @@ def test_all_attempts_failed_is_no_pair_evidence(fixture):
     assert report["clean"]["overall"]["within"]["both_wrong_rate"] is None
 
 
+@pytest.mark.parametrize("flag", ["failed-execution", "false", 1, None])
+def test_python_caller_must_supply_a_boolean_completion_flag(fixture, flag):
+    with pytest.raises(ValueError, match="completed"):
+        study(*fixture, completed=flag)
+
+
 def test_no_inference_for_partial_or_inconsistent_data(fixture):
     plan, ledger = fixture
     extra = ["other", "reported", "13"]

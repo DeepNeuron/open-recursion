@@ -100,6 +100,9 @@ def summarize(rows):
 
 
 def study(plan, ledger, *, completed):
+    """Pass completed=False for a failed execution, even with a full ledger."""
+    if not isinstance(completed, bool):
+        raise ValueError("completed must be True or False")
     groups = cells(plan)
     families = plan["families"]
     roster = [f"{f['id']}/{s}/{k}" for f in families for s in SIBLINGS for k in SLOTS]
