@@ -23,9 +23,19 @@ jobs:
         env:
           EVENT: ${{ github.event_name }}
           BASE_REF: ${{ github.base_ref }}
+          PUSH_BEFORE: ${{ github.event.before }}
+          PUSH_CREATED: ${{ github.event.created }}
         run: |
           if [ "$EVENT" = "pull_request" ]; then
             python tools/validate.py --base "origin/$BASE_REF"
+          elif [ "$PUSH_CREATED" != "true" ]; then
+            # --base compares from the merge base. A missing or divergent
+            # previous tip cannot establish what this push removed.
+            if ! git merge-base --is-ancestor "$PUSH_BEFORE" HEAD; then
+              echo "::error::Cannot verify append-only records. Check for missing or rewritten main history."
+              exit 1
+            fi
+            python tools/validate.py --base "$PUSH_BEFORE"
           elif git rev-parse --verify -q HEAD~1 >/dev/null; then
             python tools/validate.py --base HEAD~1
           else
