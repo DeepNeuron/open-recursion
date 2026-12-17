@@ -28,6 +28,10 @@ python3 calibration/paired-review/score.py --example \
   calibration/paired-review/example/key.json calibration/paired-review/example/grades.json
 ```
 
+Supply the digest committed before the run. If a wrapper repeats
+`--key-sha256`, every value must agree. Conflicting values or a mismatch
+with the exact key bytes cause exit 2 with no score report.
+
 ## Before issuing held-out cases
 
 1. A case author creates 24 distinct fictional investigations using original
