@@ -50,11 +50,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("roster", type=Path)
     parser.add_argument("ledger", type=Path)
-    parser.add_argument("--roster-sha256", required=True, help="digest published before observation")
+    parser.add_argument("--roster-sha256", required=True, action="append",
+                        help="digest published before observation")
     args = parser.parse_args()
+    if len(set(args.roster_sha256)) != 1:
+        parser.error("conflicting --roster-sha256 commitments")
     try:
         raw = args.roster.read_bytes()
-        if hashlib.sha256(raw).hexdigest() != args.roster_sha256:
+        if hashlib.sha256(raw).hexdigest() != args.roster_sha256[0]:
             raise ValueError("roster differs from the supplied SHA-256 commitment")
         report = coverage(json.loads(raw), json.loads(args.ledger.read_bytes()))
     except (ValueError, OSError) as exc:

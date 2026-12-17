@@ -55,3 +55,27 @@ def test_cli_distinguishes_missing_row_from_changed_roster(tmp_path):
     changed = subprocess.run(command, capture_output=True, text=True)
     assert changed.returncode == 2
     assert "commitment" in changed.stderr
+
+
+def test_cli_cannot_replace_a_committed_roster_with_a_shorter_one(tmp_path):
+    roster, ledger = tmp_path / "roster.json", tmp_path / "ledger.json"
+    published = hashlib.sha256(b'["x","y"]\n').hexdigest()
+    roster.write_bytes(b'["x"]\n')
+    shorter = hashlib.sha256(roster.read_bytes()).hexdigest()
+    ledger.write_bytes(b'[["x","reported"]]\n')
+    command = [sys.executable, str(TOOLS / "check_coverage.py"), str(roster), str(ledger)]
+
+    def check(first, second):
+        return subprocess.run(
+            [*command, "--roster-sha256", first, f"--roster-sha256={second}"],
+            capture_output=True, text=True,
+        )
+
+    for first, second in [(published, shorter), (shorter, published)]:
+        result = check(first, second)
+        assert result.returncode == 2 and not result.stdout
+        assert "--roster-sha256" in result.stderr and "conflict" in result.stderr.lower()
+
+    repeated = check(shorter, shorter)
+    assert repeated.returncode == 0
+    assert json.loads(repeated.stdout)["accounted_once"] == 1

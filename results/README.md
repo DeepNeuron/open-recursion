@@ -36,6 +36,8 @@ For the example, the report lists `p04` as missing and counts each of the other
 three statuses once. Missing, unexpected or duplicate IDs produce exit 1.
 Exit 0 requires exactly one entry per planned ID and no extra IDs. A ledger
 where every planned run failed can still meet that condition.
-Invalid input or a digest mismatch produces exit 2. Read the digest from the
-pre-run commitment. The checker cannot establish when a digest was published,
-why a slot is missing, whether its status is true, or what the roster omitted.
+Invalid input, a digest mismatch or conflicting `--roster-sha256` values
+produce exit 2 and no report. Repeating the same digest is allowed.
+Read the digest from the pre-run commitment. The checker cannot establish
+when a digest was published, why a slot is missing, whether its status is
+true, or what the roster omitted.
