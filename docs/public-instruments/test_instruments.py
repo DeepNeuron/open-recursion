@@ -37,6 +37,24 @@ class InstrumentsTests(unittest.TestCase):
         self.assertEqual(reference_review([r], "r", "observation"), "type_mismatch")
         self.assertEqual(reference_review([r], " r ", "report"), "unresolved")
 
+    def test_compare_requires_exact_values_on_both_sides(self):
+        for value, other in [(True, Fraction(1)), (False, 0), ("missing", "missing"),
+                             ([], []), (0.1, Fraction(1, 10)), (None, Fraction(1))]:
+            with self.subTest(value=value):
+                a = Record("a", Kind.REPORT, "example", value)
+                b = Record("b", Kind.PREDICTION, "example", other)
+                self.assertEqual(compare_values(a, b), "unresolved")
+                self.assertEqual(compare_values(b, a), "unresolved")
+
+    def test_compare_preserves_exact_integer_and_fraction_values(self):
+        n = 2**80
+        a = Record("a", Kind.REPORT, "example", n)
+        b = Record("b", Kind.PREDICTION, "example", Fraction(2*n, 2))
+        c = Record("c", Kind.OBSERVATION, "example", Fraction(2*n + 1, 2))
+        self.assertEqual(compare_values(a, b), "equal")
+        self.assertEqual(compare_values(a, c), "different")
+        self.assertEqual(compare_values(c, b), "different")
+
     def test_unknown(self):
         a = Record("a", Kind.REPORT, "unknown")
         self.assertEqual(compare_values(a,a), "unresolved")

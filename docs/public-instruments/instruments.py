@@ -17,7 +17,7 @@ class Record:
     identifier: str
     kind: Kind
     source: str
-    value: Fraction | None = None
+    value: Fraction | int | None = None
 
 def evaluate_polynomial(coefficients, x):
     """Exact rational evaluation; coefficients ordered constant first."""
@@ -43,7 +43,9 @@ def reference_review(records, identifier, expected_kind):
 
 def compare_values(left, right):
     """Compare values without merging identities or elevating source standing."""
-    if left.value is None or right.value is None:
+    # bool is an int subclass, so check for plain integers explicitly.
+    if not all(type(value) is int or isinstance(value, Fraction)
+               for value in (left.value, right.value)):
         return "unresolved"
     return "equal" if left.value == right.value else "different"
 

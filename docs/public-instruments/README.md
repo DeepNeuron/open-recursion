@@ -21,6 +21,13 @@ string values (for example, `"report"`). A missing or ambiguous ID or an
 unknown kind on either side returns `"unresolved"`. A `"type_match"` says
 nothing about the truth of the record or the trustworthiness of its source.
 
+Use a plain integer or a `Fraction` for each value passed to `compare_values`.
+For example, `Fraction(1, 10)` represents one tenth exactly. If either value
+is missing or has another type, including a Boolean, float or string, the
+comparison returns `"unresolved"`. For example, Python treats `True == 1`
+as true, but the tool returns `"unresolved"` for that pair. It cannot
+recover an original type after a caller converts the value.
+
 See [research observations](OBSERVATIONS.md) and [disclosure scope](DISCLOSURE.md).
 
 The repository's Apache-2.0 license applies to this contribution upon authorized publication. No rights to third-party model weights are granted here. No new operational authority is granted. The existing proposed boundary B-0001 and open objection OBJ-0001 remain unchanged.
