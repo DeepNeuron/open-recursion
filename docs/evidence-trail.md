@@ -1,0 +1,41 @@
+# Inspect a result's evidence trail
+
+From the checkout, install `tools/requirements.txt` and run:
+
+```sh
+python tools/evidence_trail.py RES-0001
+python tools/evidence_trail.py RES-0001 --format json
+```
+
+Use `--root PATH` for another local record tree using this checkout's schemas.
+Markdown links are relative to that tree. The report lists the recorded result
+status and outcome, the preregistration and hypothesis, and direct verification
+records in filename order. Both formats show each verification’s `checked`
+list beside its outcome: confirming provenance does not confirm semantic
+correctness. The report does not inspect reviews of the preregistration or
+hypothesis, open referenced artifacts, or execute reproduction commands.
+
+## Worked example (synthetic)
+
+The end-to-end fixture in `tests/test_evidence_trail.py` follows
+`RES-0001 → PRE-0001 → H-0001`, using the public founding hypothesis as a
+link target only. It does not assert any result about that hypothesis. The
+fixture reports one confirming reproduction with a matching pin, one disputing
+reproduction with a stale pin, and one partial reproduction without a pin.
+It retains all three and flags the mixed recorded outcomes, leaving the reader
+to inspect the checked aspects, methods, and pins rather than treating the report as a vote.
+
+```sh
+python -m pytest tests/test_evidence_trail.py -q
+```
+
+The pin comparison uses the validator's canonical record digest, which
+excludes top-level status. A matching pin does not verify artifact bytes or
+authenticate the reviewer. An independence class is a recorded declaration.
+Missing or invalid records appear under gaps; the scan can encounter an invalid
+verification whose intended target cannot be determined. The report cannot
+detect unrecorded evidence or determine which claim is true.
+
+Exit 0 means the requested result was readable, not that the trail is complete.
+Exit 1 means the result was missing or invalid. Exit 2 means invalid input or
+an I/O error. Keep using `tools/validate.py` for governance checks.
