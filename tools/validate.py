@@ -161,6 +161,13 @@ def load_schemas(root: Path) -> dict:
     return schemas
 
 
+def is_numbered_record_id(ref: str) -> bool:
+    """Recognize a bare ID from the governance record table in a free-text field."""
+    prefix, _, number = ref.partition("-")
+    return (prefix in NUMBERED_RECORD_PREFIXES and len(number) == 4
+            and number.isascii() and number.isdigit())
+
+
 def read_error(exc: OSError | UnicodeDecodeError) -> str:
     if isinstance(exc, UnicodeDecodeError):
         return "invalid UTF-8"
@@ -307,13 +314,6 @@ def validate(root, base: str | None = None) -> list[Finding]:
             return None
         return found[1]
 
-    def check_standing_source(rel, source, role):
-        # Calibration task IDs can also come from outside this registry.
-        prefix, _, number = source.partition("-")
-        if (prefix in NUMBERED_RECORD_PREFIXES and len(number) == 4
-                and number.isascii() and number.isdigit() and source not in records):
-            add("REF", rel, f"{role} {source!r} is not a record")
-
     def holds(pid, permission):
         return any(
             g["participant"] == pid and g["permission"] == permission
@@ -379,7 +379,8 @@ def validate(root, base: str | None = None) -> list[Finding]:
                 if not entry["evaluators"]:
                     add("STAND", rel, f"{where}: n > 0 requires at least one evaluator")
             for j, source in enumerate(entry["provenance"]):
-                check_standing_source(rel, source, f"standing[{i}].provenance[{j}]")
+                if is_numbered_record_id(source) and source not in records:
+                    add("REF", rel, f"standing[{i}].provenance[{j}] {source!r} is not a record")
             unc = entry["uncertainty"]
             measurements = {"estimate": entry["estimate"]}
             if unc is not None:
