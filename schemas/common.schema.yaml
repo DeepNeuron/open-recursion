@@ -13,7 +13,7 @@ $defs:
     pattern: "^[0-9a-f]{64}$"
   text:
     type: string
-    minLength: 1
+    pattern: '\S'
   independence_justification:
     type: string
     pattern: '\S'

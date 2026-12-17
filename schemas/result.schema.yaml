@@ -25,7 +25,8 @@ properties:
           additionalProperties: false
           required: [path, sha256]
           properties:
-            path: {$ref: "#/$defs/text"}
+            # A literal filename can consist entirely of spaces.
+            path: {type: string, minLength: 1}
             sha256: {$ref: "#/$defs/sha256"}
   deviations_from_prereg:
     description: Required even when empty, so that "none" is a statement.

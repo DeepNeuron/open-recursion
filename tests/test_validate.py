@@ -1113,6 +1113,44 @@ def test_research_items_cannot_be_blank(repo, rel, field, values, bad_index):
     assert f"{field}/{bad_index}:" in findings[0].message
 
 
+def test_research_text_cannot_be_whitespace(repo):
+    add_result(repo)
+    hypothesis = "hypotheses/H-0001.yaml"
+    pre = "prereg/PRE-0001.yaml"
+    edit(repo, hypothesis, lambda d: d.update(statement="\u00a0"))
+    edit(repo, pre, lambda d: d.update(design="\t\n", analysis_plan="\u2003"))
+    errors = {(f.path, f.message.split(":", 1)[0]) for f in validate(repo) if f.code == "SCHEMA"}
+    assert errors == {(hypothesis, "statement"), (pre, "design"), (pre, "analysis_plan")}
+
+
+def test_consequential_prereg_cannot_use_a_blank_risk_review_summary(repo):
+    add_cast(repo)
+    add_result(repo, risk_class="consequential")
+    pre = "prereg/PRE-0001.yaml"
+    edit(repo, pre, lambda d: d.update(authorization="AUTH-0001"))
+    path = "authorizations/AUTH-0001.yaml"
+    review = risk_review("reviewer")
+    review["summary"] = " \n "
+    write(repo, path, authorization(reviews=[review]))
+    findings = validate(repo)
+    assert any(f.code == "SCHEMA" and f.path == path and "risk_reviews/0/summary" in f.message
+               for f in findings)
+    assert any(f.code == "REF" and f.path == pre and "AUTH-0001" in f.message for f in findings)
+
+
+def test_multiline_text_and_literal_artifact_paths(repo):
+    add_result(repo)
+    edit(repo, "prereg/PRE-0001.yaml", lambda d: d.update(
+        design="\n  Compare two groups.\n", analysis_plan="\tCount misses.\nReport ties.\n",
+    ))
+    result = "results/RES-0001.yaml"
+    edit(repo, result, lambda d: d["reproduction"]["artifacts"][0].update(path=" "))
+    assert validate(repo) == []
+    edit(repo, result, lambda d: d["reproduction"]["artifacts"][0].update(path=""))
+    assert any(f.code == "SCHEMA" and "reproduction/artifacts/0/path" in f.message
+               for f in validate(repo))
+
+
 def test_research_items_allow_text_and_an_open_proposal(repo):
     add_result(repo)
     edit(repo, "prereg/PRE-0001.yaml", lambda d: d.update(metrics=["  Recall\n", "False alarms"]))
