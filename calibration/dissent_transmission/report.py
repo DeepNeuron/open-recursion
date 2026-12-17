@@ -130,14 +130,25 @@ def unique(pairs):
     return obj
 
 
+class ConsistentValue(argparse.Action):
+    """Do not let a later flag silently replace a commitment or failure."""
+
+    def __call__(self, parser, namespace, values, option_string=None):
+        previous = getattr(namespace, self.dest)
+        if previous is not None and values != previous:
+            raise argparse.ArgumentError(self, "conflicting values")
+        setattr(namespace, self.dest, values)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     for name in COMMITTED:
         parser.add_argument(name, type=Path)
-        parser.add_argument(f"--{name}-sha256", required=True)
+        parser.add_argument(f"--{name}-sha256", action=ConsistentValue, required=True)
     parser.add_argument("replies", type=Path)
     parser.add_argument("salts", type=Path)
-    parser.add_argument("--run-status", choices=("completed", "failed-execution"), required=True)
+    parser.add_argument("--run-status", action=ConsistentValue, required=True,
+                        choices=("completed", "failed-execution"))
     args = parser.parse_args(argv)
     try:
         salts = json.loads(args.salts.read_bytes(), object_pairs_hook=unique)

@@ -68,7 +68,9 @@ python -m calibration.dissent_transmission.report \
   even if every row is present. Missing, duplicate or extra rows give a
   coverage audit without scores. Mismatched commitments identify the
   affected files and stop before scoring.
-* **Exit 2** indicates a file or input format error.
+* **Exit 2** indicates a file or input format error. Conflicting values
+  for the same commitment or run status stop the command before scoring.
+  Repeating the same value is allowed.
 
 Matching bytes cannot establish when they were committed, whether the
 keys or prompts are correct, or what was actually sent to a reviewer.

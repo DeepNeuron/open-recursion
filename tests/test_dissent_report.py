@@ -120,7 +120,8 @@ def test_bad_inputs_cannot_overwrite_slots_or_invent_balance(run):
         report(*run, completed=True)
 
 
-def test_exact_salted_commitments_and_operator_status(run, tmp_path, capsys):
+@pytest.fixture
+def command(run, tmp_path):
     salts = dict(packets="17" * 32, keys="fe" * 32, assignments="21" * 32)
     paths = [tmp_path / name for name in ("packets", "keys", "assignments", "replies", "salts")]
     for path, data in zip(paths, ("fixture packets", *run, salts)):
@@ -130,6 +131,11 @@ def test_exact_salted_commitments_and_operator_status(run, tmp_path, capsys):
         digest = hashlib.sha256(bytes.fromhex(salts[path.name]) + path.read_bytes()).hexdigest()
         args.extend([f"--{path.name}-sha256", digest])
     args.extend(["--run-status", "completed"])
+    return args, paths
+
+
+def test_exact_salted_commitments_and_operator_status(command, capsys):
+    args, paths = command
     assert main(args) == 0
     assert json.loads(capsys.readouterr().out)["contrast"]["mean"] == 1
     for path in paths[:3]:
@@ -146,3 +152,17 @@ def test_exact_salted_commitments_and_operator_status(run, tmp_path, capsys):
     with pytest.raises(SystemExit) as exc:
         main(args)
     assert exc.value.code == 2 and "duplicate JSON key" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize("option", ["--run-status", "--packets-sha256", "--keys-sha256", "--assignments-sha256"])
+def test_cli_rejects_conflicting_values_in_either_order(command, option, capsys):
+    args, _ = command
+    other = "failed-execution" if option == "--run-status" else "0" * 64
+    for conflict in ([option, other, *args], [*args, f"{option}={other}"]):
+        with pytest.raises(SystemExit) as exc:
+            main(conflict)
+        output = capsys.readouterr()
+        assert exc.value.code == 2 and not output.out
+        assert option in output.err and "conflict" in output.err.lower()
+
+    assert main([*args, option, args[args.index(option) + 1]]) == 0
