@@ -897,38 +897,20 @@ def format_replay_report(result: ReplayResult) -> str:
             lines.append("  excluded files (not eligible):")
             for name, reason in sorted(exp["excluded"].items()):
                 lines.append(f"    {name}: {reason}")
-        eligible = exp["eligible_results"]
+        if exp["same_path_pairs"] == 0:
+            lines += [
+                "",
+                "The historical false-alarm check is vacuous. No eligible",
+                "result contains two entries with the same artifact path.",
+            ]
+            if result.compat_ok:
+                lines.append("The clean comparison uses synthetic fixtures only.")
     else:
         lines += [
             "",
-            "Artifact exposure on the historical corpus could not be "
-            "counted;",
-            "eligibility below falls back to the raw file count.",
+            "Historical comparison opportunities unknown. File counts",
+            "alone cannot establish whether a path occurs twice in one result.",
         ]
-        eligible = result.counts.get(fires_on, 0)
-    if eligible == 0:
-        if result.counts.get(fires_on, 0) == 0:
-            held = f"holds 0 {fires_on} records"
-        else:
-            held = (f"holds {result.counts.get(fires_on, 0)} {fires_on} "
-                    f"file(s), of which 0 are eligible records")
-        lines += [
-            "",
-            f"NOTE: the historical corpus {held}, and {fires_on} records "
-            f"are the",
-            "only kind the candidate can fire on. The historical "
-            "false-alarm leg is",
-        ]
-        if result.compat_ok:
-            lines += [
-                "therefore vacuous for this case and is recorded as such; "
-                "the non-vacuous",
-                "false-alarm evidence is the compatibility leg below, run "
-                "over clean planted",
-                f"{fires_on} records.",
-            ]
-        else:
-            lines.append("therefore vacuous for this case.")
     lines += [
         "",
         f"Incumbent run (candidate disabled): "

@@ -1118,6 +1118,35 @@ def test_replay_vacuity_follows_eligible_results_not_file_count(repo):
     assert "vacuous" in format_replay_report(result)
 
 
+@pytest.mark.parametrize("paths, pairs", [
+    ([], 0),
+    (["out.csv"], 0),
+    (["out.csv", "other/out.csv"], 0),
+    (["out.csv", "out.csv"], 1),
+])
+def test_replay_reports_opportunities_within_a_result(tmp_path, paths, pairs):
+    root = controlled_corpus(tmp_path)
+    add_result(root)
+    edit(root, "results/RES-0001.yaml", lambda d: d["reproduction"].update(
+        artifacts=[{"path": path, "sha256": SHA} for path in paths]))
+    result = run_replay("PR-20", root)
+    assert result.verdict == "PASS"
+    assert result.exposure["eligible_results"] == 1
+    assert result.exposure["same_path_pairs"] == pairs
+    assert ("vacuous" in format_replay_report(result)) == (pairs == 0)
+
+
+def test_replay_does_not_infer_exposure_from_file_count(tmp_path, monkeypatch):
+    root = controlled_corpus(tmp_path)
+    add_result(root)
+    monkeypatch.setattr("validate._result_exposure", lambda root: None)
+    result = run_replay("PR-20", root)
+    assert result.counts["result"] == 1
+    report = format_replay_report(result)
+    assert "comparison opportunities unknown" in report
+    assert "vacuous" not in report
+
+
 def occupy_fixture_path(root, rel):
     template = "results/RES-0001.yaml" if rel.startswith("results/") else "prereg/PRE-0001.yaml"
     record = load_yaml(root / template)
