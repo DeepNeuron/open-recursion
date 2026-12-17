@@ -14,7 +14,7 @@ import yaml
 
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "tools"))
-from validate import RECORD_DIRS, corpus_counts, format_replay_report, load_yaml, main, record_digest, run_replay, validate, validate_report  # noqa: E402
+from validate import RECORD_DIRS, corpus_counts, format_replay_report, load_yaml, main, record_digest, run_replay, validate  # noqa: E402
 
 SHA = "a" * 64
 
@@ -908,26 +908,22 @@ def test_renaming_a_record_is_detected(repo):
     assert "APPEND" in codes(repo, base="main")
 
 
-# --- shadow rules -----------------------------------------------------------
+# --- validation and replay --------------------------------------------------
 
-def test_artifact_is_binding_by_default_and_shadow_only_on_request(repo):
+def test_replay_keeps_artifact_binding_in_ordinary_validation(repo):
     add_result(repo)
     edit(repo, "results/RES-0001.yaml", lambda d: d["reproduction"]["artifacts"].append(
         {"path": "out.csv", "sha256": "b" * 64}))
-    # ARTIFACT is binding on main: the default report and validate() both
-    # return the finding, and the shadow stream is empty.
-    assert [(f.code, f.path) for f in validate(repo)] == [("ARTIFACT", "results/RES-0001.yaml")]
-    binding, shadow = validate_report(repo)
-    assert [(f.code, f.path) for f in binding] == [("ARTIFACT", "results/RES-0001.yaml")]
-    assert shadow == []
-    # Shadow reporting happens only when a caller asks for it explicitly.
-    binding, shadow = validate_report(repo, shadow={"ARTIFACT"})
-    assert binding == []
-    assert [(f.code, f.path) for f in shadow] == [("ARTIFACT", "results/RES-0001.yaml")]
-    assert "[0]" in shadow[0].message and "[1]" in shadow[0].message
+    findings = validate(repo)
+    assert [(f.code, f.path) for f in findings] == [("ARTIFACT", "results/RES-0001.yaml")]
+    assert "[0]" in findings[0].message and "[1]" in findings[0].message
+    replay = run_replay("PR-20", repo)
+    assert replay.incumbent_findings == []
+    assert replay.candidate_shadow_findings == findings
+    assert validate(repo) == findings
 
 
-def test_shadow_artifact_digests_are_scoped_to_path_and_result(repo):
+def test_replay_artifact_digests_are_scoped_to_path_and_result(repo):
     add_result(repo)
     rel = "results/RES-0001.yaml"
     second = load_yaml(repo / rel)
@@ -939,15 +935,34 @@ def test_shadow_artifact_digests_are_scoped_to_path_and_result(repo):
         {"path": "copy.csv", "sha256": SHA},
         {"path": "other/out.csv", "sha256": "c" * 64},
     ]))
-    assert validate_report(repo) == ([], [])
+    replay = run_replay("PR-20", repo)
+    assert replay.compat_ok
+    assert replay.candidate_shadow_findings == []
 
 
-def test_shadow_mode_can_be_requested_for_a_binding_rule(repo):
-    edit(repo, "objections/OBJ-0001.yaml", lambda d: d.update(id="OBJ-0002"))
-    assert "SCHEMA" in codes(repo)
-    binding, shadow = validate_report(repo, shadow={"SCHEMA"})
-    assert "SCHEMA" not in {f.code for f in binding}
-    assert {f.code for f in shadow} == {"SCHEMA"}
+@pytest.mark.parametrize("args", [
+    ["--shadow", "ARTIFACT"],
+    ["--shadow", "SCHEMA"],
+    ["--replay", "PR-20", "--base", "origin/main"],
+    ["--replay", "PR-20", "--digest", "hypotheses/H-0001.yaml"],
+    ["--replay", "unregistered"],
+])
+def test_cli_rejects_rule_overrides_and_mixed_replay_commands(repo, args, capsys):
+    with pytest.raises(SystemExit) as error:
+        main(["--root", str(repo), *args])
+    assert error.value.code == 2
+    assert capsys.readouterr().out == ""
+
+
+def test_replay_pass_does_not_imply_valid_records(repo, capsys):
+    (repo / "results/RES-0001.yaml").write_text("id: [", encoding="utf-8")
+    assert main(["--root", str(repo), "--replay", "PR-20"]) == 0
+    report = capsys.readouterr().out
+    assert "VERDICT: PASS" in report
+    assert "Diagnostic only" in report
+    assert "OK: records" not in report
+    assert main(["--root", str(repo)]) == 1
+    assert "[SCHEMA] results/RES-0001.yaml" in capsys.readouterr().out
 
 
 def test_cli_conflicting_manifest_exits_1(repo, capsys):
@@ -1025,25 +1040,23 @@ def test_replay_pr20_reproduces_known_behavior(tmp_path):
 
 # --- replay review regressions (PR #53) -------------------------------------
 
-def test_disabled_rule_is_skipped_not_filtered(repo, monkeypatch):
+def test_incumbent_skips_artifact_check(repo, monkeypatch):
+    import validate as validator
+
     add_result(repo)
-    edit(repo, "results/RES-0001.yaml", lambda d: d["reproduction"]["artifacts"].append(
-        {"path": "out.csv", "sha256": "b" * 64}))
+    calls = []
+    check = validator._check_artifacts
 
-    def forbidden(*args):
-        raise AssertionError("a disabled rule's check must not execute")
+    def tracked(add, data, rel):
+        calls.append(data["id"])
+        check(add, data, rel)
 
-    # If the ARTIFACT check ran at all under disabled={"ARTIFACT"}, this
-    # raises: a disabled rule is skipped before execution, not run and
-    # then filtered out of the findings.
-    monkeypatch.setattr("validate._check_artifacts", forbidden)
-    binding, shadow = validate_report(repo, disabled={"ARTIFACT"})
-    assert not any(f.code == "ARTIFACT" for f in binding + shadow)
-    # Positive control: the same corpus, checked with the rule enabled,
-    # does report the finding.
-    monkeypatch.undo()
-    binding, shadow = validate_report(repo)
-    assert [(f.code, f.path) for f in binding] == [("ARTIFACT", "results/RES-0001.yaml")]
+    monkeypatch.setattr(validator, "_check_artifacts", tracked)
+    assert run_replay("PR-20", repo).verdict == "PASS"
+    # Each snapshot runs twice. Only the candidate checks artifacts.
+    assert calls.count("RES-0001") == 3
+    for rid in ("RES-9001", "RES-9002", "RES-9003"):
+        assert calls.count(rid) == 1
 
 
 def test_replay_catch_is_pinned_to_the_planted_record(repo):

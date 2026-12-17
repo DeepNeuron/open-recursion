@@ -6,13 +6,12 @@ true, complete, or written by its stated author. See GOVERNANCE.md for the
 rule table and GOVERNANCE_LIMITATIONS.md for what is out of reach.
 
 Usage:
-    python tools/validate.py [--root PATH] [--base GIT_REF] [--shadow CODE]
+    python tools/validate.py [--root PATH] [--base GIT_REF]
     python tools/validate.py --digest RECORD.yaml
     python tools/validate.py [--root PATH] --replay CASE
 
-Exit status is 0 when no binding rule is violated, 1 otherwise. Shadow
-findings are reported for measurement only and never affect the exit
-status. A replay exits 0 when the case passes its pre-registered legs.
+Validation exits 1 for any violation. Replay exits 0 when its diagnostic
+checks pass, even if the input corpus has unrelated violations.
 """
 from __future__ import annotations
 
@@ -69,14 +68,6 @@ VERIFIER_KIND = {
     "same-provider": "model",
     "cross-provider-model": "model",
 }
-
-# Rule modes. Every rule is binding by default: its findings are violations
-# and fail validation. A rule runs in shadow mode — its findings reported in
-# a separate stream, for measurement only, never binding — only when a
-# caller asks for it explicitly: the --shadow flag, or the replay machinery,
-# which constructs its modes locally for each run (see run_replay). No rule
-# is shadow by default, and nothing in this tool promotes a rule, demotes
-# one, or changes any rule's status on its own.
 
 
 DIGEST_EXCLUDED = ("status",)
@@ -194,17 +185,17 @@ def _check_artifacts(add, data, rel):
                                  f"give different SHA-256 digests for {path!r}")
 
 
-def _validate(root, base, modes) -> tuple[list[Finding], list[Finding]]:
+def validate(root, base: str | None = None) -> list[Finding]:
+    """Return all violations of the binding rules."""
+    return _validate(root, base, before_pr20=False)
+
+
+def _validate(root, base, *, before_pr20: bool) -> list[Finding]:
     root = Path(root)
     out: list[Finding] = []
-    shadow_out: list[Finding] = []
 
     def add(code, path, message):
-        mode = modes.get(code, "binding")
-        if mode == "off":
-            return
-        target = shadow_out if mode == "shadow" else out
-        target.append(Finding(code, str(path), message))
+        out.append(Finding(code, str(path), message))
 
     schemas = load_schemas(root)
     records: dict[str, tuple[str, dict, str]] = {}  # id -> (kind, data, relpath)
@@ -481,10 +472,8 @@ def _validate(root, base, modes) -> tuple[list[Finding], list[Finding]]:
     # --- result artifacts and CONF ----------------------------------------
     for rid, data, rel in by_kind("result"):
         need_record(rel, data["prereg"], "prereg", "prereg")
-        # A disabled rule is skipped, not run-and-filtered: the check is
-        # guarded here, before any of it executes, so a disabled rule can
-        # neither report nor fail inside a run that claims to exclude it.
-        if modes.get("ARTIFACT", "binding") != "off":
+        # The PR-20 incumbent must skip the check entirely.
+        if not before_pr20:
             _check_artifacts(add, data, rel)
 
         status = data["status"]
@@ -560,38 +549,7 @@ def _validate(root, base, modes) -> tuple[list[Finding], list[Finding]]:
                 elif status.startswith("R"):
                     add("APPEND", path, f"append-only record was renamed to {parts[2]}")
 
-    return out, shadow_out
-
-
-def _rule_modes(shadow=(), disabled=()) -> dict:
-    modes = {}
-    for code in shadow:
-        modes[code] = "shadow"
-    for code in disabled:
-        modes[code] = "off"
-    return modes
-
-
-def validate(root, base: str | None = None) -> list[Finding]:
-    """Binding findings only, under the default rule modes.
-
-    Every rule is binding by default, so this is every finding. Shadow
-    findings are measurements, not violations; use validate_report() with
-    an explicit shadow request to see them.
-    """
-    binding, _ = _validate(root, base, _rule_modes())
-    return binding
-
-
-def validate_report(root, base=None, shadow=(), disabled=()):
-    """(binding, shadow) findings under the given rule modes.
-
-    A rule named in `shadow` reports in the shadow stream instead of the
-    binding stream. A rule named in `disabled` does not run at all; replay
-    uses that to reconstruct incumbent (pre-rule) behavior locally, for one
-    run, without changing any rule's standing mode.
-    """
-    return _validate(root, base, _rule_modes(shadow, disabled))
+    return out
 
 
 # --- replay -----------------------------------------------------------------
@@ -720,7 +678,16 @@ def _fixture_problems(planted_paths, *finding_lists):
     return sorted(problems, key=str)
 
 
-def _run_fixture(hist, dest, code, fixtures):
+def _compare_pr20(root):
+    """Separate ARTIFACT findings only within the PR-20 diagnostic."""
+    incumbent = _validate(root, None, before_pr20=True)
+    candidate = validate(root)
+    binding = [f for f in candidate if f.code != "ARTIFACT"]
+    shadow = [f for f in candidate if f.code == "ARTIFACT"]
+    return incumbent, binding, shadow
+
+
+def _run_fixture(hist, dest, fixtures):
     """Check the whole group before planting any of its records.
 
     Replacing a historical record could invalidate a pin in both runs
@@ -737,8 +704,7 @@ def _run_fixture(hist, dest, code, fixtures):
     _snapshot(hist, dest)
     for pre_id, res_id, artifacts in fixtures:
         _plant_result(dest, pre_id, res_id, artifacts)
-    incumbent, _ = validate_report(dest, disabled={code})
-    binding, shadow = validate_report(dest, shadow={code})
+    incumbent, binding, shadow = _compare_pr20(dest)
     problems = _fixture_problems(paths, incumbent, binding, shadow)
     return incumbent, binding, shadow, problems
 
@@ -796,18 +762,17 @@ def run_replay(case_id, root) -> ReplayResult:
         _snapshot(root, hist)
         counts = corpus_counts(hist)
         exposure = _result_exposure(hist) if case["fires_on"] == "result" else None
-        inc_binding, _ = validate_report(hist, disabled={code})
-        cand_binding, cand_shadow = validate_report(hist, shadow={code})
+        inc_binding, cand_binding, cand_shadow = _compare_pr20(hist)
 
         catch_inc, catch_binding, catch_shadow, catch_problems = _run_fixture(
-            hist, tmp / "catch", code, [
+            hist, tmp / "catch", [
                 ("PRE-9001", "RES-9001", [
                     {"path": "out.csv", "sha256": _REPLAY_SHA_A},
                     {"path": "out.csv", "sha256": _REPLAY_SHA_B},
                 ]),
             ])
         comp_inc, comp_binding, comp_shadow, compat_problems = _run_fixture(
-            hist, tmp / "compat", code, [
+            hist, tmp / "compat", [
                 ("PRE-9002", "RES-9002", [
                     {"path": "out.csv", "sha256": _REPLAY_SHA_A},
                     {"path": "out.csv", "sha256": _REPLAY_SHA_A},
@@ -900,17 +865,10 @@ def format_replay_report(result: ReplayResult) -> str:
     lines = [
         f"REPLAY REPORT — case {result.case}: {case['reference']}",
         "",
-        "Historical replay evidence only. This report records what the "
-        "candidate rule",
-        "would have done on a past corpus; it is not prospective validation "
-        "and says",
-        "nothing about future performance. Disagreements with the incumbent "
-        "rules",
-        "are diagnostics — data about both rule sets — not failures of the "
-        "candidate.",
-        "This report recommends nothing and changes no rule's status; "
-        "promotion",
-        "authority is unchanged and remains human.",
+        "Diagnostic only. PASS means the registered replay checks passed.",
+        "Run ordinary validation separately to check the records.",
+        "Historical evidence cannot establish future performance.",
+        "Disagreements are diagnostic. Rule changes remain a human decision.",
         "",
         f"Candidate rule: {result.candidate} (shadow) — {case['summary']}",
         f"Corpus base: {case['base']}",
@@ -1031,13 +989,12 @@ def run_cli(argv) -> int:
     parser.add_argument("--base", help="git ref to compare against for the append-only check")
     parser.add_argument("--digest", metavar="RECORD",
                         help="print the target_sha256 to quote for a record file, then exit")
-    parser.add_argument("--shadow", action="append", default=[], metavar="CODE",
-                        help="also report this rule code's findings as shadow "
-                             "(non-binding); repeatable")
     parser.add_argument("--replay", choices=sorted(REPLAY_CASES), metavar="CASE",
                         help="run a registered historical replay case and print "
                              "its report; exits 0 only if every leg passes")
     args = parser.parse_args(argv)
+    if args.replay and (args.base is not None or args.digest is not None):
+        parser.error("--replay cannot be combined with --base or --digest")
     try:
         if args.digest:
             print(record_digest(load_yaml(Path(args.digest))))
@@ -1046,16 +1003,12 @@ def run_cli(argv) -> int:
             result = run_replay(args.replay, args.root)
             print(format_replay_report(result))
             return 0 if result.verdict == "PASS" else 1
-        findings, shadow = validate_report(args.root, args.base, shadow=args.shadow)
+        findings = validate(args.root, args.base)
     except yaml.YAMLError as exc:
         print(f"Invalid YAML: {exc}", file=sys.stderr)
         return 1
     for finding in findings:
         print(finding)
-    if shadow:
-        print("\nShadow findings (non-binding — measurement only, never a violation):")
-        for finding in shadow:
-            print(finding)
     if findings:
         print(f"\n{len(findings)} violation(s).")
         return 1
