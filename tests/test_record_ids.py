@@ -3,7 +3,7 @@ import sys
 
 import pytest
 
-from test_validate import REPO, git, write
+from test_validate import REPO, git, prov, repo, validate, write
 
 
 def commit(root, path, title):
@@ -108,6 +108,59 @@ def test_local_replacement_cannot_hide_a_record_id_collision(history):
     assert result.returncode == 0, result.stderr
     assert "collisions: 1" in result.stdout
     assert result.stdout.count("decisions/ADR-0002.yaml") == 2
+
+
+@pytest.fixture
+def shallow_proposal(repo, tmp_path):
+    # main adds two questions. The proposal drops one and edits the
+    # other. At depth two Git sees only start as the merge base because
+    # the edge from side to main is missing.
+    git(repo, "init", "-q", "-b", "start")
+    git(repo, "add", "-A")
+    git(repo, "commit", "-qm", "Before questions")
+    git(repo, "checkout", "-qb", "main")
+    for rid in ("GQ-9998", "GQ-9999"):
+        write(repo, f"questions/{rid}.yaml", {
+            "id": rid, "class": "open-question", "title": rid, "statement": "Synthetic",
+            "raised_by": "claude", "status": "open", "provenance": prov("claude"),
+        })
+    git(repo, "add", "questions")
+    git(repo, "commit", "-qm", "Add two questions")
+    git(repo, "checkout", "-qb", "side")
+    git(repo, "commit", "--allow-empty", "-qm", "Side work")
+    git(repo, "checkout", "-qb", "proposal", "start")
+    git(repo, "merge", "--no-ff", "--no-commit", "side")
+    (repo / "questions/GQ-9998.yaml").unlink()
+    with (repo / "questions/GQ-9999.yaml").open("a", encoding="utf-8") as question:
+        question.write("# Formatting edit\n")
+    git(repo, "add", "-A")
+    git(repo, "commit", "-qm", "Drop one question and edit the other")
+
+    shallow = tmp_path / "shallow"
+    shallow.mkdir()
+    git(shallow, "init", "-q", "-b", "empty")
+    git(shallow, "fetch", "-q", "--depth=2", repo.as_uri(),
+        "main:refs/heads/main", "proposal:refs/heads/proposal")
+    git(shallow, "checkout", "-q", "proposal")
+    return shallow
+
+
+def test_shallow_history_cannot_hide_a_deletion(shallow_proposal, repo):
+    findings = validate(shallow_proposal, base="main")
+    assert any(f.code == "APPEND" and "shallow" in f.message for f in findings)
+    # A direct ancestor is conclusive even in the same shallow checkout.
+    assert validate(shallow_proposal, base="HEAD^1") == []
+    git(shallow_proposal, "fetch", "-q", "--deepen=1", repo.as_uri(), "proposal")
+    assert any(f.code == "APPEND" and f.path == "questions/GQ-9998.yaml"
+               for f in validate(shallow_proposal, base="main"))
+
+
+def test_shallow_history_cannot_turn_an_edit_into_an_id_collision(shallow_proposal, repo):
+    result = check(shallow_proposal, "proposal")
+    assert result.returncode == 2
+    assert "shallow" in result.stderr and not result.stdout
+    complete = check(repo, "proposal")
+    assert complete.returncode == 0 and "collisions: 0" in complete.stdout
 
 
 def test_tag_cannot_silently_replace_target_branch(history):

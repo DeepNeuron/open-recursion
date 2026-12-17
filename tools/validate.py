@@ -197,7 +197,17 @@ def unique_merge_base(left, right, *, root=None):
     ancestors = git_output("merge-base", "--all", left, right, root=root).splitlines()
     if len(ancestors) != 1:
         raise ValueError(f"{left} and {right} have multiple merge bases")
-    return ancestors[0]
+    ancestor = ancestors[0]
+    if ancestor not in (left, right):
+        # A shallow boundary on just one side can hide a better merge
+        # base. Ignore cuts at or behind the common ancestor. Real roots
+        # (e.g. a merged unrelated project) have no stored parent.
+        roots = git_output("rev-list", "--max-parents=0", left, right, f"^{ancestor}", root=root)
+        for commit in roots.splitlines():
+            header = git_output("cat-file", "commit", commit, root=root).partition("\n\n")[0]
+            if "\nparent " in header:
+                raise ValueError("shallow history may hide a merge base; fetch more history and retry")
+    return ancestor
 
 
 def front_matter(path: Path):

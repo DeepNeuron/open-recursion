@@ -31,6 +31,12 @@ Use the same target for the validator with
 Both tools need a unique merge base. The validator reports an `APPEND`
 finding if it cannot establish which commits to compare.
 
+A shallow fetch can hide a more recent merge base even when Git returns
+one answer. Both checks stop if a branch's history is cut short before it
+reaches the common ancestor. Fetch more history for the compared branches
+and retry. A cutoff at the common ancestor or earlier is fine, as is a
+comparison where one commit is a known ancestor of the other.
+
 The comparisons ignore local [Git replacements](https://git-scm.com/docs/git-replace)
 and leave them in place. To inspect the same history by hand, use
 `git --no-replace-objects diff refs/remotes/origin/main...HEAD`.
