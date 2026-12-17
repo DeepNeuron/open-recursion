@@ -584,6 +584,30 @@ def test_author_cannot_verify_own_record(repo):
     assert "VERIFY" in codes(repo)
 
 
+@pytest.mark.parametrize("method", ["review", "reproduction", "audit"])
+def test_verification_cannot_target_itself(repo, method):
+    add_cast(repo)
+    # The person recording the check can differ from the verifier.
+    record = verification("VER-0001", "outsider", "human-external", method, target="VER-0001")
+    record["provenance"] = prov("reviewer")
+    path = "verifications/VER-0001.yaml"
+    write(repo, path, record)
+    finding, = validate(repo)
+    assert (finding.code, finding.path) == ("VERIFY", path)
+    assert "VER-0001" in finding.message
+
+
+def test_audit_can_target_another_verification(repo):
+    add_cast(repo)
+    add_result(repo)
+    original = verification("VER-0001", "reviewer", "human-affiliated")
+    audit = verification("VER-0002", "outsider", "human-external", "audit", target="VER-0001")
+    audit["target_sha256"] = record_digest(original)
+    write(repo, "verifications/VER-0001.yaml", original)
+    write(repo, "verifications/VER-0002.yaml", audit)
+    assert validate(repo) == []
+
+
 def test_model_cannot_claim_human_independence(repo):
     add_cast(repo)
     add_result(repo)

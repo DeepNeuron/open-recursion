@@ -451,6 +451,9 @@ def validate(root, base: str | None = None) -> list[Finding]:
     # --- VERIFY / IND -----------------------------------------------------
     verifications_for: dict[str, list[dict]] = {}
     for rid, data, rel in by_kind("verification"):
+        self_target = data["target"] == rid
+        if self_target:
+            add("VERIFY", rel, f"verification {rid!r} must target a different record")
         target = records.get(data["target"])
         if target is None:
             add("REF", rel, f"target {data['target']!r} is not a record")
@@ -476,7 +479,7 @@ def validate(root, base: str | None = None) -> list[Finding]:
                 continue
             # Report a provider mismatch even if the pin is also stale.
             providers_ok = check_model_providers(rel, verifier, author, cls)
-            if not stale and kind_matches and providers_ok:
+            if not self_target and not stale and kind_matches and providers_ok:
                 verifications_for.setdefault(data["target"], []).append(data)
 
     # --- result artifacts and CONF ----------------------------------------

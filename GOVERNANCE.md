@@ -194,7 +194,7 @@ that plants a violation and checks that it is caught.
 | `CLASS` | governed documents declare their statement class |
 | `STAND` | standing with `n: 0` has no estimate; evaluators exist |
 | `AUTHZ` | human-only permissions are held by humans, granted by humans |
-| `VERIFY` | verifier is not the author of the target |
+| `VERIFY` | a verification targets a different record and the verifier is not its author |
 | `IND` | Verifiers cannot claim `self` for another author's work. Only the participant being measured can evaluate itself as `self`. Human, institution and model labels must match the registered participant kind. When two models name registered institutions, their `same-provider` or `cross-provider-model` label must match those providers. |
 | `CONF` | result status is supported by the verifications on file |
 | `ARTIFACT` | entries with the same path in one result's reproduction manifest agree on the SHA-256 digest |
