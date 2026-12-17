@@ -82,6 +82,6 @@ properties:
             properties:
               participant: {$ref: "#/$defs/slug"}
               independence: {$ref: "#/$defs/independence_class"}
-              justification: {$ref: "#/$defs/text"}
+              justification: {$ref: "#/$defs/independence_justification"}
         as_of: {$ref: "#/$defs/date"}
   provenance: {$ref: "#/$defs/provenance"}

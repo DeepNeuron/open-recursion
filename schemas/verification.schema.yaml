@@ -62,7 +62,7 @@ properties:
           prior_outputs: {enum: [seen, not-seen, unknown]}
           notes: {$ref: "#/$defs/nonblank"}
       class: {$ref: "#/$defs/independence_class"}
-      justification: {$ref: "#/$defs/text"}
+      justification: {$ref: "#/$defs/independence_justification"}
   evidence:
     type: object
     additionalProperties: false
