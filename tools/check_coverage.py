@@ -1,4 +1,4 @@
-"""Compare a committed roster of public slot IDs with an outcome ledger."""
+"""Compare a committed roster of public slot IDs with one or two outcome ledgers."""
 import argparse
 from collections import Counter, defaultdict
 import hashlib
@@ -59,24 +59,57 @@ def coverage(roster, ledger):
     }
 
 
+def paired_coverage(roster, first, second):
+    """Count each planned ID once, including gaps on either or both sides."""
+    def index(ledger, label):
+        try:
+            audit = coverage(roster, ledger)
+        except ValueError as exc:
+            raise ValueError(f"{label} ledger: {exc}") from exc
+        # Never choose an attempt, even if repeated rows agree.
+        by_id = {slot: "duplicate" if slot in audit["duplicates"] else status
+                 for slot, status in ledger}
+        return audit, by_id
+
+    left, rows = index(first, "first")
+    right, columns = index(second, "second")
+    labels = (*STATUSES, "missing", "duplicate")
+    pairs = {label: dict.fromkeys(labels, 0) for label in labels}
+    for slot in roster:
+        pairs[rows.get(slot, "missing")][columns.get(slot, "missing")] += 1
+    return {"first": left, "second": right, "status_pairs": pairs}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("roster", type=Path)
     parser.add_argument("ledger", type=Path)
+    parser.add_argument("--compare-with", type=Path, action="append", metavar="LEDGER",
+                        help="count status pairs by planned ID against a second ledger")
     parser.add_argument("--roster-sha256", required=True, action="append",
                         help="digest published before observation")
     args = parser.parse_args()
     if len(set(args.roster_sha256)) != 1:
         parser.error("conflicting --roster-sha256 commitments")
+    if args.compare_with and len(set(args.compare_with)) > 1:
+        parser.error("conflicting --compare-with paths")
     try:
         raw = args.roster.read_bytes()
         if hashlib.sha256(raw).hexdigest() != args.roster_sha256[0]:
             raise ValueError("roster differs from the supplied SHA-256 commitment")
-        report = coverage(json.loads(raw), json.loads(args.ledger.read_bytes()))
+        roster = json.loads(raw)
+        ledger = json.loads(args.ledger.read_bytes())
+        if args.compare_with:
+            other = json.loads(args.compare_with[0].read_bytes())
+            report = paired_coverage(roster, ledger, other)
+            audits = (report["first"], report["second"])
+        else:
+            report = coverage(roster, ledger)
+            audits = (report,)
     except (ValueError, OSError) as exc:
         parser.exit(2, f"{parser.prog}: {exc}\n")
     print(json.dumps(report, indent=2, sort_keys=True))
-    return int(bool(report["missing"] or report["unexpected"] or report["duplicates"]))
+    return int(any(a["missing"] or a["unexpected"] or a["duplicates"] for a in audits))
 
 
 if __name__ == "__main__":

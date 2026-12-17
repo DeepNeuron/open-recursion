@@ -52,3 +52,36 @@ produce exit 2 and no report. Repeating the same digest is allowed.
 Read the digest from the pre-run commitment. The checker cannot establish
 when a digest was published, why a slot is missing, whether its status is
 true, or what the roster omitted.
+
+## Which observations did both runs report?
+
+Two runs can each report 50% of a roster and have no reported observation
+in common. For a comparison like the [replay discussion in #26](https://github.com/DeepNeuron/open-recursion/issues/26),
+use the same planned IDs for both runs. Give each ID the same meaning on
+both sides, for example one rule check on one record at a fixed revision.
+
+```sh
+python tools/check_coverage.py roster.json incumbent.json \
+  --compare-with candidate.json --roster-sha256 "$PREREGISTERED_SHA256"
+```
+
+The output includes the usual audits under `first` and `second`.
+Read `status_pairs` by first-ledger row and second-ledger column. For example,
+suppose the roster is `["a", "b"]` and the incumbent reports `a` and fails
+on `b`. Both candidate ledgers below account for the whole roster.
+
+| Candidate ledger | `status_pairs["reported"]["reported"]` |
+| --- | ---: |
+| `[["b","failed"],["a","reported"]]` | 1 |
+| `[["b","reported"],["a","failed"]]` | 0 |
+
+Every planned ID contributes to one cell, even if absent on both sides.
+The checker uses `missing` for no row and `duplicate` for multiple rows,
+even if they agree. These labels appear only in the output. Unexpected
+IDs appear in the individual audits and stay outside the table.
+
+A gap or extra ID in either ledger gives exit 1 with the report. Invalid
+inputs or conflicting `--compare-with` paths give exit 2 without a report.
+Exit 0 can still mean zero shared reports. The table measures coverage.
+It cannot establish eligibility, agreement, correctness or why a run
+failed. Keep failure causes separate from the counts of planned IDs.
