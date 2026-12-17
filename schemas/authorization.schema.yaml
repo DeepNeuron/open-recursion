@@ -4,7 +4,7 @@ type: object
 additionalProperties: false
 required: [id, scope, boundaries, requested_by, risk_reviews, status, provenance]
 properties:
-  id: {type: string, pattern: "^AUTH-[0-9]{4}$"}
+  id: {$ref: "#/$defs/authorization_id"}
   scope: {$ref: "#/$defs/text"}
   boundaries:
     description: What the experiment may not do, and when it must stop.

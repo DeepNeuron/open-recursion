@@ -8,7 +8,7 @@ type: object
 additionalProperties: false
 required: [id, target, method, verifier, checked, outcome, independence, evidence, provenance]
 properties:
-  id: {type: string, pattern: "^VER-[0-9]{4}$"}
+  id: {$ref: "#/$defs/verification_id"}
   target: {$ref: "#/$defs/text"}
   target_sha256:
     $ref: "#/$defs/sha256"

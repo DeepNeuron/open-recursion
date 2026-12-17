@@ -4,7 +4,7 @@ type: object
 additionalProperties: false
 required: [id, class, statement, rationale, applies_to, lifting_process, status, proposed_by, provenance]
 properties:
-  id: {type: string, pattern: "^B-[0-9]{4}$"}
+  id: {$ref: "#/$defs/boundary_id"}
   class: {const: safety-boundary}
   statement: {$ref: "#/$defs/text"}
   rationale: {$ref: "#/$defs/text"}

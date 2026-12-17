@@ -4,11 +4,11 @@ type: object
 additionalProperties: false
 required: [id, hypothesis, risk_class, design, metrics, analysis_plan, stop_conditions, provenance]
 properties:
-  id: {type: string, pattern: "^PRE-[0-9]{4}$"}
-  hypothesis: {type: string, pattern: "^H-[0-9]{4}$"}
+  id: {$ref: "#/$defs/prereg_id"}
+  hypothesis: {$ref: "#/$defs/hypothesis_id"}
   risk_class: {enum: [routine, consequential]}
   risk_class_rationale: {type: string}
-  authorization: {type: string, pattern: "^AUTH-[0-9]{4}$"}
+  authorization: {$ref: "#/$defs/authorization_id"}
   design: {$ref: "#/$defs/text"}
   metrics:
     type: array

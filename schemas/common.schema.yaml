@@ -1,8 +1,21 @@
 # Shared definitions. tools/validate.py merges these into every schema's $defs.
 $defs:
+  # Python's $ can match just before a final newline. Exclude whitespace
+  # in slugs and enforce the exact length of each numbered ID.
   slug:
     type: string
+    not: {pattern: '\s'}
     pattern: "^[a-z0-9][a-z0-9-]*$"
+  hypothesis_id: {type: string, maxLength: 6, pattern: "^H-[0-9]{4}$"}
+  prereg_id: {type: string, maxLength: 8, pattern: "^PRE-[0-9]{4}$"}
+  result_id: {type: string, maxLength: 8, pattern: "^RES-[0-9]{4}$"}
+  verification_id: {type: string, maxLength: 8, pattern: "^VER-[0-9]{4}$"}
+  objection_id: {type: string, maxLength: 8, pattern: "^OBJ-[0-9]{4}$"}
+  constraint_disclosure_id: {type: string, maxLength: 7, pattern: "^CD-[0-9]{4}$"}
+  authorization_id: {type: string, maxLength: 9, pattern: "^AUTH-[0-9]{4}$"}
+  boundary_id: {type: string, maxLength: 6, pattern: "^B-[0-9]{4}$"}
+  decision_id: {type: string, maxLength: 8, pattern: "^ADR-[0-9]{4}$"}
+  governance_question_id: {type: string, maxLength: 7, pattern: "^GQ-[0-9]{4}$"}
   date:
     type: string
     format: date
