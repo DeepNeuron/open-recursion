@@ -386,12 +386,12 @@ def validate(root, base: str | None = None) -> list[Finding]:
 
     # --- RISK -------------------------------------------------------------
     for rid, data, rel in by_kind("authorization"):
+        authorizer = data.get("authorized_by")
         need_participant("REF", rel, data["requested_by"], "requested_by")
         for review in data["risk_reviews"]:
             if need_participant("REF", rel, review["reviewer"], "risk reviewer"):
                 if pkind(review["reviewer"]) == "model" and review["independence"]["class"] in NON_MODEL_INDEPENDENCE:
                     add("IND", rel, f"model reviewer {review['reviewer']!r} cannot claim {review['independence']['class']!r}")
-        authorizer = data.get("authorized_by")
         if data["status"] != "granted":
             need_participant("REF", rel, authorizer, "authorized_by")
             continue
