@@ -13,21 +13,27 @@ pytestmark = pytest.mark.skipif(os.name != "posix", reason="POSIX file descripto
 RESULT = "results/RES-0001.yaml"
 DATA = b"\x00\xff\r\n" * 300_000
 SHA = hashlib.sha256(DATA).hexdigest()
+PREFIX = "https://example.org/proof/blob/" + "a" * 40 + "/"
 
 
-def run(repo, items, code=1):
+def run(repo, items, code=1, *, url_prefix=None):
     add_result(repo)
     edit(repo, RESULT, lambda r: r["reproduction"].update(
         command="touch EXECUTED", artifacts=[{"path": p, "sha256": h} for p, h in items]
     ))
+    options = [] if url_prefix is None else ["--url-prefix", url_prefix]
+    before = (repo / RESULT).read_bytes()
     result = subprocess.run(
         [sys.executable, str(REPO / "tools/verify_artifacts.py"), RESULT,
-         "--artifact-root", "bundle"], cwd=repo, capture_output=True, text=True, timeout=10,
+         "--artifact-root", "bundle", *options], cwd=repo, capture_output=True, text=True, timeout=10,
     )
+    assert (repo / RESULT).read_bytes() == before
     assert not (repo / "EXECUTED").exists()
     assert result.returncode == code, result.stderr
     if code == 2:
         assert "Traceback" not in result.stderr
+        if url_prefix is not None:
+            assert "expected an HTTPS directory" in result.stderr
         return
     report = json.loads(result.stdout)
     assert report["id"] == "RES-0001"
@@ -74,3 +80,43 @@ def test_invalid_record_or_missing_root_is_input_error(repo):
     run(repo, [("x", SHA)], 2)
     (repo / "bundle").mkdir()
     run(repo, [("x", "bad")], 2)
+
+
+def test_url_mapping_is_explicit_and_keeps_the_manifest_path(repo):
+    (repo / "bundle/sub").mkdir(parents=True)
+    (repo / "bundle/sub/data").write_bytes(DATA)
+    url = PREFIX + "sub/data"
+    assert run(repo, [(url, SHA)])[0]["status"] == "unreadable"
+    rows = run(repo, [(url, SHA), ("sub/data", SHA)], 0, url_prefix=PREFIX)
+    assert rows == [
+        dict(path=url, local_path="sub/data", expected=SHA, actual=SHA, status="matches"),
+        dict(path="sub/data", expected=SHA, actual=SHA, status="matches"),
+    ]
+
+
+def test_url_mapping_never_guesses_a_basename_or_decodes_a_suffix(repo):
+    (repo / "bundle").mkdir()
+    (repo / "bundle/data").write_bytes(DATA)
+    items = [(PREFIX + "data", "0" * 64), (PREFIX + "sub/data", SHA),
+             (PREFIX + "%64ata", SHA), (PREFIX.replace("a" * 40, "b" * 40) + "data", SHA)]
+    rows = run(repo, items, url_prefix=PREFIX)
+    assert [r["status"] for r in rows] == ["mismatch", "missing", "missing", "unreadable"]
+
+
+def test_url_mapping_preserves_local_path_checks(repo):
+    root = repo / "bundle"
+    root.mkdir()
+    (repo / "outside").write_bytes(DATA)
+    (root / "link").symlink_to(repo / "outside")
+    names = ["", "/outside", "../outside", "link", "a/../outside", "C:/outside",
+             r"..\outside", "data?raw=true", "data#part"]
+    rows = run(repo, [(PREFIX + n, SHA) for n in names], url_prefix=PREFIX)
+    assert len(rows) == len(names)
+    assert all(r["status"] == "unreadable" and "actual" not in r for r in rows)
+
+
+@pytest.mark.parametrize("prefix", ["https://", "http://example.org/", "https://example.org/abc",
+                                    "https://example.org/?key=/", "https://example.org/#part/"])
+def test_invalid_url_prefix_is_an_input_error(repo, prefix):
+    (repo / "bundle").mkdir()
+    run(repo, [("data", SHA)], 2, url_prefix=prefix)

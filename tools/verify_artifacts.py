@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import stat
 from contextlib import ExitStack
 from pathlib import Path, PureWindowsPath
@@ -41,10 +42,25 @@ def local_sha256(root_fd, name):
         return digest.hexdigest()
 
 
-def check(root_fd, item):
-    row = {"path": item["path"], "expected": item["sha256"]}
+def url_directory(value):
+    """An exact directory prefix, never a request or a URL to normalize."""
+    if not re.fullmatch(r"https://[^/?#\s\\]+/(?:[^?#\s\\]*/)?", value):
+        raise argparse.ArgumentTypeError("expected an HTTPS directory ending in / without query or fragment")
+    return value
+
+
+def check(root_fd, item, url_prefix=None):
+    name = item["path"]
+    row = {"path": name, "expected": item["sha256"]}
     try:
-        row["actual"] = local_sha256(root_fd, item["path"])
+        if url_prefix is not None and name.startswith("https://"):
+            if not name.startswith(url_prefix):
+                raise ValueError("URL does not match --url-prefix")
+            name = name[len(url_prefix):]
+            if "?" in name or "#" in name:
+                raise ValueError("URL query and fragment are unsupported")
+            row["local_path"] = name
+        row["actual"] = local_sha256(root_fd, name)
     except FileNotFoundError:
         row["status"] = "missing"
     except (OSError, ValueError) as exc:
@@ -58,6 +74,8 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("result", type=Path)
     parser.add_argument("--artifact-root", type=Path, required=True)
+    parser.add_argument("--url-prefix", type=url_directory,
+                        help="map an exact HTTPS directory prefix to the artifact root, offline")
     args = parser.parse_args(argv)
     if not hasattr(os, "O_NOFOLLOW") or not hasattr(os, "O_DIRECTORY"):
         parser.error("requires POSIX directory descriptors and O_NOFOLLOW")
@@ -73,7 +91,7 @@ def main(argv=None):
     except (OSError, ValueError, yaml.YAMLError) as exc:
         parser.error(str(exc))
     try:
-        rows = [check(root, item) for item in result["reproduction"]["artifacts"]]
+        rows = [check(root, item, args.url_prefix) for item in result["reproduction"]["artifacts"]]
     finally:
         os.close(root)
     ok = bool(rows) and all(row["status"] == "matches" for row in rows)
