@@ -410,14 +410,15 @@ def validate(root, base: str | None = None) -> list[Finding]:
 
     # --- RISK -------------------------------------------------------------
     for rid, data, rel in by_kind("authorization"):
+        authorizer = data.get("authorized_by")
         need_participant("REF", rel, data["requested_by"], "requested_by")
         for review in data["risk_reviews"]:
             if need_participant("REF", rel, review["reviewer"], "risk reviewer"):
                 if pkind(review["reviewer"]) == "model" and review["independence"]["class"] in NON_MODEL_INDEPENDENCE:
                     add("IND", rel, f"model reviewer {review['reviewer']!r} cannot claim {review['independence']['class']!r}")
         if data["status"] != "granted":
+            need_participant("REF", rel, authorizer, "authorized_by")
             continue
-        authorizer = data.get("authorized_by")
         if need_participant("RISK", rel, authorizer, "authorized_by"):
             if pkind(authorizer) != "human":
                 add("RISK", rel, "authorized_by must be a human")
@@ -514,12 +515,16 @@ def validate(root, base: str | None = None) -> list[Finding]:
                 add("OBJ", rel, f"{resolver!r} is not a human holding resolve_objections")
             if data["status"] == "resolved-rejected" and not res.get("dissent", "").strip():
                 add("OBJ", rel, "a rejected objection must preserve the objector's dissent in nonblank text")
+        elif res:
+            need_participant("REF", rel, res["resolved_by"], "resolution.resolved_by")
 
     # --- BOUND ------------------------------------------------------------
     for rid, data, rel in by_kind("boundary"):
         need_participant("REF", rel, data["proposed_by"], "proposed_by")
         ratifier = data.get("ratified_by")
-        if data["status"] in ("in-force", "lifted") and need_participant("BOUND", rel, ratifier, "ratified_by"):
+        if data["status"] == "proposed":
+            need_participant("REF", rel, ratifier, "ratified_by")
+        elif need_participant("BOUND", rel, ratifier, "ratified_by"):
             if pkind(ratifier) != "human":
                 add("BOUND", rel, "a boundary is ratified or lifted only by a human")
 

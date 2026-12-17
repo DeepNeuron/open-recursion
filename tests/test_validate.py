@@ -869,6 +869,17 @@ def resolve(status, by, dissent="I still disagree."):
     return fn
 
 
+@pytest.mark.parametrize("status", ["open", "under-review"])
+def test_optional_resolver_must_exist(repo, status):
+    rel = "objections/OBJ-0001.yaml"
+    edit(repo, rel, resolve(status, "outsider"))
+    finding, = validate(repo)
+    assert (finding.code, finding.path) == ("REF", rel)
+    assert "resolved_by" in finding.message and "outsider" in finding.message
+    add_cast(repo)  # Registered, without permission to resolve objections.
+    assert validate(repo) == []
+
+
 def test_party_objected_to_cannot_resolve(repo):
     edit(repo, "objections/OBJ-0001.yaml", resolve("resolved-rejected", "deep-prasad"))
     assert "OBJ" in codes(repo)
@@ -993,6 +1004,22 @@ def test_consequential_prereg_needs_granted_authorization(repo):
     assert "CONSQ" in codes(repo)
 
 
+@pytest.mark.parametrize("status", ["proposed", "denied", "expired", "revoked"])
+def test_optional_authorizer_must_exist(repo, status):
+    rel = "authorizations/AUTH-0001.yaml"
+    record = authorization(status=status)
+    record.pop("authorized_by")
+    write(repo, rel, record)
+    assert validate(repo) == []
+    record["authorized_by"] = "outsider"
+    write(repo, rel, record)
+    finding, = validate(repo)
+    assert (finding.code, finding.path) == ("REF", rel)
+    assert "authorized_by" in finding.message and "outsider" in finding.message
+    add_cast(repo)
+    assert validate(repo) == []
+
+
 def test_authorizer_cannot_be_own_risk_reviewer(repo):
     write(repo, "authorizations/AUTH-0001.yaml",
           authorization(reviews=[risk_review("deep-prasad", "human-affiliated")]))
@@ -1020,6 +1047,16 @@ def test_independent_human_review_allows_grant(repo):
 
 
 # --- boundaries -------------------------------------------------------------
+
+def test_optional_ratifier_must_exist(repo):
+    rel = "boundaries/B-0001.yaml"
+    edit(repo, rel, lambda d: d.update(status="proposed", ratified_by="outsider"))
+    finding, = validate(repo)
+    assert (finding.code, finding.path) == ("REF", rel)
+    assert "ratified_by" in finding.message and "outsider" in finding.message
+    add_cast(repo)
+    assert validate(repo) == []
+
 
 def test_model_cannot_ratify_boundary(repo):
     edit(repo, "boundaries/B-0001.yaml", lambda d: d.update(status="in-force", ratified_by="claude"))
