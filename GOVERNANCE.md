@@ -167,6 +167,15 @@ participants it is directed at. It is resolved only by a human who holds
 `resolve_objections`, who did not raise it, and who is not a party it is
 directed at. If no such person exists the objection stays open.
 
+In `targets`, use a bare participant slug for a local participant and a
+numbered ID from the [record table](#records) for a local record or decision.
+`REF` checks that a numbered ID resolves to a record of the indicated kind.
+For example, `H-0001` can name a record but cannot name a decision or a
+participant. With `kind: participant`, a bare slug must also resolve.
+Qualify external IDs (for example, `other-project/ADR-0001`). Descriptions,
+qualified citations, document targets and objectives stay outside this lookup.
+The target list does not change `parties_objected_to`.
+
 When an objection is rejected, `resolution.dissent` must preserve the
 objector's dissent (Constitution, Article 7.3). `OBJ` checks for nonblank
 text. Reviewers still need to check that the text is faithful to the objection.

@@ -1023,6 +1023,47 @@ def test_reproduction_needs_evidence(repo, evidence):
 
 # --- objections -------------------------------------------------------------
 
+def test_objection_reports_each_missing_local_target(repo):
+    path = "objections/OBJ-0001.yaml"
+    targets = [
+        {"kind": "participant", "ref": "missing-reviewer"},
+        {"kind": "document", "ref": "CONSTITUTION.md"},
+        {"kind": "decision", "ref": "ADR-9999"},
+        {"kind": "record", "ref": "RES-9999"},
+    ]
+    edit(repo, path, lambda d: d.update(targets=targets))
+    findings = validate(repo)
+    assert [(f.code, f.path) for f in findings] == [("REF", path)] * 3
+    for f, index in zip(findings, [0, 2, 3]):
+        assert f"targets[{index}].ref" in f.message
+        assert targets[index]["ref"] in f.message
+
+
+def test_objection_target_kind_matters_even_when_the_record_exists(repo):
+    path = "objections/OBJ-0001.yaml"
+    targets = [{"kind": kind, "ref": "H-0001"} for kind in ("record", "decision", "participant")]
+    edit(repo, path, lambda d: d.update(targets=targets))
+    decision, participant = validate(repo)
+    assert decision.code == participant.code == "REF"
+    assert "targets[1].ref" in decision.message and "decision" in decision.message
+    assert "targets[2].ref" in participant.message and "participant" in participant.message
+
+
+def test_objection_can_mix_local_ids_and_descriptive_targets(repo):
+    targets = [
+        {"kind": "participant", "ref": "claude"},
+        {"kind": "decision", "ref": "ADR-0001"},
+        {"kind": "record", "ref": "H-0001"},
+        {"kind": "record", "ref": "other-project/RES-9999"},
+        {"kind": "participant", "ref": "a former reviewer"},
+        {"kind": "decision", "ref": "ADR-9999 in an earlier draft"},
+        {"kind": "document", "ref": "ADR-9999"},
+        {"kind": "objective", "ref": "RES-9999"},
+    ]
+    edit(repo, "objections/OBJ-0001.yaml", lambda d: d.update(targets=targets))
+    assert validate(repo) == []
+
+
 def resolve(status, by, dissent="I still disagree."):
     def fn(d):
         d["status"] = status

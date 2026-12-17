@@ -39,6 +39,7 @@ RECORD_DIRS = {
     "decisions": "decision",
     "questions": "governance_question",
 }
+NUMBERED_RECORD_PREFIXES = {"OBJ", "CD", "H", "PRE", "RES", "VER", "AUTH", "B", "ADR", "GQ"}
 APPEND_ONLY = [
     "objections", "constraints", "hypotheses", "prereg", "results",
     "verifications", "authorizations", "boundaries", "decisions", "questions",
@@ -158,6 +159,13 @@ def load_schemas(root: Path) -> dict:
             schema, format_checker=Draft202012Validator.FORMAT_CHECKER
         )
     return schemas
+
+
+def is_numbered_record_id(ref: str) -> bool:
+    """Recognize a bare ID from the governance record table in a free-text field."""
+    prefix, _, number = ref.partition("-")
+    return (prefix in NUMBERED_RECORD_PREFIXES and len(number) == 4
+            and number.isascii() and number.isdigit())
 
 
 def read_error(exc: OSError | UnicodeDecodeError) -> str:
@@ -507,8 +515,23 @@ def validate(root, base: str | None = None) -> list[Finding]:
             add("CONF", rel, "status 'independently-confirmed' needs a reproduction by a human-external or external-institution verifier; agreement between models is not independent confirmation")
 
     # --- OBJ --------------------------------------------------------------
+    def check_objection_target(rel, target, role):
+        import re
+
+        # The same field also holds prose, historical citations and paths.
+        kind, ref = target["kind"], target["ref"]
+        numbered = is_numbered_record_id(ref)
+        if kind == "participant" and (numbered or re.fullmatch(r"[a-z0-9][a-z0-9-]*", ref)):
+            need_participant("REF", rel, ref, role)
+        elif kind == "decision" and numbered:
+            need_record(rel, ref, "decision", role)
+        elif kind == "record" and numbered and ref not in records:
+            add("REF", rel, f"{role} {ref!r} is not a record")
+
     for rid, data, rel in by_kind("objection"):
         need_participant("REF", rel, data["raised_by"], "raised_by")
+        for i, target in enumerate(data["targets"]):
+            check_objection_target(rel, target, f"targets[{i}].ref")
         for pid in data["parties_objected_to"]:
             need_participant("REF", rel, pid, "parties_objected_to")
         res = data.get("resolution")
