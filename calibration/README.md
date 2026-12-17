@@ -36,6 +36,11 @@ scorer. The held-out evaluation is pending.
 discussion proposal for task family 6. It includes a worked example and an
 offline scoring prototype.
 
+[Representation gluing](representation_gluing/README.md) is a separate
+proposed exact-arithmetic instrument for local consistency and global
+obstructions on synthetic overlaps. It does not measure independence or
+award standing.
+
 ## Requirements for a calibration task
 
 - Answer keys are committed as hashes before the task is issued, and
