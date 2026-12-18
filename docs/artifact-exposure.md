@@ -15,6 +15,11 @@ If both `results/` and `Results/` exist, the tool names both and exits 2.
 Check the two directories before rerunning the inventory. Counting only
 one could miss a conflict, and combining them could count a record twice.
 
+The same check applies to `schemas/` and to schema filenames. For example,
+if both `result.schema.yaml` and `Result.schema.yaml` are present, the tool
+exits 2 without choosing which schema determines eligibility. Check the
+original snapshot if your filesystem can store only one spelling.
+
 The JSON report counts `.yaml` files in `results/`. A file contributes to
 `eligible_results` and `artifact_entries` if it passes the checkout's result
 schema and its ID matches its filename. Inspect `excluded` for skipped files

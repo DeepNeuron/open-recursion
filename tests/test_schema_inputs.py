@@ -50,18 +50,24 @@ def test_inventory_requires_exact_snapshot_directories(repo, monkeypatch, name):
         artifact_exposure(repo)
 
 
-@pytest.mark.parametrize("names", [("results", "Results"), ("RESULTS", "results")])
-def test_inventory_rejects_split_results(repo, monkeypatch, capsys, names):
+@pytest.mark.parametrize("parent,names", [
+    ("", ("results", "Results")),
+    ("", ("RESULTS", "results")),
+    ("", ("schemas", "Schemas")),
+    ("schemas", ("Result.schema.yaml", "result.schema.yaml")),
+    ("schemas", ("common.schema.yaml", "common.SCHEMA.YAML")),
+])
+def test_inventory_rejects_ambiguous_paths(repo, monkeypatch, capsys, parent, names):
     from artifact_exposure import main
 
-    # A case-insensitive checkout cannot create both entries. Simulate
-    # either listing order, including a canonical but empty results/.
-    entries = [item for item in repo.iterdir() if item.name != "results"]
-    entries.extend(repo / name for name in names)
+    # Simulate both spellings even on filesystems that can only store one.
+    directory = repo / parent
+    entries = [item for item in directory.iterdir() if item.name not in names]
+    entries.extend(directory / name for name in names)
     original = Path.iterdir
 
     def listing(path):
-        return iter(entries) if path == repo else original(path)
+        return iter(entries) if path == directory else original(path)
 
     monkeypatch.setattr(Path, "iterdir", listing)
     monkeypatch.setattr(sys, "argv", ["artifact_exposure.py", "--root", str(repo)])
@@ -70,6 +76,12 @@ def test_inventory_rejects_split_results(repo, monkeypatch, capsys, names):
     captured = capsys.readouterr()
     assert exc.value.code == 2 and not captured.out
     assert "ambiguous" in captured.err and ", ".join(sorted(names)) in captured.err
+
+
+def test_loader_ignores_schema_backups(repo):
+    (repo / "schemas-archive").mkdir()
+    (repo / "schemas/Result.schema.yaml.bak").write_text("invalid: [", encoding="utf-8")
+    assert "result" in load_schemas(repo)
 
 
 @pytest.mark.parametrize("rel", ["schemas", "schemas/common.schema.yaml"])

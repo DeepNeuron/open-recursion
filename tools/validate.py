@@ -249,8 +249,11 @@ def load_schemas(root: Path, *, findings: list[Finding] | None = None) -> Schema
     """Require exact schema paths. Only validation can retain a listing error as a finding."""
     schema_dir = root / "schemas"
     try:
-        if not any(path.name == schema_dir.name for path in root.iterdir()):
+        names = sorted(p.name for p in root.iterdir() if p.name.casefold() == "schemas")
+        if "schemas" not in names:
             raise SchemaInputError(f"missing {schema_dir}")
+        if len(names) > 1:
+            raise SchemaInputError(f"ambiguous schema directory in {root}: {', '.join(names)}")
     except PermissionError as exc:
         # A searchable directory need not be listable. Validation can still
         # diagnose accessible records, but cannot certify this spelling.
@@ -258,7 +261,18 @@ def load_schemas(root: Path, *, findings: list[Finding] | None = None) -> Schema
             raise
         findings.append(Finding("SCHEMA", "schemas", f"cannot verify directory name: {exc}"))
 
-    paths = sorted(schema_dir.iterdir())
+    # Check the listing before opening any schema. A checkout on a
+    # case-insensitive disk may collapse two different schema documents.
+    paths = sorted(schema_dir.iterdir(), key=lambda p: p.name)
+    spellings = {}
+    for path in paths:
+        key = path.name.casefold()
+        if key.endswith(".schema.yaml"):
+            spellings.setdefault(key, []).append(path.name)
+    for variants in spellings.values():
+        if len(variants) > 1:
+            raise SchemaInputError(f"ambiguous schema in {schema_dir}: {', '.join(variants)}")
+
     common_path = schema_dir / "common.schema.yaml"
     # Like the per-record schemas, require the exact spelling on disk even
     # if the filesystem accepts other capitalizations when opening a path.
