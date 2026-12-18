@@ -13,12 +13,12 @@ properties:
   metrics:
     type: array
     minItems: 1
-    items: {type: string}
+    items: {type: string, pattern: '\S'}
   analysis_plan: {$ref: "#/$defs/text"}
   evaluation_data_sha256: {$ref: "#/$defs/sha256"}
   stop_conditions:
     type: array
-    items: {type: string}
+    items: {type: string, pattern: '\S'}
   provenance: {$ref: "#/$defs/provenance"}
 allOf:
   - if:

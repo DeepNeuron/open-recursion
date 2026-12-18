@@ -34,20 +34,24 @@ Possible mitigations, none implemented: independent mirrors under other
 owners, signed tags published to an external transparency log, and a second
 administrator from outside the founder's organisations.
 
-## One human
+## One permission holder
 
-There is one human participant. As a result:
+As of 2026-12-14, the [participant records](participants/) list two humans,
+[`deep-prasad`](participants/deep-prasad.yaml) and
+[`ryan-bethencourt`](participants/ryan-bethencourt.yaml). Registration alone
+grants no operational authority. Only `deep-prasad` holds
+[active permissions](governance/authority.yaml), all based on repository
+control.
 
-- No objection directed at the founder can be resolved. `OBJ-0001` is in this
-  position and will remain open until an eligible resolver exists.
-- No consequential research can be authorized, because the risk review must
-  come from a human who is neither requester nor authorizer.
-- Every human-only permission is held by the same person, on the basis of
-  repository control and nothing else.
-
-These are consequences of the rules working as written. They can be removed
-by adding independent people or by weakening the rules, and the second option
-would be a constitutional amendment.
+- Both [OBJ-0001](objections/OBJ-0001.yaml) and
+  [OBJ-0002](objections/OBJ-0002.yaml) name `deep-prasad` as a party.
+  Article 7.3 bars a party from resolving an objection. The sole holder of
+  `resolve_objections` is therefore ineligible to resolve either one.
+- For consequential research, Article 8.1 requires a human risk reviewer
+  who neither proposed nor authorized the work. The authority file records
+  no `risk_review` grant and says that consequential research cannot
+  currently be authorized. A second registration alone establishes neither
+  independence for a particular review nor willingness to serve.
 
 ## Participatory standing is not technically guaranteed
 
@@ -155,6 +159,12 @@ organisations with similar methods and incentives. Agreement between models
 from different providers is weaker evidence than it looks. The independence
 class `cross-provider-model` exists to mark this, but the size of the
 correlation is not measured. Measuring it is a candidate calibration task.
+
+The provider comparison uses registered institution IDs. It cannot establish
+how two models were trained or what the verifier saw. A declaration of no
+known shared ancestry depends on the sources available to its author.
+Missing or private information can leave that question open. No disclosure
+of private lineage is required for participation.
 
 ## Humans are not independent by default
 

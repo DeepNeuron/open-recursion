@@ -7,3 +7,27 @@ Disclose material AI assistance, uncertainty, conflicts and limitations. Preserv
 Submit changes through pull requests. Seek independent human review for consequential decisions. Do not treat model agreement as independent confirmation. No contribution grants operational authority or constitutional immunity.
 
 The project is in its foundational phase. This guide does not authorize consequential experiments, autonomous self-modification, or training infrastructure. Follow applicable governance and safety boundaries; raise ambiguities before acting.
+
+## Check proposed record IDs
+
+Concurrent proposals can each add a different record with the same ID.
+From a checkout with `tools/requirements.txt` installed, compare the local
+Git refs you want to review. For example, with `origin` pointing to this
+repository, fetch two proposal heads and the target branch first.
+
+```sh
+git fetch origin main refs/pull/3/head:refs/remotes/pr/3 refs/pull/32/head:refs/remotes/pr/32
+python tools/check_record_ids.py --base origin/main pr/3 pr/32
+```
+
+The checker reads committed filenames in the [record directories](GOVERNANCE.md#records).
+It compares additions since each proposal's merge base, including IDs that
+landed on the target branch in the meantime. Identical files shared by
+several branches count once. Even a formatting change creates a distinct
+version for reviewers to inspect. Use `tools/validate.py` to check the IDs
+inside the files.
+
+The report is advisory. A completed scan exits 0 even when it flags a
+collision. An unavailable ref or incomplete comparison exits 2. Only the
+refs you supply are checked, so include any relevant proposal branches
+outside the open PR list.

@@ -7,14 +7,19 @@ rule table and GOVERNANCE_LIMITATIONS.md for what is out of reach.
 
 Usage:
     python tools/validate.py [--root PATH] [--base GIT_REF]
+    python tools/validate.py --digest RECORD.yaml
 
 Exit status is 0 when no rule is violated, 1 otherwise.
 """
 from __future__ import annotations
 
 import argparse
+import hashlib
+import json
+import math
 import subprocess
 import sys
+from collections.abc import Hashable
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -34,6 +39,7 @@ RECORD_DIRS = {
     "decisions": "decision",
     "questions": "governance_question",
 }
+NUMBERED_RECORD_PREFIXES = {"OBJ", "CD", "H", "PRE", "RES", "VER", "AUTH", "B", "ADR", "GQ"}
 APPEND_ONLY = [
     "objections", "constraints", "hypotheses", "prereg", "results",
     "verifications", "authorizations", "boundaries", "decisions", "questions",
@@ -50,12 +56,88 @@ CLASSED_DOCS = {
     "AGENTS.md": "operational-permission",
 }
 HUMAN_ONLY = {"merge", "amend_governance", "authorize_consequential", "resolve_objections"}
-NON_MODEL_INDEPENDENCE = {"human-affiliated", "human-external", "external-institution"}
 CONFIRMING_INDEPENDENCE = {"human-external", "external-institution"}
+INDEPENDENCE_KIND = {
+    "human-affiliated": "human",
+    "human-external": "human",
+    "external-institution": "institution",
+    "same-provider": "model",
+    "cross-provider-model": "model",
+}
+
+
+DIGEST_EXCLUDED = ("status",)
+
+
+def record_digest(data: dict) -> str:
+    """SHA-256 of a record's content, ignoring its top-level status.
+
+    A verification may pin the version of the record it checked by quoting
+    this digest as target_sha256. The digest is taken over the parsed record,
+    so reformatting the YAML does not change it. The top-level status is left
+    out so that updating a result's status after verification does not
+    unpin the verification that justified the update.
+    """
+    body = {key: value for key, value in data.items() if key not in DIGEST_EXCLUDED}
+    text = json.dumps(body, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
 class _Loader(yaml.SafeLoader):
-    """SafeLoader that leaves dates as strings."""
+    """Leave dates as strings and reject ambiguous mappings before merging defaults."""
+
+    def compose_mapping_node(self, anchor):
+        node = super().compose_mapping_node(anchor)
+        # Check each source mapping once, before SafeLoader expands << aliases.
+        # An explicit override of an inherited default is still a single local key.
+        first = {}
+        for key, _ in node.value:
+            if not isinstance(key, yaml.ScalarNode):
+                continue  # SafeLoader handles unhashable keys.
+            if key.tag == "tag:yaml.org,2002:merge":
+                name = (key.tag, key.value)  # Distinct from a quoted "<<" field.
+            elif key.tag == "tag:yaml.org,2002:value":
+                name = key.value  # SafeLoader treats a bare "=" as a string.
+            else:
+                name = self.construct_object(key)
+                if not isinstance(name, Hashable):
+                    continue  # Let SafeLoader report the invalid key.
+            if name in first:
+                raise yaml.constructor.ConstructorError(
+                    "first occurrence", first[name], f"duplicate key {key.value!r}", key.start_mark
+                )
+            first[name] = key.start_mark
+        return node
+
+    def flatten_mapping(self, node, ancestors=()):
+        # PyYAML versions disagree on precedence, including when one
+        # source inherits from another. Resolve << before constructing values.
+        if node in ancestors:
+            raise yaml.constructor.ConstructorError(None, None, "cyclic YAML merge", node.start_mark)
+
+        local = []
+        inherited = {}
+        for key, value in node.value:
+            if key.tag != "tag:yaml.org,2002:merge":
+                local.append((key, value))
+                continue
+            if not isinstance(key, yaml.ScalarNode) or key.value != "<<":
+                raise yaml.constructor.ConstructorError(None, None, "expected << as merge key", key.start_mark)
+            sources = value.value if isinstance(value, yaml.SequenceNode) else [value]
+            for source in sources:
+                if not isinstance(source, yaml.MappingNode):
+                    raise yaml.constructor.ConstructorError(
+                        None, None, "expected a mapping as merge source", source.start_mark
+                    )
+                self.flatten_mapping(source, ancestors + (node,))
+                # Visit highest precedence first. Keep a shared pair of
+                # nodes once, even if several aliases lead to it.
+                for pair in reversed(source.value):
+                    inherited[pair] = None
+
+        # SafeLoader assigns in order, so local fields must come last.
+        node.value = list(reversed(inherited)) + local
+        super().flatten_mapping(node)
 
 
 _Loader.yaml_implicit_resolvers = {
@@ -67,6 +149,19 @@ _Loader.yaml_implicit_resolvers = {
 def load_yaml(path: Path):
     with path.open(encoding="utf-8") as fh:
         return yaml.load(fh, Loader=_Loader)
+
+
+def pin_status(kind: str, record: dict, pin: str | None, *, digest: str | None = None) -> str:
+    """Classify a verification against a schema-valid target, without awarding credit."""
+    if pin is None:
+        return "unpinned"
+    if pin == (digest if digest is not None else record_digest(record)):
+        return "matches"
+    if kind == "result" and record["status"] == "retracted":
+        original = {k: v for k, v in record.items() if k != "retraction_reason"}
+        if pin == record_digest(original):
+            return "historical"
+    return "stale"
 
 
 @dataclass(frozen=True)
@@ -90,19 +185,44 @@ def load_schemas(root: Path) -> dict:
         schema = load_yaml(path)
         schema["$defs"] = {**common, **schema.get("$defs", {})}
         Draft202012Validator.check_schema(schema)
-        schemas[name] = Draft202012Validator(schema)
+        schemas[name] = Draft202012Validator(
+            schema, format_checker=Draft202012Validator.FORMAT_CHECKER
+        )
     return schemas
+
+
+def is_numbered_record_id(ref: str) -> bool:
+    """Recognize a bare ID from the governance record table in a free-text field."""
+    prefix, _, number = ref.partition("-")
+    return (prefix in NUMBERED_RECORD_PREFIXES and len(number) == 4
+            and number.isascii() and number.isdigit())
+
+
+def read_error(exc: OSError | UnicodeDecodeError) -> str:
+    if isinstance(exc, UnicodeDecodeError):
+        return "invalid UTF-8"
+    return f"cannot read file: {exc.strerror or type(exc).__name__}"
 
 
 def front_matter(path: Path):
     text = path.read_text(encoding="utf-8")
     if not text.startswith("---\n"):
         return None
-    end = text.find("\n---", 4)
-    if end == -1:
+    # Check the first line too. An empty header must not borrow a class
+    # from the body. A YAML key like "---draft" is not a closing marker.
+    header = []
+    for line in text[4:].split("\n"):
+        if line == "---":
+            break
+        if line.startswith(("--- ", "---\t")):
+            tail = line[3:].lstrip(" \t")
+            if not tail or tail.startswith("#"):
+                break
+        header.append(line)
+    else:
         return None
     try:
-        data = yaml.load(text[4:end], Loader=_Loader)
+        data = yaml.load("\n".join(header), Loader=_Loader)
     except yaml.YAMLError:
         return None
     return data if isinstance(data, dict) else None
@@ -131,7 +251,13 @@ def validate(root, base: str | None = None) -> list[Finding]:
                 add("SCHEMA", rel, "only .yaml records and README.md are allowed here")
                 continue
             try:
+                if not path.is_file():
+                    add("SCHEMA", rel, "expected a regular file")
+                    continue
                 data = load_yaml(path)
+            except (OSError, UnicodeDecodeError) as exc:
+                add("SCHEMA", rel, read_error(exc))
+                continue
             except yaml.YAMLError as exc:
                 add("SCHEMA", rel, f"not valid YAML: {exc}")
                 continue
@@ -145,6 +271,7 @@ def validate(root, base: str | None = None) -> list[Finding]:
             rid = data.get("id")
             if rid != path.stem:
                 add("SCHEMA", rel, f"id {rid!r} does not match file name {path.stem!r}")
+                continue  # A misnamed file cannot supply or replace a reference target.
             if isinstance(rid, str) and not errors:
                 records[rid] = (kind, data, rel)
 
@@ -152,13 +279,19 @@ def validate(root, base: str | None = None) -> list[Finding]:
     auth_path = root / "governance" / "authority.yaml"
     auth_rel = "governance/authority.yaml"
     if auth_path.is_file():
-        data = load_yaml(auth_path)
-        errors = list(schemas["authority"].iter_errors(data if isinstance(data, dict) else {}))
-        for err in errors:
-            where = "/".join(str(p) for p in err.absolute_path) or "(root)"
-            add("SCHEMA", auth_rel, f"{where}: {err.message}")
-        if not errors:
-            authority = data
+        try:
+            data = load_yaml(auth_path)
+        except (OSError, UnicodeDecodeError) as exc:
+            add("SCHEMA", auth_rel, read_error(exc))
+        except yaml.YAMLError as exc:
+            add("SCHEMA", auth_rel, f"not valid YAML: {exc}")
+        else:
+            errors = list(schemas["authority"].iter_errors(data if isinstance(data, dict) else {}))
+            for err in errors:
+                where = "/".join(str(p) for p in err.absolute_path) or "(root)"
+                add("SCHEMA", auth_rel, f"{where}: {err.message}")
+            if not errors:
+                authority = data
     else:
         add("SCHEMA", auth_rel, "missing")
 
@@ -169,6 +302,32 @@ def validate(root, base: str | None = None) -> list[Finding]:
 
     def pkind(pid):
         return participants.get(pid, {}).get("kind")
+
+    def check_independence_kind(rel, pid, cls, role, prefix=""):
+        # 'self' concerns identity. 'unknown' makes no claim about kind.
+        expected = INDEPENDENCE_KIND.get(cls)
+        if expected is None or pkind(pid) == expected:
+            return True
+        add("IND", rel, f"{prefix}{pkind(pid)} {role} {pid!r} cannot claim independence class {cls!r}")
+        return False
+
+    def check_model_providers(rel, reviewer, subject, cls, prefix=""):
+        """Return False only when the registered providers contradict the label."""
+        if pkind(reviewer) != "model" or pkind(subject) != "model":
+            return True
+        reviewer_provider = participants[reviewer].get("provider")
+        subject_provider = participants[subject].get("provider")
+        # REF reports unresolved providers. Do not infer a relationship from them.
+        if pkind(reviewer_provider) != "institution" or pkind(subject_provider) != "institution":
+            return True
+        same = reviewer_provider == subject_provider
+        if same and cls == "cross-provider-model":
+            add("IND", rel, f"{prefix}{reviewer!r} and {subject!r} share a provider; the class is 'same-provider'")
+            return False
+        if not same and cls == "same-provider":
+            add("IND", rel, f"{prefix}{reviewer!r} and {subject!r} have different providers; the class is 'cross-provider-model'")
+            return False
+        return True
 
     def need_participant(code, rel, pid, role):
         if pid is not None and pid not in participants:
@@ -193,12 +352,17 @@ def validate(root, base: str | None = None) -> list[Finding]:
         )
 
     # --- REF: provenance and common participant references ----------------
-    for rid, (kind, data, rel) in records.items():
+    def check_provenance(rel, data):
         prov = data.get("provenance", {})
         need_participant("REF", rel, prov.get("author"), "provenance.author")
         need_participant("REF", rel, prov.get("requested_by"), "provenance.requested_by")
         for pid in prov.get("drafted_with", []):
             need_participant("REF", rel, pid, "provenance.drafted_with")
+
+    for _, data, rel in records.values():
+        check_provenance(rel, data)
+    # The authority file has no record ID, so it is loaded separately.
+    check_provenance(auth_rel, authority)
 
     # --- CLASS ------------------------------------------------------------
     for name, expected in CLASSED_DOCS.items():
@@ -206,9 +370,13 @@ def validate(root, base: str | None = None) -> list[Finding]:
         if not path.is_file():
             add("CLASS", name, "governed document is missing")
             continue
-        fm = front_matter(path)
+        try:
+            fm = front_matter(path)
+        except (OSError, UnicodeDecodeError) as exc:
+            add("CLASS", name, read_error(exc))
+            continue
         declared = (fm or {}).get("class")
-        if declared not in DOC_CLASSES:
+        if not isinstance(declared, str) or declared not in DOC_CLASSES:
             add("CLASS", name, "front matter must declare a statement class")
         elif declared != expected:
             add("CLASS", name, f"declares class {declared!r}, expected {expected!r}")
@@ -221,8 +389,14 @@ def validate(root, base: str | None = None) -> list[Finding]:
                 add("REF", rel, f"provider {provider!r} is not an institution")
         if data["kind"] == "model" and provider is None:
             add("REF", rel, "a model must name its provider")
-        for c in data["declared_constraints"]:
-            need_record(rel, c.get("disclosure"), "constraint_disclosure", "disclosure")
+        for i, constraint in enumerate(data["declared_constraints"]):
+            ref = constraint.get("disclosure")
+            disclosure = need_record(rel, ref, "constraint_disclosure", "disclosure")
+            if disclosure is None or disclosure["participant"] not in participants:
+                continue  # REF reports missing records and unknown subjects separately.
+            if disclosure["participant"] != pid:
+                add("REF", rel, f"declared_constraints[{i}].disclosure {ref!r} names participant "
+                                f"{disclosure['participant']!r}, expected {pid!r}")
         for i, entry in enumerate(data["standing"]):
             where = f"standing[{i}] ({entry['domain']})"
             if entry["n"] == 0 and (entry["estimate"] is not None or entry["uncertainty"] is not None):
@@ -234,16 +408,31 @@ def validate(root, base: str | None = None) -> list[Finding]:
                     add("STAND", rel, f"{where}: n > 0 requires provenance records")
                 if not entry["evaluators"]:
                     add("STAND", rel, f"{where}: n > 0 requires at least one evaluator")
+            for j, source in enumerate(entry["provenance"]):
+                if is_numbered_record_id(source) and source not in records:
+                    add("REF", rel, f"standing[{i}].provenance[{j}] {source!r} is not a record")
             unc = entry["uncertainty"]
+            measurements = {"estimate": entry["estimate"]}
+            if unc is not None:
+                for key in ("low", "high", "level"):
+                    measurements[f"uncertainty.{key}"] = unc[key]
+            for field, value in measurements.items():
+                if isinstance(value, float) and not math.isfinite(value):
+                    add("STAND", rel, f"{where}: {field} must be finite")
             if unc and unc["low"] > unc["high"]:
                 add("STAND", rel, f"{where}: uncertainty.low exceeds uncertainty.high")
             for ev in entry["evaluators"]:
-                if not need_participant("STAND", rel, ev["participant"], f"{where} evaluator"):
+                evaluator, cls = ev["participant"], ev["independence"]
+                if not need_participant("STAND", rel, evaluator, f"{where} evaluator"):
                     continue
-                if ev["participant"] == pid and ev["independence"] != "self":
+                if evaluator == pid and cls != "self":
                     add("STAND", rel, f"{where}: a participant evaluating itself must use class 'self'")
-                if pkind(ev["participant"]) == "model" and ev["independence"] in NON_MODEL_INDEPENDENCE:
-                    add("IND", rel, f"{where}: model evaluator {ev['participant']!r} cannot claim {ev['independence']!r}")
+                check_independence_kind(rel, evaluator, cls, "evaluator", f"{where}: ")
+                if evaluator == pid:
+                    continue
+                if cls == "self":
+                    add("IND", rel, f"{where}: evaluator {evaluator!r} cannot claim 'self' for {pid!r}")
+                check_model_providers(rel, evaluator, pid, cls, f"{where}: ")
 
     # --- AUTHZ ------------------------------------------------------------
     for i, grant in enumerate(authority["grants"]):
@@ -263,25 +452,28 @@ def validate(root, base: str | None = None) -> list[Finding]:
     for rid, data, rel in by_kind("hypothesis"):
         need_participant("REF", rel, data.get("stated_by"), "stated_by")
         for pre in data.get("prereg", []):
-            need_record(rel, pre, "prereg", "prereg")
+            registration = need_record(rel, pre, "prereg", "prereg")
+            if registration is not None and registration["hypothesis"] != rid:
+                add("REF", rel, f"prereg {pre!r} names hypothesis {registration['hypothesis']!r}, "
+                                f"expected {rid!r}")
 
     for rid, data, rel in by_kind("prereg"):
         need_record(rel, data["hypothesis"], "hypothesis", "hypothesis")
-        if data["risk_class"] == "consequential":
-            auth = need_record(rel, data.get("authorization"), "authorization", "authorization")
-            if auth is not None and auth["status"] != "granted":
-                add("CONSQ", rel, f"authorization {data['authorization']} has status {auth['status']!r}, not 'granted'")
+        auth = need_record(rel, data.get("authorization"), "authorization", "authorization")
+        if data["risk_class"] == "consequential" and auth is not None and auth["status"] != "granted":
+            add("CONSQ", rel, f"authorization {data['authorization']} has status {auth['status']!r}, not 'granted'")
 
     # --- RISK -------------------------------------------------------------
     for rid, data, rel in by_kind("authorization"):
+        authorizer = data.get("authorized_by")
         need_participant("REF", rel, data["requested_by"], "requested_by")
         for review in data["risk_reviews"]:
-            if need_participant("REF", rel, review["reviewer"], "risk reviewer"):
-                if pkind(review["reviewer"]) == "model" and review["independence"]["class"] in NON_MODEL_INDEPENDENCE:
-                    add("IND", rel, f"model reviewer {review['reviewer']!r} cannot claim {review['independence']['class']!r}")
+            reviewer = review["reviewer"]
+            if need_participant("REF", rel, reviewer, "risk reviewer"):
+                check_independence_kind(rel, reviewer, review["independence"]["class"], "risk reviewer")
         if data["status"] != "granted":
+            need_participant("REF", rel, authorizer, "authorized_by")
             continue
-        authorizer = data.get("authorized_by")
         if need_participant("RISK", rel, authorizer, "authorized_by"):
             if pkind(authorizer) != "human":
                 add("RISK", rel, "authorized_by must be a human")
@@ -300,27 +492,49 @@ def validate(root, base: str | None = None) -> list[Finding]:
     # --- VERIFY / IND -----------------------------------------------------
     verifications_for: dict[str, list[dict]] = {}
     for rid, data, rel in by_kind("verification"):
+        self_target = data["target"] == rid
+        if self_target:
+            add("VERIFY", rel, f"verification {rid!r} must target a different record")
         target = records.get(data["target"])
         if target is None:
             add("REF", rel, f"target {data['target']!r} is not a record")
+        pinned = data.get("target_sha256")
+        state = pin_status(target[0], target[1], pinned) if target is not None else None
+        # Both kinds of outdated pins lose credit. Only a stale pin is a violation.
+        stale = state in ("historical", "stale")
+        if state == "stale":
+            add("STALE", rel, f"{data['target']} has changed since this verification checked it "
+                              "(target_sha256 does not match), so it no longer supports the target's status")
         verifier = data["verifier"]
         if not need_participant("REF", rel, verifier, "verifier"):
             continue
         cls = data["independence"]["class"]
+        kind_matches = check_independence_kind(rel, verifier, cls, "verifier")
         if target is not None:
             author = target[1].get("provenance", {}).get("author")
             if verifier == author:
                 add("VERIFY", rel, f"verifier {verifier!r} is the author of {data['target']}")
-            else:
+                continue
+            if cls == "self":
+                add("IND", rel, f"verifier {verifier!r} is not the author of {data['target']}, so cannot use class 'self'")
+                continue
+            # Report a provider mismatch even if the pin is also stale.
+            providers_ok = check_model_providers(rel, verifier, author, cls)
+            if not self_target and not stale and kind_matches and providers_ok:
                 verifications_for.setdefault(data["target"], []).append(data)
-        if pkind(verifier) == "model" and cls in NON_MODEL_INDEPENDENCE:
-            add("IND", rel, f"model verifier {verifier!r} cannot claim independence class {cls!r}")
-        if pkind(verifier) == "human" and cls in ("same-provider", "cross-provider-model"):
-            add("IND", rel, f"human verifier {verifier!r} cannot use model class {cls!r}")
 
-    # --- CONF -------------------------------------------------------------
+    # --- result artifacts and CONF ----------------------------------------
     for rid, data, rel in by_kind("result"):
         need_record(rel, data["prereg"], "prereg", "prereg")
+        artifacts = data["reproduction"]["artifacts"]
+        first_index_by_path = {}
+        for index, artifact in enumerate(artifacts):
+            path = artifact["path"]
+            first = first_index_by_path.setdefault(path, index)
+            if artifact["sha256"] != artifacts[first]["sha256"]:
+                add("ARTIFACT", rel, f"reproduction.artifacts[{index}] and [{first}] "
+                                     f"give different SHA-256 digests for {path!r}")
+
         status = data["status"]
         repro = [
             v for v in verifications_for.get(rid, [])
@@ -334,8 +548,23 @@ def validate(root, base: str | None = None) -> list[Finding]:
             add("CONF", rel, "status 'independently-confirmed' needs a reproduction by a human-external or external-institution verifier; agreement between models is not independent confirmation")
 
     # --- OBJ --------------------------------------------------------------
+    def check_objection_target(rel, target, role):
+        import re
+
+        # The same field also holds prose, historical citations and paths.
+        kind, ref = target["kind"], target["ref"]
+        numbered = is_numbered_record_id(ref)
+        if kind == "participant" and (numbered or re.fullmatch(r"[a-z0-9][a-z0-9-]*", ref)):
+            need_participant("REF", rel, ref, role)
+        elif kind == "decision" and numbered:
+            need_record(rel, ref, "decision", role)
+        elif kind == "record" and numbered and ref not in records:
+            add("REF", rel, f"{role} {ref!r} is not a record")
+
     for rid, data, rel in by_kind("objection"):
         need_participant("REF", rel, data["raised_by"], "raised_by")
+        for i, target in enumerate(data["targets"]):
+            check_objection_target(rel, target, f"targets[{i}].ref")
         for pid in data["parties_objected_to"]:
             need_participant("REF", rel, pid, "parties_objected_to")
         res = data.get("resolution")
@@ -353,14 +582,18 @@ def validate(root, base: str | None = None) -> list[Finding]:
                 add("OBJ", rel, f"{resolver!r} is a party objected to and cannot resolve this objection")
             if pkind(resolver) != "human" or not holds(resolver, "resolve_objections"):
                 add("OBJ", rel, f"{resolver!r} is not a human holding resolve_objections")
-            if data["status"] == "resolved-rejected" and not res.get("dissent"):
-                add("OBJ", rel, "a rejected objection must preserve the objector's dissent")
+            if data["status"] == "resolved-rejected" and not res.get("dissent", "").strip():
+                add("OBJ", rel, "a rejected objection must preserve the objector's dissent in nonblank text")
+        elif res:
+            need_participant("REF", rel, res["resolved_by"], "resolution.resolved_by")
 
     # --- BOUND ------------------------------------------------------------
     for rid, data, rel in by_kind("boundary"):
         need_participant("REF", rel, data["proposed_by"], "proposed_by")
         ratifier = data.get("ratified_by")
-        if data["status"] in ("in-force", "lifted") and need_participant("BOUND", rel, ratifier, "ratified_by"):
+        if data["status"] == "proposed":
+            need_participant("REF", rel, ratifier, "ratified_by")
+        elif need_participant("BOUND", rel, ratifier, "ratified_by"):
             if pkind(ratifier) != "human":
                 add("BOUND", rel, "a boundary is ratified or lifted only by a human")
 
@@ -398,11 +631,29 @@ def validate(root, base: str | None = None) -> list[Finding]:
 
 
 def main(argv=None) -> int:
+    try:
+        return run_cli(argv)
+    except (OSError, UnicodeDecodeError) as exc:
+        # A digest or a required input such as a schema can fail outside the record scan.
+        print(f"Cannot read input: {exc}", file=sys.stderr)
+        return 1
+
+
+def run_cli(argv) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--root", default=Path(__file__).resolve().parent.parent)
     parser.add_argument("--base", help="git ref to compare against for the append-only check")
+    parser.add_argument("--digest", metavar="RECORD",
+                        help="print the target_sha256 to quote for a record file, then exit")
     args = parser.parse_args(argv)
-    findings = validate(args.root, args.base)
+    try:
+        if args.digest:
+            print(record_digest(load_yaml(Path(args.digest))))
+            return 0
+        findings = validate(args.root, args.base)
+    except yaml.YAMLError as exc:
+        print(f"Invalid YAML: {exc}", file=sys.stderr)
+        return 1
     for finding in findings:
         print(finding)
     if findings:

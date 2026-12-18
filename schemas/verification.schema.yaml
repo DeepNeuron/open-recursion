@@ -10,6 +10,15 @@ required: [id, target, method, verifier, checked, outcome, independence, evidenc
 properties:
   id: {type: string, pattern: "^VER-[0-9]{4}$"}
   target: {$ref: "#/$defs/text"}
+  target_sha256:
+    $ref: "#/$defs/sha256"
+    description: >
+      Optional. Digest of the target record as checked, from
+      `python tools/validate.py --digest <file>`. If the target later changes
+      (apart from its status), the verification is reported as STALE and no
+      longer counts toward the target's status. A retracted result may retain
+      a pin matching the original result without its retraction_reason as
+      historical evidence only.
   method: {enum: [review, reproduction, audit]}
   verifier: {$ref: "#/$defs/slug"}
   checked:
@@ -25,8 +34,35 @@ properties:
     additionalProperties: false
     required: [class, justification]
     properties:
+      lineage:
+        description: Declared relationship between the verifier's and target author's models.
+        type: object
+        additionalProperties: false
+        required: [relationship]
+        properties:
+          relationship:
+            enum: [shared-ancestry, distillation, no-known-shared-ancestry, unknown]
+          direction:
+            enum: [verifier-from-author, author-from-verifier, unknown]
+          source: {$ref: "#/$defs/nonblank"}
+          notes: {$ref: "#/$defs/nonblank"}
+        if:
+          required: [direction]
+        then:
+          properties:
+            relationship: {enum: [shared-ancestry, distillation]}
+      procedure:
+        description: How the reproduction was conducted relative to the original work.
+        type: object
+        additionalProperties: false
+        required: [method, inputs, prior_outputs]
+        properties:
+          method: {$ref: "#/$defs/separation"}
+          inputs: {$ref: "#/$defs/separation"}
+          prior_outputs: {enum: [seen, not-seen, unknown]}
+          notes: {$ref: "#/$defs/nonblank"}
       class: {$ref: "#/$defs/independence_class"}
-      justification: {$ref: "#/$defs/text"}
+      justification: {$ref: "#/$defs/independence_justification"}
   evidence:
     type: object
     additionalProperties: false
@@ -44,3 +80,12 @@ allOf:
           anyOf:
             - required: [log_sha256]
             - required: [ci_run]
+              properties:
+                ci_run: {pattern: '\S'}
+    else:
+      properties:
+        independence:
+          not: {required: [procedure]}
+$defs:
+  nonblank: {type: string, pattern: '\S'}
+  separation: {enum: [separate, shared, partly-shared, unknown]}
