@@ -25,10 +25,8 @@ the constitution says. It should be updated whenever a gap is found or closed.
 - **Append-only is a convention checked in CI.** The `APPEND` rule detects
   deletions and renames in a pull request. It does not detect history
   rewritten before the comparison point, and it cannot run if CI is disabled.
-  It also does not detect an in-place edit: the check reads `git diff
-  --name-status` and acts only on `D` and `R` entries, so a committed change to
-  the text of an existing record, for example an objection's `statement`, passes
-  (observed on `037c3c3`; see "Observed validator gaps" below).
+  It reads `git diff --name-status` and acts only on `D` and `R` entries.
+  An [in-place edit](#observed-validator-gaps) can therefore pass.
 
 Possible mitigations, none implemented: independent mirrors under other
 owners, signed tags published to an external transparency log, and a second
@@ -96,61 +94,52 @@ evidence on that question in either direction.
 
 ## Observed validator gaps
 
-These are observations about `tools/validate.py` at commit `037c3c3`. Each
-was reproduced by building the case with the helpers in
-`tests/test_validate.py` on a copy of the repository and running `validate()`;
-each produced no findings. They are not claims about intent, and this section
-does not change any rule. Whether any of them should become a rule is for the
-maintainers, and a rule change would need its own pull request.
+The [original observations](https://github.com/DeepNeuron/open-recursion/pull/6)
+from 2026-12-10 used `tools/validate.py` at `037c3c3`. On 2026-12-17, all
+four cases still produced no findings at `9fd8606e`. Both checks used
+synthetic cases built with the helpers in `tests/test_validate.py` in
+disposable copies. Any change to a rule needs a separate proposal.
 
 - **In-place edits to append-only records are not detected (`APPEND`).**
   Rewriting `statement` in `objections/OBJ-0001.yaml` in a committed change
   passes `--base main`. `CONSTITUTION.md` Article 3.2 says a wrong record is
-  retained and marked retracted or superseded; the check enforces only
-  deletion and renaming.
+  retained and marked retracted or superseded. The check flags deletions
+  and renames.
 - **A disputing reproduction does not affect a result's status (`CONF`).** A
   result with status `reproduced` passes when a model reproduction confirms
   it, even if a `human-external` reproduction of the same result is on file
-  with `outcome: disputes`. `CONF` only looks for at least one confirming
-  reproduction. A result marked `reproduced` can therefore coexist with
-  contrary evidence that the record's status does not reflect.
-- **Authorization expiry is not checked (`RISK`, `CONSQ`).** The schema
-  requires `expires` on a granted authorization, but nothing reads it. A
-  consequential pre-registration that references an authorization whose
-  `expires` date is in the past, for example `2020-01-01`, passes. A
-  date-dependent rule would make validation results change with the calendar;
-  an alternative is to compare against the pre-registration's own date.
+  with `outcome: disputes`. In the recheck, both reproductions pinned the
+  same result and checked semantic correctness. The
+  [evidence trail](docs/evidence-trail.md) reported
+  `mixed_recorded_outcomes: true`. Changing the confirming outcome to
+  `partial` triggered `CONF`.
+- **The expiry date and status are distinct (`RISK`, `CONSQ`).** A
+  consequential pre-registration dated 2026-12-10 passed with an
+  authorization marked `granted` whose `expires` date was 2020-01-01.
+  Changing just the status to `expired` triggered `CONSQ`. The schema
+  checks the date format, but the validator does not compare the dates.
 - **The `risk_review` permission is not consulted (`RISK`).** See the open
   question below.
 
-### Open question for maintainers: `risk_review`
+### Does an otherwise eligible human reviewer need a `risk_review` grant?
 
-`governance/authority.yaml` (`notes`) says "No one holds risk_review, so no
-consequential research can be authorized." `GOVERNANCE.md` ("Authority") lists
-`risk_review` as a permission, and `schemas/authority.schema.yaml` allows it in
-a grant. `GOVERNANCE.md` ("Consequential research") describes the requirement
-as a review by a human who is neither requester nor authorizer. The `RISK`
-rule implements that second description: it accepts any human participant who
-is neither, and never consults `holds(..., "risk_review")`.
+The [authority file](governance/authority.yaml) says no one holds
+`risk_review` and therefore no consequential research can be authorized.
+[Governance](GOVERNANCE.md#authority) lists this permission. The
+[review requirement](GOVERNANCE.md#consequential-research) calls for a
+human who is neither requester nor authorizer.
 
-At present `deep-prasad` is the only registered human, so, as "One human"
-above explains, no separate reviewer exists and the question does not yet
-arise in practice. It arises when a second eligible human joins. In a copy of
-the repository that adds one more human participant, who is neither requester
-nor authorizer and holds no `risk_review` grant, a granted authorization
-reviewed by that person, and a consequential pre-registration pointing to it,
-produce no findings; `test_independent_human_review_allows_grant` encodes the
-same case.
+In the recheck, a fictional reviewer registered as human met that
+condition and held no `risk_review` grant. With that reviewer's
+recommendation to proceed, the validator accepted the authorization and
+the linked pre-registration. Substituting the authorizer as sole reviewer
+triggered `RISK`, as did a recommendation against proceeding from the
+separate reviewer.
 
-The question for maintainers: when a second eligible human joins, must that
-reviewer also hold an explicit `risk_review` grant? The note in
-`authority.yaml` implies yes; the validator as written says no. Possible
-readings include: the permission is a
-necessary condition and the validator is incomplete; the permission is
-descriptive and the note in `authority.yaml` is inaccurate; or the permission
-is meant to be granted per review and the check is deferred. I have not
-changed any document or rule. This is a question about intent, and resolving
-it is a human decision.
+The [participant count](#one-permission-holder) cannot establish anyone's
+eligibility for a particular review. Whether the permission is required
+in advance, granted per review or descriptive remains open for human
+maintainers. A passing check grants no permission.
 
 ## Model reviews are correlated
 
