@@ -114,6 +114,7 @@ def markdown(report):
              f"- Result: [{result['id']}]({result['path']})"]
     if result["available"]:
         lines[-1] += f" — {result['status']}, {result['outcome']}"
+        lines.append(f"- **Result SHA-256** — {_declaration_text(result['digest'])}")
         if "retraction_reason" in result:
             lines.append(f"- **Retraction reason** — {_declaration_text(result['retraction_reason'])}")
     else:
@@ -136,6 +137,8 @@ def markdown(report):
         lines.append(f"- [{row['id']}]({row['path']}) — {row['method']}, {row['outcome']}; "
                      f"checked: {checked}; verifier: {_declaration_text(row['verifier'])}; "
                      f"declared independence: {row['declared_independence']}; pin: {row['pin_status']}")
+        if row["target_sha256"] is not None:
+            lines.append(f"  - **Target SHA-256** — {_declaration_text(row['target_sha256'])}")
         lineage = row.get("lineage", {})
         procedure = row.get("procedure", {})
         evidence = row["evidence"]

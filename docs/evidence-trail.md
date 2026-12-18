@@ -82,11 +82,18 @@ does not fetch logs, follow URLs or check the contents of a CI run.
 
 ## Reading a verification pin
 
-A partial checkout may include a dispute but omit the result it names.
+A confirmation and a dispute can name the same result ID but refer to
+different versions. Compare **Target SHA-256** under each verification
+(JSON `target_sha256`) with **Result SHA-256** beside the current result
+(JSON `result.digest`). Both refer to parsed record content. Markdown
+omits the target digest for an unpinned verification.
+
 If the result is missing or invalid, the command still lists readable
 verifications that name the requested ID and exits 1. It leaves the
-result digest, plan and hypothesis unavailable. Mixed outcomes describe
-the declarations for that ID, even when their pins cannot be compared.
+result digest, plan and hypothesis unavailable. Compare the recorded
+targets with each other. Two `target-unavailable` labels alone cannot
+tell you whether the verifiers pinned the same content. Mixed outcomes
+describe all declarations for that ID.
 
 For a readable result both formats use the validator's four labels.
 The report adds `target-unavailable` for a supplied pin it cannot compare.

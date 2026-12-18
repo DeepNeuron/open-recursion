@@ -40,6 +40,13 @@ def test_trace_shows_links_pins_and_disagreement(repo):
     rendered = run(repo).stdout
     assert "[H-0001](hypotheses/H-0001.yaml)" in rendered
     assert "both confirms and disputes" in rendered
+    header, reviews = rendered.split("## Direct verifications")
+    assert f"**Result SHA-256** — ` {digest} `" in header
+    first, rest = reviews.split("- [VER-0002]")
+    second, third = rest.split("- [VER-0003]")
+    assert f"**Target SHA-256** — ` {digest} `" in first
+    assert f"**Target SHA-256** — ` {'0' * 64} `" in second
+    assert "**Target SHA-256**" not in third
 
 
 def test_historical_and_current_pins_follow_the_validator(repo):
@@ -178,6 +185,8 @@ def check_unavailable_target(tmp_path, gap):
     assert "(unavailable)" in rendered.stdout and "pin: target-unavailable" in rendered.stdout
     assert "The total differs." in rendered.stdout and "VER-0003" not in rendered.stdout
     assert "No readable direct verifications" not in rendered.stdout
+    assert "**Result SHA-256**" not in rendered.stdout
+    assert f"**Target SHA-256** — ` {dispute['target_sha256']} `" in rendered.stdout
 
 
 def test_same_class_can_have_different_independence_justifications(tmp_path):
