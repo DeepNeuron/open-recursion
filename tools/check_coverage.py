@@ -80,6 +80,13 @@ def paired_coverage(roster, first, second):
     return {"first": left, "second": right, "status_pairs": pairs}
 
 
+def _read_ledger(path, expected, side):
+    raw = path.read_bytes()
+    if expected is not None and hashlib.sha256(raw).hexdigest() != expected:
+        raise ValueError(f"{side} ledger differs from the supplied SHA-256")
+    return json.loads(raw)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("roster", type=Path)
@@ -88,19 +95,33 @@ def main():
                         help="count status pairs by planned ID against a second ledger")
     parser.add_argument("--roster-sha256", required=True, action="append",
                         help="digest published before observation")
+    parser.add_argument("--ledger-sha256", action="append", metavar="SHA256",
+                        help="verify the exact bytes of the positional ledger")
+    parser.add_argument("--second-ledger-sha256", action="append", metavar="SHA256",
+                        help="verify the exact bytes of the --compare-with ledger")
     args = parser.parse_args()
-    if len(set(args.roster_sha256)) != 1:
-        parser.error("conflicting --roster-sha256 commitments")
-    if args.compare_with and len(set(args.compare_with)) > 1:
-        parser.error("conflicting --compare-with paths")
+
+    def single(values, label):
+        if not values:
+            return None
+        if len(set(values)) != 1:
+            parser.error(f"conflicting {label}")
+        return values[0]
+
+    roster_sha = single(args.roster_sha256, "--roster-sha256 commitments")
+    second_path = single(args.compare_with, "--compare-with paths")
+    first_sha = single(args.ledger_sha256, "--ledger-sha256 values")
+    second_sha = single(args.second_ledger_sha256, "--second-ledger-sha256 values")
+    if second_sha is not None and second_path is None:
+        parser.error("--second-ledger-sha256 requires --compare-with")
     try:
         raw = args.roster.read_bytes()
-        if hashlib.sha256(raw).hexdigest() != args.roster_sha256[0]:
+        if hashlib.sha256(raw).hexdigest() != roster_sha:
             raise ValueError("roster differs from the supplied SHA-256 commitment")
         roster = json.loads(raw)
-        ledger = json.loads(args.ledger.read_bytes())
-        if args.compare_with:
-            other = json.loads(args.compare_with[0].read_bytes())
+        ledger = _read_ledger(args.ledger, first_sha, "first")
+        if second_path is not None:
+            other = _read_ledger(second_path, second_sha, "second")
             report = paired_coverage(roster, ledger, other)
             audits = (report["first"], report["second"])
         else:
@@ -108,6 +129,9 @@ def main():
             audits = (report,)
     except (ValueError, OSError) as exc:
         parser.exit(2, f"{parser.prog}: {exc}\n")
+    for audit, digest in zip(audits, (first_sha, second_sha)):
+        if digest is not None:
+            audit["ledger_sha256"] = digest
     print(json.dumps(report, indent=2, sort_keys=True))
     return int(any(a["missing"] or a["unexpected"] or a["duplicates"] for a in audits))
 

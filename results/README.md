@@ -85,3 +85,27 @@ inputs or conflicting `--compare-with` paths give exit 2 without a report.
 Exit 0 can still mean zero shared reports. The table measures coverage.
 It cannot establish eligibility, agreement, correctness or why a run
 failed. Keep failure causes separate from the counts of planned IDs.
+
+## Checking the exact outcome files
+
+Suppose the incumbent reports both `a` and `b`, and the candidate reports
+one and fails on the other. Swapping the candidate's two outcomes leaves
+every count in the coverage report unchanged. To check which ledger you
+received, use a digest published when the outcomes were locked.
+
+```sh
+python tools/check_coverage.py roster.json incumbent.json \
+  --roster-sha256 "$PREREGISTERED_SHA256" --ledger-sha256 "$INCUMBENT_SHA256" \
+  --compare-with candidate.json --second-ledger-sha256 "$CANDIDATE_SHA256"
+```
+
+Both ledger digests are optional. Use `--ledger-sha256` for the positional
+file, including a single-ledger check. Use `--second-ledger-sha256` only
+with `--compare-with`. Use lowercase hexadecimal SHA-256 digests
+of the exact file bytes, including any final newline. A mismatch or
+conflicting values for the same option give exit 2 and no report.
+
+A checked ledger's audit includes `ledger_sha256`, even on exit 1 for
+coverage gaps. In a comparison, look under `first` and `second`. Without
+the new options the output is unchanged. Matching bytes cannot establish
+when the file was locked or whether its recorded outcomes are true.

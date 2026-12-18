@@ -180,3 +180,70 @@ def test_comparison_checks_both_ledgers_and_rejects_conflicting_paths(compare_le
     conflict = compare_ledgers(["a"], only, only, "--compare-with", "different")
     assert conflict.returncode == 2 and not conflict.stdout
     assert "conflicting --compare-with" in conflict.stderr
+
+
+def test_digest_checks_the_bytes_even_when_coverage_is_incomplete(tmp_path):
+    roster, ledger = tmp_path / "roster", tmp_path / "ledger"
+    roster.write_bytes(b'["a","b"]')
+    ledger.write_bytes(b'[["a","failed"]]\n')
+    digest = hashlib.sha256(ledger.read_bytes()).hexdigest()
+    command = [sys.executable, str(TOOLS / "check_coverage.py"), roster, ledger,
+               "--roster-sha256", hashlib.sha256(roster.read_bytes()).hexdigest()]
+
+    def run(*options):
+        return subprocess.run([*command, *options], capture_output=True, text=True)
+
+    original = run()
+    checked = run("--ledger-sha256", digest, "--ledger-sha256", digest)
+    assert original.returncode == checked.returncode == 1
+    assert json.loads(checked.stdout) == {**json.loads(original.stdout), "ledger_sha256": digest}
+    ledger.write_bytes(ledger.read_bytes().rstrip())
+    assert run().stdout == original.stdout
+    changed = run("--ledger-sha256", digest)
+    assert changed.returncode == 2 and not changed.stdout
+    assert "SHA-256" in changed.stderr
+
+    orphan = run("--second-ledger-sha256", digest)
+    assert orphan.returncode == 2 and not orphan.stdout
+    assert "--compare-with" in orphan.stderr
+
+
+def test_ledger_digests_distinguish_pairs_with_identical_counts(compare_ledgers):
+    roster = ["a", "b"]
+    first = [["a", "reported"], ["b", "reported"]]
+    second = [["a", "reported"], ["b", "failed"]]
+    changed = [["a", "failed"], ["b", "reported"]]
+    left, right = [hashlib.sha256(json.dumps(rows).encode()).hexdigest()
+                   for rows in (first, second)]
+    original = compare_ledgers(roster, first, second)
+    assert original.stdout == compare_ledgers(roster, first, changed).stdout
+
+    options = ("--ledger-sha256", left, "--second-ledger-sha256", right)
+    checked = compare_ledgers(roster, first, second, *options)
+    assert checked.returncode == 0, checked.stderr
+    report = json.loads(checked.stdout)
+    assert report["first"].pop("ledger_sha256") == left
+    assert report["second"].pop("ledger_sha256") == right
+    assert report == json.loads(original.stdout)
+
+    for a, b, side in [(first, changed, "second"), (changed, second, "first")]:
+        mismatch = compare_ledgers(roster, a, b, *options)
+        assert mismatch.returncode == 2 and not mismatch.stdout
+        assert side in mismatch.stderr and "SHA-256" in mismatch.stderr
+
+
+@pytest.mark.parametrize("flag,side", [
+    ("--ledger-sha256", "first"), ("--second-ledger-sha256", "second"),
+])
+def test_each_ledger_digest_is_optional_but_cannot_be_overridden(compare_ledgers, flag, side):
+    rows = [["a", "failed"]]
+    digest = hashlib.sha256(json.dumps(rows).encode()).hexdigest()
+    checked = compare_ledgers(["a"], rows, rows, flag, digest, flag, digest)
+    assert checked.returncode == 0, checked.stderr
+    report = json.loads(checked.stdout)
+    assert report[side]["ledger_sha256"] == digest
+    assert "ledger_sha256" not in report["first" if side == "second" else "second"]
+    for a, b in [(digest, "0" * 64), ("0" * 64, digest)]:
+        conflict = compare_ledgers(["a"], rows, rows, flag, a, flag, b)
+        assert conflict.returncode == 2 and not conflict.stdout
+        assert "conflict" in conflict.stderr and flag in conflict.stderr
