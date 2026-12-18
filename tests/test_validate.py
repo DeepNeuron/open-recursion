@@ -1156,6 +1156,37 @@ def test_rejection_must_preserve_dissent(repo, status, dissent, valid):
         assert "dissent" in findings[0].message
 
 
+@pytest.mark.parametrize("status, dissent, missing", [
+    ("resolved-rejected", None, True),
+    ("resolved-rejected", "\u2003", True),
+    ("resolved-rejected", "I still disagree.", False),
+    ("resolved-upheld", None, False),
+])
+def test_unknown_resolver_does_not_mask_dissent_check(repo, status, dissent, missing):
+    rel = "objections/OBJ-0001.yaml"
+    edit(repo, rel, resolve(status, "missing-resolver", dissent=dissent))
+    findings = validate(repo)
+    assert [(f.code, f.path) for f in findings] == [("OBJ", rel)] * (2 if missing else 1)
+    assert "resolved_by" in findings[0].message
+    if missing:
+        assert "dissent" in findings[1].message
+
+
+@pytest.mark.parametrize("field, value, conflict", [
+    ("raised_by", "missing-resolver", "participant who raised it"),
+    ("parties_objected_to", ["missing-resolver"], "party objected to"),
+])
+def test_unknown_resolver_does_not_mask_conflicting_ids(repo, field, value, conflict):
+    rel = "objections/OBJ-0001.yaml"
+    edit(repo, rel, resolve("resolved-upheld", "missing-resolver", dissent=None))
+    edit(repo, rel, lambda d: d.update({field: value}))
+    findings = validate(repo)
+    assert [(f.code, f.path) for f in findings] == [("REF", rel), ("OBJ", rel), ("OBJ", rel)]
+    assert field in findings[0].message
+    assert "resolved_by" in findings[1].message
+    assert conflict in findings[2].message
+
+
 def test_resolved_objection_needs_resolution(repo):
     edit(repo, "objections/OBJ-0001.yaml", lambda d: d.update(status="resolved-rejected"))
     assert "SCHEMA" in codes(repo)

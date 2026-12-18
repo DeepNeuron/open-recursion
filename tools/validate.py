@@ -574,13 +574,13 @@ def validate(root, base: str | None = None) -> list[Finding]:
             continue
         if data["status"] in ("resolved-upheld", "resolved-rejected") and res:
             resolver = res["resolved_by"]
-            if not need_participant("OBJ", rel, resolver, "resolved_by"):
-                continue
+            # ID conflicts and missing dissent are visible even without a participant record.
+            registered = need_participant("OBJ", rel, resolver, "resolved_by")
             if resolver == data["raised_by"]:
                 add("OBJ", rel, "an objection cannot be resolved by the participant who raised it")
             if resolver in data["parties_objected_to"]:
                 add("OBJ", rel, f"{resolver!r} is a party objected to and cannot resolve this objection")
-            if pkind(resolver) != "human" or not holds(resolver, "resolve_objections"):
+            if registered and (pkind(resolver) != "human" or not holds(resolver, "resolve_objections")):
                 add("OBJ", rel, f"{resolver!r} is not a human holding resolve_objections")
             if data["status"] == "resolved-rejected" and not res.get("dissent", "").strip():
                 add("OBJ", rel, "a rejected objection must preserve the objector's dissent in nonblank text")
