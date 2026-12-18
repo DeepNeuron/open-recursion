@@ -39,8 +39,16 @@ def trace(root, result_id):
             # already come from the directory listing below.
             if directory not in root_names:
                 raise FileNotFoundError(path)
-            if kind != "verification" and not any(p.name == path.name for p in path.parent.iterdir()):
-                raise FileNotFoundError(path)
+            if kind != "verification":
+                # A second spelling can coexist with the exact name. Check
+                # the entire listing even when the exact match comes first.
+                expected = path.name.casefold()
+                names = sorted(p.name for p in path.parent.iterdir() if p.name.casefold() == expected)
+                if path.name not in names:
+                    raise FileNotFoundError(path)
+                for name in names:
+                    if name != path.name:
+                        gaps.append(f"Skipped {directory}/{name} (expected {path.name})")
             data = load_yaml(path)
         except FileNotFoundError:
             gaps.append(f"Missing {rel.as_posix()}")

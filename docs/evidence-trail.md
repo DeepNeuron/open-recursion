@@ -43,8 +43,11 @@ failed listing exits 2 with an error on stderr and no report.
 The result, preregistration and hypothesis must have the exact filenames
 shown in the report. For example, `results/res-0001.yaml` leaves a
 `Missing results/RES-0001.yaml` gap even on a case-insensitive filesystem.
-The command needs permission to list the checkout root and the record
-directories it visits.
+If both filenames exist, the report reads only `results/RES-0001.yaml`
+and names the skipped copy under gaps. A matching pin applies only to the
+record read. Check the original archive for conflicting copies if your
+filesystem can store only one spelling. The command needs permission to
+list the checkout root and the record directories it visits.
 
 Directory names also count. If one review is in `verifications/` and
 another is in `Verifications/`, the report reads only the first directory

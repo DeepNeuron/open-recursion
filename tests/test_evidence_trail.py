@@ -222,3 +222,41 @@ def test_second_verification_directory_does_not_hide_a_gap(tmp_path, monkeypatch
     assert [v["id"] for v in report["verifications"]] == ["VER-0001"]
     assert report["gaps"] == ["Skipped Verifications (expected verifications/)"]
     assert report["gaps"][0] in evidence_trail.markdown(report)
+
+
+def test_trail_names_case_conflicts_only_for_referenced_files(tmp_path, monkeypatch):
+    import evidence_trail
+
+    add_result(tmp_path)
+    hypothesis = "hypotheses/H-0001.yaml"
+    write(tmp_path, hypothesis, load_yaml(REPO / hypothesis))
+    (tmp_path / "verifications").mkdir()
+    baseline = evidence_trail.trace(tmp_path, "RES-0001")
+
+    # Include aliases before and after the real files, even on a disk that
+    # only stores one spelling. No skipped path needs to be readable.
+    original = type(tmp_path).iterdir
+
+    def listing(path):
+        if path == tmp_path / "results":
+            yield path / "res-0001.yaml"
+            yield path / "RES-0002.YAML"
+        yield from original(path)
+        if path == tmp_path / "results":
+            yield path / "RES-0001.YAML"
+        if path == tmp_path / "prereg":
+            yield path / "pre-0001.yaml"
+        if path == tmp_path / "hypotheses":
+            yield path / "H-0001.YAML"
+
+    monkeypatch.setattr(type(tmp_path), "iterdir", listing)
+    report = evidence_trail.trace(tmp_path, "RES-0001")
+    gaps = [
+        "Skipped results/RES-0001.YAML (expected RES-0001.yaml)",
+        "Skipped results/res-0001.yaml (expected RES-0001.yaml)",
+        "Skipped prereg/pre-0001.yaml (expected PRE-0001.yaml)",
+        "Skipped hypotheses/H-0001.YAML (expected H-0001.yaml)",
+    ]
+    assert report == {**baseline, "gaps": gaps}
+    rendered = evidence_trail.markdown(report)
+    assert all(gap in rendered for gap in gaps)
