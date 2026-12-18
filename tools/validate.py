@@ -186,12 +186,25 @@ def validate(root, base: str | None = None) -> list[Finding]:
             add("SCHEMA", directory, f"cannot list directory: {exc.strerror or type(exc).__name__}")
             return None  # Still check accessible files for other diagnostics.
 
+    def listed(code, rel, names):
+        if names is None:
+            return True  # No listing available. Still try the path for diagnostics.
+        path = Path(rel)
+        if path.name not in names:
+            return False
+        # A case-sensitive checkout can hold both files. Flag the ambiguity
+        # and continue checking the file with the required spelling.
+        for name in sorted(names):
+            if name != path.name and name.casefold() == path.name.casefold():
+                add(code, path.with_name(name).as_posix(), f"conflicts with required path {rel!r}")
+        return True
+
     def check_regular_file(code, rel, missing_message, *, names=None):
         # A fixed path can open a differently spelled file on some systems.
         path = root / rel
         # Path.is_file() can hide stat errors as False on newer Python.
         try:
-            if (names is None or path.name in names) and S_ISREG(path.stat().st_mode):
+            if listed(code, rel, names) and S_ISREG(path.stat().st_mode):
                 return True
         except (FileNotFoundError, NotADirectoryError):
             pass
@@ -254,7 +267,7 @@ def validate(root, base: str | None = None) -> list[Finding]:
 
     authority = {"grants": []}
     auth_rel = "governance/authority.yaml"
-    if root_names is None or "governance" in root_names:
+    if listed("SCHEMA", "governance", root_names):
         governance_names = directory_names("governance")
     else:
         governance_names = set()

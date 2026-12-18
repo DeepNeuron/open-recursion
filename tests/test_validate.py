@@ -287,6 +287,37 @@ def test_required_path_needs_the_listed_spelling(repo, monkeypatch, rel, code, e
     assert "missing" in finding.message
 
 
+@pytest.mark.parametrize("other,code", [
+    ("Governance", "SCHEMA"),
+    ("governance/Authority.yaml", "SCHEMA"),
+    ("governance.md", "CLASS"),
+])
+def test_required_path_cannot_have_a_second_spelling(repo, monkeypatch, other, code):
+    sibling = repo / other
+    if sibling.exists():
+        # Simulate a second entry on case-insensitive filesystems.
+        original = Path.iterdir
+
+        def listing(path):
+            yield from original(path)
+            if path == sibling.parent:
+                yield sibling
+
+        monkeypatch.setattr(Path, "iterdir", listing)
+    else:
+        if other == "Governance":
+            sibling.mkdir()
+            sibling = sibling / "authority.yaml"
+        sibling.write_text("invalid sibling", encoding="utf-8")
+
+    # Still check the real authority file and ignore the sibling's contents.
+    auth = "governance/authority.yaml"
+    edit(repo, auth, lambda d: d["provenance"].update(author="missing-author"))
+    assert {(f.code, f.path) for f in validate(repo)} == {
+        (code, other), ("REF", auth),
+    }
+
+
 def test_misplaced_sibling_does_not_hide_canonical_records(repo, monkeypatch):
     # A case-sensitive checkout can contain both spellings.
     original = Path.iterdir

@@ -20,7 +20,10 @@ A partial checkout can omit a record directory entirely.
 The validator also checks the spelling of `governance/authority.yaml` and
 the required documents `AGENTS.md`, `CONSTITUTION.md`, `GOVERNANCE.md` and
 `GOVERNANCE_LIMITATIONS.md`. It needs permission to list `governance/` to
-confirm the authority filename.
+confirm the authority filename. If both `authority.yaml` and `Authority.yaml`
+appear in that directory, it reports the conflict and still checks
+`authority.yaml`. The same rule applies to the directory name and the
+four documents. The validator can only see entries present in the checkout.
 
 ## Check proposed record IDs
 
