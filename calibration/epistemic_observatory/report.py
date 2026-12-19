@@ -10,6 +10,7 @@ import re
 from calibration.epistemic_circularity import circularity as circ
 from calibration.temporal_metrology import temporal
 from calibration.counterfactual_coherence import coherence as cf
+from calibration.epistemic_observatory import epistemic_yield as eyd
 
 
 SCHEMA_VERSION = "0.1.0"
@@ -19,6 +20,10 @@ COMMON_LIMITATIONS = (
     "This descriptive report does not establish truth, standing or authority.",
 )
 _INSTRUMENTS = {
+    eyd.Audit: ("epistemic-yield", (
+        "Provisional human-assessed measures, not knowledge or utility guarantees.",
+        "Reviewer-specific frontier membership is descriptive, not a ranking or recommendation.",
+    )),
     circ.Audit: ("epistemic-circularity", (
         "Declared dependency topology is not semantic correctness or source independence.",
     )),
@@ -39,8 +44,11 @@ _RECORD_TYPES = frozenset((
     circ.Audit, circ.Edge, circ.Ancestry, circ.Cycle, circ.SharedAncestry,
     temporal.Retention, temporal.MotifPersistence,
     cf.Audit, cf.Comparison, cf.Expectation, cf.Endpoint, cf.Observation,
+    eyd.Audit, eyd.Experiment, eyd.Arm, eyd.Protocol, eyd.Expenditure,
+    eyd.Evidence, eyd.Annotation, eyd.EvidenceAnnotation, eyd.Ratio,
+    eyd.RetrievalMeasurement, eyd.ReviewerMeasurement, eyd.Comparison, eyd.Frontier,
 ))
-_ENUM_TYPES = frozenset((circ.Relation, cf.Relation, cf.EndpointStatus, cf.Outcome))
+_ENUM_TYPES = frozenset((circ.Relation, cf.Relation, cf.EndpointStatus, cf.Outcome, eyd.Finding))
 
 
 def _label(value):
@@ -69,6 +77,9 @@ class InputArtifact:
     def __post_init__(self):
         _label(self.identifier)
         _optional_hex(self.sha256, 64)
+
+
+_RECORD_TYPES = _RECORD_TYPES | {InputArtifact}
 
 
 @dataclass(frozen=True)
