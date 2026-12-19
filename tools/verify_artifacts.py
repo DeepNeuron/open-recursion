@@ -10,7 +10,8 @@ from pathlib import Path, PureWindowsPath
 
 import yaml
 
-from validate import load_schemas, load_yaml
+from cli_paths import ReportRoot, load_yaml
+from validate import load_schemas
 
 
 def local_sha256(root_fd, name):
@@ -57,7 +58,7 @@ def check(root_fd, item):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("result", type=Path)
-    parser.add_argument("--artifact-root", type=Path, required=True)
+    parser.add_argument("--artifact-root", action=ReportRoot, required=True)
     args = parser.parse_args(argv)
     if not hasattr(os, "O_NOFOLLOW") or not hasattr(os, "O_DIRECTORY"):
         parser.error("requires POSIX directory descriptors and O_NOFOLLOW")
