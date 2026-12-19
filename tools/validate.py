@@ -8,8 +8,10 @@ rule table and GOVERNANCE_LIMITATIONS.md for what is out of reach.
 Usage:
     python tools/validate.py [--root PATH] [--base GIT_REF]
     python tools/validate.py --digest RECORD.yaml
+    python tools/validate.py [--root PATH] --replay CASE
 
-Exit status is 0 when no rule is violated, 1 otherwise.
+Validation exits 1 for any violation. Replay exits 0 when its diagnostic
+checks pass, even if the input corpus has unrelated violations.
 """
 from __future__ import annotations
 
@@ -17,8 +19,10 @@ import argparse
 import hashlib
 import json
 import math
+import shutil
 import subprocess
 import sys
+import tempfile
 from collections.abc import Hashable
 from dataclasses import dataclass
 from pathlib import Path
@@ -228,7 +232,25 @@ def front_matter(path: Path):
     return data if isinstance(data, dict) else None
 
 
+def _check_artifacts(add, data, rel):
+    """The ARTIFACT rule: within one result, one artifact path must not
+    carry two different SHA-256 digests."""
+    artifacts = data["reproduction"]["artifacts"]
+    first_index_by_path = {}
+    for index, artifact in enumerate(artifacts):
+        path = artifact["path"]
+        first = first_index_by_path.setdefault(path, index)
+        if artifact["sha256"] != artifacts[first]["sha256"]:
+            add("ARTIFACT", rel, f"reproduction.artifacts[{index}] and [{first}] "
+                                 f"give different SHA-256 digests for {path!r}")
+
+
 def validate(root, base: str | None = None) -> list[Finding]:
+    """Return all violations of the binding rules."""
+    return _validate(root, base, before_pr20=False)
+
+
+def _validate(root, base, *, before_pr20: bool) -> list[Finding]:
     root = Path(root)
     out: list[Finding] = []
 
@@ -526,14 +548,9 @@ def validate(root, base: str | None = None) -> list[Finding]:
     # --- result artifacts and CONF ----------------------------------------
     for rid, data, rel in by_kind("result"):
         need_record(rel, data["prereg"], "prereg", "prereg")
-        artifacts = data["reproduction"]["artifacts"]
-        first_index_by_path = {}
-        for index, artifact in enumerate(artifacts):
-            path = artifact["path"]
-            first = first_index_by_path.setdefault(path, index)
-            if artifact["sha256"] != artifacts[first]["sha256"]:
-                add("ARTIFACT", rel, f"reproduction.artifacts[{index}] and [{first}] "
-                                     f"give different SHA-256 digests for {path!r}")
+        # The PR-20 incumbent must skip the check entirely.
+        if not before_pr20:
+            _check_artifacts(add, data, rel)
 
         status = data["status"]
         repro = [
@@ -630,6 +647,426 @@ def validate(root, base: str | None = None) -> list[Finding]:
     return out
 
 
+# --- replay -----------------------------------------------------------------
+#
+# Historical replay: run a candidate rule, in shadow mode, over the record
+# corpus as it stood before the rule existed, plus planted antigen records,
+# and compare against incumbent behavior (the candidate disabled). Replay
+# evidence is historical only: it records what the rule would have done on
+# a past corpus and says nothing about future performance. A disagreement
+# between the candidate and the incumbent is a diagnostic — data about
+# both rule sets — never an automatic failure of either. The replay
+# recommends nothing and changes no rule's status; promotion remains a
+# human decision taken through ordinary review.
+
+REPLAY_CASES = {
+    "PR-20": {
+        "candidate": "ARTIFACT",
+        "fires_on": "result",
+        "reference": "DeepNeuron/open-recursion PR #20 (merged 2026-12-12)",
+        "base": "a3f9075, the PR's base; the replay's snapshots are taken "
+                "from the corpus as checked out, and its composition is "
+                "counted and reported per run",
+        "summary": "two entries in one result's reproduction.artifacts with "
+                   "the same path but different SHA-256 digests produce an "
+                   "ARTIFACT finding",
+    },
+}
+
+_REPLAY_SHA_A = "a" * 64
+_REPLAY_SHA_B = "b" * 64
+_REPLAY_SHA_C = "c" * 64
+
+
+@dataclass
+class ReplayResult:
+    case: str
+    candidate: str
+    counts: dict
+    exposure: dict | None  # artifact exposure of the historical corpus,
+    # in the sense of tools/artifact_exposure.py (#35); None when the
+    # case's record kind has no exposure count or it cannot be taken
+    fixture_problems: list  # occupied paths or SCHEMA findings on planted records
+    incumbent_findings: list
+    candidate_shadow_findings: list
+    disagreements: list  # (corpus, direction, Finding); direction is
+    # "candidate-only" or "incumbent-only"
+    catch_ok: bool
+    catch_detail: str
+    compat_ok: bool
+    compat_detail: str
+    counts_ok: bool
+    verdict: str  # "PASS" or "FAIL"
+    failed_legs: list
+
+
+def corpus_counts(root) -> dict:
+    """Record counts per kind in a corpus, zero counts included."""
+    root = Path(root)
+    counts = {}
+    for directory, kind in RECORD_DIRS.items():
+        folder = root / directory
+        counts[kind] = (
+            sum(1 for p in folder.iterdir() if p.suffix == ".yaml")
+            if folder.is_dir() else 0
+        )
+    return counts
+
+
+def _snapshot(root, dest):
+    shutil.copytree(root, dest, ignore=shutil.ignore_patterns(
+        ".git", "__pycache__", ".pytest_cache"))
+
+
+def _write_record(root, rel, data):
+    path = Path(root) / rel
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("x", encoding="utf-8") as stream:
+        yaml.safe_dump(data, stream, sort_keys=False)
+
+
+def _fixture_sources(hist, *runs):
+    """Use the same first participant and hypothesis in both fixture groups."""
+    invalid = {f.path for run in runs for f in run if f.code == "SCHEMA"}
+    ids, problems = {}, []
+    for field, directory in (("author", "participants"), ("hypothesis", "hypotheses")):
+        first = min((hist / directory).glob("*.yaml"), default=None)
+        if first is None:
+            problems.append(Finding("FIXTURE", directory + "/", f"no record for {field}"))
+            continue
+        rel = first.relative_to(hist).as_posix()
+        if rel in invalid:
+            problems.append(Finding("FIXTURE", rel, f"cannot use {field} record with a SCHEMA finding"))
+            continue
+        # The historical scan already checked the ID against the filename.
+        ids[field] = first.stem
+    return ids, problems
+
+
+def _plant_result(root, pre_id, res_id, artifacts, *, author, hypothesis):
+    prov = {
+        "author": author,
+        "date": "2026-12-11",
+        "limitation_origin": "none-known",
+    }
+    _write_record(root, f"prereg/{pre_id}.yaml", {
+        "id": pre_id, "hypothesis": hypothesis,
+        "risk_class": "routine", "design": "replay antigen", "metrics": ["m"],
+        "analysis_plan": "a", "stop_conditions": [], "provenance": prov,
+    })
+    _write_record(root, f"results/{res_id}.yaml", {
+        "id": res_id, "prereg": pre_id, "outcome": "supports",
+        "summary": "replay antigen",
+        "reproduction": {"command": "make", "environment": "py3",
+                         "artifacts": artifacts},
+        "deviations_from_prereg": [], "status": "reported", "provenance": prov,
+    })
+
+
+def _diff_findings(label, incumbent, candidate, disagreements):
+    for finding in candidate - incumbent:
+        disagreements.append((label, "candidate-only", finding))
+    for finding in incumbent - candidate:
+        disagreements.append((label, "incumbent-only", finding))
+
+
+def _fixture_problems(planted_paths, *finding_lists):
+    """SCHEMA findings on planted records, deduplicated across runs.
+
+    A planted record the schema rejects is excluded from validation
+    before the candidate rule can see it, so a leg scored over it would
+    be scored over nothing. Such a record is an unusable fixture: the
+    replay must name it and its error instead of scoring the leg.
+    """
+    problems = {
+        finding for findings in finding_lists for finding in findings
+        if finding.code == "SCHEMA" and finding.path in planted_paths
+    }
+    return sorted(problems, key=str)
+
+
+def _compare_pr20(root):
+    """Separate ARTIFACT findings only within the PR-20 diagnostic."""
+    incumbent = _validate(root, None, before_pr20=True)
+    candidate = validate(root)
+    binding = [f for f in candidate if f.code != "ARTIFACT"]
+    shadow = [f for f in candidate if f.code == "ARTIFACT"]
+    return incumbent, binding, shadow
+
+
+def _run_fixture(hist, dest, sources, source_problems, fixtures):
+    """Check the whole group before planting any of its records.
+
+    Replacing a historical record could invalidate a pin in both runs
+    and leave the binding findings identical. Skip only the affected
+    group so the other comparisons still provide diagnostics.
+    """
+    paths = {path for pre_id, res_id, _ in fixtures
+             for path in (f"prereg/{pre_id}.yaml", f"results/{res_id}.yaml")}
+    occupied = [Finding("FIXTURE", path, "path already occupied in historical corpus")
+                for path in sorted(paths) if (hist / path).exists()]
+    if occupied or source_problems:
+        return [], [], [], occupied + source_problems
+
+    _snapshot(hist, dest)
+    for pre_id, res_id, artifacts in fixtures:
+        _plant_result(dest, pre_id, res_id, artifacts, **sources)
+    incumbent, binding, shadow = _compare_pr20(dest)
+    problems = _fixture_problems(paths, incumbent, binding, shadow)
+    return incumbent, binding, shadow, problems
+
+
+def _result_exposure(root):
+    """Artifact exposure of the corpus at `root`, counted as in
+    tools/artifact_exposure.py (#35): result files seen, files excluded
+    (with reasons), eligible results, artifact entries, same-path pairs.
+
+    The import is deferred: artifact_exposure imports load_schemas and
+    load_yaml from this module. Returns None when the count cannot be
+    taken, so the report can say so rather than fall back to raw counts.
+    """
+    try:
+        from artifact_exposure import artifact_exposure
+    except ImportError:
+        return None
+    try:
+        return artifact_exposure(Path(root))
+    except (OSError, ValueError, yaml.YAMLError):
+        return None
+
+
+def run_replay(case_id, root) -> ReplayResult:
+    """Run one registered replay case against the corpus at `root`.
+
+    Pre-registered pass condition (all three legs required):
+      catch   — the planted defect the candidate was written for is missed
+                by the incumbent rules and caught by the candidate, on
+                the planted catch record itself (results/RES-9001.yaml);
+      compat  — the candidate adds no findings on the clean planted
+                records (results/RES-9002.yaml, results/RES-9003.yaml),
+                none on the historical corpus, and incumbent binding
+                behavior is reproduced exactly on every corpus (zero
+                unexplained false alarms);
+      counts  — the corpus composition is reported with per-kind counts,
+                zero counts included, so a vacuous leg is visible.
+    Missing or schema-invalid sources for the shared author or hypothesis
+    prevent both fixture groups from running. Unrelated historical findings
+    remain available for comparison.
+    An occupied fixture path fails its leg before any records for that
+    leg are planted. The planted records are also checked for SCHEMA
+    findings in both runs: a planted record the schema rejects never
+    reaches the candidate, so a leg depending on it cannot be scored —
+    it fails, and the result names the record and the error. A failed
+    leg fails the replay and is named in the result; that is a preserved
+    negative result, not an error.
+    """
+    case = REPLAY_CASES[case_id]
+    code = case["candidate"]
+    root = Path(root)
+    disagreements: list = []
+
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp = Path(tmp)
+
+        hist = tmp / "historical"
+        _snapshot(root, hist)
+        counts = corpus_counts(hist)
+        exposure = _result_exposure(hist) if case["fires_on"] == "result" else None
+        inc_binding, cand_binding, cand_shadow = _compare_pr20(hist)
+        sources, source_problems = _fixture_sources(hist, inc_binding, cand_binding)
+
+        catch_inc, catch_binding, catch_shadow, catch_problems = _run_fixture(
+            hist, tmp / "catch", sources, source_problems, [
+                ("PRE-9001", "RES-9001", [
+                    {"path": "out.csv", "sha256": _REPLAY_SHA_A},
+                    {"path": "out.csv", "sha256": _REPLAY_SHA_B},
+                ]),
+            ])
+        comp_inc, comp_binding, comp_shadow, compat_problems = _run_fixture(
+            hist, tmp / "compat", sources, source_problems, [
+                ("PRE-9002", "RES-9002", [
+                    {"path": "out.csv", "sha256": _REPLAY_SHA_A},
+                    {"path": "out.csv", "sha256": _REPLAY_SHA_A},
+                    {"path": "copy.csv", "sha256": _REPLAY_SHA_A},
+                    {"path": "other/out.csv", "sha256": _REPLAY_SHA_C},
+                ]),
+                ("PRE-9003", "RES-9003", [
+                    {"path": "out.csv", "sha256": _REPLAY_SHA_B},
+                ]),
+            ])
+
+    fixture_problems = sorted({*catch_problems, *compat_problems}, key=str)
+
+    _diff_findings("historical corpus", set(inc_binding),
+                   set(cand_binding) | set(cand_shadow), disagreements)
+    _diff_findings("catch antigen", set(catch_inc),
+                   set(catch_binding) | set(catch_shadow), disagreements)
+    _diff_findings("compatibility antigens", set(comp_inc),
+                   set(comp_binding) | set(comp_shadow), disagreements)
+
+    # The catch is credited only on the planted catch record itself. A
+    # candidate finding on any other record in the catch snapshot (a
+    # historical record with conflicting digests, say) is not this leg's
+    # evidence; it is scored by the historical part of compatibility.
+    caught = [f for f in catch_shadow
+              if f.code == code and f.path == "results/RES-9001.yaml"]
+    missed_pre = not any(f.code == code for f in catch_inc)
+    catch_ok = bool(caught) and missed_pre and catch_binding == catch_inc
+    catch_detail = (
+        f"incumbent rules produce no {code} finding on the planted "
+        f"conflicting-digest result (the rule is absent); the candidate "
+        f"reports {len(caught)}: " + "; ".join(str(f) for f in caught)
+        if caught else
+        f"candidate produced no {code} finding on the planted "
+        f"conflicting-digest result"
+    )
+    if catch_problems:
+        catch_ok = False
+        catch_detail = (
+            "the planted catch fixture is unusable, so this leg cannot "
+            "be scored: " + "; ".join(str(f) for f in catch_problems)
+        )
+
+    hist_alarms = [f for f in cand_shadow if f.code == code]
+    # Clean findings are counted only on the clean planted records. A
+    # candidate finding anywhere else in the compatibility snapshot
+    # belongs to the historical corpus and is counted there, above.
+    comp_alarms = [f for f in comp_shadow
+                   if f.code == code and f.path in (
+                       "results/RES-9002.yaml", "results/RES-9003.yaml")]
+    compat_ok = (
+        cand_binding == inc_binding and comp_binding == comp_inc
+        and not hist_alarms and not comp_alarms
+    )
+    compared = ("the historical and compatibility corpora" if catch_problems
+                else "all three corpora")
+    compat_detail = (
+        f"binding findings identical under incumbent and candidate on "
+        f"{compared}; candidate findings on the historical corpus: "
+        f"{len(hist_alarms)}; on the clean planted records "
+        f"(RES-9002, RES-9003): {len(comp_alarms)}"
+    )
+    if compat_problems:
+        compat_ok = False
+        compat_detail = (
+            "a planted compatibility fixture is unusable, so this leg "
+            "cannot be scored: " + "; ".join(str(f) for f in compat_problems)
+        )
+
+    counts_ok = set(counts) == {kind for kind in RECORD_DIRS.values()}
+
+    failed = [name for name, ok in
+              (("fixture-validity", not fixture_problems),
+               ("catch", catch_ok), ("compatibility", compat_ok),
+               ("corpus-with-counts", counts_ok)) if not ok]
+    return ReplayResult(
+        case=case_id, candidate=code, counts=counts, exposure=exposure,
+        fixture_problems=fixture_problems,
+        incumbent_findings=inc_binding, candidate_shadow_findings=cand_shadow,
+        disagreements=disagreements,
+        catch_ok=catch_ok, catch_detail=catch_detail,
+        compat_ok=compat_ok, compat_detail=compat_detail,
+        counts_ok=counts_ok,
+        verdict="PASS" if not failed else "FAIL", failed_legs=failed,
+    )
+
+
+def format_replay_report(result: ReplayResult) -> str:
+    case = REPLAY_CASES[result.case]
+    lines = [
+        f"REPLAY REPORT — case {result.case}: {case['reference']}",
+        "",
+        "Diagnostic only. PASS means the registered replay checks passed.",
+        "Run ordinary validation separately to check the records.",
+        "Historical evidence cannot establish future performance.",
+        "Disagreements are diagnostic. Rule changes remain a human decision.",
+        "",
+        f"Candidate rule: {result.candidate} (shadow) — {case['summary']}",
+        f"Corpus base: {case['base']}",
+        "",
+        "Corpus composition (counts per record kind, zeros included):",
+    ]
+    for kind, n in result.counts.items():
+        lines.append(f"  {kind}: {n}")
+    lines.append(f"  total: {sum(result.counts.values())} records "
+                 f"(+ governance/authority.yaml)")
+    fires_on = case["fires_on"]
+    if result.exposure is not None:
+        exp = result.exposure
+        lines += [
+            "",
+            "Artifact exposure on the historical corpus (counted as in "
+            "tools/artifact_exposure.py, #35):",
+            f"  {fires_on} files: {exp['result_files']}",
+            f"  eligible {fires_on} records: {exp['eligible_results']}",
+            f"  artifact entries in eligible records: "
+            f"{exp['artifact_entries']}",
+            f"  same-path digest pairs (opportunities for the candidate "
+            f"to compare): {exp['same_path_pairs']}",
+        ]
+        if exp["excluded"]:
+            lines.append("  excluded files (not eligible):")
+            for name, reason in sorted(exp["excluded"].items()):
+                lines.append(f"    {name}: {reason}")
+        if exp["same_path_pairs"] == 0:
+            lines += [
+                "",
+                "The historical false-alarm check is vacuous. No eligible",
+                "result contains two entries with the same artifact path.",
+            ]
+            if result.compat_ok:
+                lines.append("The clean comparison uses synthetic fixtures only.")
+    else:
+        lines += [
+            "",
+            "Historical comparison opportunities unknown. File counts",
+            "alone cannot establish whether a path occurs twice in one result.",
+        ]
+    lines += [
+        "",
+        f"Incumbent run (candidate disabled): "
+        f"{len(result.incumbent_findings)} finding(s)",
+        f"Candidate run (candidate in shadow): "
+        f"{len(result.candidate_shadow_findings)} shadow finding(s) on the "
+        f"historical corpus",
+        "",
+        "Disagreements (diagnostic):",
+    ]
+    if result.disagreements:
+        for label, direction, finding in result.disagreements:
+            lines.append(f"  [{label} / {direction}] {finding}")
+    else:
+        lines.append("  none on the corpora compared")
+    lines += [
+        "",
+        f"Fixture validity: "
+        f"{'FAIL' if result.fixture_problems else 'PASS'}",
+    ]
+    if result.fixture_problems:
+        lines.append("  the following fixtures are unusable:")
+        for problem in result.fixture_problems:
+            lines.append(f"  {problem}")
+    else:
+        lines.append("  every planted record validates in both runs; "
+                     "the legs below are scored over usable fixtures")
+    lines += [
+        "",
+        f"Leg 1 — catch: {'PASS' if result.catch_ok else 'FAIL'}",
+        f"  {result.catch_detail}",
+        f"Leg 2 — compatibility: {'PASS' if result.compat_ok else 'FAIL'}",
+        f"  {result.compat_detail}",
+        f"Leg 3 — corpus-with-counts: "
+        f"{'PASS' if result.counts_ok else 'FAIL'}",
+        "  corpus composition is stated above with per-kind counts, zero "
+        "counts included",
+        "",
+        f"VERDICT: {result.verdict}"
+        + (f" (failed legs: {', '.join(result.failed_legs)})"
+           if result.failed_legs else ""),
+    ]
+    return "\n".join(lines)
+
+
 def main(argv=None) -> int:
     try:
         return run_cli(argv)
@@ -645,11 +1082,20 @@ def run_cli(argv) -> int:
     parser.add_argument("--base", help="git ref to compare against for the append-only check")
     parser.add_argument("--digest", metavar="RECORD",
                         help="print the target_sha256 to quote for a record file, then exit")
+    parser.add_argument("--replay", choices=sorted(REPLAY_CASES), metavar="CASE",
+                        help="run a registered historical replay case and print "
+                             "its report; exits 0 only if every leg passes")
     args = parser.parse_args(argv)
+    if args.replay and (args.base is not None or args.digest is not None):
+        parser.error("--replay cannot be combined with --base or --digest")
     try:
         if args.digest:
             print(record_digest(load_yaml(Path(args.digest))))
             return 0
+        if args.replay:
+            result = run_replay(args.replay, args.root)
+            print(format_replay_report(result))
+            return 0 if result.verdict == "PASS" else 1
         findings = validate(args.root, args.base)
     except yaml.YAMLError as exc:
         print(f"Invalid YAML: {exc}", file=sys.stderr)
