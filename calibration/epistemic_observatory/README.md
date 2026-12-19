@@ -130,3 +130,9 @@ The [local frozen probe response archive](FROZEN_ARCHIVE.md) preserves
 already collected text, explicitly supplied annotations and content pins.
 It creates a declared artifact reference for the report envelope without
 automatically interpreting or evaluating any response.
+
+## Human-reviewed evidence bridge
+
+The [offline evidence bridge](BRIDGE.md) binds explicitly declared instrument
+inputs to frozen archive records and retains separate human interpretation
+and report reviews. It does not infer inputs from response text.
