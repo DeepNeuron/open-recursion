@@ -19,6 +19,31 @@ entries within each result, regardless of digest. Three entries for `a`
 give three pairs. Another result listing `a` once adds zero pairs. Paths
 are compared literally, so `./a` and `a` are distinct.
 
+`entries_after_first_for_path` counts later occurrences of each path
+within each eligible result. For a path listed three times, the
+validator can compare two later entries with the first. The inventory
+counts those opportunities even if validation never runs.
+
+| Paths in one result | Entries after the first for each path | Same-path pairs |
+| --- | ---: | ---: |
+| a, b, a, c, a, d | 2 | 3 |
+| a, b, c, a, b, c | 3 | 3 |
+
+The report splits `same_path_pairs` into `matching_digest_pairs` and
+`conflicting_digest_pairs` by comparing the recorded SHA-256 strings. It
+does not read artifact bytes. A result contributes at most one to
+`results_with_digest_conflicts`, even if several paths have conflicts.
+
+Reordering entries can change which digest comes first and how many
+findings the validator emits. The inventory counts stay the same.
+
+| Recorded digests for one path | Matching pairs | Conflicting pairs | ARTIFACT findings |
+| --- | ---: | ---: | ---: |
+| A, A, A | 3 | 0 | 0 |
+| A, A, B | 1 | 2 | 1 |
+| B, A, A | 1 | 2 | 2 |
+| A, B, C | 0 | 3 | 2 |
+
 Zero pairs means the corpus offered no opportunity for a same-path
 conflict. Pairs can share entries and can include real conflicts. Estimating
 a false-alarm rate requires separately established clean cases.
