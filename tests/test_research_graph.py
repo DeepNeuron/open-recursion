@@ -29,3 +29,20 @@ def test_missing(repo):
     assert report("RES-0001", repo)["nodes"]["PRE-9999"]["missing"]
     with pytest.raises(ValueError):
         report("RES-9999", repo)
+
+
+def test_sparse_snapshot(repo):
+    add_result(repo)
+    for name in ("results", "verifications"):
+        (repo / name).rename(repo / ("unused-" + name))
+    assert "PRE-0001" in report("H-0001", repo)["downstream"]
+
+
+@pytest.mark.parametrize("target, flag", [
+    ("OBJ-0001", "out_of_scope"),
+    ("RES-9999", "missing"),
+])
+def test_verification_target_scope(repo, target, flag):
+    row = verification("VER-0001", "reviewer", "human-affiliated", target=target)
+    write(repo, "verifications/VER-0001.yaml", row)
+    assert report("VER-0001", repo)["nodes"][target] == {flag: True}
