@@ -5,16 +5,30 @@ import json
 from pathlib import Path
 
 import yaml
-from jsonschema.exceptions import SchemaError
 
 from validate import load_schemas, load_yaml
 
 
 def artifact_exposure(root):
-    schema = load_schemas(root).get("result")
-    if schema is None:
-        raise ValueError(f"missing result schema in {root / 'schemas'}")
-    files = sorted(p for p in (root / "results").iterdir() if p.suffix == ".yaml")
+    # A case-insensitive lookup alone can read a different snapshot on disk.
+    names = sorted(p.name for p in root.iterdir() if p.name.casefold() == "results")
+    if "results" not in names:
+        raise ValueError(f"missing {root / 'results'}")
+    if len(names) > 1:
+        raise ValueError(f"ambiguous results directory in {root}: {', '.join(names)}")
+
+    schemas = load_schemas(root)
+    if "result" not in schemas:
+        raise ValueError(f"missing {root / 'schemas/result.schema.yaml'}")
+
+    files = []
+    unexpected = []
+    for path in sorted((root / "results").iterdir(), key=lambda p: p.name):
+        if path.suffix == ".yaml":
+            files.append(path)
+        elif path.name != "README.md":
+            unexpected.append(path.name)
+
     excluded = {}
     entries = 0
     repeated_path_results = 0
@@ -26,7 +40,7 @@ def artifact_exposure(root):
         except (ValueError, yaml.YAMLError):
             excluded[path.name] = "unreadable YAML"
             continue
-        if not schema.is_valid(result):
+        if schemas.first_error("result", result) is not None:
             excluded[path.name] = "fails result schema"
             continue
         if result["id"] != path.stem:
@@ -42,7 +56,7 @@ def artifact_exposure(root):
         if pairs:
             repeated_path_results += 1
 
-    return {
+    report = {
         "result_files": len(files),
         "eligible_results": len(files) - len(excluded),
         "artifact_entries": entries,
@@ -50,6 +64,9 @@ def artifact_exposure(root):
         "same_path_pairs": same_path_pairs,
         "excluded": excluded,
     }
+    if unexpected:
+        report["unexpected_entries"] = unexpected
+    return report
 
 
 def main():
@@ -59,7 +76,7 @@ def main():
     args = parser.parse_args()
     try:
         report = artifact_exposure(args.root)
-    except (OSError, ValueError, yaml.YAMLError, SchemaError) as exc:
+    except (OSError, ValueError, yaml.YAMLError) as exc:
         parser.exit(2, f"{parser.prog}: {exc}\n")
     print(json.dumps(report, indent=2, sort_keys=True))
 

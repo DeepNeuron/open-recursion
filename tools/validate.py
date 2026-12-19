@@ -22,9 +22,13 @@ import sys
 from collections.abc import Hashable
 from dataclasses import dataclass
 from pathlib import Path
+from stat import S_ISREG
 
 import yaml
 from jsonschema import Draft202012Validator
+from jsonschema.exceptions import SchemaError, ValidationError
+from referencing import Registry
+from referencing.exceptions import Unresolvable
 
 RECORD_DIRS = {
     "participants": "participant",
@@ -174,19 +178,158 @@ class Finding:
         return f"[{self.code}] {self.path}: {self.message}"
 
 
-def load_schemas(root: Path) -> dict:
+class SchemaInputError(ValueError):
+    """A schema could not be used to check records."""
+
+
+def _structure_error(document) -> ValidationError | None:
+    """Check for cyclic YAML aliases and non-string keys before JSON Schema runs."""
+    pending = [(document, ())]
+    active = set()
+    finished = set()
+    while pending:
+        value, path = pending.pop()
+        identity = id(value)
+        if path is None:
+            active.remove(identity)
+            finished.add(identity)
+            continue
+        if not isinstance(value, (list, dict)) or identity in finished:
+            continue
+        # Only a reference to an ancestor makes a cycle. A sibling may
+        # reuse a container after its children have been checked.
+        if identity in active:
+            return ValidationError("cyclic YAML alias", path=path)
+        active.add(identity)
+        pending.append((value, None))  # Leave this container after its children.
+        mapping = isinstance(value, dict)
+        items = value.items() if mapping else enumerate(value)
+        for key, child in items:
+            if mapping and not isinstance(key, str):
+                return ValidationError(
+                    f"expected a string key, got {key!r}. Quote the key in YAML.", path=path,
+                )
+            if isinstance(child, (dict, list)):
+                pending.append((child, (*path, key)))
+    return None
+
+
+class SchemaSet(dict):
+    """Compiled validators keyed by record kind."""
+
+    def first_error(self, kind, record) -> ValidationError | None:
+        """Finish the check even when a report needs only the first finding."""
+        # A later property can expose a broken schema reference. Stopping at
+        # the first record error would make the report depend on field order.
+        first = None
+        for error in self.iter_errors(kind, record):
+            if first is None:
+                first = error
+        return first
+
+    def iter_errors(self, kind, record):
+        # Only require a schema when a tool actually needs it. References
+        # can fail here even after check_schema accepted the document.
+        path = f"schemas/{kind}.schema.yaml"
+        schema = self.get(kind)
+        if schema is None:
+            raise SchemaInputError(f"missing {path}")
+        error = _structure_error(record)
+        if error is not None:
+            yield error
+            return
+        try:
+            yield from schema.iter_errors(record)
+        except Unresolvable as exc:
+            # For a missing anchor, ref is just the URI before the fragment.
+            ref = f"{exc.ref}#{exc.anchor}" if hasattr(exc, "anchor") else exc.ref
+            raise SchemaInputError(f"{path}: cannot resolve {ref!r}") from exc
+        except RecursionError as exc:
+            raise SchemaInputError(
+                f"{path}: recursion limit during evaluation, check for circular references"
+            ) from exc
+        except (AttributeError, TypeError, ValueError) as exc:
+            # A pointer can resolve to a list like #/required instead of a
+            # schema, or use a nonnumeric array index. Neither is a record error.
+            raise SchemaInputError(
+                f"{path}: cannot evaluate schema (check reference targets): {exc}"
+            ) from exc
+
+
+def _schema_document(path: Path) -> dict:
+    # Opening a named pipe can wait indefinitely. Preserve stat errors for
+    # missing or inaccessible files instead of treating them as bad YAML.
+    if not S_ISREG(path.stat().st_mode):
+        raise SchemaInputError(f"{path}: expected a regular file")
+    try:
+        schema = load_yaml(path)
+    except (UnicodeDecodeError, yaml.YAMLError) as exc:
+        raise SchemaInputError(f"{path}: invalid YAML: {exc}") from exc
+    if not isinstance(schema, dict):
+        raise SchemaInputError(f"{path}: expected a schema mapping")
+    error = _structure_error(schema)
+    if error is not None:
+        raise SchemaInputError(f"{path}: {error.json_path}: {error.message}")
+    if not isinstance(schema.get("$defs", {}), dict):
+        raise SchemaInputError(f"{path}: expected a mapping for $defs")
+    return schema
+
+
+def load_schemas(root: Path, *, findings: list[Finding] | None = None) -> SchemaSet:
+    """Require exact schema paths. Only validation can retain a listing error as a finding."""
     schema_dir = root / "schemas"
-    common = load_yaml(schema_dir / "common.schema.yaml")["$defs"]
-    schemas = {}
-    for path in sorted(schema_dir.glob("*.schema.yaml")):
+    try:
+        names = sorted(p.name for p in root.iterdir() if p.name.casefold() == "schemas")
+        if "schemas" not in names:
+            raise SchemaInputError(f"missing {schema_dir}")
+        if len(names) > 1:
+            raise SchemaInputError(f"ambiguous schema directory in {root}: {', '.join(names)}")
+    except PermissionError as exc:
+        # A searchable directory need not be listable. Validation can still
+        # diagnose accessible records, but cannot certify this spelling.
+        if findings is None:
+            raise
+        findings.append(Finding("SCHEMA", "schemas", f"cannot verify directory name: {exc}"))
+
+    # Check the listing before opening any schema. A checkout on a
+    # case-insensitive disk may collapse two different schema documents.
+    paths = sorted(schema_dir.iterdir(), key=lambda p: p.name)
+    spellings = {}
+    for path in paths:
+        key = path.name.casefold()
+        if key.endswith(".schema.yaml"):
+            spellings.setdefault(key, []).append(path.name)
+    for variants in spellings.values():
+        if len(variants) > 1:
+            raise SchemaInputError(f"ambiguous schema in {schema_dir}: {', '.join(variants)}")
+
+    common_path = schema_dir / "common.schema.yaml"
+    # Like the per-record schemas, require the exact spelling on disk even
+    # if the filesystem accepts other capitalizations when opening a path.
+    if not any(path.name == common_path.name for path in paths):
+        raise SchemaInputError(f"missing {common_path}")
+    common = _schema_document(common_path)
+    if "$defs" not in common:
+        raise SchemaInputError(f"{common_path}: missing $defs")
+    schemas = SchemaSet()
+    for path in paths:
+        if not path.name.endswith(".schema.yaml"):
+            continue
         name = path.name[: -len(".schema.yaml")]
         if name == "common":
             continue
-        schema = load_yaml(path)
-        schema["$defs"] = {**common, **schema.get("$defs", {})}
-        Draft202012Validator.check_schema(schema)
+        schema = _schema_document(path)
+        schema["$defs"] = {**common["$defs"], **schema.get("$defs", {})}
+        try:
+            Draft202012Validator.check_schema(schema)
+        except SchemaError as exc:
+            raise SchemaInputError(f"{path}: {exc.message}") from exc
+        except RecursionError as exc:
+            raise SchemaInputError(f"{path}: recursion limit checking schema") from exc
+        # An explicit registry keeps local references and bundled specifications
+        # available without letting jsonschema fetch missing documents.
         schemas[name] = Draft202012Validator(
-            schema, format_checker=Draft202012Validator.FORMAT_CHECKER
+            schema, registry=Registry(), format_checker=Draft202012Validator.FORMAT_CHECKER
         )
     return schemas
 
@@ -235,7 +378,7 @@ def validate(root, base: str | None = None) -> list[Finding]:
     def add(code, path, message):
         out.append(Finding(code, str(path), message))
 
-    schemas = load_schemas(root)
+    schemas = load_schemas(root, findings=out)
     records: dict[str, tuple[str, dict, str]] = {}  # id -> (kind, data, relpath)
 
     # --- SCHEMA -----------------------------------------------------------
@@ -264,7 +407,7 @@ def validate(root, base: str | None = None) -> list[Finding]:
             if not isinstance(data, dict):
                 add("SCHEMA", rel, "record must be a mapping")
                 continue
-            errors = sorted(schemas[kind].iter_errors(data), key=lambda e: list(e.absolute_path))
+            errors = sorted(schemas.iter_errors(kind, data), key=lambda e: list(e.absolute_path))
             for err in errors:
                 where = "/".join(str(p) for p in err.absolute_path) or "(root)"
                 add("SCHEMA", rel, f"{where}: {err.message}")
@@ -286,7 +429,7 @@ def validate(root, base: str | None = None) -> list[Finding]:
         except yaml.YAMLError as exc:
             add("SCHEMA", auth_rel, f"not valid YAML: {exc}")
         else:
-            errors = list(schemas["authority"].iter_errors(data if isinstance(data, dict) else {}))
+            errors = list(schemas.iter_errors("authority", data if isinstance(data, dict) else {}))
             for err in errors:
                 where = "/".join(str(p) for p in err.absolute_path) or "(root)"
                 add("SCHEMA", auth_rel, f"{where}: {err.message}")
@@ -633,7 +776,7 @@ def validate(root, base: str | None = None) -> list[Finding]:
 def main(argv=None) -> int:
     try:
         return run_cli(argv)
-    except (OSError, UnicodeDecodeError) as exc:
+    except (OSError, UnicodeDecodeError, SchemaInputError) as exc:
         # A digest or a required input such as a schema can fail outside the record scan.
         print(f"Cannot read input: {exc}", file=sys.stderr)
         return 1

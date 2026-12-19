@@ -31,7 +31,8 @@ def trace(root, result_id):
         except (ValueError, yaml.YAMLError):
             gaps.append(f"Unreadable YAML: {rel.as_posix()}")
             return None
-        if not isinstance(data, dict) or data.get("id") != rid or not schemas[kind].is_valid(data):
+        if (not isinstance(data, dict) or schemas.first_error(kind, data) is not None
+                or data.get("id") != rid):
             gaps.append(f"Invalid record: {rel.as_posix()}")
             return None
         return data

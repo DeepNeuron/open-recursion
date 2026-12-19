@@ -39,6 +39,33 @@ def test_empty_corpus(snapshot):
     }
 
 
+def test_misnamed_result_is_distinguishable_from_empty(snapshot):
+    empty = artifact_exposure(snapshot)
+    add_result(snapshot)
+    (snapshot / RESULT).rename(snapshot / "results/RES-0001.yml")
+    run = run_inventory(snapshot)
+    assert run.returncode == 0, run.stderr
+    assert json.loads(run.stdout) == {**empty, "unexpected_entries": ["RES-0001.yml"]}
+
+
+def test_unexpected_entries_stay_outside_yaml_counts(snapshot):
+    add_result(snapshot)
+    folder = snapshot / "results"
+    (folder / "README.md").touch()
+    (folder / "RES-0002.yaml").write_text("id: [", encoding="utf-8")
+    expected = artifact_exposure(snapshot)
+    assert "unexpected_entries" not in expected
+    assert expected["result_files"] == 2
+    assert expected["excluded"] == {"RES-0002.yaml": "unreadable YAML"}
+
+    (folder / "archive").mkdir()
+    (folder / "RES-0004.yaml.txt").touch()
+    (folder / "RES-0003.YAML").write_bytes(b"\xff")
+    assert artifact_exposure(snapshot) == {
+        **expected, "unexpected_entries": ["RES-0003.YAML", "RES-0004.yaml.txt", "archive"],
+    }
+
+
 @pytest.mark.parametrize("relative", ["results", "schemas/result.schema.yaml"])
 def test_missing_input_is_not_an_empty_corpus(snapshot, relative):
     path = snapshot / relative
