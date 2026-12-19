@@ -40,6 +40,13 @@ def test_trace_shows_links_pins_and_disagreement(repo):
     rendered = run(repo).stdout
     assert "[H-0001](hypotheses/H-0001.yaml)" in rendered
     assert "both confirms and disputes" in rendered
+    header, reviews = rendered.split("## Direct verifications")
+    assert f"**Result SHA-256** — ` {digest} `" in header
+    first, rest = reviews.split("- [VER-0002]")
+    second, third = rest.split("- [VER-0003]")
+    assert f"**Target SHA-256** — ` {digest} `" in first
+    assert f"**Target SHA-256** — ` {'0' * 64} `" in second
+    assert "**Target SHA-256**" not in third
 
 
 def test_historical_and_current_pins_follow_the_validator(repo):
@@ -66,9 +73,12 @@ def test_historical_and_current_pins_follow_the_validator(repo):
     rendered = run(repo).stdout
     assert "pin: historical" in rendered and "pin: matches" in rendered
     assert "no credit for the current record" in rendered
+    assert "Wrong units." in rendered
 
     edit(repo, path, lambda r: r.update(retraction_reason="Wrong input file."))
     assert statuses() == ["historical", "stale"]
+    rendered = run(repo).stdout
+    assert "Wrong input file." in rendered and "Wrong units." not in rendered
     assert codes(repo) == {"STALE"}
 
     edit(repo, path, lambda r: r.update(summary="A different claim."))
@@ -83,8 +93,214 @@ def test_active_record_with_a_reason_gets_no_historical_exception(repo):
     add_result(repo, status="independently-confirmed")
     pinned_reproduction(repo)
     edit(repo, "results/RES-0001.yaml", lambda r: r.update(retraction_reason="Wrong units."))
-    assert "pin: stale" in run(repo).stdout
+    rendered = run(repo).stdout
+    assert "pin: stale" in rendered
+    assert "Retraction reason" not in rendered
+    assert "retraction_reason" not in json.loads(run(repo, "--format", "json").stdout)["result"]
     assert {"STALE", "CONF"} <= codes(repo)
+
+
+def test_retraction_reason_is_literal_and_visible_without_a_verification(repo):
+    add_result(repo)
+    reason = "Wrong units.\n## Gaps\n[link](example.org)"
+    edit(repo, "results/RES-0001.yaml", lambda r: r.update(
+        status="retracted", retraction_reason=reason, deviations_from_prereg=["One case omitted."]))
+    report = json.loads(run(repo, "--format", "json").stdout)
+    assert report["result"]["retraction_reason"] == reason
+    assert report["verifications"] == []
+    rendered = run(repo).stdout
+    assert "Retraction reason" in rendered
+    assert "` Wrong units. ## Gaps [link](example.org) `" in rendered
+    assert "\n## Gaps" not in rendered
+    assert rendered.index("Wrong units.") < rendered.index("One case omitted.")
+
+
+def test_deviations_remain_visible_without_the_plan(repo):
+    add_result(repo)
+    path = "results/RES-0001.yaml"
+    notes = ["Recorded after collection.", "Case 2\nwas withdrawn.", "Recorded after collection."]
+    edit(repo, path, lambda d: d.update(deviations_from_prereg=notes))
+    (repo / "prereg/PRE-0001.yaml").unlink()
+    original = (repo / path).read_bytes()
+    proc = run(repo, "--format", "json")
+    assert proc.returncode == 0, proc.stderr
+    report = json.loads(proc.stdout)
+    assert report["result"]["deviations_from_prereg"] == notes
+    assert report["result"]["digest"] == record_digest(load_yaml(repo / path))
+    assert report["gaps"] == ["Missing prereg/PRE-0001.yaml"]
+    rendered = run(repo).stdout
+    assert rendered.count("Recorded after collection.") == 2
+    assert rendered.index("Recorded after collection.") < rendered.index("Case 2 was withdrawn.")
+    assert rendered.index("Case 2 was withdrawn.") < rendered.index("## Direct verifications")
+    assert (repo / path).read_bytes() == original
+
+
+def test_empty_declaration_is_distinct_from_an_unavailable_result(repo):
+    add_result(repo)
+    result = json.loads(run(repo, "--format", "json").stdout)["result"]
+    assert result["deviations_from_prereg"] == []
+    assert "No deviations declared." in run(repo).stdout
+    missing = run(repo, result="RES-9999")
+    assert missing.returncode == 1
+    assert "No deviations declared." not in missing.stdout
+
+
+def test_missing_result_keeps_direct_verifications(tmp_path):
+    check_unavailable_target(tmp_path, "Missing results/RES-0001.yaml")
+
+
+def test_invalid_result_keeps_direct_verifications(tmp_path):
+    write(tmp_path, "results/RES-0001.yaml", {"id": "RES-0001"})
+    check_unavailable_target(tmp_path, "Invalid record: results/RES-0001.yaml")
+
+
+def test_unreadable_result_keeps_direct_verifications(tmp_path):
+    (tmp_path / "results").mkdir()
+    (tmp_path / "results/RES-0001.yaml").write_text("id: [", encoding="utf-8")
+    check_unavailable_target(tmp_path, "Unreadable YAML: results/RES-0001.yaml")
+
+
+def check_unavailable_target(tmp_path, gap):
+    dispute = verification("VER-0001", "outsider", "human-external")
+    dispute.update(outcome="disputes", target_sha256="a" * 64, findings="The total differs.")
+    write(tmp_path, "verifications/VER-0001.yaml", dispute)
+    write(tmp_path, "verifications/VER-0002.yaml", verification("VER-0002", "second", "unknown"))
+    write(tmp_path, "verifications/VER-0003.yaml",
+          verification("VER-0003", "third", "unknown", target="RES-0002"))
+
+    proc = run(tmp_path, "--format", "json")
+    assert proc.returncode == 1, proc.stderr
+    report = json.loads(proc.stdout)
+    assert report["gaps"] == [gap]
+    assert not report["result"]["available"] and "digest" not in report["result"]
+    assert report["preregistration"] is report["hypothesis"] is None
+    first, second = report["verifications"]
+    assert first["id"] == "VER-0001" and first["target_sha256"] == dispute["target_sha256"]
+    assert first["pin_status"] == "target-unavailable"
+    assert second["id"] == "VER-0002" and second["pin_status"] == "unpinned"
+    assert report["mixed_recorded_outcomes"]
+
+    rendered = run(tmp_path)
+    assert rendered.returncode == 1, rendered.stderr
+    assert "(unavailable)" in rendered.stdout and "pin: target-unavailable" in rendered.stdout
+    assert "The total differs." in rendered.stdout and "VER-0003" not in rendered.stdout
+    assert "No readable direct verifications" not in rendered.stdout
+    assert "**Result SHA-256**" not in rendered.stdout
+    assert f"**Target SHA-256** — ` {dispute['target_sha256']} `" in rendered.stdout
+
+
+def test_same_class_can_have_different_independence_justifications(tmp_path):
+    add_result(tmp_path)
+    reasons = ["Different providers.\nShared `teacher`.", "Different providers. Lineage unknown."]
+    for number, reason in enumerate(reasons, 1):
+        vid = f"VER-{number:04}"
+        entry = verification(vid, "other-model", "cross-provider-model")
+        entry["independence"]["justification"] = reason
+        write(tmp_path, f"verifications/{vid}.yaml", entry)
+
+    rows = json.loads(run(tmp_path, "--format", "json").stdout)["verifications"]
+    assert [r["independence_justification"] for r in rows] == reasons
+    assert all(r["declared_independence"] == "cross-provider-model" for r in rows)
+    first, second = run(tmp_path).stdout.split("- [VER-0002]")
+    assert "**Independence justification** — `` Different providers. Shared `teacher`. ``" in first
+    assert "Lineage unknown." in second and "teacher" not in second
+
+
+def test_lineage_and_procedure_stay_with_the_declaring_verifier(tmp_path):
+    from evidence_trail import _verification_row, markdown, trace
+
+    add_result(tmp_path)
+    report = trace(tmp_path, "RES-0001")
+    entries = [verification(f"VER-{i:04}", "other-model", "cross-provider-model", "reproduction")
+               for i in range(1, 4)]
+    lineage = {"relationship": "distillation", "direction": "verifier-from-author",
+               "source": "Release notes.\n## Gaps", "notes": "Shared `teacher`."}
+    procedure = {"method": "separate", "inputs": "shared", "prior_outputs": "seen",
+                 "notes": "New code.\nSame table."}
+    entries[0]["independence"].update(lineage=lineage, procedure=procedure)
+    entries[1]["independence"]["procedure"] = dict(procedure, prior_outputs="not-seen", inputs="unknown")
+    report["verifications"] = [_verification_row(entry, "unpinned") for entry in entries]
+    first, second, third = report["verifications"]
+    assert first["lineage"] == lineage and first["procedure"] == procedure
+    assert "lineage" not in second and second["procedure"]["prior_outputs"] == "not-seen"
+    assert "lineage" not in third and "procedure" not in third
+    before, rest = markdown(report).split("- [VER-0002]")
+    middle, after = rest.split("- [VER-0003]")
+    assert "**Model lineage** — ` distillation `" in before
+    assert "**Lineage direction** — ` verifier-from-author `" in before
+    assert "**Lineage source** — ` Release notes. ## Gaps `" in before
+    assert "**Lineage notes** — `` Shared `teacher`. ``" in before
+    assert "**Method overlap** — ` separate `" in before
+    assert "**Input overlap** — ` shared `" in before
+    assert "**Prior outputs** — ` seen `" in before
+    assert "**Procedure notes** — ` New code. Same table. `" in before
+    assert "**Model lineage**" not in middle and "**Prior outputs** — ` not-seen `" in middle
+    assert "**Input overlap** — ` unknown `" in middle
+    assert "**Model lineage**" not in after and "**Prior outputs**" not in after
+
+
+def test_log_and_ci_references_stay_with_their_verification(tmp_path):
+    add_result(tmp_path)
+    first = verification("VER-0001", "reviewer", "human-affiliated", method="reproduction")
+    first.update(target_sha256="b" * 64, evidence={"log_sha256": "a" * 64})
+    second = verification("VER-0002", "outsider", "human-external", method="reproduction")
+    second["evidence"] = {"ci_run": "run-537", "notes": "Subset only.\n## Gaps"}
+    write(tmp_path, "verifications/VER-0001.yaml", first)
+    write(tmp_path, "verifications/VER-0002.yaml", second)
+
+    rows = json.loads(run(tmp_path, "--format", "json").stdout)["verifications"]
+    assert [row["evidence"] for row in rows] == [first["evidence"], second["evidence"]]
+    assert rows[0]["target_sha256"] == "b" * 64 and rows[0]["pin_status"] == "stale"
+    before, after = run(tmp_path).stdout.split("- [VER-0002]")
+    assert f"**Log SHA-256** — ` {'a' * 64} `" in before and "run-537" not in before
+    assert "**Log SHA-256**" not in after and "**CI run** — ` run-537 `" in after
+    assert "**Evidence notes** — ` Subset only. ## Gaps `" in after
+
+
+def test_verification_notes_stay_with_their_own_outcome(tmp_path):
+    add_result(tmp_path)
+    first = verification("VER-0001", "reviewer", "human-affiliated")
+    first.update(findings="Recomputed the mean.", not_checked="Variance.\n`Outliers`.")
+    second = verification("VER-0002", "outsider", "human-external")
+    second.update(outcome="disputes", findings="Different sample.\n## Gaps")
+    write(tmp_path, "verifications/VER-0001.yaml", first)
+    write(tmp_path, "verifications/VER-0002.yaml", second)
+
+    report = json.loads(run(tmp_path, "--format", "json").stdout)
+    a, b = report["verifications"]
+    assert a["findings"] == first["findings"] and a["not_checked"] == first["not_checked"]
+    assert b["findings"] == second["findings"] and "not_checked" not in b
+    assert report["mixed_recorded_outcomes"]
+
+    rendered = run(tmp_path).stdout
+    before, after = rendered.split("- [VER-0002]")
+    assert "verifier: ` reviewer `" in before and "verifier: ` outsider `" in after
+    assert "**Findings** — ` Recomputed the mean. `" in before
+    assert "**Not checked** — `` Variance. `Outliers`. ``" in before
+    assert "**Not checked**" not in after
+    assert "**Findings** — ` Different sample. ## Gaps `\n\nRecorded outcomes" in after
+
+
+def test_blank_verification_note_is_distinct_from_an_omitted_one(tmp_path):
+    add_result(tmp_path)
+    entry = verification("VER-0001", "reviewer", "human-affiliated")
+    entry["not_checked"] = " \t"
+    write(tmp_path, "verifications/VER-0001.yaml", entry)
+    rendered = run(tmp_path).stdout
+    assert "**Not checked** — _Blank entry_" in rendered
+    assert "**Findings**" not in rendered
+    row = json.loads(run(tmp_path, "--format", "json").stdout)["verifications"][0]
+    assert row["not_checked"] == " \t" and "findings" not in row
+
+
+def test_deviation_text_cannot_add_report_sections(repo):
+    add_result(repo)
+    notes = ["\n## Gaps\n```\n[link](example.org)", "\t ", "\x1b[31mtext"]
+    edit(repo, "results/RES-0001.yaml", lambda d: d.update(deviations_from_prereg=notes))
+    rendered = run(repo).stdout
+    assert "- ```` ## Gaps ``` [link](example.org) ````" in rendered
+    assert "\n## Gaps" not in rendered and "\x1b" not in rendered
+    assert "Blank entry" in rendered and "No deviations declared." not in rendered
 
 
 def test_missing_prereg_and_invalid_verification_are_visible(repo):

@@ -14,6 +14,28 @@ NOTICE = ("This report describes records on disk. Pins check the recorded target
           "not artifact contents, independence, completeness, or truth.")
 
 
+def reference(directory, rid, data):
+    return {"id": rid, "path": f"{directory}/{rid}.yaml", "available": data is not None}
+
+
+def _verification_row(verification, state):
+    independence = verification["independence"]
+    return {
+        **reference("verifications", verification["id"], verification),
+        "verifier": verification["verifier"],
+        "method": verification["method"],
+        "declared_independence": independence["class"],
+        "independence_justification": independence["justification"],
+        **{key: independence[key] for key in ("lineage", "procedure") if key in independence},
+        "outcome": verification["outcome"],
+        "checked": verification["checked"],
+        "evidence": verification["evidence"],
+        **{key: verification[key] for key in ("findings", "not_checked") if key in verification},
+        "target_sha256": verification.get("target_sha256"),
+        "pin_status": state,
+    }
+
+
 def trace(root, result_id):
     schemas = load_schemas(ROOT)
     gaps = []
@@ -36,25 +58,23 @@ def trace(root, result_id):
             return None
         return data
 
-    def reference(directory, rid, data):
-        return {"id": rid, "path": f"{directory}/{rid}.yaml", "available": data is not None}
-
     result = read("results", "result", result_id, r"RES-[0-9]{4}")
     report = {"notice": NOTICE, "result": reference("results", result_id, result),
               "preregistration": None, "hypothesis": None, "verifications": [],
               "mixed_recorded_outcomes": False, "gaps": gaps}
-    if result is None:
-        return report
-
-    digest = record_digest(result)
-    report["result"].update(status=result["status"], outcome=result["outcome"], digest=digest)
-    pre_id = result["prereg"]
-    pre = read("prereg", "prereg", pre_id, r"PRE-[0-9]{4}")
-    report["preregistration"] = reference("prereg", pre_id, pre)
-    if pre is not None:
-        hyp_id = pre["hypothesis"]
-        hyp = read("hypotheses", "hypothesis", hyp_id, r"H-[0-9]{4}")
-        report["hypothesis"] = reference("hypotheses", hyp_id, hyp)
+    if result is not None:
+        digest = record_digest(result)
+        report["result"].update(status=result["status"], outcome=result["outcome"], digest=digest)
+        report["result"]["deviations_from_prereg"] = result["deviations_from_prereg"]
+        if result["status"] == "retracted":
+            report["result"]["retraction_reason"] = result["retraction_reason"]
+        pre_id = result["prereg"]
+        pre = read("prereg", "prereg", pre_id, r"PRE-[0-9]{4}")
+        report["preregistration"] = reference("prereg", pre_id, pre)
+        if pre is not None:
+            hyp_id = pre["hypothesis"]
+            hyp = read("hypotheses", "hypothesis", hyp_id, r"H-[0-9]{4}")
+            report["hypothesis"] = reference("hypotheses", hyp_id, hyp)
 
     for path in sorted((root / "verifications").glob("*.yaml")):
         if not re.fullmatch(r"VER-[0-9]{4}", path.stem):
@@ -64,20 +84,28 @@ def trace(root, result_id):
         if verification is None or verification["target"] != result_id:
             continue
         pin = verification.get("target_sha256")
-        report["verifications"].append({
-            **reference("verifications", path.stem, verification),
-            "verifier": verification["verifier"],
-            "method": verification["method"],
-            "declared_independence": verification["independence"]["class"],
-            "outcome": verification["outcome"],
-            "checked": verification["checked"],
-            "target_sha256": pin,
-            "pin_status": pin_status("result", result, pin, digest=digest),
-        })
+        # A verification names its target even in a partial checkout.
+        if result is None:
+            state = "unpinned" if pin is None else "target-unavailable"
+        else:
+            state = pin_status("result", result, pin, digest=digest)
+        report["verifications"].append(_verification_row(verification, state))
 
     outcomes = {row["outcome"] for row in report["verifications"]}
     report["mixed_recorded_outcomes"] = {"confirms", "disputes"} <= outcomes
     return report
+
+
+def _declaration_text(note):
+    """Quote a declaration as one literal Markdown list item."""
+    text = " ".join(note.split())
+    if not text:
+        return "_Blank entry_"
+    if not text.isprintable():
+        text = repr(text)
+    # A longer delimiter keeps backticks in the note inside the code span.
+    ticks = "`" * (1 + max(map(len, re.findall("`+", text)), default=0))
+    return f"{ticks} {text} {ticks}"
 
 
 def markdown(report):
@@ -86,23 +114,60 @@ def markdown(report):
              f"- Result: [{result['id']}]({result['path']})"]
     if result["available"]:
         lines[-1] += f" — {result['status']}, {result['outcome']}"
+        lines.append(f"- **Result SHA-256** — {_declaration_text(result['digest'])}")
+        if "retraction_reason" in result:
+            lines.append(f"- **Retraction reason** — {_declaration_text(result['retraction_reason'])}")
+    else:
+        lines[-1] += " (unavailable)"
     for label, key in (("Preregistration", "preregistration"), ("Hypothesis", "hypothesis")):
         row = report[key]
         if row:
             lines.append(f"- {label}: [{row['id']}]({row['path']})"
                          + ("" if row["available"] else " (unavailable)"))
+    if result["available"]:
+        notes = result["deviations_from_prereg"]
+        lines.extend(["", "## Declared deviations from the plan", ""])
+        if notes:
+            lines.extend(f"- {_declaration_text(note)}" for note in notes)
+        else:
+            lines.append("No deviations declared.")
     lines.extend(["", "## Direct verifications", ""])
     for row in report["verifications"]:
         checked = ", ".join(row["checked"])
         lines.append(f"- [{row['id']}]({row['path']}) — {row['method']}, {row['outcome']}; "
-                     f"checked: {checked}; declared independence: {row['declared_independence']}; pin: {row['pin_status']}")
+                     f"checked: {checked}; verifier: {_declaration_text(row['verifier'])}; "
+                     f"declared independence: {row['declared_independence']}; pin: {row['pin_status']}")
+        if row["target_sha256"] is not None:
+            lines.append(f"  - **Target SHA-256** — {_declaration_text(row['target_sha256'])}")
+        lineage = row.get("lineage", {})
+        procedure = row.get("procedure", {})
+        evidence = row["evidence"]
+        for source, key, label in (
+            (row, "independence_justification", "Independence justification"),
+            (lineage, "relationship", "Model lineage"),
+            (lineage, "direction", "Lineage direction"),
+            (lineage, "source", "Lineage source"),
+            (lineage, "notes", "Lineage notes"),
+            (procedure, "method", "Method overlap"),
+            (procedure, "inputs", "Input overlap"),
+            (procedure, "prior_outputs", "Prior outputs"),
+            (procedure, "notes", "Procedure notes"),
+            (evidence, "log_sha256", "Log SHA-256"),
+            (evidence, "ci_run", "CI run"),
+            (evidence, "notes", "Evidence notes"),
+            (row, "findings", "Findings"),
+            (row, "not_checked", "Not checked"),
+        ):
+            if key in source:
+                lines.append(f"  - **{label}** — {_declaration_text(source[key])}")
     if not report["verifications"]:
         lines.append("No readable direct verifications found.")
     if any(row["pin_status"] == "historical" for row in report["verifications"]):
         lines.extend(["", "Historical pins match the result without the retraction reason. "
                       "They carry no credit for the current record."])
     if report["mixed_recorded_outcomes"]:
-        lines.append("Recorded outcomes include both confirms and disputes; inspect checked aspects, methods, and pins.")
+        lines.extend(["", "Recorded outcomes include both confirms and disputes; "
+                      "inspect checked aspects, methods, and pins."])
     if report["gaps"]:
         lines.extend(["", "## Gaps", "", *(f"- {gap}" for gap in report["gaps"])])
     return "\n".join(lines)

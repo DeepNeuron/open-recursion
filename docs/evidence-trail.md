@@ -15,13 +15,93 @@ list beside its outcome: confirming provenance does not confirm semantic
 correctness. The report does not inspect reviews of the preregistration or
 hypothesis, open referenced artifacts, or execute reproduction commands.
 
+## Declared deviations from the plan
+
+A link to a pre-registration does not establish when it was written. For
+example, a result might disclose that its plan was recorded after data
+collection. The trail shows the author's declarations even if the plan
+itself is missing. It makes no judgment about the timing.
+
+For an available result, JSON preserves `result.deviations_from_prereg` in
+order, including repeated entries. Markdown folds whitespace for display
+and flags blank entries. “No deviations declared” means the author supplied
+an empty list. An unreadable or missing result makes no such declaration.
+
+## Why was the result retracted?
+
+For a readable result marked `retracted`, Markdown shows the recorded
+reason beside the result, even if there are no verifications. JSON preserves
+the original text in `result.retraction_reason`. Other statuses omit this
+field from the report. A historical pin matches the content with that
+field removed. It gives no evidence for the explanation itself.
+
+## What did each verifier check?
+
+A reviewer might confirm the reported mean while leaving the variance
+unchecked. Both formats show the declared verifier ID and keep optional
+`findings` and `not_checked` notes with that verification. The same ID
+can appear more than once. The report does not authenticate it.
+
+Two verifiers can both declare `cross-provider-model`. One might report
+a shared teacher while the other knows little about model lineage. Read
+the justification beside each class. JSON keeps the class in
+`declared_independence` and the verifier's explanation in
+`independence_justification`. Both are declarations.
+
+JSON preserves each supplied note as written. Markdown quotes it on one
+line and marks a blank entry. An omitted note stays absent. Silence about
+a check leaves its scope unknown.
+
+### Did the verifier see earlier answers?
+
+A verifier can write new code, reuse the original table and see the
+original scores before running the code. Compare the method, inputs
+and prior outputs separately. Model lineage describes a different
+relationship. A verifier may report learning from the author's model
+even when their providers differ.
+
+JSON keeps each declared `independence.lineage` and
+`independence.procedure` object as `lineage` and `procedure` on that
+verification. Markdown labels their fields separately. Only a
+reproduction can supply a procedure. An explicit `unknown` stays visible
+and an omitted section stays absent. These declarations carry no extra
+credit. See the [example](../verifications/README.md#describing-a-verification).
+
+## Which evidence did the verifier cite?
+
+A reproduction cites a log digest, a CI run or both. Compare these
+references when several verifications confirm the same result. Two
+records can cite the same log. Different digests alone cannot establish
+that the work was independent.
+
+JSON keeps each verification's `evidence` object, including any
+`log_sha256`, `ci_run` and `notes`. The log digest identifies the declared
+log bytes. The separate `target_sha256` pins the result that was checked.
+Markdown displays the supplied evidence fields as text. The report
+does not fetch logs, follow URLs or check the contents of a CI run.
+
 ## Reading a verification pin
 
-Markdown and JSON use the same four labels as the validator's comparison.
+A confirmation and a dispute can name the same result ID but refer to
+different versions. Compare **Target SHA-256** under each verification
+(JSON `target_sha256`) with **Result SHA-256** beside the current result
+(JSON `result.digest`). Both refer to parsed record content. Markdown
+omits the target digest for an unpinned verification.
+
+If the result is missing or invalid, the command still lists readable
+verifications that name the requested ID and exits 1. It leaves the
+result digest, plan and hypothesis unavailable. Compare the recorded
+targets with each other. Two `target-unavailable` labels alone cannot
+tell you whether the verifiers pinned the same content. Mixed outcomes
+describe all declarations for that ID.
+
+For a readable result both formats use the validator's four labels.
+The report adds `target-unavailable` for a supplied pin it cannot compare.
 
 | Pin | Meaning |
 | --- | --- |
 | `unpinned` | The verification gives no target digest. |
+| `target-unavailable` | A digest is recorded, but the result is missing or invalid. |
 | `matches` | The digest agrees with the current record, including any retraction reason. |
 | `historical` | On a retracted result only, the digest agrees after removing just the retraction reason. |
 | `stale` | The digest differs in another way, such as a changed summary. |
