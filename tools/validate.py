@@ -22,6 +22,7 @@ import sys
 from collections.abc import Hashable
 from dataclasses import dataclass
 from pathlib import Path
+from stat import S_ISREG
 
 import yaml
 from jsonschema import Draft202012Validator
@@ -238,22 +239,72 @@ def validate(root, base: str | None = None) -> list[Finding]:
     schemas = load_schemas(root)
     records: dict[str, tuple[str, dict, str]] = {}  # id -> (kind, data, relpath)
 
+    def directory_names(directory):
+        try:
+            return {path.name for path in (root / directory).iterdir()}
+        except OSError as exc:
+            add("SCHEMA", directory, f"cannot list directory: {exc.strerror or type(exc).__name__}")
+            return None  # Still check accessible files for other diagnostics.
+
+    def listed(code, rel, names):
+        if names is None:
+            return True  # No listing available. Still try the path for diagnostics.
+        path = Path(rel)
+        if path.name not in names:
+            return False
+        # A case-sensitive checkout can hold both files. Flag the ambiguity
+        # and continue checking the file with the required spelling.
+        for name in sorted(names):
+            if name != path.name and name.casefold() == path.name.casefold():
+                add(code, path.with_name(name).as_posix(), f"conflicts with required path {rel!r}")
+        return True
+
+    def check_regular_file(code, rel, missing_message, *, names=None):
+        # A fixed path can open a differently spelled file on some systems.
+        path = root / rel
+        # Path.is_file() can hide stat errors as False on newer Python.
+        try:
+            if listed(code, rel, names) and S_ISREG(path.stat().st_mode):
+                return True
+        except (FileNotFoundError, NotADirectoryError):
+            pass
+        except OSError as exc:
+            add(code, rel, read_error(exc))
+            return False
+        add(code, rel, missing_message)
+        return False
+
     # --- SCHEMA -----------------------------------------------------------
+    # Opening verifications/ can also open Verifications/ on some systems.
+    # Match Git's spelling and flag a second tree even if both names exist.
+    root_names = directory_names(".")
+    if root_names is not None:
+        for name in sorted(root_names):
+            expected = name.casefold()
+            if name != expected and expected in RECORD_DIRS:
+                add("SCHEMA", name, f"expected record directory {expected!r}, skipping {name!r}")
+
     for directory, kind in RECORD_DIRS.items():
+        if root_names is not None and directory not in root_names:
+            continue  # A partial checkout may omit a record directory.
         folder = root / directory
-        if not folder.is_dir():
+        try:
+            paths = sorted(folder.iterdir())
+        except OSError as exc:
+            if root_names is None and isinstance(exc, FileNotFoundError) and not folder.is_symlink():
+                continue
+            add("SCHEMA", directory, f"cannot list directory: {exc.strerror or type(exc).__name__}")
             continue
-        for path in sorted(folder.iterdir()):
+        for path in paths:
             rel = f"{directory}/{path.name}"
             if path.name == "README.md":
                 continue
             if path.suffix != ".yaml":
                 add("SCHEMA", rel, "only .yaml records and README.md are allowed here")
                 continue
+            if not check_regular_file("SCHEMA", rel, "expected a regular file"):
+                continue
             try:
-                if not path.is_file():
-                    add("SCHEMA", rel, "expected a regular file")
-                    continue
                 data = load_yaml(path)
             except (OSError, UnicodeDecodeError) as exc:
                 add("SCHEMA", rel, read_error(exc))
@@ -276,11 +327,14 @@ def validate(root, base: str | None = None) -> list[Finding]:
                 records[rid] = (kind, data, rel)
 
     authority = {"grants": []}
-    auth_path = root / "governance" / "authority.yaml"
     auth_rel = "governance/authority.yaml"
-    if auth_path.is_file():
+    if listed("SCHEMA", "governance", root_names):
+        governance_names = directory_names("governance")
+    else:
+        governance_names = set()
+    if check_regular_file("SCHEMA", auth_rel, "missing", names=governance_names):
         try:
-            data = load_yaml(auth_path)
+            data = load_yaml(root / auth_rel)
         except (OSError, UnicodeDecodeError) as exc:
             add("SCHEMA", auth_rel, read_error(exc))
         except yaml.YAMLError as exc:
@@ -292,8 +346,6 @@ def validate(root, base: str | None = None) -> list[Finding]:
                 add("SCHEMA", auth_rel, f"{where}: {err.message}")
             if not errors:
                 authority = data
-    else:
-        add("SCHEMA", auth_rel, "missing")
 
     def by_kind(kind):
         return [(rid, d, rel) for rid, (k, d, rel) in records.items() if k == kind]
@@ -366,12 +418,10 @@ def validate(root, base: str | None = None) -> list[Finding]:
 
     # --- CLASS ------------------------------------------------------------
     for name, expected in CLASSED_DOCS.items():
-        path = root / name
-        if not path.is_file():
-            add("CLASS", name, "governed document is missing")
+        if not check_regular_file("CLASS", name, "governed document is missing", names=root_names):
             continue
         try:
-            fm = front_matter(path)
+            fm = front_matter(root / name)
         except (OSError, UnicodeDecodeError) as exc:
             add("CLASS", name, read_error(exc))
             continue
