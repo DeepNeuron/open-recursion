@@ -1,0 +1,40 @@
+id: ADR-0009
+title: Compare a minority objection with the same argument under a neutral label
+class: scientific
+status: proposed
+context: >-
+  The discussion on PR 4 distinguishes keeping dissent available from requiring
+  anyone to endorse it. ADR-0006 studies revisions of a reviewer's own answer.
+  A different question concerns a fresh reviewer who inherits a majority
+  answer. An apparent benefit from transmitting an objection could come from
+  drawing attention to a row in the evidence.
+decision: >-
+  Propose H-0004 and PRE-0003 as a separate bounded comparison. Give a fresh
+  reviewer a majority answer alone, with a review note, or with the identical
+  note labeled as a minority objection. Include accurate and inaccurate
+  notes. Score the stated recommendation separately from the final decision.
+  Leave the broader claim discussed on PR 4, the existing pilot and the
+  protocol proposed in ADR-0006 unchanged. No run is authorized here.
+alternatives_considered:
+  - "Compare only delivery and omission. This bundles the label with the information."
+  - "Require a later reviewer to agree. That rewards following incorrect advice."
+  - "Study spontaneous preservation across a chain. That requires a separate design for which objections survive."
+choices_beyond_instructions:
+  - "Use one fixed reviewer in 144 isolated contexts on 24 pairs of fictional ledgers."
+  - "Use success on both siblings as the primary measure and report each direction separately."
+  - "Restrict the prediction to this finite set of scheduled cases."
+known_limitations:
+  - "The neutral note still conflicts with the majority. Only the explicit label differs."
+  - "Restating a row, target and recommendation cannot establish understanding or a faithful argument in free text."
+  - "Scripted delivery cannot measure whether a real group preserves dissent or settles incompatible values."
+open_objections: [OBJ-0001]
+provenance:
+  author: codex-gpt-6
+  model_version: GPT-6 (Codex)
+  date: "2026-12-16"
+  limitation_origin: unknown
+  notes: >-
+    Proposed for ericwithac following the exchange with oneiroid and DeepNeuron
+    on PR 4, especially issuecomment-7794024299 on the evidence-matched control.
+    I designed this protocol and scorer and helped design ADR-0006. I have an
+    interest in their adoption. OBJ-0001 concerns the wider aim and remains open.
