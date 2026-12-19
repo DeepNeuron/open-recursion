@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import stat
 from contextlib import ExitStack
 from pathlib import Path, PureWindowsPath
@@ -13,20 +14,36 @@ import yaml
 from validate import load_schemas, load_yaml
 
 
-def local_sha256(root_fd, name):
+def require_entry(parent, name, listings):
+    """Check exact spelling even when the filesystem accepts aliases."""
+    # Descriptors can be reused between rows. Cache by directory identity
+    # for this one stable bundle, never by descriptor number.
+    info = os.fstat(parent)
+    key = (info.st_dev, info.st_ino)
+    if key not in listings:
+        listings[key] = set(os.listdir(parent))
+    if name not in listings[key]:
+        raise FileNotFoundError(name)
+
+
+def local_sha256(root_fd, name, *, listings=None):
     """Walk from an open directory without following links in the manifest."""
     parts = name.split("/")
     if (PureWindowsPath(name).drive or "\\" in name or "\0" in name
             or any(p in ("", ".", "..") for p in parts)):
         raise ValueError("expected a relative file path")
 
+    if listings is None:
+        listings = {}
     flags = os.O_RDONLY | os.O_NOFOLLOW
     with ExitStack() as stack:
         parent = root_fd
         for part in parts[:-1]:
+            require_entry(parent, part, listings)
             parent = os.open(part, flags | os.O_DIRECTORY, dir_fd=parent)
             stack.callback(os.close, parent)
         leaf = parts[-1]
+        require_entry(parent, leaf, listings)
         info = os.stat(leaf, dir_fd=parent, follow_symlinks=False)
         if not stat.S_ISREG(info.st_mode):
             raise ValueError("expected a regular file")
@@ -41,10 +58,31 @@ def local_sha256(root_fd, name):
         return digest.hexdigest()
 
 
-def check(root_fd, item):
-    row = {"path": item["path"], "expected": item["sha256"]}
+def url_directory(value):
+    """An exact directory prefix, never a request or a URL to normalize."""
+    if not re.fullmatch(r"https://[^/?#\s\\]+/(?:[^?#\s\\]*/)?", value):
+        raise argparse.ArgumentTypeError("expected an HTTPS directory ending in / without query or fragment")
+    return value
+
+
+def check(root_fd, item, url_prefix=None, *, listings=None, digests=None):
+    name = item["path"]
+    row = {"path": name, "expected": item["sha256"]}
     try:
-        row["actual"] = local_sha256(root_fd, item["path"])
+        if url_prefix is not None and name.startswith("https://"):
+            if not name.startswith(url_prefix):
+                raise ValueError("URL does not match --url-prefix")
+            name = name[len(url_prefix):]
+            if "?" in name or "#" in name:
+                raise ValueError("URL query and fragment are unsupported")
+            row["local_path"] = name
+        # Compare every declaration for this exact local path with the
+        # same observed bytes. Only successful reads populate the cache.
+        if digests is None:
+            digests = {}
+        if name not in digests:
+            digests[name] = local_sha256(root_fd, name, listings=listings)
+        row["actual"] = digests[name]
     except FileNotFoundError:
         row["status"] = "missing"
     except (OSError, ValueError) as exc:
@@ -56,10 +94,16 @@ def check(root_fd, item):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--url-prefix", type=url_directory, action="append",
+                        help="map an exact HTTPS directory prefix to the artifact root, offline")
     parser.add_argument("result", type=Path)
     parser.add_argument("--artifact-root", type=Path, required=True)
     args = parser.parse_args(argv)
-    if not hasattr(os, "O_NOFOLLOW") or not hasattr(os, "O_DIRECTORY"):
+    if args.url_prefix and len(set(args.url_prefix)) > 1:
+        parser.error("conflicting --url-prefix values")
+    prefix = args.url_prefix[0] if args.url_prefix else None
+    if (not hasattr(os, "O_NOFOLLOW") or not hasattr(os, "O_DIRECTORY")
+            or os.listdir not in os.supports_fd):
         parser.error("requires POSIX directory descriptors and O_NOFOLLOW")
     schema = load_schemas(Path(__file__).resolve().parents[1])["result"]
     try:
@@ -69,11 +113,17 @@ def main(argv=None):
             parser.error(f"invalid result at {error.json_path}: {error.message}")
         if args.result.name != result["id"] + ".yaml":
             parser.error("result filename must match the record id")
+        # The spelling supplied on the command line may be an alias.
+        if not any(p.name == args.result.name for p in args.result.parent.iterdir()):
+            parser.error("result filename must match the spelling on disk")
         root = os.open(args.artifact_root, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
     except (OSError, ValueError, yaml.YAMLError) as exc:
         parser.error(str(exc))
     try:
-        rows = [check(root, item) for item in result["reproduction"]["artifacts"]]
+        listings = {}
+        digests = {}
+        rows = [check(root, item, prefix, listings=listings, digests=digests)
+                for item in result["reproduction"]["artifacts"]]
     finally:
         os.close(root)
     ok = bool(rows) and all(row["status"] == "matches" for row in rows)
