@@ -1,0 +1,31 @@
+import pytest
+
+from test_validate import add_result, edit, repo, verification, write
+from research_graph import report
+
+
+def test_scope(repo):
+    from test_validate import load_yaml
+
+    add_result(repo)
+    data = load_yaml(repo / "results/RES-0001.yaml")
+    write(repo, "results/RES-0002.yaml", dict(data, id="RES-0002"))
+    edit(repo, "results/RES-0001.yaml",
+         lambda r: r.update(status="retracted", retraction_reason="Wrong units"))
+    row = verification("VER-0001", "reviewer", "human-affiliated")
+    write(repo, "verifications/VER-0001.yaml", dict(row, outcome="disputes"))
+    result = report("RES-0001", repo)
+    assert result["upstream"] == ["H-0001", "PRE-0001"]
+    assert result["downstream"] == ["VER-0001"]
+    assert result["nodes"]["RES-0001"]["status"] == "retracted"
+    assert result["nodes"]["VER-0001"]["outcome"] == "disputes"
+    assert "RES-0002" not in result["nodes"]
+    assert "RES-0002" in report("H-0001", repo)["downstream"]
+
+
+def test_missing(repo):
+    add_result(repo)
+    edit(repo, "results/RES-0001.yaml", lambda r: r.update(prereg="PRE-9999"))
+    assert report("RES-0001", repo)["nodes"]["PRE-9999"]["missing"]
+    with pytest.raises(ValueError):
+        report("RES-9999", repo)
