@@ -4,6 +4,7 @@ import json
 import re
 import sys
 from pathlib import Path
+from urllib.parse import quote
 
 import yaml
 
@@ -17,6 +18,16 @@ NOTICE = ("This report describes records on disk. Pins check the recorded target
 def trace(root, result_id):
     schemas = load_schemas(ROOT)
     gaps = []
+    # A checkout can contain both verifications/ and Verifications/. Never
+    # combine them or let a case-insensitive lookup choose which to read.
+    try:
+        root_names = {path.name for path in root.iterdir()}
+    except FileNotFoundError:
+        root_names = set()
+    for name in sorted(root_names):
+        expected = name.casefold()
+        if name != expected and expected in {"results", "prereg", "hypotheses", "verifications"}:
+            gaps.append(f"Skipped {name} (expected {expected}/)")
 
     def read(directory, kind, rid, pattern):
         if not re.fullmatch(pattern, rid):
@@ -24,6 +35,20 @@ def trace(root, result_id):
         rel = Path(directory) / f"{rid}.yaml"
         path = root / rel
         try:
+            # Opening a path can accept the wrong case. Verification names
+            # already come from the directory listing below.
+            if directory not in root_names:
+                raise FileNotFoundError(path)
+            if kind != "verification":
+                # A second spelling can coexist with the exact name. Check
+                # the entire listing even when the exact match comes first.
+                expected = path.name.casefold()
+                names = sorted(p.name for p in path.parent.iterdir() if p.name.casefold() == expected)
+                if path.name not in names:
+                    raise FileNotFoundError(path)
+                for name in names:
+                    if name != path.name:
+                        gaps.append(f"Skipped {directory}/{name} (expected {path.name})")
             data = load_yaml(path)
         except FileNotFoundError:
             gaps.append(f"Missing {rel.as_posix()}")
@@ -56,9 +81,18 @@ def trace(root, result_id):
         hyp = read("hypotheses", "hypothesis", hyp_id, r"H-[0-9]{4}")
         report["hypothesis"] = reference("hypotheses", hyp_id, hyp)
 
-    for path in sorted((root / "verifications").glob("*.yaml")):
-        if not re.fullmatch(r"VER-[0-9]{4}", path.stem):
-            gaps.append(f"Invalid verification filename: verifications/{path.name}")
+    # glob can silently suppress directory read errors, hiding reviews.
+    if "verifications" not in root_names:
+        gaps.append("Missing verifications/")
+        return report
+
+    for path in sorted((root / "verifications").iterdir()):
+        if path.name == "README.md":
+            continue
+        if not re.fullmatch(r"VER-[0-9]{4}\.yaml", path.name):
+            # Keep unexpected names on one line and literal in Markdown.
+            name = quote(path.name, errors="surrogateescape")
+            gaps.append(f"Invalid verification filename: verifications/{name}")
             continue
         verification = read("verifications", "verification", path.stem, r"VER-[0-9]{4}")
         if verification is None or verification["target"] != result_id:

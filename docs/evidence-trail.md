@@ -52,6 +52,30 @@ Missing or invalid records appear under gaps; the scan can encounter an invalid
 verification whose intended target cannot be determined. The report cannot
 detect unrecorded evidence or determine which claim is true.
 
+When reviewing a partial checkout, look for `Missing verifications/` under
+gaps. An empty directory produces no such gap. A broken directory link or
+failed listing exits 2 with an error on stderr and no report.
+
+The result, preregistration and hypothesis must have the exact filenames
+shown in the report. For example, `results/res-0001.yaml` leaves a
+`Missing results/RES-0001.yaml` gap even on a case-insensitive filesystem.
+If both filenames exist, the report reads only `results/RES-0001.yaml`
+and names the skipped copy under gaps. A matching pin applies only to the
+record read. Check the original archive for conflicting copies if your
+filesystem can store only one spelling. The command needs permission to
+list the checkout root and the record directories it visits.
+
+Directory names also count. If one review is in `verifications/` and
+another is in `Verifications/`, the report reads only the first directory
+and lists the skipped spelling under gaps. It cannot tell whether the
+skipped directory contains a dispute. Check that directory before drawing
+conclusions from the listed reviews.
+
+Only `VER-NNNN.yaml` entries are read as reviews. The scan ignores
+`README.md` and lists other names under gaps, including a review saved
+with a `.yml` extension. Unexpected names use percent encoding for special
+characters so each gap stays on one line.
+
 Exit 0 means the requested result was readable, not that the trail is complete.
 Exit 1 means the result was missing or invalid. Exit 2 means invalid input or
 an I/O error. Keep using `tools/validate.py` for governance checks.
