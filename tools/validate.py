@@ -92,19 +92,22 @@ class _Loader(yaml.SafeLoader):
         # An explicit override of an inherited default is still a single local key.
         first = {}
         for key, _ in node.value:
-            if not isinstance(key, yaml.ScalarNode):
-                continue  # SafeLoader handles unhashable keys.
+            # SafeLoader can construct a scalar from a tagged mapping such
+            # as !!str {=: outcome}. Compare the actual keys, not node types.
             if key.tag == "tag:yaml.org,2002:merge":
+                if not isinstance(key, yaml.ScalarNode):
+                    continue  # SafeLoader expands the merge without constructing a key.
                 name = (key.tag, key.value)  # Distinct from a quoted "<<" field.
             elif key.tag == "tag:yaml.org,2002:value":
-                name = key.value  # SafeLoader treats a bare "=" as a string.
+                name = self.construct_scalar(key)  # SafeLoader retags this as a string.
             else:
                 name = self.construct_object(key)
                 if not isinstance(name, Hashable):
                     continue  # Let SafeLoader report the invalid key.
             if name in first:
+                label = key.value if isinstance(key, yaml.ScalarNode) else name
                 raise yaml.constructor.ConstructorError(
-                    "first occurrence", first[name], f"duplicate key {key.value!r}", key.start_mark
+                    "first occurrence", first[name], f"duplicate key {label!r}", key.start_mark
                 )
             first[name] = key.start_mark
         return node
@@ -144,6 +147,29 @@ _Loader.yaml_implicit_resolvers = {
     key: [(tag, rx) for tag, rx in resolvers if tag != "tag:yaml.org,2002:timestamp"]
     for key, resolvers in yaml.SafeLoader.yaml_implicit_resolvers.items()
 }
+
+
+def _register_scalar(kind, errors):
+    # PyYAML's built-in scalar constructors can raise plain Python exceptions
+    # on invalid values, including inferred tags. Keep them local to the file.
+    tag = f"tag:yaml.org,2002:{kind}"
+    constructor = yaml.SafeLoader.yaml_constructors[tag]
+
+    def construct(loader, node):
+        try:
+            return constructor(loader, node)
+        except errors as exc:
+            raise yaml.constructor.ConstructorError(
+                None, None, f"invalid !!{kind} value", node.start_mark
+            ) from exc
+
+    _Loader.add_constructor(tag, construct)
+
+
+_register_scalar("bool", KeyError)
+_register_scalar("int", (ValueError, IndexError))
+_register_scalar("float", (ValueError, IndexError, OverflowError))
+_register_scalar("timestamp", (ValueError, AttributeError, TypeError))
 
 
 def load_yaml(path: Path):
