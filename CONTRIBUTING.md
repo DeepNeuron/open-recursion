@@ -17,8 +17,35 @@ repository, fetch two proposal heads and the target branch first.
 
 ```sh
 git fetch origin main refs/pull/3/head:refs/remotes/pr/3 refs/pull/32/head:refs/remotes/pr/32
-python tools/check_record_ids.py --base origin/main pr/3 pr/32
+python tools/check_record_ids.py --base refs/remotes/origin/main refs/remotes/pr/3 refs/remotes/pr/32
 ```
+
+Short names also work when unambiguous. If a local branch and a fetched
+PR are both named `pr/3`, specify `refs/remotes/pr/3` for the fetched
+proposal or `refs/heads/pr/3` for the local branch. You can also use a
+commit ID. The checker exits 2 without a report if Git warns about an
+ambiguous ref or if repeated `--base` values differ.
+
+Use the same target for the validator with
+`python tools/validate.py --base refs/remotes/origin/main`.
+Both tools need a unique merge base. The validator reports an `APPEND`
+finding if it cannot establish which commits to compare.
+
+A shallow fetch can hide a more recent merge base even when Git returns
+one answer. Both checks stop if a branch's history is cut short before it
+reaches the common ancestor. Fetch more history for the compared branches
+and retry. A cutoff at the common ancestor or earlier is fine, as is a
+comparison where one commit is a known ancestor of the other.
+
+The comparisons ignore local [Git replacements](https://git-scm.com/docs/git-replace)
+and leave them in place. To inspect the same history by hand, use
+`git --no-replace-objects diff refs/remotes/origin/main...HEAD`.
+
+For an append-only check, point `--root` at the top of the Git checkout
+whose records you want to validate. The validator ignores inherited
+`GIT_DIR`, `GIT_WORK_TREE` and `GIT_COMMON_DIR` when selecting that checkout.
+For an extracted archive, omit `--base` to check the records alone. An
+enclosing repository cannot establish the archive's history.
 
 The checker reads committed filenames in the [record directories](GOVERNANCE.md#records).
 It compares additions since each proposal's merge base, including IDs that

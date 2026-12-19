@@ -21,6 +21,7 @@ import subprocess
 import sys
 from collections.abc import Hashable
 from dataclasses import dataclass
+from os import environ
 from pathlib import Path
 
 import yaml
@@ -202,6 +203,53 @@ def read_error(exc: OSError | UnicodeDecodeError) -> str:
     if isinstance(exc, UnicodeDecodeError):
         return "invalid UTF-8"
     return f"cannot read file: {exc.strerror or type(exc).__name__}"
+
+
+def git_output(*args, root=None, resolving=None):
+    env = {**environ, "LC_ALL": "C"}
+    if root is not None:
+        # A hook or wrapper may have exported its own repository. Changing
+        # cwd alone does not make Git use the checkout whose records we read.
+        for key in ("GIT_DIR", "GIT_WORK_TREE", "GIT_COMMON_DIR"):
+            env.pop(key, None)
+    # A local replacement can change a commit's tree or parents even when
+    # the caller supplies the full commit ID.
+    result = subprocess.run(["git", "--no-replace-objects", *args], cwd=root, capture_output=True, env=env)
+    if result.returncode:
+        detail = result.stderr.decode(errors="replace").strip()
+        raise ValueError(f"git {' '.join(args)}: {detail or 'comparison failed'}")
+    # rev-parse can exit 0 and choose one of several refs. Keep unrelated
+    # stderr (for example GIT_TRACE) separate from this C-locale warning.
+    if resolving is not None and b"warning: refname " in result.stderr:
+        raise ValueError(f"ambiguous ref {resolving!r}, use a full ref name or commit ID")
+    return result.stdout.decode(errors="surrogateescape")
+
+
+def display_git_path(path):
+    """Keep an APPEND finding on one line, even with control characters."""
+    return path if path.isprintable() else repr(path)
+
+
+def resolve_commit(ref, *, root=None):
+    return git_output("-c", "core.warnAmbiguousRefs=true", "rev-parse", "--verify",
+                      "--end-of-options", f"{ref}^{{commit}}", root=root, resolving=ref).strip()
+
+
+def unique_merge_base(left, right, *, root=None):
+    ancestors = git_output("merge-base", "--all", left, right, root=root).splitlines()
+    if len(ancestors) != 1:
+        raise ValueError(f"{left} and {right} have multiple merge bases")
+    ancestor = ancestors[0]
+    if ancestor not in (left, right):
+        # A shallow boundary on just one side can hide a better merge
+        # base. Ignore cuts at or behind the common ancestor. Real roots
+        # (e.g. a merged unrelated project) have no stored parent.
+        roots = git_output("rev-list", "--max-parents=0", left, right, f"^{ancestor}", root=root)
+        for commit in roots.splitlines():
+            header = git_output("cat-file", "commit", commit, root=root).partition("\n\n")[0]
+            if "\nparent " in header:
+                raise ValueError("shallow history may hide a merge base; fetch more history and retry")
+    return ancestor
 
 
 def front_matter(path: Path):
@@ -612,20 +660,30 @@ def validate(root, base: str | None = None) -> list[Finding]:
 
     # --- APPEND -----------------------------------------------------------
     if base:
-        cmd = ["git", "-C", str(root), "diff", "--name-status", "--find-renames", f"{base}...HEAD", "--", *APPEND_ONLY]
-        proc = subprocess.run(cmd, capture_output=True, text=True)
-        if proc.returncode != 0:
-            add("APPEND", "(git)", f"could not compare against {base!r}: {proc.stderr.strip()}")
+        try:
+            # An archive inside another repository has no history of its own.
+            top = git_output("rev-parse", "--show-toplevel", root=root).removesuffix("\n")
+            if not root.samefile(top):
+                raise ValueError("--base requires the root of the checkout being validated")
+            target = resolve_commit(base, root=root)
+            tip = resolve_commit("HEAD", root=root)
+            ancestor = unique_merge_base(target, tip, root=root)
+            changes = git_output("diff", "--name-status", "-z", "--find-renames", "--diff-filter=DR",
+                                 ancestor, tip, "--", *APPEND_ONLY, root=root)
+        except (OSError, ValueError) as exc:
+            add("APPEND", "(git)", f"could not compare against {base!r}: {exc}")
         else:
-            for line in proc.stdout.splitlines():
-                parts = line.split("\t")
-                status, path = parts[0], parts[1]
-                if path.endswith("README.md"):
-                    continue
-                if status.startswith("D"):
-                    add("APPEND", path, "append-only record was deleted")
-                elif status.startswith("R"):
-                    add("APPEND", path, f"append-only record was renamed to {parts[2]}")
+            # With -z, only NUL separates fields, regardless of core.quotePath.
+            fields = iter(changes.split("\0"))
+            while status := next(fields):
+                path = next(fields)
+                if status.startswith("R"):
+                    destination = display_git_path(next(fields))
+                    message = f"append-only record was renamed to {destination}"
+                else:
+                    message = "append-only record was deleted"
+                if not path.endswith("README.md"):
+                    add("APPEND", display_git_path(path), message)
 
     return out
 

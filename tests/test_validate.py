@@ -1440,6 +1440,102 @@ def git(root, *args):
                     "-c", "commit.gpgsign=false", *args], check=True, capture_output=True)
 
 
+def test_append_uses_history_from_the_validated_checkout(repo, tmp_path, monkeypatch):
+    # The calling repository also has a main branch, but no deletions.
+    git(tmp_path, "init", "-q", "-b", "main")
+    git(tmp_path, "commit", "--allow-empty", "-qm", "Unrelated")
+    git(repo, "init", "-q", "-b", "main", "--separate-git-dir", str(tmp_path / "metadata"))
+    add_result(repo)
+    git(repo, "add", "results", "prereg")
+    git(repo, "commit", "-qm", "Add result")
+    git(repo, "checkout", "-qb", "change")
+    git(repo, "rm", "results/RES-0001.yaml")
+    git(repo, "commit", "-qm", "Remove result")
+
+    monkeypatch.setenv("GIT_DIR", str(tmp_path / ".git"))
+    monkeypatch.setenv("GIT_WORK_TREE", str(tmp_path))
+    monkeypatch.setenv("GIT_COMMON_DIR", str(tmp_path / ".git"))
+    findings = validate(repo, base="main")
+    assert [(f.code, f.path) for f in findings] == [("APPEND", "results/RES-0001.yaml")]
+
+
+def test_append_does_not_borrow_history_for_an_extracted_copy(repo, tmp_path):
+    git(tmp_path, "init", "-q", "-b", "main")
+    git(tmp_path, "commit", "--allow-empty", "-qm", "Unrelated")
+    assert validate(repo) == []
+    findings = validate(repo, base="main")
+    assert [(f.code, f.path) for f in findings] == [("APPEND", "(git)")]
+    assert "checkout" in findings[0].message
+
+
+def test_ambiguous_base_cannot_hide_a_committed_deletion(repo):
+    git(repo, "init", "-q", "-b", "proposal")
+    git(repo, "commit", "-qm", "Before result", "--allow-empty")
+    git(repo, "branch", "origin/main")
+    add_result(repo)
+    git(repo, "add", "prereg", "results")
+    git(repo, "commit", "-qm", "Add synthetic result")
+    git(repo, "update-ref", "refs/remotes/origin/main", "HEAD")
+    git(repo, "rm", "results/RES-0001.yaml")
+    git(repo, "commit", "-qm", "Remove synthetic result")
+    git(repo, "config", "core.warnAmbiguousRefs", "false")
+
+    findings = validate(repo, base="origin/main")
+    assert any(f.code == "APPEND" and "ambiguous ref" in f.message for f in findings)
+    assert validate(repo, base="refs/heads/origin/main") == []
+    findings = validate(repo, base="refs/remotes/origin/main")
+    assert [(f.code, f.path) for f in findings] == [("APPEND", "results/RES-0001.yaml")]
+
+
+def test_append_uses_original_commit_even_with_local_replacement(repo):
+    git(repo, "init", "-q", "-b", "main")
+    git(repo, "commit", "--allow-empty", "-qm", "Before result")
+    add_result(repo)
+    git(repo, "add", "prereg", "results")
+    git(repo, "commit", "-qm", "Add result")
+    git(repo, "checkout", "-qb", "proposal")
+    git(repo, "rm", "results/RES-0001.yaml")
+    git(repo, "commit", "-qm", "Remove result")
+    git(repo, "replace", "main", "main^")
+
+    findings = validate(repo, base="main")
+    assert [(f.code, f.path) for f in findings] == [("APPEND", "results/RES-0001.yaml")]
+
+
+def test_append_does_not_choose_between_two_merge_bases(repo):
+    git(repo, "init", "-q", "-b", "main")
+    git(repo, "commit", "-qm", "Start", "--allow-empty")
+    for branch in ("left", "right"):
+        git(repo, "checkout", "-qb", branch, "main")
+        git(repo, "commit", "-qm", branch, "--allow-empty")
+    git(repo, "merge", "-qm", "Right merges left", "left")
+    git(repo, "checkout", "-q", "left")
+    git(repo, "merge", "-qm", "Left merges original right", "right^")
+
+    findings = validate(repo, base="right")
+    assert any(f.code == "APPEND" and "multiple merge bases" in f.message for f in findings)
+
+
+def test_append_keeps_rename_and_deletion_with_unquoted_unicode(repo):
+    git(repo, "init", "-q", "-b", "main")
+    git(repo, "config", "core.quotePath", "false")
+    add_result(repo)
+    git(repo, "add", "constraints", "prereg", "results")
+    git(repo, "commit", "-qm", "Base")
+    git(repo, "checkout", "-qb", "proposal")
+    # Git may print a literal Unicode line separator in a filename.
+    git(repo, "mv", "constraints/CD-0002.yaml", "constraints/notes\u2028draft.yaml")
+    git(repo, "rm", "results/RES-0001.yaml")
+    git(repo, "commit", "-qm", "Rename and delete")
+
+    changes = {f.path: f.message for f in validate(repo, "main") if f.code == "APPEND"}
+    assert set(changes) == {"constraints/CD-0002.yaml", "results/RES-0001.yaml"}
+    assert "renamed to" in changes["constraints/CD-0002.yaml"]
+    assert "draft.yaml" in changes["constraints/CD-0002.yaml"]
+    assert len(changes["constraints/CD-0002.yaml"].splitlines()) == 1
+    assert "deleted" in changes["results/RES-0001.yaml"]
+
+
 def test_deleting_a_record_is_detected(repo):
     git(repo, "init", "-q", "-b", "main")
     git(repo, "add", "-A")

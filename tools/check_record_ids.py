@@ -2,26 +2,13 @@
 import argparse
 from collections import defaultdict
 from pathlib import PurePosixPath
-import subprocess
 
-from validate import RECORD_DIRS
-
-
-def git(*args):
-    result = subprocess.run(["git", *args], capture_output=True)
-    if result.returncode:
-        detail = result.stderr.decode(errors="replace").strip()
-        raise ValueError(f"git {' '.join(args)}: {detail or 'comparison failed'}")
-    return result.stdout.decode(errors="surrogateescape")
-
-
-def resolve(ref):
-    return git("rev-parse", "--verify", "--end-of-options", f"{ref}^{{commit}}").strip()
+from validate import RECORD_DIRS, git_output, resolve_commit, unique_merge_base
 
 
 def records(commit):
     """Map governed filenames to blob IDs without checking out a proposal."""
-    tree = git("ls-tree", "--full-tree", "-r", "-z", commit, "--", *RECORD_DIRS)
+    tree = git_output("ls-tree", "--full-tree", "-r", "-z", commit, "--", *RECORD_DIRS)
     files = {}
     for entry in tree.split("\0"):
         if not entry:
@@ -34,14 +21,11 @@ def records(commit):
 
 
 def collisions(base, refs):
-    base_commit = resolve(base)
+    base_commit = resolve_commit(base)
     claims = defaultdict(dict)
     for ref in dict.fromkeys(refs):
-        tip = resolve(ref)
-        ancestors = git("merge-base", "--all", base_commit, tip).splitlines()
-        if len(ancestors) != 1:
-            raise ValueError(f"{base} and {ref} have multiple merge bases")
-        previous = records(ancestors[0])
+        tip = resolve_commit(ref)
+        previous = records(unique_merge_base(base_commit, tip))
         for path, blob in records(tip).items():
             if path not in previous:
                 claims[path.stem].setdefault((path, blob), []).append(ref)
@@ -56,11 +40,13 @@ def collisions(base, refs):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--base", default="origin/main", help="target ref (default: origin/main)")
+    parser.add_argument("--base", action="append", help="target ref (default: origin/main)")
     parser.add_argument("refs", nargs="+", help="proposal branches, fetched PR refs or commit IDs")
     args = parser.parse_args()
+    if args.base and len(set(args.base)) > 1:
+        parser.error("conflicting --base values")
     try:
-        conflicts = collisions(args.base, args.refs)
+        conflicts = collisions(args.base[0] if args.base else "origin/main", args.refs)
     except (OSError, ValueError) as exc:
         parser.exit(2, f"{parser.prog}: could not compare proposals: {exc}\n")
 
