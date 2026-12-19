@@ -18,6 +18,43 @@ class InstrumentsTests(unittest.TestCase):
         self.assertEqual(reference_review([r,r], "r", Kind.REPORT), "unresolved")
         self.assertEqual(reference_review([p,r], "p", Kind.PREDICTION), "type_match")
 
+    def test_reference_requires_a_nonblank_identifier(self):
+        for identifier in ("", " \t\n", None, 0):
+            with self.subTest(identifier=identifier):
+                r = Record(identifier, Kind.REPORT, "example")
+                self.assertEqual(reference_review([r], identifier, Kind.REPORT), "unresolved")
+
+    def test_reference_requires_known_kinds(self):
+        for actual, expected in [("reprot", "reprot"), (None, None),
+                                 ("reprot", Kind.REPORT), (Kind.REPORT, "reprot")]:
+            with self.subTest(actual=actual, expected=expected):
+                r = Record("r", actual, "example")
+                self.assertEqual(reference_review([r], "r", expected), "unresolved")
+
+    def test_reference_preserves_exact_ids_and_serialized_kinds(self):
+        r = Record("r", "report", "example")
+        self.assertEqual(reference_review([r], "r", Kind.REPORT), "type_match")
+        self.assertEqual(reference_review([r], "r", "observation"), "type_mismatch")
+        self.assertEqual(reference_review([r], " r ", "report"), "unresolved")
+
+    def test_compare_requires_exact_values_on_both_sides(self):
+        for value, other in [(True, Fraction(1)), (False, 0), ("missing", "missing"),
+                             ([], []), (0.1, Fraction(1, 10)), (None, Fraction(1))]:
+            with self.subTest(value=value):
+                a = Record("a", Kind.REPORT, "example", value)
+                b = Record("b", Kind.PREDICTION, "example", other)
+                self.assertEqual(compare_values(a, b), "unresolved")
+                self.assertEqual(compare_values(b, a), "unresolved")
+
+    def test_compare_preserves_exact_integer_and_fraction_values(self):
+        n = 2**80
+        a = Record("a", Kind.REPORT, "example", n)
+        b = Record("b", Kind.PREDICTION, "example", Fraction(2*n, 2))
+        c = Record("c", Kind.OBSERVATION, "example", Fraction(2*n + 1, 2))
+        self.assertEqual(compare_values(a, b), "equal")
+        self.assertEqual(compare_values(a, c), "different")
+        self.assertEqual(compare_values(c, b), "different")
+
     def test_unknown(self):
         a = Record("a", Kind.REPORT, "unknown")
         self.assertEqual(compare_values(a,a), "unresolved")
