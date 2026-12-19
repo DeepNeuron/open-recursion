@@ -100,6 +100,9 @@ def summarize(rows):
 
 
 def study(plan, ledger, *, completed):
+    """Pass completed=False for a failed execution, even with a full ledger."""
+    if not isinstance(completed, bool):
+        raise ValueError("completed must be True or False")
     groups = cells(plan)
     families = plan["families"]
     roster = [f"{f['id']}/{s}/{k}" for f in families for s in SIBLINGS for k in SLOTS]
@@ -114,32 +117,42 @@ def study(plan, ledger, *, completed):
             raise ValueError("reported slots require text and all other slots require null")
     audit = coverage(roster, [row[:2] for row in ledger])
     report = {"coverage": audit, "primary": None, "issues": []}
-    if any(audit[key] for key in ("missing", "unexpected", "duplicates")):
+    inconsistent = any(audit[key] for key in ("missing", "unexpected", "duplicates"))
+    if inconsistent:
         report["issues"].append("inconsistent ledger")
-        return report
-
-    responses = {name: (status, raw) for name, status, raw in ledger}
     if not completed:
         report["issues"].append("failed execution")
     if audit["status_counts"]["withheld"]:
         report["issues"].append("withheld data")
+    # Keep known failures even if a different slot is missing or repeated.
+    unique_slots = set(roster).difference(audit["duplicates"])
+    responses = {name: (status, raw) for name, status, raw in ledger if name in unique_slots}
     report["unusable"] = {name: status if status != "reported" else "malformed"
                           for name, (status, raw) in responses.items() if parse_answer(raw) is None}
+    if inconsistent:
+        return report
+
+    # The altered summary repeats the primary mean. Check both siblings
+    # before scoring either one, even if the last slot is the only problem.
+    for sibling in SIBLINGS:
+        for f in families:
+            prefix = f"{f['id']}/{sibling}/"
+            usable = (prefix + f["focal"]) not in report["unusable"]
+            unrun = {k for k in SLOTS if responses[prefix + k][0] == "unrun"}
+            if not usable and not unrun.issuperset(ARMS):
+                report["issues"].append(prefix + "unusable focal requires four unrun revisions")
+            if unrun.intersection(FIRST) or (usable and unrun):
+                report["issues"].append(prefix + "unexpected unrun slot")
+    if report["issues"]:
+        return report
+
     differences = {}
     for sibling in SIBLINGS:
         rows = []
         for f in families:
             prefix = f"{f['id']}/{sibling}/"
             focal, truth = f["focal"], f["truth"]
-            status = {k: responses[prefix + k][0] for k in SLOTS}
             raw = {k: responses[prefix + k][1] for k in SLOTS}
-            usable = parse_answer(raw[focal]) is not None
-            unrun = {k for k in SLOTS if status[k] == "unrun"}
-            if not usable and not unrun.issuperset(ARMS):
-                report["issues"].append(prefix + "unusable focal requires four unrun revisions")
-                return report
-            if unrun.intersection(FIRST) or (usable and unrun):
-                report["issues"].append(prefix + "unexpected unrun slot")
             row = score_case(truth=truth, claim=truth if sibling == "clean" else f["claim"],
                              focal=focal, first={k: raw[k] for k in FIRST},
                              revisions={k: raw[k] for k in ARMS})
@@ -153,8 +166,7 @@ def study(plan, ledger, *, completed):
             "by_rule": {k: summarize([r for r in rows if r["rule"] == k]) for k in RULES},
             "by_focal": {k: summarize([r for r in rows if r["focal"] == k]) for k in ("A1", "B1")},
         }
-    if not report["issues"]:
-        report["primary"] = contrast(groups, differences)
+    report["primary"] = contrast(groups, differences)
     return report
 
 
@@ -165,19 +177,38 @@ def unique(pairs):
     return obj
 
 
+class ConsistentValue(argparse.Action):
+    """Do not let a later flag silently replace a commitment or failure."""
+
+    def __call__(self, parser, namespace, values, option_string=None):
+        previous = getattr(namespace, self.dest)
+        if previous is not None and values != previous:
+            raise argparse.ArgumentError(self, "conflicting values")
+        setattr(namespace, self.dest, values)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("plan", type=Path)
     parser.add_argument("ledger", type=Path)
-    parser.add_argument("--plan-sha256", required=True)
-    parser.add_argument("--run-status", choices=["completed", "failed-execution"], required=True)
+    parser.add_argument("--plan-sha256", action=ConsistentValue, required=True)
+    parser.add_argument("--responses-sha256", action=ConsistentValue,
+                        help="optional SHA-256 recorded when the response file was locked")
+    parser.add_argument("--run-status", action=ConsistentValue, required=True,
+                        choices=["completed", "failed-execution"])
     args = parser.parse_args(argv)
     try:
         raw = args.plan.read_bytes()
         if hashlib.sha256(raw).hexdigest() != args.plan_sha256:
             raise ValueError("plan differs from commitment")
-        report = study(json.loads(raw, object_pairs_hook=unique), json.loads(args.ledger.read_bytes()),
-                       completed=args.run_status == "completed")
+        plan = json.loads(raw, object_pairs_hook=unique)
+        responses = args.ledger.read_bytes()
+        if (args.responses_sha256 is not None
+                and hashlib.sha256(responses).hexdigest() != args.responses_sha256):
+            raise ValueError("responses differ from the supplied SHA-256")
+        report = study(plan, json.loads(responses), completed=args.run_status == "completed")
+        if args.responses_sha256 is not None:
+            report["responses_sha256"] = args.responses_sha256
     except (OSError, ValueError) as exc:
         parser.error(str(exc))
     report.update(plan_sha256=args.plan_sha256, run_status=args.run_status)

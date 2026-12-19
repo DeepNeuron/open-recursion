@@ -11,6 +11,20 @@ python -m calibration.correlated_review.study plan.json responses.json \
   --plan-sha256 "$PRECOMMITTED_PLAN_SHA256" --run-status completed > summary.json
 ```
 
+## Checking the locked response file
+
+Two files can cover the same slots and give different results. If you
+recorded the SHA-256 of `responses.json` when locking the responses, add
+`--responses-sha256 "$RESPONSES_SHA256"` using that saved lowercase
+hex digest. The check covers the exact file bytes, including whitespace
+and row order. A mismatch exits 2 before scoring and produces no report.
+
+A matching check adds `responses_sha256` to the JSON. Without this
+option the tool makes no such check. Computing a fresh digest from the
+file being scored cannot establish which version was locked.
+
+## Plan and responses
+
 The plan is a JSON object containing `salt` (32 secret random bytes encoded
 as 64 lowercase hex characters) and `families` (an array of 24 objects).
 An example family looks like this.
@@ -49,11 +63,18 @@ credit. No retry or deletion is implied.
 * Exit 0 means a summary is available. Read `primary.interpretation` for
   the direction of the contrast. Even a fully accounted set of failed
   attempts can yield an inconclusive comparison with no usable pairs.
-* Exit 1 retains the coverage audit and suppresses the primary comparison.
-  This includes missing, extra or repeated slots, withheld data, inconsistent
-  attempts and operator-declared failure. Use `--run-status failed-execution`
-  for interrupted or compromised collection even with complete logs.
-* Exit 2 signals invalid input or a plan hash mismatch.
+* Exit 1 retains the coverage audit and lists issues. The report sets
+  `primary` to null and omits both `clean` and `altered` summaries.
+  Even if some rows are missing, repeated or extra, `issues` retains
+  operator-declared failure and `unusable` lists failures, malformed
+  answers, unrun slots and withheld data for planned IDs recorded exactly
+  once. The coverage audit lists ambiguous and unexpected IDs separately.
+  The tool checks revision scheduling only on a complete roster. Use
+  `--run-status failed-execution` for interrupted or compromised collection
+  even with complete logs.
+* Exit 2 signals invalid input or a plan hash mismatch. Conflicting values
+  for the plan hash or run status stop the command before scoring.
+  Repeating the same value is allowed.
 
 The primary contrast uses only altered siblings. The 10,000 draws resample
 whole families within sorted (rule, direction, focal) cells using direction
