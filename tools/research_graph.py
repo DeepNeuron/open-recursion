@@ -1,6 +1,7 @@
 """Trace dependencies and downstream reviews from a research record."""
 import argparse
 import json
+import re
 from pathlib import Path
 
 import yaml
@@ -37,7 +38,11 @@ def report(record_id, root):
     parents, children = defaultdict(set), defaultdict(set)
     edges = []
     for folder, kind, field in KINDS:
-        for path in sorted((root / folder).iterdir()):
+        try:
+            paths = sorted((root / folder).iterdir())
+        except FileNotFoundError:
+            continue
+        for path in paths:
             if path.suffix not in (".yaml", ".yml"):
                 continue
             data = load_yaml(path)
@@ -56,9 +61,15 @@ def report(record_id, root):
     up = walk(record_id, parents)
     down = walk(record_id, children)
     scope = up | down | {record_id}
+    for key in scope - nodes.keys():
+        # Verifications can also target records this graph never indexes.
+        if re.fullmatch(r"(?:H|PRE|RES|VER)-[0-9]{4}", key):
+            nodes[key] = {"missing": True}
+        else:
+            nodes[key] = {"out_of_scope": True}
     return {
         "focus": record_id, "upstream": sorted(up), "downstream": sorted(down),
-        "nodes": {key: nodes.get(key, {"missing": True}) for key in sorted(scope)},
+        "nodes": {key: nodes[key] for key in sorted(scope)},
         "edges": [e for e in edges if e["from"] in scope and e["to"] in scope],
     }
 
