@@ -117,3 +117,9 @@ preregistration, result and independent review procedures. No report or
 digest can directly update epistemic standing or grant operational
 permissions. This proposal is deliberately not a live Observatory,
 leaderboard, incentive mechanism or autonomous research workflow.
+
+## End-to-end synthetic demonstration
+
+See [the offline demonstrator](DEMO.md) for a fixed synthetic fixture,
+four instrument types, explicit null and periodic controls, and a static
+checkpoint referencing the exported report fingerprints.
