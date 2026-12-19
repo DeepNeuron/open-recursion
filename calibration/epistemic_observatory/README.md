@@ -123,3 +123,10 @@ leaderboard, incentive mechanism or autonomous research workflow.
 See [the offline demonstrator](DEMO.md) for a fixed synthetic fixture,
 four instrument types, explicit null and periodic controls, and a static
 checkpoint referencing the exported report fingerprints.
+
+## Frozen response archival
+
+The [local frozen probe response archive](FROZEN_ARCHIVE.md) preserves
+already collected text, explicitly supplied annotations and content pins.
+It creates a declared artifact reference for the report envelope without
+automatically interpreting or evaluating any response.
