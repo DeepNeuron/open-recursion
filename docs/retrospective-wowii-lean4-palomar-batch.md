@@ -68,6 +68,8 @@ To keep provenance unambiguous, the **upstream benchmark target** and the **stan
 
 ### 3. Conjecture 402 (disproof — `PALOMAR-2026-12-15-000005`)
 
+[Check the 13-vertex counterexample by hand or with Python](wowii-402-witness.md).
+
 - **Upstream target:** `FormalConjectures/WrittenOnTheWallII/GraphConjecture402.lean` at `9c07ad104a66d835e6318480010d5c17f940adec`.
 - **Standalone repository & commit:** `https://github.com/rbethencourt/wowii-402-disproof` @ `f018128da16287e6dbf49d6f5508e84f2a721af2` (`WOWII402.conjecture402_disproof`).
 - **SHA-256 digests:**
