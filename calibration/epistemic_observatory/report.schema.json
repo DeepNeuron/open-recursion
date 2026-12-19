@@ -32,7 +32,8 @@
             "epistemic-circularity",
             "boundary-retention",
             "motif-persistence",
-            "counterfactual-coherence"
+            "counterfactual-coherence",
+            "epistemic-yield"
           ]
         },
         "version": {
@@ -341,6 +342,53 @@
               "This descriptive report does not establish truth, standing or authority.",
               "Matching a declared expectation does not establish truth or causal isolation.",
               "Outcome counts are not independent trials or an aggregate coherence score."
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "instrument": {
+            "properties": {
+              "id": {
+                "const": "epistemic-yield"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "version",
+              "experiment",
+              "comparisons",
+              "frontiers",
+              "baseline_retrieval",
+              "baseline_retrieval_status",
+              "baseline_evidence_disagreement"
+            ],
+            "properties": {
+              "version": {},
+              "experiment": {},
+              "comparisons": {},
+              "frontiers": {},
+              "baseline_retrieval": {},
+              "baseline_retrieval_status": {},
+              "baseline_evidence_disagreement": {}
+            }
+          },
+          "limitations": {
+            "const": [
+              "Declared provenance and artifact identifiers are not verified.",
+              "This descriptive report does not establish truth, standing or authority.",
+              "Provisional human-assessed measures, not knowledge or utility guarantees.",
+              "Reviewer-specific frontier membership is descriptive, not a ranking or recommendation."
             ]
           }
         }

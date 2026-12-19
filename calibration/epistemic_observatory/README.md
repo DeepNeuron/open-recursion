@@ -18,9 +18,12 @@ research plans or governance. B-0001 and OBJ-0001 remain unchanged.
 | boundary-retention | 0.1 | [Temporal retention](../temporal_metrology/README.md) |
 | motif-persistence | 0.1 | [Temporal declared motifs](../temporal_metrology/README.md) |
 | counterfactual-coherence | 0.1 | [Counterfactual comparison](../counterfactual_coherence/README.md) |
+| epistemic-yield | 0.1 (experimental) | [Epistemic Yield per Dollar](EPISTEMIC_YIELD.md) |
 
-All four payload types are returned by the three existing instruments.
-The reference adapter does not invoke them. A human calls the instrument
+The first four payload types are returned by the three original instruments.
+The fifth is an optional experimental, independently human-annotated resource
+metrology report; it does not change the original four.
+The reference adapter does not invoke any of them. A human calls the instrument
 separately, supplies declared provenance and exports the result. It neither
 discovers nor schedules measurements. No composite score is defined.
 Measurements from different instruments or sample populations are not
