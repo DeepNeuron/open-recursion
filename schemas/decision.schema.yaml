@@ -4,7 +4,7 @@ type: object
 additionalProperties: false
 required: [id, title, class, status, context, decision, alternatives_considered, known_limitations, provenance]
 properties:
-  id: {type: string, pattern: "^ADR-[0-9]{4}$"}
+  id: {$ref: "#/$defs/decision_id"}
   title: {$ref: "#/$defs/text"}
   class: {enum: [constitutional, operational, scientific, safety]}
   status: {enum: [proposed, accepted, superseded, rejected]}
@@ -25,7 +25,7 @@ properties:
     items: {type: string}
   open_objections:
     type: array
-    items: {type: string, pattern: "^OBJ-[0-9]{4}$"}
+    items: {$ref: "#/$defs/objection_id"}
   provenance: {$ref: "#/$defs/provenance"}
 allOf:
   - if:

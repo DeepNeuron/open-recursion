@@ -7,8 +7,8 @@ type: object
 additionalProperties: false
 required: [id, prereg, outcome, summary, reproduction, deviations_from_prereg, status, provenance]
 properties:
-  id: {type: string, pattern: "^RES-[0-9]{4}$"}
-  prereg: {type: string, pattern: "^PRE-[0-9]{4}$"}
+  id: {$ref: "#/$defs/result_id"}
+  prereg: {$ref: "#/$defs/prereg_id"}
   outcome: {enum: [supports, refutes, "null", inconclusive, failed-execution]}
   summary: {type: string, pattern: '\S'}
   reproduction:
