@@ -40,10 +40,10 @@ def trace(root, result_id):
             if directory not in root_names:
                 raise FileNotFoundError(path)
             if kind != "verification":
-                # A second spelling can coexist with the exact name. Check
-                # the entire listing even when the exact match comes first.
-                expected = path.name.casefold()
-                names = sorted(p.name for p in path.parent.iterdir() if p.name.casefold() == expected)
+                # Look for case variants and .yml copies of this ID, even
+                # when the exact .yaml name comes first in the listing.
+                spellings = {path.name.casefold(), f"{rid}.yml".casefold()}
+                names = sorted(p.name for p in path.parent.iterdir() if p.name.casefold() in spellings)
                 if path.name not in names:
                     raise FileNotFoundError(path)
                 for name in names:

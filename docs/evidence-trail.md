@@ -60,8 +60,11 @@ The result, preregistration and hypothesis must have the exact filenames
 shown in the report. For example, `results/res-0001.yaml` leaves a
 `Missing results/RES-0001.yaml` gap even on a case-insensitive filesystem.
 If both filenames exist, the report reads only `results/RES-0001.yaml`
-and names the skipped copy under gaps. A matching pin applies only to the
-record read. Check the original archive for conflicting copies if your
+and names the skipped copy under gaps. The same applies to a second
+file with the same ID and a `.yml` extension, such as `RES-0001.yml`.
+The scan checks its name only. A `.yml` file alone cannot supply a
+missing `.yaml` record. A matching pin applies only to the record read.
+Check the original archive for conflicting copies if your
 filesystem can store only one spelling. The command needs permission to
 list the checkout root and the record directories it visits.
 

@@ -308,3 +308,37 @@ def test_trail_names_case_conflicts_only_for_referenced_files(tmp_path, monkeypa
     assert report == {**baseline, "gaps": gaps}
     rendered = evidence_trail.markdown(report)
     assert all(gap in rendered for gap in gaps)
+
+
+def test_linked_yml_copies_are_gaps_and_never_replace_yaml_records(tmp_path):
+    import evidence_trail
+
+    add_result(tmp_path)
+    hypothesis = "hypotheses/H-0001.yaml"
+    write(tmp_path, hypothesis, load_yaml(REPO / hypothesis))
+    result = load_yaml(tmp_path / "results/RES-0001.yaml")
+    review = verification("VER-0001", "reviewer", "human-affiliated")
+    write(tmp_path, "verifications/VER-0001.yaml", dict(review, target_sha256=record_digest(result)))
+    baseline = evidence_trail.trace(tmp_path, "RES-0001")
+    assert not baseline["gaps"] and baseline["verifications"][0]["pin_status"] == "matches"
+
+    write(tmp_path, "results/RES-0001.yml",
+          dict(result, status="retracted", retraction_reason="Wrong units"))
+    # The scan should only inspect names, even if the extra paths cannot be read as files.
+    for rel in ("prereg/pre-0001.YML", "hypotheses/H-0001.yml",
+                "results/RES-0002.yml", "results/RES-0001.yml.bak"):
+        (tmp_path / rel).mkdir()
+
+    report = evidence_trail.trace(tmp_path, "RES-0001")
+    gaps = [
+        "Skipped results/RES-0001.yml (expected RES-0001.yaml)",
+        "Skipped prereg/pre-0001.YML (expected PRE-0001.yaml)",
+        "Skipped hypotheses/H-0001.yml (expected H-0001.yaml)",
+    ]
+    assert report == {**baseline, "gaps": gaps}
+    assert all(gap in evidence_trail.markdown(report) for gap in gaps)
+
+    (tmp_path / "results/RES-0001.yaml").unlink()
+    missing = evidence_trail.trace(tmp_path, "RES-0001")
+    assert not missing["result"]["available"]
+    assert "Missing results/RES-0001.yaml" in missing["gaps"]
