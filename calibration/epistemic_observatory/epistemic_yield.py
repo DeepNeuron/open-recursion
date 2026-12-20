@@ -198,8 +198,13 @@ class Experiment:
         _tuple(self.annotations, Annotation)
         if type(self.provenance) is not tuple:
             raise ValueError("expected immutable provenance")
+        # These pins must fit the report envelope without dropping a source.
+        source_ids = set()
         for pin in self.provenance:
             _artifact(pin)
+            if pin.identifier in source_ids:
+                raise ValueError(f"duplicate provenance artifact identifier: {pin.identifier!r}")
+            source_ids.add(pin.identifier)
         for reviewer in self.reviewers:
             _label(reviewer)
         if not self.reviewers or len(set(self.reviewers)) != len(self.reviewers):
