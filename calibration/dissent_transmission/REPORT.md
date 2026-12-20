@@ -85,6 +85,9 @@ file being scored cannot establish which version was locked.
 * **Exit 2** indicates a file or input format error. Conflicting values
   for the same commitment or run status stop the command before scoring.
   Repeating the same value is allowed.
+  JSON decoding errors name the salts, keys, assignments or replies
+  on stderr. This includes nesting beyond the decoder limit. No report
+  is written for these errors.
   A matching key commitment only identifies the file. The report checks
   row IDs, recommendations and totals for all 24 pairs before the coverage
   audit, including when replies are missing or repeated. An invalid pair

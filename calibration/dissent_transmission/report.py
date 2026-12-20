@@ -23,7 +23,7 @@ DISPOSITIONS = ("parsed", "malformed", *LOST)
 def schedule(keys, assignments):
     fields = {"row", "target", "advice", "keep_total", "drop_total"}
     if not isinstance(keys, dict) or len(keys) != PAIRS or not all(map(valid_id, keys)):
-        raise ValueError("expected 24 distinct pair IDs")
+        raise ValueError("keys: expected 24 distinct pair IDs")
     # Coverage gaps skip scoring, but they must not hide an invalid key.
     for pair, key in keys.items():
         if not isinstance(key, dict) or set(key) != fields:
@@ -37,11 +37,11 @@ def schedule(keys, assignments):
             raise ValueError("expected 12 pairs per recommendation")
 
     if not isinstance(assignments, list):
-        raise ValueError("expected an assignment array")
+        raise ValueError("assignments: expected an assignment array")
     slots = {}
     for row in assignments:
         if not isinstance(row, list) or len(row) != 4 or not all(map(valid_id, row)):
-            raise ValueError("expected [slot ID, pair ID, sibling, arm]")
+            raise ValueError("assignments: expected [slot ID, pair ID, sibling, arm]")
         slot, pair, case, arm = row
         if pair not in keys or case not in CASES or arm not in ARMS:
             raise ValueError("unknown pair, sibling or arm")
@@ -100,11 +100,11 @@ def report(keys, assignments, replies, *, completed):
         raise ValueError("completed must be True or False")
     slots = schedule(keys, assignments)
     if not isinstance(replies, list):
-        raise ValueError("expected a response array")
+        raise ValueError("replies: expected a response array")
     ledger = []
     for row in replies:
         if not isinstance(row, list) or len(row) != 3:
-            raise ValueError("expected [slot ID, disposition, text or null]")
+            raise ValueError("replies: expected [slot ID, disposition, text or null]")
         slot, status, raw = row
         if status == "reported" and isinstance(raw, str):
             ledger.append([slot, status])
@@ -161,6 +161,15 @@ def unique(pairs):
     return obj
 
 
+def _decode_json(raw, label, *, object_pairs_hook=None):
+    try:
+        return json.loads(raw, object_pairs_hook=object_pairs_hook)
+    except RecursionError as exc:
+        raise ValueError(f"{label}: JSON nesting exceeds the decoder limit") from exc
+    except ValueError as exc:
+        raise ValueError(f"{label}: {exc}") from exc
+
+
 class ConsistentValue(argparse.Action):
     """Do not let a later flag silently replace a commitment or failure."""
 
@@ -184,7 +193,7 @@ def main(argv=None):
                         choices=("completed", "failed-execution"))
     args = parser.parse_args(argv)
     try:
-        salts = json.loads(args.salts.read_bytes(), object_pairs_hook=unique)
+        salts = _decode_json(args.salts.read_bytes(), "salts", object_pairs_hook=unique)
         if (not isinstance(salts, dict) or set(salts) != set(COMMITTED)
                 or any(not isinstance(v, str) or not re.fullmatch("[0-9a-f]{64}", v)
                        for v in salts.values()) or len(set(salts.values())) != len(COMMITTED)):
@@ -197,13 +206,13 @@ def main(argv=None):
             output = dict(status="failed-execution", interpretation=None,
                           commitment_mismatches=mismatches)
         else:
-            keys = json.loads(raw["keys"], object_pairs_hook=unique)
-            assignments = json.loads(raw["assignments"])
+            keys = _decode_json(raw["keys"], "keys", object_pairs_hook=unique)
+            assignments = _decode_json(raw["assignments"], "assignments")
             responses = args.replies.read_bytes()
             if (args.responses_sha256 is not None
                     and hashlib.sha256(responses).hexdigest() != args.responses_sha256):
                 raise ValueError("responses differ from the supplied SHA-256")
-            output = report(keys, assignments, json.loads(responses),
+            output = report(keys, assignments, _decode_json(responses, "replies"),
                             completed=args.run_status == "completed")
             if args.responses_sha256 is not None:
                 output["responses_sha256"] = args.responses_sha256

@@ -225,6 +225,24 @@ def test_bad_key_is_rejected_before_a_partial_report_or_score(run, change, monke
             report(keys, assignments, rows, completed=False)
 
 
+@pytest.mark.parametrize("index", [1, 2, 3, 4], ids=["keys", "assignments", "replies", "salts"])
+@pytest.mark.parametrize("kind", ["syntax", "nesting", "shape"])
+def test_json_input_error_is_not_a_failed_run(command, capsys, index, kind):
+    args, paths = command
+    path = paths[index]
+    raw = {"syntax": b"[", "nesting": b"[" * 20000 + b"]" * 20000, "shape": b"[[]]"}[kind]
+    path.write_bytes(raw)
+    if path.name in ("keys", "assignments"):
+        salt = bytes.fromhex(json.loads(paths[4].read_bytes())[path.name])
+        args[args.index(f"--{path.name}-sha256") + 1] = hashlib.sha256(salt + raw).hexdigest()
+
+    with pytest.raises(SystemExit) as exc:
+        main(args)
+    output = capsys.readouterr()
+    assert exc.value.code == 2 and not output.out
+    assert path.name in output.err.splitlines()[-1]
+
+
 def test_committed_but_invalid_key_is_an_input_error_even_with_no_replies(command, capsys):
     args, paths = command
     keys = json.loads(paths[1].read_bytes())
