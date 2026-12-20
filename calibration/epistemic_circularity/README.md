@@ -55,10 +55,12 @@ produced.
 Run `python -m pytest tests/test_epistemic_circularity.py -q`. The tests
 include synthetic known answers and exhaustive comparison of all 512
 three-node directed graphs against transitive closure. The SCC algorithm
-uses iterative graph traversal; reachability is computed separately per
-node and shared source sets per pair of claims. The report can be quadratic
-in the number of claims, and this reference implementation is for modest
-offline graphs, not large or live graphs.
+uses iterative graph traversal. Reachability is computed separately per
+node. The audit indexes claims by reachable source ID so it can skip
+pairs with no common source. The index holds one entry for each claim
+and source it reaches. A source shared by every claim still produces one
+row per pair of claims, so the report can be quadratic in the number of
+claims. This reference implementation is for modest offline graphs.
 
 No network, inference, training, autonomous changes, or actuation are
 included. B-0001 and OBJ-0001 are unchanged. Related reading:

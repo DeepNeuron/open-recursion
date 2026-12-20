@@ -141,3 +141,41 @@ def test_all_three_vertex_digraphs_against_transitive_closure():
                     for i in names if (i, i) in reach}
         result = audit(map(node, names), (dep(*pair) for pair in sorted(arcs)))
         assert {cycle.members for cycle in result.cycles} == expected
+
+
+def test_shared_sources_grouped_once_per_claim_pair():
+    claims = [node(c) for c in "cba"]
+    sources = [node(s, Kind.SOURCE) for s in "zyx"]
+    # Two paths from a to x count once. The report r is not a claim.
+    nodes = claims + sources + [node("r", Kind.REPORT)]
+    edges = [dep("a", "r"), dep("r", "x"), dep("a", "x"), dep("a", "z"),
+             dep("b", "y"), dep("b", "z"), dep("c", "z"), dep("c", "x"),
+             dep("a", "unknown"), dep("b", "unknown"), contra("b", "x")]
+    expected = (SharedAncestry("a", "b", ("z",)),
+                SharedAncestry("a", "c", ("x", "z")),
+                SharedAncestry("b", "c", ("z",)))
+    assert audit(nodes, edges).shared_claim_ancestry == expected
+    assert audit(reversed(nodes), reversed(edges)).shared_claim_ancestry == expected
+
+
+def test_disjoint_claims_bound_source_list_reads(monkeypatch):
+    from calibration.epistemic_circularity.circularity import Ancestry
+
+    claims = [node(f"claim-{i}") for i in range(40)]
+    sources = [node(f"source-{i}", Kind.SOURCE) for i in range(len(claims))]
+    edges = [dep(c.identifier, s.identifier) for c, s in zip(claims, sources)]
+    # Allow a few reads per claim. Reading both lists for every pair
+    # takes n * (n - 1) reads even when no claims share a source.
+    reads = 0
+
+    def count_reads(self, name):
+        nonlocal reads
+        if name == "declared_sources":
+            reads += 1
+        return object.__getattribute__(self, name)
+
+    with monkeypatch.context() as patch:
+        patch.setattr(Ancestry, "__getattribute__", count_reads)
+        result = audit(claims + sources, edges)
+    assert result.shared_claim_ancestry == ()
+    assert reads <= 4 * len(claims)

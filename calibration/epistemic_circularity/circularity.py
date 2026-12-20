@@ -2,9 +2,9 @@
 
 No inference, model execution, truth adjudication, or operational authority.
 """
+from collections import defaultdict
 from dataclasses import dataclass
 from enum import Enum
-from itertools import combinations
 
 
 class Kind(str, Enum):
@@ -188,14 +188,24 @@ def analyze(graph: Graph) -> Audit:
             tuple(sorted(pair for pair in contradictions if set(pair) <= member_set)),
         ))
 
-    claims = [n for n in sorted(kinds) if kinds[n] is Kind.CLAIM]
+    # Ancestry is already in identifier order.
+    claims = [n for n in ancestry if kinds[n] is Kind.CLAIM]
+    by_source = defaultdict(list)
+    for claim in claims:
+        for source in ancestry[claim].declared_sources:
+            by_source[source].append(claim)
+
     shared = []
-    for left, right in combinations(claims, 2):
-        common = tuple(sorted(
-            set(ancestry[left].declared_sources) & set(ancestry[right].declared_sources)
-        ))
-        if common:
-            shared.append(SharedAncestry(left, right, common))
+    for left in claims:
+        # Each source occurs once in sorted order. Group only this claim's
+        # partners so a dense report needs no second table of all pairs.
+        common = defaultdict(list)
+        for source in ancestry[left].declared_sources:
+            for right in by_source[source]:
+                if left < right:
+                    common[right].append(source)
+        for right in sorted(common):
+            shared.append(SharedAncestry(left, right, tuple(common[right])))
 
     return Audit(
         tuple(cycles), tuple(ancestry.values()), tuple(shared),
