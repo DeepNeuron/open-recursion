@@ -253,3 +253,49 @@ def test_baseline_retrieval_also_visible_and_no_implicit_evidence():
     assert result.baseline_retrieval_status == "measured"
     exp = replace(exp, annotations=(replace(exp.annotations[0], evidence=()), exp.annotations[1]))
     assert y.audit(exp).baseline_retrieval_status == "indeterminate"
+
+
+def test_evidence_pins_are_local_to_each_arm():
+    first = arm("first", 4, 1)
+    item = first.evidence[0]
+    changed = InputArtifact(item.artifact.identifier, pin("changed").sha256)
+    second = replace(arm("second", 5, 1), evidence=(replace(item, artifact=changed),))
+    a = annotation(first, "one", 7, 2)
+    b = annotation(second, "one", 6, -1)
+    exp = y.Experiment(BASE, (first, second), ("one",), (b, a))
+    assert [c.measurements[0].retrieval.value for c in y.audit(exp).comparisons] == [2, -1]
+    with pytest.raises(ValueError, match="stale or unknown evidence"):
+        replace(exp, annotations=(a, replace(b, evidence=a.evidence)))
+
+
+def test_review_lookup_work_is_bounded(monkeypatch):
+    # Count lookups instead of asserting machine-dependent elapsed times.
+    items = tuple(y.Evidence(pin(f"item-{i}"), pin("source")) for i in range(32))
+    aug = replace(arm("aug", 4, 1), evidence=items)
+    reviewers = ("one", "two", "three")
+    rows = tuple(annotation(a, r, 5) for r in reviewers for a in (BASE, aug))
+    item_hashes = 0
+    original_hash = InputArtifact.__hash__
+
+    def count_hash(artifact):
+        nonlocal item_hashes
+        if artifact.identifier.startswith("item-"):
+            item_hashes += 1
+        return original_hash(artifact)
+
+    with monkeypatch.context() as patch:
+        patch.setattr(InputArtifact, "__hash__", count_hash)
+        exp = y.Experiment(BASE, (aug,), reviewers, rows)
+    assert item_hashes <= len(items) * (1 + len(reviewers))
+
+    references = []
+    original_reference = y.arm_reference
+
+    def count_reference(a):
+        references.append(a.identifier)
+        return original_reference(a)
+
+    monkeypatch.setattr(y, "arm_reference", count_reference)
+    report = y.audit(exp)
+    assert all(m.retrieval.value == 32 for m in report.comparisons[0].measurements)
+    assert len(references) == len(set(references))
