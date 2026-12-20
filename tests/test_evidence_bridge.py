@@ -1,6 +1,7 @@
 from dataclasses import replace
 import json
 from pathlib import Path
+from unittest.mock import patch
 
 import pytest
 from jsonschema import Draft202012Validator
@@ -8,6 +9,7 @@ from jsonschema import Draft202012Validator
 from calibration.epistemic_circularity import circularity as circ
 from calibration.counterfactual_coherence import coherence as cf
 from calibration.epistemic_observatory import evidence_bridge as b
+from calibration.epistemic_observatory import frozen_archive
 from calibration.epistemic_observatory.frozen_archive import parse_archive, archive_reference, manifest
 
 
@@ -135,7 +137,7 @@ def test_annotation_coverage_is_per_response_and_per_binding():
         )))
 
 
-def test_reusing_a_response_does_not_rescan_unrelated_annotations(monkeypatch):
+def test_reusing_a_response_does_not_rescan_unrelated_annotations():
     plan = make(b.RetentionInput(("x",) * 16, 1))
     inventory = manifest(ARCHIVE)
     unrelated, = pins("r2")
@@ -148,7 +150,36 @@ def test_reusing_a_response_does_not_rescan_unrelated_annotations(monkeypatch):
             return super().__getitem__(key)
 
     inventory["annotations"] = [AnnotationRow(a) for a in inventory["annotations"]]
-    monkeypatch.setattr(b, "manifest", lambda archive: inventory)
-    b.validate_bindings(ARCHIVE, plan)
+    with patch.object(b, "manifest", return_value=inventory):
+        b.validate_bindings(ARCHIVE, plan)
     # Only r1 is cited. The r2 abstention should be indexed at most once.
     assert reads.count(unrelated.annotation_id) <= 1
+
+
+def test_binding_check_serializes_the_archive_once():
+    plan = make(b.RetentionInput(("x",), 1))
+    with patch.object(frozen_archive, "archive_bytes", wraps=frozen_archive.archive_bytes) as encode:
+        b.validate_bindings(ARCHIVE, plan)
+        encode.assert_called_once_with(ARCHIVE)
+
+
+def test_stale_archive_stops_before_the_response_inventory():
+    plan = make(b.RetentionInput(("x",), 1))
+    # Either part of the archive reference can be stale.
+    with patch.object(frozen_archive, "response_sha256") as response_pin:
+        for stale in (replace(plan.archive, identifier="other"), replace(plan.archive, sha256="0" * 64)):
+            with pytest.raises(ValueError, match="archive pin"):
+                b.validate_bindings(ARCHIVE, replace(plan, archive=stale))
+        response_pin.assert_not_called()
+
+
+def test_report_bytes_are_hashed_once_for_all_reviews():
+    plan = make(b.RetentionInput(("x",), 1))
+    result = b.measure(ARCHIVE, plan, (review(plan),))
+    accept = b.Review("r1", result.report_sha256, b.Disposition.ACCEPT, "accept")
+    dissent = b.Review("r2", result.report_sha256, b.Disposition.DISPUTE, "dispute")
+    with patch.object(b, "sha256", wraps=b.sha256) as digest:
+        assert b.attach_report_reviews(result, (accept, dissent)) == (result, (accept, dissent))
+        digest.assert_called_once_with(result.report_bytes)
+    with pytest.raises(ValueError, match="stale"):
+        b.attach_report_reviews(result, (accept, replace(dissent, target_sha256="0" * 64)))

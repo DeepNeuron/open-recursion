@@ -196,9 +196,11 @@ def archive_reference(archive: Archive) -> InputArtifact:
     return InputArtifact(archive.identifier, digest)
 
 
-def manifest(archive: Archive) -> dict:
-    """Inventory of IDs and pins only, not a summary of the response labels."""
+def manifest(archive: Archive, *, expected: InputArtifact | None = None) -> dict:
+    """Inventory of IDs and pins only. Check any expected archive pin first."""
     ref = archive_reference(archive)
+    if expected is not None and ref != expected:
+        raise ValueError("archive pin mismatch")
     return {
         "archive_version": VERSION,
         "identifier": ref.identifier,

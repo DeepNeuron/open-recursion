@@ -9,7 +9,9 @@ import re
 from calibration.epistemic_circularity import circularity as circ
 from calibration.temporal_metrology import temporal
 from calibration.counterfactual_coherence import coherence as cf
-from calibration.epistemic_observatory.frozen_archive import Archive, archive_reference, manifest
+from calibration.epistemic_observatory.frozen_archive import (
+    Archive, archive_reference as archive_reference, manifest,
+)
 from calibration.epistemic_observatory.report import (
     EvidenceClass, InputArtifact, Provenance, canonical_bytes,
 )
@@ -181,9 +183,7 @@ def interpretation_reference(plan):
 def validate_bindings(archive, plan):
     if type(archive) is not Archive or type(plan) is not Interpretation:
         raise ValueError("expected Archive and Interpretation")
-    if archive_reference(archive) != plan.archive:
-        raise ValueError("archive pin mismatch")
-    inventory = manifest(archive)
+    inventory = manifest(archive, expected=plan.archive)
     responses = {r["identifier"]: r for r in inventory["responses"]}
     annotations = defaultdict(dict)
     for a in inventory["annotations"]:
@@ -271,11 +271,12 @@ def measure(archive, plan, reviews):
 
 def attach_report_reviews(measurement, reviews):
     """Retain declared post-measurement reviews; never ratify or assign standing."""
-    if type(measurement) is not Measurement or measurement.report_sha256 is None:
+    if type(measurement) is not Measurement or measurement.report_bytes is None:
         raise ValueError("no report to review")
     if type(reviews) is not tuple or any(type(r) is not Review for r in reviews):
         raise ValueError("expected immutable review declarations")
-    if any(r.target_sha256 != measurement.report_sha256 for r in reviews):
+    target = measurement.report_sha256
+    if any(r.target_sha256 != target for r in reviews):
         raise ValueError("stale report review")
     if len({r.reviewer for r in reviews}) != len(reviews):
         raise ValueError("duplicate report review identity")
