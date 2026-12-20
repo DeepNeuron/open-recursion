@@ -60,13 +60,18 @@ From the repository root (Python 3.10+):
 python -m calibration.epistemic_observatory.frozen_archive calibration/epistemic_observatory/archive_fixtures/synthetic.json
 ```
 
-The CLI validates only the explicitly nominated local file and prints an
-ID/hash inventory: response IDs, categories, UTF-8 text and full-record
+Supply a regular local file or a link to one. The CLI checks the file
+type before opening it so a named pipe cannot leave it waiting for a
+writer. This assumes the path stays unchanged during the read.
+
+The CLI validates only that file and prints an ID/hash inventory
+with response IDs, categories, UTF-8 text and full-record
 digests, annotation IDs, response pins and annotation digests, plus a
 canonical archive digest. It never prints response text, notes, labels,
 source labels or declared annotator names. Malformed/unreadable local
-archives fail with a generic error. The CLI does not write changes, access
-the network or choose probes.
+archives, including JSON beyond the decoder's nesting limit, produce a
+generic error on stderr and exit 2 with no inventory. The CLI does not
+write changes, access the network or choose probes.
 
 A local reviewer can create an archive programmatically by explicitly
 supplying the text and annotation (all example values are invented):

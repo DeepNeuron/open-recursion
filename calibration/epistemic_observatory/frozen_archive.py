@@ -243,7 +243,7 @@ def parse_archive(raw: bytes) -> Archive:
     try:
         root = json.loads(raw.decode("utf-8"), object_pairs_hook=_unique_object,
                           parse_constant=_reject_constant)
-    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+    except (UnicodeDecodeError, json.JSONDecodeError, RecursionError) as exc:
         raise ValueError("invalid UTF-8 JSON archive") from exc
     _closed(root, ("archive_version", "identifier", "responses", "annotations"))
     if root["archive_version"] != VERSION:
@@ -271,9 +271,12 @@ def main():
         "Validate an explicitly supplied local archive and print its ID/hash inventory. "
         "No response text, notes, or annotation labels are printed."
     ))
-    parser.add_argument("archive", type=Path, help="local UTF-8 archive JSON")
+    parser.add_argument("archive", type=Path, help="regular file containing local UTF-8 archive JSON")
     args = parser.parse_args()
     try:
+        # Opening a named pipe can wait indefinitely for a writer.
+        if not args.archive.is_file():
+            raise ValueError("expected a regular file")
         result = manifest(parse_archive(args.archive.read_bytes()))
     except (OSError, ValueError):
         # Do not echo exception content: malformed inputs may contain private text.

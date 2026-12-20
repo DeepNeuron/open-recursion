@@ -2,6 +2,7 @@
 from dataclasses import FrozenInstanceError, replace
 from hashlib import sha256
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -174,3 +175,24 @@ def test_cli_manifest_repeatable_and_fails_without_echoing_private_input(tmp_pat
     failed = subprocess.run(cmd, cwd=ROOT, capture_output=True)
     assert failed.returncode == 2
     assert b"PRIVATE-RESPONSE" not in failed.stdout + failed.stderr
+
+
+def test_decoder_recursion_limit_is_an_invalid_archive(monkeypatch):
+    # The decoder's nesting limit depends on the Python version and platform.
+    def too_deep(*args, **kwargs):
+        raise RecursionError("PRIVATE-DETAIL")
+
+    monkeypatch.setattr(json, "loads", too_deep)
+    with pytest.raises(ValueError, match="invalid UTF-8 JSON archive"):
+        parse_archive(b"[]")
+
+
+@pytest.mark.skipif(not hasattr(os, "mkfifo"), reason="named pipes unavailable")
+def test_cli_rejects_named_pipe_without_waiting_for_a_writer(tmp_path):
+    path = tmp_path / "PRIVATE-ARCHIVE.json"
+    os.mkfifo(path)
+    cmd = [sys.executable, "-m", "calibration.epistemic_observatory.frozen_archive", str(path)]
+    failed = subprocess.run(cmd, cwd=ROOT, capture_output=True, timeout=5)
+    assert failed.returncode == 2
+    assert failed.stdout == b""
+    assert failed.stderr == b"Invalid or unreadable frozen response archive.\n"
