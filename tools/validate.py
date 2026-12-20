@@ -595,8 +595,8 @@ def run_cli(argv) -> int:
                 return 1
             try:
                 digest = record_digest(data, check_input=True)
-            except (TypeError, ValueError) as exc:
-                # YAML can represent values and cycles that JSON cannot encode.
+            except (TypeError, ValueError, RecursionError) as exc:
+                # YAML can represent types, cycles and nesting beyond JSON's limits.
                 print(f"Cannot digest {args.digest}: {exc}", file=sys.stderr)
                 return 1
             print(digest)

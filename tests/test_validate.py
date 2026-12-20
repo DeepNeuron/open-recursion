@@ -349,6 +349,22 @@ def test_unsupported_digest_input_prints_no_pin(tmp_path, capsys, text):
     assert "Traceback" not in output.err
 
 
+def test_digest_reports_json_recursion_limit(tmp_path, monkeypatch, capsys):
+    # Shallow YAML aliases can build a deeply nested value. JSON limits
+    # vary between Python versions, so simulate the encoder reaching its limit.
+    path = tmp_path / "record.yaml"
+    path.write_text("base: &base [x]\nitems: [*base]\n", encoding="utf-8")
+
+    def too_deep(*args, **kwargs):
+        raise RecursionError("maximum recursion depth exceeded")
+
+    monkeypatch.setattr("validate.json.dumps", too_deep)
+    assert main(["--digest", str(path)]) == 1
+    output = capsys.readouterr()
+    assert not output.out
+    assert f"Cannot digest {path}:" in output.err and "recursion" in output.err
+
+
 def test_negative_result_needs_the_same_fields(repo):
     add_result(repo, outcome="refutes")
     assert validate(repo) == []
