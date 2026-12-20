@@ -286,6 +286,34 @@ def test_invalid_tagged_scalars_do_not_hide_other_findings(repo):
     }
 
 
+@pytest.mark.parametrize("field", [
+    "summary: &item !!str {=: *item}",
+    "summary: &item !!int {=: {=: *item}}",
+    "&item !!str {=: *item}: value",
+])
+def test_cyclic_tagged_scalar_does_not_abort_scan_or_produce_digest(repo, capsys, field):
+    path = repo / "results/RES-0001.yaml"
+    path.write_text(f"id: RES-0001\n{field}\n", encoding="utf-8")
+    edit(repo, "constraints/CD-0001.yaml", lambda d: d.update(participant="nobody"))
+
+    findings = validate(repo)
+    assert {(f.code, f.path) for f in findings} == {
+        ("SCHEMA", "results/RES-0001.yaml"), ("REF", "constraints/CD-0001.yaml"),
+    }
+    assert any("cyclic YAML scalar" in f.message for f in findings)
+    assert main(["--digest", str(path)]) == 1
+    output = capsys.readouterr()
+    assert not output.out
+    assert "cyclic YAML scalar" in output.err and "line 2" in output.err
+
+
+def test_tagged_scalar_can_reuse_an_acyclic_alias(tmp_path):
+    path = tmp_path / "aliases.yaml"
+    path.write_text("first: &item !!str {=: {=: 42}}\n"
+                    "second: !!int {=: *item}\nthird: !!str {=: *item}\n", encoding="utf-8")
+    assert load_yaml(path) == {"first": "42", "second": 42, "third": "42"}
+
+
 def test_valid_tagged_scalars_keep_safe_loader_types(tmp_path):
     path = tmp_path / "types.yaml"
     text = "[!!bool yes, !!int 0xA, !!float 1.25, 1:02.5, !!timestamp 2024-02-29]"

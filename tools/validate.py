@@ -112,6 +112,24 @@ class _Loader(yaml.SafeLoader):
             first[name] = key.start_mark
         return node
 
+    def construct_scalar(self, node):
+        # SafeLoader follows the = field in a tagged mapping such as
+        # !!str {=: outcome}. Walk that chain without recursing on aliases.
+        seen = set()
+        while isinstance(node, yaml.MappingNode):
+            if node in seen:
+                raise yaml.constructor.ConstructorError(
+                    None, None, "cyclic YAML scalar", node.start_mark
+                )
+            seen.add(node)
+            for key, value in node.value:
+                if key.tag == "tag:yaml.org,2002:value":
+                    node = value
+                    break
+            else:
+                break  # Let SafeLoader report a mapping without a value key.
+        return super().construct_scalar(node)
+
     def flatten_mapping(self, node, ancestors=()):
         # PyYAML versions disagree on precedence, including when one
         # source inherits from another. Resolve << before constructing values.
