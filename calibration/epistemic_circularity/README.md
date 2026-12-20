@@ -54,9 +54,16 @@ produced.
 
 Run `python -m pytest tests/test_epistemic_circularity.py -q`. The tests
 include synthetic known answers and exhaustive comparison of all 512
-three-node directed graphs against transitive closure. The SCC algorithm
-uses iterative graph traversal. Reachability is computed separately per
-node. The audit indexes claims by reachable source ID so it can skip
+three-node directed graphs against transitive closure.
+
+The audit visits strongly connected components in dependency order
+using an iterative traversal. All members of a cycle reach the same
+sources and missing dependencies, so the audit collects them once per
+component. If two paths lead to the same missing link, it appears once.
+Links from two different nodes to the same missing target stay distinct.
+The report still lists nodes and cycles in identifier order.
+
+The audit indexes claims by reachable source ID so it can skip
 pairs with no common source. The index holds one entry for each claim
 and source it reaches. A source shared by every claim still produces one
 row per pair of claims, so the report can be quadratic in the number of

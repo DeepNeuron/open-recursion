@@ -179,3 +179,44 @@ def test_disjoint_claims_bound_source_list_reads(monkeypatch):
         result = audit(claims + sources, edges)
     assert result.shared_claim_ancestry == ()
     assert reads <= 4 * len(claims)
+
+
+def test_evidence_flows_between_cycles_in_dependency_order():
+    # The cycle (a, z) depends twice on (b, y). Only (a, z) also reaches s.
+    # The two missing links point to the same unknown ID from different nodes.
+    nodes = [node(n, Kind.REPORT) for n in "zaby"] + [node(s, Kind.SOURCE) for s in "st"]
+    missing = (dep("b", "?"), dep("y", "?"))
+    edges = [dep("z", "a"), dep("a", "z"), dep("y", "b"), dep("b", "y"),
+             dep("z", "y"), dep("a", "b"), dep("b", "t"), dep("a", "s"),
+             contra("a", "z"), contra("b", "z"), *missing]
+    result = audit(nodes, edges)
+    assert result == audit(reversed(nodes), reversed(edges))
+    assert [c.members for c in result.cycles] == [("a", "z"), ("b", "y")]
+    assert [c.declared_sources for c in result.cycles] == [("s", "t"), ("t",)]
+    assert [c.declared_internal_contradictions for c in result.cycles] == [(("a", "z"),), ()]
+    assert all(c.unresolved_dependencies == missing for c in result.cycles)
+    assert [a.identifier for a in result.ancestry] == list("abstyz")
+    assert [a.declared_sources for a in result.ancestry] == [
+        ("s", "t"), ("t",), ("s",), ("t",), ("t",), ("s", "t"),
+    ]
+
+
+def test_cycle_collects_missing_dependencies_once(monkeypatch):
+    from calibration.epistemic_circularity import circularity
+
+    names = [f"r{i}" for i in range(40)]
+    edges = [dep(a, b) for a, b in zip(names, names[1:] + names[:1])]
+    missing = dep(names[-1], "unknown")
+    calls = 0
+    key = circularity._edge_key
+
+    def count(edge):
+        nonlocal calls
+        calls += 1
+        return key(edge)
+
+    monkeypatch.setattr(circularity, "_edge_key", count)
+    result = audit([node(n, Kind.REPORT) for n in names], edges + [missing])
+    assert all(a.unresolved_dependencies == (missing,) for a in result.ancestry)
+    # One component and the global unresolved edge list, independent of cycle size.
+    assert calls <= 2

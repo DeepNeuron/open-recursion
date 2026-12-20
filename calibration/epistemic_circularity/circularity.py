@@ -102,18 +102,8 @@ def _edge_key(edge):
     return edge.origin, edge.target, edge.relation.value
 
 
-def _reachable(start, adjacency):
-    seen, pending = set(), [start]
-    while pending:
-        node = pending.pop()
-        if node not in seen:
-            seen.add(node)
-            pending.extend(adjacency[node] - seen)
-    return seen
-
-
 def _components(adjacency):
-    """Iterative Kosaraju SCCs; no recursion depth dependency."""
+    """Return strongly connected components in dependency-first order."""
     reverse = {node: set() for node in adjacency}
     for node, targets in adjacency.items():
         for target in targets:
@@ -145,7 +135,8 @@ def _components(adjacency):
                 pending.append(child)
         assigned.update(component)
         components.append(tuple(sorted(component)))
-    return tuple(sorted(components))
+    # Kosaraju's second pass visits each component before those it points to.
+    return reversed(components)
 
 
 def analyze(graph: Graph) -> Audit:
@@ -167,29 +158,43 @@ def analyze(graph: Graph) -> Audit:
             contradictions.add(tuple(sorted((edge.origin, edge.target))))
 
     ancestry = {}
-    for node in sorted(kinds):
-        reached = _reachable(node, adjacency)
-        sources = tuple(sorted(n for n in reached if kinds[n] is Kind.SOURCE))
-        missing = tuple(sorted(
-            {edge for n in reached for edge in missing_by_origin[n]}, key=_edge_key
-        ))
-        ancestry[node] = Ancestry(node, sources, missing)
-
+    missing_origins = {}
     cycles = []
     for members in _components(adjacency):
+        # All members reach the same evidence. Dependencies outside the
+        # component already have ancestry. Carry the origin IDs of missing
+        # links so each edge list is expanded only once per component.
+        member_set = set(members)
+        sources = set()
+        origins = set()
+        for node in members:
+            if kinds[node] is Kind.SOURCE:
+                sources.add(node)
+            if missing_by_origin[node]:
+                origins.add(node)
+            for target in adjacency[node]:
+                if target not in member_set:
+                    sources.update(ancestry[target].declared_sources)
+                    origins.update(missing_origins[target])
+
+        source_ids = tuple(sorted(sources))
+        origin_ids = tuple(origins)
+        missing_edges = tuple(sorted(
+            (edge for n in origins for edge in missing_by_origin[n]), key=_edge_key
+        ))
+        for node in members:
+            missing_origins[node] = origin_ids
+            ancestry[node] = Ancestry(node, source_ids, missing_edges)
+
         if len(members) == 1 and members[0] not in adjacency[members[0]]:
             continue
-        representative = ancestry[members[0]]
-        member_set = set(members)
         cycles.append(Cycle(
-            members,
-            representative.declared_sources,
-            representative.unresolved_dependencies,
+            members, source_ids, missing_edges,
             tuple(sorted(pair for pair in contradictions if set(pair) <= member_set)),
         ))
 
-    # Ancestry is already in identifier order.
-    claims = [n for n in ancestry if kinds[n] is Kind.CLAIM]
+    ordered = sorted(ancestry)
+    claims = [n for n in ordered if kinds[n] is Kind.CLAIM]
     by_source = defaultdict(list)
     for claim in claims:
         for source in ancestry[claim].declared_sources:
@@ -208,6 +213,7 @@ def analyze(graph: Graph) -> Audit:
             shared.append(SharedAncestry(left, right, tuple(common[right])))
 
     return Audit(
-        tuple(cycles), tuple(ancestry.values()), tuple(shared),
+        tuple(sorted(cycles, key=lambda c: c.members)),
+        tuple(ancestry[n] for n in ordered), tuple(shared),
         tuple(sorted(unresolved, key=_edge_key)), tuple(sorted(contradictions)),
     )
