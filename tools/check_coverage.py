@@ -5,6 +5,7 @@ import hashlib
 import json
 from pathlib import Path
 import re
+from stat import S_ISREG
 
 
 STATUSES = ("reported", "failed", "unrun", "withheld")
@@ -99,8 +100,18 @@ def _decode_json(raw, label):
         raise ValueError(f"{label}: {exc}") from exc
 
 
+def _read_file(path, label):
+    try:
+        # Opening a named pipe can wait indefinitely for a writer.
+        if not S_ISREG(path.stat().st_mode):
+            raise ValueError(f"{label}: expected a regular file at {str(path)!r}")
+        return path.read_bytes()
+    except OSError as exc:
+        raise ValueError(f"{label}: {exc}") from exc
+
+
 def _read_ledger(path, expected, side):
-    raw = path.read_bytes()
+    raw = _read_file(path, f"{side} ledger")
     if expected is not None and hashlib.sha256(raw).hexdigest() != expected:
         raise ValueError(f"{side} ledger differs from the supplied SHA-256")
     return _decode_json(raw, f"{side} ledger")
@@ -134,7 +145,7 @@ def main():
     if second_sha is not None and second_path is None:
         parser.error("--second-ledger-sha256 requires --compare-with")
     try:
-        raw = args.roster.read_bytes()
+        raw = _read_file(args.roster, "roster")
         if hashlib.sha256(raw).hexdigest() != roster_sha:
             raise ValueError("roster differs from the supplied SHA-256 commitment")
         roster = _decode_json(raw, "roster")
@@ -146,7 +157,7 @@ def main():
         else:
             report = coverage(roster, ledger)
             audits = (report,)
-    except (ValueError, OSError) as exc:
+    except ValueError as exc:
         parser.exit(2, f"{parser.prog}: {exc}\n")
     for audit, digest in zip(audits, (first_sha, second_sha)):
         if digest is not None:

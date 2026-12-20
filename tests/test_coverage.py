@@ -1,5 +1,6 @@
 import hashlib
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -152,6 +153,31 @@ def test_unreadable_json_identifies_the_input_and_never_signals_gaps(tmp_path, i
     )
     assert run.returncode == 2 and not run.stdout
     assert label in run.stderr and "Traceback" not in run.stderr
+
+
+@pytest.mark.parametrize("index,label", [(0, "roster"), (1, "first ledger"), (2, "second ledger")])
+@pytest.mark.parametrize("kind", [
+    "missing",
+    pytest.param("pipe", marks=pytest.mark.skipif(not hasattr(os, "mkfifo"), reason="no named pipes")),
+])
+def test_unreadable_file_names_its_role_without_waiting(tmp_path, index, label, kind):
+    paths = [tmp_path / name for name in ("a.json", "b.json", "c.json")]
+    data = [b'["a"]', b'[]', b'[]']
+    for i, path in enumerate(paths):
+        if i != index:
+            path.write_bytes(data[i])
+    if kind == "pipe":
+        os.mkfifo(paths[index])  # No writer.
+
+    run = subprocess.run(
+        [sys.executable, str(TOOLS / "check_coverage.py"), *paths[:2],
+         "--roster-sha256", hashlib.sha256(data[0]).hexdigest(), "--compare-with", paths[2]],
+        capture_output=True, text=True, timeout=5,
+    )
+    assert run.returncode == 2 and not run.stdout
+    assert label in run.stderr and paths[index].name in run.stderr
+    if kind == "pipe":
+        assert "regular file" in run.stderr
 
 
 def test_invalid_shared_roster_is_not_attributed_to_either_ledger(compare_ledgers):
