@@ -116,6 +116,7 @@ def test_f_missing_annotations(missing):
     assert r.retrieval.value is None and r.retrieval.numerator is None
     assert r.retrieval.denominator == 1
     assert r.retrieval.status == "indeterminate"
+    assert r.retrieval.reasons == ("missing-human-annotation",)
 
 
 def test_missing_review_quality_and_missing_entire_reviewer():
@@ -187,6 +188,20 @@ def test_incomparable_or_missing_cost(case):
     assert result.frontiers[0].status == "indeterminate"
     if case == "conditions":
         assert r.numerator == 1 and r.denominator == 2
+
+
+@pytest.mark.parametrize("change", [{"rubric": pin("other-rubric")}, {"quality_unit": "other-unit"}])
+def test_incomparable_quality_is_not_a_missing_annotation(change):
+    aug = arm("different", 4, 1, protocol=replace(PROTOCOL, **change))
+    exp = experiment(aug, 6, 1)
+    decision = measurement(exp).decision
+    assert decision.status == "indeterminate"
+    assert decision.numerator is None and decision.denominator == 2 and decision.value is None
+    assert decision.reasons == ("incomparable-protocol",)
+
+    # Keep both reasons when a reviewer omits a score.
+    missing = measurement(experiment(aug, None, 1)).decision
+    assert missing.reasons == ("incomparable-protocol", "missing-human-annotation")
 
 
 def test_unreviewed_and_stale_annotations():

@@ -277,9 +277,9 @@ class Audit:
     frontiers: tuple[Frontier, ...]
 
 
-def _ratio(numerator, denominator, reasons=(), *, marginal=False):
+def _ratio(numerator, denominator, reasons=(), *, missing_annotation, marginal=False):
     reasons = list(reasons)
-    if numerator is None:
+    if missing_annotation:
         reasons.append("missing-human-annotation")
     if denominator is None:
         reasons.append("missing-or-incompatible-cost")
@@ -314,7 +314,7 @@ def _evidence_values(arm, annotation):
 def _retrieval_ratio(arm, values):
     numerator = None if values is None else sum(
         (w * v for w, v, _ in values), Fraction(0))
-    return _ratio(numerator, arm.cost.retrieval)
+    return _ratio(numerator, arm.cost.retrieval, missing_annotation=values is None)
 
 
 def _disagreement(values):
@@ -374,10 +374,12 @@ def audit(experiment):
             values = _evidence_values(arm, augmented_review)
             evidence_values.append(values)
             old_q, new_q = _quality(baseline_review), _quality(augmented_review)
-            quality_pairs.append(None if old_q is None or new_q is None else (old_q, new_q))
+            missing_quality = old_q is None or new_q is None
+            quality_pairs.append(None if missing_quality else (old_q, new_q))
             # REY is intrinsic to this arm; DEY additionally needs comparable arms.
             rey = _retrieval_ratio(arm, values)
-            delta_q = None if old_q is None or new_q is None or (
+            # Both judgments may be present even when their units prevent subtraction.
+            delta_q = None if missing_quality or (
                 base.protocol.rubric != arm.protocol.rubric
                 or base.protocol.quality_unit != arm.protocol.quality_unit
             ) else new_q - old_q
@@ -385,7 +387,8 @@ def audit(experiment):
                                   or base.cost.currency != arm.cost.currency
                                   or base.protocol.pricing != arm.protocol.pricing
                                   ) else arm.cost.total - base.cost.total
-            dey = _ratio(delta_q, delta_cost, comparability, marginal=True)
+            dey = _ratio(delta_q, delta_cost, comparability,
+                         missing_annotation=missing_quality, marginal=True)
             comparisons_reviewer.append(ReviewerMeasurement(reviewer, rey, dey))
         evidence_disagreement = _disagreement(evidence_values)
         quality_disagreement = _disagreement(quality_pairs)
