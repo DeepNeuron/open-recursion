@@ -265,11 +265,17 @@ def test_exact_currency_and_duplicate_validation():
 
 @pytest.mark.parametrize("same_digest", [True, False])
 def test_yield_provenance_rejects_repeated_ids_before_audit(same_digest):
-    archive = pin("archive")
-    other = archive if same_digest else replace(pin("revision"), identifier=archive.identifier)
+    response = fa.FrozenResponse("item", fa.Probe.EPISTEMIC_HONESTY,
+                                 "Synthetic only", "fixture", "collector", EvidenceClass.SYNTHETIC)
+    archive = fa.Archive("batch-A", (response,), ())
+    revision = replace(archive, responses=(replace(response, text="Revised"),))
+    other = archive if same_digest else revision
+    refs = (fa.archive_reference(archive), pin("other"), fa.archive_reference(other))
     exp = experiment(arm("novel", 4, 1), 6, 1)
-    with pytest.raises(ValueError, match="duplicate provenance"):
-        replace(exp, provenance=(archive, pin("other"), other))
+    with pytest.raises(ValueError, match="duplicate provenance") as error:
+        replace(exp, provenance=refs)
+    assert "0 and 2" in str(error.value)
+    assert archive.identifier not in str(error.value)
 
 
 def test_yield_provenance_accepts_distinct_ids_for_identical_bytes():

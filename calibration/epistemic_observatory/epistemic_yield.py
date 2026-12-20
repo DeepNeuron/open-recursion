@@ -199,12 +199,12 @@ class Experiment:
         if type(self.provenance) is not tuple:
             raise ValueError("expected immutable provenance")
         # These pins must fit the report envelope without dropping a source.
-        source_ids = set()
-        for pin in self.provenance:
+        first_index = {}
+        for index, pin in enumerate(self.provenance):
             _artifact(pin)
-            if pin.identifier in source_ids:
-                raise ValueError(f"duplicate provenance artifact identifier: {pin.identifier!r}")
-            source_ids.add(pin.identifier)
+            first = first_index.setdefault(pin.identifier, index)
+            if first != index:
+                raise ValueError(f"duplicate provenance ID at indices {first} and {index}")
         for reviewer in self.reviewers:
             _label(reviewer)
         if not self.reviewers or len(set(self.reviewers)) != len(self.reviewers):
