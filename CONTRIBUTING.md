@@ -43,8 +43,13 @@ both in place. To inspect the same history in a POSIX shell, use
 `GIT_GRAFT_FILE='' git --no-replace-objects diff refs/remotes/origin/main...HEAD`.
 
 For an append-only check, point `--root` at the top of the Git checkout
-whose records you want to validate. The validator ignores inherited
-`GIT_DIR`, `GIT_WORK_TREE` and `GIT_COMMON_DIR` when selecting that checkout.
+whose records you want to validate. The validator uses that checkout's
+object store and shallow history. It ignores inherited `GIT_DIR`,
+`GIT_WORK_TREE`, `GIT_COMMON_DIR`, `GIT_OBJECT_DIRECTORY`,
+`GIT_ALTERNATE_OBJECT_DIRECTORIES` and `GIT_SHALLOW_FILE`. If the base
+exists only in the caller's object store, fetch it into the checkout first.
+Alternates configured in the checkout itself still work.
+
 For an extracted archive, omit `--base` to check the records alone. An
 enclosing repository cannot establish the archive's history.
 

@@ -175,7 +175,10 @@ def git_output(*args, root=None, resolving=None):
     if root is not None:
         # A hook or wrapper may have exported its own repository. Changing
         # cwd alone does not make Git use the checkout whose records we read.
-        for key in ("GIT_DIR", "GIT_WORK_TREE", "GIT_COMMON_DIR"):
+        for key in (
+            "GIT_DIR", "GIT_WORK_TREE", "GIT_COMMON_DIR", "GIT_OBJECT_DIRECTORY",
+            "GIT_ALTERNATE_OBJECT_DIRECTORIES", "GIT_SHALLOW_FILE",
+        ):
             env.pop(key, None)
     # A local replacement can change a commit's tree or parents even when
     # the caller supplies the full commit ID.

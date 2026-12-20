@@ -151,6 +151,26 @@ def shallow_proposal(repo, tmp_path):
     return shallow
 
 
+def test_append_ignores_an_inherited_shallow_boundary(shallow_proposal, repo, monkeypatch):
+    # The caller has a depth-two copy of the same history. The target is complete.
+    monkeypatch.setenv("GIT_SHALLOW_FILE", str(shallow_proposal / ".git/shallow"))
+    findings = validate(repo, base="main")
+    assert [(f.code, f.path) for f in findings] == [("APPEND", "questions/GQ-9998.yaml")]
+
+
+def test_append_cannot_borrow_a_base_from_the_caller(repo, tmp_path, monkeypatch):
+    git(repo, "init", "-q", "-b", "main")
+    git(repo, "commit", "--allow-empty", "-qm", "Common ancestor")
+    caller = tmp_path / "caller"
+    git(tmp_path, "clone", "-q", str(repo), str(caller))
+    git(caller, "commit", "--allow-empty", "-qm", "Only in the caller")
+    base = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=caller, text=True).strip()
+
+    monkeypatch.setenv("GIT_ALTERNATE_OBJECT_DIRECTORIES", str(caller / ".git/objects"))
+    findings = validate(repo, base=base)
+    assert [(f.code, f.path) for f in findings] == [("APPEND", "(git)")]
+
+
 def test_shallow_history_cannot_hide_a_deletion(shallow_proposal, repo):
     findings = validate(shallow_proposal, base="main")
     assert any(f.code == "APPEND" and "shallow" in f.message for f in findings)

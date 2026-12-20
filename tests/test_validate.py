@@ -918,6 +918,8 @@ def test_append_uses_history_from_the_validated_checkout(repo, tmp_path, monkeyp
     monkeypatch.setenv("GIT_DIR", str(tmp_path / ".git"))
     monkeypatch.setenv("GIT_WORK_TREE", str(tmp_path))
     monkeypatch.setenv("GIT_COMMON_DIR", str(tmp_path / ".git"))
+    monkeypatch.setenv("GIT_OBJECT_DIRECTORY", str(tmp_path / ".git/objects"))
+    assert validate(repo, base="change") == []
     findings = validate(repo, base="main")
     assert [(f.code, f.path) for f in findings] == [("APPEND", "results/RES-0001.yaml")]
 
