@@ -43,11 +43,24 @@ def artifact_exposure(root):
         if schemas.first_error("result", result) is not None:
             excluded[path.name] = "fails result schema"
             continue
+        # A snapshot's schema can accept records that this inventory
+        # cannot interpret. Check the fields we use before counting.
+        if not isinstance(result, dict) or not isinstance(result.get("id"), str):
+            raise ValueError(f"{path}: expected a string result id")
         if result["id"] != path.stem:
             excluded[path.name] = "ID differs from filename"
             continue
 
-        artifacts = result["reproduction"]["artifacts"]
+        reproduction = result.get("reproduction")
+        artifacts = reproduction.get("artifacts") if isinstance(reproduction, dict) else None
+        if not isinstance(artifacts, list):
+            raise ValueError(f"{path}: expected a list at reproduction.artifacts")
+        for index, item in enumerate(artifacts):
+            if (not isinstance(item, dict) or not isinstance(item.get("path"), str)
+                    or not isinstance(item.get("sha256"), str)):
+                raise ValueError(f"{path}: expected string path and sha256 fields "
+                                 f"at reproduction.artifacts[{index}]")
+
         entries += len(artifacts)
         paths = Counter(item["path"] for item in artifacts)
         # Each group of n equal paths contributes n choose 2 unordered pairs.

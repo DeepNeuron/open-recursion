@@ -25,6 +25,14 @@ The JSON report counts `.yaml` files in `results/`. A file contributes to
 schema and its ID matches its filename. Inspect `excluded` for skipped files
 and reasons. Run the repository validator separately for cross-references.
 
+The checkout's schema determines which records pass validation. If it
+accepts a record without a string ID, the inventory cannot check the
+filename. For a matching ID, it needs a list at `reproduction.artifacts`
+with string `path` and `sha256` fields in each entry. An empty list
+counts as zero entries. An incompatible layout such as `artifacts: {}`
+stops the command with exit 2, the filename and field on stderr, and
+no partial report.
+
 Check `unexpected_entries` for other names directly under `results/`,
 such as `RES-0001.yml` or `RES-0001.YAML`. The inventory lists these
 entries without opening them. They contribute to neither `result_files`

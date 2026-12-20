@@ -75,6 +75,36 @@ def test_missing_input_is_not_an_empty_corpus(snapshot, relative):
     assert "Traceback" not in run.stderr
 
 
+@pytest.mark.parametrize("record, field", [
+    ({"name": "RES-0002"}, "id"),
+    ({"id": "RES-0002"}, "reproduction.artifacts"),
+    ({"id": "RES-0002", "reproduction": {"artifacts": {}}}, "reproduction.artifacts"),
+    ({"id": "RES-0002", "reproduction": {"artifacts": ""}}, "reproduction.artifacts"),
+    ({"id": "RES-0002", "reproduction": {"artifacts": [{"path": ["a"], "sha256": SHA}]}},
+     "reproduction.artifacts[0]"),
+    ({"id": "RES-0002", "reproduction": {"artifacts": [{"path": "a", "sha256": None}]}},
+     "reproduction.artifacts[0]"),
+])
+def test_inventory_stops_when_snapshot_schema_allows_an_incompatible_record(snapshot, record, field):
+    add_result(snapshot)
+    write(snapshot, "schemas/result.schema.yaml", {"type": "object"})
+    write(snapshot, "results/RES-0002.yaml", record)
+    run = run_inventory(snapshot)
+    assert run.returncode == 2 and not run.stdout
+    assert "RES-0002.yaml" in run.stderr and field in run.stderr
+    assert "Traceback" not in run.stderr
+
+
+def test_inventory_uses_snapshot_schema_for_record_eligibility(snapshot):
+    # This snapshot permits fewer fields, but still provides a usable manifest.
+    write(snapshot, "schemas/result.schema.yaml", {"type": "object", "required": ["id"]})
+    write(snapshot, RESULT, {"id": "RES-0001", "reproduction": {"artifacts": []}})
+    write(snapshot, "results/RES-0002.yaml", {})
+    report = artifact_exposure(snapshot)
+    assert report["eligible_results"] == 1 and report["artifact_entries"] == 0
+    assert report["excluded"] == {"RES-0002.yaml": "fails result schema"}
+
+
 def test_pairs_stay_within_each_result_and_exact_path(snapshot):
     add_result(snapshot)
     result = load_yaml(snapshot / RESULT)
