@@ -10,14 +10,14 @@ properties:
   id: {type: string, pattern: "^RES-[0-9]{4}$"}
   prereg: {type: string, pattern: "^PRE-[0-9]{4}$"}
   outcome: {enum: [supports, refutes, "null", inconclusive, failed-execution]}
-  summary: {$ref: "#/$defs/text"}
+  summary: {type: string, pattern: '\S'}
   reproduction:
     type: object
     additionalProperties: false
     required: [command, environment, artifacts]
     properties:
-      command: {$ref: "#/$defs/text"}
-      environment: {$ref: "#/$defs/text"}
+      command: {type: string, pattern: '\S'}
+      environment: {type: string, pattern: '\S'}
       artifacts:
         type: array
         items:
@@ -25,7 +25,8 @@ properties:
           additionalProperties: false
           required: [path, sha256]
           properties:
-            path: {$ref: "#/$defs/text"}
+            # A literal filename can consist entirely of spaces.
+            path: {type: string, minLength: 1}
             sha256: {$ref: "#/$defs/sha256"}
   deviations_from_prereg:
     description: Required even when empty, so that "none" is a statement.
@@ -39,3 +40,5 @@ allOf:
       properties: {status: {const: retracted}}
     then:
       required: [retraction_reason]
+      properties:
+        retraction_reason: {pattern: '\S'}
