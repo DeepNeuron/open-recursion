@@ -978,6 +978,72 @@ def test_retraction_preserves_original_verification_and_digests_the_reason(repo)
     assert codes(repo) == {"STALE"}
 
 
+def test_repeated_pins_share_digests_only_within_one_validation(repo, monkeypatch):
+    add_cast(repo)
+    add_result(repo)
+    result = "results/RES-0001.yaml"
+    original = record_digest(load_yaml(repo / result))
+    edit(repo, result, lambda d: d.update(status="retracted", retraction_reason="Wrong units."))
+    current = record_digest(load_yaml(repo / result))
+    plan = record_digest(load_yaml(repo / "prereg/PRE-0001.yaml"))
+
+    checks = [
+        ("RES-0001", current), ("RES-0001", original), ("PRE-0001", plan), ("RES-0001", None),
+        ("RES-0001", original), ("RES-0001", current), ("PRE-0001", plan), ("RES-0001", SHA),
+    ]
+    for i, (target, pin) in enumerate(checks, 1):
+        vid = f"VER-{i:04d}"
+        review = verification(vid, "outsider", "human-external", target=target)
+        if pin is not None:
+            review["target_sha256"] = pin
+        write(repo, f"verifications/{vid}.yaml", review)
+
+    calls = []
+
+    def counted(record):
+        digest = record_digest(record)
+        calls.append(digest)
+        return digest
+
+    monkeypatch.setattr("validate.record_digest", counted)
+    assert [(f.code, f.path) for f in validate(repo)] == [("STALE", "verifications/VER-0008.yaml")]
+    assert sorted(calls) == sorted([current, original, plan])
+
+    # The old current pins become stale. The original pins remain historical.
+    edit(repo, result, lambda d: d.update(retraction_reason="Wrong input file."))
+    calls.clear()
+    assert [(f.code, f.path) for f in validate(repo)] == [
+        ("STALE", f"verifications/VER-{i:04d}.yaml") for i in (1, 6, 8)
+    ]
+    assert sorted(calls) == sorted([record_digest(load_yaml(repo / result)), original, plan])
+
+
+def test_current_pins_skip_the_original_digest(repo, monkeypatch):
+    add_cast(repo)
+    add_result(repo, status="retracted")
+    result = "results/RES-0001.yaml"
+    edit(repo, result, lambda d: d.update(retraction_reason="Wrong units."))
+    pinned_reproduction(repo)
+
+    def current_only(record):
+        assert record["retraction_reason"] == "Wrong units."
+        return record_digest(record)
+
+    monkeypatch.setattr("validate.record_digest", current_only)
+    assert validate(repo) == []
+
+
+def test_unpinned_and_missing_targets_need_no_digests(repo, monkeypatch):
+    add_cast(repo)
+    add_result(repo)
+    write(repo, "verifications/VER-0001.yaml", verification("VER-0001", "outsider", "human-external"))
+    missing = verification("VER-0002", "outsider", "human-external", target="RES-9999")
+    write(repo, "verifications/VER-0002.yaml", dict(missing, target_sha256=SHA))
+
+    monkeypatch.setattr("validate.record_digest", lambda record: pytest.fail("unexpected digest"))
+    assert [(f.code, f.path) for f in validate(repo)] == [("REF", "verifications/VER-0002.yaml")]
+
+
 def test_pin_of_retracted_result_still_covers_its_reason(repo):
     add_cast(repo)
     add_result(repo, status="retracted")

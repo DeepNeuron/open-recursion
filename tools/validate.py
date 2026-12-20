@@ -151,17 +151,34 @@ def load_yaml(path: Path):
         return yaml.load(fh, Loader=_Loader)
 
 
+@dataclass
+class _TargetPins:
+    """Compare pins against one unchanged target during a single scan."""
+
+    kind: str
+    record: dict
+    digest: str | None = None
+    original_digest: str | None = None
+
+    def status(self, pin: str | None) -> str:
+        if pin is None:
+            return "unpinned"
+        if self.digest is None:
+            self.digest = record_digest(self.record)
+        if pin == self.digest:
+            return "matches"
+        if self.kind == "result" and self.record["status"] == "retracted":
+            if self.original_digest is None:
+                original = {k: v for k, v in self.record.items() if k != "retraction_reason"}
+                self.original_digest = record_digest(original)
+            if pin == self.original_digest:
+                return "historical"
+        return "stale"
+
+
 def pin_status(kind: str, record: dict, pin: str | None, *, digest: str | None = None) -> str:
     """Classify a verification against a schema-valid target, without awarding credit."""
-    if pin is None:
-        return "unpinned"
-    if pin == (digest if digest is not None else record_digest(record)):
-        return "matches"
-    if kind == "result" and record["status"] == "retracted":
-        original = {k: v for k, v in record.items() if k != "retraction_reason"}
-        if pin == record_digest(original):
-            return "historical"
-    return "stale"
+    return _TargetPins(kind, record, digest).status(pin)
 
 
 @dataclass(frozen=True)
@@ -491,19 +508,24 @@ def validate(root, base: str | None = None) -> list[Finding]:
 
     # --- VERIFY / IND -----------------------------------------------------
     verifications_for: dict[str, list[dict]] = {}
+    pins: dict[str, _TargetPins] = {}
     for rid, data, rel in by_kind("verification"):
-        self_target = data["target"] == rid
+        target_id = data["target"]
+        self_target = target_id == rid
         if self_target:
             add("VERIFY", rel, f"verification {rid!r} must target a different record")
-        target = records.get(data["target"])
+        target = records.get(target_id)
+        state = None
         if target is None:
-            add("REF", rel, f"target {data['target']!r} is not a record")
-        pinned = data.get("target_sha256")
-        state = pin_status(target[0], target[1], pinned) if target is not None else None
+            add("REF", rel, f"target {target_id!r} is not a record")
+        elif "target_sha256" in data:
+            if target_id not in pins:
+                pins[target_id] = _TargetPins(target[0], target[1])
+            state = pins[target_id].status(data["target_sha256"])
         # Both kinds of outdated pins lose credit. Only a stale pin is a violation.
         stale = state in ("historical", "stale")
         if state == "stale":
-            add("STALE", rel, f"{data['target']} has changed since this verification checked it "
+            add("STALE", rel, f"{target_id} has changed since this verification checked it "
                               "(target_sha256 does not match), so it no longer supports the target's status")
         verifier = data["verifier"]
         if not need_participant("REF", rel, verifier, "verifier"):
@@ -513,15 +535,15 @@ def validate(root, base: str | None = None) -> list[Finding]:
         if target is not None:
             author = target[1].get("provenance", {}).get("author")
             if verifier == author:
-                add("VERIFY", rel, f"verifier {verifier!r} is the author of {data['target']}")
+                add("VERIFY", rel, f"verifier {verifier!r} is the author of {target_id}")
                 continue
             if cls == "self":
-                add("IND", rel, f"verifier {verifier!r} is not the author of {data['target']}, so cannot use class 'self'")
+                add("IND", rel, f"verifier {verifier!r} is not the author of {target_id}, so cannot use class 'self'")
                 continue
             # Report a provider mismatch even if the pin is also stale.
             providers_ok = check_model_providers(rel, verifier, author, cls)
             if not self_target and not stale and kind_matches and providers_ok:
-                verifications_for.setdefault(data["target"], []).append(data)
+                verifications_for.setdefault(target_id, []).append(data)
 
     # --- result artifacts and CONF ----------------------------------------
     for rid, data, rel in by_kind("result"):
