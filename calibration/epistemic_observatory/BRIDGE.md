@@ -11,6 +11,11 @@ verifier, experiment runner, adaptive probe selector or operational gate.
 1. Load an archive according to [FROZEN_ARCHIVE.md](FROZEN_ARCHIVE.md).
 2. Declare one immutable Interpretation with the archive reference, declared
    author, limitations, one instrument input and a binding for every target.
+   Choose an identifier that keeps all three report inputs distinct. For
+   example, an interpretation named `study` reserves `study-reviews` for
+   its reviews. The archive must have a different name from both.
+   Renaming an interpretation changes its digest. Keep any earlier reviews
+   with the original declaration and request fresh review of the new one.
    Each observed target must cite at least one frozen response with SHA-256;
    if that response has archived annotations, cite **all** their IDs and
    hashes. A binding includes a human rationale. A missing slot or design

@@ -86,6 +86,23 @@ def test_stale_and_omitted_annotation_pins_rejected():
         b.validate_bindings(ARCHIVE, replace(plan, bindings=(plan.bindings[0], bad, plan.bindings[-1])))
 
 
+@pytest.mark.parametrize("archive_id", ["study", "study-reviews"])
+def test_reject_colliding_artifact_ids_before_review(archive_id):
+    archive = replace(ARCHIVE, identifier=archive_id)
+    plan = make(b.RetentionInput(("a", "b"), 1), "study")
+    with pytest.raises(ValueError, match="archive identifier"):
+        replace(plan, archive=archive_reference(archive))
+
+
+def test_similar_artifact_ids_stay_distinct():
+    archive = replace(ARCHIVE, identifier="study-reviews-2")
+    plan = replace(make(b.RetentionInput(("a", "b"), 1), "study"),
+                   archive=archive_reference(archive))
+    result = b.measure(archive, plan, (review(plan),))
+    artifacts = json.loads(result.report_bytes)["provenance"]["input_artifacts"]
+    assert [a["identifier"] for a in artifacts] == ["study", "study-reviews", "study-reviews-2"]
+
+
 def test_coverage_and_archive_pin_fail_closed():
     plan = make(b.CircularityInput(GRAPH))
     with pytest.raises(ValueError, match="coverage"):
