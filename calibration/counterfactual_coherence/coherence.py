@@ -168,14 +168,19 @@ def _compare(expectation, baseline, variant):
     return Outcome.MATCHES if matches else Outcome.VIOLATES
 
 
-def audit(plan: Plan, snapshots: tuple[Snapshot, ...]) -> Audit:
-    """Compare only the declared cases; do not adjudicate truth or causality."""
+def validate_inputs(plan: Plan, snapshots: tuple[Snapshot, ...]) -> None:
+    """Check a plan and its snapshot IDs without evaluating expectations."""
     if type(plan) is not Plan:
         raise ValueError("expected an immutable Plan")
     if type(snapshots) is not tuple or any(type(s) is not Snapshot for s in snapshots):
         raise ValueError("snapshots must be a tuple of Snapshot")
     if len({s.identifier for s in snapshots}) != len(snapshots):
         raise ValueError("duplicate snapshot identifier")
+
+
+def audit(plan: Plan, snapshots: tuple[Snapshot, ...]) -> Audit:
+    """Compare only the declared cases; do not adjudicate truth or causality."""
+    validate_inputs(plan, snapshots)
     index = {}
     for snapshot in snapshots:
         grouped = {}

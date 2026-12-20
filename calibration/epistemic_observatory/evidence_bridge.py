@@ -106,29 +106,18 @@ def _targets(spec):
     if type(spec) is CircularityInput:
         graph(spec.graph, "graph")
     elif type(spec) is RetentionInput:
-        if type(spec.states) is not tuple or any(
-            v is not None and type(v) is not str for v in spec.states
-        ) or type(spec.lag) is not int or spec.lag < 1:
-            raise ValueError("invalid retention input")
+        temporal.validate_retention_input(spec.states, spec.lag)
         targets["lag"] = False
         targets.update({f"states/{i}": v is not None for i, v in enumerate(spec.states)})
     elif type(spec) is MotifInput:
-        if type(spec.snapshots) is not tuple or type(spec.cycle) is not tuple or (
-            not spec.cycle or any(type(v) is not str for v in spec.cycle)
-            or len(set(spec.cycle)) != len(spec.cycle)
-            or type(spec.lag) is not int or spec.lag < 1
-        ):
-            raise ValueError("invalid motif input")
+        temporal.validate_motif_input(spec.snapshots, spec.cycle, spec.lag)
         targets.update({"cycle": False, "lag": False})
         for i, g in enumerate(spec.snapshots):
             targets[f"snapshots/{i}"] = g is not None
             if g is not None:
                 graph(g, f"snapshots/{i}")
     elif type(spec) is CounterfactualInput:
-        if type(spec.plan) is not cf.Plan or type(spec.snapshots) is not tuple or any(
-            type(s) is not cf.Snapshot for s in spec.snapshots
-        ):
-            raise ValueError("invalid counterfactual input")
+        cf.validate_inputs(spec.plan, spec.snapshots)
         for i, _ in enumerate(spec.plan.expectations):
             targets[f"expectations/{i}"] = False
         for i, s in enumerate(spec.snapshots):
