@@ -3,7 +3,7 @@ import sys
 
 import pytest
 
-from test_validate import REPO, git, prov, repo, validate, write
+from test_validate import REPO, git, prov, repo, validate, write, write_graft
 
 
 def commit(root, path, title):
@@ -46,12 +46,18 @@ def test_competing_proposals_group_shared_versions_and_leave_checkout_alone(hist
     assert "collisions: 0" in check(history, "one", "shared").stdout
 
 
-def test_base_claim_after_fork_is_reported(history):
+@pytest.mark.parametrize("grafted", [False, True])
+def test_base_claim_after_fork_is_reported(history, monkeypatch, grafted):
     path = history / "questions/GQ-0001.yaml"
     git(history, "checkout", "-qb", "proposal")
     commit(history, path, "Proposed question")
     git(history, "checkout", "-q", "main")
     commit(history, path, "Question already on main")
+    if grafted:
+        # Make the proposal appear to edit the question already on main.
+        grafts = history / "local-grafts"
+        write_graft(history, grafts, "proposal", "main")
+        monkeypatch.setenv("GIT_GRAFT_FILE", str(grafts))
 
     result = check(history, "proposal")
     assert result.returncode == 0, result.stderr

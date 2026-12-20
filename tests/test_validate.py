@@ -950,7 +950,16 @@ def test_ambiguous_base_cannot_hide_a_committed_deletion(repo):
     assert [(f.code, f.path) for f in findings] == [("APPEND", "results/RES-0001.yaml")]
 
 
-def test_append_uses_original_commit_even_with_local_replacement(repo):
+def write_graft(root, path, child, parent):
+    commits = subprocess.check_output(
+        ["git", "rev-parse", child, parent], cwd=root, text=True,
+    ).splitlines()
+    path.parent.mkdir(exist_ok=True)
+    path.write_text(" ".join(commits) + "\n", encoding="ascii")
+
+
+@pytest.mark.parametrize("override", ["replace", "graft"])
+def test_append_uses_original_history(repo, override):
     git(repo, "init", "-q", "-b", "main")
     git(repo, "commit", "--allow-empty", "-qm", "Before result")
     add_result(repo)
@@ -959,7 +968,11 @@ def test_append_uses_original_commit_even_with_local_replacement(repo):
     git(repo, "checkout", "-qb", "proposal")
     git(repo, "rm", "results/RES-0001.yaml")
     git(repo, "commit", "-qm", "Remove result")
-    git(repo, "replace", "main", "main^")
+    if override == "replace":
+        git(repo, "replace", "main", "main^")
+    else:
+        # Make the proposal appear to branch off before the result existed.
+        write_graft(repo, repo / ".git/info/grafts", "proposal", "main^")
 
     findings = validate(repo, base="main")
     assert [(f.code, f.path) for f in findings] == [("APPEND", "results/RES-0001.yaml")]

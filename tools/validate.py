@@ -169,7 +169,9 @@ def read_error(exc: OSError | UnicodeDecodeError) -> str:
 
 
 def git_output(*args, root=None, resolving=None):
-    env = {**environ, "LC_ALL": "C"}
+    # --no-replace-objects still honors legacy grafts. An empty path
+    # bypasses both .git/info/grafts and any inherited GIT_GRAFT_FILE.
+    env = {**environ, "LC_ALL": "C", "GIT_GRAFT_FILE": ""}
     if root is not None:
         # A hook or wrapper may have exported its own repository. Changing
         # cwd alone does not make Git use the checkout whose records we read.

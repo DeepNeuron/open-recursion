@@ -38,8 +38,9 @@ and retry. A cutoff at the common ancestor or earlier is fine, as is a
 comparison where one commit is a known ancestor of the other.
 
 The comparisons ignore local [Git replacements](https://git-scm.com/docs/git-replace)
-and leave them in place. To inspect the same history by hand, use
-`git --no-replace-objects diff refs/remotes/origin/main...HEAD`.
+and legacy grafts (`.git/info/grafts` or `GIT_GRAFT_FILE`). They leave
+both in place. To inspect the same history in a POSIX shell, use
+`GIT_GRAFT_FILE='' git --no-replace-objects diff refs/remotes/origin/main...HEAD`.
 
 For an append-only check, point `--root` at the top of the Git checkout
 whose records you want to validate. The validator ignores inherited
