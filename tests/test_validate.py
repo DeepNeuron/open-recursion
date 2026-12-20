@@ -307,6 +307,25 @@ def test_cyclic_tagged_scalar_does_not_abort_scan_or_produce_digest(repo, capsys
     assert "cyclic YAML scalar" in output.err and "line 2" in output.err
 
 
+def test_excessive_yaml_nesting_is_local_to_each_input(repo, capsys):
+    depth = sys.getrecursionlimit()
+    nested = "[" * depth + "value" + "]" * depth
+    path = repo / "results/RES-0001.yaml"
+    path.write_text(f"summary: {nested}\n", encoding="utf-8")
+    (repo / "GOVERNANCE.md").write_text(f"---\nclass: {nested}\n---\n", encoding="utf-8")
+    edit(repo, "constraints/CD-0001.yaml", lambda d: d.update(participant="nobody"))
+
+    findings = validate(repo)
+    assert {(f.code, f.path) for f in findings} == {
+        ("SCHEMA", "results/RES-0001.yaml"), ("CLASS", "GOVERNANCE.md"),
+        ("REF", "constraints/CD-0001.yaml"),
+    }
+    assert any("nesting" in f.message for f in findings)
+    assert main(["--digest", str(path)]) == 1
+    output = capsys.readouterr()
+    assert not output.out and "nesting" in output.err
+
+
 def test_tagged_scalar_can_reuse_an_acyclic_alias(tmp_path):
     path = tmp_path / "aliases.yaml"
     path.write_text("first: &item !!str {=: {=: 42}}\n"

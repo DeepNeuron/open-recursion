@@ -160,6 +160,16 @@ class _Loader(yaml.SafeLoader):
         node.value = list(reversed(inherited)) + local
         super().flatten_mapping(node)
 
+    def get_single_data(self):
+        # Both file reads and document front matter use this loader. Keep
+        # a parser limit local to the input, like other YAML errors.
+        try:
+            return super().get_single_data()
+        except RecursionError as exc:
+            raise yaml.constructor.ConstructorError(
+                None, None, "YAML nesting exceeds the loader's recursion limit", self.get_mark()
+            ) from exc
+
 
 _Loader.yaml_implicit_resolvers = {
     key: [(tag, rx) for tag, rx in resolvers if tag != "tag:yaml.org,2002:timestamp"]
