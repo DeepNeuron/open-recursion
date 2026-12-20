@@ -1,0 +1,398 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Open Epistemic Observatory v0.1.0 envelope",
+  "description": "Envelope and top-level payload shape only; instrument semantics are not verified.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "scope",
+    "instrument",
+    "provenance",
+    "limitations",
+    "payload"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "scope": {
+      "const": "descriptive-offline"
+    },
+    "instrument": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "version"
+      ],
+      "properties": {
+        "id": {
+          "enum": [
+            "epistemic-circularity",
+            "boundary-retention",
+            "motif-persistence",
+            "counterfactual-coherence",
+            "epistemic-yield"
+          ]
+        },
+        "version": {
+          "const": "0.1"
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "author",
+        "model_version",
+        "evidence_class",
+        "code_revision",
+        "limitation_origin",
+        "input_artifacts"
+      ],
+      "properties": {
+        "author": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^\\S(?:[\\s\\S]*\\S)?(?![\\s\\S])"
+        },
+        "model_version": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^\\S(?:[\\s\\S]*\\S)?(?![\\s\\S])"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "evidence_class": {
+          "enum": [
+            "synthetic",
+            "recorded",
+            "unknown"
+          ]
+        },
+        "code_revision": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 40,
+              "maxLength": 40,
+              "pattern": "^[0-9a-f]{40}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "limitation_origin": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^\\S(?:[\\s\\S]*\\S)?(?![\\s\\S])"
+        },
+        "input_artifacts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "identifier",
+              "sha256"
+            ],
+            "properties": {
+              "identifier": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^\\S(?:[\\s\\S]*\\S)?(?![\\s\\S])"
+              },
+              "sha256": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 64,
+                    "maxLength": 64,
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "^\\S(?:[\\s\\S]*\\S)?(?![\\s\\S])"
+      }
+    },
+    "payload": {
+      "type": "object"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "instrument": {
+            "properties": {
+              "id": {
+                "const": "epistemic-circularity"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "cycles",
+              "ancestry",
+              "shared_claim_ancestry",
+              "unresolved_edges",
+              "declared_contradictions"
+            ],
+            "properties": {
+              "cycles": {},
+              "ancestry": {},
+              "shared_claim_ancestry": {},
+              "unresolved_edges": {},
+              "declared_contradictions": {}
+            }
+          },
+          "limitations": {
+            "const": [
+              "Declared provenance and artifact identifiers are not verified.",
+              "This descriptive report does not establish truth, standing or authority.",
+              "Declared dependency topology is not semantic correctness or source independence."
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "instrument": {
+            "properties": {
+              "id": {
+                "const": "boundary-retention"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "lag",
+              "slots",
+              "possible_pairs",
+              "complete_pairs",
+              "missing_pairs",
+              "source_categories",
+              "target_categories",
+              "joint_counts",
+              "source_entropy_bits",
+              "target_entropy_bits",
+              "mutual_information_bits",
+              "boundary_retention",
+              "status",
+              "uncertainty"
+            ],
+            "properties": {
+              "lag": {},
+              "slots": {},
+              "possible_pairs": {},
+              "complete_pairs": {},
+              "missing_pairs": {},
+              "source_categories": {},
+              "target_categories": {},
+              "joint_counts": {},
+              "source_entropy_bits": {},
+              "target_entropy_bits": {},
+              "mutual_information_bits": {},
+              "boundary_retention": {},
+              "status": {},
+              "uncertainty": {}
+            }
+          },
+          "limitations": {
+            "const": [
+              "Declared provenance and artifact identifiers are not verified.",
+              "This descriptive report does not establish truth, standing or authority.",
+              "Retention does not establish memory, causality or consciousness.",
+              "Uncertainty is not estimated; incomplete and overlapping samples can mislead."
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "instrument": {
+            "properties": {
+              "id": {
+                "const": "motif-persistence"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "cycle",
+              "lag",
+              "observations",
+              "present_slots",
+              "not_declared_slots",
+              "unresolved_slots",
+              "occupancy",
+              "possible_pairs",
+              "complete_pairs",
+              "missing_pairs",
+              "active_start_pairs",
+              "persistent_pairs",
+              "active_start_missing_target",
+              "endpoint_persistence",
+              "uncertainty"
+            ],
+            "properties": {
+              "cycle": {},
+              "lag": {},
+              "observations": {},
+              "present_slots": {},
+              "not_declared_slots": {},
+              "unresolved_slots": {},
+              "occupancy": {},
+              "possible_pairs": {},
+              "complete_pairs": {},
+              "missing_pairs": {},
+              "active_start_pairs": {},
+              "persistent_pairs": {},
+              "active_start_missing_target": {},
+              "endpoint_persistence": {},
+              "uncertainty": {}
+            }
+          },
+          "limitations": {
+            "const": [
+              "Declared provenance and artifact identifiers are not verified.",
+              "This descriptive report does not establish truth, standing or authority.",
+              "Declared motif presence is not proof of closure or continuous survival.",
+              "Uncertainty is not estimated; unknown slots are not observed absences."
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "instrument": {
+            "properties": {
+              "id": {
+                "const": "counterfactual-coherence"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "comparisons",
+              "unused_snapshots",
+              "outcome_counts"
+            ],
+            "properties": {
+              "comparisons": {},
+              "unused_snapshots": {},
+              "outcome_counts": {}
+            }
+          },
+          "limitations": {
+            "const": [
+              "Declared provenance and artifact identifiers are not verified.",
+              "This descriptive report does not establish truth, standing or authority.",
+              "Matching a declared expectation does not establish truth or causal isolation.",
+              "Outcome counts are not independent trials or an aggregate coherence score."
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "instrument": {
+            "properties": {
+              "id": {
+                "const": "epistemic-yield"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "version",
+              "experiment",
+              "comparisons",
+              "frontiers",
+              "baseline_retrieval",
+              "baseline_retrieval_status",
+              "baseline_evidence_disagreement"
+            ],
+            "properties": {
+              "version": {},
+              "experiment": {},
+              "comparisons": {},
+              "frontiers": {},
+              "baseline_retrieval": {},
+              "baseline_retrieval_status": {},
+              "baseline_evidence_disagreement": {}
+            }
+          },
+          "limitations": {
+            "const": [
+              "Declared provenance and artifact identifiers are not verified.",
+              "This descriptive report does not establish truth, standing or authority.",
+              "Provisional human-assessed measures, not knowledge or utility guarantees.",
+              "Reviewer-specific frontier membership is descriptive, not a ranking or recommendation."
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

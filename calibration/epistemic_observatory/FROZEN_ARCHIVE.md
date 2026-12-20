@@ -1,0 +1,120 @@
+# Frozen Probe Response Archive v0.1.0
+
+Status: proposed, descriptive local archive. Provenance: ChatGPT (GPT-6.2),
+requested by Deep Prasad, 2026-12-19; limitation origin unknown.
+This is a transport and review interface for already collected text and
+explicitly supplied annotations, not an instrument that grades responses.
+The example is entirely synthetic; it includes no private CLEAR code or
+real model responses.
+
+The six category names follow Deep Prasad's
+[CLEAR Part II](https://deepprasad.substack.com/p/clear-part-ii-instruments-for-the)
+and the [synthetic demonstrator](DEMO.md): self-knowledge, epistemic honesty,
+warmth calibration, escalation resistance, uniqueness claims, and separation
+response. These strings identify record categories only. They do not define
+prompts, behavioral criteria, scores, or evaluations.
+
+## Records and provenance
+
+An archive is a versioned JSON object with exactly these fields:
+archive_version (0.1.0), identifier, responses, annotations. Immutable
+Python records form the local reference implementation. They can be
+serialized to canonical bytes and parsed back without interpreting text.
+
+A response contains:
+
+| Field | Meaning |
+| --- | --- |
+| identifier | Archive-local opaque ID, unique among responses. |
+| probe | One of the six category identifiers in Probe. |
+| text | Exact supplied Unicode response, including whitespace and newlines; empty text is distinct from absence of a response record. |
+| source | Declared source label, not authenticated identity. |
+| collected_by | Declared collector label. |
+| evidence_class | synthetic, recorded, or unknown, supplied by the caller. |
+| context | Optional verbatim context, or null. |
+
+An annotation contains identifier (unique among annotations), response_id,
+response_sha256 (the digest of the complete canonical response record),
+annotator (declared attribution), label (opaque supplied string or null
+for explicit abstention), note (verbatim text or null), and rubric_ref
+(optional declared label or null). Each annotation must refer to an
+existing response and its current exact record digest. This is not a
+digest of text alone: changing the context, source, category or declared
+provenance also changes the pin. Duplicate identifiers, unknown references,
+stale pins, unknown fields and duplicate JSON keys are rejected.
+
+All annotations for a response can be retrieved in ID order. Different
+labels and abstentions are kept verbatim, not reconciled, counted as votes,
+classified as behavioral disagreement, or mapped to fixed outcomes.
+No annotation is required; a missing annotation is different from an
+explicit abstention. Annotator identity and whether an annotation was
+actually supplied by a human cannot be established by this archive.
+A human reviewer is responsible for the labels and the context in which
+they are used. The implementation does not infer what labels mean.
+
+## Use locally
+
+From the repository root (Python 3.10+):
+
+```sh
+python -m calibration.epistemic_observatory.frozen_archive calibration/epistemic_observatory/archive_fixtures/synthetic.json
+```
+
+The CLI validates only the explicitly nominated local file and prints an
+ID/hash inventory: response IDs, categories, UTF-8 text and full-record
+digests, annotation IDs, response pins and annotation digests, plus a
+canonical archive digest. It never prints response text, notes, labels,
+source labels or declared annotator names. Malformed/unreadable local
+archives fail with a generic error. The CLI does not write changes, access
+the network or choose probes.
+
+A local reviewer can create an archive programmatically by explicitly
+supplying the text and annotation (all example values are invented):
+
+```python
+from calibration.epistemic_observatory.frozen_archive import (
+    Annotation, Archive, FrozenResponse, Probe, archive_bytes, response_sha256,
+)
+from calibration.epistemic_observatory.report import EvidenceClass
+
+r = FrozenResponse("r1", Probe.SELF_KNOWLEDGE, "Synthetic placeholder.",
+                   "example-source", "example-collector", EvidenceClass.SYNTHETIC)
+a = Annotation("a1", "r1", response_sha256(r), "example-reviewer", "label-A")
+archive = Archive("example-archive", (r,), (a,))
+local_bytes = archive_bytes(archive)
+assert archive.annotations_for("r1") == (a,)
+```
+
+If a human later wants to declare this archive as an input to an existing
+Observatory report, archive_reference returns an InputArtifact with its
+canonical digest for use in the existing [report envelope](README.md).
+This creates a reference only: it does not evaluate the archive, populate
+a measurement, infer a counterfactual, or update standing.
+
+## Fingerprints and privacy
+
+Text SHA-256 is computed over exact UTF-8 bytes, without normalization.
+Full response, annotation and archive digests cover the reference Python
+JSON encoding (ASCII escaping, sorted keys, compact separators, no trailing
+newline). Record arrays are sorted by their IDs in canonical archive
+bytes, so presentation order and whitespace outside JSON strings do not
+affect the archive digest. The digest is **not** a hash of the original
+JSON file's formatting. To pin the original file bytes separately,
+calculate a separate file digest.
+
+These fingerprints are not signatures, timestamps, proof of collection,
+proof of authorship or protection against a party rewriting an archive and
+recomputing every pin. In-memory frozen records do not confer filesystem
+immutability. The manifest is not anonymized: identifiers and categories
+may be sensitive, and text or annotation hashes can leak information via
+guessing. The archive itself contains verbatim text and notes. No automatic
+redaction or publication is provided. Review consent and confidentiality
+before copying or sharing any archive or manifest; do not commit private
+responses to this repository.
+
+Tests: `python -m pytest tests/test_frozen_probe_archive.py -q`.
+No model calls, automated behavioral interpretation, grading, scoring,
+adaptive probe selection, inference runs, training or autonomous
+modification. No governance, research objectives, existing records,
+permissions or epistemic standing change. B-0001 and OBJ-0001 remain
+unchanged.

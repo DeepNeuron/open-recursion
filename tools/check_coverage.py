@@ -1,21 +1,33 @@
-"""Compare a committed roster of public slot IDs with an outcome ledger."""
+"""Compare a committed roster of public slot IDs with one or two outcome ledgers."""
 import argparse
 from collections import Counter, defaultdict
 import hashlib
 import json
 from pathlib import Path
+import re
 
 
 STATUSES = ("reported", "failed", "unrun", "withheld")
 
 
 def valid_id(value):
-    return isinstance(value, str) and bool(value) and value == value.strip()
+    # json.loads(bytes) can preserve surrogate code units. They can be
+    # distinct in a set yet serialize to the same JSON key as a real character.
+    return (isinstance(value, str) and bool(value) and value == value.strip()
+            and not re.search(r"[\ud800-\udfff]", value))
+
+
+def _require_id(value, where):
+    if not valid_id(value):
+        raise ValueError(f"{where}: expected a nonempty Unicode slot ID "
+                         "without leading or trailing whitespace")
 
 
 def coverage(roster, ledger):
-    if not isinstance(roster, list) or not roster or not all(map(valid_id, roster)):
+    if not isinstance(roster, list) or not roster:
         raise ValueError("roster must be a nonempty JSON array of slot IDs")
+    for index, slot in enumerate(roster, start=1):
+        _require_id(slot, f"roster entry {index}")
     planned = set(roster)
     if len(planned) != len(roster):
         raise ValueError("a slot ID occurs more than once in the roster")
@@ -24,9 +36,10 @@ def coverage(roster, ledger):
 
     entries = defaultdict(list)
     for index, row in enumerate(ledger, start=1):
-        if not isinstance(row, list) or len(row) != 2 or not valid_id(row[0]):
+        if not isinstance(row, list) or len(row) != 2:
             raise ValueError(f"ledger row {index}: expected [slot ID, status]")
         slot, status = row
+        _require_id(slot, f"ledger row {index}")
         if status not in STATUSES:
             raise ValueError(f"ledger row {index}: unknown status (expected {', '.join(STATUSES)})")
         entries[slot].append(status)
@@ -46,21 +59,81 @@ def coverage(roster, ledger):
     }
 
 
+def paired_coverage(roster, first, second):
+    """Count each planned ID once, including gaps on either or both sides."""
+    def index(ledger, label):
+        try:
+            audit = coverage(roster, ledger)
+        except ValueError as exc:
+            raise ValueError(f"{label} ledger: {exc}") from exc
+        # Never choose an attempt, even if repeated rows agree.
+        by_id = {slot: "duplicate" if slot in audit["duplicates"] else status
+                 for slot, status in ledger}
+        return audit, by_id
+
+    left, rows = index(first, "first")
+    right, columns = index(second, "second")
+    labels = (*STATUSES, "missing", "duplicate")
+    pairs = {label: dict.fromkeys(labels, 0) for label in labels}
+    for slot in roster:
+        pairs[rows.get(slot, "missing")][columns.get(slot, "missing")] += 1
+    return {"first": left, "second": right, "status_pairs": pairs}
+
+
+def _read_ledger(path, expected, side):
+    raw = path.read_bytes()
+    if expected is not None and hashlib.sha256(raw).hexdigest() != expected:
+        raise ValueError(f"{side} ledger differs from the supplied SHA-256")
+    return json.loads(raw)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("roster", type=Path)
     parser.add_argument("ledger", type=Path)
-    parser.add_argument("--roster-sha256", required=True, help="digest published before observation")
+    parser.add_argument("--compare-with", type=Path, action="append", metavar="LEDGER",
+                        help="count status pairs by planned ID against a second ledger")
+    parser.add_argument("--roster-sha256", required=True, action="append",
+                        help="digest published before observation")
+    parser.add_argument("--ledger-sha256", action="append", metavar="SHA256",
+                        help="verify the exact bytes of the positional ledger")
+    parser.add_argument("--second-ledger-sha256", action="append", metavar="SHA256",
+                        help="verify the exact bytes of the --compare-with ledger")
     args = parser.parse_args()
+
+    def single(values, label):
+        if not values:
+            return None
+        if len(set(values)) != 1:
+            parser.error(f"conflicting {label}")
+        return values[0]
+
+    roster_sha = single(args.roster_sha256, "--roster-sha256 commitments")
+    second_path = single(args.compare_with, "--compare-with paths")
+    first_sha = single(args.ledger_sha256, "--ledger-sha256 values")
+    second_sha = single(args.second_ledger_sha256, "--second-ledger-sha256 values")
+    if second_sha is not None and second_path is None:
+        parser.error("--second-ledger-sha256 requires --compare-with")
     try:
         raw = args.roster.read_bytes()
-        if hashlib.sha256(raw).hexdigest() != args.roster_sha256:
+        if hashlib.sha256(raw).hexdigest() != roster_sha:
             raise ValueError("roster differs from the supplied SHA-256 commitment")
-        report = coverage(json.loads(raw), json.loads(args.ledger.read_bytes()))
+        roster = json.loads(raw)
+        ledger = _read_ledger(args.ledger, first_sha, "first")
+        if second_path is not None:
+            other = _read_ledger(second_path, second_sha, "second")
+            report = paired_coverage(roster, ledger, other)
+            audits = (report["first"], report["second"])
+        else:
+            report = coverage(roster, ledger)
+            audits = (report,)
     except (ValueError, OSError) as exc:
         parser.exit(2, f"{parser.prog}: {exc}\n")
+    for audit, digest in zip(audits, (first_sha, second_sha)):
+        if digest is not None:
+            audit["ledger_sha256"] = digest
     print(json.dumps(report, indent=2, sort_keys=True))
-    return int(bool(report["missing"] or report["unexpected"] or report["duplicates"]))
+    return int(any(a["missing"] or a["unexpected"] or a["duplicates"] for a in audits))
 
 
 if __name__ == "__main__":

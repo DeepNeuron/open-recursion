@@ -38,6 +38,11 @@ model version where relevant, and `limitation_origin`, which may be `unknown`.
 `REF` checks the participant IDs in `author`, `requested_by` and `drafted_with`
 for all records, including `governance/authority.yaml`.
 
+A participant may link a declared constraint to a disclosure in
+`constraints/`. When the disclosure and its subject both resolve, `REF`
+checks that the disclosure names the participant who lists it. Someone
+else may have drafted either record.
+
 ## Institutional memory
 
 Participants come and go. A model keeps nothing between sessions, and a
@@ -76,6 +81,11 @@ how independent they were.
 - An entry with `n: 0` has no estimate.
 - For `n > 0`, `provenance` must list at least one source record. Each ID
   in the list must contain a non-whitespace character.
+- A source that exactly matches a numbered ID in the [record table](#records),
+  such as `RES-0001`, must resolve to a local record (`REF`). Task IDs like
+  `CAL-1` and qualified external IDs like `other-project/RES-0001` stay
+  outside that lookup. A match says nothing about whether the cited record
+  supports the estimate.
 - A measured estimate, its uncertainty bounds and its interval level must be finite numbers.
 - A participant's own view of its reliability goes in `self_report`. It is
   testimony and is never copied into `standing`.
@@ -115,6 +125,18 @@ verifier's independence class with a written justification.
 | `external-institution` | separate organisation |
 | `unknown` | not established |
 
+For a verification between models, the provider class compares the verifier
+with the target's author. Use `unknown` if the relationship cannot be
+established. Both provider IDs must resolve to registered institutions for
+the comparison. A missing or unresolved model provider still raises `REF`.
+
+Two [optional declarations](verifications/README.md#describing-a-verification)
+record model lineage and how a reproduction was conducted. Neither affects
+the provider comparison or the evidence thresholds. Under Article 2, even
+several models from distinct providers with no known shared ancestry supply
+correlated evidence. Their reproductions alone cannot support
+`independently-confirmed`.
+
 For standing, compare the evaluator with the participant being measured, even
 when someone else drafted that participant's record. Only a model evaluator
 can use a model provider class. Use `unknown` when independence is uncertain.
@@ -127,10 +149,10 @@ A result moves through three statuses:
 3. `independently-confirmed`: a reproduction by a `human-external` or
    `external-institution` verifier.
 
-The verifier's registered kind must match any human, institution or model
-class it claims. A mismatch raises `IND` and that verification cannot support
-a result's status under `CONF`. A matching kind alone cannot establish
-whether a human or institution is actually independent.
+For verifiers, standing evaluators and risk reviewers, a human, institution
+or model label must match the participant's registered kind. A mismatch
+raises `IND`. A mismatched verification cannot support a result's status
+under `CONF`. A matching kind alone cannot establish independence.
 
 Reviews by models, from any number of providers, never move a result beyond
 `reported`. A model can never declare a human or external independence class.
@@ -149,6 +171,15 @@ Anyone may file one. An objection names its type, what it targets, and which
 participants it is directed at. It is resolved only by a human who holds
 `resolve_objections`, who did not raise it, and who is not a party it is
 directed at. If no such person exists the objection stays open.
+
+In `targets`, use a bare participant slug for a local participant and a
+numbered ID from the [record table](#records) for a local record or decision.
+`REF` checks that a numbered ID resolves to a record of the indicated kind.
+For example, `H-0001` can name a record but cannot name a decision or a
+participant. With `kind: participant`, a bare slug must also resolve.
+Qualify external IDs (for example, `other-project/ADR-0001`). Descriptions,
+qualified citations, document targets and objectives stay outside this lookup.
+The target list does not change `parties_objected_to`.
 
 When an objection is rejected, `resolution.dissent` must preserve the
 objector's dissent (Constitution, Article 7.3). `OBJ` checks for nonblank
@@ -170,6 +201,12 @@ who is neither the requester nor the authorizer.
 `tools/validate.py` enforces the following. Each rule has a test in `tests/`
 that plants a violation and checks that it is caught.
 
+Fields using the shared `text` definition must contain at least one
+non-whitespace character. This includes a hypothesis statement, the design
+and analysis plan in a pre-registration, and each risk review summary.
+The check preserves line breaks and surrounding spaces. Artifact paths
+remain literal, nonempty strings.
+
 | Code | Rule |
 | --- | --- |
 | `SCHEMA` | record matches its schema; file name matches id |
@@ -177,8 +214,8 @@ that plants a violation and checks that it is caught.
 | `CLASS` | governed documents declare their statement class |
 | `STAND` | standing with `n: 0` has no estimate; evaluators exist |
 | `AUTHZ` | human-only permissions are held by humans, granted by humans |
-| `VERIFY` | verifier is not the author of the target |
-| `IND` | Verifiers cannot claim `self` for another author's work. Only the participant being measured can evaluate itself as `self`. Models cannot claim human or external classes. When two models name registered institutions, their `same-provider` or `cross-provider-model` label must match those providers. |
+| `VERIFY` | a verification targets a different record and the verifier is not its author |
+| `IND` | Verifiers cannot claim `self` for another author's work. Only the participant being measured can evaluate itself as `self`. Human, institution and model labels must match the registered participant kind. When two models name registered institutions, their `same-provider` or `cross-provider-model` label must match those providers. |
 | `CONF` | result status is supported by the verifications on file |
 | `ARTIFACT` | entries with the same path in one result's reproduction manifest agree on the SHA-256 digest |
 | `STALE` | A pin must match the target digest, which excludes top-level status. A retracted result may retain a pin matching the original content before the reason was added. Only current matches can count as pinned evidence for `CONF`. |

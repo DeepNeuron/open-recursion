@@ -18,7 +18,7 @@ properties:
   evaluation_data_sha256: {$ref: "#/$defs/sha256"}
   stop_conditions:
     type: array
-    items: {type: string}
+    items: {type: string, pattern: '\S'}
   provenance: {$ref: "#/$defs/provenance"}
 allOf:
   - if:
