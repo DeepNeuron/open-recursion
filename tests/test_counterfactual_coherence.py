@@ -91,6 +91,30 @@ def test_empty_plan_and_unused_snapshots():
     assert dict(result.outcome_counts) == dict.fromkeys(Outcome, 0)
 
 
+def test_shared_endpoint_is_reused_across_roles_only_within_one_audit():
+    plan = Plan((
+        case(identifier="a"),
+        case(identifier="b", baseline="other", variant="base"),
+        case(identifier="c", claim="unit"),
+    ))
+    base = snap("base", obs("y", "r3"), obs("x"), obs(None, "r2"),
+                obs("kg", "r4", claim="unit"))
+    a, b, c = audit(plan, (base,)).comparisons
+    assert a.baseline is b.variant
+    assert a.baseline.observations == (obs("x"), obs(None, "r2"), obs("y", "r3"))
+    assert a.baseline.values == ("x", "y")
+    assert a.outcome is b.outcome is Outcome.CONFLICTING
+    assert c.baseline.values == ("kg",)
+    assert c.outcome is Outcome.UNRESOLVED
+
+    revised = snap("base", obs("z"))
+    again = audit(plan, (revised, snap("variant", obs("z"))))
+    assert again.comparisons[0].outcome is Outcome.MATCHES
+    assert again.comparisons[1].baseline.status is EndpointStatus.MISSING_SNAPSHOT
+    assert again.comparisons[1].outcome is Outcome.UNRESOLVED
+    assert again.comparisons[2].baseline.status is EndpointStatus.MISSING_CLAIM
+
+
 def test_permutation_invariance_and_full_outcome_counts():
     plan = Plan((
         case(Relation.DIFFERENT, identifier="e2", claim="other"),
