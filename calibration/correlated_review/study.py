@@ -22,7 +22,7 @@ SLOTS = FIRST + ARMS
 
 def cells(plan):
     if not isinstance(plan, dict) or set(plan) != {"salt", "families"}:
-        raise ValueError("expected salt and families")
+        raise ValueError("plan: expected salt and families")
     if not isinstance(plan["salt"], str) or not re.fullmatch("[0-9a-f]{64}", plan["salt"]):
         raise ValueError("expected a 32-byte salt in lowercase hex")
     if not isinstance(plan["families"], list) or len(plan["families"]) != 24:
@@ -110,7 +110,7 @@ def study(plan, ledger, *, completed):
         raise ValueError("expected an array of responses")
     for row in ledger:
         if not isinstance(row, list) or len(row) != 3:
-            raise ValueError("expected [slot, status, text or null]")
+            raise ValueError("responses: expected [slot, status, text or null]")
         _, status, raw = row
         if (status == "reported" and not isinstance(raw, str)) or (
                 status != "reported" and raw is not None):
@@ -177,6 +177,15 @@ def unique(pairs):
     return obj
 
 
+def _decode_json(raw, label, *, object_pairs_hook=None):
+    try:
+        return json.loads(raw, object_pairs_hook=object_pairs_hook)
+    except RecursionError as exc:
+        raise ValueError(f"{label}: JSON nesting exceeds the decoder limit") from exc
+    except ValueError as exc:
+        raise ValueError(f"{label}: {exc}") from exc
+
+
 class ConsistentValue(argparse.Action):
     """Do not let a later flag silently replace a commitment or failure."""
 
@@ -201,12 +210,13 @@ def main(argv=None):
         raw = args.plan.read_bytes()
         if hashlib.sha256(raw).hexdigest() != args.plan_sha256:
             raise ValueError("plan differs from commitment")
-        plan = json.loads(raw, object_pairs_hook=unique)
+        plan = _decode_json(raw, "plan", object_pairs_hook=unique)
         responses = args.ledger.read_bytes()
         if (args.responses_sha256 is not None
                 and hashlib.sha256(responses).hexdigest() != args.responses_sha256):
             raise ValueError("responses differ from the supplied SHA-256")
-        report = study(plan, json.loads(responses), completed=args.run_status == "completed")
+        report = study(plan, _decode_json(responses, "responses"),
+                       completed=args.run_status == "completed")
         if args.responses_sha256 is not None:
             report["responses_sha256"] = args.responses_sha256
     except (OSError, ValueError) as exc:

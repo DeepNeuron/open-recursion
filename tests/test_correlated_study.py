@@ -193,6 +193,22 @@ def command(fixture, tmp_path):
     return args, (p, l)
 
 
+@pytest.mark.parametrize("index,label", [(0, "plan"), (1, "responses")])
+@pytest.mark.parametrize("kind", ["syntax", "nesting", "shape"])
+def test_json_input_error_is_not_a_failed_study(command, capsys, index, label, kind):
+    args, paths = command
+    raw = {"syntax": b"[", "nesting": b"[" * 20000 + b"]" * 20000, "shape": b"[[]]"}[kind]
+    paths[index].write_bytes(raw)
+    if index == 0:
+        args[args.index("--plan-sha256") + 1] = hashlib.sha256(raw).hexdigest()
+
+    with pytest.raises(SystemExit) as exc:
+        main(args)
+    output = capsys.readouterr()
+    assert exc.value.code == 2 and not output.out
+    assert label in output.err.splitlines()[-1]
+
+
 def test_cli_checks_exact_plan_bytes(command, capsys):
     args, (p, l) = command
     assert main(args) == 0
