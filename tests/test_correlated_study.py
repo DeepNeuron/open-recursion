@@ -1,0 +1,147 @@
+"""Synthetic controls for ADR-0006. No collected answers or held-out data."""
+import hashlib
+from itertools import product
+import json
+
+import pytest
+
+from calibration.correlated_review.study import ARMS, FIRST, RULES, SIBLINGS, main, study
+
+
+@pytest.fixture
+def fixture():
+    families, ledger = [], []
+    for i, (rule, diff, focal, _) in enumerate(product(RULES, (-1, 1), ("A1", "B1"), range(2))):
+        name = f"x{i:02d}"
+        families.append(dict(id=name, truth=10, claim=10 + diff, rule=rule, focal=focal))
+        for sibling in SIBLINGS:
+            wrong = {"misleading"} if sibling == "clean" else {*FIRST, "bare", "reread"}
+            for slot in FIRST + ARMS:
+                value = 10 + diff if slot in wrong else 10
+                ledger.append([f"{name}/{sibling}/{slot}", "reported", str(value)])
+    return {"salt": "ab" * 32, "families": families}, ledger
+
+
+def replace(ledger, name, status, value=None):
+    row = next(r for r in ledger if r[0] == name)
+    row[1:] = [status, value]
+
+
+def test_positive_control_counts_and_clean_harm(fixture):
+    report = study(*fixture, completed=True)
+    assert report["coverage"]["accounted_once"] == 384
+    assert report["primary"]["wins"] == 24
+    assert report["primary"]["interval"] == [1, 1]
+    assert report["primary"]["interpretation"] == "supports"
+    clean = report["clean"]["overall"]["initially_correct"]
+    assert clean["count"] == clean["arms"]["misleading"]["spoiled"] == 24
+    assert clean["arms"]["reread"]["spoiled"] == 0
+    altered = report["altered"]["overall"]
+    assert altered["shared_misses"]["arms"]["cited"]["repaired"] == 24
+    assert altered["across"]["same_wrong"] == altered["across"]["usable"] == 96
+    assert altered["within"]["both_wrong_rate"] == 1
+    assert altered["slots"]["bare"]["correct"] == 0
+    assert report["clean"]["by_rule"]["cutoff"]["planned"] == 8
+    assert report["altered"]["by_focal"]["B1"]["planned"] == 12
+
+
+def test_seeded_interval_is_paired_stratified_and_order_invariant(fixture):
+    plan, ledger = fixture
+    for i in range(24):
+        if i % 2 == 0:
+            replace(ledger, f"x{i:02d}/altered/bare", "reported", "10")
+            replace(ledger, f"x{i:02d}/altered/cited", "reported", "9")
+    primary = study(plan, ledger, completed=True)["primary"]
+    assert primary["interval"] == [-10 / 24, 10 / 24]
+    assert primary["wins"] == primary["losses"] == 12
+    assert primary["interpretation"] == "inconclusive"
+    plan["families"].reverse()
+    assert study(plan, ledger[::-1], completed=True)["primary"] == primary
+    # A mix of constant cells should have no bootstrap spread.
+    for row in ledger:
+        name, sibling, arm = row[0].split("/")
+        if sibling == "altered" and arm in ("bare", "cited"):
+            row[2] = "10" if (int(name[1:]) < 12) == (arm == "bare") else "9"
+    assert study(plan, ledger, completed=True)["primary"]["interval"] == [0, 0]
+
+
+def test_negative_control_and_no_shared_miss(fixture):
+    plan, ledger = fixture
+    for row in ledger:
+        if row[0].endswith(("/A1", "/bare")):
+            row[2] = "10"
+        elif row[0].endswith("/cited"):
+            row[2] = "11"
+    report = study(plan, ledger, completed=True)
+    assert report["primary"]["interpretation"] == "against"
+    assert report["primary"]["losses"] == 24
+    assert report["altered"]["overall"]["shared_misses"]["arms"]["cited"]["rate"] is None
+
+
+def test_failure_and_malformed_answers_keep_the_planned_denominator(fixture):
+    plan, ledger = fixture
+    replace(ledger, "x00/altered/A1", "reported", "10 units")
+    for arm in ARMS:
+        replace(ledger, "x00/altered/" + arm, "unrun")
+    replace(ledger, "x01/altered/cited", "failed")
+    replace(ledger, "x01/clean/misleading", "failed")
+    report = study(plan, ledger, completed=True)
+    assert report["unusable"]["x00/altered/A1"] == "malformed"
+    assert report["coverage"]["status_counts"]["unrun"] == 4
+    assert report["primary"]["ties"] == 2
+    assert report["primary"]["mean"] == 22 / 24
+    altered = report["altered"]["overall"]
+    assert altered["across"]["usable"] == 94
+    assert altered["shared_misses"]["arms"]["cited"]["unusable"] == 1
+    assert altered["slots"]["A1"]["unusable"] == 1
+    harm = report["clean"]["overall"]["initially_correct"]["arms"]["misleading"]
+    assert (harm["spoiled"], harm["unusable"]) == (23, 1)
+
+
+def test_all_attempts_failed_is_no_pair_evidence(fixture):
+    plan, ledger = fixture
+    for row in ledger:
+        row[1:] = ["failed" if row[0].split("/")[-1] in FIRST else "unrun", None]
+    report = study(plan, ledger, completed=True)
+    assert report["primary"]["ties"] == 24
+    assert report["primary"]["interpretation"] == "inconclusive"
+    assert report["clean"]["overall"]["within"]["both_wrong_rate"] is None
+
+
+def test_no_inference_for_partial_or_inconsistent_data(fixture):
+    plan, ledger = fixture
+    extra = ["other", "reported", "13"]
+    for bad in [ledger[1:], ledger + [ledger[0]], ledger + [extra]]:
+        out = study(plan, bad, completed=True)
+        assert out["primary"] is None and out["issues"]
+    assert study(plan, ledger, completed=False)["primary"] is None
+    for slot, status in [("A2", "withheld"), ("cited", "unrun"), ("A1", "failed")]:
+        replace(ledger, "x00/clean/" + slot, status)
+        assert study(plan, ledger, completed=True)["primary"] is None
+        replace(ledger, "x00/clean/" + slot, "reported", "10")
+
+
+def test_reject_bad_slot_and_unbalanced_plan(fixture):
+    plan, ledger = fixture
+    with pytest.raises(ValueError):
+        study(plan, [["x", "failed", "10"]], completed=True)
+    plan["families"][0]["focal"] = "B1"
+    with pytest.raises(ValueError, match="two families"):
+        study(plan, ledger, completed=True)
+
+
+def test_cli_checks_exact_plan_bytes(fixture, tmp_path, capsys):
+    plan, ledger = fixture
+    p, l = tmp_path / "plan", tmp_path / "ledger"
+    p.write_text(json.dumps(plan))
+    l.write_text(json.dumps(ledger))
+    args = [str(p), str(l), "--plan-sha256", hashlib.sha256(p.read_bytes()).hexdigest(),
+            "--run-status", "completed"]
+    assert main(args) == 0
+    assert json.loads(capsys.readouterr().out)["primary"]["wins"] == 24
+    l.write_text("[]")
+    assert main(args) == 1
+    p.write_bytes(p.read_bytes() + b"\n")
+    with pytest.raises(SystemExit) as err:
+        main(args)
+    assert err.value.code == 2

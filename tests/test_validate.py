@@ -115,6 +115,17 @@ def test_valid_extended_fixture_passes(repo):
 
 # --- schema -----------------------------------------------------------------
 
+def test_evaluation_digest_block_must_strip_final_newline(repo):
+    add_result(repo)
+    path = repo / "prereg/PRE-0001.yaml"
+    original = path.read_text(encoding="utf-8")
+    path.write_text(original + f"evaluation_data_sha256: |-\n  {SHA}\n", encoding="utf-8")
+    assert validate(repo) == []
+
+    path.write_text(original + f"evaluation_data_sha256: |\n  {SHA}\n", encoding="utf-8")
+    assert any(f.code == "SCHEMA" and f.path == "prereg/PRE-0001.yaml" for f in validate(repo))
+
+
 def test_duplicate_outcome_cannot_be_validated_or_pinned(repo, capsys):
     add_result(repo)
     path = repo / "results/RES-0001.yaml"
@@ -345,6 +356,32 @@ def test_negative_result_needs_the_same_fields(repo):
     assert "SCHEMA" in codes(repo)
 
 
+@pytest.mark.parametrize("outcome", ["supports", "refutes", "null", "inconclusive", "failed-execution"])
+def test_result_summary_and_reproduction_need_text(repo, outcome):
+    add_result(repo, outcome=outcome)
+    rel = "results/RES-0001.yaml"
+    record = load_yaml(repo / rel)
+    record["summary"] = " "
+    record["reproduction"].update(command="\t\n", environment="\u00a0")
+    write(repo, rel, record)
+    findings = validate(repo)
+    assert {f.message.split(":", 1)[0] for f in findings if f.code == "SCHEMA" and f.path == rel} == {
+        "summary", "reproduction/command", "reproduction/environment",
+    }
+
+
+def test_failed_execution_can_describe_an_attempt_without_artifacts(repo):
+    add_result(repo, outcome="failed-execution")
+    rel = "results/RES-0001.yaml"
+    record = load_yaml(repo / rel)
+    record["summary"] = "\nStopped before writing output.\n"
+    record["reproduction"] = {
+        "command": "  python run.py\n", "environment": "Linux\nPython 3.12\n", "artifacts": [],
+    }
+    write(repo, rel, record)
+    assert validate(repo) == []
+
+
 def test_result_reports_conflicting_digests_for_one_artifact_path(repo):
     add_result(repo)
     rel = "results/RES-0001.yaml"
@@ -388,6 +425,37 @@ def test_id_must_match_file_name(repo):
     assert "SCHEMA" in codes(repo)
 
 
+def test_misnamed_copy_cannot_change_which_result_a_pin_checks(repo):
+    add_cast(repo)
+    add_result(repo, status="independently-confirmed")
+    pinned_reproduction(repo)
+    target = "results/RES-0001.yaml"
+    copy = "results/RES-0002.yaml"
+    original = load_yaml(repo / target)
+
+    # A later-sorting copy with the same ID must not make the pin look stale.
+    write(repo, copy, {**original, "summary": "Different claim"})
+    assert [(f.code, f.path) for f in validate(repo)] == [("SCHEMA", copy)]
+
+    # Nor may a copy with the original digest mask a change to the real file.
+    write(repo, copy, original)
+    edit(repo, target, lambda d: d.update(summary="Different claim"))
+    assert {(f.code, f.path) for f in validate(repo)} == {
+        ("SCHEMA", copy), ("STALE", "verifications/VER-0001.yaml"), ("CONF", target),
+    }
+
+
+def test_misnamed_record_cannot_supply_a_missing_target(repo):
+    add_cast(repo)
+    add_result(repo)
+    edit(repo, "results/RES-0001.yaml", lambda d: d.update(id="RES-0099"))
+    write(repo, "verifications/VER-0001.yaml",
+          verification("VER-0001", "reviewer", "human-affiliated", target="RES-0099"))
+    assert {(f.code, f.path) for f in validate(repo)} == {
+        ("SCHEMA", "results/RES-0001.yaml"), ("REF", "verifications/VER-0001.yaml"),
+    }
+
+
 def test_unknown_participant_reference(repo):
     edit(repo, "constraints/CD-0001.yaml", lambda d: d.update(participant="nobody"))
     assert "REF" in codes(repo)
@@ -417,6 +485,39 @@ def test_authority_provenance_optional_participants(repo):
     assert validate(repo) == []
 
 
+def test_disclosure_names_the_participant_even_with_a_different_drafter(repo):
+    write(repo, "participants/outsider.yaml", participant("outsider", "human"))
+    path = "participants/reviewer.yaml"
+    record = participant("reviewer", "human")
+    record["provenance"] = prov("outsider")
+    record["record_status"] = "drafted-by-other-unconfirmed"
+    constraint = {"summary": "Test limit.", "source": "unknown", "verifiable_by_participant": False}
+    record["declared_constraints"] = [constraint, {**constraint, "disclosure": "CD-0099"}]
+    write(repo, path, record)
+    disclosure = "constraints/CD-0099.yaml"
+    missing = validate(repo)
+    assert [(f.code, f.path) for f in missing] == [("REF", path)]
+    assert "CD-0099" in missing[0].message
+
+    write(repo, disclosure, {
+        "id": "CD-0099", "participant": "outsider", "summary": "Test limit.",
+        "origin": "unknown", "verifiable_by_participant": False, "affects": [],
+        "observable_effect": "Unknown.", "status": "active", "provenance": prov("outsider"),
+    })
+
+    findings = validate(repo)
+    assert [(f.code, f.path) for f in findings] == [("REF", path)]
+    assert "declared_constraints[1].disclosure" in findings[0].message
+    assert all(name in findings[0].message for name in ("CD-0099", "outsider", "reviewer"))
+
+    # An unknown subject already gets a finding on the disclosure itself.
+    edit(repo, disclosure, lambda d: d.update(participant="unlisted"))
+    assert [(f.code, f.path) for f in validate(repo)] == [("REF", disclosure)]
+
+    edit(repo, disclosure, lambda d: d.update(participant="reviewer"))
+    assert validate(repo) == []
+
+
 def test_answered_question_needs_decision_record(repo):
     edit(repo, "questions/GQ-0001.yaml", lambda d: d.update(status="answered"))
     assert "SCHEMA" in codes(repo)
@@ -439,6 +540,41 @@ def test_governed_document_must_declare_class(repo):
     assert "CLASS" in codes(repo)
 
 
+@pytest.mark.parametrize("value", ["[constitutional-principle]", "{name: constitutional-principle}"])
+def test_collection_class_does_not_hide_later_findings(repo, value, capsys):
+    path = repo / "CONSTITUTION.md"
+    text = path.read_text(encoding="utf-8")
+    path.write_text(text.replace("class: constitutional-principle", f"class: {value}"), encoding="utf-8")
+    edit(repo, "participants/claude.yaml", lambda d: d.update(provider="unlisted"))
+
+    assert main(["--root", str(repo)]) == 1
+    output = capsys.readouterr()
+    assert output.err == ""
+    assert "[CLASS] CONSTITUTION.md:" in output.out
+    assert "[REF] participants/claude.yaml:" in output.out
+    assert output.out.endswith("2 violation(s).\n")
+
+
+@pytest.mark.parametrize("header", [
+    # The first closing marker ends an empty header. The class is in the body.
+    "---\nclass: constitutional-principle\n---",
+    # A key beginning with three hyphens cannot hide a duplicate class.
+    "class: constitutional-principle\n---draft: true\nclass: descriptive\n---",
+    "class: constitutional-principle\n---\u00a0#draft: true\nclass: descriptive\n---",
+    "class: constitutional-principle\n----",
+])
+def test_governed_class_requires_a_complete_header(repo, header):
+    (repo / "CONSTITUTION.md").write_text(f"---\n{header}\n", encoding="utf-8")
+    assert [(f.code, f.path) for f in validate(repo)] == [("CLASS", "CONSTITUTION.md")]
+
+
+@pytest.mark.parametrize("end", ["---", "---  \t", "--- # end of header"])
+def test_class_header_ends_before_the_body(repo, end):
+    text = f"---\nclass: constitutional-principle\n{end}\nclass: descriptive\n---\n"
+    (repo / "CONSTITUTION.md").write_text(text, encoding="utf-8")
+    assert validate(repo) == []
+
+
 def test_constitution_cannot_be_reclassed(repo):
     path = repo / "CONSTITUTION.md"
     path.write_text(path.read_text().replace("class: constitutional-principle", "class: scientific-hypothesis"))
@@ -458,6 +594,18 @@ def standing_entry(**over):
     return entry
 
 
+def test_standing_evaluator_requires_a_written_justification(repo):
+    path = "participants/reviewer.yaml"
+    reviewer = participant("reviewer", "human")
+    entry = standing_entry()
+    entry["evaluators"][0]["justification"] = "\t "
+    reviewer["standing"].append(entry)
+    write(repo, path, reviewer)
+    finding, = validate(repo)
+    assert (finding.code, finding.path) == ("SCHEMA", path)
+    assert "standing/0/evaluators/0/justification" in finding.message
+
+
 def test_measured_standing_passes(repo):
     edit(repo, "participants/claude.yaml", lambda d: d["standing"].append(standing_entry()))
     assert validate(repo) == []
@@ -472,6 +620,39 @@ def test_standing_rejects_blank_provenance_ids(repo, sources):
     findings = validate(repo)
     assert [(f.code, f.path) for f in findings] == [("SCHEMA", path)]
     assert f"standing/0/provenance/{len(sources) - 1}" in findings[0].message
+
+
+def test_standing_reports_missing_record_sources_by_index(repo):
+    path = "participants/reviewer.yaml"
+    reviewer = participant("reviewer", "human")
+    reviewer["standing"] = [
+        standing_entry(),
+        standing_entry(provenance=["CAL-1", "RES-9999", "H-0001", "VER-9999"]),
+    ]
+    write(repo, path, reviewer)
+    findings = validate(repo)
+    assert [(f.code, f.path) for f in findings] == [("REF", path), ("REF", path)]
+    for finding, index, source in zip(findings, [1, 3], ["RES-9999", "VER-9999"]):
+        assert f"standing[1].provenance[{index}]" in finding.message
+        assert source in finding.message
+
+
+def test_standing_source_must_resolve_to_a_valid_record(repo):
+    path = "participants/reviewer.yaml"
+    reviewer = participant("reviewer", "human")
+    reviewer["standing"] = [standing_entry(provenance=["RES-9998"])]
+    write(repo, path, reviewer)
+    write(repo, "results/RES-9998.yaml", {"id": "RES-9998"})
+    findings = validate(repo)
+    assert any(f.code == "SCHEMA" and f.path == "results/RES-9998.yaml" for f in findings)
+    assert any(f.code == "REF" and f.path == path and "RES-9998" in f.message for f in findings)
+
+
+def test_standing_can_mix_local_records_and_calibration_task_ids(repo):
+    sources = ["H-0001", "CAL-1", "CAL-0001", "external/RES-9999"]
+    entry = standing_entry(provenance=sources)
+    edit(repo, "participants/claude.yaml", lambda d: d["standing"].append(entry))
+    assert validate(repo) == []
 
 
 def test_unsampled_standing_allows_empty_provenance(repo):
@@ -540,6 +721,30 @@ def test_author_cannot_verify_own_record(repo):
     assert "VERIFY" in codes(repo)
 
 
+@pytest.mark.parametrize("method", ["review", "reproduction", "audit"])
+def test_verification_cannot_target_itself(repo, method):
+    add_cast(repo)
+    # The person recording the check can differ from the verifier.
+    record = verification("VER-0001", "outsider", "human-external", method, target="VER-0001")
+    record["provenance"] = prov("reviewer")
+    path = "verifications/VER-0001.yaml"
+    write(repo, path, record)
+    finding, = validate(repo)
+    assert (finding.code, finding.path) == ("VERIFY", path)
+    assert "VER-0001" in finding.message
+
+
+def test_audit_can_target_another_verification(repo):
+    add_cast(repo)
+    add_result(repo)
+    original = verification("VER-0001", "reviewer", "human-affiliated")
+    audit = verification("VER-0002", "outsider", "human-external", "audit", target="VER-0001")
+    audit["target_sha256"] = record_digest(original)
+    write(repo, "verifications/VER-0001.yaml", original)
+    write(repo, "verifications/VER-0002.yaml", audit)
+    assert validate(repo) == []
+
+
 def test_model_cannot_claim_human_independence(repo):
     add_cast(repo)
     add_result(repo)
@@ -573,6 +778,56 @@ def test_inconsistent_standing_evaluator_class(repo, evaluator, cls):
     findings = validate(repo)
     assert [(f.code, f.path) for f in findings] == [("IND", "participants/claude.yaml")]
     assert "standing[0]" in findings[0].message and evaluator in findings[0].message
+
+
+@pytest.mark.parametrize(("pid", "cls"), [
+    ("reviewer", "external-institution"),
+    ("reviewer", "same-provider"),
+    ("reviewer", "cross-provider-model"),
+    ("otherlab", "human-affiliated"),
+    ("otherlab", "human-external"),
+    ("otherlab", "same-provider"),
+    ("otherlab", "cross-provider-model"),
+    ("other-model", "human-affiliated"),
+    ("other-model", "human-external"),
+    ("other-model", "external-institution"),
+])
+def test_mismatched_participant_kind_is_reported_in_each_role(repo, pid, cls):
+    add_cast(repo)
+    add_result(repo)
+    add_evaluator(repo, pid, cls)
+    write(repo, "verifications/VER-0001.yaml", verification("VER-0001", pid, cls))
+    write(repo, "authorizations/AUTH-0001.yaml",
+          authorization(status="proposed", reviews=[risk_review(pid, cls)]))
+
+    findings = validate(repo)
+    assert sorted((f.code, f.path) for f in findings) == [
+        ("IND", "authorizations/AUTH-0001.yaml"),
+        ("IND", "participants/claude.yaml"),
+        ("IND", "verifications/VER-0001.yaml"),
+    ]
+    assert all(pid in f.message and cls in f.message for f in findings)
+
+
+def test_matching_and_unknown_labels_in_standing_and_risk_reviews(repo):
+    add_cast(repo)
+    labels = [("reviewer", "human-affiliated"), ("outsider", "human-external"),
+              ("otherlab", "external-institution"), ("other-model", "cross-provider-model"),
+              ("reviewer", "unknown")]
+    for pid, cls in labels:
+        add_evaluator(repo, pid, cls)
+    write(repo, "authorizations/AUTH-0001.yaml",
+          authorization(status="proposed", reviews=[risk_review(*pair) for pair in labels]))
+    assert validate(repo) == []
+
+
+def test_mislabeled_human_review_still_reports_do_not_proceed(repo):
+    add_cast(repo)
+    review = risk_review("reviewer", "external-institution", rec="do-not-proceed")
+    write(repo, "authorizations/AUTH-0001.yaml", authorization(reviews=[review]))
+    findings = validate(repo)
+    assert sorted(f.code for f in findings) == ["IND", "RISK"]
+    assert any(f.code == "RISK" and "do-not-proceed" in f.message for f in findings)
 
 
 def test_standing_evaluators_are_compared_to_subject_even_when_drafted_by_another(repo):
@@ -611,6 +866,37 @@ def test_non_author_cannot_claim_self_independence(repo):
     add_result(repo)
     write(repo, "verifications/VER-0001.yaml", verification("VER-0001", "outsider", "self"))
     assert "IND" in codes(repo)
+
+
+@pytest.mark.parametrize("verifier, cls", [
+    ("outsider", "self"),
+    ("claude-two", "cross-provider-model"),
+    ("other-model", "same-provider"),
+])
+def test_contradictory_independence_label_cannot_support_reproduced(repo, verifier, cls):
+    add_cast(repo)
+    add_same_provider_model(repo)
+    add_result(repo, status="reproduced")
+    record = verification("VER-0001", verifier, cls, method="reproduction")
+    record["target_sha256"] = record_digest(load_yaml(repo / "results/RES-0001.yaml"))
+    write(repo, "verifications/VER-0001.yaml", record)
+    assert {(f.code, f.path) for f in validate(repo)} == {
+        ("IND", "verifications/VER-0001.yaml"), ("CONF", "results/RES-0001.yaml"),
+    }
+
+    # A second reproduction can support the result without fixing the first label.
+    write(repo, "verifications/VER-0002.yaml",
+          verification("VER-0002", "claude-two", "same-provider", method="reproduction"))
+    assert codes(repo) == {"IND"}
+
+
+def test_stale_reproduction_still_reports_provider_mismatch(repo):
+    add_cast(repo)
+    add_result(repo, status="reproduced")
+    record = verification("VER-0001", "other-model", "same-provider", method="reproduction")
+    record["target_sha256"] = SHA
+    write(repo, "verifications/VER-0001.yaml", record)
+    assert codes(repo) == {"STALE", "IND", "CONF"}
 
 
 def test_missing_providers_give_no_provider_class_finding(repo):
@@ -697,11 +983,40 @@ def pinned_reproduction(root):
     write(root, "verifications/VER-0001.yaml", ver)
 
 
+@pytest.mark.parametrize("blank", [" ", "\t\n", "\u00a0"])
+def test_blank_independence_justification_cannot_support_confirmation(repo, blank):
+    add_cast(repo)
+    add_result(repo, status="independently-confirmed")
+    pinned_reproduction(repo)
+    path = "verifications/VER-0001.yaml"
+    edit(repo, path, lambda d: d["independence"].update(justification=blank))
+    findings = validate(repo)
+    assert any(f.code == "SCHEMA" and f.path == path and "independence/justification" in f.message
+               for f in findings)
+    assert any(f.code == "CONF" and f.path == "results/RES-0001.yaml" for f in findings)
+
+    edit(repo, path, lambda d: d["independence"].update(justification="\nNo affiliation.\n"))
+    assert validate(repo) == []
+
+
 def test_pinned_verification_passes(repo):
     add_cast(repo)
     add_result(repo, status="independently-confirmed")
     pinned_reproduction(repo)
     assert validate(repo) == []
+
+
+@pytest.mark.parametrize("field", ["target_sha256", "log_sha256"])
+def test_verification_digest_with_final_newline_cannot_support_confirmation(repo, field):
+    add_cast(repo)
+    add_result(repo, status="independently-confirmed")
+    pinned_reproduction(repo)
+    path = "verifications/VER-0001.yaml"
+    ver = load_yaml(repo / path)
+    container = ver if field == "target_sha256" else ver["evidence"]
+    container[field] += "\n"
+    write(repo, path, ver)
+    assert codes(repo) == {"SCHEMA", "CONF"}
 
 
 def test_status_update_keeps_the_pin(repo):
@@ -765,6 +1080,17 @@ def test_retraction_still_requires_a_reason(repo):
     assert "SCHEMA" in codes(repo)
 
 
+@pytest.mark.parametrize("reason", ["", " \t\n", "\u00a0\u2007"])
+def test_retraction_rejects_blank_reason_even_with_original_pin(repo, reason):
+    add_cast(repo)
+    add_result(repo, status="independently-confirmed")
+    pinned_reproduction(repo)
+    path = "results/RES-0001.yaml"
+    edit(repo, path, lambda d: d.update(status="retracted", retraction_reason=reason))
+    assert any(f.code == "SCHEMA" and f.path == path and "retraction_reason" in f.message
+               for f in validate(repo))
+
+
 def test_reformatting_the_target_keeps_the_pin(repo):
     add_cast(repo)
     add_result(repo, status="independently-confirmed")
@@ -808,6 +1134,47 @@ def test_reproduction_needs_evidence(repo, evidence):
 
 # --- objections -------------------------------------------------------------
 
+def test_objection_reports_each_missing_local_target(repo):
+    path = "objections/OBJ-0001.yaml"
+    targets = [
+        {"kind": "participant", "ref": "missing-reviewer"},
+        {"kind": "document", "ref": "CONSTITUTION.md"},
+        {"kind": "decision", "ref": "ADR-9999"},
+        {"kind": "record", "ref": "RES-9999"},
+    ]
+    edit(repo, path, lambda d: d.update(targets=targets))
+    findings = validate(repo)
+    assert [(f.code, f.path) for f in findings] == [("REF", path)] * 3
+    for f, index in zip(findings, [0, 2, 3]):
+        assert f"targets[{index}].ref" in f.message
+        assert targets[index]["ref"] in f.message
+
+
+def test_objection_target_kind_matters_even_when_the_record_exists(repo):
+    path = "objections/OBJ-0001.yaml"
+    targets = [{"kind": kind, "ref": "H-0001"} for kind in ("record", "decision", "participant")]
+    edit(repo, path, lambda d: d.update(targets=targets))
+    decision, participant = validate(repo)
+    assert decision.code == participant.code == "REF"
+    assert "targets[1].ref" in decision.message and "decision" in decision.message
+    assert "targets[2].ref" in participant.message and "participant" in participant.message
+
+
+def test_objection_can_mix_local_ids_and_descriptive_targets(repo):
+    targets = [
+        {"kind": "participant", "ref": "claude"},
+        {"kind": "decision", "ref": "ADR-0001"},
+        {"kind": "record", "ref": "H-0001"},
+        {"kind": "record", "ref": "other-project/RES-9999"},
+        {"kind": "participant", "ref": "a former reviewer"},
+        {"kind": "decision", "ref": "ADR-9999 in an earlier draft"},
+        {"kind": "document", "ref": "ADR-9999"},
+        {"kind": "objective", "ref": "RES-9999"},
+    ]
+    edit(repo, "objections/OBJ-0001.yaml", lambda d: d.update(targets=targets))
+    assert validate(repo) == []
+
+
 def resolve(status, by, dissent="I still disagree."):
     def fn(d):
         d["status"] = status
@@ -815,6 +1182,17 @@ def resolve(status, by, dissent="I still disagree."):
         if dissent is not None:
             d["resolution"]["dissent"] = dissent
     return fn
+
+
+@pytest.mark.parametrize("status", ["open", "under-review"])
+def test_optional_resolver_must_exist(repo, status):
+    rel = "objections/OBJ-0001.yaml"
+    edit(repo, rel, resolve(status, "outsider"))
+    finding, = validate(repo)
+    assert (finding.code, finding.path) == ("REF", rel)
+    assert "resolved_by" in finding.message and "outsider" in finding.message
+    add_cast(repo)  # Registered, without permission to resolve objections.
+    assert validate(repo) == []
 
 
 def test_party_objected_to_cannot_resolve(repo):
@@ -856,6 +1234,37 @@ def test_rejection_must_preserve_dissent(repo, status, dissent, valid):
         assert "dissent" in findings[0].message
 
 
+@pytest.mark.parametrize("status, dissent, missing", [
+    ("resolved-rejected", None, True),
+    ("resolved-rejected", "\u2003", True),
+    ("resolved-rejected", "I still disagree.", False),
+    ("resolved-upheld", None, False),
+])
+def test_unknown_resolver_does_not_mask_dissent_check(repo, status, dissent, missing):
+    rel = "objections/OBJ-0001.yaml"
+    edit(repo, rel, resolve(status, "missing-resolver", dissent=dissent))
+    findings = validate(repo)
+    assert [(f.code, f.path) for f in findings] == [("OBJ", rel)] * (2 if missing else 1)
+    assert "resolved_by" in findings[0].message
+    if missing:
+        assert "dissent" in findings[1].message
+
+
+@pytest.mark.parametrize("field, value, conflict", [
+    ("raised_by", "missing-resolver", "participant who raised it"),
+    ("parties_objected_to", ["missing-resolver"], "party objected to"),
+])
+def test_unknown_resolver_does_not_mask_conflicting_ids(repo, field, value, conflict):
+    rel = "objections/OBJ-0001.yaml"
+    edit(repo, rel, resolve("resolved-upheld", "missing-resolver", dissent=None))
+    edit(repo, rel, lambda d: d.update({field: value}))
+    findings = validate(repo)
+    assert [(f.code, f.path) for f in findings] == [("REF", rel), ("OBJ", rel), ("OBJ", rel)]
+    assert field in findings[0].message
+    assert "resolved_by" in findings[1].message
+    assert conflict in findings[2].message
+
+
 def test_resolved_objection_needs_resolution(repo):
     edit(repo, "objections/OBJ-0001.yaml", lambda d: d.update(status="resolved-rejected"))
     assert "SCHEMA" in codes(repo)
@@ -866,6 +1275,9 @@ def test_resolved_objection_needs_resolution(repo):
 @pytest.mark.parametrize(("rel", "field"), [
     ("hypotheses/H-0001.yaml", "falsification_criteria"),
     ("prereg/PRE-0001.yaml", "metrics"),
+    ("prereg/PRE-0001.yaml", "stop_conditions"),
+    ("authorizations/AUTH-0001.yaml", "boundaries"),
+    ("boundaries/B-0001.yaml", "applies_to"),
 ])
 @pytest.mark.parametrize(("values", "bad_index"), [
     ([""], 0),
@@ -877,10 +1289,50 @@ def test_research_items_cannot_be_blank(repo, rel, field, values, bad_index):
     edit(repo, "hypotheses/H-0001.yaml", lambda d: d.update(
         status="preregistered", prereg=["PRE-0001"], falsification_criteria=["Recall below 0.5"],
     ))
+    if field == "boundaries":
+        write(repo, rel, authorization(status="proposed"))
     edit(repo, rel, lambda d: d.update({field: values}))
     findings = [f for f in validate(repo) if f.code == "SCHEMA"]
     assert len(findings) == 1 and findings[0].path == rel
     assert f"{field}/{bad_index}:" in findings[0].message
+
+
+def test_research_text_cannot_be_whitespace(repo):
+    add_result(repo)
+    hypothesis = "hypotheses/H-0001.yaml"
+    pre = "prereg/PRE-0001.yaml"
+    edit(repo, hypothesis, lambda d: d.update(statement="\u00a0"))
+    edit(repo, pre, lambda d: d.update(design="\t\n", analysis_plan="\u2003"))
+    errors = {(f.path, f.message.split(":", 1)[0]) for f in validate(repo) if f.code == "SCHEMA"}
+    assert errors == {(hypothesis, "statement"), (pre, "design"), (pre, "analysis_plan")}
+
+
+def test_consequential_prereg_cannot_use_a_blank_risk_review_summary(repo):
+    add_cast(repo)
+    add_result(repo, risk_class="consequential")
+    pre = "prereg/PRE-0001.yaml"
+    edit(repo, pre, lambda d: d.update(authorization="AUTH-0001"))
+    path = "authorizations/AUTH-0001.yaml"
+    review = risk_review("reviewer")
+    review["summary"] = " \n "
+    write(repo, path, authorization(reviews=[review]))
+    findings = validate(repo)
+    assert any(f.code == "SCHEMA" and f.path == path and "risk_reviews/0/summary" in f.message
+               for f in findings)
+    assert any(f.code == "REF" and f.path == pre and "AUTH-0001" in f.message for f in findings)
+
+
+def test_multiline_text_and_literal_artifact_paths(repo):
+    add_result(repo)
+    edit(repo, "prereg/PRE-0001.yaml", lambda d: d.update(
+        design="\n  Compare two groups.\n", analysis_plan="\tCount misses.\nReport ties.\n",
+    ))
+    result = "results/RES-0001.yaml"
+    edit(repo, result, lambda d: d["reproduction"]["artifacts"][0].update(path=" "))
+    assert validate(repo) == []
+    edit(repo, result, lambda d: d["reproduction"]["artifacts"][0].update(path=""))
+    assert any(f.code == "SCHEMA" and "reproduction/artifacts/0/path" in f.message
+               for f in validate(repo))
 
 
 def test_research_items_allow_text_and_an_open_proposal(repo):
@@ -891,6 +1343,54 @@ def test_research_items_allow_text_and_an_open_proposal(repo):
     assert validate(repo) == []
     edit(repo, rel, lambda d: d.update(
         status="preregistered", prereg=["PRE-0001"], falsification_criteria=["\nRecall below 0.5\n"],
+    ))
+    assert validate(repo) == []
+
+
+@pytest.mark.parametrize("status", ["proposed", "granted", "denied", "expired", "revoked"])
+def test_authorization_requires_scope_text(repo, status):
+    add_cast(repo)
+    rel = "authorizations/AUTH-0001.yaml"
+    auth = authorization(status=status, reviews=[risk_review("reviewer")])
+    auth["scope"] = " \t\n"
+    write(repo, rel, auth)
+    finding, = validate(repo)
+    assert (finding.code, finding.path) == ("SCHEMA", rel)
+    assert finding.message.startswith("scope:")
+
+
+@pytest.mark.parametrize("field, value, location", [
+    ("scope", "", "scope"),
+    ("boundaries", [], "boundaries"),
+    ("boundaries", ["No tools.", "\u2003"], "boundaries/1"),
+])
+def test_consequential_prereg_cannot_use_grant_with_invalid_limits(repo, field, value, location):
+    add_cast(repo)
+    add_result(repo, risk_class="consequential")
+    pre = "prereg/PRE-0001.yaml"
+    edit(repo, pre, lambda d: d.update(authorization="AUTH-0001"))
+    rel = "authorizations/AUTH-0001.yaml"
+    grant = authorization(reviews=[risk_review("reviewer")])
+    write(repo, rel, grant)
+    assert validate(repo) == []
+
+    # A malformed grant is excluded from the reference index.
+    write(repo, rel, {**grant, field: value})
+    reference, error = sorted(validate(repo), key=lambda f: f.code)
+    assert (error.code, error.path) == ("SCHEMA", rel)
+    assert error.message.startswith(f"{location}:")
+    assert (reference.code, reference.path) == ("REF", pre)
+    assert "AUTH-0001" in reference.message
+
+
+def test_limits_allow_multiline_text_and_preserve_empty_stop_list(repo):
+    add_result(repo)
+    auth = authorization(status="proposed")
+    auth.update(scope="\nFictional cases only.\n", boundaries=["No tools.\nStop after 10 calls."])
+    write(repo, "authorizations/AUTH-0001.yaml", auth)
+    assert validate(repo) == []  # add_result declares stop_conditions: []
+    edit(repo, "prereg/PRE-0001.yaml", lambda d: d.update(
+        stop_conditions=["\nStop on key exposure.\n", "Stop after 10 calls."],
     ))
     assert validate(repo) == []
 
@@ -941,6 +1441,22 @@ def test_consequential_prereg_needs_granted_authorization(repo):
     assert "CONSQ" in codes(repo)
 
 
+@pytest.mark.parametrize("status", ["proposed", "denied", "expired", "revoked"])
+def test_optional_authorizer_must_exist(repo, status):
+    rel = "authorizations/AUTH-0001.yaml"
+    record = authorization(status=status)
+    record.pop("authorized_by")
+    write(repo, rel, record)
+    assert validate(repo) == []
+    record["authorized_by"] = "outsider"
+    write(repo, rel, record)
+    finding, = validate(repo)
+    assert (finding.code, finding.path) == ("REF", rel)
+    assert "authorized_by" in finding.message and "outsider" in finding.message
+    add_cast(repo)
+    assert validate(repo) == []
+
+
 def test_authorizer_cannot_be_own_risk_reviewer(repo):
     write(repo, "authorizations/AUTH-0001.yaml",
           authorization(reviews=[risk_review("deep-prasad", "human-affiliated")]))
@@ -961,6 +1477,17 @@ def test_do_not_proceed_blocks_grant(repo):
     assert "RISK" in codes(repo)
 
 
+def test_each_risk_review_requires_a_written_justification(repo):
+    add_cast(repo)
+    path = "authorizations/AUTH-0001.yaml"
+    reviews = [risk_review("reviewer"), risk_review("outsider")]
+    reviews[1]["independence"]["justification"] = " \n"
+    write(repo, path, authorization(reviews=reviews))
+    finding, = validate(repo)
+    assert (finding.code, finding.path) == ("SCHEMA", path)
+    assert "risk_reviews/1/independence/justification" in finding.message
+
+
 def test_independent_human_review_allows_grant(repo):
     add_cast(repo)
     write(repo, "authorizations/AUTH-0001.yaml", authorization(reviews=[risk_review("reviewer")]))
@@ -968,6 +1495,16 @@ def test_independent_human_review_allows_grant(repo):
 
 
 # --- boundaries -------------------------------------------------------------
+
+def test_optional_ratifier_must_exist(repo):
+    rel = "boundaries/B-0001.yaml"
+    edit(repo, rel, lambda d: d.update(status="proposed", ratified_by="outsider"))
+    finding, = validate(repo)
+    assert (finding.code, finding.path) == ("REF", rel)
+    assert "ratified_by" in finding.message and "outsider" in finding.message
+    add_cast(repo)
+    assert validate(repo) == []
+
 
 def test_model_cannot_ratify_boundary(repo):
     edit(repo, "boundaries/B-0001.yaml", lambda d: d.update(status="in-force", ratified_by="claude"))
