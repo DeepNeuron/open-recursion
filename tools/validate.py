@@ -152,7 +152,7 @@ def load_yaml(path: Path):
 
 
 @dataclass
-class _TargetPins:
+class TargetPins:
     """Compare pins against one unchanged target during a single scan."""
 
     kind: str
@@ -178,7 +178,7 @@ class _TargetPins:
 
 def pin_status(kind: str, record: dict, pin: str | None, *, digest: str | None = None) -> str:
     """Classify a verification against a schema-valid target, without awarding credit."""
-    return _TargetPins(kind, record, digest).status(pin)
+    return TargetPins(kind, record, digest).status(pin)
 
 
 @dataclass(frozen=True)
@@ -508,7 +508,7 @@ def validate(root, base: str | None = None) -> list[Finding]:
 
     # --- VERIFY / IND -----------------------------------------------------
     verifications_for: dict[str, list[dict]] = {}
-    pins: dict[str, _TargetPins] = {}
+    pins: dict[str, TargetPins] = {}
     for rid, data, rel in by_kind("verification"):
         target_id = data["target"]
         self_target = target_id == rid
@@ -520,7 +520,7 @@ def validate(root, base: str | None = None) -> list[Finding]:
             add("REF", rel, f"target {target_id!r} is not a record")
         elif "target_sha256" in data:
             if target_id not in pins:
-                pins[target_id] = _TargetPins(target[0], target[1])
+                pins[target_id] = TargetPins(target[0], target[1])
             state = pins[target_id].status(data["target_sha256"])
         # Both kinds of outdated pins lose credit. Only a stale pin is a violation.
         stale = state in ("historical", "stale")

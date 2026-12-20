@@ -7,7 +7,7 @@ from pathlib import Path
 
 import yaml
 
-from validate import load_schemas, load_yaml, pin_status, record_digest
+from validate import TargetPins, load_schemas, load_yaml, record_digest
 
 ROOT = Path(__file__).resolve().parent.parent
 NOTICE = ("This report describes records on disk. Pins check the recorded target, "
@@ -64,6 +64,7 @@ def trace(root, result_id):
               "mixed_recorded_outcomes": False, "gaps": gaps}
     if result is not None:
         digest = record_digest(result)
+        pins = TargetPins("result", result, digest)
         report["result"].update(status=result["status"], outcome=result["outcome"], digest=digest)
         report["result"]["deviations_from_prereg"] = result["deviations_from_prereg"]
         if result["status"] == "retracted":
@@ -88,7 +89,7 @@ def trace(root, result_id):
         if result is None:
             state = "unpinned" if pin is None else "target-unavailable"
         else:
-            state = pin_status("result", result, pin, digest=digest)
+            state = pins.status(pin)
         report["verifications"].append(_verification_row(verification, state))
 
     outcomes = {row["outcome"] for row in report["verifications"]}

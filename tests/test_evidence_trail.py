@@ -88,6 +88,41 @@ def test_historical_and_current_pins_follow_the_validator(repo):
     assert (repo / "verifications/VER-0001.yaml").read_bytes() == original
 
 
+def test_trail_reuses_the_original_digest_only_within_one_scan(repo, monkeypatch):
+    from evidence_trail import trace
+
+    add_result(repo)
+    path = "results/RES-0001.yaml"
+    original = record_digest(load_yaml(repo / path))
+    edit(repo, path, lambda r: r.update(status="retracted", retraction_reason="Wrong units"))
+    current = record_digest(load_yaml(repo / path))
+    for i, pin in enumerate((original, current, "0" * 64, original), 1):
+        vid = f"VER-{i:04d}"
+        row = verification(vid, "outsider", "human-external")
+        write(repo, f"verifications/{vid}.yaml", dict(row, target_sha256=pin))
+
+    calls = []
+
+    def counted(record):
+        digest = record_digest(record)
+        calls.append(digest)
+        return digest
+
+    monkeypatch.setattr("validate.record_digest", counted)
+    monkeypatch.setattr("evidence_trail.record_digest", counted)
+    report = trace(repo, "RES-0001")
+    assert [v["pin_status"] for v in report["verifications"]] == [
+        "historical", "matches", "stale", "historical",
+    ]
+    assert calls == [current, original]
+
+    edit(repo, path, lambda r: r.update(summary="Corrected summary"))
+    calls.clear()
+    report = trace(repo, "RES-0001")
+    assert [v["pin_status"] for v in report["verifications"]] == ["stale"] * 4
+    assert len(calls) == 2 and original not in calls and current not in calls
+
+
 def test_active_record_with_a_reason_gets_no_historical_exception(repo):
     add_cast(repo)
     add_result(repo, status="independently-confirmed")
