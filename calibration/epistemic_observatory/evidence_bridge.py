@@ -1,4 +1,5 @@
 """Explicit, offline interpretation of archived observations; no text grading."""
+from collections import defaultdict
 from dataclasses import asdict, dataclass
 from enum import Enum
 from hashlib import sha256
@@ -184,24 +185,24 @@ def validate_bindings(archive, plan):
         raise ValueError("archive pin mismatch")
     inventory = manifest(archive)
     responses = {r["identifier"]: r for r in inventory["responses"]}
-    annotations = {a["identifier"]: a for a in inventory["annotations"]}
+    annotations = defaultdict(dict)
+    for a in inventory["annotations"]:
+        annotations[a["response_id"]][a["identifier"]] = a["annotation_sha256"]
+
     for b in plan.bindings:
+        supplied = {}
         for p in b.evidence:
             r = responses.get(p.response_id)
             if r is None or r["response_sha256"] != p.response_sha256:
                 raise ValueError("unknown or stale response pin")
+            # A bare response pin still requires coverage of any archived annotations.
+            ids = supplied.setdefault(p.response_id, set())
             if p.annotation_id is not None:
-                a = annotations.get(p.annotation_id)
-                if (a is None or a["annotation_sha256"] != p.annotation_sha256
-                        or a["response_id"] != p.response_id):
+                if annotations[p.response_id].get(p.annotation_id) != p.annotation_sha256:
                     raise ValueError("unknown, stale or mismatched annotation pin")
-        # Do not permit a mapping to silently omit another annotation on the same response.
-        for response_id in {p.response_id for p in b.evidence}:
-            required = {a["identifier"] for a in annotations.values()
-                        if a["response_id"] == response_id}
-            supplied = {p.annotation_id for p in b.evidence
-                        if p.response_id == response_id and p.annotation_id is not None}
-            if required != supplied:
+                ids.add(p.annotation_id)
+        for response_id, ids in supplied.items():
+            if ids != annotations[response_id].keys():
                 raise ValueError("binding omits archived annotations")
 
 

@@ -107,3 +107,48 @@ def test_competing_interpretations_and_post_review():
     assert b.attach_report_reviews(first, (dissent,)) == (first, (dissent,))
     with pytest.raises(ValueError, match="stale"):
         b.attach_report_reviews(second, (dissent,))
+
+
+def test_annotation_coverage_is_per_response_and_per_binding():
+    plan = make(b.RetentionInput(("x", "y"), 1))
+    lag, first, second = plan.bindings
+    left, right = pins("r1")  # Two conflicting labels.
+    abstention, = pins("r2")
+    unannotated, = pins("r3")
+    complete = replace(first, evidence=(right, abstention, unannotated, left))
+    b.validate_bindings(ARCHIVE, replace(plan, bindings=(lag, complete, second)))
+
+    # The first target's complete citations cannot cover omissions on the second.
+    bare = replace(abstention, annotation_id=None, annotation_sha256=None)
+    for incomplete in ((left, abstention), (left, right, bare)):
+        with pytest.raises(ValueError, match="omits"):
+            b.validate_bindings(ARCHIVE, replace(plan, bindings=(
+                lag, complete, replace(second, evidence=incomplete),
+            )))
+
+    # The annotation and its digest are real, but they belong to a different response.
+    wrong = replace(unannotated, annotation_id=left.annotation_id,
+                    annotation_sha256=left.annotation_sha256)
+    with pytest.raises(ValueError, match="mismatched annotation"):
+        b.validate_bindings(ARCHIVE, replace(plan, bindings=(
+            lag, complete, replace(second, evidence=(wrong,)),
+        )))
+
+
+def test_reusing_a_response_does_not_rescan_unrelated_annotations(monkeypatch):
+    plan = make(b.RetentionInput(("x",) * 16, 1))
+    inventory = manifest(ARCHIVE)
+    unrelated, = pins("r2")
+    reads = []
+
+    class AnnotationRow(dict):
+        def __getitem__(self, key):
+            if key == "response_id":
+                reads.append(self["identifier"])
+            return super().__getitem__(key)
+
+    inventory["annotations"] = [AnnotationRow(a) for a in inventory["annotations"]]
+    monkeypatch.setattr(b, "manifest", lambda archive: inventory)
+    b.validate_bindings(ARCHIVE, plan)
+    # Only r1 is cited. The r2 abstention should be indexed at most once.
+    assert reads.count(unrelated.annotation_id) <= 1
