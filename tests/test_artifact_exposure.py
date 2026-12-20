@@ -113,3 +113,25 @@ def test_exposure_and_binding_cli(repo, capsys, extra, expected_pairs, expected_
     if expected_rule:
         assert output.startswith(f"[{expected_rule}] {RESULT}:")
         assert output.splitlines()[-1] == "1 violation(s)."
+
+
+def test_json_escapes_preserve_artifact_path_identity(repo, capsys):
+    add_result(repo)
+    baseline = artifact_exposure(repo)
+    result = load_yaml(repo / RESULT)
+    result["reproduction"]["artifacts"] = [
+        {"path": "🚀.csv", "sha256": SHA},
+        {"path": "🚀.csv", "sha256": FLIPPED},
+        {"path": r"\ud83d\ude80.csv", "sha256": SHA},
+    ]
+    # Escape only the first rocket. The third path contains literal backslashes.
+    text = json.dumps(result, ensure_ascii=False).replace("🚀", r"\ud83d\ude80", 1)
+    (repo / RESULT).write_text(text, encoding="utf-8")
+
+    report = artifact_exposure(repo)
+    assert report["same_path_pairs"] - baseline["same_path_pairs"] == 1
+    assert validate_main(["--root", str(repo)]) == 1
+    output = capsys.readouterr().out
+    assert output.startswith(f"[ARTIFACT] {RESULT}:")
+    assert "🚀.csv" in output and "[1]" in output and "[0]" in output
+    assert output.splitlines()[-1] == "1 violation(s)."
