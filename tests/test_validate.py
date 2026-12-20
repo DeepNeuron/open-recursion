@@ -1071,6 +1071,50 @@ def test_incumbent_skips_artifact_check(repo, monkeypatch):
         assert calls.count(rid) == 1
 
 
+@pytest.mark.parametrize("corpus, leg", [
+    ("historical", "compatibility"), ("catch", "catch"), ("compat", "compatibility"),
+])
+def test_replay_explains_duplicate_binding_findings(tmp_path, monkeypatch, corpus, leg):
+    import validate as validator
+
+    # The verdict compares lists. The set of disagreements cannot show
+    # a second copy of a finding already present in both runs.
+    repo = controlled_corpus(tmp_path)
+    add_result(repo, status="reproduced")
+    compare = validator._compare_pr20
+
+    def repeat_finding(root):
+        incumbent, binding, shadow = compare(root)
+        if root.name == corpus:
+            binding.append(next(f for f in binding if f.code == "CONF"))
+        return incumbent, binding, shadow
+
+    monkeypatch.setattr(validator, "_compare_pr20", repeat_finding)
+    result = run_replay("PR-20", repo)
+    assert result.failed_legs == [leg]
+    detail = result.catch_detail if leg == "catch" else result.compat_detail
+    label = "compatibility" if corpus == "compat" else corpus
+    assert f"binding findings differ on the {label} corpus" in detail
+    assert "(1 incumbent, 2 candidate)" in detail
+    assert "identical under incumbent and candidate on all three" not in result.compat_detail
+
+
+def test_replay_reports_an_incumbent_catch(tmp_path, monkeypatch):
+    import validate as validator
+
+    compare = validator._compare_pr20
+
+    def also_caught(root):
+        incumbent, binding, shadow = compare(root)
+        return incumbent + shadow, binding, shadow
+
+    monkeypatch.setattr(validator, "_compare_pr20", also_caught)
+    result = run_replay("PR-20", controlled_corpus(tmp_path))
+    assert result.failed_legs == ["catch"]
+    assert "incumbent reported ARTIFACT" in result.catch_detail
+    assert "all three corpora" not in result.compat_detail
+
+
 def test_replay_catch_is_pinned_to_the_planted_record(repo):
     # A historical record with conflicting digests is not a second
     # planted catch: the catch leg credits only RES-9001, and the

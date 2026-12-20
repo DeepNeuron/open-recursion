@@ -828,6 +828,17 @@ def run_replay(case_id, root) -> ReplayResult:
     _diff_findings("compatibility antigens", set(comp_inc),
                    set(comp_binding) | set(comp_shadow), disagreements)
 
+    def binding_difference(corpus, incumbent, candidate):
+        # The verdict compares ordered lists. A repeated or reordered
+        # finding can disappear from the set differences above.
+        if incumbent == candidate:
+            return ""
+        detail = f"binding findings differ on the {corpus} corpus"
+        if len(incumbent) != len(candidate):
+            return f"{detail} ({len(incumbent)} incumbent, {len(candidate)} candidate)"
+        first = next(i for i, (a, b) in enumerate(zip(incumbent, candidate), 1) if a != b)
+        return f"{detail} (first difference at finding {first})"
+
     # The catch is credited only on the planted catch record itself. A
     # candidate finding on any other record in the catch snapshot (a
     # historical record with conflicting digests, say) is not this leg's
@@ -844,6 +855,12 @@ def run_replay(case_id, root) -> ReplayResult:
         f"candidate produced no {code} finding on the planted "
         f"conflicting-digest result"
     )
+    if not missed_pre:
+        catch_detail = (f"incumbent reported {code} in the catch corpus. "
+                        f"The candidate reported {len(caught)} on RES-9001")
+    catch_difference = binding_difference("catch", catch_inc, catch_binding)
+    if catch_difference:
+        catch_detail += " — " + catch_difference
     if catch_problems:
         catch_ok = False
         catch_detail = (
@@ -862,11 +879,17 @@ def run_replay(case_id, root) -> ReplayResult:
         cand_binding == inc_binding and comp_binding == comp_inc
         and not hist_alarms and not comp_alarms
     )
-    compared = ("the historical and compatibility corpora" if catch_problems
+    differences = [
+        binding_difference("historical", inc_binding, cand_binding),
+        binding_difference("compatibility", comp_inc, comp_binding),
+    ]
+    compared = ("the historical and compatibility corpora" if catch_problems or catch_difference
                 else "all three corpora")
+    binding_detail = " and ".join(d for d in differences if d) or (
+        f"binding findings identical under incumbent and candidate on {compared}"
+    )
     compat_detail = (
-        f"binding findings identical under incumbent and candidate on "
-        f"{compared}; candidate findings on the historical corpus: "
+        f"{binding_detail}; candidate findings on the historical corpus: "
         f"{len(hist_alarms)}; on the clean planted records "
         f"(RES-9002, RES-9003): {len(comp_alarms)}"
     )
