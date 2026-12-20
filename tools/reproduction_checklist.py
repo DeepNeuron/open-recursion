@@ -33,9 +33,19 @@ def report(record_id, root):
     task("Review environment and command as untrusted text",
          {k: reproduction[k] for k in ("environment", "command")})
     task("Confirm evaluation data identity", plan.get("evaluation_data_sha256"))
-    if not reproduction["artifacts"]:
+    artifacts = reproduction["artifacts"]
+    if not artifacts:
         task("Investigate empty artifact manifest", [])
-    for artifact in reproduction["artifacts"]:
+    # Match ARTIFACT on the literal path. Keep every declaration for inspection.
+    first_by_path = {}
+    flagged = set()
+    for index, artifact in enumerate(artifacts):
+        path = artifact["path"]
+        first = first_by_path.setdefault(path, index)
+        if path not in flagged and artifact["sha256"] != artifacts[first]["sha256"]:
+            holds.append(f"Conflicting SHA-256 digests for {path!r} in "
+                         f"reproduction.artifacts[{first}] and [{index}].")
+            flagged.add(path)
         task("Compare locally computed SHA-256 with manifest", artifact)
     task("Compare metrics under the recorded analysis plan",
          {"metrics": plan["metrics"], "analysis": plan["analysis_plan"]})
