@@ -79,6 +79,13 @@ Only `VER-NNNN.yaml` entries are read as reviews. The scan ignores
 with a `.yml` extension. Unexpected names use percent encoding for special
 characters so each gap stays on one line.
 
+A verification must target the exact result ID. A YAML block such as
+`target: |` can retain a final newline, making the target `"RES-0001\n"`.
+If removing surrounding whitespace would yield the requested ID, both
+formats name the skipped file under gaps. Its outcome and pin stay out
+of the report. Check the original record before interpreting the omission.
+When writing a new review, use `target: RES-0001` or a block with `|-`.
+
 Exit 0 means the requested result was readable, not that the trail is complete.
 Exit 1 means the result was missing or invalid. Exit 2 means invalid input or
 an I/O error. Keep using `tools/validate.py` for governance checks.

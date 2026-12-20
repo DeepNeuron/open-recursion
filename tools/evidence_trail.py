@@ -95,7 +95,14 @@ def trace(root, result_id):
             gaps.append(f"Invalid verification filename: verifications/{name}")
             continue
         verification = read("verifications", "verification", path.stem, r"VER-[0-9]{4}")
-        if verification is None or verification["target"] != result_id:
+        if verification is None:
+            continue
+        target = verification["target"]
+        if target != result_id:
+            # A YAML block can retain a final newline. Flag the near match
+            # without attributing the review or its pin to this result.
+            if target.strip() == result_id:
+                gaps.append(f"Skipped verifications/{path.name} (whitespace around target {result_id})")
             continue
         pin = verification.get("target_sha256")
         report["verifications"].append({

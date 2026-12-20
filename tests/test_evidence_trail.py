@@ -342,3 +342,48 @@ def test_linked_yml_copies_are_gaps_and_never_replace_yaml_records(tmp_path):
     missing = evidence_trail.trace(tmp_path, "RES-0001")
     assert not missing["result"]["available"]
     assert "Missing results/RES-0001.yaml" in missing["gaps"]
+
+
+def test_padded_target_is_a_gap_not_a_direct_verification(repo):
+    import evidence_trail
+
+    add_cast(repo)
+    add_result(repo)
+    pinned_reproduction(repo)
+    review = verification("VER-0002", "reviewer", "human-affiliated")
+    review["outcome"] = "disputes"
+    review["target_sha256"] = record_digest(load_yaml(repo / "results/RES-0001.yaml"))
+    path = repo / "verifications/VER-0002.yaml"
+    write(repo, "verifications/VER-0002.yaml", review)
+    # A YAML literal block keeps its last line break unless explicitly stripped.
+    block = path.read_text(encoding="utf-8").replace("target: RES-0001", "target: |\n  RES-0001")
+    path.write_text(block, encoding="utf-8")
+    assert load_yaml(path)["target"] == "RES-0001\n"
+
+    report = evidence_trail.trace(repo, "RES-0001")
+    gap = "Skipped verifications/VER-0002.yaml (whitespace around target RES-0001)"
+    assert report["gaps"] == [gap]
+    assert gap in evidence_trail.markdown(report)
+    assert [v["id"] for v in report["verifications"]] == ["VER-0001"]
+    assert not report["mixed_recorded_outcomes"]
+
+    path.write_text(block.replace("target: |", "target: |-"), encoding="utf-8")
+    exact = evidence_trail.trace(repo, "RES-0001")
+    assert exact["gaps"] == []
+    assert exact["mixed_recorded_outcomes"]
+    assert [v["pin_status"] for v in exact["verifications"]] == ["matches", "matches"]
+
+
+def test_target_whitespace_gap_is_specific_to_the_requested_id(repo):
+    import evidence_trail
+
+    add_result(repo)
+    for index, target in enumerate(["\u00a0RES-0001\t", "RES-0002\n", "res-0001", "PRE-0001"], 1):
+        vid = f"VER-{index:04d}"
+        write(repo, f"verifications/{vid}.yaml",
+              verification(vid, "reviewer", "human-affiliated", target=target))
+    report = evidence_trail.trace(repo, "RES-0001")
+    assert report["verifications"] == []
+    assert report["gaps"] == [
+        "Skipped verifications/VER-0001.yaml (whitespace around target RES-0001)",
+    ]
