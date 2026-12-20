@@ -15,6 +15,18 @@ verifier, experiment runner, adaptive probe selector or operational gate.
    if that response has archived annotations, cite **all** their IDs and
    hashes. A binding includes a human rationale. A missing slot or design
    choice may have an empty evidence tuple, but still requires an explanation.
+
+   Before review, the bridge checks that all three report inputs have
+   distinct IDs. For an interpretation named `study`, it reserves
+   `study-reviews` for the reviews. The archive ID must differ from both.
+
+   State labels and cycle node IDs must be nonempty and trimmed.
+   Counterfactual snapshot IDs must be distinct, including unused ones.
+   Observation IDs need only be distinct within their own snapshot.
+   Missing states, motif nodes and counterfactual endpoints are allowed.
+
+   Editing a declaration changes its digest. Keep earlier reviews with
+   the original declaration and request fresh review of the new one.
 3. Independently review the complete interpretation and its detached digest.
    Supply a tuple of Review records with distinct declared reviewer IDs,
    acceptance, dispute or unresolved disposition, and rationale. The

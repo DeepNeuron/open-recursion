@@ -5,6 +5,7 @@ import hashlib
 import json
 from pathlib import Path
 import re
+from stat import S_ISREG
 
 
 STATUSES = ("reported", "failed", "unrun", "withheld")
@@ -23,7 +24,7 @@ def _require_id(value, where):
                          "without leading or trailing whitespace")
 
 
-def coverage(roster, ledger):
+def _planned_ids(roster):
     if not isinstance(roster, list) or not roster:
         raise ValueError("roster must be a nonempty JSON array of slot IDs")
     for index, slot in enumerate(roster, start=1):
@@ -31,6 +32,14 @@ def coverage(roster, ledger):
     planned = set(roster)
     if len(planned) != len(roster):
         raise ValueError("a slot ID occurs more than once in the roster")
+    return planned
+
+
+def coverage(roster, ledger):
+    return _audit(_planned_ids(roster), ledger)
+
+
+def _audit(planned, ledger):
     if not isinstance(ledger, list):
         raise ValueError("ledger must be a JSON array of [slot ID, status] pairs")
 
@@ -61,9 +70,11 @@ def coverage(roster, ledger):
 
 def paired_coverage(roster, first, second):
     """Count each planned ID once, including gaps on either or both sides."""
+    planned = _planned_ids(roster)
+
     def index(ledger, label):
         try:
-            audit = coverage(roster, ledger)
+            audit = _audit(planned, ledger)
         except ValueError as exc:
             raise ValueError(f"{label} ledger: {exc}") from exc
         # Never choose an attempt, even if repeated rows agree.
@@ -80,11 +91,30 @@ def paired_coverage(roster, first, second):
     return {"first": left, "second": right, "status_pairs": pairs}
 
 
+def _decode_json(raw, label):
+    try:
+        return json.loads(raw)
+    except RecursionError as exc:
+        raise ValueError(f"{label}: JSON nesting exceeds the decoder limit") from exc
+    except ValueError as exc:
+        raise ValueError(f"{label}: {exc}") from exc
+
+
+def _read_file(path, label):
+    try:
+        # Opening a named pipe can wait indefinitely for a writer.
+        if not S_ISREG(path.stat().st_mode):
+            raise ValueError(f"{label}: expected a regular file at {str(path)!r}")
+        return path.read_bytes()
+    except OSError as exc:
+        raise ValueError(f"{label}: {exc}") from exc
+
+
 def _read_ledger(path, expected, side):
-    raw = path.read_bytes()
+    raw = _read_file(path, f"{side} ledger")
     if expected is not None and hashlib.sha256(raw).hexdigest() != expected:
         raise ValueError(f"{side} ledger differs from the supplied SHA-256")
-    return json.loads(raw)
+    return _decode_json(raw, f"{side} ledger")
 
 
 def main():
@@ -115,10 +145,10 @@ def main():
     if second_sha is not None and second_path is None:
         parser.error("--second-ledger-sha256 requires --compare-with")
     try:
-        raw = args.roster.read_bytes()
+        raw = _read_file(args.roster, "roster")
         if hashlib.sha256(raw).hexdigest() != roster_sha:
             raise ValueError("roster differs from the supplied SHA-256 commitment")
-        roster = json.loads(raw)
+        roster = _decode_json(raw, "roster")
         ledger = _read_ledger(args.ledger, first_sha, "first")
         if second_path is not None:
             other = _read_ledger(second_path, second_sha, "second")
@@ -127,7 +157,7 @@ def main():
         else:
             report = coverage(roster, ledger)
             audits = (report,)
-    except (ValueError, OSError) as exc:
+    except ValueError as exc:
         parser.exit(2, f"{parser.prog}: {exc}\n")
     for audit, digest in zip(audits, (first_sha, second_sha)):
         if digest is not None:

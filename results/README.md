@@ -43,6 +43,11 @@ can accompany a study's artifacts outside this governed record directory.
 python tools/check_coverage.py roster.json ledger.json --roster-sha256 "$PREREGISTERED_SHA256"
 ```
 
+Use regular files or links to them for the roster and both ledgers. Keep
+the paths stable during the audit. The checker rejects named pipes before
+opening them so it cannot wait for a writer. If your shell uses a pipe for
+process substitution, save the JSON to a file first.
+
 For the example, the report lists `p04` as missing and counts each of the other
 three statuses once. Missing, unexpected or duplicate IDs produce exit 1.
 Exit 0 requires exactly one entry per planned ID and no extra IDs. A ledger

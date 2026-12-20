@@ -86,6 +86,66 @@ def test_stale_and_omitted_annotation_pins_rejected():
         b.validate_bindings(ARCHIVE, replace(plan, bindings=(plan.bindings[0], bad, plan.bindings[-1])))
 
 
+@pytest.mark.parametrize("label", ["", " x", "x\t"])
+def test_reject_invalid_state_before_review(label):
+    plan = make(b.RetentionInput(("a b", None), 1))
+    with pytest.raises(ValueError, match="trimmed labels"):
+        replace(plan, spec=replace(plan.spec, states=(label, None)))
+
+
+@pytest.mark.parametrize("label", ["", " x", "x\t"])
+def test_reject_invalid_cycle_label_before_review(label):
+    plan = make(b.MotifInput((GRAPH, None), ("a",), 1))
+    with pytest.raises(ValueError, match="trimmed IDs"):
+        replace(plan, spec=replace(plan.spec, cycle=(label,)))
+
+
+@pytest.mark.parametrize("identifier", ["base", "unused"])
+def test_reject_duplicate_snapshot_id_before_review(identifier):
+    first, second = SNAPSHOTS
+    snapshots = (replace(first, identifier=identifier), second)
+    plan = make(b.CounterfactualInput(PLAN, snapshots))
+    duplicate = replace(second, identifier=identifier)
+    with pytest.raises(ValueError, match="duplicate snapshot identifier"):
+        replace(plan, spec=replace(plan.spec, snapshots=(snapshots[0], duplicate)))
+
+
+@pytest.mark.parametrize("spec,module,function", [
+    (b.RetentionInput(("a b", None), 1), b.temporal, "measure_retention"),
+    (b.MotifInput((GRAPH, None), ("missing node",), 1), b.temporal, "measure_motif"),
+    # Observation IDs are local to a snapshot. The variant can be absent.
+    (b.CounterfactualInput(PLAN, (SNAPSHOTS[0], replace(SNAPSHOTS[0], identifier="other"))),
+     cf, "audit"),
+])
+def test_input_checks_do_not_run_instruments_before_acceptance(monkeypatch, spec, module, function):
+    def unexpected(*args):
+        pytest.fail("instrument ran before acceptance")
+
+    monkeypatch.setattr(module, function, unexpected)
+    plan = make(spec)
+    dissent = review(plan, b.Disposition.DISPUTE)
+    result = b.measure(ARCHIVE, plan, (dissent,))
+    assert result.reviews == (dissent,)
+    assert result.report_bytes is None
+
+
+@pytest.mark.parametrize("archive_id", ["study", "study-reviews"])
+def test_reject_colliding_artifact_ids_before_review(archive_id):
+    archive = replace(ARCHIVE, identifier=archive_id)
+    plan = make(b.RetentionInput(("a", "b"), 1), "study")
+    with pytest.raises(ValueError, match="archive identifier"):
+        replace(plan, archive=archive_reference(archive))
+
+
+def test_similar_artifact_ids_stay_distinct():
+    archive = replace(ARCHIVE, identifier="study-reviews-2")
+    plan = replace(make(b.RetentionInput(("a", "b"), 1), "study"),
+                   archive=archive_reference(archive))
+    result = b.measure(archive, plan, (review(plan),))
+    artifacts = json.loads(result.report_bytes)["provenance"]["input_artifacts"]
+    assert [a["identifier"] for a in artifacts] == ["study", "study-reviews", "study-reviews-2"]
+
+
 def test_coverage_and_archive_pin_fail_closed():
     plan = make(b.CircularityInput(GRAPH))
     with pytest.raises(ValueError, match="coverage"):

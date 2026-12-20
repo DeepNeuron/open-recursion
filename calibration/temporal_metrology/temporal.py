@@ -38,17 +38,22 @@ def _entropy(counts, n):
     return -fsum((c / n) * log2(c / n) for c in sorted(counts))
 
 
+def validate_retention_input(states: tuple[str | None, ...], lag: int) -> None:
+    """Check a declared trajectory without computing retention."""
+    _validate_lag(lag)
+    if type(states) is not tuple or any(
+        value is not None and not _label(value) for value in states
+    ):
+        raise ValueError("states must be a tuple of trimmed labels or None")
+
+
 def measure_retention(states: tuple[str | None, ...], lag: int) -> Retention:
     """Plug-in I(X_t; X_(t+lag))/H(X_t) on the same complete pairs.
 
     None marks an unobserved slot, not a category. Time is never compressed.
     No inference about population entropy, causality, or internal states.
     """
-    _validate_lag(lag)
-    if type(states) is not tuple or any(
-        value is not None and not _label(value) for value in states
-    ):
-        raise ValueError("states must be a tuple of trimmed labels or None")
+    validate_retention_input(states, lag)
     possible = max(len(states) - lag, 0)
     pairs = Counter(
         (a, b) for a, b in zip(states, states[lag:])
@@ -105,15 +110,10 @@ class MotifPersistence:
     uncertainty: str = "not-estimated"
 
 
-def measure_motif(
+def validate_motif_input(
     snapshots: tuple[Graph | None, ...], cycle: tuple[str, ...], lag: int,
-) -> MotifPersistence:
-    """Observe a predeclared simple directed dependency cycle across snapshots.
-
-    True: every specified edge is declared in a slot with all endpoints.
-    False: all endpoints exist but at least one edge is not declared.
-    None: snapshot or motif endpoint is missing. Other edges are ignored.
-    """
+) -> None:
+    """Check a declared cycle and snapshots without measuring persistence."""
     _validate_lag(lag)
     if type(snapshots) is not tuple or any(
         g is not None and type(g) is not Graph for g in snapshots
@@ -123,6 +123,18 @@ def measure_motif(
             or any(not _label(v) for v in cycle)
             or len(set(cycle)) != len(cycle)):
         raise ValueError("cycle must be a nonempty tuple of distinct trimmed IDs")
+
+
+def measure_motif(
+    snapshots: tuple[Graph | None, ...], cycle: tuple[str, ...], lag: int,
+) -> MotifPersistence:
+    """Observe a predeclared simple directed dependency cycle across snapshots.
+
+    True: every specified edge is declared in a slot with all endpoints.
+    False: all endpoints exist but at least one edge is not declared.
+    None: snapshot or motif endpoint is missing. Other edges are ignored.
+    """
+    validate_motif_input(snapshots, cycle, lag)
     # Canonical rotation; reversed directed cycles remain distinct.
     start = cycle.index(min(cycle))
     cycle = cycle[start:] + cycle[:start]

@@ -5,6 +5,7 @@ from dataclasses import dataclass
 from enum import Enum
 from fractions import Fraction
 from hashlib import sha256
+from itertools import groupby
 import json
 import re
 from typing import TYPE_CHECKING
@@ -348,14 +349,29 @@ def _frontier(experiment, reviewer):
         points.append((arm.identifier, arm.cost.total, quality))
     if reasons:
         return Frontier(reviewer, "indeterminate", (), (), tuple(sorted(reasons)))
-    witnesses = tuple(sorted((a, b) for a, cost, quality in points
-                             for b, other_cost, other_quality in points
-                             if other_cost <= cost and other_quality >= quality
-                             and (other_cost < cost or other_quality > quality)))
+    witnesses = tuple(sorted(_dominance_witnesses(points)))
     dominated = {a for a, _ in witnesses}
     return Frontier(reviewer, "descriptive",
                     tuple(sorted(a for a, _, _ in points if a not in dominated)),
                     witnesses, ())
+
+
+def _dominance_witnesses(points):
+    """Yield every (dominated arm, reference arm) pair for one reviewer."""
+    # Visit cheaper arms first and break cost ties by higher quality.
+    # Hold back exact ties as a group so they never dominate one another.
+    ordered = sorted(points, key=lambda p: (p[1], -p[2]))
+    prior = []  # (quality, arm) in ascending quality order
+    for (_, quality), group in groupby(ordered, key=lambda p: p[1:]):
+        tied = [arm for arm, _, _ in group]
+        # Only this suffix dominates the group. Each entry scanned and
+        # shifted by the insertion accounts for at least one witness.
+        start = len(prior)
+        while start and prior[start - 1][0] >= quality:
+            start -= 1
+            for arm in tied:
+                yield arm, prior[start][1]
+        prior[start:start] = [(quality, arm) for arm in tied]
 
 
 def audit(experiment):

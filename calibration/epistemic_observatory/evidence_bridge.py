@@ -106,29 +106,18 @@ def _targets(spec):
     if type(spec) is CircularityInput:
         graph(spec.graph, "graph")
     elif type(spec) is RetentionInput:
-        if type(spec.states) is not tuple or any(
-            v is not None and type(v) is not str for v in spec.states
-        ) or type(spec.lag) is not int or spec.lag < 1:
-            raise ValueError("invalid retention input")
+        temporal.validate_retention_input(spec.states, spec.lag)
         targets["lag"] = False
         targets.update({f"states/{i}": v is not None for i, v in enumerate(spec.states)})
     elif type(spec) is MotifInput:
-        if type(spec.snapshots) is not tuple or type(spec.cycle) is not tuple or (
-            not spec.cycle or any(type(v) is not str for v in spec.cycle)
-            or len(set(spec.cycle)) != len(spec.cycle)
-            or type(spec.lag) is not int or spec.lag < 1
-        ):
-            raise ValueError("invalid motif input")
+        temporal.validate_motif_input(spec.snapshots, spec.cycle, spec.lag)
         targets.update({"cycle": False, "lag": False})
         for i, g in enumerate(spec.snapshots):
             targets[f"snapshots/{i}"] = g is not None
             if g is not None:
                 graph(g, f"snapshots/{i}")
     elif type(spec) is CounterfactualInput:
-        if type(spec.plan) is not cf.Plan or type(spec.snapshots) is not tuple or any(
-            type(s) is not cf.Snapshot for s in spec.snapshots
-        ):
-            raise ValueError("invalid counterfactual input")
+        cf.validate_inputs(spec.plan, spec.snapshots)
         for i, _ in enumerate(spec.plan.expectations):
             targets[f"expectations/{i}"] = False
         for i, s in enumerate(spec.snapshots):
@@ -150,11 +139,19 @@ class Interpretation:
     spec: CircularityInput | RetentionInput | MotifInput | CounterfactualInput
     bindings: tuple[Binding, ...]
 
+    @property
+    def _review_identifier(self):
+        return self.identifier + "-reviews"
+
     def __post_init__(self):
         for value in (self.identifier, self.author, self.rationale, self.limitations):
             _label(value)
         if type(self.archive) is not InputArtifact or self.archive.sha256 is None:
             raise ValueError("archive must be pinned")
+        # Report provenance requires three distinct IDs. Renaming the
+        # interpretation after review would change the digest reviewers saw.
+        if self.archive.identifier in (self.identifier, self._review_identifier):
+            raise ValueError("archive identifier conflicts with the interpretation or its reviews")
         if type(self.bindings) is not tuple or any(type(x) is not Binding for x in self.bindings):
             raise ValueError("expected immutable bindings")
         targets = _targets(self.spec)
@@ -259,7 +256,7 @@ def measure(archive, plan, reviews):
         report = temporal.measure_motif(spec.snapshots, spec.cycle, spec.lag)
     else:
         report = cf.audit(spec.plan, spec.snapshots)
-    review_ref = InputArtifact(plan.identifier + "-reviews", sha256(
+    review_ref = InputArtifact(plan._review_identifier, sha256(
         _bytes([asdict(r) for r in reviews])).hexdigest())
     evidence_class = EvidenceClass.SYNTHETIC if archive.responses and all(
         r.evidence_class is EvidenceClass.SYNTHETIC for r in archive.responses

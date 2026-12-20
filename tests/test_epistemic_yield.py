@@ -174,6 +174,49 @@ def test_i_pareto_frontier_tradeoff_and_equal_point():
     assert frontier.dominance_witnesses == (("baseline", "cheap"),)
 
 
+def test_frontier_reports_every_witness_including_dominated_references():
+    # Exercise ties on either axis, repeated points and signed assessments.
+    points = (
+        ("z", F(2, 3), F(-1, 2)), ("b", F(1, 3), F(-1, 2)),
+        ("a", F(1, 3), F(-1, 2)), ("c", F(2, 3), F(1, 3)),
+        ("e", F(2, 3), F(-3, 2)), ("d", F(1), F(-1, 2)),
+    )
+    expected = tuple(sorted(
+        (a, b) for a, cost, quality in points for b, other_cost, other_quality in points
+        if other_cost <= cost and other_quality >= quality
+        and (other_cost < cost or other_quality > quality)
+    ))
+    for order in (points, points[::-1]):
+        arms = tuple(arm(name, cost, 0, evidence=False) for name, cost, _ in order)
+        rows = tuple(annotation(a, "reviewer", q) for a, (_, _, q) in zip(arms, order))
+        exp = y.Experiment(arms[0], arms[1:], ("reviewer",), rows)
+        frontier = y.audit(exp).frontiers[0]
+        assert frontier.nondominated == ("a", "b", "c")
+        assert frontier.dominance_witnesses == expected
+
+
+def test_frontier_without_dominance_avoids_all_pairs(monkeypatch):
+    arms = tuple(arm(f"arm-{i}", i, 0, evidence=False) for i in range(128))
+    rows = tuple(annotation(a, "reviewer", i) for i, a in enumerate(arms))
+    exp = y.Experiment(arms[0], arms[1:], ("reviewer",), rows)
+    comparisons = 0
+
+    def counted(compare):
+        def call(a, b):
+            nonlocal comparisons
+            comparisons += 1
+            return compare(a, b)
+        return call
+
+    # Count ordering comparisons in the audit instead of timing the machine.
+    for method in ("__lt__", "__le__", "__gt__", "__ge__"):
+        monkeypatch.setattr(F, method, counted(getattr(F, method)))
+    frontier = y.audit(exp).frontiers[0]
+    assert len(frontier.nondominated) == len(arms)
+    assert frontier.dominance_witnesses == ()
+    assert comparisons < len(arms) ** 2 // 2
+
+
 @pytest.mark.parametrize("case", ["currency", "conditions", "pricing", "rubric", "cost"])
 def test_incomparable_or_missing_cost(case):
     protocol = PROTOCOL
