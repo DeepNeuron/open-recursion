@@ -10,8 +10,7 @@ from pathlib import Path, PureWindowsPath
 
 import yaml
 
-from cli_paths import ReportRoot, load_yaml
-from validate import load_schemas
+from validate import load_schemas, load_yaml
 
 
 def local_sha256(root_fd, name):
@@ -56,6 +55,8 @@ def check(root_fd, item):
 
 
 def main(argv=None):
+    from cli_paths import ReportRoot
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("result", type=Path)
     parser.add_argument("--artifact-root", action=ReportRoot, required=True)
