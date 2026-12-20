@@ -91,6 +91,14 @@ def test_empty_plan_and_unused_snapshots():
     assert dict(result.outcome_counts) == dict.fromkeys(Outcome, 0)
 
 
+def test_referenced_empty_snapshot_is_used_even_when_its_peer_is_missing():
+    result = audit(Plan((case(),)), (snap("z", obs("x")), snap("base"), snap("a")))
+    comparison, = result.comparisons
+    assert comparison.baseline.status is EndpointStatus.MISSING_CLAIM
+    assert comparison.variant.status is EndpointStatus.MISSING_SNAPSHOT
+    assert result.unused_snapshots == ("a", "z")
+
+
 def test_shared_endpoint_is_reused_across_roles_only_within_one_audit():
     plan = Plan((
         case(identifier="a"),

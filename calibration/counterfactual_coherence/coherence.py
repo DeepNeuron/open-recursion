@@ -177,18 +177,22 @@ def validate_inputs(plan: Plan, snapshots: tuple[Snapshot, ...]) -> None:
 
 def _index_endpoints(plan, snapshots):
     """Group only the requested claims from supplied snapshots, in either role."""
-    requested = {s.identifier: set() for s in snapshots}
+    # An absent key means a missing snapshot. None means supplied but unused.
+    requested = dict.fromkeys(s.identifier for s in snapshots)
     for e in plan.expectations:
         for identifier in (e.baseline, e.variant):
-            if identifier in requested:
-                requested[identifier].add(e.claim)
+            if identifier not in requested:
+                continue
+            if requested[identifier] is None:
+                requested[identifier] = set()
+            requested[identifier].add(e.claim)
 
     # Keep this index local. A snapshot ID may refer to new data next time.
     endpoints = {}
     unused = []
     for snapshot in snapshots:
         claims = requested.pop(snapshot.identifier)
-        if not claims:
+        if claims is None:
             unused.append(snapshot.identifier)
             continue
         grouped = {}
