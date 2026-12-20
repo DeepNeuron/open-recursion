@@ -22,11 +22,12 @@ import sys
 from collections.abc import Hashable
 from dataclasses import dataclass
 from pathlib import Path
+from re import error as RegexError
 from stat import S_ISREG
 
 import yaml
 from jsonschema import Draft202012Validator
-from jsonschema.exceptions import SchemaError, ValidationError
+from jsonschema.exceptions import SchemaError, UnknownType, ValidationError
 from referencing import Registry
 from referencing.exceptions import Unresolvable
 
@@ -248,9 +249,12 @@ class SchemaSet(dict):
             raise SchemaInputError(
                 f"{path}: recursion limit during evaluation, check for circular references"
             ) from exc
-        except (AttributeError, TypeError, ValueError) as exc:
-            # A pointer can resolve to a list like #/required instead of a
-            # schema, or use a nonnumeric array index. Neither is a record error.
+        except UnknownType as exc:
+            # The full exception also prints the record being checked.
+            raise SchemaInputError(f"{path}: unknown type {exc.type!r} in schema") from exc
+        except (AttributeError, TypeError, ValueError, RegexError, OverflowError, ZeroDivisionError) as exc:
+            # A reference can reach data outside the meta-schema's checks,
+            # such as a list, an invalid pattern or a zero divisor.
             raise SchemaInputError(
                 f"{path}: cannot evaluate schema (check reference targets): {exc}"
             ) from exc
@@ -324,6 +328,9 @@ def load_schemas(root: Path, *, findings: list[Finding] | None = None) -> Schema
             Draft202012Validator.check_schema(schema)
         except SchemaError as exc:
             raise SchemaInputError(f"{path}: {exc.message}") from exc
+        except OverflowError as exc:
+            # Compiling a pattern with an oversized repeat count can overflow.
+            raise SchemaInputError(f"{path}: cannot check schema: {exc}") from exc
         except RecursionError as exc:
             raise SchemaInputError(f"{path}: recursion limit checking schema") from exc
         # An explicit registry keeps local references and bundled specifications

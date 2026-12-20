@@ -144,6 +144,8 @@ def test_validator_names_the_unusable_schema(repo, kind, content, detail):
     ('properties: {id: {type: integer}, summary: {$ref: "#/$defs/absent"}}', "absent"),
     ('properties: {summary: {$ref: "#/$defs/absent"}, id: {type: integer}}', "absent"),
     ('required: [id]\n$ref: "#/required"', "cannot evaluate"),
+    # The meta-schema does not check custom containers of subschemas.
+    ('types: {item: {type: str}}\n$ref: "#/types/item"', "unknown type 'str'"),
 ])
 @pytest.mark.parametrize("tool,args", [
     ("validate.py", []),
@@ -163,6 +165,7 @@ def test_unusable_result_schema_never_produces_a_report(repo, tool, args, conten
     assert proc.returncode == (1 if tool == "validate.py" else 2)
     assert proc.stdout == "" and "Traceback" not in proc.stderr
     assert path.name in proc.stderr and detail in proc.stderr
+    assert "While checking instance" not in proc.stderr
 
 
 def test_wrong_record_id_does_not_mask_a_broken_schema_in_the_trail(repo):
@@ -188,6 +191,19 @@ def test_unusable_reference_names_the_affected_schema(repo, content, detail):
         schemas = load_schemas(repo)
         list(schemas.iter_errors("result", {"id": "RES-0001"}))
     assert path.name in str(exc.value) and detail in str(exc.value)
+
+
+@pytest.mark.parametrize("schema,value", [
+    ('pattern: "a{9999999999}"', "a"),
+    ('types: {field: {pattern: "["}}\n$ref: "#/types/field"', "a"),
+    ('types: {field: {pattern: "a{9999999999}"}}\n$ref: "#/types/field"', "a"),
+    ('types: {field: {multipleOf: 0}}\n$ref: "#/types/field"', 12),
+])
+def test_invalid_pattern_or_divisor_is_a_schema_error(repo, schema, value):
+    path = repo / "schemas/result.schema.yaml"
+    path.write_text(schema, encoding="utf-8")
+    with pytest.raises(SchemaInputError, match=r"result\.schema\.yaml"):
+        load_schemas(repo).first_error("result", value)
 
 
 def test_cyclic_record_is_a_record_error_and_shared_aliases_are_valid(repo):
