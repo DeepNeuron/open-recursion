@@ -22,7 +22,6 @@ import sys
 from collections.abc import Hashable
 from dataclasses import dataclass
 from pathlib import Path
-from re import error as RegexError
 from stat import S_ISREG
 
 import yaml
@@ -229,6 +228,8 @@ class SchemaSet(dict):
         return first
 
     def iter_errors(self, kind, record):
+        import re
+
         # Only require a schema when a tool actually needs it. References
         # can fail here even after check_schema accepted the document.
         path = f"schemas/{kind}.schema.yaml"
@@ -252,7 +253,7 @@ class SchemaSet(dict):
         except UnknownType as exc:
             # The full exception also prints the record being checked.
             raise SchemaInputError(f"{path}: unknown type {exc.type!r} in schema") from exc
-        except (AttributeError, TypeError, ValueError, RegexError, OverflowError, ZeroDivisionError) as exc:
+        except (AttributeError, TypeError, ValueError, re.error, OverflowError, ZeroDivisionError) as exc:
             # A reference can reach data outside the meta-schema's checks,
             # such as a list, an invalid pattern or a zero divisor.
             raise SchemaInputError(
