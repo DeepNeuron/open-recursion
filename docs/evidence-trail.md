@@ -15,6 +15,22 @@ list beside its outcome: confirming provenance does not confirm semantic
 correctness. The report does not inspect reviews of the preregistration or
 hypothesis, open referenced artifacts, or execute reproduction commands.
 
+## Reading a verification pin
+
+Markdown and JSON use the same four labels as the validator's comparison.
+
+| Pin | Meaning |
+| --- | --- |
+| `unpinned` | The verification gives no target digest. |
+| `matches` | The digest agrees with the current record, including any retraction reason. |
+| `historical` | On a retracted result only, the digest agrees after removing just the retraction reason. |
+| `stale` | The digest differs in another way, such as a changed summary. |
+
+Top-level status is always outside the digest. Historical pins remain visible
+without supporting the current record or triggering a stale-pin violation.
+A later edit to the reason makes a pin covering that reason stale. A digest
+comparison alone cannot establish when someone performed the check.
+
 ## Worked example (synthetic)
 
 The end-to-end fixture in `tests/test_evidence_trail.py` follows

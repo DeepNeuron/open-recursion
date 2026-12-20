@@ -1,0 +1,281 @@
+"""Explicit, offline interpretation of archived observations; no text grading."""
+from dataclasses import asdict, dataclass
+from enum import Enum
+from hashlib import sha256
+import json
+import re
+
+from calibration.epistemic_circularity import circularity as circ
+from calibration.temporal_metrology import temporal
+from calibration.counterfactual_coherence import coherence as cf
+from calibration.epistemic_observatory.frozen_archive import Archive, archive_reference, manifest
+from calibration.epistemic_observatory.report import (
+    EvidenceClass, InputArtifact, Provenance, canonical_bytes,
+)
+
+VERSION = "0.1.0"
+
+
+def _label(s):
+    if type(s) is not str or not s.strip() or s.strip() != s:
+        raise ValueError("expected nonempty trimmed label")
+    s.encode("utf-8")
+
+
+def _pin(s):
+    if type(s) is not str or re.fullmatch("[0-9a-f]{64}", s) is None:
+        raise ValueError("expected SHA-256")
+
+
+def _bytes(value):
+    return json.dumps(value, sort_keys=True, ensure_ascii=True,
+                      separators=(",", ":"), allow_nan=False).encode("utf-8")
+
+
+@dataclass(frozen=True)
+class EvidencePin:
+    response_id: str
+    response_sha256: str
+    annotation_id: str | None = None
+    annotation_sha256: str | None = None
+
+    def __post_init__(self):
+        _label(self.response_id)
+        _pin(self.response_sha256)
+        if (self.annotation_id is None) != (self.annotation_sha256 is None):
+            raise ValueError("annotation ID and pin must appear together")
+        if self.annotation_id is not None:
+            _label(self.annotation_id)
+            _pin(self.annotation_sha256)
+
+
+@dataclass(frozen=True)
+class Binding:
+    target: str
+    rationale: str
+    evidence: tuple[EvidencePin, ...]
+
+    def __post_init__(self):
+        _label(self.target)
+        _label(self.rationale)
+        if type(self.evidence) is not tuple or any(type(p) is not EvidencePin for p in self.evidence):
+            raise ValueError("expected immutable evidence pins")
+        if len(set(self.evidence)) != len(self.evidence):
+            raise ValueError("duplicate evidence pin")
+
+
+@dataclass(frozen=True)
+class CircularityInput:
+    graph: circ.Graph
+
+
+@dataclass(frozen=True)
+class RetentionInput:
+    states: tuple[str | None, ...]
+    lag: int
+
+
+@dataclass(frozen=True)
+class MotifInput:
+    snapshots: tuple[circ.Graph | None, ...]
+    cycle: tuple[str, ...]
+    lag: int
+
+
+@dataclass(frozen=True)
+class CounterfactualInput:
+    plan: cf.Plan
+    snapshots: tuple[cf.Snapshot, ...]
+
+
+INPUTS = (CircularityInput, RetentionInput, MotifInput, CounterfactualInput)
+
+
+def _targets(spec):
+    """Every observed element needs a link; design choices and missing slots do not."""
+    targets = {}
+
+    def graph(g, prefix):
+        if type(g) is not circ.Graph:
+            raise ValueError("expected Graph")
+        for i, _ in enumerate(g.nodes):
+            targets[f"{prefix}/nodes/{i}"] = True
+        for i, _ in enumerate(g.edges):
+            targets[f"{prefix}/edges/{i}"] = True
+
+    if type(spec) is CircularityInput:
+        graph(spec.graph, "graph")
+    elif type(spec) is RetentionInput:
+        if type(spec.states) is not tuple or any(
+            v is not None and type(v) is not str for v in spec.states
+        ) or type(spec.lag) is not int or spec.lag < 1:
+            raise ValueError("invalid retention input")
+        targets["lag"] = False
+        targets.update({f"states/{i}": v is not None for i, v in enumerate(spec.states)})
+    elif type(spec) is MotifInput:
+        if type(spec.snapshots) is not tuple or type(spec.cycle) is not tuple or (
+            not spec.cycle or any(type(v) is not str for v in spec.cycle)
+            or len(set(spec.cycle)) != len(spec.cycle)
+            or type(spec.lag) is not int or spec.lag < 1
+        ):
+            raise ValueError("invalid motif input")
+        targets.update({"cycle": False, "lag": False})
+        for i, g in enumerate(spec.snapshots):
+            targets[f"snapshots/{i}"] = g is not None
+            if g is not None:
+                graph(g, f"snapshots/{i}")
+    elif type(spec) is CounterfactualInput:
+        if type(spec.plan) is not cf.Plan or type(spec.snapshots) is not tuple or any(
+            type(s) is not cf.Snapshot for s in spec.snapshots
+        ):
+            raise ValueError("invalid counterfactual input")
+        for i, _ in enumerate(spec.plan.expectations):
+            targets[f"expectations/{i}"] = False
+        for i, s in enumerate(spec.snapshots):
+            targets[f"snapshots/{i}"] = True
+            for j, _ in enumerate(s.observations):
+                targets[f"snapshots/{i}/observations/{j}"] = True
+    else:
+        raise ValueError("unregistered input type")
+    return targets
+
+
+@dataclass(frozen=True)
+class Interpretation:
+    identifier: str
+    archive: InputArtifact
+    author: str
+    rationale: str
+    limitations: str
+    spec: CircularityInput | RetentionInput | MotifInput | CounterfactualInput
+    bindings: tuple[Binding, ...]
+
+    def __post_init__(self):
+        for value in (self.identifier, self.author, self.rationale, self.limitations):
+            _label(value)
+        if type(self.archive) is not InputArtifact or self.archive.sha256 is None:
+            raise ValueError("archive must be pinned")
+        if type(self.bindings) is not tuple or any(type(x) is not Binding for x in self.bindings):
+            raise ValueError("expected immutable bindings")
+        targets = _targets(self.spec)
+        if len({b.target for b in self.bindings}) != len(self.bindings):
+            raise ValueError("duplicate binding target")
+        if set(targets) != {b.target for b in self.bindings}:
+            raise ValueError("binding coverage mismatch")
+        for b in self.bindings:
+            if targets[b.target] and not b.evidence:
+                raise ValueError("observed input needs evidence")
+
+
+def interpretation_bytes(plan):
+    if type(plan) is not Interpretation:
+        raise ValueError("expected Interpretation")
+    return _bytes({"version": VERSION, "instrument": type(plan.spec).__name__, **asdict(plan)})
+
+
+def interpretation_reference(plan):
+    return InputArtifact(plan.identifier, sha256(interpretation_bytes(plan)).hexdigest())
+
+
+def validate_bindings(archive, plan):
+    if type(archive) is not Archive or type(plan) is not Interpretation:
+        raise ValueError("expected Archive and Interpretation")
+    if archive_reference(archive) != plan.archive:
+        raise ValueError("archive pin mismatch")
+    inventory = manifest(archive)
+    responses = {r["identifier"]: r for r in inventory["responses"]}
+    annotations = {a["identifier"]: a for a in inventory["annotations"]}
+    for b in plan.bindings:
+        for p in b.evidence:
+            r = responses.get(p.response_id)
+            if r is None or r["response_sha256"] != p.response_sha256:
+                raise ValueError("unknown or stale response pin")
+            if p.annotation_id is not None:
+                a = annotations.get(p.annotation_id)
+                if (a is None or a["annotation_sha256"] != p.annotation_sha256
+                        or a["response_id"] != p.response_id):
+                    raise ValueError("unknown, stale or mismatched annotation pin")
+        # Do not permit a mapping to silently omit another annotation on the same response.
+        for response_id in {p.response_id for p in b.evidence}:
+            required = {a["identifier"] for a in annotations.values()
+                        if a["response_id"] == response_id}
+            supplied = {p.annotation_id for p in b.evidence
+                        if p.response_id == response_id and p.annotation_id is not None}
+            if required != supplied:
+                raise ValueError("binding omits archived annotations")
+
+
+class Disposition(str, Enum):
+    ACCEPT = "accept"
+    DISPUTE = "dispute"
+    UNRESOLVED = "unresolved"
+
+
+@dataclass(frozen=True)
+class Review:
+    reviewer: str
+    target_sha256: str
+    disposition: Disposition
+    rationale: str
+
+    def __post_init__(self):
+        _label(self.reviewer)
+        _label(self.rationale)
+        _pin(self.target_sha256)
+        if type(self.disposition) is not Disposition:
+            raise ValueError("expected declared disposition")
+
+
+@dataclass(frozen=True)
+class Measurement:
+    interpretation: InputArtifact
+    archive: InputArtifact
+    reviews: tuple[Review, ...]
+    report_bytes: bytes | None
+
+    @property
+    def report_sha256(self):
+        return None if self.report_bytes is None else sha256(self.report_bytes).hexdigest()
+
+
+def measure(archive, plan, reviews):
+    """Explicit one-plan call; disputed or unreviewed inputs produce no report."""
+    validate_bindings(archive, plan)
+    ref = interpretation_reference(plan)
+    if type(reviews) is not tuple or any(type(r) is not Review for r in reviews):
+        raise ValueError("expected immutable review declarations")
+    if len({r.reviewer for r in reviews}) != len(reviews):
+        raise ValueError("duplicate review identity")
+    if any(r.target_sha256 != ref.sha256 or r.reviewer == plan.author for r in reviews):
+        raise ValueError("stale review or self-review")
+    if not reviews or any(r.disposition is not Disposition.ACCEPT for r in reviews):
+        return Measurement(ref, plan.archive, reviews, None)
+    spec = plan.spec
+    if type(spec) is CircularityInput:
+        report = circ.analyze(spec.graph)
+    elif type(spec) is RetentionInput:
+        report = temporal.measure_retention(spec.states, spec.lag)
+    elif type(spec) is MotifInput:
+        report = temporal.measure_motif(spec.snapshots, spec.cycle, spec.lag)
+    else:
+        report = cf.audit(spec.plan, spec.snapshots)
+    review_ref = InputArtifact(plan.identifier + "-reviews", sha256(
+        _bytes([asdict(r) for r in reviews])).hexdigest())
+    evidence_class = EvidenceClass.SYNTHETIC if archive.responses and all(
+        r.evidence_class is EvidenceClass.SYNTHETIC for r in archive.responses
+    ) else EvidenceClass.UNKNOWN
+    provenance = Provenance(plan.author, evidence_class, None, (plan.archive, ref, review_ref))
+    return Measurement(ref, plan.archive, reviews, canonical_bytes(report, provenance))
+
+
+def attach_report_reviews(measurement, reviews):
+    """Retain declared post-measurement reviews; never ratify or assign standing."""
+    if type(measurement) is not Measurement or measurement.report_sha256 is None:
+        raise ValueError("no report to review")
+    if type(reviews) is not tuple or any(type(r) is not Review for r in reviews):
+        raise ValueError("expected immutable review declarations")
+    if any(r.target_sha256 != measurement.report_sha256 for r in reviews):
+        raise ValueError("stale report review")
+    if len({r.reviewer for r in reviews}) != len(reviews):
+        raise ValueError("duplicate report review identity")
+    return measurement, reviews

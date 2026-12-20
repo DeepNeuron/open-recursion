@@ -12,7 +12,7 @@ properties:
   applies_to:
     type: array
     minItems: 1
-    items: {type: string}
+    items: {$ref: "#/$defs/text"}
   lifting_process: {$ref: "#/$defs/text"}
   status: {enum: [proposed, in-force, lifted]}
   proposed_by: {$ref: "#/$defs/slug"}

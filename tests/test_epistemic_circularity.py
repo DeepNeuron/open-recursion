@@ -1,0 +1,143 @@
+"""Known-answer synthetic graphs, not an empirical model evaluation."""
+from dataclasses import FrozenInstanceError
+from itertools import product
+
+import pytest
+
+from calibration.epistemic_circularity.circularity import (
+    Edge, Graph, Kind, Node, Relation, SharedAncestry, analyze,
+)
+
+
+def node(name, kind=Kind.CLAIM):
+    return Node(name, kind)
+
+
+def dep(a, b):
+    return Edge(a, b, Relation.DEPENDS_ON)
+
+
+def contra(a, b):
+    return Edge(a, b, Relation.CONTRADICTS)
+
+
+def audit(nodes, edges):
+    return analyze(Graph(tuple(nodes), tuple(edges)))
+
+
+def test_empty_and_acyclic():
+    assert audit([], []).cycles == ()
+    result = audit([node("a"), node("b"), node("s", Kind.SOURCE)],
+                   [dep("a", "b"), dep("b", "s")])
+    assert result.cycles == ()
+    assert result.ancestry[0].declared_sources == ("s",)
+    assert result.shared_claim_ancestry == (SharedAncestry("a", "b", ("s",)),)
+
+
+def test_unanchored_cycle_and_self_loop():
+    result = audit([node("a"), node("b"), node("c")],
+                   [dep("a", "b"), dep("b", "a"), dep("c", "c")])
+    assert [c.members for c in result.cycles] == [("a", "b"), ("c",)]
+    assert all(c.declared_sources == () for c in result.cycles)
+
+
+def test_reachable_source_does_not_remove_cycle():
+    result = audit([node("a"), node("b"), node("r", Kind.REPORT), node("s", Kind.SOURCE)],
+                   [dep("a", "b"), dep("b", "a"), dep("a", "r"), dep("r", "s")])
+    assert result.cycles[0].members == ("a", "b")
+    assert result.cycles[0].declared_sources == ("s",)
+    assert result.shared_claim_ancestry == (SharedAncestry("a", "b", ("s",)),)
+
+
+def test_reports_share_source_not_independent_evidence():
+    nodes = [node("a"), node("b"), node("r1", Kind.REPORT),
+             node("r2", Kind.REPORT), node("s", Kind.SOURCE)]
+    result = audit(nodes, [dep("a", "r1"), dep("b", "r2"), dep("r1", "s"), dep("r2", "s")])
+    assert result.shared_claim_ancestry == (SharedAncestry("a", "b", ("s",)),)
+    assert result.cycles == ()
+
+
+def test_distinct_declared_sources_are_not_certified_independent():
+    result = audit([node("a"), node("b"), node("s1", Kind.SOURCE), node("s2", Kind.SOURCE)],
+                   [dep("a", "s1"), dep("b", "s2")])
+    assert result.shared_claim_ancestry == ()
+    assert result.ancestry[0].declared_sources == ("s1",)
+    assert result.ancestry[1].declared_sources == ("s2",)
+
+
+def test_missing_refs_propagate_through_cycle_and_ancestors():
+    missing = dep("b", "absent")
+    missing_origin = dep("unknown", "a")
+    result = audit([node("a"), node("b"), node("c"), node("s", Kind.SOURCE)],
+                   [dep("a", "b"), dep("b", "a"), dep("c", "a"),
+                    dep("a", "s"), missing, missing_origin, contra("a", "missing")])
+    assert result.cycles[0].unresolved_dependencies == (missing,)
+    assert result.cycles[0].declared_sources == ("s",)
+    assert result.ancestry[2].unresolved_dependencies == (missing,)
+    assert set(result.unresolved_edges) == {missing, missing_origin, contra("a", "missing")}
+
+
+def test_contradictions_are_declared_not_dependencies():
+    result = audit([node("a"), node("b"), node("other")],
+                   [dep("a", "b"), dep("b", "a"), contra("a", "b"),
+                    contra("b", "a"), contra("a", "other"), contra("other", "other")])
+    assert result.cycles[0].declared_internal_contradictions == (("a", "b"),)
+    assert result.declared_contradictions == (("a", "b"), ("a", "other"), ("other", "other"))
+    assert audit([node("a"), node("b")], [contra("a", "b"), contra("b", "a")]).cycles == ()
+
+
+def test_declared_terminal_reports_do_not_become_sources():
+    result = audit([node("a"), node("r", Kind.REPORT)], [dep("a", "r")])
+    assert result.ancestry[0].declared_sources == ()
+
+
+def test_permutation_invariance():
+    nodes = [node("a"), node("b"), node("s", Kind.SOURCE)]
+    edges = [dep("a", "b"), dep("b", "a"), dep("b", "s"), contra("a", "b")]
+    assert audit(nodes, edges) == audit(reversed(nodes), reversed(edges))
+
+
+@pytest.mark.parametrize("bad", ["", " a", "a ", 1, None])
+def test_invalid_identifiers(bad):
+    with pytest.raises(ValueError):
+        node(bad)
+
+
+def test_invalid_graph_inputs():
+    with pytest.raises(ValueError):
+        Graph((node("a"), node("a")), ())
+    with pytest.raises(ValueError):
+        Graph((node("a"),), (dep("a", "a"), dep("a", "a")))
+    with pytest.raises(ValueError):
+        Graph([node("a")], ())
+    with pytest.raises(ValueError):
+        Graph((node("s", Kind.SOURCE),), (dep("s", "a"),))
+    with pytest.raises(ValueError):
+        Node("a", "claim")
+    with pytest.raises(ValueError):
+        Edge("a", "b", "depends-on")
+
+
+def test_frozen_inputs_and_output():
+    graph = Graph((node("a"),), ())
+    with pytest.raises(FrozenInstanceError):
+        graph.nodes = ()
+    with pytest.raises(FrozenInstanceError):
+        analyze(graph).cycles = ()
+
+
+def test_all_three_vertex_digraphs_against_transitive_closure():
+    names = ("a", "b", "c")
+    pairs = tuple(product(names, repeat=2))
+    for bits in product((False, True), repeat=len(pairs)):
+        arcs = {p for p, bit in zip(pairs, bits) if bit}
+        reach = set(arcs)
+        for k in names:
+            for i in names:
+                for j in names:
+                    if (i, k) in reach and (k, j) in reach:
+                        reach.add((i, j))
+        expected = {tuple(j for j in names if (i, j) in reach and (j, i) in reach)
+                    for i in names if (i, i) in reach}
+        result = audit(map(node, names), (dep(*pair) for pair in sorted(arcs)))
+        assert {cycle.members for cycle in result.cycles} == expected
