@@ -17,6 +17,7 @@ TRAIL = ["evidence_trail.py", "RES-0001", "--root", ".", "--format", "json"]
 @pytest.mark.parametrize("args,record", [
     (["artifact_exposure.py", "--root", "."], RESULT),
     (["verify_artifacts.py", RESULT, "--artifact-root", "."], RESULT),
+    (["reproduction_checklist.py", "RES-0001", "--root", "."], RESULT),
     (TRAIL, RESULT),
     (TRAIL, "verifications/VER-0001.yaml"),
 ])

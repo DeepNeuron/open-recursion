@@ -5,7 +5,7 @@ from pathlib import Path
 
 import yaml
 
-from validate import load_yaml
+from cli_paths import ReportRoot, load_yaml
 from evidence_trail import trace
 
 
@@ -48,7 +48,7 @@ def report(record_id, root):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("record_id")
-    parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
+    parser.add_argument("--root", action=ReportRoot, default=Path(__file__).resolve().parents[1])
     args = parser.parse_args()
     try:
         output = report(args.record_id, args.root)

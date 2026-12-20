@@ -11,6 +11,7 @@ from test_validate import REPO, add_result, edit, repo  # noqa: F401
 
 @pytest.mark.parametrize("tool,args", [
     ("artifact_exposure.py", ["--root"]),
+    ("reproduction_checklist.py", ["RES-0001", "--root"]),
     ("evidence_trail.py", ["RES-0001", "--format", "json", "--root"]),
     pytest.param("verify_artifacts.py", ["results/RES-0001.yaml", "--artifact-root"],
                  marks=pytest.mark.skipif(os.name != "posix", reason="POSIX file descriptors")),
