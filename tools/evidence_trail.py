@@ -3,6 +3,7 @@ import argparse
 import json
 import re
 import sys
+from os.path import samestat
 from pathlib import Path
 from stat import S_ISREG
 from urllib.parse import quote
@@ -87,7 +88,9 @@ def trace(root, result_id):
         gaps.append("Missing verifications/")
         return report
 
-    for path in sorted((root / "verifications").iterdir()):
+    directory = root / "verifications"
+    before = directory.stat()
+    for path in sorted(directory.iterdir()):
         if path.name == "README.md":
             if not S_ISREG(path.stat().st_mode):
                 gaps.append("Expected a regular file: verifications/README.md")
@@ -118,6 +121,12 @@ def trace(root, result_id):
             "target_sha256": pin,
             "pin_status": pin_status("result", result, pin, digest=digest),
         })
+
+    # Paths from the listing can point into a different directory by the
+    # time a review is read. A new review can also miss the listing.
+    after = directory.stat()
+    if not samestat(before, after) or before.st_mtime_ns != after.st_mtime_ns:
+        raise OSError(f"{directory} changed during the verification scan")
 
     outcomes = {row["outcome"] for row in report["verifications"]}
     report["mixed_recorded_outcomes"] = {"confirms", "disputes"} <= outcomes

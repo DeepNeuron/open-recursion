@@ -56,8 +56,15 @@ When reviewing a partial checkout, look for `Missing verifications/` under
 gaps. A readable empty directory produces no such gap. If the directory
 disappears after the tool sees its name, the listing fails. A failed
 listing or broken directory link exits 2 with an error on stderr and no
-report. Keep the snapshot stable throughout the scan. The tool reads
-separate files at different times.
+report.
+
+Keep the snapshot stable throughout the scan. The command compares the
+verification directory’s identity and modification time before listing it
+and after reading the reviews. An observed change stops the report with
+exit 2. For example, a dispute added after the listing could otherwise go
+unreported. This check can miss changes within one timestamp interval
+and edits to existing files. It cannot establish that separate files
+came from the same snapshot.
 
 The result, preregistration and hypothesis must have the exact filenames
 shown in the report. If the only copy is `results/res-0001.yaml`, the

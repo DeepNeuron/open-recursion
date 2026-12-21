@@ -167,6 +167,62 @@ def test_disappearing_verification_directory_stops_report(repo, monkeypatch, cap
     assert "verifications" in captured.err
 
 
+def _check_listing_change(tmp_path, monkeypatch, capsys, change):
+    from pathlib import Path
+
+    import evidence_trail
+    import pytest
+
+    iterdir = Path.iterdir
+
+    def change_after_listing(path):
+        entries = list(iterdir(path))
+        if path == tmp_path / "verifications":
+            change(path)
+        return iter(entries)
+
+    add_result(tmp_path)
+    monkeypatch.setattr(Path, "iterdir", change_after_listing)
+    with pytest.raises(SystemExit) as stopped:
+        evidence_trail.main(["RES-0001", "--root", str(tmp_path), "--format", "json"])
+    captured = capsys.readouterr()
+    assert stopped.value.code == 2 and not captured.out
+    assert "verifications" in captured.err and "changed" in captured.err
+
+
+def test_swapped_verification_directory_stops_report(tmp_path, monkeypatch, capsys):
+    import os
+
+    directory = tmp_path / "verifications"
+    replacement = tmp_path / "replacement"
+    review = verification("VER-0001", "reviewer", "human-affiliated")
+    write(directory, "VER-0001.yaml", dict(review, outcome="disputes"))
+    write(replacement, "VER-0001.yaml", dict(review, outcome="confirms"))
+    # Identical names and timestamps need not mean the same directory.
+    stamp = directory.stat().st_mtime_ns
+    os.utime(replacement, ns=(stamp, stamp))
+
+    def swap(path):
+        path.rename(tmp_path / "original")
+        replacement.rename(path)
+
+    _check_listing_change(tmp_path, monkeypatch, capsys, swap)
+
+
+def test_new_dispute_after_listing_stops_report(tmp_path, monkeypatch, capsys):
+    import os
+
+    (tmp_path / "verifications").mkdir()
+
+    def add(path):
+        review = verification("VER-0001", "reviewer", "human-affiliated")
+        write(path, "VER-0001.yaml", dict(review, outcome="disputes"))
+        # Make the change observable even on a coarse filesystem.
+        os.utime(path, (1_600_000_000, 1_600_000_000))
+
+    _check_listing_change(tmp_path, monkeypatch, capsys, add)
+
+
 def test_failed_verification_scan_does_not_emit_an_empty_report(tmp_path):
     add_result(tmp_path)
     (tmp_path / "verifications").write_text("not a directory", encoding="utf-8")
