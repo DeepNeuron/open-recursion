@@ -172,6 +172,10 @@ def git_output(*args, root=None, resolving=None):
     # --no-replace-objects still honors legacy grafts. An empty path
     # bypasses both .git/info/grafts and any inherited GIT_GRAFT_FILE.
     env = {**environ, "LC_ALL": "C", "GIT_GRAFT_FILE": ""}
+    # Both callers supply fixed, case-sensitive record directories. Global
+    # pathspec modes can widen a diff or make ls-tree reject these names.
+    for key in ("GIT_LITERAL_PATHSPECS", "GIT_GLOB_PATHSPECS", "GIT_NOGLOB_PATHSPECS", "GIT_ICASE_PATHSPECS"):
+        env.pop(key, None)
     if root is not None:
         # A hook or wrapper may have exported its own repository. Changing
         # cwd alone does not make Git use the checkout whose records we read.

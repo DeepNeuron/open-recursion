@@ -37,6 +37,10 @@ reaches the common ancestor. Fetch more history for the compared branches
 and retry. A cutoff at the common ancestor or earlier is fine, as is a
 comparison where one commit is a known ancestor of the other.
 
+Both checks use the exact record directory names even when a wrapper sets
+Git's global pathspec environment variables. The advisory checker works
+from subdirectories and counts a rename destination as a new path.
+
 The comparisons ignore local [Git replacements](https://git-scm.com/docs/git-replace)
 and legacy grafts (`.git/info/grafts` or `GIT_GRAFT_FILE`). They leave
 both in place. To inspect the same history in a POSIX shell, use

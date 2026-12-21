@@ -76,6 +76,53 @@ def test_edits_and_unrelated_yaml_do_not_claim_new_ids(history):
     assert "collisions: 0" in result.stdout
 
 
+def test_shared_history_is_not_listed_for_each_proposal(history, monkeypatch):
+    import check_record_ids as checker
+
+    for branch in ("one", "two"):
+        git(history, "checkout", "-qb", branch, "main")
+        commit(history, history / "questions/GQ-0001.yaml", branch)
+
+    listings = []
+    run_git = checker.git_output
+
+    def observe(*args, **kwargs):
+        if "ls-tree" in args:
+            listings.append(args)
+        return run_git(*args, **kwargs)
+
+    monkeypatch.chdir(history)
+    monkeypatch.setattr(checker, "git_output", observe)
+    conflicts = checker.collisions("main", ["one", "two"])
+    assert len(conflicts["GQ-0001"]) == 2
+    assert len(listings) <= 1  # Only the target may need a full listing.
+
+
+@pytest.mark.parametrize("setting", [
+    "GIT_LITERAL_PATHSPECS", "GIT_GLOB_PATHSPECS", "GIT_NOGLOB_PATHSPECS", "GIT_ICASE_PATHSPECS",
+])
+def test_rename_claims_destination_even_from_subdirectory(history, monkeypatch, setting):
+    git(history, "checkout", "-qb", "moved")
+    old = "decisions/ADR-0001.yaml"
+    new = "decisions/ADR-0002.yaml"
+    git(history, "mv", old, new)
+    git(history, "commit", "-qm", "Move a record without changing its contents")
+    git(history, "checkout", "-qb", "added", "main")
+    commit(history, history / new, "Different proposal")
+    git(history, "config", "diff.renames", "true")
+    git(history, "config", "diff.relative", "true")
+    git(history, "config", "core.abbrev", "5")
+    monkeypatch.setenv(setting, "1")
+
+    result = check(history / "decisions", "moved", "added")
+    assert result.returncode == 0, result.stderr
+    assert "collisions: 1" in result.stdout
+    assert result.stdout.count(new) == 2
+    for branch in ("moved", "added"):
+        blob = subprocess.check_output(["git", "rev-parse", f"{branch}:{new}"], cwd=history, text=True)
+        assert f"({blob[:12]})  {branch}" in result.stdout
+
+
 def test_unknown_ref_is_an_incomplete_scan(history):
     result = check(history, "main", "unfetched")
     assert result.returncode == 2
@@ -149,6 +196,21 @@ def shallow_proposal(repo, tmp_path):
         "main:refs/heads/main", "proposal:refs/heads/proposal")
     git(shallow, "checkout", "-q", "proposal")
     return shallow
+
+
+def test_append_uses_exact_directory_names(repo, monkeypatch):
+    git(repo, "init", "-q", "-b", "main")
+    git(repo, "add", "questions/GQ-0001.yaml")
+    blob = subprocess.check_output(["git", "rev-parse", ":questions/GQ-0001.yaml"], cwd=repo, text=True).strip()
+    # Use the index so the two spellings are distinct on any filesystem.
+    git(repo, "update-index", "--add", "--cacheinfo", f"100644,{blob},Questions/example.yaml")
+    git(repo, "commit", "-qm", "Both directory spellings")
+    git(repo, "checkout", "-qb", "proposal")
+    git(repo, "update-index", "--force-remove", "Questions/example.yaml", "questions/GQ-0001.yaml")
+    git(repo, "commit", "-qm", "Remove both paths")
+    monkeypatch.setenv("GIT_ICASE_PATHSPECS", "1")
+    findings = validate(repo, base="main")
+    assert [(f.code, f.path) for f in findings] == [("APPEND", "questions/GQ-0001.yaml")]
 
 
 def test_append_ignores_an_inherited_shallow_boundary(shallow_proposal, repo, monkeypatch):

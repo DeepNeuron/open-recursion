@@ -6,6 +6,10 @@ from pathlib import PurePosixPath
 from validate import RECORD_DIRS, git_output, resolve_commit, unique_merge_base
 
 
+def is_record(path):
+    return path.parent.as_posix() in RECORD_DIRS and path.suffix == ".yaml"
+
+
 def records(commit):
     """Map governed filenames to blob IDs without checking out a proposal."""
     tree = git_output("ls-tree", "--full-tree", "-r", "-z", commit, "--", *RECORD_DIRS)
@@ -15,9 +19,26 @@ def records(commit):
             continue
         metadata, name = entry.split("\t", 1)
         path = PurePosixPath(name)
-        if path.parent.as_posix() in RECORD_DIRS and path.suffix == ".yaml":
+        if is_record(path):
             files[path] = metadata.split()[2]
     return files
+
+
+def added_records(ancestor, tip):
+    """Read only new paths, including the destination of a rename."""
+    # Root the comparison even when called from a subdirectory. A rename
+    # claims its new filename regardless of the old file's contents.
+    paths = [f":(top,literal){directory}" for directory in RECORD_DIRS]
+    changes = git_output("diff-tree", "-r", "-z", "--raw", "--no-commit-id",
+                         "--no-relative", "--no-renames", "--no-abbrev", "--ignore-submodules=none",
+                         "--diff-filter=A", ancestor, tip, "--", *paths)
+    # Raw -z additions alternate metadata and a literal pathname.
+    fields = iter(changes.split("\0"))
+    while header := next(fields):
+        _, _, _, blob, _ = header.split()
+        path = PurePosixPath(next(fields))
+        if is_record(path):
+            yield path, blob
 
 
 def collisions(base, refs):
@@ -25,10 +46,9 @@ def collisions(base, refs):
     claims = defaultdict(dict)
     for ref in dict.fromkeys(refs):
         tip = resolve_commit(ref)
-        previous = records(unique_merge_base(base_commit, tip))
-        for path, blob in records(tip).items():
-            if path not in previous:
-                claims[path.stem].setdefault((path, blob), []).append(ref)
+        ancestor = unique_merge_base(base_commit, tip)
+        for path, blob in added_records(ancestor, tip):
+            claims[path.stem].setdefault((path, blob), []).append(ref)
 
     # An ID may have landed on the base since a proposal branched off.
     for path, blob in records(base_commit).items():
