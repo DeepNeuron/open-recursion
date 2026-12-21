@@ -74,7 +74,11 @@ credit. No retry or deletion is implied.
   operator-declared failure and `unusable` lists failures, malformed
   answers, unrun slots and withheld data for planned IDs recorded exactly
   once. The coverage audit lists ambiguous and unexpected IDs separately.
-  The tool checks revision scheduling only on a complete roster. Use
+  Scheduling checks use only planned slots recorded exactly once. For
+  example, if a focal answer failed and a revision was reported, the
+  warning remains even if another row is missing. A missing or repeated
+  revision cannot establish whether it ran. A missing or repeated focal
+  answer leaves its revision schedule unknown. Use
   `--run-status failed-execution` for interrupted or compromised collection
   even with complete logs.
 * Exit 2 signals invalid input or a plan hash mismatch. Conflicting values

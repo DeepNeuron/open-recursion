@@ -117,8 +117,7 @@ def study(plan, ledger, *, completed):
             raise ValueError("reported slots require text and all other slots require null")
     audit = coverage(roster, [row[:2] for row in ledger])
     report = {"coverage": audit, "primary": None, "issues": []}
-    inconsistent = any(audit[key] for key in ("missing", "unexpected", "duplicates"))
-    if inconsistent:
+    if any(audit[key] for key in ("missing", "unexpected", "duplicates")):
         report["issues"].append("inconsistent ledger")
     if not completed:
         report["issues"].append("failed execution")
@@ -129,20 +128,23 @@ def study(plan, ledger, *, completed):
     responses = {name: (status, raw) for name, status, raw in ledger if name in unique_slots}
     report["unusable"] = {name: status if status != "reported" else "malformed"
                           for name, (status, raw) in responses.items() if parse_answer(raw) is None}
-    if inconsistent:
-        return report
 
-    # The altered summary repeats the primary mean. Check both siblings
-    # before scoring either one, even if the last slot is the only problem.
+    # Check each schedule using only uniquely recorded slots. A missing
+    # or repeated focal leaves its revisions undecidable, but an unrun
+    # first pass is still an error.
     for sibling in SIBLINGS:
         for f in families:
             prefix = f"{f['id']}/{sibling}/"
-            usable = (prefix + f["focal"]) not in report["unusable"]
-            unrun = {k for k in SLOTS if responses[prefix + k][0] == "unrun"}
-            if not usable and not unrun.issuperset(ARMS):
+            focal = prefix + f["focal"]
+            usable = focal in responses and focal not in report["unusable"]
+            known = {k for k in SLOTS if prefix + k in responses}
+            unrun = {k for k in known if responses[prefix + k][0] == "unrun"}
+            if focal in report["unusable"] and any(k in known and k not in unrun for k in ARMS):
                 report["issues"].append(prefix + "unusable focal requires four unrun revisions")
             if unrun.intersection(FIRST) or (usable and unrun):
                 report["issues"].append(prefix + "unexpected unrun slot")
+    # The altered summary repeats the primary mean. Check both siblings
+    # before scoring either one, even if the last slot is the only problem.
     if report["issues"]:
         return report
 

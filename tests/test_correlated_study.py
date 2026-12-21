@@ -144,12 +144,51 @@ def test_inconsistent_ledger_preserves_known_issues_and_unusable_slots(fixture, 
     out = study(plan, ledger, completed=False)
     assert out == study(plan, ledger[::-1], completed=False)
     assert out["primary"] is None and "clean" not in out and "altered" not in out
-    assert out["issues"] == ["inconsistent ledger", "failed execution", "withheld data"]
+    schedule_issue = "x01/altered/unexpected unrun slot"
+    assert out["issues"] == ["inconsistent ledger", "failed execution", "withheld data", schedule_issue]
     assert out["unusable"] == {
         "x00/clean/A2": "withheld", "x00/altered/cited": "malformed",
         "x01/clean/B2": "failed", "x01/altered/bare": "unrun",
     }
-    assert study(plan, ledger, completed=True)["issues"] == ["inconsistent ledger", "withheld data"]
+    assert study(plan, ledger, completed=True)["issues"] == ["inconsistent ledger", "withheld data", schedule_issue]
+
+
+@pytest.mark.parametrize("gap", ["missing", "duplicate", "extra"])
+def test_coverage_problem_does_not_hide_known_schedule_errors(fixture, gap):
+    plan, ledger = fixture
+    replace(ledger, "x00/clean/A1", "failed")  # Revisions were still reported.
+    replace(ledger, "x23/altered/A2", "unrun")  # First passes must be attempted.
+    if gap == "missing":
+        ledger.pop()
+    elif gap == "duplicate":
+        ledger.append(ledger[-1])
+    else:
+        ledger.append(["other", "reported", "10"])
+
+    out = study(plan, ledger, completed=True)
+    assert out["issues"] == [
+        "inconsistent ledger",
+        "x00/clean/unusable focal requires four unrun revisions",
+        "x23/altered/unexpected unrun slot",
+    ]
+    assert out["primary"] is None and "clean" not in out and "altered" not in out
+
+
+@pytest.mark.parametrize("duplicate", [False, True])
+def test_schedule_never_guesses_a_focal_or_revision_status(fixture, duplicate):
+    plan, ledger = fixture
+    replace(ledger, "x00/clean/bare", "unrun")
+    replace(ledger, "x01/clean/A1", "failed")
+    for arm in ARMS:
+        replace(ledger, f"x01/clean/{arm}", "unrun")
+    unknown = {"x00/clean/A1", "x01/clean/cited"}
+    if duplicate:
+        ledger.extend([[slot, "reported", "10"] for slot in sorted(unknown)])
+    else:
+        ledger = [row for row in ledger if row[0] not in unknown]
+
+    for rows in (ledger, ledger[::-1]):
+        assert study(plan, rows, completed=True)["issues"] == ["inconsistent ledger"]
 
 
 def test_extra_and_duplicate_rows_do_not_establish_withholding(fixture):
