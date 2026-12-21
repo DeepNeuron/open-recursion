@@ -5,6 +5,7 @@ from pathlib import Path
 import subprocess
 import sys
 
+import pytest
 from jsonschema import Draft202012Validator
 
 from calibration.epistemic_observatory import demo
@@ -146,3 +147,46 @@ def test_check_rejects_ambiguous_or_unreadable_inputs(tmp_path):
                  ("--unknown",), (path,)):
         result = run_cli(*args)
         assert result.returncode == 2 and not result.stdout
+
+
+def test_bad_reference_is_not_a_saved_bundle_mismatch(tmp_path, monkeypatch, capsys):
+    saved = tmp_path / "saved.json"
+    original = json.dumps(demo.run_demo())
+    saved.write_text(original, encoding="utf-8")
+    fixture = tmp_path / "investigation.json"
+    monkeypatch.setattr(demo, "_FIXTURE", fixture)
+    for raw in (None, b"{", b"[]", b"[" * 5000, b'{"fixture_version":"private-marker"}'):
+        if raw is not None:
+            fixture.write_bytes(raw)
+        for argv in ([], ["--check", str(saved)]):
+            with pytest.raises(SystemExit) as exc:
+                demo.main(argv)
+            assert exc.value.code == 2
+            output = capsys.readouterr()
+            assert not output.out and "fixture" in output.err
+            assert "private-marker" not in output.err and "differs" not in output.err
+    assert saved.read_text(encoding="utf-8") == original
+
+
+def test_duplicate_key_in_packaged_fixture(tmp_path, monkeypatch):
+    original = json.loads(demo._FIXTURE.read_bytes())
+    fixture = tmp_path / "investigation.json"
+    monkeypatch.setattr(demo, "_FIXTURE", fixture)
+    # Two spellings decode to the same nested key. A normal load retains only lag 1.
+    raw = json.dumps(original).replace('"lag": 1', r'"lag": 2, "\u006cag": 1', 1)
+    assert json.loads(raw) == original
+    fixture.write_text(raw, encoding="utf-8")
+    with pytest.raises(ValueError, match="duplicate"):
+        demo.run_demo()
+
+
+def test_duplicate_control_cannot_replace_a_report_in_the_summary(tmp_path, monkeypatch):
+    original = json.loads(demo._FIXTURE.read_bytes())
+    fixture = tmp_path / "investigation.json"
+    monkeypatch.setattr(demo, "_FIXTURE", fixture)
+    # The second copy used to replace the first in the summary only.
+    controls = original["retention_controls"]
+    controls.append(dict(controls[0], states=controls[1]["states"]))
+    fixture.write_text(json.dumps(original), encoding="utf-8")
+    with pytest.raises(ValueError, match="retention"):
+        demo.run_demo()

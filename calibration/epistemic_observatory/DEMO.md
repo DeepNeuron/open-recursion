@@ -104,7 +104,13 @@ must match the reference output. For example, `1`, `1.0` and `true` differ.
 - Exit 0 prints a short confirmation.
 - Exit 1 names the differing sections or reports on stderr.
 - Exit 2 indicates an invalid invocation, unreadable file or invalid JSON
-  object, including duplicate keys.
+  object, including duplicate keys. It also indicates that the packaged
+  fixture could not produce a reference bundle.
+
+Both export and comparison require a readable, regular UTF-8 fixture file
+with unique JSON keys. Each retention control must appear exactly once so
+that every summary value refers to a single report. If the fixture cannot
+be used, both commands stop before printing a bundle or comparison result.
 
 A match is relative to the current checkout and Python environment. It
 does not establish who created the file or which code produced it.
