@@ -34,6 +34,29 @@ def test_nonuniform_perfect_dependence():
     assert r.boundary_retention == pytest.approx(1.0)
 
 
+def test_retention_orders_the_full_joint_table_at_most_once(monkeypatch):
+    from calibration.temporal_metrology import temporal
+
+    # The two marginal entropy sorts are much smaller than the joint table.
+    sizes = []
+
+    def track_sort(values, **kwargs):
+        rows = sorted(values, **kwargs)
+        sizes.append(len(rows))
+        return rows
+
+    monkeypatch.setattr(temporal, "sorted", track_sort, raising=False)
+    labels = "ponmlkjihgfedcba"
+    pairs = list(product(labels, repeat=2)) * 2
+    sources, targets = zip(*pairs)
+    r = measure_retention(sources + targets, len(pairs))
+
+    assert r.joint_counts == tuple((a, b, 2) for a, b in product(sorted(labels), repeat=2))
+    assert r.complete_pairs == len(pairs)
+    assert r.boundary_retention == 0.0
+    assert sizes.count(len(r.joint_counts)) <= 1
+
+
 def test_asymmetry_uses_source_not_target_entropy():
     r = measure_retention(("a", "b", "c", "x", "x", "y"), 3)
     assert r.source_entropy_bits == pytest.approx(log2(3))

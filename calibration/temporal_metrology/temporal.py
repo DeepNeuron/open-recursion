@@ -55,6 +55,13 @@ def _lagged_pairs(values, lag):
     return zip(values, islice(values, lag, None))
 
 
+def _joint_counts(states, lag):
+    # Sort the complete pairs once, in report order. Release the pair
+    # counter before building the two marginal counts.
+    pairs = Counter(pair for pair in _lagged_pairs(states, lag) if None not in pair)
+    return tuple(sorted((a, b, count) for (a, b), count in pairs.items()))
+
+
 def measure_retention(states: tuple[str | None, ...], lag: int) -> Retention:
     """Plug-in I(X_t; X_(t+lag))/H(X_t) on the same complete pairs.
 
@@ -63,10 +70,11 @@ def measure_retention(states: tuple[str | None, ...], lag: int) -> Retention:
     """
     validate_retention_input(states, lag)
     possible = max(len(states) - lag, 0)
-    pairs = Counter(pair for pair in _lagged_pairs(states, lag) if None not in pair)
-    n = sum(pairs.values())
+    joint_counts = _joint_counts(states, lag)
+    n = 0
     a_counts, b_counts = Counter(), Counter()
-    for (a, b), count in pairs.items():
+    for a, b, count in joint_counts:
+        n += count
         a_counts[a] += count
         b_counts[b] += count
     hx = hy = mi = score = None
@@ -77,7 +85,7 @@ def measure_retention(states: tuple[str | None, ...], lag: int) -> Retention:
         hy = _entropy(b_counts.values(), n)
         mi = fsum(
             (c / n) * log2((c * n) / (a_counts[a] * b_counts[b]))
-            for (a, b), c in sorted(pairs.items())
+            for a, b, c in joint_counts
         )
         # Exact bounds hold analytically; clamp only floating-point roundoff.
         upper = min(hx, hy)
@@ -91,7 +99,7 @@ def measure_retention(states: tuple[str | None, ...], lag: int) -> Retention:
             score = mi / hx
     return Retention(
         lag, len(states), possible, n, possible - n, len(a_counts), len(b_counts),
-        tuple((a, b, c) for (a, b), c in sorted(pairs.items())),
+        joint_counts,
         hx, hy, mi, score, status,
     )
 
