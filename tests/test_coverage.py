@@ -180,6 +180,35 @@ def test_unreadable_file_names_its_role_without_waiting(tmp_path, index, label, 
         assert "regular file" in run.stderr
 
 
+@pytest.mark.parametrize("index,label", [(0, "roster"), (1, "first ledger"), (2, "second ledger")])
+def test_coverage_does_not_strip_a_directory_suffix_from_a_file(tmp_path, index, label):
+    paths = [tmp_path / name for name in ("roster", "first", "second")]
+    for path, raw in zip(paths, (b'["a"]', b'[["a","reported"]]', b'[["a","failed"]]')):
+        path.write_bytes(raw)
+    digest = hashlib.sha256(paths[0].read_bytes()).hexdigest()
+    for suffix in (os.sep, os.sep + "."):
+        args = list(map(str, paths))
+        args[index] += suffix
+        run = subprocess.run(
+            [sys.executable, TOOLS / "check_coverage.py", *args[:2],
+             "--roster-sha256", digest, "--compare-with", args[2]],
+            capture_output=True, text=True, timeout=5,
+        )
+        assert run.returncode == 2 and not run.stdout
+        assert label in run.stderr and "Traceback" not in run.stderr
+
+
+def test_repeated_comparison_uses_the_supplied_spelling(compare_ledgers, tmp_path):
+    rows = [["a", "reported"]]
+    second = str(tmp_path / "second")
+    repeated = compare_ledgers(["a"], rows, rows, "--compare-with", second)
+    assert repeated.returncode == 0
+    for other in (second + os.sep, os.path.join(tmp_path, ".", "second")):
+        conflict = compare_ledgers(["a"], rows, rows, "--compare-with", other)
+        assert conflict.returncode == 2 and not conflict.stdout
+        assert "conflicting --compare-with" in conflict.stderr
+
+
 def test_invalid_shared_roster_is_not_attributed_to_either_ledger(compare_ledgers):
     run = compare_ledgers(["a", "a"], [], [])
     assert run.returncode == 2 and not run.stdout
