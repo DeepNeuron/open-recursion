@@ -7,6 +7,7 @@ import argparse
 from collections import defaultdict
 import hashlib
 import json
+import os
 from pathlib import Path
 import random
 import re
@@ -112,7 +113,10 @@ def study(plan, ledger, *, completed, by_pair=False):
         raise ValueError("completed must be True or False")
     if not isinstance(by_pair, bool):
         raise ValueError("by_pair must be True or False")
-    groups = cells(plan)
+    return _study(plan, cells(plan), ledger, completed=completed, by_pair=by_pair)
+
+
+def _study(plan, groups, ledger, *, completed, by_pair):
     families = plan["families"]
     roster = [f"{f['id']}/{s}/{k}" for f in families for s in SIBLINGS for k in SLOTS]
     if not isinstance(ledger, list):
@@ -212,10 +216,17 @@ class ConsistentValue(argparse.Action):
         setattr(namespace, self.dest, values)
 
 
+def _read_input(path, label):
+    # Path("responses/.") would silently select "responses".
+    if os.path.basename(path) in ("", ".", ".."):
+        raise ValueError(f"{label}: expected a regular file at {path!r}")
+    return _read_file(Path(path), label)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("plan", type=Path)
-    parser.add_argument("ledger", type=Path)
+    parser.add_argument("plan")
+    parser.add_argument("ledger")
     parser.add_argument("--plan-sha256", action=ConsistentValue, required=True)
     parser.add_argument("--responses-sha256", action=ConsistentValue,
                         help="optional SHA-256 recorded when the response file was locked")
@@ -225,16 +236,17 @@ def main(argv=None):
                         help="also show counts and rates for each pair of first passes")
     args = parser.parse_args(argv)
     try:
-        raw = _read_file(args.plan, "plan")
+        raw = _read_input(args.plan, "plan")
         if hashlib.sha256(raw).hexdigest() != args.plan_sha256:
             raise ValueError("plan differs from commitment")
         plan = _decode_json(raw, "plan", object_pairs_hook=unique)
-        responses = _read_file(args.ledger, "responses")
+        groups = cells(plan)
+        responses = _read_input(args.ledger, "responses")
         if (args.responses_sha256 is not None
                 and hashlib.sha256(responses).hexdigest() != args.responses_sha256):
             raise ValueError("responses differ from the supplied SHA-256")
-        report = study(plan, _decode_json(responses, "responses"),
-                       completed=args.run_status == "completed", by_pair=args.by_pair)
+        report = _study(plan, groups, _decode_json(responses, "responses"),
+                        completed=args.run_status == "completed", by_pair=args.by_pair)
         if args.responses_sha256 is not None:
             report["responses_sha256"] = args.responses_sha256
     except (OSError, ValueError) as exc:

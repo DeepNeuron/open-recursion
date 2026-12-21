@@ -12,9 +12,11 @@ python -m calibration.correlated_review.study plan.json responses.json \
 ```
 
 Use regular files for the plan and responses. Links to regular files work.
+Directory suffixes such as `plan.json/` or `responses.json/.` are invalid.
 Save piped data to a file first and keep the paths stable during the check.
 If the command encounters an unreadable file or a named pipe, it names
-the input on stderr and exits 2 without a report.
+the input on stderr and exits 2 without a report. The command checks
+the plan digest, family IDs, totals and balance before opening responses.
 
 ## Checking the locked response file
 
