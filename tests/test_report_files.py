@@ -24,7 +24,11 @@ TRAIL = ["evidence_trail.py", "RES-0001", "--root", ".", "--format", "json"]
 ])
 def test_report_rejects_a_named_pipe_without_waiting_for_a_writer(tmp_path, args, record):
     if args[0] == "artifact_exposure.py":
-        shutil.copytree(REPO / "schemas", tmp_path / "schemas")
+        # Exercise the result reader even if the checkout has unrelated local files.
+        schemas = tmp_path / "schemas"
+        schemas.mkdir()
+        for name in ("common.schema.yaml", "result.schema.yaml"):
+            shutil.copy2(REPO / "schemas" / name, schemas / name)
     if record != RESULT:
         add_result(tmp_path)
     path = tmp_path / record
