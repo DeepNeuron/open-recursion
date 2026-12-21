@@ -62,6 +62,7 @@ def trace(root, result_id):
     report = {"notice": NOTICE, "result": reference("results", result_id, result),
               "preregistration": None, "hypothesis": None, "verifications": [],
               "mixed_recorded_outcomes": False, "gaps": gaps}
+    pre = None
     if result is not None:
         digest = record_digest(result)
         pins = TargetPins("result", result, digest)
@@ -72,10 +73,10 @@ def trace(root, result_id):
         pre_id = result["prereg"]
         pre = read("prereg", "prereg", pre_id, r"PRE-[0-9]{4}")
         report["preregistration"] = reference("prereg", pre_id, pre)
-        if pre is not None:
-            hyp_id = pre["hypothesis"]
-            hyp = read("hypotheses", "hypothesis", hyp_id, r"H-[0-9]{4}")
-            report["hypothesis"] = reference("hypotheses", hyp_id, hyp)
+    if pre is not None:
+        hyp_id = pre["hypothesis"]
+        hyp = read("hypotheses", "hypothesis", hyp_id, r"H-[0-9]{4}")
+        report["hypothesis"] = reference("hypotheses", hyp_id, hyp)
 
     for path in sorted((root / "verifications").glob("*.yaml")):
         if not re.fullmatch(r"VER-[0-9]{4}", path.stem):
