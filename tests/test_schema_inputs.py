@@ -321,3 +321,39 @@ def test_unquoted_record_key_does_not_interrupt_pattern_checks(repo):
     assert "[SCHEMA] results/RES-0002.yaml: flags/0/on:" in proc.stdout
     schemas = load_schemas(repo)
     assert not list(schemas.iter_errors("result", {"flags": [{"on": True}]}))
+
+
+@pytest.mark.parametrize("field,value", [
+    ("prereg", None), ("prereg", ["PRE-0001"]), ("status", ["reproduced"]),
+    ("status", None), ("outcome", ["supports"]),
+])
+def test_result_fields_needed_by_each_tool_must_be_strings(repo, field, value):
+    add_result(repo)
+    write(repo, "schemas/result.schema.yaml", {"type": "object"})
+    rel = "results/RES-0001.yaml"
+    record = load_yaml(repo / rel)
+    record[field] = value
+    write(repo, rel, record)
+
+    # A null prereg would otherwise skip REF and a list status skip CONF.
+    tools = [("evidence_trail.py", ["RES-0001", "--format", "json"], 2)]
+    if field != "outcome":
+        tools.append(("validate.py", [], 1))
+    for tool, args, code in tools:
+        proc = run(repo, tool, *args)
+        assert proc.returncode == code and not proc.stdout
+        assert rel in proc.stderr and field in proc.stderr and "Traceback" not in proc.stderr
+
+
+def test_missing_status_cannot_hide_behind_a_permissive_schema(repo):
+    add_result(repo)
+    write(repo, "schemas/result.schema.yaml", {"type": "object"})
+    rel = "results/RES-0001.yaml"
+    record = load_yaml(repo / rel)
+    del record["status"]
+    write(repo, rel, record)
+    proc = run(repo, "validate.py")
+    assert proc.returncode == 1 and not proc.stdout
+    assert rel in proc.stderr and "status" in proc.stderr and "Traceback" not in proc.stderr
+    # The artifact inventory consumes only the ID and manifest.
+    assert run(repo, "artifact_exposure.py").returncode == 0

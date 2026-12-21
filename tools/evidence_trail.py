@@ -41,6 +41,10 @@ def trace(root, result_id):
         return {"id": rid, "path": f"{directory}/{rid}.yaml", "available": data is not None}
 
     result = read("results", "result", result_id, r"RES-[0-9]{4}")
+    if result is not None:
+        from validate import check_result_strings
+
+        check_result_strings(result, f"results/{result_id}.yaml", "prereg", "status", "outcome")
     report = {"notice": NOTICE, "result": reference("results", result_id, result),
               "preregistration": None, "hypothesis": None, "verifications": [],
               "mixed_recorded_outcomes": False, "gaps": gaps}

@@ -182,9 +182,11 @@ class SchemaInputError(ValueError):
     """A schema could not be used to check records."""
 
 
-def check_result_id(result, path):
-    if not isinstance(result, dict) or not isinstance(result.get("id"), str):
-        raise SchemaInputError(f"{path}: expected a string result id")
+def check_result_strings(result, path, *fields):
+    """A snapshot schema may accept a different layout. Check only the fields in use."""
+    for field in fields:
+        if not isinstance(result, dict) or not isinstance(result.get(field), str):
+            raise SchemaInputError(f"{path}: expected a string result {field}")
 
 
 def check_artifact_manifest(result, path):
@@ -444,6 +446,9 @@ def validate(root, base: str | None = None) -> list[Finding]:
             if isinstance(rid, str) and not errors:
                 if kind == "result":
                     check_artifact_manifest(data, rel)
+                    # REF treats None as an absent optional link. A result
+                    # requires a preregistration, and CONF reads a status.
+                    check_result_strings(data, rel, "prereg", "status")
                 records[rid] = (kind, data, rel)
 
     authority = {"grants": []}

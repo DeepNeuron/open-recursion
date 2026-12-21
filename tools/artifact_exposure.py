@@ -7,7 +7,7 @@ from stat import S_ISREG
 
 import yaml
 
-from validate import check_artifact_manifest, check_result_id, load_schemas, load_yaml
+from validate import check_artifact_manifest, check_result_strings, load_schemas, load_yaml
 
 
 def artifact_exposure(root):
@@ -44,7 +44,7 @@ def artifact_exposure(root):
         if schemas.first_error("result", result) is not None:
             excluded[path.name] = "fails result schema"
             continue
-        check_result_id(result, path)
+        check_result_strings(result, path, "id")
         if result["id"] != path.stem:
             excluded[path.name] = "ID differs from filename"
             continue

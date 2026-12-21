@@ -10,7 +10,7 @@ from pathlib import Path, PureWindowsPath
 
 import yaml
 
-from validate import check_artifact_manifest, check_result_id, load_schemas, load_yaml
+from validate import check_artifact_manifest, check_result_strings, load_schemas, load_yaml
 
 
 def local_sha256(root_fd, name):
@@ -67,7 +67,7 @@ def main(argv=None):
         error = schemas.first_error("result", result)
         if error:
             parser.error(f"invalid result at {error.json_path}: {error.message}")
-        check_result_id(result, args.result)
+        check_result_strings(result, args.result, "id")
         check_artifact_manifest(result, args.result)
         if args.result.name != result["id"] + ".yaml":
             parser.error("result filename must match the record id")
