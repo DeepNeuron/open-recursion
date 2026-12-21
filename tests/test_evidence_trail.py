@@ -262,7 +262,10 @@ def test_reference_names_must_match_even_on_case_insensitive_filesystems(tmp_pat
         alias = path.rename(path.with_name(path.name.lower()))
         report = evidence_trail.trace(tmp_path, "RES-0001")
         assert not report[key]["available"]
-        assert report["gaps"] == [f"Missing {rel}"]
+        assert report["gaps"] == [
+            f"Skipped {alias.relative_to(tmp_path).as_posix()} (expected {path.name})",
+            f"Missing {rel}",
+        ]
         alias.rename(path)
         assert evidence_trail.trace(tmp_path, "RES-0001")["gaps"] == []
 
@@ -383,7 +386,11 @@ def test_linked_yml_copies_are_gaps_and_never_replace_yaml_records(tmp_path):
     (tmp_path / "results/RES-0001.yaml").unlink()
     missing = evidence_trail.trace(tmp_path, "RES-0001")
     assert not missing["result"]["available"]
-    assert "Missing results/RES-0001.yaml" in missing["gaps"]
+    assert missing["gaps"] == [
+        "Skipped results/RES-0001.yml (expected RES-0001.yaml)",
+        "Missing results/RES-0001.yaml",
+    ]
+    assert all(gap in evidence_trail.markdown(missing) for gap in missing["gaps"])
 
 
 def test_padded_target_is_a_gap_not_a_direct_verification(repo):

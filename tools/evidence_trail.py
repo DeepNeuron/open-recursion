@@ -45,11 +45,11 @@ def trace(root, result_id):
                 # when the exact .yaml name comes first in the listing.
                 spellings = {path.name.casefold(), f"{rid}.yml".casefold()}
                 names = sorted(p.name for p in path.parent.iterdir() if p.name.casefold() in spellings)
-                if path.name not in names:
-                    raise FileNotFoundError(path)
                 for name in names:
                     if name != path.name:
                         gaps.append(f"Skipped {directory}/{name} (expected {path.name})")
+                if path.name not in names:
+                    raise FileNotFoundError(path)
             data = load_yaml(path)
         except FileNotFoundError:
             gaps.append(f"Missing {rel.as_posix()}")
