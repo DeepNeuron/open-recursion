@@ -267,6 +267,34 @@ def test_invalid_tagged_scalar_cannot_be_pinned(tmp_path, capsys, scalar):
     assert "line 2" in output.err
 
 
+@pytest.mark.skipif(not hasattr(sys, "get_int_max_str_digits"), reason="no integer digit limit")
+def test_large_hex_integer_cannot_abort_the_scan(repo):
+    # Fix the decimal limit in child processes only, independent of the caller.
+    def run(*args):
+        return subprocess.run(
+            [sys.executable, "-X", "int_max_str_digits=640", str(REPO / "tools/validate.py"), *args],
+            capture_output=True, text=True,
+        )
+
+    path = repo / "results/RES-0001.yaml"
+    path.write_text(f"id: RES-0001\nsummary: {hex(10**640)}\n", encoding="utf-8")
+    edit(repo, "constraints/CD-0001.yaml", lambda d: d.update(participant="nobody"))
+    scan = run("--root", repo)
+    assert scan.returncode == 1 and "Traceback" not in scan.stderr
+    assert "[SCHEMA] results/RES-0001.yaml" in scan.stdout
+    assert "invalid !!int value" in scan.stdout
+    assert "[REF] constraints/CD-0001.yaml" in scan.stdout
+
+    rejected = run("--digest", path)
+    assert rejected.returncode == 1 and not rejected.stdout
+    assert "invalid !!int value" in rejected.stderr and "Traceback" not in rejected.stderr
+
+    path.write_text(f"n: {hex(10**640 - 1)}\n", encoding="utf-8")
+    accepted = run("--digest", path)
+    assert accepted.returncode == 0, accepted.stderr
+    assert accepted.stdout.strip() == record_digest({"n": 10**640 - 1})
+
+
 def test_invalid_tagged_scalars_do_not_hide_other_findings(repo):
     (repo / "results/RES-0001.yaml").write_text("!!int +: value\n", encoding="utf-8")
     # PyYAML also infers base-60 floats without an explicit tag.

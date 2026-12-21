@@ -185,7 +185,13 @@ def _register_scalar(kind, errors):
 
     def construct(loader, node):
         try:
-            return constructor(loader, node)
+            value = constructor(loader, node)
+            # Python can parse binary, octal and hex integers that it cannot
+            # print in a schema diagnostic or serialize in a JSON digest.
+            if (kind == "int" and hasattr(sys, "get_int_max_str_digits")
+                    and sys.get_int_max_str_digits()):
+                str(value)
+            return value
         except errors as exc:
             raise yaml.constructor.ConstructorError(
                 None, None, f"invalid !!{kind} value", node.start_mark
