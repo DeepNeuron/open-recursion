@@ -298,6 +298,20 @@ def test_empty_ledger_reports_missing_slots_in_each_arm(command, capsys):
             assert counts["missing"] == sum(counts.values()) == 24
 
 
+@pytest.mark.parametrize("name", ["packets", "keys", "assignments"])
+@pytest.mark.parametrize("bad", ["", "PRIVATE-MARKER", "a" * 63, "0" * 64 + "\n", "A" * 64])
+def test_malformed_commitment_is_an_input_error(command, capsys, name, bad):
+    args, _ = command
+    option = f"--{name}-sha256"
+    args[args.index(option) + 1] = bad
+    with pytest.raises(SystemExit) as exc:
+        main(args)
+    output = capsys.readouterr()
+    assert exc.value.code == 2 and not output.out
+    assert option in output.err and "64 lowercase" in output.err
+    assert "PRIVATE-MARKER" not in output.err
+
+
 def test_exact_salted_commitments_and_operator_status(command, capsys):
     args, paths = command
     assert main(args) == 0

@@ -170,6 +170,14 @@ def _decode_json(raw, label, *, object_pairs_hook=None):
         raise ValueError(f"{label}: {exc}") from exc
 
 
+def commitment_digest(value):
+    # A malformed argument cannot establish a mismatch and must not be
+    # copied into the report as a published commitment.
+    if not re.fullmatch("[0-9a-f]{64}", value):
+        raise argparse.ArgumentTypeError("expected 64 lowercase hexadecimal digits")
+    return value
+
+
 class ConsistentValue(argparse.Action):
     """Do not let a later flag silently replace a commitment or failure."""
 
@@ -184,7 +192,8 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     for name in COMMITTED:
         parser.add_argument(name, type=Path)
-        parser.add_argument(f"--{name}-sha256", action=ConsistentValue, required=True)
+        parser.add_argument(f"--{name}-sha256", type=commitment_digest,
+                            action=ConsistentValue, required=True)
     parser.add_argument("replies", type=Path)
     parser.add_argument("salts", type=Path)
     parser.add_argument("--responses-sha256", action=ConsistentValue,

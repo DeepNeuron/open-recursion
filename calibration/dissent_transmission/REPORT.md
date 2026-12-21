@@ -51,7 +51,11 @@ Supply the following two files after disclosure.
 * `salts.json` maps `packets`, `keys` and `assignments` to their disclosed
   salts. Encode each as 64 lowercase hexadecimal characters.
 
-From the repository root, supply the originally published digests.
+From the repository root, supply each of the three published digests
+as 64 lowercase hexadecimal digits. An empty variable, a truncated digest
+or other malformed argument stops the command before it reads any files.
+It exits 2 without a report. A correctly formatted digest that differs
+from the computed value still gives a failed execution (exit 1).
 
 ```sh
 python -m calibration.dissent_transmission.report \
