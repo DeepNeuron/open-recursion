@@ -236,6 +236,14 @@ def _closed(value, keys):
     return value
 
 
+def _regular_file(path):
+    # Opening a named pipe can wait indefinitely for a writer.
+    try:
+        return path.is_file()
+    except (OSError, ValueError):
+        return False
+
+
 def _response_category(record, field, enum_type):
     # Enum(value) includes the rejected value in its error. A misplaced
     # response or note could then appear in the caller's traceback.
@@ -284,10 +292,9 @@ def main():
     ))
     parser.add_argument("archive", type=Path, help="local UTF-8 archive JSON")
     args = parser.parse_args()
+    if not _regular_file(args.archive):
+        parser.exit(2, "Invalid or unreadable frozen response archive.\n")
     try:
-        # Opening a named pipe can wait indefinitely for a writer.
-        if not args.archive.is_file():
-            raise ValueError("expected a regular file")
         result = manifest(parse_archive(args.archive.read_bytes()))
     except (OSError, ValueError):
         # Do not echo exception content: malformed inputs may contain private text.

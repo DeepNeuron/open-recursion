@@ -210,3 +210,22 @@ def test_cli_rejects_named_pipe_without_waiting_for_a_writer(tmp_path):
     assert failed.returncode == 2
     assert failed.stdout == b""
     assert failed.stderr == b"Invalid or unreadable frozen response archive.\n"
+
+
+def test_cli_stops_on_file_type_lookup_error(monkeypatch, capsys):
+    from calibration.epistemic_observatory import frozen_archive
+
+    def denied(path):
+        raise PermissionError("PRIVATE-PATH")
+
+    def unexpected_read(path):
+        pytest.fail("opened a path without a successful file type check")
+
+    monkeypatch.setattr(sys, "argv", ["frozen_archive", str(FIXTURE)])
+    monkeypatch.setattr(Path, "is_file", denied)
+    monkeypatch.setattr(Path, "read_bytes", unexpected_read)
+    with pytest.raises(SystemExit) as exc:
+        frozen_archive.main()
+    captured = capsys.readouterr()
+    assert exc.value.code == 2 and not captured.out
+    assert captured.err == "Invalid or unreadable frozen response archive.\n"
