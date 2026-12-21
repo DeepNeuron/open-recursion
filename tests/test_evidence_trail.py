@@ -184,6 +184,24 @@ def test_misnamed_reviews_are_gaps_and_never_count_as_evidence(tmp_path):
     assert json.loads(run(tmp_path, "--format", "json").stdout)["mixed_recorded_outcomes"]
 
 
+def test_readme_directory_is_a_gap_not_a_source_of_reviews(tmp_path):
+    import evidence_trail
+
+    add_result(tmp_path)
+    hypothesis = "hypotheses/H-0001.yaml"
+    write(tmp_path, hypothesis, load_yaml(REPO / hypothesis))
+    directory = tmp_path / "verifications"
+    write(directory, "VER-0001.yaml", verification("VER-0001", "reviewer", "human-affiliated"))
+    dispute = verification("VER-0002", "outsider", "human-external")
+    dispute["outcome"] = "disputes"
+    write(directory, "README.md/VER-0002.yaml", dispute)
+
+    report = evidence_trail.trace(tmp_path, "RES-0001")
+    assert report["gaps"] == ["Expected a regular file: verifications/README.md"]
+    assert [v["id"] for v in report["verifications"]] == ["VER-0001"]
+    assert not report["mixed_recorded_outcomes"]
+
+
 def test_broken_verification_directory_link_is_a_scan_error(tmp_path):
     if sys.platform == "win32":
         import pytest

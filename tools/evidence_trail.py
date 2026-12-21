@@ -4,6 +4,7 @@ import json
 import re
 import sys
 from pathlib import Path
+from stat import S_ISREG
 from urllib.parse import quote
 
 import yaml
@@ -88,6 +89,8 @@ def trace(root, result_id):
 
     for path in sorted((root / "verifications").iterdir()):
         if path.name == "README.md":
+            if not S_ISREG(path.stat().st_mode):
+                gaps.append("Expected a regular file: verifications/README.md")
             continue
         if not re.fullmatch(r"VER-[0-9]{4}\.yaml", path.name):
             # Keep unexpected names on one line and literal in Markdown.

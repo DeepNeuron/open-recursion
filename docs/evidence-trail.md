@@ -74,10 +74,14 @@ and lists the skipped spelling under gaps. It cannot tell whether the
 skipped directory contains a dispute. Check that directory before drawing
 conclusions from the listed reviews.
 
-Only `VER-NNNN.yaml` entries are read as reviews. The scan ignores
-`README.md` and lists other names under gaps, including a review saved
-with a `.yml` extension. Unexpected names use percent encoding for special
-characters so each gap stays on one line.
+Only `VER-NNNN.yaml` entries are read as reviews. The scan skips the
+optional `README.md` file or a link to a regular file with that name.
+A directory named `README.md` produces a gap. The scan does not descend
+into it. If the metadata check fails, the command exits 2.
+
+Other names appear under gaps, including a review saved with a `.yml`
+extension. Unexpected names use percent encoding for special characters
+so each gap stays on one line.
 
 A verification must target the exact result ID. A YAML block such as
 `target: |` can retain a final newline, making the target `"RES-0001\n"`.
