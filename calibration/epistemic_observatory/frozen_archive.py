@@ -236,6 +236,16 @@ def _closed(value, keys):
     return value
 
 
+def _response_category(record, field, enum_type):
+    # Enum(value) includes the rejected value in its error. A misplaced
+    # response or note could then appear in the caller's traceback.
+    value = record[field]
+    for member in enum_type:
+        if member.value == value:
+            return member
+    raise ValueError(f"invalid response {field}")
+
+
 def parse_archive(raw: bytes) -> Archive:
     """Read a local JSON archive strictly; no automatic annotation generation."""
     if type(raw) is not bytes:
@@ -255,8 +265,8 @@ def parse_archive(raw: bytes) -> Archive:
         r = _closed(entry, ("identifier", "probe", "text", "source", "collected_by",
                             "evidence_class", "context"))
         responses.append(FrozenResponse(
-            r["identifier"], Probe(r["probe"]), r["text"], r["source"],
-            r["collected_by"], EvidenceClass(r["evidence_class"]), r["context"],
+            r["identifier"], _response_category(r, "probe", Probe), r["text"], r["source"],
+            r["collected_by"], _response_category(r, "evidence_class", EvidenceClass), r["context"],
         ))
     annotations = []
     for entry in root["annotations"]:

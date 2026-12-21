@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import subprocess
 import sys
+import traceback
 
 import pytest
 
@@ -133,6 +134,19 @@ def test_manifest_does_not_emit_response_text_notes_or_labels():
 def test_malformed_or_unrecognized_archive_rejected(raw):
     with pytest.raises(ValueError):
         parse_archive(raw)
+
+
+@pytest.mark.parametrize("field", ["probe", "evidence_class"])
+@pytest.mark.parametrize("value", ["PRIVATE-VALUE", {"text": ["PRIVATE-VALUE"]}])
+def test_invalid_response_category_names_field_without_echoing_input(field, value):
+    obj = json.loads(archive_bytes(Archive("demo", (response(),), ())))
+    obj["responses"][0][field] = value
+    raw = json.dumps(obj).encode()
+    with pytest.raises(ValueError) as error:
+        parse_archive(raw)
+    # Include any chained exception a caller would normally see.
+    assert "PRIVATE-VALUE" not in "".join(traceback.format_exception(error.value))
+    assert field in str(error.value)
 
 
 def test_nested_duplicate_key_and_extra_field_rejected():

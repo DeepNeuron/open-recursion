@@ -43,6 +43,10 @@ digest of text alone: changing the context, source, category or declared
 provenance also changes the pin. Duplicate identifiers, unknown references,
 stale pins, unknown fields and duplicate JSON keys are rejected.
 
+If a response has an invalid `probe` or `evidence_class`, the Python
+parser raises `ValueError` naming the field without quoting the input.
+Keep the archive and any logs that capture local variables private.
+
 All annotations for a response can be retrieved in ID order. Different
 labels and abstentions are kept verbatim, not reconciled, counted as votes,
 classified as behavioral disagreement, or mapped to fixed outcomes.
