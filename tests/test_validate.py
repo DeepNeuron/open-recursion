@@ -347,6 +347,45 @@ def test_misplaced_sibling_does_not_hide_canonical_records(repo, monkeypatch):
     }
 
 
+@pytest.mark.parametrize("encoding", ["ascii", "ascii:replace", "utf-8"])
+def test_printing_findings_preserves_paths_messages_and_count(repo, monkeypatch, encoding):
+    for name in ("Δ.txt", "Λ.txt"):
+        (repo / "participants" / name).touch()
+    write(repo, "participants/extra.yaml", participant("extra", "Ω"))
+    (repo / "verifications/late.txt").touch()
+    monkeypatch.setenv("PYTHONIOENCODING", encoding)
+    result = subprocess.run(
+        [sys.executable, str(REPO / "tools/validate.py"), "--root", str(repo)],
+        capture_output=True, timeout=15,
+    )
+    assert result.returncode == 1
+    assert not result.stderr
+    output = result.stdout.decode(encoding.split(":")[0])
+    if encoding == "utf-8":
+        assert "participants/Δ.txt:" in output and "participants/Λ.txt:" in output
+        assert "'Ω'" in output
+    else:
+        assert r"participants/\u0394.txt" in output and r"participants/\u039b.txt" in output
+        assert r"\u03a9" in output
+    assert "[SCHEMA] verifications/late.txt:" in output
+    assert output.splitlines()[-1] == "4 violation(s)."
+
+
+def test_record_path_line_break_is_escaped_only_for_display(repo, monkeypatch, capsys):
+    original = Path.iterdir
+
+    def listing(path):
+        yield from original(path)
+        if path == repo / "results":
+            yield path / "one\ntwo.txt"
+
+    monkeypatch.setattr(Path, "iterdir", listing)
+    finding, = validate(repo)
+    assert finding.path == "results/one\ntwo.txt"
+    assert main(["--root", str(repo)]) == 1
+    assert r"results/one\ntwo.txt" in capsys.readouterr().out.splitlines()[0]
+
+
 @pytest.mark.parametrize("folder", [".", "governance", "verifications"])
 def test_record_directory_read_error_does_not_hide_other_findings(repo, monkeypatch, capsys, folder):
     original = Path.iterdir

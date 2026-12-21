@@ -21,6 +21,11 @@ Keep records directly in their designated directory. The optional
 `README.md` must be a regular file or a link to one. If it is a directory,
 the validator reports that path and skips its contents.
 
+The validator quotes paths that contain line breaks or other nonprinting
+characters. If the output encoding cannot preserve a path or message, the
+validator prints it with ASCII escapes so the remaining findings and total
+are still visible. The Python API keeps the original path and message.
+
 The validator also checks the spelling of `governance/authority.yaml` and
 the required documents `AGENTS.md`, `CONSTITUTION.md`, `GOVERNANCE.md` and
 `GOVERNANCE_LIMITATIONS.md`. It needs permission to list `governance/` to

@@ -128,8 +128,27 @@ class Finding:
     path: str
     message: str
 
+    def render(self, encoding: str | None = None) -> str:
+        """Keep paths on one line and avoid losing findings to output encoding."""
+        def representable(text):
+            if not encoding or text.isascii():
+                return True
+            try:
+                # Some codecs accept a character but map it to a different one.
+                return text.encode(encoding).decode(encoding) == text
+            except UnicodeError:
+                return False
+
+        path = self.path
+        if not representable(path):
+            path = ascii(path)
+        elif not path.isprintable():
+            path = repr(path)
+        message = self.message if representable(self.message) else ascii(self.message)
+        return f"[{self.code}] {path}: {message}"
+
     def __str__(self) -> str:
-        return f"[{self.code}] {self.path}: {self.message}"
+        return self.render()
 
 
 def load_schemas(root: Path) -> dict:
@@ -611,7 +630,7 @@ def run_cli(argv) -> int:
         print(f"Invalid YAML: {exc}", file=sys.stderr)
         return 1
     for finding in findings:
-        print(finding)
+        print(finding.render(getattr(sys.stdout, "encoding", None)))
     if findings:
         print(f"\n{len(findings)} violation(s).")
         return 1
