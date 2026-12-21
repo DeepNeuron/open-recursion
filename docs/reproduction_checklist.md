@@ -4,6 +4,30 @@
 
 Each task carries its recorded inputs and starts unchecked. The command is untrusted text, never executed. No artifact is opened, fetched or verified. Review authorization separately; even a listed authorization ID is not a grant. Retracted and consequential cases carry explicit holds. Empty manifests are flagged for follow-up. Missing or invalid linked records prevent generation.
 
+## Inspect a linked authorization
+
+    python tools/reproduction_checklist.py RES-0001 --root snapshot/ --include-authorization
+
+If the plan names an authorization, the first task adds two fields under
+`recorded`. The `preregistration_date` comes from the plan’s provenance.
+The `authorization_record` gives the file path, digest, recorded status,
+expiry (or `null` if absent), scope and boundaries. The digest excludes
+status, so a revocation can leave the digest unchanged.
+
+Compare the dates and limits with a human reviewer. In the
+[documented example](../GOVERNANCE_LIMITATIONS.md), the authorization
+says `granted` and lists 2020-01-01 as its expiry. The plan is dated
+2026-12-10. The checklist cannot establish when work happened or whether
+permission exists. Every consequential plan still carries a hold for
+independent human review.
+
+The option requires one readable, schema-valid record with the exact
+referenced ID at `authorizations/AUTH-NNNN.yaml`. Missing, invalid or
+ambiguous inputs stop the report with exit 2. Check for a second
+directory spelling or another copy with a different case or a `.yml`
+extension. Without the option, or when the plan has no authorization
+reference, the checklist skips this lookup and its output is unchanged.
+
 ## Which plan and hypothesis does this checklist describe?
 
 A result can keep the same ID and digest while its linked plan or hypothesis
