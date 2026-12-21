@@ -5,12 +5,12 @@ additionalProperties: false
 required: [id, scope, boundaries, requested_by, risk_reviews, status, provenance]
 properties:
   id: {type: string, pattern: "^AUTH-[0-9]{4}$"}
-  scope: {$ref: "#/$defs/text"}
+  scope: {type: string, pattern: '\S'}
   boundaries:
     description: What the experiment may not do, and when it must stop.
     type: array
     minItems: 1
-    items: {type: string}
+    items: {type: string, pattern: '\S'}
   requested_by: {$ref: "#/$defs/slug"}
   authorized_by: {$ref: "#/$defs/slug"}
   expires: {$ref: "#/$defs/date"}
@@ -28,7 +28,7 @@ properties:
           required: [class, justification]
           properties:
             class: {$ref: "#/$defs/independence_class"}
-            justification: {$ref: "#/$defs/text"}
+            justification: {$ref: "#/$defs/independence_justification"}
         summary: {$ref: "#/$defs/text"}
         recommendation: {enum: [proceed, proceed-with-conditions, do-not-proceed]}
   status: {enum: [proposed, granted, denied, expired, revoked]}
