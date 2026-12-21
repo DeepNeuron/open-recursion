@@ -124,6 +124,22 @@ def test_input_error_names_file_and_emits_no_score(tmp_path, index, label, bad):
         assert "regular file" in result.stderr
 
 
+@pytest.mark.parametrize("index,label", [(0, "answer key"), (1, "mapped grades")])
+@pytest.mark.parametrize("suffix", [os.sep, os.sep + "."])
+def test_directory_suffix_cannot_select_a_regular_file(index, label, suffix):
+    files = [PILOT / "example" / name for name in ("key.json", "grades.json")]
+    digests = [hashlib.sha256(p.read_bytes()).hexdigest() for p in files]
+    paths = list(map(str, files))
+    paths[index] += suffix
+    result = subprocess.run(
+        [sys.executable, str(PILOT / "score.py"), *paths, "--example",
+         "--key-sha256", digests[0], "--grades-sha256", digests[1]],
+        capture_output=True, text=True, timeout=5,
+    )
+    assert result.returncode == 2 and not result.stdout
+    assert label in result.stderr and "Traceback" not in result.stderr
+
+
 def test_failed_calls_stay_in_denominator():
     key, grades = example()
     grades["demo-01"] = {"first": "timeout", "same": "unrun", "different": "unrun"}

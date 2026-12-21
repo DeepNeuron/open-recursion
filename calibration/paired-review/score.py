@@ -3,7 +3,7 @@ import argparse
 from collections import Counter, defaultdict
 import hashlib
 import json
-from pathlib import Path
+import os
 import random
 import re
 from stat import S_ISREG
@@ -27,10 +27,12 @@ def unique_object(pairs):
 
 def _read_file(path, label):
     try:
-        # Opening a named pipe can wait indefinitely for a writer.
-        if not S_ISREG(path.stat().st_mode):
+        # Keep the CLI spelling. Path("key.json/.") would select "key.json".
+        # Check the file type before opening so a named pipe cannot block.
+        if os.path.basename(path) in ("", ".", "..") or not S_ISREG(os.stat(path).st_mode):
             raise ValueError(f"{label}: expected a regular file at {str(path)!r}")
-        return path.read_bytes()
+        with open(path, "rb") as stream:
+            return stream.read()
     except OSError as exc:
         raise ValueError(f"{label}: {exc}") from exc
 
@@ -147,8 +149,8 @@ def summarize(key, grades, *, example=False):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("key", type=Path)
-    parser.add_argument("grades", type=Path)
+    parser.add_argument("key")
+    parser.add_argument("grades")
     parser.add_argument("--key-sha256", required=True, action="append",
                         help="digest committed before the run")
     parser.add_argument("--grades-sha256", action="append",

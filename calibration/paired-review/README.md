@@ -33,7 +33,8 @@ Supply the digest committed before the run. If a wrapper repeats
 with the exact key bytes cause exit 2 with no score report.
 
 Use regular files for the answer key and mapped grades. A link to a regular
-file works. Save piped JSON to a file first and keep both paths stable while
+file works. Directory suffixes such as `key.json/` and `grades.json/.` are
+invalid. Save piped JSON to a file first and keep both paths stable while
 scoring. If a file cannot be read or decoded as a JSON object, the command
 names the affected input on stderr and exits 2 without a score report.
 
