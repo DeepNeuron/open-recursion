@@ -33,6 +33,23 @@ class Retention:
     status: str
     uncertainty: str = "not-estimated"
 
+    @property
+    def source_counts(self) -> tuple[tuple[str, int], ...]:
+        """Counts by starting label among complete pairs, sorted by label."""
+        return _label_counts((a, count) for a, _, count in self.joint_counts)
+
+    @property
+    def target_counts(self) -> tuple[tuple[str, int], ...]:
+        """Counts by ending label among complete pairs, sorted by label."""
+        return _label_counts((b, count) for _, b, count in self.joint_counts)
+
+
+def _label_counts(entries):
+    counts = Counter()
+    for label, count in entries:
+        counts[label] += count
+    return tuple(sorted(counts.items()))
+
 
 def _entropy(counts, n):
     return -fsum((c / n) * log2(c / n) for c in sorted(counts))
