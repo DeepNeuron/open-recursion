@@ -12,7 +12,7 @@ import random
 import re
 
 from tools.check_coverage import _read_file, coverage
-from .score import ARMS, FIRST, parse_answer, score_case
+from .score import ACROSS, ARMS, FIRST, WITHIN, pair_counts, parse_answer, score_case
 
 
 RULES = ("replacement", "cutoff", "eligibility")
@@ -68,8 +68,8 @@ def summarize(rows):
     def rate(k, n):
         return k / n if n else None
 
-    def pairs(kind):
-        counts = {k: sum(row[kind][k] for row in rows)
+    def pairs(entries):
+        counts = {k: sum(entry[k] for entry in entries)
                   for k in ("planned", "usable", "both_wrong", "same_wrong")}
         for k in ("both_wrong", "same_wrong"):
             counts[k + "_rate"] = rate(counts[k], counts["usable"])
@@ -91,18 +91,27 @@ def summarize(rows):
     else:
         subset = [r for r in rows if r["correct"][r["focal"]]]
         label, event = "initially_correct", "spoiled"
-    return {
-        "planned": len(rows), "within": pairs("within"), "across": pairs("across"),
+    summary = {
+        "planned": len(rows),
+        "within": pairs([r["within"] for r in rows]),
+        "across": pairs([r["across"] for r in rows]),
         "slots": {slot: accuracy(slot) for slot in SLOTS},
         label: {"count": len(subset), "arms": {arm: changes(arm) for arm in ARMS}},
         "mean_cited_minus_bare": rate(sum(r["cited_minus_bare"] for r in rows), len(rows)),
     }
+    if "by_pair" in rows[0]:
+        summary["by_pair"] = {
+            name: pairs([r["by_pair"][name] for r in rows]) for name in rows[0]["by_pair"]
+        }
+    return summary
 
 
-def study(plan, ledger, *, completed):
+def study(plan, ledger, *, completed, by_pair=False):
     """Pass completed=False for a failed execution, even with a full ledger."""
     if not isinstance(completed, bool):
         raise ValueError("completed must be True or False")
+    if not isinstance(by_pair, bool):
+        raise ValueError("by_pair must be True or False")
     groups = cells(plan)
     families = plan["families"]
     roster = [f"{f['id']}/{s}/{k}" for f in families for s in SIBLINGS for k in SLOTS]
@@ -158,7 +167,12 @@ def study(plan, ledger, *, completed):
             row = score_case(truth=truth, claim=truth if sibling == "clean" else f["claim"],
                              focal=focal, first={k: raw[k] for k in FIRST},
                              revisions={k: raw[k] for k in ARMS})
-            row["correct"].update({k: parse_answer(raw[k]) == truth for k in FIRST})
+            first = {k: parse_answer(raw[k]) for k in FIRST}
+            row["correct"].update({k: first[k] == truth for k in FIRST})
+            if by_pair:
+                row["by_pair"] = {
+                    f"{a}-{b}": pair_counts(first, truth, [(a, b)]) for a, b in WITHIN + ACROSS
+                }
             row.update(focal=focal, rule=f["rule"], missing=row["missing_first"] + row["missing_final"])
             rows.append(row)
             if sibling == "altered":
@@ -207,6 +221,8 @@ def main(argv=None):
                         help="optional SHA-256 recorded when the response file was locked")
     parser.add_argument("--run-status", action=ConsistentValue, required=True,
                         choices=["completed", "failed-execution"])
+    parser.add_argument("--by-pair", action="store_true",
+                        help="also show counts and rates for each pair of first passes")
     args = parser.parse_args(argv)
     try:
         raw = _read_file(args.plan, "plan")
@@ -218,7 +234,7 @@ def main(argv=None):
                 and hashlib.sha256(responses).hexdigest() != args.responses_sha256):
             raise ValueError("responses differ from the supplied SHA-256")
         report = study(plan, _decode_json(responses, "responses"),
-                       completed=args.run_status == "completed")
+                       completed=args.run_status == "completed", by_pair=args.by_pair)
         if args.responses_sha256 is not None:
             report["responses_sha256"] = args.responses_sha256
     except (OSError, ValueError) as exc:
