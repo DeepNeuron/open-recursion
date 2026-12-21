@@ -34,14 +34,22 @@ The report splits `same_path_pairs` into `matching_digest_pairs` and
 does not read artifact bytes. A result contributes at most one to
 `results_with_digest_conflicts`, even if several paths have conflicts.
 
-Reordering entries can change which digest comes first and how many
-findings the validator emits. The inventory counts stay the same.
+Of the `entries_after_first_for_path`, how many disagree with the first
+digest for that path in the same result? `entries_conflicting_with_first`
+counts those entries. Compare it with the number of ARTIFACT findings
+when the validator checks the same eligible records. The inventory reads
+the manifest directly and does not run the validator.
 
-| Recorded digests for one path | Matching pairs | Conflicting pairs | ARTIFACT findings |
+Reordering entries can change this count even when all pair counts stay
+the same. For example, B, A, A has two entries that differ from B. Moving
+B to the end leaves only one entry that differs from A.
+
+| Recorded digests for one path | Matching pairs | Conflicting pairs | Entries differing from the first |
 | --- | ---: | ---: | ---: |
 | A, A, A | 3 | 0 | 0 |
 | A, A, B | 1 | 2 | 1 |
 | B, A, A | 1 | 2 | 2 |
+| A, B, A | 1 | 2 | 1 |
 | A, B, C | 0 | 3 | 2 |
 
 Zero pairs means the corpus offered no opportunity for a same-path

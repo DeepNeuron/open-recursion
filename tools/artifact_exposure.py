@@ -15,6 +15,22 @@ def _pair_count(counts):
     return sum(n * (n - 1) // 2 for n in counts.values())
 
 
+def _digest_counts(artifacts, paths):
+    """Count matching pairs and entries that differ from the first digest per path."""
+    digests = Counter()
+    first = {}
+    conflicts = 0
+    for item in artifacts:
+        path = item["path"]
+        if paths[path] == 1:
+            continue
+        digest = item["sha256"]
+        digests[path, digest] += 1
+        if first.setdefault(path, digest) != digest:
+            conflicts += 1
+    return _pair_count(digests), conflicts
+
+
 def artifact_exposure(root):
     schema = load_schemas(root).get("result")
     if schema is None:
@@ -24,6 +40,7 @@ def artifact_exposure(root):
     entries = 0
     repeated_path_results = 0
     entries_after_first = 0
+    entries_conflicting_with_first = 0
     same_path_pairs = 0
     matching_digest_pairs = 0
     results_with_digest_conflicts = 0
@@ -50,7 +67,8 @@ def artifact_exposure(root):
         same_path_pairs += pairs
         if pairs:
             repeated_path_results += 1
-            matching = _pair_count(Counter((item["path"], item["sha256"]) for item in artifacts))
+            matching, conflicts = _digest_counts(artifacts, paths)
+            entries_conflicting_with_first += conflicts
             matching_digest_pairs += matching
             if matching < pairs:
                 results_with_digest_conflicts += 1
@@ -61,6 +79,7 @@ def artifact_exposure(root):
         "artifact_entries": entries,
         "results_with_repeated_paths": repeated_path_results,
         "entries_after_first_for_path": entries_after_first,
+        "entries_conflicting_with_first": entries_conflicting_with_first,
         "same_path_pairs": same_path_pairs,
         "matching_digest_pairs": matching_digest_pairs,
         "conflicting_digest_pairs": same_path_pairs - matching_digest_pairs,
