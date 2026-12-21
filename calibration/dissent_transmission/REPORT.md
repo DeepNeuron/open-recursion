@@ -19,7 +19,8 @@ independent checks, role restrictions and commitments. No study has been run.
 
 ## Inputs
 
-Use regular files for all inputs. Links to regular files work.
+Use regular files for all inputs. Links to regular files work. A directory
+suffix such as `replies.json/` or `replies.json/.` is an input error.
 Save piped data to a file first and keep the paths stable during the check.
 If the command encounters an unreadable file or a named pipe, it names
 the input on stderr and exits 2 without a report. A commitment mismatch
@@ -36,7 +37,8 @@ the digest published before collection. Use separate random salts.
 * `assignments.json` is the scheduled array of 144 rows like
   `["k7w","p01","sound","neutral"]`. Assign one unique opaque slot ID to
   each pair × sibling (`sound`, `misleading`) × arm (`alone`, `neutral`,
-  `minority`). The first column is the roster in frozen order.
+  `minority`). The first column is the roster in frozen order. The command
+  rejects reused slot IDs before opening the ordered roster or replies.
 
 Supply the following two files after disclosure.
 
@@ -111,7 +113,8 @@ file being scored cannot establish which version was locked.
   affected files and stop before scoring.
 * **Exit 2** indicates a file or input format error. Conflicting values
   for the same option stop the command before scoring.
-  Repeating the same value is allowed.
+  Repeating the same value is allowed. For `--ordered-roster`, repeat the
+  exact path spelling.
   JSON decoding errors name the affected input
   on stderr. This includes nesting beyond the decoder limit. No report
   is written for these errors.

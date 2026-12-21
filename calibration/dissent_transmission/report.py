@@ -7,6 +7,7 @@ import argparse
 from collections import Counter
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
 
@@ -50,6 +51,8 @@ def schedule(keys, assignments):
         slots[pair, case, arm] = slot
     if len(slots) != PAIRS * len(CASES) * len(ARMS):
         raise ValueError("expected exactly six assignments per pair")
+    if len(set(slots.values())) != len(slots):
+        raise ValueError("assignments: repeated slot ID")
     return slots
 
 
@@ -191,8 +194,16 @@ class ConsistentValue(argparse.Action):
         setattr(namespace, self.dest, values)
 
 
+def _read_input(path, label):
+    # Path("replies/.") would select "replies". Check only when this input
+    # is needed so a commitment failure still takes priority over replies.
+    if os.path.basename(path) in ("", ".", ".."):
+        raise ValueError(f"{label}: expected a regular file at {path!r}")
+    return _read_file(Path(path), label)
+
+
 def _check_ordered_roster(path, slots):
-    raw = _read_file(path, "ordered roster")
+    raw = _read_input(path, "ordered roster")
     roster = _decode_json(raw, "ordered roster")
     if (not isinstance(roster, list) or len(roster) != len(slots)
             or not all(map(valid_id, roster)) or len(set(roster)) != len(roster)):
@@ -207,12 +218,12 @@ def _check_ordered_roster(path, slots):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     for name in COMMITTED:
-        parser.add_argument(name, type=Path)
+        parser.add_argument(name)
         parser.add_argument(f"--{name}-sha256", type=commitment_digest,
                             action=ConsistentValue, required=True)
-    parser.add_argument("replies", type=Path)
-    parser.add_argument("salts", type=Path)
-    parser.add_argument("--ordered-roster", type=Path, action=ConsistentValue, metavar="FILE",
+    parser.add_argument("replies")
+    parser.add_argument("salts")
+    parser.add_argument("--ordered-roster", action=ConsistentValue, metavar="FILE",
                         help="compare assignment IDs in order with the published slot list")
     parser.add_argument("--responses-sha256", action=ConsistentValue,
                         help="optional SHA-256 recorded when the response file was locked")
@@ -220,12 +231,12 @@ def main(argv=None):
                         choices=("completed", "failed-execution"))
     args = parser.parse_args(argv)
     try:
-        salts = _decode_json(_read_file(args.salts, "salts"), "salts", object_pairs_hook=unique)
+        salts = _decode_json(_read_input(args.salts, "salts"), "salts", object_pairs_hook=unique)
         if (not isinstance(salts, dict) or set(salts) != set(COMMITTED)
                 or any(not isinstance(v, str) or not re.fullmatch("[0-9a-f]{64}", v)
                        for v in salts.values()) or len(set(salts.values())) != len(COMMITTED)):
             raise ValueError("expected three different 32-byte salts in lowercase hex")
-        raw = {k: _read_file(getattr(args, k), k) for k in COMMITTED}
+        raw = {k: _read_input(getattr(args, k), k) for k in COMMITTED}
         expected = {k: getattr(args, k + "_sha256") for k in COMMITTED}
         mismatches = [k for k in raw
                       if hashlib.sha256(bytes.fromhex(salts[k]) + raw[k]).hexdigest() != expected[k]]
@@ -238,7 +249,7 @@ def main(argv=None):
             slots = schedule(keys, assignments)
             if args.ordered_roster is not None:
                 roster_sha256 = _check_ordered_roster(args.ordered_roster, slots)
-            responses = _read_file(args.replies, "replies")
+            responses = _read_input(args.replies, "replies")
             if (args.responses_sha256 is not None
                     and hashlib.sha256(responses).hexdigest() != args.responses_sha256):
                 raise ValueError("responses differ from the supplied SHA-256")

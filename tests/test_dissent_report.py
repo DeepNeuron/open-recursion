@@ -285,6 +285,42 @@ def test_committed_but_invalid_key_is_an_input_error_even_with_no_replies(comman
     assert "p23" in output.err and "distinct row IDs" in output.err
 
 
+def test_reused_assignment_id_is_rejected_before_reading_replies(command, capsys):
+    args, paths = command
+    assignments = json.loads(paths[2].read_bytes())
+    assignments[-1][0] = assignments[0][0]  # Distinct cells, same slot.
+    raw = json.dumps(assignments).encode()
+    paths[2].write_bytes(raw)
+    salt = json.loads(paths[4].read_bytes())["assignments"]
+    digest = hashlib.sha256(bytes.fromhex(salt) + raw).hexdigest()
+    args[args.index("--assignments-sha256") + 1] = digest
+    paths[3].unlink()
+    with pytest.raises(SystemExit) as exc:
+        main(args)
+    output = capsys.readouterr()
+    assert exc.value.code == 2 and not output.out
+    assert "assignments: repeated slot ID" in output.err.splitlines()[-1]
+
+
+@pytest.mark.parametrize("suffix", [os.sep, os.sep + "."])
+@pytest.mark.parametrize("index,label", [
+    (0, "packets"), (1, "keys"), (2, "assignments"), (3, "replies"), (4, "salts"),
+    (-1, "ordered roster"),
+])
+def test_directory_suffix_cannot_select_a_regular_file(command, capsys, index, label, suffix):
+    args, paths = command
+    roster = paths[2].with_name("order.json")
+    roster.write_text(json.dumps([row[0] for row in json.loads(paths[2].read_bytes())]))
+    args.extend(["--responses-sha256", hashlib.sha256(paths[3].read_bytes()).hexdigest(),
+                 "--ordered-roster", str(roster)])
+    args[index] += suffix
+    with pytest.raises(SystemExit) as exc:
+        main(args)
+    output = capsys.readouterr()
+    assert exc.value.code == 2 and not output.out
+    assert f"{label}:" in output.err.splitlines()[-1]
+
+
 def test_empty_ledger_reports_missing_slots_in_each_arm(command, capsys):
     args, paths = command
     paths[3].write_text("[]")
@@ -428,7 +464,9 @@ def test_cli_rejects_conflicting_values_in_either_order(command, option, capsys)
         roster = paths[2].with_name("order.json")
         roster.write_text(json.dumps([row[0] for row in json.loads(paths[2].read_bytes())]))
         args.extend([option, str(roster)])
-    other = "failed-execution" if option == "--run-status" else "0" * 64
+        other = str(roster) + os.sep
+    else:
+        other = "failed-execution" if option == "--run-status" else "0" * 64
     for conflict in ([option, other, *args], [*args, f"{option}={other}"]):
         with pytest.raises(SystemExit) as exc:
             main(conflict)
