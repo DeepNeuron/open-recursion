@@ -147,6 +147,46 @@ def test_mapped_and_relative_paths_share_one_digest_per_run(tmp_path, monkeypatc
         assert measured == ["sub/data", "data"]
 
 
+@pytest.mark.parametrize("prefix", ["", PREFIX])
+def test_nested_walk_releases_directories_and_preserves_the_root(tmp_path, monkeypatch, prefix):
+    from verify_artifacts import check
+
+    folder = tmp_path / "a/b/c/d"
+    folder.mkdir(parents=True)
+    (folder / "data").write_bytes(DATA)
+    (folder / "link").symlink_to(tmp_path, target_is_directory=True)
+    (tmp_path / "sibling").write_bytes(DATA)
+
+    # Track real opens without changing the test runner's descriptor limit.
+    real_open, real_close = os.open, os.close
+    live = set()
+
+    def track_open(*args, **kwargs):
+        assert len(live) < 2  # the current directory and its next entry
+        fd = real_open(*args, **kwargs)
+        live.add(fd)
+        return fd
+
+    def track_close(fd):
+        live.remove(fd)
+        real_close(fd)
+
+    root = real_open(tmp_path, os.O_RDONLY | os.O_DIRECTORY)
+    try:
+        with monkeypatch.context() as patch:
+            patch.setattr(os, "open", track_open)
+            patch.setattr(os, "close", track_close)
+            listings = {}
+            for name, status in [("a/b/c/d/data", "matches"), ("a/b/c/d/absent", "missing"),
+                                 ("a/b/c/d/link/sibling", "unreadable"), ("sibling", "matches")]:
+                item = {"path": prefix + name, "sha256": SHA}
+                row = check(root, item, prefix or None, listings=listings)
+                assert row["status"] == status
+                assert not live
+    finally:
+        real_close(root)
+
+
 def test_stays_inside_bundle_and_refuses_special_files(repo):
     root = repo / "bundle"
     root.mkdir()

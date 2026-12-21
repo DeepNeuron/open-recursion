@@ -25,6 +25,10 @@ filesystem. This also applies to different Unicode spellings. The checker
 lists each directory it visits once per run. Keep the bundle unchanged
 until the command finishes.
 
+For nested paths the checker opens each child relative to the current
+directory, then releases the previous directory handle. It keeps the bundle
+root open for later rows. Deeper paths need no extra open handles per level.
+
 ## When a manifest uses HTTPS URLs
 
 If you already have a local copy of the files, use `--url-prefix` to

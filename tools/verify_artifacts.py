@@ -6,7 +6,6 @@ import json
 import os
 import re
 import stat
-from contextlib import ExitStack
 from pathlib import Path, PureWindowsPath
 
 import yaml
@@ -36,26 +35,35 @@ def local_sha256(root_fd, name, *, listings=None):
     if listings is None:
         listings = {}
     flags = os.O_RDONLY | os.O_NOFOLLOW
-    with ExitStack() as stack:
-        parent = root_fd
+    parent = root_fd
+    try:
         for part in parts[:-1]:
             require_entry(parent, part, listings)
-            parent = os.open(part, flags | os.O_DIRECTORY, dir_fd=parent)
-            stack.callback(os.close, parent)
+            # Once the child is open, it anchors the next lookup. Keep the
+            # caller's root for later rows, but release each intermediate.
+            previous = parent
+            parent = os.open(part, flags | os.O_DIRECTORY, dir_fd=previous)
+            if previous != root_fd:
+                os.close(previous)
         leaf = parts[-1]
         require_entry(parent, leaf, listings)
         info = os.stat(leaf, dir_fd=parent, follow_symlinks=False)
         if not stat.S_ISREG(info.st_mode):
             raise ValueError("expected a regular file")
         fd = os.open(leaf, flags | os.O_NONBLOCK, dir_fd=parent)
-        stack.callback(os.close, fd)
-        opened = os.fstat(fd)
-        if not stat.S_ISREG(opened.st_mode) or not os.path.samestat(info, opened):
-            raise ValueError("file changed while opening")
-        digest = hashlib.sha256()
-        while chunk := os.read(fd, 1024 * 1024):
-            digest.update(chunk)
-        return digest.hexdigest()
+        try:
+            opened = os.fstat(fd)
+            if not stat.S_ISREG(opened.st_mode) or not os.path.samestat(info, opened):
+                raise ValueError("file changed while opening")
+            digest = hashlib.sha256()
+            while chunk := os.read(fd, 1024 * 1024):
+                digest.update(chunk)
+            return digest.hexdigest()
+        finally:
+            os.close(fd)
+    finally:
+        if parent != root_fd:
+            os.close(parent)
 
 
 def url_directory(value):
