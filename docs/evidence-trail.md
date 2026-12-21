@@ -56,6 +56,13 @@ unchecked. Both formats show the declared verifier ID and keep optional
 `findings` and `not_checked` notes with that verification. The same ID
 can appear more than once. The report does not authenticate it.
 
+The verifier may have checked the result while someone else wrote the
+verification record. Both formats show the record author (`record_author`
+in JSON, from `provenance.author`) and include `requested_by` and
+`drafted_with` when supplied. An explicit empty list displays as *Empty
+list*. An omitted list stays absent. These roles alone cannot establish
+independence. The report omits provenance notes and session details.
+
 Two verifiers can both declare `cross-provider-model`. One might report
 a shared teacher while the other knows little about model lineage. Read
 the justification beside each class. JSON keeps the class in

@@ -26,9 +26,12 @@ def reference(directory, rid, data):
 
 def _verification_row(verification, state):
     independence = verification["independence"]
+    provenance = verification["provenance"]
     return {
         **reference("verifications", verification["id"], verification),
         "verifier": verification["verifier"],
+        "record_author": provenance["author"],
+        **{key: provenance[key] for key in ("requested_by", "drafted_with") if key in provenance},
         "method": verification["method"],
         "declared_independence": independence["class"],
         "independence_justification": independence["justification"],
@@ -151,6 +154,13 @@ def markdown(report):
         lines.append(f"- [{row['id']}]({row['path']}) — {row['method']}, {row['outcome']}; "
                      f"checked: {checked}; verifier: {_declaration_text(row['verifier'])}; "
                      f"declared independence: {row['declared_independence']}; pin: {row['pin_status']}")
+        lines.append(f"  - **Record author** — {_declaration_text(row['record_author'])}")
+        if "requested_by" in row:
+            lines.append(f"  - **Requested by** — {_declaration_text(row['requested_by'])}")
+        if "drafted_with" in row:
+            names = row["drafted_with"]
+            value = _declaration_text(", ".join(names)) if names else "_Empty list_"
+            lines.append(f"  - **Drafted with** — {value}")
         if row["target_sha256"] is not None:
             lines.append(f"  - **Target SHA-256** — {_declaration_text(row['target_sha256'])}")
         lineage = row.get("lineage", {})

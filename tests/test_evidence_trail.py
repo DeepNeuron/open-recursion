@@ -273,6 +273,52 @@ def check_unavailable_target(tmp_path, gap):
     assert f"**Target SHA-256** — ` {dispute['target_sha256']} `" in rendered.stdout
 
 
+def test_verifier_and_drafting_participants_have_separate_roles(repo):
+    from evidence_trail import markdown, trace
+
+    add_result(repo)
+    add_cast(repo)
+    review = verification("VER-0001", "reviewer", "human-affiliated")
+    review["target_sha256"] = record_digest(load_yaml(repo / "results/RES-0001.yaml"))
+    path = "verifications/VER-0001.yaml"
+    write(repo, path, review)
+    original = trace(repo, "RES-0001")
+    review["provenance"].update(
+        author="outsider", requested_by="claude", drafted_with=["other-model", "reviewer"],
+        session="private-session", notes="private-notes",
+    )
+    write(repo, path, review)
+    assert not codes(repo)
+    revised = trace(repo, "RES-0001")
+    before, = original["verifications"]
+    after, = revised["verifications"]
+    assert before["verifier"] == before["record_author"] == "reviewer"
+    assert "requested_by" not in before and "drafted_with" not in before
+    assert after == dict(before, record_author="outsider", requested_by="claude",
+                         drafted_with=["other-model", "reviewer"])
+    assert after["pin_status"] == "matches"
+    text = markdown(revised)
+    assert "**Record author** — ` outsider `" in text
+    assert "**Requested by** — ` claude `" in text
+    assert "**Drafted with** — ` other-model, reviewer `" in text
+    assert "private-" not in text + json.dumps(revised)
+
+
+def test_omitted_and_empty_drafting_lists_stay_distinct(tmp_path):
+    from evidence_trail import markdown, trace
+
+    for vid in ("VER-0001", "VER-0002"):
+        row = verification(vid, "reviewer", "human-affiliated")
+        if vid == "VER-0002":
+            row["provenance"]["drafted_with"] = []
+        write(tmp_path, f"verifications/{vid}.yaml", row)
+    report = trace(tmp_path, "RES-0001")
+    first, second = report["verifications"]
+    assert "drafted_with" not in first and second["drafted_with"] == []
+    left, right = markdown(report).split("- [VER-0002]")
+    assert "Drafted with" not in left and "**Drafted with** — _Empty list_" in right
+
+
 def test_same_class_can_have_different_independence_justifications(tmp_path):
     add_result(tmp_path)
     reasons = ["Different providers.\nShared `teacher`.", "Different providers. Lineage unknown."]
