@@ -317,6 +317,33 @@ def check_unavailable_target(tmp_path, gap):
     assert f"**Target SHA-256** — ` {dispute['target_sha256']} `" in rendered.stdout
 
 
+def test_direct_verifications_keep_their_own_date_and_limitation_origin(tmp_path):
+    from evidence_trail import markdown, trace
+
+    # Even if the result is missing, the two review records are available.
+    for number, origin in enumerate(("unknown", "declared-constraint"), start=1):
+        vid = f"VER-{number:04}"
+        review = verification(vid, "reviewer", "human-affiliated")
+        review["provenance"].update(
+            date=f"2026-12-0{number}", limitation_origin=origin,
+            session="private-session", notes="private-notes",
+        )
+        write(tmp_path, f"verifications/{vid}.yaml", review)
+
+    report = trace(tmp_path, "RES-0001")
+    rows = report["verifications"]
+    assert [(r["record_date"], r["limitation_origin"]) for r in rows] == [
+        ("2026-12-01", "unknown"), ("2026-12-02", "declared-constraint"),
+    ]
+    text = markdown(report)
+    first, second = text.split("- [VER-0002]")
+    assert "**Record date** — ` 2026-12-01 `" in first
+    assert "**Limitation origin** — ` unknown `" in first
+    assert "**Record date** — ` 2026-12-02 `" in second
+    assert "**Limitation origin** — ` declared-constraint `" in second
+    assert "private-" not in text + json.dumps(report)
+
+
 def test_verifier_and_drafting_participants_have_separate_roles(repo):
     from evidence_trail import markdown, trace
 

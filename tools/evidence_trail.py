@@ -31,6 +31,8 @@ def _verification_row(verification, state):
         **reference("verifications", verification["id"], verification),
         "verifier": verification["verifier"],
         "record_author": provenance["author"],
+        "record_date": provenance["date"],
+        "limitation_origin": provenance["limitation_origin"],
         **{key: provenance[key] for key in ("requested_by", "drafted_with") if key in provenance},
         "method": verification["method"],
         "declared_independence": independence["class"],
@@ -168,7 +170,10 @@ def markdown(report, *, encoding=None):
         lines.append(f"- [{row['id']}]({row['path']}) {dash} {row['method']}, {row['outcome']}; "
                      f"checked: {checked}; verifier: {declaration(row['verifier'])}; "
                      f"declared independence: {row['declared_independence']}; pin: {row['pin_status']}")
-        lines.append(f"  - **Record author** {dash} {declaration(row['record_author'])}")
+        for key, label in (("record_author", "Record author"),
+                           ("record_date", "Record date"),
+                           ("limitation_origin", "Limitation origin")):
+            lines.append(f"  - **{label}** {dash} {declaration(row[key])}")
         if "requested_by" in row:
             lines.append(f"  - **Requested by** {dash} {declaration(row['requested_by'])}")
         if "drafted_with" in row:

@@ -69,6 +69,12 @@ in JSON, from `provenance.author`) and include `requested_by` and
 list*. An omitted list stays absent. These roles alone cannot establish
 independence. The report omits provenance notes and session details.
 
+Each verification also shows its own record date (`record_date` in JSON,
+from `provenance.date`) and `limitation_origin`. The date describes the
+record and may differ from the day the check ran. The limitation declaration
+belongs to that record. For example, `unknown` and `none-known` remain
+distinct. Neither field changes the pin status or the declared outcome.
+
 Two verifiers can both declare `cross-provider-model`. One might report
 a shared teacher while the other knows little about model lineage. Read
 the justification beside each class. JSON keeps the class in
