@@ -63,6 +63,12 @@ component. If two paths lead to the same missing link, it appears once.
 Links from two different nodes to the same missing target stay distinct.
 The report still lists nodes and cycles in identifier order.
 
+The report lists each declared contradiction with known endpoints once,
+with the smaller identifier first. For each cycle member, the audit uses
+binary search to find pairs starting with that member. It checks the second
+endpoint only for those pairs. Contradictions between different components
+stay in the global list and appear in neither cycle.
+
 The audit indexes claims by reachable source ID so it can skip
 pairs with no common source. The index holds one entry for each claim
 and source it reaches. A source shared by every claim still produces one

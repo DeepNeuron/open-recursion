@@ -2,6 +2,7 @@
 
 No inference, model execution, truth adjudication, or operational authority.
 """
+from bisect import bisect_left
 from collections import defaultdict
 from dataclasses import dataclass
 from enum import Enum
@@ -139,6 +140,20 @@ def _components(adjacency):
     return reversed(components)
 
 
+def _internal_contradictions(pairs, members, member_set):
+    """Filter the sorted global pairs in order, without scanning other components."""
+    if not pairs:
+        return
+    for node in members:
+        # (node,) sorts just before every pair whose first endpoint is node.
+        i = bisect_left(pairs, (node,))
+        while i < len(pairs) and pairs[i][0] == node:
+            pair = pairs[i]
+            if pair[1] in member_set:
+                yield pair
+            i += 1
+
+
 def analyze(graph: Graph) -> Audit:
     """Audit declared dependencies only; a source path is not proof."""
     if type(graph) is not Graph:
@@ -157,6 +172,8 @@ def analyze(graph: Graph) -> Audit:
         else:
             contradictions.add(tuple(sorted((edge.origin, edge.target))))
 
+    # The report needs these pairs in order. Reuse that order for cycle lookups.
+    contradictions = tuple(sorted(contradictions))
     ancestry = {}
     missing_origins = {}
     cycles = []
@@ -190,7 +207,7 @@ def analyze(graph: Graph) -> Audit:
             continue
         cycles.append(Cycle(
             members, source_ids, missing_edges,
-            tuple(sorted(pair for pair in contradictions if set(pair) <= member_set)),
+            tuple(_internal_contradictions(contradictions, members, member_set)),
         ))
 
     ordered = sorted(ancestry)
@@ -215,5 +232,5 @@ def analyze(graph: Graph) -> Audit:
     return Audit(
         tuple(sorted(cycles, key=lambda c: c.members)),
         tuple(ancestry[n] for n in ordered), tuple(shared),
-        tuple(sorted(unresolved, key=_edge_key)), tuple(sorted(contradictions)),
+        tuple(sorted(unresolved, key=_edge_key)), contradictions,
     )

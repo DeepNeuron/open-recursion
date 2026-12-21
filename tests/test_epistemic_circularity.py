@@ -220,3 +220,40 @@ def test_cycle_collects_missing_dependencies_once(monkeypatch):
     assert all(a.unresolved_dependencies == (missing,) for a in result.ancestry)
     # One component and the global unresolved edge list, independent of cycle size.
     assert calls <= 2
+
+
+def test_internal_contradictions_keep_global_order_with_interleaved_cycles():
+    # Three cycles (a, d, f), (b, e) and (c). The edge a-b crosses cycles.
+    nodes = [node(n, Kind.REPORT) for n in "fedcba"]
+    edges = [dep("a", "d"), dep("d", "f"), dep("f", "a"),
+             dep("b", "e"), dep("e", "b"), dep("c", "c"),
+             contra("d", "f"), contra("c", "c"), contra("a", "f"),
+             contra("b", "a"), contra("e", "b"), contra("d", "a"), contra("f", "a")]
+    result = audit(nodes, edges)
+    assert result == audit(reversed(nodes), reversed(edges))
+    assert result.declared_contradictions == (
+        ("a", "b"), ("a", "d"), ("a", "f"), ("b", "e"), ("c", "c"), ("d", "f"),
+    )
+    assert [c.declared_internal_contradictions for c in result.cycles] == [
+        (("a", "d"), ("a", "f"), ("d", "f")), (("b", "e"),), (("c", "c"),),
+    ]
+
+
+def test_cycle_lookup_skips_unrelated_pairs():
+    from calibration.epistemic_circularity.circularity import _internal_contradictions
+
+    class Pairs:
+        # Count indexed reads, including those made by iteration.
+        reads = 0
+
+        def __len__(self):
+            return len(values)
+
+        def __getitem__(self, index):
+            self.reads += 1
+            return values[index]
+
+    values = [(f"a{i:03}", "z") for i in range(128)] + [("z", "z")]
+    pairs = Pairs()
+    assert tuple(_internal_contradictions(pairs, ("z",), {"z"})) == (("z", "z"),)
+    assert pairs.reads < len(values) // 2
