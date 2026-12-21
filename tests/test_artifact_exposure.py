@@ -1,12 +1,11 @@
 """Synthetic developer checks for #26, written with knowledge of #20."""
 import json
-import shutil
 import subprocess
 import sys
 
 import pytest
 
-from test_validate import REPO, SHA, add_result, load_yaml, repo, write
+from test_validate import REPO, SHA, add_result, copy_schemas, load_yaml, repo, write
 from artifact_exposure import artifact_exposure
 from validate import main as validate_main
 
@@ -17,7 +16,7 @@ FLIPPED = SHA[:-1] + "b"
 
 @pytest.fixture
 def snapshot(tmp_path):
-    shutil.copytree(REPO / "schemas", tmp_path / "schemas")
+    copy_schemas(REPO, tmp_path)
     (tmp_path / "results").mkdir()
     return tmp_path
 

@@ -23,6 +23,13 @@ def prov(author):
     return {"author": author, "date": "2026-12-10", "limitation_origin": "none-known"}
 
 
+def copy_schemas(source, dest):
+    (dest / "schemas").mkdir()
+    for path in (source / "schemas").iterdir():
+        if path.name.casefold().endswith(".schema.yaml"):
+            shutil.copy2(path, dest / "schemas")
+
+
 def copy_test_repo(source, dest):
     """Use the checkout's validator and schemas with a fixed synthetic record set."""
     from validate import CLASSED_DOCS, RECORD_DIRS
@@ -30,9 +37,15 @@ def copy_test_repo(source, dest):
     dest.mkdir(parents=True)
     for name in CLASSED_DOCS:
         shutil.copy2(source / name, dest / name)
-    for directory in ("schemas", "tools"):
-        shutil.copytree(source / directory, dest / directory,
-                        ignore=shutil.ignore_patterns(".git", "__pycache__", ".pytest_cache"))
+    copy_schemas(source, dest)
+    # Append-only tests run git add -A here without the checkout's .gitignore.
+    # Copy only the validator and the tools that read schemas beside the script.
+    (dest / "tools").mkdir()
+    for name in ("validate.py", "artifact_exposure.py", "evidence_trail.py",
+                 "verify_artifacts.py", "cli_paths.py"):
+        path = source / "tools" / name
+        if path.is_file():
+            shutil.copy2(path, dest / "tools")
     for directory in RECORD_DIRS:
         (dest / directory).mkdir()
     seed_records(dest)
@@ -179,6 +192,21 @@ def test_fixture_leaves_unrelated_checkout_files_behind(repo, tmp_path):
     assert not (isolated / ".venv").exists()
     assert (isolated / "tools/validate.py").is_file()
     assert validate(isolated) == []
+
+
+@pytest.mark.parametrize("relative", [
+    "tools/.env", "tools/local_settings.py", "tools/.venv/lib/package.py",
+    "tools/build/data.log", "schemas/.env", "schemas/.cache/old.schema.yaml",
+])
+def test_fixture_does_not_copy_local_files_into_temporary_history(repo, tmp_path, relative):
+    path = repo / relative
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("synthetic", encoding="utf-8")
+
+    isolated = copy_test_repo(repo, tmp_path / "isolated")
+    assert not (isolated / relative).exists()
+    for required in ("tools/validate.py", "schemas/result.schema.yaml"):
+        assert (isolated / required).read_bytes() == (repo / required).read_bytes()
 
 
 def test_fixture_reserves_names_used_by_reference_and_rename_tests(repo, tmp_path):
