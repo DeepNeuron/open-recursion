@@ -3,7 +3,7 @@ from itertools import product
 
 import pytest
 
-from calibration.representation_gluing.gluing import analyze_gluing
+from calibration.representation_gluing.gluing import _tree_path, analyze_gluing
 
 VERTICES = ("a", "b", "c")
 FACE = ("a", "b", "c")
@@ -27,6 +27,31 @@ def test_triangle_ring_has_global_obstruction_but_each_edge_is_satisfiable():
     cycle = report.cycles[0]
     assert cycle.walk[0] == cycle.walk[-1]
     assert cycle.residual == signed_sum(cycle.walk, shifts) == 1
+
+
+def test_local_cycle_does_not_retrace_the_shared_stem():
+    class Parents(dict):
+        def __getitem__(self, vertex):
+            assert vertex != "root", "walk continued past the common ancestor"
+            return super().__getitem__(vertex)
+
+    parent = Parents(root=None, fork="root", left="fork", right="fork")
+    assert _tree_path("left", "right", parent) == ("left", "fork", "right")
+
+
+@pytest.mark.parametrize("tip, walk, residual", [
+    ("d", ("d", "e", "b", "c", "d"), -3),
+    ("f", ("e", "f", "c", "b", "e"), 3),
+])
+def test_cycle_ends_at_different_depths_keep_direction_and_sign(tip, walk, residual):
+    # The tree reaches tip via c. Its name decides which way the closing
+    # edge is traversed. The shared stem a-b belongs to neither walk.
+    shifts = {("a", "b"): 7, ("b", "c"): 2, ("b", "e"): 3,
+              ("c", tip): 2, ("e", tip): 4}
+    report = analyze_gluing(("a", "b", "c", "e", tip), shifts)
+    cycle, = report.cycles
+    assert cycle.walk == walk
+    assert cycle.residual == signed_sum(walk, shifts) == residual
 
 
 def test_same_edge_data_with_filled_face_is_not_a_cocycle():
