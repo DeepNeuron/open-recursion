@@ -161,6 +161,37 @@ def test_immutable_records_and_no_mutable_collections():
         annotation(r).label = "changed"
 
 
+def test_cli_matches_canonical_archive_after_reordering(tmp_path):
+    archive = json.loads(FIXTURE.read_bytes())
+    for key in ("responses", "annotations"):
+        archive[key].reverse()
+    copy = tmp_path / "reordered.json"
+    copy.write_text(json.dumps(archive), encoding="utf-8")
+    cmd = [sys.executable, "-m", "calibration.epistemic_observatory.frozen_archive"]
+    original = subprocess.check_output(cmd + [str(FIXTURE)], cwd=ROOT)
+    digest = json.loads(original)["archive_sha256"]
+    assert sha256(copy.read_bytes()).hexdigest() != digest
+    assert subprocess.check_output(cmd + [str(copy), "--archive-sha256", digest], cwd=ROOT) == original
+
+
+def test_cli_rejects_changed_annotations_before_printing_inventory(tmp_path):
+    r = response("PRIVATE-TEXT", "PRIVATE-ID")
+    first = Archive("demo", (r,), (annotation(r),))
+    path = tmp_path / "archive.json"
+    digest = archive_reference(first).sha256
+    modified = Archive("demo", (r,), ())
+    path.write_bytes(archive_bytes(modified))
+    current = archive_reference(modified).sha256
+    cmd = [sys.executable, "-m", "calibration.epistemic_observatory.frozen_archive", str(path)]
+    assert json.loads(subprocess.check_output(cmd, cwd=ROOT)) == manifest(modified)
+    for values in ((digest,), (digest, current), (current, digest), ("",)):
+        args = [arg for value in values for arg in ("--archive-sha256", value)]
+        failed = subprocess.run(cmd + args, cwd=ROOT, capture_output=True)
+        assert failed.returncode == 2
+        assert failed.stdout == b""
+        assert failed.stderr == b"Frozen archive does not match the supplied SHA-256.\n"
+
+
 def test_cli_manifest_repeatable_and_fails_without_echoing_private_input(tmp_path):
     r = response("PRIVATE-RESPONSE")
     path = tmp_path / "archive.json"

@@ -91,6 +91,24 @@ canonical digest for use in the existing [report envelope](README.md).
 This creates a reference only: it does not evaluate the archive, populate
 a measurement, infer a counterfactual, or update standing.
 
+## Check a saved archive digest
+
+Save the inventory’s `archive_sha256` separately when you freeze the archive.
+To check a later copy, pass that saved value as 64 lowercase hex digits.
+For example, with `ARCHIVE_SHA256` set to the saved value, run
+
+```sh
+python -m calibration.epistemic_observatory.frozen_archive copy.json --archive-sha256 "$ARCHIVE_SHA256"
+```
+
+Removing an annotation can leave every response pin intact. The archive
+digest covers the annotations too. Reformatting JSON or reordering records
+preserves this digest. A checksum of the raw file can differ.
+
+A match prints the usual inventory. Every supplied digest must match.
+An empty or mismatched value exits 2 with an error on stderr and no
+inventory. Omitting the option leaves the usual inventory command unchanged.
+
 ## Fingerprints and privacy
 
 Text SHA-256 is computed over exact UTF-8 bytes, without normalization.

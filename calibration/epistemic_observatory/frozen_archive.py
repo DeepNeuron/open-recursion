@@ -272,12 +272,16 @@ def main():
         "No response text, notes, or annotation labels are printed."
     ))
     parser.add_argument("archive", type=Path, help="local UTF-8 archive JSON")
+    parser.add_argument("--archive-sha256", action="append", metavar="SHA256",
+                        help="require this canonical archive digest before printing the inventory")
     args = parser.parse_args()
     try:
         result = manifest(parse_archive(args.archive.read_bytes()))
     except (OSError, ValueError):
         # Do not echo exception content: malformed inputs may contain private text.
         parser.exit(2, "Invalid or unreadable frozen response archive.\n")
+    if any(pin != result["archive_sha256"] for pin in args.archive_sha256 or ()):
+        parser.exit(2, "Frozen archive does not match the supplied SHA-256.\n")
     print(json.dumps(result, sort_keys=True, ensure_ascii=True, indent=2))
 
 
