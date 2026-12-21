@@ -366,7 +366,8 @@ def audit(experiment):
     comparisons = []
     for arm in experiment.augmented:
         comparisons_reviewer = []
-        evidence_values, quality_pairs = [], []
+        evidence_values = []
+        baseline_scores, augmented_scores = [], []
         comparability = _comparability(base, arm)
         for reviewer in experiment.reviewers:
             baseline_review = _review(experiment, base, reviewer)
@@ -374,8 +375,11 @@ def audit(experiment):
             values = _evidence_values(arm, augmented_review)
             evidence_values.append(values)
             old_q, new_q = _quality(baseline_review), _quality(augmented_review)
+            # A missing score prevents subtraction, but reviewers can
+            # still disagree on the arm they both scored.
+            baseline_scores.append(old_q)
+            augmented_scores.append(new_q)
             missing_quality = old_q is None or new_q is None
-            quality_pairs.append(None if missing_quality else (old_q, new_q))
             # REY is intrinsic to this arm; DEY additionally needs comparable arms.
             rey = _retrieval_ratio(arm, values)
             # Both judgments may be present even when their units prevent subtraction.
@@ -391,7 +395,7 @@ def audit(experiment):
                          missing_annotation=missing_quality, marginal=True)
             comparisons_reviewer.append(ReviewerMeasurement(reviewer, rey, dey))
         evidence_disagreement = _disagreement(evidence_values)
-        quality_disagreement = _disagreement(quality_pairs)
+        quality_disagreement = _disagreement(baseline_scores) or _disagreement(augmented_scores)
         measurements = tuple(comparisons_reviewer)
         comparisons.append(Comparison(
             arm.identifier, measurements,

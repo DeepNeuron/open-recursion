@@ -87,7 +87,10 @@ not verified against a currency registry; no exchange-rate imputation.
    required measurement is incomplete, or disagreement if complete reviews
    disagree on the underlying evidence judgments or quality values, even
    if ratios happen to match. Disagreement booleans remain visible on
-   indeterminate comparisons. There is no pooled scalar or winner.
+   indeterminate comparisons. For example, if two reviewers give the
+   augmented arm different quality scores, `quality_disagreement` stays
+   true even if one reviewer has no baseline score. That reviewer's
+   decision ratio remains indeterminate. There is no pooled scalar or winner.
 5. Compare cost/quality points only within the explicitly supplied arms
    and for each reviewer separately. An arm is dominated if another arm
    costs no more and has no lower assessed quality with at least one strict

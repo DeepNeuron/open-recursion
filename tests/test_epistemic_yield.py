@@ -150,6 +150,34 @@ def test_h_disagreement_preserved_without_mean():
     assert result.frontiers[1].nondominated == ("baseline",)
 
 
+@pytest.mark.parametrize("reviewed_arm", ["baseline", "augmented"])
+def test_missing_other_arm_keeps_known_quality_disagreement(reviewed_arm):
+    aug = arm("contested", 4, 1)
+    rated = BASE if reviewed_arm == "baseline" else aug
+    exp = y.Experiment(BASE, (aug,), ("one", "two"), (
+        annotation(BASE, "one", 5), annotation(aug, "one", 8),
+        annotation(rated, "two", 0),
+    ))
+    result = y.audit(exp).comparisons[0]
+    assert result.quality_disagreement
+    assert result.decision_status == "indeterminate"
+    assert result.measurements[0].decision.value == F(3, 2)
+    missing = result.measurements[1].decision
+    assert missing.value is None and missing.reasons == ("missing-human-annotation",)
+
+
+def test_quality_disagreement_needs_two_independent_scores_on_the_same_arm():
+    aug = arm("extra", 4, 1)
+    exp = y.Experiment(BASE, (aug,), ("one", "two", "three"), (
+        annotation(BASE, "one", 5), annotation(aug, "two", 8),
+        annotation(BASE, "two", None),
+        replace(annotation(aug, "three", 3), independently_reviewed=False),
+    ))
+    result = y.audit(exp).comparisons[0]
+    assert not result.quality_disagreement
+    assert result.decision_status == "indeterminate"
+
+
 def test_disagreement_same_scalar_different_evidence_dimensions():
     aug = arm("contested", 4, 1)
     exp = y.Experiment(BASE, (aug,), ("one", "two"), (
