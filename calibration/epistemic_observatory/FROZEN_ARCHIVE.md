@@ -93,6 +93,12 @@ a measurement, infer a counterfactual, or update standing.
 
 ## Fingerprints and privacy
 
+`archive_reference` and the inventory hash the canonical JSON one record
+at a time. They use the same bytes as `archive_bytes` without keeping
+a second, fully encoded copy of the archive in memory. The input archive,
+sorted record references and individual encoded records still take space.
+The CLI still reads and parses the whole input file.
+
 Text SHA-256 is computed over exact UTF-8 bytes, without normalization.
 Full response, annotation and archive digests cover the reference Python
 JSON encoding (ASCII escaping, sorted keys, compact separators, no trailing

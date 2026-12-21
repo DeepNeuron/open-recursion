@@ -1,5 +1,5 @@
 """Synthetic archival fixtures only. No response grading or model execution."""
-from dataclasses import FrozenInstanceError, replace
+from dataclasses import FrozenInstanceError, asdict, replace
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -8,6 +8,7 @@ import sys
 
 import pytest
 
+from calibration.epistemic_observatory import frozen_archive
 from calibration.epistemic_observatory.frozen_archive import (
     Annotation, Archive, FrozenResponse, Probe, archive_bytes, archive_reference,
     manifest, parse_archive, response_sha256, text_sha256,
@@ -101,6 +102,32 @@ def test_canonical_order_independent_bytes_and_artifact_reference():
     assert ref.sha256 == sha256(archive_bytes(first)).hexdigest()
     p = Provenance("declared author", EvidenceClass.SYNTHETIC, None, (ref,))
     assert p.input_artifacts == (ref,)
+
+
+def test_inventory_pins_canonical_bytes_without_building_a_whole_archive(monkeypatch):
+    r = response('quoted "line"\r\nδ\\\U0001f310' * 1024, "z")
+    a = replace(annotation(r), label=None, note="\x00\n\t")
+    archives = (
+        Archive("empty", (), ()),
+        Archive('é"', (r, response("", "a")), (a, replace(a, identifier="a0"))),
+    )
+    saved = []
+    for archive in archives:
+        # Independent whole-object encoding checks key order, escaping and separators.
+        obj = {"archive_version": frozen_archive.VERSION, **asdict(archive)}
+        for key in ("responses", "annotations"):
+            obj[key] = sorted(obj[key], key=lambda r: r["identifier"])
+        raw = json.dumps(obj, sort_keys=True, ensure_ascii=True, separators=(",", ":")).encode()
+        assert archive_bytes(archive) == raw
+        saved.append(sha256(raw).hexdigest())
+
+    def forbid_buffering(archive):
+        pytest.fail("a reference should not require a full copy of the archive bytes")
+
+    monkeypatch.setattr(frozen_archive, "archive_bytes", forbid_buffering)
+    for archive, digest in zip(archives, saved):
+        assert archive_reference(archive).sha256 == digest
+        assert manifest(archive)["archive_sha256"] == digest
 
 
 def test_annotation_changes_archive_not_response_digest():

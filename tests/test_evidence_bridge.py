@@ -158,9 +158,9 @@ def test_reusing_a_response_does_not_rescan_unrelated_annotations():
 
 def test_binding_check_serializes_the_archive_once():
     plan = make(b.RetentionInput(("x",), 1))
-    with patch.object(frozen_archive, "archive_bytes", wraps=frozen_archive.archive_bytes) as encode:
+    with patch.object(frozen_archive, "_archive_chunks", wraps=frozen_archive._archive_chunks) as chunks:
         b.validate_bindings(ARCHIVE, plan)
-        encode.assert_called_once_with(ARCHIVE)
+        chunks.assert_called_once_with(ARCHIVE)
 
 
 def test_stale_archive_stops_before_the_response_inventory():
