@@ -1,4 +1,5 @@
-"""Human-run, fixed synthetic demonstration; no inference or external I/O."""
+"""Run the fixed synthetic demonstration or check a saved copy offline."""
+import argparse
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -114,8 +115,59 @@ def run_demo() -> dict:
     }
 
 
-def main():
-    print(json.dumps(run_demo(), sort_keys=True, ensure_ascii=True, allow_nan=False, indent=2))
+def _parse_bundle(text):
+    from calibration.epistemic_observatory.frozen_archive import _reject_constant, _unique_object
+
+    def number(token):
+        # Keep the spelling and distinguish numbers from strings, booleans
+        # and arrays. JSON decoding otherwise rounds floats and True == 1.
+        return (token,)
+
+    bundle = json.loads(text, object_pairs_hook=_unique_object, parse_constant=_reject_constant,
+                        parse_int=number, parse_float=number)
+    if not isinstance(bundle, dict):
+        raise ValueError("expected a JSON object")
+    return bundle
+
+
+def _differences(saved, expected):
+    # Only print labels from the packaged demo, never supplied content.
+    if saved.keys() - expected.keys():
+        yield "unexpected fields"
+    for key, value in expected.items():
+        if key == "reports" and isinstance(saved.get(key), list) and len(saved[key]) == len(value):
+            for item, reference in zip(saved[key], value):
+                if item != reference:
+                    yield f"report {reference['id']}"
+        elif key not in saved or saved[key] != value:
+            yield key
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
+    parser.add_argument("--check", type=Path, action="append", metavar="FILE",
+                        help="compare one saved JSON bundle with a fresh synthetic demo")
+    args = parser.parse_args(argv)
+    saved = None
+    if args.check:
+        if len(args.check) != 1:
+            parser.error("supply --check only once")
+        path = args.check[0]
+        try:
+            if not path.is_file():
+                raise ValueError("expected a regular file")
+            saved = _parse_bundle(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError, RecursionError):
+            parser.exit(2, "Expected a readable UTF-8 JSON object with unique keys and finite numbers.\n")
+
+    output = json.dumps(run_demo(), sort_keys=True, ensure_ascii=True, allow_nan=False, indent=2)
+    if saved is None:
+        print(output)
+        return
+    differences = list(_differences(saved, _parse_bundle(output)))
+    if differences:
+        parser.exit(1, "Saved demo differs in " + ", ".join(differences) + ".\n")
+    print("Saved bundle matches the packaged synthetic demo.")
 
 
 if __name__ == "__main__":
