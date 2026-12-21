@@ -52,6 +52,12 @@ def test_git_fixture_commits_use_the_test_identity(tmp_path):
         assert authored != "946782245" and committed != "978334200"
 
 
+def test_git_fixture_does_not_inherit_the_callers_attribute_source():
+    # git --attr-source=HEAD passes this setting to hooks. The temporary
+    # repository has no HEAD when the deletion test stages its first files.
+    run_deletion_test(GIT_ATTR_SOURCE="HEAD")
+
+
 def test_git_fixture_does_not_run_global_hooks(tmp_path):
     marker = tmp_path / "called"
     hook = tmp_path / "pre-commit"
