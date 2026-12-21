@@ -268,10 +268,11 @@ def parse_archive(raw: bytes) -> Archive:
 
 def main():
     parser = argparse.ArgumentParser(description=(
-        "Validate an explicitly supplied local archive and print its ID/hash inventory. "
+        "Validate a local archive and print its ID/hash inventory. "
+        "Supply a regular file or a link to one. "
         "No response text, notes, or annotation labels are printed."
     ))
-    parser.add_argument("archive", type=Path, help="regular file containing local UTF-8 archive JSON")
+    parser.add_argument("archive", type=Path, help="local UTF-8 archive JSON")
     args = parser.parse_args()
     try:
         # Opening a named pipe can wait indefinitely for a writer.
