@@ -109,8 +109,15 @@ A match prints the usual inventory. Repeated values must agree.
 The command rejects empty, malformed or conflicting digest arguments
 before reading the archive. A mismatch message means the supplied digest
 was well formed and the parsed archive had a different canonical digest.
-Both kinds of error exit 2 with a diagnostic on stderr and no inventory.
+After validating the records and annotation links, the command checks the
+archive digest before building the inventory. It skips the per-entry
+inventory work on a mismatch. Invalid arguments, unreadable archives and
+mismatches exit 2 with a diagnostic on stderr and no inventory.
 Omitting the option leaves the usual inventory command unchanged.
+
+Python callers with a saved archive reference can use
+`manifest(archive, expected=reference)`. This checks both the archive ID
+and its canonical digest and raises `ValueError` on a mismatch.
 
 ## Fingerprints and privacy
 

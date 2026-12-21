@@ -194,6 +194,7 @@ def test_cli_rejects_changed_annotations_before_printing_inventory(tmp_path):
 @pytest.mark.parametrize("pins", [
     ("",), ("PRIVATE-DIGEST",), ("A" * 64,), ("a" * 64 + "\n",),
     ("a" * 64, "b" * 64), ("b" * 64, "a" * 64),
+    ("PRIVATE-DIGEST", "a" * 64), ("a" * 64, "PRIVATE-DIGEST"),
 ])
 def test_cli_rejects_unusable_digest_arguments_before_reading(pins, monkeypatch, capsys):
     from calibration.epistemic_observatory import frozen_archive
@@ -210,6 +211,48 @@ def test_cli_rejects_unusable_digest_arguments_before_reading(pins, monkeypatch,
     captured = capsys.readouterr()
     assert not captured.out
     assert "--archive-sha256" in captured.err and "PRIVATE-DIGEST" not in captured.err
+    if "PRIVATE-DIGEST" in pins:
+        assert "64 lowercase hex digits" in captured.err
+
+
+def test_cli_checks_the_archive_pin_before_inventory_work(monkeypatch, capsys):
+    from calibration.epistemic_observatory import frozen_archive
+
+    expected = manifest(parse_archive(FIXTURE.read_bytes()))
+    saved = expected["archive_sha256"]
+    calls = []
+
+    def reference(archive):
+        calls.append("archive")
+        return archive_reference(archive)
+
+    def text_pin(item):
+        calls.append("text")
+        return text_sha256(item)
+
+    monkeypatch.setattr(frozen_archive, "archive_reference", reference)
+    monkeypatch.setattr(frozen_archive, "text_sha256", text_pin)
+    args = ["frozen_archive", str(FIXTURE), "--archive-sha256"]
+    monkeypatch.setattr(sys, "argv", [*args, "0" * 64])
+    with pytest.raises(SystemExit) as exc:
+        frozen_archive.main()
+    assert exc.value.code == 2 and not capsys.readouterr().out
+    assert calls == ["archive"]
+
+    calls.clear()
+    monkeypatch.setattr(sys, "argv", [*args, saved])
+    frozen_archive.main()
+    assert json.loads(capsys.readouterr().out) == expected
+    assert calls == ["archive"] + ["text"] * len(expected["responses"])
+
+
+def test_manifest_checks_both_archive_identifier_and_digest():
+    archive = parse_archive(FIXTURE.read_bytes())
+    ref = archive_reference(archive)
+    assert manifest(archive, expected=ref) == manifest(archive)
+    for stale in (replace(ref, identifier="other"), replace(ref, sha256="0" * 64)):
+        with pytest.raises(ValueError, match="archive pin mismatch"):
+            manifest(archive, expected=stale)
 
 
 def test_cli_manifest_repeatable_and_fails_without_echoing_private_input(tmp_path):
