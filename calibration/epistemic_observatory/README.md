@@ -71,6 +71,12 @@ Nonfinite numbers and unsupported field types are rejected. The adapter
 does not certify that a manually constructed typed report was computed
 correctly. Its output includes all of the report fields, not a partial score.
 
+Use Unicode scalar values in provenance and payload strings. The Python
+adapter rejects surrogate code points, including adjacent high and low
+surrogates. A JSON reader can combine them into one character and make
+two distinct identifiers appear identical. Supplementary characters such
+as U+1F680 are valid. The adapter preserves spelling without normalization.
+
 Reference bytes: Python json.dumps with ASCII escaping, sorted keys,
 compact separators, no NaN/infinity, UTF-8, and no trailing newline. This
 gives reproducible bytes for the same encoded values and declared metadata

@@ -48,6 +48,17 @@ def _verification_row(verification, state):
 
 
 def trace(root, result_id):
+    return trace_with_records(root, result_id)[0]
+
+
+def trace_with_records(root, result_id):
+    """Keep the validated inputs for the checklist separate from the public report."""
+    linked = {}
+    report = _trace(root, result_id, linked)
+    return report, linked
+
+
+def _trace(root, result_id, linked):
     schemas = load_schemas(ROOT)
     gaps = []
 
@@ -67,6 +78,8 @@ def trace(root, result_id):
         if not isinstance(data, dict) or data.get("id") != rid or not schemas[kind].is_valid(data):
             gaps.append(f"Invalid record: {rel.as_posix()}")
             return None
+        if kind != "verification":
+            linked[kind] = data
         return data
 
     result = read("results", "result", result_id, r"RES-[0-9]{4}")

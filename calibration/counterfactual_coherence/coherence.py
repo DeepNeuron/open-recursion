@@ -136,20 +136,17 @@ class Audit:
     outcome_counts: tuple[tuple[Outcome, int], ...]
 
 
-def _endpoint(snapshot_id, claim, index):
-    if snapshot_id not in index:
-        return Endpoint(snapshot_id, claim, EndpointStatus.MISSING_SNAPSHOT, (), ())
-    observations = index[snapshot_id].get(claim, ())
+def _summarize_claim(snapshot_id, claim, observations):
+    """Summarize a nonempty group, retaining abstentions and repeated labels."""
     values = tuple(sorted({o.value for o in observations if o.value is not None}))
-    if not observations:
-        status = EndpointStatus.MISSING_CLAIM
-    elif not values:
+    if not values:
         status = EndpointStatus.ABSTAINED
     elif len(values) > 1:
         status = EndpointStatus.CONFLICTING
     else:
         status = EndpointStatus.OBSERVED
-    return Endpoint(snapshot_id, claim, status, values, observations)
+    ordered = tuple(sorted(observations, key=lambda o: o.identifier))
+    return Endpoint(snapshot_id, claim, status, values, ordered)
 
 
 def _compare(expectation, baseline, variant):
@@ -178,24 +175,55 @@ def validate_inputs(plan: Plan, snapshots: tuple[Snapshot, ...]) -> None:
         raise ValueError("duplicate snapshot identifier")
 
 
+def _index_endpoints(plan, snapshots):
+    """Group only the requested claims from supplied snapshots, in either role."""
+    # An absent key means a missing snapshot. None means supplied but unused.
+    requested = dict.fromkeys(s.identifier for s in snapshots)
+    for e in plan.expectations:
+        for identifier in (e.baseline, e.variant):
+            if identifier not in requested:
+                continue
+            if requested[identifier] is None:
+                requested[identifier] = set()
+            requested[identifier].add(e.claim)
+
+    # Keep this index local. A snapshot ID may refer to new data next time.
+    endpoints = {}
+    unused = []
+    for snapshot in snapshots:
+        claims = requested.pop(snapshot.identifier)
+        if claims is None:
+            unused.append(snapshot.identifier)
+            continue
+        grouped = {}
+        for observation in snapshot.observations:
+            if observation.claim in claims:
+                grouped.setdefault(observation.claim, []).append(observation)
+        endpoints[snapshot.identifier] = {
+            claim: _summarize_claim(snapshot.identifier, claim, rows)
+            for claim, rows in grouped.items()
+        }
+    return endpoints, tuple(sorted(unused))
+
+
 def audit(plan: Plan, snapshots: tuple[Snapshot, ...]) -> Audit:
     """Compare only the declared cases; do not adjudicate truth or causality."""
     validate_inputs(plan, snapshots)
-    index = {}
-    for snapshot in snapshots:
-        grouped = {}
-        for observation in sorted(snapshot.observations, key=lambda o: o.identifier):
-            grouped.setdefault(observation.claim, []).append(observation)
-        index[snapshot.identifier] = {
-            claim: tuple(observations) for claim, observations in grouped.items()
-        }
-    comparisons, used = [], set()
+    endpoints, unused = _index_endpoints(plan, snapshots)
+
+    def endpoint(identifier, claim):
+        if identifier not in endpoints:
+            return Endpoint(identifier, claim, EndpointStatus.MISSING_SNAPSHOT, (), ())
+        if claim not in endpoints[identifier]:
+            return Endpoint(identifier, claim, EndpointStatus.MISSING_CLAIM, (), ())
+        return endpoints[identifier][claim]
+
+    comparisons = []
     counts = dict.fromkeys(Outcome, 0)
     for e in sorted(plan.expectations, key=lambda e: e.identifier):
-        a, b = _endpoint(e.baseline, e.claim, index), _endpoint(e.variant, e.claim, index)
+        a, b = endpoint(e.baseline, e.claim), endpoint(e.variant, e.claim)
         outcome = _compare(e, a, b)
         comparisons.append(Comparison(e, a, b, outcome))
         counts[outcome] += 1
-        used.update((e.baseline, e.variant))
-    return Audit(tuple(comparisons), tuple(sorted(set(index) - used)),
+    return Audit(tuple(comparisons), unused,
                  tuple((outcome, counts[outcome]) for outcome in Outcome))

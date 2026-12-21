@@ -10,7 +10,7 @@ from calibration.temporal_metrology import temporal
 from calibration.counterfactual_coherence import coherence as cf
 from calibration.epistemic_observatory.frozen_archive import Archive, archive_reference, manifest
 from calibration.epistemic_observatory.report import (
-    EvidenceClass, InputArtifact, Provenance, canonical_bytes,
+    EvidenceClass, InputArtifact, Provenance, _check_text, canonical_bytes,
 )
 
 VERSION = "0.1.0"
@@ -164,10 +164,24 @@ class Interpretation:
                 raise ValueError("observed input needs evidence")
 
 
+def _check_spec_text(value):
+    # asdict converts nested records to dictionaries and preserves tuples.
+    if isinstance(value, str):
+        _check_text(value)
+    elif isinstance(value, dict):
+        for item in value.values():
+            _check_spec_text(item)
+    elif isinstance(value, tuple):
+        for item in value:
+            _check_spec_text(item)
+
+
 def interpretation_bytes(plan):
     if type(plan) is not Interpretation:
         raise ValueError("expected Interpretation")
-    return _bytes({"version": VERSION, "instrument": type(plan.spec).__name__, **asdict(plan)})
+    record = asdict(plan)
+    _check_spec_text(record["spec"])
+    return _bytes({"version": VERSION, "instrument": type(plan.spec).__name__, **record})
 
 
 def interpretation_reference(plan):
