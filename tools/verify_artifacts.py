@@ -25,11 +25,19 @@ def require_entry(parent, name, listings):
         raise FileNotFoundError(name)
 
 
-def local_sha256(root_fd, name, *, listings=None):
-    """Walk from an open directory without following links in the manifest."""
+def relative_parts(name):
+    """Return the exact path components, or None for a refused spelling."""
     parts = name.split("/")
     if (PureWindowsPath(name).drive or "\\" in name or "\0" in name
             or any(p in ("", ".", "..") for p in parts)):
+        return None
+    return parts
+
+
+def local_sha256(root_fd, name, *, listings=None):
+    """Walk from an open directory without following links in the manifest."""
+    parts = relative_parts(name)
+    if parts is None:
         raise ValueError("expected a relative file path")
 
     if listings is None:
@@ -71,6 +79,26 @@ def url_directory(value):
     if not re.fullmatch(r"https://[^/?#\s\\]+/(?:[^?#\s\\]*/)?", value):
         raise argparse.ArgumentTypeError("expected an HTTPS directory ending in / without query or fragment")
     return value
+
+
+def mapping_conflicts(rows):
+    """Which URLs and relative paths require different bytes at one local name?"""
+    groups = {}
+    for index, row in enumerate(rows):
+        name = row.get("local_path", row["path"])
+        groups.setdefault(name, []).append(index)
+
+    conflicts = []
+    for name, indices in groups.items():
+        # Only the prefix mapping can bring distinct spellings together.
+        # A refused URL suffix can still be visible as an attempted local_path.
+        if len(indices) < 2 or len({rows[i]["path"] for i in indices}) == 1:
+            continue
+        if relative_parts(name) is None:
+            continue
+        if len({rows[i]["expected"] for i in indices}) > 1:
+            conflicts.append({"local_path": name, "artifact_indices": indices})
+    return conflicts
 
 
 def check(root_fd, item, url_prefix=None, *, listings=None, digests=None):
@@ -142,7 +170,12 @@ def main(argv=None):
     finally:
         os.close(root)
     ok = bool(rows) and all(row["status"] == "matches" for row in rows)
-    print(json.dumps({"id": result["id"], "all_match": ok, "artifacts": rows}, indent=2))
+    report = {"id": result["id"], "all_match": ok, "artifacts": rows}
+    if prefix is not None:
+        conflicts = mapping_conflicts(rows)
+        if conflicts:
+            report["mapping_conflicts"] = conflicts
+    print(json.dumps(report, indent=2))
     return 0 if ok else 1
 
 

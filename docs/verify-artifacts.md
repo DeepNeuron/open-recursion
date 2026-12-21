@@ -57,6 +57,22 @@ Mapped rows keep the original URL in `path` and show the attempted relative
 path in `local_path`. The checker cannot tell where the local copy came from
 or whether the server ever served those bytes.
 
+If a mapped URL and a relative path require different digests for one
+local file, the report includes `mapping_conflicts`. For example, suppose
+entries 0 and 2 name `tables/a.csv` directly and entry 1 uses its URL.
+If any of the three digests differ, the report includes this group even
+when the file is missing.
+
+```json
+{"local_path": "tables/a.csv", "artifact_indices": [0, 1, 2]}
+```
+
+The indices count from zero in the original manifest. Check the chosen
+prefix and the declarations before replacing the file. A single file
+cannot satisfy both digests. The checker omits this field when there
+is no mapping conflict. Repeats of just one spelling are still checked
+row by row. The validator's `ARTIFACT` rule compares literal paths.
+
 ## Reading the report
 
 The JSON report lists each declaration in order, including repeated paths.

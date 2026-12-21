@@ -16,7 +16,7 @@ SHA = hashlib.sha256(DATA).hexdigest()
 PREFIX = "https://example.org/proof/blob/" + "a" * 40 + "/"
 
 
-def run(repo, items, code=1, *, url_prefix=None, repeat_prefix=None):
+def run(repo, items, code=1, *, url_prefix=None, repeat_prefix=None, conflicts=None):
     add_result(repo)
     edit(repo, RESULT, lambda r: r["reproduction"].update(
         command="touch EXECUTED", artifacts=[{"path": p, "sha256": h} for p, h in items]
@@ -43,6 +43,10 @@ def run(repo, items, code=1, *, url_prefix=None, repeat_prefix=None):
     report = json.loads(result.stdout)
     assert report["id"] == "RES-0001"
     assert report["all_match"] is (code == 0)
+    if conflicts is None:
+        assert "mapping_conflicts" not in report
+    else:
+        assert report["mapping_conflicts"] == conflicts
     return report["artifacts"]
 
 
@@ -113,6 +117,33 @@ def test_all_entries_including_conflicting_repeats(repo):
     assert rows[0]["actual"] == SHA
 
 
+def test_mapping_conflicts_identify_missing_files_and_all_declarations(repo):
+    (repo / "bundle").mkdir()
+    items = [
+        ("sub/data", SHA), (PREFIX + "other", "0" * 64),
+        (PREFIX + "sub/data", SHA), ("other", SHA), ("sub/data", "1" * 64),
+    ]
+    rows = run(repo, items, url_prefix=PREFIX, conflicts=[
+        {"local_path": "sub/data", "artifact_indices": [0, 2, 4]},
+        {"local_path": "other", "artifact_indices": [1, 3]},
+    ])
+    assert [row["status"] for row in rows] == ["missing"] * len(items)
+    assert [row["path"] for row in rows] == [path for path, _ in items]
+    run(repo, items)  # No mapping, so the two spellings remain separate.
+
+
+def test_mapping_conflicts_require_two_spellings_of_a_valid_local_path(repo):
+    (repo / "bundle").mkdir()
+    items = [
+        ("one", SHA), ("one", "0" * 64),
+        (PREFIX + "two", SHA), (PREFIX + "two", "0" * 64),
+        ("../three", SHA), (PREFIX + "../three", "0" * 64),
+        ("four", SHA), (PREFIX + "%66our", "0" * 64),
+        ("five", SHA), (PREFIX + "five?download", "0" * 64),
+    ]
+    run(repo, items, url_prefix=PREFIX)
+
+
 def test_mapped_and_relative_paths_share_one_digest_per_run(tmp_path, monkeypatch, capsys):
     import verify_artifacts
 
@@ -141,7 +172,11 @@ def test_mapped_and_relative_paths_share_one_digest_per_run(tmp_path, monkeypatc
         measured.clear()
         (root / "sub/data").write_bytes(content)
         assert verify_artifacts.main(args) == 1
-        rows = json.loads(capsys.readouterr().out)["artifacts"]
+        report = json.loads(capsys.readouterr().out)
+        assert report["mapping_conflicts"] == [
+            {"local_path": "sub/data", "artifact_indices": [0, 1]},
+        ]
+        rows = report["artifacts"]
         assert [r["status"] for r in rows] == expected
         assert rows[0]["actual"] == rows[1]["actual"]
         assert measured == ["sub/data", "data"]
