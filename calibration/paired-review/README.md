@@ -32,6 +32,11 @@ Supply the digest committed before the run. If a wrapper repeats
 `--key-sha256`, every value must agree. Conflicting values or a mismatch
 with the exact key bytes cause exit 2 with no score report.
 
+Use regular files for the answer key and mapped grades. A link to a regular
+file works. Save piped JSON to a file first and keep both paths stable while
+scoring. If a file cannot be read or decoded as a JSON object, the command
+names the affected input on stderr and exits 2 without a score report.
+
 ## Before issuing held-out cases
 
 1. A case author creates 24 distinct fictional investigations using original

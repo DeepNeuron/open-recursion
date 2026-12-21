@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 import random
 import re
+from stat import S_ISREG
 
 
 ARMS = ("first", "same", "different")
@@ -24,10 +25,25 @@ def unique_object(pairs):
     return result
 
 
-def read_cases(raw):
-    data = json.loads(raw, object_pairs_hook=unique_object)
+def _read_file(path, label):
+    try:
+        # Opening a named pipe can wait indefinitely for a writer.
+        if not S_ISREG(path.stat().st_mode):
+            raise ValueError(f"{label}: expected a regular file at {str(path)!r}")
+        return path.read_bytes()
+    except OSError as exc:
+        raise ValueError(f"{label}: {exc}") from exc
+
+
+def read_cases(raw, label="cases"):
+    try:
+        data = json.loads(raw, object_pairs_hook=unique_object)
+    except RecursionError as exc:
+        raise ValueError(f"{label}: JSON nesting exceeds the decoder limit") from exc
+    except ValueError as exc:
+        raise ValueError(f"{label}: {exc}") from exc
     if not isinstance(data, dict) or not data:
-        raise ValueError("expected a nonempty object indexed by case ID")
+        raise ValueError(f"{label}: expected a nonempty object indexed by case ID")
     return data
 
 
@@ -144,14 +160,14 @@ def main():
     if args.grades_sha256 and len(set(args.grades_sha256)) != 1:
         parser.error("conflicting --grades-sha256 values")
     try:
-        raw = args.key.read_bytes()
+        raw = _read_file(args.key, "answer key")
         if hashlib.sha256(raw).hexdigest() != args.key_sha256[0]:
             raise ValueError("answer key SHA-256 differs from the supplied commitment")
-        key = read_cases(raw)
-        grades = args.grades.read_bytes()
+        key = read_cases(raw, "answer key")
+        grades = _read_file(args.grades, "mapped grades")
         if args.grades_sha256 and hashlib.sha256(grades).hexdigest() != args.grades_sha256[0]:
             raise ValueError("mapped grades SHA-256 differs from the supplied digest")
-        result = summarize(key, read_cases(grades), example=args.example)
+        result = summarize(key, read_cases(grades, "mapped grades"), example=args.example)
         if args.grades_sha256:
             result["grades_sha256"] = args.grades_sha256[0]
     except (ValueError, OSError) as exc:
