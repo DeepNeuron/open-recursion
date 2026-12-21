@@ -14,6 +14,19 @@ The `authorization_record` gives the file path, digest, recorded status,
 expiry (or `null` if absent), scope and boundaries. The digest excludes
 status, so a revocation can leave the digest unchanged.
 
+The same object shows `requested_by`, `authorized_by` (or `null` if absent)
+and the complete `risk_reviews` list in source order. Each entry keeps the
+reviewer ID, declared independence and justification, recommendation and
+summary together. An empty list means no reviews were recorded here.
+
+Read the summaries even when the status says `granted`. For example, a
+reviewer might recommend `proceed-with-conditions` and put “Stop after the
+first discrepancy” only in the summary. Different reviews can disagree.
+The checklist leaves those statements intact and does not decide who
+qualifies as an independent reviewer. Run `tools/validate.py` separately
+for cross-record checks. The optional output includes reviewer IDs and
+free text, so check it before sharing.
+
 Compare the dates and limits with a human reviewer. In the
 [documented example](../GOVERNANCE_LIMITATIONS.md), the authorization
 says `granted` and lists 2020-01-01 as its expiry. The plan is dated

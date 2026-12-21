@@ -43,7 +43,8 @@ def _authorization_record(root, rid):
     # A revocation can change status without changing the record digest.
     return {"path": rel, "digest": record_digest(record), "status": record["status"],
             "expires": record.get("expires"), "scope": record["scope"],
-            "boundaries": record["boundaries"]}
+            "boundaries": record["boundaries"], "requested_by": record["requested_by"],
+            "authorized_by": record.get("authorized_by"), "risk_reviews": record["risk_reviews"]}
 
 
 def report(record_id, root, *, include_authorization=False):
@@ -97,7 +98,7 @@ def report(record_id, root, *, include_authorization=False):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--include-authorization", action="store_true",
-                        help="show the linked authorization and dates for human review")
+                        help="show the linked authorization, dates and recorded risk reviews")
     parser.add_argument("record_id")
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
     args = parser.parse_args()

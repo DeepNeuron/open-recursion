@@ -5,8 +5,8 @@ import sys
 
 import pytest
 
-from test_validate import REPO, add_result, authorization, edit, repo, risk_review, write
-from validate import record_digest
+from test_validate import REPO, add_cast, add_result, authorization, edit, repo, risk_review, write
+from validate import record_digest, validate
 from reproduction_checklist import report
 
 
@@ -45,11 +45,43 @@ def test_expiry_and_status_are_visible_without_releasing_holds(repo):
     assert initial == {
         "path": AUTH, "status": "granted", "expires": "2020-01-01",
         "scope": "Test run", "boundaries": grant["boundaries"], "digest": record_digest(grant),
+        "requested_by": "claude", "authorized_by": "deep-prasad", "risk_reviews": grant["risk_reviews"],
     }
     # The standard record digest deliberately omits the top-level status.
     assert details(dict(grant, status="revoked")) == dict(initial, status="revoked")
     extended = details(dict(grant, expires="2028-02-29"))
     assert extended["digest"] != initial["digest"] and extended["expires"] == "2028-02-29"
+
+
+def test_review_conditions_and_dissent_stay_with_their_reviewers(repo):
+    add_cast(repo)
+    add_result(repo, risk_class="consequential")
+    edit(repo, "prereg/PRE-0001.yaml", lambda p: p.update(authorization="AUTH-0001"))
+    original = report("RES-0001", repo)
+    condition = dict(risk_review("reviewer", rec="proceed-with-conditions"),
+                     summary="Use only the six fictional cases.\nStop after the first discrepancy.")
+    grant = authorization(reviews=[condition, risk_review("outsider")])
+    write(repo, AUTH, grant)
+    assert validate(repo) == []
+
+    def check_reviews():
+        run = checklist(repo)
+        assert run.returncode == 0 and not run.stderr
+        out = json.loads(run.stdout)
+        assert out["holds"] == original["holds"] and len(out["holds"]) == 1
+        assert report("RES-0001", repo) == original
+        linked = out["tasks"][0]["recorded"]["authorization_record"]
+        assert linked["risk_reviews"] == grant["risk_reviews"]
+        assert linked["digest"] == record_digest(grant)
+
+    check_reviews()
+    # One grant can contain conflicting advice. The checklist shows both
+    # entries and leaves the cross-record finding to the validator.
+    grant["risk_reviews"][1] = dict(risk_review("outsider", rec="do-not-proceed"),
+                                    summary="The input versions differ.")
+    write(repo, AUTH, grant)
+    assert "RISK" in {finding.code for finding in validate(repo)}
+    check_reviews()
 
 
 def test_routine_plan_can_link_a_proposal_without_an_expiry(repo):
@@ -67,6 +99,7 @@ def test_routine_plan_can_link_a_proposal_without_an_expiry(repo):
     assert not out["holds"]
     details = out["tasks"][0]["recorded"]["authorization_record"]
     assert details["status"] == "proposed" and details["expires"] is None
+    assert details["authorized_by"] is None and details["risk_reviews"] == []
 
 
 @pytest.mark.parametrize("problem", [
