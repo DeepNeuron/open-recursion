@@ -15,6 +15,20 @@ list beside its outcome: confirming provenance does not confirm semantic
 correctness. The report does not inspect reviews of the preregistration or
 hypothesis, open referenced artifacts, or execute reproduction commands.
 
+## Which versions of the plan and hypothesis are linked?
+
+The analysis plan can change while a verification still matches the result.
+The result names a preregistration by ID. Its digest does not cover the
+contents of the linked files.
+
+For each available link, compare the displayed SHA-256 with
+`python tools/validate.py --digest FILE` on the version you expected.
+JSON uses `preregistration.digest` and `hypothesis.digest`. The report also
+shows the plan's declared `risk_class` and the hypothesis's `status`.
+Check status separately because record digests exclude it. Missing or
+invalid links have no digest. These fields describe the supplied snapshot
+and cannot establish which versions were used in the experiment.
+
 ## Declared deviations from the plan
 
 A link to a pre-registration does not establish when it was written. For

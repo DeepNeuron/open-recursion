@@ -49,6 +49,53 @@ def test_trace_shows_links_pins_and_disagreement(repo):
     assert "**Target SHA-256**" not in third
 
 
+def test_linked_versions_can_change_while_the_result_pin_matches(repo):
+    from evidence_trail import markdown, trace
+
+    add_result(repo)
+    plan = "prereg/PRE-0001.yaml"
+    hyp = "hypotheses/H-0001.yaml"
+    result = load_yaml(repo / "results/RES-0001.yaml")
+    write(repo, hyp, {
+        "id": "H-0001", "class": "scientific-hypothesis", "status": "proposed",
+        "statement": "A synthetic claim", "falsification_criteria": [],
+        "provenance": result["provenance"],
+    })
+    digest = record_digest(result)
+    review = verification("VER-0001", "reviewer", "human-affiliated")
+    write(repo, "verifications/VER-0001.yaml", dict(review, target_sha256=digest))
+
+    def snapshot():
+        report = trace(repo, result["id"])
+        assert report["result"]["digest"] == digest
+        assert report["verifications"][0]["pin_status"] == "matches"
+        for key, path in (("preregistration", plan), ("hypothesis", hyp)):
+            expected = record_digest(load_yaml(repo / path))
+            assert report[key]["digest"] == expected
+            assert expected in markdown(report)
+        return report
+
+    original = snapshot()
+    edit(repo, plan, lambda p: p.update(analysis_plan="A different analysis"))
+    revised = snapshot()
+    assert revised["preregistration"]["digest"] != original["preregistration"]["digest"]
+    assert revised["preregistration"]["risk_class"] == "routine"
+    assert "declared risk: routine" in markdown(revised)
+    assert revised["hypothesis"] == original["hypothesis"]
+
+    edit(repo, hyp, lambda h: h.update(status="abandoned"))
+    abandoned = snapshot()
+    assert abandoned["hypothesis"] == dict(original["hypothesis"], status="abandoned")
+    assert "abandoned" in markdown(abandoned)
+
+    (repo / hyp).unlink()
+    partial = trace(repo, result["id"])
+    assert partial["preregistration"] == revised["preregistration"]
+    assert not partial["hypothesis"]["available"]
+    assert "digest" not in partial["hypothesis"] and "status" not in partial["hypothesis"]
+    assert original["hypothesis"]["digest"] not in markdown(partial)
+
+
 def test_historical_and_current_pins_follow_the_validator(repo):
     add_cast(repo)
     add_result(repo, status="independently-confirmed")
@@ -114,13 +161,15 @@ def test_trail_reuses_the_original_digest_only_within_one_scan(repo, monkeypatch
     assert [v["pin_status"] for v in report["verifications"]] == [
         "historical", "matches", "stale", "historical",
     ]
-    assert calls == [current, original]
+    linked = [report[key]["digest"] for key in ("preregistration", "hypothesis")]
+    assert calls == [current, *linked, original]
 
     edit(repo, path, lambda r: r.update(summary="Corrected summary"))
     calls.clear()
     report = trace(repo, "RES-0001")
     assert [v["pin_status"] for v in report["verifications"]] == ["stale"] * 4
-    assert len(calls) == 2 and original not in calls and current not in calls
+    assert calls[1:3] == linked
+    assert len(calls) == 4 and original not in calls and current not in calls
 
 
 def test_active_record_with_a_reason_gets_no_historical_exception(repo):

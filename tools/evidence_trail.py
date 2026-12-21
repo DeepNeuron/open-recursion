@@ -15,7 +15,13 @@ NOTICE = ("This report describes records on disk. Pins check the recorded target
 
 
 def reference(directory, rid, data):
-    return {"id": rid, "path": f"{directory}/{rid}.yaml", "available": data is not None}
+    row = {"id": rid, "path": f"{directory}/{rid}.yaml", "available": data is not None}
+    if data is not None and directory in ("prereg", "hypotheses"):
+        # A verification of the result pins neither of these linked records.
+        field = "risk_class" if directory == "prereg" else "status"
+        row[field] = data[field]
+        row["digest"] = record_digest(data)
+    return row
 
 
 def _verification_row(verification, state):
@@ -126,6 +132,12 @@ def markdown(report):
         if row:
             lines.append(f"- {label}: [{row['id']}]({row['path']})"
                          + ("" if row["available"] else " (unavailable)"))
+            if row["available"]:
+                if key == "preregistration":
+                    lines[-1] += f" — declared risk: {row['risk_class']}"
+                else:
+                    lines[-1] += f" — status: {row['status']}"
+                lines.append(f"- **{label} SHA-256** — {_declaration_text(row['digest'])}")
     if result["available"]:
         notes = result["deviations_from_prereg"]
         lines.extend(["", "## Declared deviations from the plan", ""])
