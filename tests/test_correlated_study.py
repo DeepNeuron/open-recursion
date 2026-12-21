@@ -2,6 +2,10 @@
 import hashlib
 from itertools import product
 import json
+import os
+from pathlib import Path
+import subprocess
+import sys
 
 import pytest
 
@@ -191,6 +195,26 @@ def command(fixture, tmp_path):
     args = [str(p), str(l), "--plan-sha256", hashlib.sha256(p.read_bytes()).hexdigest(),
             "--run-status", "completed"]
     return args, (p, l)
+
+
+@pytest.mark.parametrize("index,label", [(0, "plan"), (1, "responses")])
+@pytest.mark.parametrize("kind", ["missing", "pipe"])
+def test_file_error_names_input_before_reporting(command, tmp_path, index, label, kind):
+    args, _ = command
+    path = tmp_path / "input"
+    if kind == "pipe":
+        if not hasattr(os, "mkfifo"):
+            pytest.skip("named pipes unavailable")
+        os.mkfifo(path)
+    args[index] = str(path)
+    result = subprocess.run(
+        [sys.executable, "-m", "calibration.correlated_review.study", *args],
+        cwd=Path(__file__).resolve().parents[1], capture_output=True, text=True, timeout=5,
+    )
+    assert result.returncode == 2 and not result.stdout
+    assert f"{label}:" in result.stderr.splitlines()[-1]
+    if kind == "pipe":
+        assert "regular file" in result.stderr
 
 
 @pytest.mark.parametrize("index,label", [(0, "plan"), (1, "responses")])

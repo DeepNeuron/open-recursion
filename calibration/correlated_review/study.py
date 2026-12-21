@@ -11,7 +11,7 @@ from pathlib import Path
 import random
 import re
 
-from tools.check_coverage import coverage
+from tools.check_coverage import _read_file, coverage
 from .score import ARMS, FIRST, parse_answer, score_case
 
 
@@ -207,11 +207,11 @@ def main(argv=None):
                         choices=["completed", "failed-execution"])
     args = parser.parse_args(argv)
     try:
-        raw = args.plan.read_bytes()
+        raw = _read_file(args.plan, "plan")
         if hashlib.sha256(raw).hexdigest() != args.plan_sha256:
             raise ValueError("plan differs from commitment")
         plan = _decode_json(raw, "plan", object_pairs_hook=unique)
-        responses = args.ledger.read_bytes()
+        responses = _read_file(args.ledger, "responses")
         if (args.responses_sha256 is not None
                 and hashlib.sha256(responses).hexdigest() != args.responses_sha256):
             raise ValueError("responses differ from the supplied SHA-256")

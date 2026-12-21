@@ -11,6 +11,11 @@ python -m calibration.correlated_review.study plan.json responses.json \
   --plan-sha256 "$PRECOMMITTED_PLAN_SHA256" --run-status completed > summary.json
 ```
 
+Use regular files for the plan and responses. Links to regular files work.
+Save piped data to a file first and keep the paths stable during the check.
+If the command encounters an unreadable file or a named pipe, it names
+the input on stderr and exits 2 without a report.
+
 ## Checking the locked response file
 
 Two files can cover the same slots and give different results. If you
