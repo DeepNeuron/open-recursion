@@ -52,6 +52,13 @@ actually supplied by a human cannot be established by this archive.
 A human reviewer is responsible for the labels and the context in which
 they are used. The implementation does not infer what labels mean.
 
+The [evidence bridge](BRIDGE.md) checks the full archive digest, so
+changing an uncited response or annotation also invalidates the reference.
+For individual citations it computes `response_sha256` on each cited
+response and `annotation_sha256` on every annotation for those responses,
+including abstentions. Each binding must supply all those annotation pins
+for each response it cites. The inventory still covers every record.
+
 ## Use locally
 
 From the repository root (Python 3.10+):

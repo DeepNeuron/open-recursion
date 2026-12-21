@@ -9,8 +9,9 @@ import re
 from calibration.epistemic_circularity import circularity as circ
 from calibration.temporal_metrology import temporal
 from calibration.counterfactual_coherence import coherence as cf
+from calibration.epistemic_observatory import frozen_archive
 from calibration.epistemic_observatory.frozen_archive import (
-    Archive, archive_reference as archive_reference, manifest,
+    Archive, archive_reference, manifest as manifest,
 )
 from calibration.epistemic_observatory.report import (
     EvidenceClass, InputArtifact, Provenance, canonical_bytes,
@@ -183,17 +184,23 @@ def interpretation_reference(plan):
 def validate_bindings(archive, plan):
     if type(archive) is not Archive or type(plan) is not Interpretation:
         raise ValueError("expected Archive and Interpretation")
-    inventory = manifest(archive, expected=plan.archive)
-    responses = {r["identifier"]: r for r in inventory["responses"]}
+    if archive_reference(archive) != plan.archive:
+        raise ValueError("archive pin mismatch")
+
+    # The archive pin covers every record. Individual pins are only needed
+    # for cited responses and *all* their annotations, even omitted ones.
+    cited = {p.response_id for b in plan.bindings for p in b.evidence}
+    responses = {r.identifier: frozen_archive.response_sha256(r)
+                 for r in archive.responses if r.identifier in cited}
     annotations = defaultdict(dict)
-    for a in inventory["annotations"]:
-        annotations[a["response_id"]][a["identifier"]] = a["annotation_sha256"]
+    for a in archive.annotations:
+        if a.response_id in cited:
+            annotations[a.response_id][a.identifier] = frozen_archive.annotation_sha256(a)
 
     for b in plan.bindings:
         supplied = {}
         for p in b.evidence:
-            r = responses.get(p.response_id)
-            if r is None or r["response_sha256"] != p.response_sha256:
+            if responses.get(p.response_id) != p.response_sha256:
                 raise ValueError("unknown or stale response pin")
             # A bare response pin still requires coverage of any archived annotations.
             ids = supplied.setdefault(p.response_id, set())

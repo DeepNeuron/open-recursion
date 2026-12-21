@@ -137,23 +137,31 @@ def test_annotation_coverage_is_per_response_and_per_binding():
         )))
 
 
-def test_reusing_a_response_does_not_rescan_unrelated_annotations():
+def test_binding_checks_only_cited_records_after_checking_the_archive():
+    # Sixteen uses of r1, which has two conflicting annotations. The archive
+    # also includes five other responses and an abstention on r2.
     plan = make(b.RetentionInput(("x",) * 16, 1))
-    inventory = manifest(ARCHIVE)
-    unrelated, = pins("r2")
-    reads = []
-
-    class AnnotationRow(dict):
-        def __getitem__(self, key):
-            if key == "response_id":
-                reads.append(self["identifier"])
-            return super().__getitem__(key)
-
-    inventory["annotations"] = [AnnotationRow(a) for a in inventory["annotations"]]
-    with patch.object(b, "manifest", return_value=inventory):
+    fa = frozen_archive
+    with (
+        patch.object(fa, "response_sha256", wraps=fa.response_sha256) as response,
+        patch.object(fa, "text_sha256", wraps=fa.text_sha256) as text,
+        patch.object(fa, "_annotation_record", wraps=fa._annotation_record) as note,
+    ):
         b.validate_bindings(ARCHIVE, plan)
-    # Only r1 is cited. The r2 abstention should be indexed at most once.
-    assert reads.count(unrelated.annotation_id) <= 1
+    assert [c.args[0].identifier for c in response.call_args_list] == ["r1"]
+    text.assert_not_called()
+    # All three are serialized for the archive. Only the two on r1 are
+    # encoded again for their individual pins, once each across bindings.
+    encoded = sorted(c.args[0].identifier for c in note.call_args_list)
+    assert encoded == ["a1", "a1", "a2", "a2", "a3"]
+
+
+def test_uncited_response_still_changes_the_required_archive_pin():
+    plan = make(b.RetentionInput(("x",), 1))
+    responses = tuple(replace(r, text="changed") if r.identifier == "r3" else r
+                      for r in ARCHIVE.responses)
+    with pytest.raises(ValueError, match="archive pin"):
+        b.validate_bindings(replace(ARCHIVE, responses=responses), plan)
 
 
 def test_binding_check_serializes_the_archive_once():

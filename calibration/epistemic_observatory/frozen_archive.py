@@ -145,6 +145,11 @@ def response_sha256(response: FrozenResponse) -> str:
     return _sha(_canonical(_response_record(response)))
 
 
+def annotation_sha256(annotation: Annotation) -> str:
+    """Pin the complete canonical annotation, including the response it cites."""
+    return _sha(_canonical(_annotation_record(annotation)))
+
+
 @dataclass(frozen=True)
 class Archive:
     identifier: str
@@ -243,7 +248,7 @@ def manifest(archive: Archive, *, expected: InputArtifact | None = None) -> dict
         "annotations": [
             {"identifier": a.identifier, "response_id": a.response_id,
              "response_sha256": a.response_sha256,
-             "annotation_sha256": _sha(_canonical(_annotation_record(a)))}
+             "annotation_sha256": annotation_sha256(a)}
             for a in sorted(archive.annotations, key=lambda a: a.identifier)
         ],
     }
