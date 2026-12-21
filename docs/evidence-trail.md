@@ -15,6 +15,12 @@ list beside its outcome: confirming provenance does not confirm semantic
 correctness. The report does not inspect reviews of the preregistration or
 hypothesis, open referenced artifacts, or execute reproduction commands.
 
+If your terminal cannot display the em dash, Markdown uses `--` between
+fields. A declaration that would lose characters in the output encoding
+appears as *Escaped* followed by a quoted Python string with ASCII escapes.
+A literal backslash in an ordinary note carries no such marker. Use
+`--format json` to inspect the original text including whitespace.
+
 ## Which versions of the plan and hypothesis are linked?
 
 The analysis plan can change while a verification still matches the result.

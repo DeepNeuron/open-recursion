@@ -107,27 +107,41 @@ def trace(root, result_id):
     return report
 
 
-def _declaration_text(note):
-    """Quote a declaration as one literal Markdown list item."""
-    text = " ".join(note.split())
-    if not text:
-        return "_Blank entry_"
-    if not text.isprintable():
-        text = repr(text)
-    # A longer delimiter keeps backticks in the note inside the code span.
-    ticks = "`" * (1 + max(map(len, re.findall("`+", text)), default=0))
-    return f"{ticks} {text} {ticks}"
+def _can_display(text, encoding):
+    if not encoding:
+        return True
+    # Some codecs accept a character but decode it as another one.
+    try:
+        return text.encode(encoding).decode(encoding) == text
+    except UnicodeError:
+        return False
 
 
-def markdown(report):
+def markdown(report, *, encoding=None):
+    dash = "—" if _can_display("—", encoding) else "--"
+
+    def declaration(note):
+        """Quote a declaration as one literal Markdown list item."""
+        text = " ".join(note.split())
+        if not text:
+            return "_Blank entry_"
+        prefix = ""
+        if not _can_display(text, encoding):
+            prefix, text = "*Escaped* ", ascii(text)
+        elif not text.isprintable():
+            text = repr(text)
+        # A longer delimiter keeps backticks in the note inside the code span.
+        ticks = "`" * (1 + max(map(len, re.findall("`+", text)), default=0))
+        return f"{prefix}{ticks} {text} {ticks}"
+
     result = report["result"]
     lines = [f"# Evidence trail: {result['id']}", "", report["notice"], "",
              f"- Result: [{result['id']}]({result['path']})"]
     if result["available"]:
-        lines[-1] += f" — {result['status']}, {result['outcome']}"
-        lines.append(f"- **Result SHA-256** — {_declaration_text(result['digest'])}")
+        lines[-1] += f" {dash} {result['status']}, {result['outcome']}"
+        lines.append(f"- **Result SHA-256** {dash} {declaration(result['digest'])}")
         if "retraction_reason" in result:
-            lines.append(f"- **Retraction reason** — {_declaration_text(result['retraction_reason'])}")
+            lines.append(f"- **Retraction reason** {dash} {declaration(result['retraction_reason'])}")
     else:
         lines[-1] += " (unavailable)"
     for label, key in (("Preregistration", "preregistration"), ("Hypothesis", "hypothesis")):
@@ -137,32 +151,32 @@ def markdown(report):
                          + ("" if row["available"] else " (unavailable)"))
             if row["available"]:
                 if key == "preregistration":
-                    lines[-1] += f" — declared risk: {row['risk_class']}"
+                    lines[-1] += f" {dash} declared risk: {row['risk_class']}"
                 else:
-                    lines[-1] += f" — status: {row['status']}"
-                lines.append(f"- **{label} SHA-256** — {_declaration_text(row['digest'])}")
+                    lines[-1] += f" {dash} status: {row['status']}"
+                lines.append(f"- **{label} SHA-256** {dash} {declaration(row['digest'])}")
     if result["available"]:
         notes = result["deviations_from_prereg"]
         lines.extend(["", "## Declared deviations from the plan", ""])
         if notes:
-            lines.extend(f"- {_declaration_text(note)}" for note in notes)
+            lines.extend(f"- {declaration(note)}" for note in notes)
         else:
             lines.append("No deviations declared.")
     lines.extend(["", "## Direct verifications", ""])
     for row in report["verifications"]:
         checked = ", ".join(row["checked"])
-        lines.append(f"- [{row['id']}]({row['path']}) — {row['method']}, {row['outcome']}; "
-                     f"checked: {checked}; verifier: {_declaration_text(row['verifier'])}; "
+        lines.append(f"- [{row['id']}]({row['path']}) {dash} {row['method']}, {row['outcome']}; "
+                     f"checked: {checked}; verifier: {declaration(row['verifier'])}; "
                      f"declared independence: {row['declared_independence']}; pin: {row['pin_status']}")
-        lines.append(f"  - **Record author** — {_declaration_text(row['record_author'])}")
+        lines.append(f"  - **Record author** {dash} {declaration(row['record_author'])}")
         if "requested_by" in row:
-            lines.append(f"  - **Requested by** — {_declaration_text(row['requested_by'])}")
+            lines.append(f"  - **Requested by** {dash} {declaration(row['requested_by'])}")
         if "drafted_with" in row:
             names = row["drafted_with"]
-            value = _declaration_text(", ".join(names)) if names else "_Empty list_"
-            lines.append(f"  - **Drafted with** — {value}")
+            value = declaration(", ".join(names)) if names else "_Empty list_"
+            lines.append(f"  - **Drafted with** {dash} {value}")
         if row["target_sha256"] is not None:
-            lines.append(f"  - **Target SHA-256** — {_declaration_text(row['target_sha256'])}")
+            lines.append(f"  - **Target SHA-256** {dash} {declaration(row['target_sha256'])}")
         lineage = row.get("lineage", {})
         procedure = row.get("procedure", {})
         evidence = row["evidence"]
@@ -183,7 +197,7 @@ def markdown(report):
             (row, "not_checked", "Not checked"),
         ):
             if key in source:
-                lines.append(f"  - **{label}** — {_declaration_text(source[key])}")
+                lines.append(f"  - **{label}** {dash} {declaration(source[key])}")
     if not report["verifications"]:
         lines.append("No readable direct verifications found.")
     if any(row["pin_status"] == "historical" for row in report["verifications"]):
@@ -193,7 +207,9 @@ def markdown(report):
         lines.extend(["", "Recorded outcomes include both confirms and disputes; "
                       "inspect checked aspects, methods, and pins."])
     if report["gaps"]:
-        lines.extend(["", "## Gaps", "", *(f"- {gap}" for gap in report["gaps"])])
+        lines.extend(["", "## Gaps", ""])
+        for gap in report["gaps"]:
+            lines.append("- " + (gap if _can_display(gap, encoding) else declaration(gap)))
     return "\n".join(lines)
 
 
@@ -207,7 +223,10 @@ def main(argv=None):
         report = trace(args.root, args.result_id)
     except (ValueError, OSError) as exc:
         parser.exit(2, f"evidence trail: {exc}\n")
-    print(json.dumps(report, indent=2) if args.format == "json" else markdown(report))
+    if args.format == "json":
+        print(json.dumps(report, indent=2))
+    else:
+        print(markdown(report, encoding=getattr(sys.stdout, "encoding", None)))
     return 0 if report["result"]["available"] else 1
 
 

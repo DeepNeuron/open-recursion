@@ -1,4 +1,5 @@
 import json
+import os
 import subprocess
 import sys
 
@@ -8,10 +9,11 @@ from test_validate import (
 )
 
 
-def run(root, *args, result="RES-0001"):
+def run(root, *args, result="RES-0001", output="utf-8"):
     return subprocess.run(
         [sys.executable, str(REPO / "tools/evidence_trail.py"), result, "--root", str(root), *args],
-        capture_output=True, text=True, check=False,
+        env={**os.environ, "PYTHONIOENCODING": output},
+        capture_output=True, encoding=output.split(":")[0], check=False,
     )
 
 
@@ -47,6 +49,48 @@ def test_trace_shows_links_pins_and_disagreement(repo):
     assert f"**Target SHA-256** — ` {digest} `" in first
     assert f"**Target SHA-256** — ` {'0' * 64} `" in second
     assert "**Target SHA-256**" not in third
+
+
+def test_ascii_output_keeps_a_readable_result_successful(repo):
+    add_result(repo)
+    result = run(repo, output="ascii:strict")
+    assert result.returncode == 0, result.stderr
+    assert "-- reported, supports" in result.stdout
+    assert not result.stderr
+
+
+def test_lossy_output_preserves_source_text_and_literal_escapes(repo):
+    add_result(repo)
+    notes = ["Δ `value` 🚀", r"\u0394 `value` \U0001f680"]
+    edit(repo, "results/RES-0001.yaml", lambda r: r.update(deviations_from_prereg=notes))
+    rendered = run(repo, output="ascii:replace")
+    assert rendered.returncode == 0, rendered.stderr
+    assert f"- *Escaped* `` {ascii(notes[0])} ``" in rendered.stdout
+    assert f"- `` {notes[1]} ``" in rendered.stdout
+    data = json.loads(run(repo, "--format", "json", output="ascii:replace").stdout)
+    assert data["result"]["deviations_from_prereg"] == notes
+
+
+def test_markdown_checks_round_trip_even_when_encoding_succeeds(tmp_path):
+    # CP932 accepts both characters but decodes them as the same character.
+    verification_row = verification("VER-0001", "reviewer", "human-affiliated")
+    verification_row.update(findings="〜", not_checked="～")
+    write(tmp_path, "verifications/VER-0001.yaml", verification_row)
+    proc = run(tmp_path, output="cp932:replace")
+    assert proc.returncode == 1 and not proc.stderr
+    assert f"**Findings** -- *Escaped* ` {ascii('〜')} `" in proc.stdout
+    assert "**Not checked** -- ` ～ `" in proc.stdout
+
+
+def test_gap_with_an_ascii_escape_survives_stateful_output(tmp_path):
+    from evidence_trail import markdown, trace
+
+    report = trace(tmp_path, "RES-0001")
+    # ESC can switch character sets even though it is an ASCII character.
+    report["gaps"].append("Invalid verification filename: verifications/\x1b.yaml")
+    text = markdown(report, encoding="iso2022_jp")
+    assert r"verifications/\x1b.yaml" in text
+    assert text.encode("iso2022_jp").decode("iso2022_jp") == text
 
 
 def test_linked_versions_can_change_while_the_result_pin_matches(repo):
