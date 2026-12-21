@@ -199,7 +199,7 @@ def git_output(*args, root=None, resolving=None, stdin=None):
 
 
 def display_git_path(path):
-    """Keep an APPEND finding on one line, even with control characters."""
+    """Keep a Git name on one line, escaping control characters and undecodable bytes."""
     return path if path.isprintable() else repr(path)
 
 

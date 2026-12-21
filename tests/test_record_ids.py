@@ -123,6 +123,33 @@ def test_rename_claims_destination_even_from_subdirectory(history, monkeypatch, 
         assert f"({blob[:12]})  {branch}" in result.stdout
 
 
+@pytest.mark.parametrize("suffix", [
+    "\n",
+    pytest.param("\udcff", marks=pytest.mark.skipif(sys.platform == "win32", reason="raw Git path byte")),
+])
+def test_collision_report_keeps_git_names_on_one_line(history, suffix):
+    # Add the path through the index so it need not exist on this filesystem.
+    stem = "GQ-0002" + suffix
+    path = f"questions/{stem}.yaml"
+    for branch in ("one", "two"):
+        git(history, "checkout", "-qb", branch, "main")
+        blob = subprocess.check_output(
+            ["git", "hash-object", "-w", "--stdin"], cwd=history, input=branch, text=True,
+        ).strip()
+        git(history, "update-index", "--add", "--cacheinfo", f"100644,{blob},{path}")
+        git(history, "commit", "-qm", branch)
+
+    alias = "side\u2028branch"
+    git(history, "branch", alias, "two")
+    result = check(history, "one", alias)
+    assert result.returncode == 0, result.stderr
+    header, rid, *versions = result.stdout.splitlines()
+    assert "collisions: 1" in header and rid == repr(stem)
+    assert len(versions) == 2
+    assert all(line.startswith(f"  {path!r} (") for line in versions)
+    assert {line.split(")  ")[1] for line in versions} == {"one", repr(alias)}
+
+
 def test_unknown_ref_is_an_incomplete_scan(history):
     result = check(history, "main", "unfetched")
     assert result.returncode == 2

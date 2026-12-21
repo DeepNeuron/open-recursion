@@ -3,7 +3,9 @@ import argparse
 from collections import defaultdict
 from pathlib import PurePosixPath
 
-from validate import RECORD_DIRS, git_output, resolve_commit, resolve_link, tree_entries, unique_merge_base
+from validate import (
+    RECORD_DIRS, display_git_path, git_output, resolve_commit, resolve_link, tree_entries, unique_merge_base,
+)
 
 
 def is_record(path):
@@ -110,9 +112,10 @@ def main():
 
     print(f"Potential record ID collisions: {len(conflicts)} (advisory)")
     for rid, versions in sorted(conflicts.items()):
-        print(rid)
+        print(display_git_path(rid))
         for (path, blob), refs in sorted(versions.items()):
-            print(f"  {path} ({blob[:12]})  {', '.join(sorted(refs))}")
+            labels = ", ".join(display_git_path(ref) for ref in sorted(refs))
+            print(f"  {display_git_path(str(path))} ({blob[:12]})  {labels}")
 
 
 if __name__ == "__main__":

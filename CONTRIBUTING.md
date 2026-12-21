@@ -71,6 +71,10 @@ several branches count once. Even a formatting change creates a distinct
 version for reviewers to inspect. Use `tools/validate.py` to check the IDs
 inside the files.
 
+The report quotes names with control characters or undecodable bytes.
+For example, a newline in a proposed ID appears as `\n`
+so each version stays on one line. Comparisons use the original names.
+
 A symbolic link stores a path in Git. Two branches can store the same
 link at `questions/GQ-0001.yaml` and commit different questions at its
 destination. The checker asks Git to resolve the link inside each commit
