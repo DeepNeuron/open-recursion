@@ -257,6 +257,40 @@ def test_file_error_names_input_before_reporting(command, tmp_path, index, label
 
 
 @pytest.mark.parametrize("index,label", [(0, "plan"), (1, "responses")])
+@pytest.mark.parametrize("suffix", [os.sep, os.sep + "."])
+def test_directory_suffix_cannot_select_a_regular_file(command, capsys, index, label, suffix):
+    args, paths = command
+    args.extend(["--responses-sha256", hashlib.sha256(paths[1].read_bytes()).hexdigest()])
+    args[index] += suffix
+    with pytest.raises(SystemExit) as exc:
+        main(args)
+    output = capsys.readouterr()
+    assert exc.value.code == 2 and not output.out
+    assert f"{label}:" in output.err.splitlines()[-1]
+
+
+@pytest.mark.parametrize("matches,message", [
+    (False, "plan differs from commitment"),
+    (True, "invalid or repeated family ID"),
+])
+def test_invalid_family_is_rejected_before_reading_responses(command, capsys, matches, message):
+    args, (plan, ledger) = command
+    data = json.loads(plan.read_bytes())
+    families = data["families"]
+    families[-1]["id"] = families[0]["id"]
+    plan.write_text(json.dumps(data))
+    ledger.unlink()
+
+    if matches:
+        args[args.index("--plan-sha256") + 1] = hashlib.sha256(plan.read_bytes()).hexdigest()
+    with pytest.raises(SystemExit) as exc:
+        main(args)
+    output = capsys.readouterr()
+    assert exc.value.code == 2 and not output.out
+    assert message in output.err.splitlines()[-1]
+
+
+@pytest.mark.parametrize("index,label", [(0, "plan"), (1, "responses")])
 @pytest.mark.parametrize("kind", ["syntax", "nesting", "shape"])
 def test_json_input_error_is_not_a_failed_study(command, capsys, index, label, kind):
     args, paths = command
