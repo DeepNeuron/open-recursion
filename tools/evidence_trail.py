@@ -101,9 +101,9 @@ def trace(root, result_id, *, include_model_versions=False):
     return _trace(root, result_id, {}, include_model_versions=include_model_versions)
 
 
-def trace_with_records(root, result_id):
+def trace_with_records(root, result_id, *, include_verifications=False):
     """Keep the validated inputs for the checklist separate from the public report."""
-    linked = {}
+    linked = {"verifications": {}} if include_verifications else {}
     report = _trace(root, result_id, linked)
     return report, linked
 

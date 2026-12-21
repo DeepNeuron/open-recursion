@@ -25,3 +25,53 @@ def test_diff(repo, tmp_path_factory):
 def test_missing(repo):
     with pytest.raises(ValueError):
         report("RES-9999", repo, repo)
+
+
+@pytest.mark.parametrize("args", [("","."), (".","")])
+def test_cli_rejects_ambiguous_paths(args):
+    import subprocess
+    import sys
+    from pathlib import Path
+
+    script = Path(__file__).resolve().parents[1] / "tools/evidence_diff.py"
+    proc = subprocess.run([sys.executable, str(script), "RES-0001", *args],
+                          capture_output=True, text=True)
+    assert proc.returncode == 2
+    assert not proc.stdout
+
+def test_failed_listing_is_not_empty(repo, monkeypatch):
+    from pathlib import Path
+
+    add_result(repo)
+    iterdir = Path.iterdir
+
+    def deny(path):
+        if path == repo / "verifications":
+            raise PermissionError("cannot list verifications")
+        return iterdir(path)
+
+    assert report("RES-0001", repo, repo)
+    monkeypatch.setattr(Path, "iterdir", deny)
+    with pytest.raises(PermissionError, match="cannot list verifications"):
+        report("RES-0001", repo, repo)
+
+def test_snapshot_does_not_reopen_review(repo, monkeypatch):
+    import evidence_trail
+    from evidence_diff import snapshot
+    from validate import record_digest
+
+    add_result(repo)
+    row = dict(verification("VER-0001", "reviewer", "human-affiliated"), outcome="disputes")
+    write(repo, "verifications/VER-0001.yaml", row)
+    load_yaml = evidence_trail.load_yaml
+
+    def change_after_read(path):
+        data = load_yaml(path)
+        if path.name == "VER-0001.yaml":
+            write(repo, "verifications/VER-0001.yaml", dict(row, outcome="confirms"))
+        return data
+
+    monkeypatch.setattr(evidence_trail, "load_yaml", change_after_read)
+    review = snapshot(repo, "RES-0001")[0]["VER-0001"]
+    assert review["outcome"] == "disputes"
+    assert review["digest"] == record_digest(row)

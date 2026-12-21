@@ -5,21 +5,25 @@ from pathlib import Path
 
 import yaml
 
-from validate import load_yaml, record_digest
-from evidence_trail import trace
+from validate import record_digest
+from evidence_trail import trace_with_records
 
 
 def snapshot(root, rid):
     if not (root / "verifications").is_dir():
         raise ValueError("Missing verification directory")
-    trail = trace(root, rid)
+    trail, linked = trace_with_records(root, rid, include_verifications=True)
     if trail["gaps"]:
         raise ValueError("; ".join(trail["gaps"]))
-    rows = {}
-    for item in [trail["result"], trail["preregistration"], trail["hypothesis"],
-                 *trail["verifications"]]:
-        data = load_yaml(root / item["path"])
+    rows = {rid: trail["result"]}
+
+    def include(item, data):
         rows[item["id"]] = dict(item, digest=record_digest(data), status=data.get("status"))
+
+    include(trail["preregistration"], linked["prereg"])
+    include(trail["hypothesis"], linked["hypothesis"])
+    for item in trail["verifications"]:
+        include(item, linked["verifications"][item["id"]])
     return rows, trail["mixed_recorded_outcomes"]
 
 
@@ -39,11 +43,13 @@ def report(record_id, before, after):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("record_id")
-    parser.add_argument("before", type=Path)
-    parser.add_argument("after", type=Path)
+    parser.add_argument("before")
+    parser.add_argument("after")
     args = parser.parse_args()
+    if not args.before or not args.after:
+        parser.error("expected nonempty snapshot paths (use '.' for the current directory)")
     try:
-        output = report(args.record_id, args.before, args.after)
+        output = report(args.record_id, Path(args.before), Path(args.after))
         print(json.dumps(output, indent=2, sort_keys=True))
     except (ValueError, OSError, yaml.YAMLError) as exc:
         parser.exit(2, f"{exc}\n")
