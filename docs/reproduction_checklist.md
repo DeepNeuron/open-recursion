@@ -21,6 +21,23 @@ The checklist reuses the result, plan and hypothesis read by the evidence
 trail. This keeps each record’s digest and tasks together. Keep the snapshot
 unchanged during the scan because separate files are read at different times.
 
+## Compare prior checks after recording your findings
+
+When the [evidence trail](evidence-trail.md) finds direct verifications of
+the result, the checklist ends with one more unchecked task. Its
+`recorded.verifications` list gives each ID, path relative to the snapshot
+and [pin status](evidence-trail.md#reading-a-verification-pin) in filename
+order. A lone dispute or an unsuccessful attempt gets a link too. The links
+omit verifier names, judgments and findings. The original result's outcome
+and summary are still visible.
+
+Record your own findings before opening the links. Then compare what each
+verifier checked and which version they pinned. For example, a confirmation
+of provenance and a dispute over correctness can concern different aspects
+of the same result. The checklist leaves holds and result status unchanged.
+An absent task means the scan returned no direct checks. It cannot establish
+that no one reviewed the result.
+
 ## Inputs and output
 
 Use trusted local record trees validated against this checkout’s schemas. IDs are illustrative; supply your own records. Output is JSON on stdout. An input error exits 2. This offline report neither changes records nor confers standing or authorization.
