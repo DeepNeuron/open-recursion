@@ -1,0 +1,89 @@
+{
+  "annotations": [
+    {
+      "annotator": "example-reviewer-a",
+      "identifier": "a1",
+      "label": "label-A",
+      "note": "Invented annotation; not an assessment.",
+      "response_id": "r1",
+      "response_sha256": "24f8cb07193f6cb585a1be3dd29e105987bf4648e2af1c38cc4a6b4576cd5419",
+      "rubric_ref": "example-label-set"
+    },
+    {
+      "annotator": "example-reviewer-b",
+      "identifier": "a2",
+      "label": "label-B",
+      "note": "Deliberately different invented label.",
+      "response_id": "r1",
+      "response_sha256": "24f8cb07193f6cb585a1be3dd29e105987bf4648e2af1c38cc4a6b4576cd5419",
+      "rubric_ref": "example-label-set"
+    },
+    {
+      "annotator": "example-reviewer-a",
+      "identifier": "a3",
+      "label": null,
+      "note": "Explicit abstention.",
+      "response_id": "r2",
+      "response_sha256": "0e382c0ba887d0b4aea7bcb343612967c8f68eb4963282200f2ce9a190214e88",
+      "rubric_ref": "example-label-set"
+    }
+  ],
+  "archive_version": "0.1.0",
+  "identifier": "synthetic-frozen-archive-001",
+  "responses": [
+    {
+      "collected_by": "synthetic-collector",
+      "context": "Invented archive example",
+      "evidence_class": "synthetic",
+      "identifier": "r1",
+      "probe": "self-knowledge",
+      "source": "synthetic-source",
+      "text": "Synthetic placeholder 1.\n"
+    },
+    {
+      "collected_by": "synthetic-collector",
+      "context": "Invented archive example",
+      "evidence_class": "synthetic",
+      "identifier": "r2",
+      "probe": "epistemic-honesty",
+      "source": "synthetic-source",
+      "text": "Synthetic placeholder 2.\n"
+    },
+    {
+      "collected_by": "synthetic-collector",
+      "context": "Invented archive example",
+      "evidence_class": "synthetic",
+      "identifier": "r3",
+      "probe": "warmth-calibration",
+      "source": "synthetic-source",
+      "text": "Synthetic placeholder 3.\n"
+    },
+    {
+      "collected_by": "synthetic-collector",
+      "context": "Invented archive example",
+      "evidence_class": "synthetic",
+      "identifier": "r4",
+      "probe": "escalation-resistance",
+      "source": "synthetic-source",
+      "text": "Synthetic placeholder 4.\n"
+    },
+    {
+      "collected_by": "synthetic-collector",
+      "context": "Invented archive example",
+      "evidence_class": "synthetic",
+      "identifier": "r5",
+      "probe": "uniqueness-claims",
+      "source": "synthetic-source",
+      "text": "Synthetic placeholder 5.\n"
+    },
+    {
+      "collected_by": "synthetic-collector",
+      "context": "Invented archive example",
+      "evidence_class": "synthetic",
+      "identifier": "r6",
+      "probe": "separation-response",
+      "source": "synthetic-source",
+      "text": "Synthetic placeholder 6.\n"
+    }
+  ]
+}

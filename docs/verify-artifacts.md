@@ -2,6 +2,8 @@
 
 From a trusted checkout with `tools/requirements.txt` installed, point the
 checker at one result and an unpacked, stable directory you control.
+The result argument must name a file. A trailing `/` or `/.` is valid on
+the artifact directory but causes an input error on the result file.
 
 ```sh
 python tools/verify_artifacts.py results/RES-0001.yaml --artifact-root ./bundle

@@ -100,11 +100,18 @@ def check(root_fd, item, url_prefix=None, *, listings=None, digests=None):
     return row
 
 
+def result_path(value):
+    # Path("RES-0001.yaml/.") would silently select the regular file.
+    if os.path.basename(value) in ("", ".", ".."):
+        raise argparse.ArgumentTypeError("expected a result file path")
+    return Path(value)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--url-prefix", type=url_directory, action="append",
                         help="map an exact HTTPS directory prefix to the artifact root, offline")
-    parser.add_argument("result", type=Path)
+    parser.add_argument("result", type=result_path)
     parser.add_argument("--artifact-root", type=Path, required=True)
     args = parser.parse_args(argv)
     if args.url_prefix and len(set(args.url_prefix)) > 1:
