@@ -168,7 +168,7 @@ def read_error(exc: OSError | UnicodeDecodeError) -> str:
     return f"cannot read file: {exc.strerror or type(exc).__name__}"
 
 
-def git_output(*args, root=None, resolving=None):
+def git_output(*args, root=None, resolving=None, stdin=None):
     # --no-replace-objects still honors legacy grafts. An empty path
     # bypasses both .git/info/grafts and any inherited GIT_GRAFT_FILE.
     env = {**environ, "LC_ALL": "C", "GIT_GRAFT_FILE": ""}
@@ -186,7 +186,8 @@ def git_output(*args, root=None, resolving=None):
             env.pop(key, None)
     # A local replacement can change a commit's tree or parents even when
     # the caller supplies the full commit ID.
-    result = subprocess.run(["git", "--no-replace-objects", *args], cwd=root, capture_output=True, env=env)
+    result = subprocess.run(["git", "--no-replace-objects", *args], cwd=root, capture_output=True, env=env,
+                            input=stdin)
     if result.returncode:
         detail = result.stderr.decode(errors="replace").strip()
         raise ValueError(f"git {' '.join(args)}: {detail or 'comparison failed'}")

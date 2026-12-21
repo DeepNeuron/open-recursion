@@ -266,3 +266,81 @@ def test_conflicting_base_options_are_incomplete_comparisons(history):
     assert "conflicting --base" in result.stderr
     assert not result.stdout
     assert check(history, "--base=main", "HEAD").returncode == 0
+
+
+def link(root, path, target):
+    # Commit link entries directly so the tests also work without OS symlinks.
+    blob = subprocess.check_output(["git", "hash-object", "-w", "--stdin"],
+                                   cwd=root, input=target, text=True).strip()
+    git(root, "update-index", "--add", "--cacheinfo", f"120000,{blob},{path}")
+
+
+@pytest.mark.parametrize("directory", [False, True])
+def test_identical_links_can_name_different_records(history, directory):
+    path = "questions/GQ-0001.yaml"
+    for branch in ("one", "two"):
+        git(history, "checkout", "-qb", branch, "main")
+        if directory:
+            link(history, "questions", "docs")
+        else:
+            link(history, path, "../docs/GQ-0001.yaml")
+        commit(history, history / "docs/GQ-0001.yaml", branch)
+    # Compare Git objects even if the current files change.
+    (history / "docs/GQ-0001.yaml").write_text("local edit", encoding="utf-8")
+    result = check(history, "one", "two")
+    assert result.returncode == 0, result.stderr
+    assert "collisions: 1" in result.stdout
+    for branch in ("one", "two"):
+        blob = subprocess.check_output(["git", "rev-parse", f"{branch}:docs/GQ-0001.yaml"],
+                                       cwd=history, text=True).strip()
+        assert f"{path} ({blob[:12]})  {branch}" in result.stdout
+
+
+def test_new_claim_under_an_unchanged_directory_link(history):
+    link(history, "questions", "docs")
+    commit(history, history / "docs/GQ-0001.yaml", "Existing question")
+    for branch in ("one", "two"):
+        git(history, "checkout", "-qb", branch, "main")
+        commit(history, history / "docs/GQ-0001.yaml", branch)
+        commit(history, history / "docs/GQ-0002.yaml", branch)
+        commit(history, history / "docs/GQ-0003.yaml/nested.yaml", branch)
+    result = check(history, "one", "two")
+    assert result.returncode == 0, result.stderr
+    assert "GQ-0002" in result.stdout and "GQ-0001" not in result.stdout
+    assert "GQ-0003" not in result.stdout
+
+
+@pytest.mark.parametrize("target", ["../missing", "ADR-0002.yaml", "../../outside", "../decisions"])
+def test_unresolved_record_link_stops_comparison(history, target):
+    git(history, "checkout", "-qb", "proposal")
+    path = "decisions/ADR-0002.yaml"
+    link(history, path, target)
+    git(history, "commit", "-qm", "Add an indirect record")
+    result = check(history, "proposal")
+    assert result.returncode == 2 and not result.stdout
+    assert path in result.stderr and "Traceback" not in result.stderr
+
+
+def test_linked_base_compares_contents_with_a_regular_proposal(history):
+    path = "questions/GQ-0001.yaml"
+    git(history, "checkout", "-qb", "proposal")
+    commit(history, history / path, "First version")
+    git(history, "checkout", "-q", "main")
+    link(history, path, "../docs/GQ-0001.yaml")
+    target = history / "docs/GQ-0001.yaml"
+    commit(history, target, "First version")
+    same = check(history, "proposal")
+    assert same.returncode == 0 and "collisions: 0" in same.stdout
+    commit(history, target, "Changed after the fork")
+    changed = check(history, "proposal")
+    assert changed.returncode == 0 and "collisions: 1" in changed.stdout
+    assert "main" in changed.stdout and "proposal" in changed.stdout
+
+
+def test_missing_directory_link_is_incomplete(history):
+    git(history, "checkout", "-qb", "proposal")
+    link(history, "questions", "missing")
+    git(history, "commit", "-qm", "Add a broken directory link")
+    result = check(history, "proposal")
+    assert result.returncode == 2 and not result.stdout
+    assert "questions" in result.stderr and "Traceback" not in result.stderr

@@ -64,6 +64,18 @@ several branches count once. Even a formatting change creates a distinct
 version for reviewers to inspect. Use `tools/validate.py` to check the IDs
 inside the files.
 
+A symbolic link stores a path in Git. Two branches can store the same
+link at `questions/GQ-0001.yaml` and commit different questions at its
+destination. The checker asks Git to resolve the link inside each commit
+and compares the destination blobs. A linked directory gets the same
+treatment, including additions under an unchanged link. The report uses
+the record path and the destination blob ID.
+
+The checker does not follow links on disk. A link needed for comparison
+that leaves the commit, loops or has no usable target makes the scan
+incomplete. Use a Git version supporting `git cat-file --follow-symlinks -z`
+for linked records. The comparison covers committed content only.
+
 The report is advisory. A completed scan exits 0 even when it flags a
 collision. An unavailable ref or incomplete comparison exits 2. Only the
 refs you supply are checked, so include any relevant proposal branches
