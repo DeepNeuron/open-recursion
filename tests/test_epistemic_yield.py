@@ -190,6 +190,49 @@ def test_disagreement_same_scalar_different_evidence_dimensions():
     assert result.decision_status == "measured"
 
 
+@pytest.mark.parametrize("baseline", [False, True])
+@pytest.mark.parametrize("gap", ["omitted", "incomplete"])
+def test_shared_item_disagreement_survives_a_gap_elsewhere(baseline, gap):
+    first = arm("first", 4, 1)
+    second = arm("second", 4, 1)
+    rated = replace(first, evidence=first.evidence + second.evidence)
+    one = annotation(rated, "one", 5)
+    two = annotation(rated, "two", 5)
+    # The second occurrence is disputed. The first is absent or incomplete.
+    dispute = replace(two.evidence[1], correctness=y.Finding.NO)
+    items = (dispute,)
+    if gap == "incomplete":
+        items += (replace(two.evidence[0], contribution=None),)
+    base, aug = (rated, BASE) if baseline else (BASE, rated)
+    result = y.audit(y.Experiment(base, (aug,), ("one", "two"),
+                                  (one, replace(two, evidence=items))))
+    if baseline:
+        assert result.baseline_evidence_disagreement
+        assert result.baseline_retrieval_status == "indeterminate"
+        rows = result.baseline_retrieval
+    else:
+        comparison = result.comparisons[0]
+        assert comparison.evidence_disagreement
+        assert comparison.retrieval_status == "indeterminate"
+        rows = comparison.measurements
+    assert rows[0].retrieval.value == 2
+    assert rows[1].retrieval.numerator is rows[1].retrieval.value is None
+    assert rows[1].retrieval.reasons == ("missing-human-annotation",)
+
+
+def test_disagreement_is_specific_to_the_evidence_occurrence():
+    first = arm("first", 4, 1)
+    pin1 = first.evidence[0].artifact
+    repeated = replace(first.evidence[0], artifact=replace(pin1, identifier="repeat"))
+    rated = replace(first, evidence=first.evidence + (repeated,))
+    one = annotation(rated, "one", 5)
+    two = annotation(rated, "two", 5, correctness=y.Finding.NO)
+    reviews = (replace(one, evidence=one.evidence[:1]), replace(two, evidence=two.evidence[1:]))
+    result = y.audit(y.Experiment(BASE, (rated,), ("one", "two"), reviews))
+    assert not result.comparisons[0].evidence_disagreement
+    assert result.comparisons[0].retrieval_status == "indeterminate"
+
+
 def test_i_pareto_frontier_tradeoff_and_equal_point():
     cheap = arm("cheap", 1, F(1, 2))
     expensive = arm("expensive", 4, 1)

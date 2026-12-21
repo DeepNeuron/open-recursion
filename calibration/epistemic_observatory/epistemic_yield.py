@@ -304,17 +304,29 @@ def _quality(annotation):
 def _evidence_values(arm, annotation):
     if annotation is None:
         return None
-    by_pin = {a.evidence: a for a in annotation.evidence}
-    if any(e.artifact not in by_pin or not by_pin[e.artifact].complete for e in arm.evidence):
-        return None
-    return tuple((by_pin[e.artifact].relevance, by_pin[e.artifact].contribution,
-                  by_pin[e.artifact].dimensions) for e in arm.evidence)
+    if not arm.evidence:
+        return ()  # A reviewed empty retrieval has a known zero numerator.
+    return tuple(item for item in annotation.evidence if item.complete)
 
 
 def _retrieval_ratio(arm, values):
-    numerator = None if values is None else sum(
-        (w * v for w, v, _ in values), Fraction(0))
-    return _ratio(numerator, arm.cost.retrieval, missing_annotation=values is None)
+    # Experiment has checked that each pin belongs to this arm and occurs
+    # at most once in the review. Only full coverage supports a ratio.
+    missing = values is None or len(values) != len(arm.evidence)
+    numerator = None if missing else sum(
+        (item.relevance * item.contribution for item in values), Fraction(0))
+    return _ratio(numerator, arm.cost.retrieval, missing_annotation=missing)
+
+
+def _evidence_disagreement(reviews):
+    # Compare only complete judgments of the same pinned occurrence.
+    first = {}
+    for items in reviews:
+        for item in items or ():
+            judgment = (item.relevance, item.contribution, item.dimensions)
+            if first.setdefault(item.evidence, judgment) != judgment:
+                return True
+    return False
 
 
 def _disagreement(values):
@@ -394,7 +406,7 @@ def audit(experiment):
             dey = _ratio(delta_q, delta_cost, comparability,
                          missing_annotation=missing_quality, marginal=True)
             comparisons_reviewer.append(ReviewerMeasurement(reviewer, rey, dey))
-        evidence_disagreement = _disagreement(evidence_values)
+        evidence_disagreement = _evidence_disagreement(evidence_values)
         quality_disagreement = _disagreement(baseline_scores) or _disagreement(augmented_scores)
         measurements = tuple(comparisons_reviewer)
         comparisons.append(Comparison(
@@ -407,7 +419,7 @@ def audit(experiment):
                             for reviewer in experiment.reviewers)
     baseline_measurements = tuple(RetrievalMeasurement(reviewer, _retrieval_ratio(base, values))
                                   for reviewer, values in zip(experiment.reviewers, baseline_values))
-    baseline_disagreement = _disagreement(baseline_values)
+    baseline_disagreement = _evidence_disagreement(baseline_values)
     return Audit(VERSION, experiment, baseline_measurements,
                  _status((m.retrieval for m in baseline_measurements), baseline_disagreement),
                  baseline_disagreement, tuple(comparisons),
