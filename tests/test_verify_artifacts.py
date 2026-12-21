@@ -65,6 +65,19 @@ def test_stays_inside_bundle_and_refuses_special_files(repo):
     assert all(r["status"] == "unreadable" and "actual" not in r for r in rows)
 
 
+@pytest.mark.parametrize("suffix", ["/", "/."])
+def test_result_directory_suffix_cannot_produce_a_match(repo, suffix):
+    (repo / "bundle").mkdir()
+    (repo / "bundle/x").write_bytes(DATA)
+    run(repo, [("x", SHA)], 0)
+    result = subprocess.run(
+        [sys.executable, str(REPO / "tools/verify_artifacts.py"), RESULT + suffix,
+         "--artifact-root", "bundle/"], cwd=repo, capture_output=True, text=True, timeout=10,
+    )
+    assert result.returncode == 2 and not result.stdout
+    assert "result" in result.stderr and "Traceback" not in result.stderr
+
+
 def test_empty_manifest_supplies_no_evidence(repo):
     (repo / "bundle").mkdir()
     assert run(repo, []) == []
