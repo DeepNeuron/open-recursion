@@ -91,6 +91,15 @@ Exit 0 can still mean zero shared reports. The table measures coverage.
 It cannot establish eligibility, agreement, correctness or why a run
 failed. Keep failure causes separate from the counts of planned IDs.
 
+## Saving the roster commitment with a report
+
+Two roster files can contain the same IDs but have different digests.
+Even a final newline changes the bytes. To keep the verified commitment
+with a saved report, add `--include-roster-sha256` to either command above.
+The report includes one top-level `roster_sha256` for the shared roster,
+including on exit 1 for coverage gaps. Without the flag the field is absent.
+The checker always requires and verifies `--roster-sha256`.
+
 ## Checking the exact outcome files
 
 Suppose the incumbent reports both `a` and `b`, and the candidate reports
@@ -110,7 +119,7 @@ with `--compare-with`. Use lowercase hexadecimal SHA-256 digests
 of the exact file bytes, including any final newline. A mismatch or
 conflicting values for the same option give exit 2 and no report.
 
-A checked ledger's audit includes `ledger_sha256`, even on exit 1 for
-coverage gaps. In a comparison, look under `first` and `second`. Without
-the new options the output is unchanged. Matching bytes cannot establish
-when the file was locked or whether its recorded outcomes are true.
+Each audit includes `ledger_sha256` only if you supplied a digest for that
+ledger, even on exit 1 for coverage gaps. In a comparison, look under
+`first` and `second`. Matching bytes cannot establish when the file was
+locked or whether its recorded outcomes are true.
