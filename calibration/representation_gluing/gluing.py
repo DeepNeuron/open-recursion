@@ -59,19 +59,19 @@ def _simplex(simplex: tuple, size: int, names: set[str]) -> tuple[str, ...]:
 
 
 def _tree_path(start: str, end: str, parent: dict[str, Optional[str]]) -> tuple[str, ...]:
-    """Unique path in a rooted tree, from start to end (same component)."""
-    def ancestors(v):
-        path = [v]
-        while parent[v] is not None:
-            v = parent[v]
-            path.append(v)
-        return path
-
-    left = ancestors(start)
-    positions = {v: i for i, v in enumerate(left)}
-    right = ancestors(end)
-    i = next(i for i, v in enumerate(right) if v in positions)
-    return tuple(left[:positions[right[i]] + 1] + right[:i][::-1])
+    """Return the tree path between the endpoints of a non-tree edge."""
+    # In a breadth-first forest adjacent vertices differ in depth by at
+    # most one. Climb together until the paths meet or are one edge apart.
+    left, right = [], []
+    while start != end:
+        left.append(start)
+        right.append(end)
+        a, b = parent[start], parent[end]
+        if a == end or b == start:
+            return (*left, *reversed(right))
+        assert a is not None and b is not None
+        start, end = a, b
+    return (*left, start, *reversed(right))
 
 
 def analyze_gluing(
