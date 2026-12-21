@@ -57,7 +57,10 @@ A null state or snapshot remains unknown. Lag, motif identity and expectation
 choices are human-declared design parameters, not empirical findings.
 Counterfactual plan/snapshot semantics and all measurement definitions remain
 the responsibility of their existing instrument. The interpretation digest
-covers the entire ordered declaration, not just its bindings.
+covers the entire ordered declaration, not just its bindings. The writer
+checks nested instrument inputs for surrogate code points before exporting
+the interpretation, including states that never form an observed pair.
+The same [Unicode rule](README.md#encoding) applies to report strings.
 
 ## Limits
 

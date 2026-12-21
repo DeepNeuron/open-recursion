@@ -19,7 +19,9 @@ versions you intended to reproduce. The digest covers the parsed record
 except for its top-level status, so check the hypothesis status separately.
 The checklist describes the supplied snapshot. It cannot establish when the
 records were written or which versions the original experiment used.
-Keep the snapshot unchanged while the tool reads it.
+The checklist reuses the result, plan and hypothesis read by the evidence
+trail. This keeps each record’s digest and tasks together. Keep the snapshot
+unchanged during the scan because separate files are read at different times.
 
 ## Inputs and output
 

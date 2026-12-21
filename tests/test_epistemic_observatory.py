@@ -33,10 +33,10 @@ def graph():
     )
 
 
-def comparisons():
+def comparisons(first="x", second="y"):
     plan = cf.Plan((cf.Expectation("e", "a", "b", "label-only", "q", cf.Relation.INVARIANT),))
-    a = cf.Snapshot("a", (cf.Observation("1", "q", "s", "x"),
-                          cf.Observation("2", "q", "s", "y"),
+    a = cf.Snapshot("a", (cf.Observation("1", "q", "s", first),
+                          cf.Observation("2", "q", "s", second),
                           cf.Observation("3", "q", "s", None)))
     return cf.audit(plan, (a,))
 
@@ -122,6 +122,33 @@ def test_unknown_provenance_and_unicode_are_explicit():
     assert data["provenance"]["input_artifacts"] == []
     assert data["provenance"]["code_revision"] is None
     assert b"\\u0394" in encoded
+
+
+@pytest.mark.parametrize("bad", ["\ud800", "\udfff", "\ud83d\ude80"])
+def test_surrogate_code_points_in_provenance_are_rejected(bad):
+    with pytest.raises(ValueError, match="surrogate"):
+        InputArtifact(bad, None)
+    with pytest.raises(ValueError, match="surrogate"):
+        replace(PROVENANCE, author=bad)
+
+
+def test_distinct_observations_cannot_become_identical_in_json():
+    # These Python strings are distinct but have the same ASCII JSON escapes.
+    report = comparisons("\U0001f680", "\ud83d\ude80")
+    with pytest.raises(ValueError, match="surrogate"):
+        envelope(report, PROVENANCE)
+
+
+def test_supplementary_characters_and_distinct_spellings_round_trip():
+    rocket = json.loads(r'"\ud83d\ude80"')
+    artifacts = tuple(InputArtifact(name, None) for name in (rocket, "é", "e\u0301"))
+    provenance = replace(PROVENANCE, input_artifacts=artifacts)
+    report = comparisons(rocket, "e\u0301")
+    data = json.loads(canonical_bytes(report, provenance))
+    assert data == envelope(report, provenance)
+    assert {a["identifier"] for a in data["provenance"]["input_artifacts"]} == {
+        "\U0001f680", "é", "e\u0301",
+    }
 
 
 @pytest.mark.parametrize("bad", ["", "A" * 64, "a" * 63, "a" * 64 + "\n", 123])

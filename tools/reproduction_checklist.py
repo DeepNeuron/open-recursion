@@ -5,18 +5,17 @@ from pathlib import Path
 
 import yaml
 
-from validate import load_yaml
-from evidence_trail import trace
+from evidence_trail import trace_with_records
 from validate import record_digest
 
 
 def report(record_id, root):
-    trail = trace(root, record_id)
+    trail, linked = trace_with_records(root, record_id)
     if trail["gaps"]:
         raise ValueError("; ".join(trail["gaps"]))
-    result = load_yaml(root / trail["result"]["path"])
-    plan = load_yaml(root / trail["preregistration"]["path"])
-    hypothesis = load_yaml(root / trail["hypothesis"]["path"])
+    result = linked["result"]
+    plan = linked["prereg"]
+    hypothesis = linked["hypothesis"]
     reproduction = result["reproduction"]
     tasks = []
     holds = []

@@ -61,6 +61,25 @@ def test_all_four_envelopes_and_pins(spec, instrument):
     assert b.measure(ARCHIVE, plan, (review(plan),)) == result
 
 
+@pytest.mark.parametrize("spec", [
+    b.CircularityInput(circ.Graph((circ.Node("\ud800", circ.Kind.CLAIM),), ())),
+    b.RetentionInput(("\U0001f680", None, "\ud83d\ude80"), 1),
+    b.MotifInput((GRAPH,), ("\udfff",), 1),
+    b.CounterfactualInput(PLAN, (cf.Snapshot("base", (
+        cf.Observation("a", "q", "s", "\ud83d\ude80"),
+    )),)),
+])
+def test_interpretation_rejects_surrogates_in_nested_inputs(spec):
+    with pytest.raises(ValueError, match="surrogate"):
+        b.interpretation_bytes(make(spec))
+
+
+def test_interpretation_preserves_supplementary_characters():
+    states = ("\U0001f680", None, "\U0001f681")
+    plan = make(b.RetentionInput(states, 1))
+    assert json.loads(b.interpretation_bytes(plan))["spec"]["states"] == list(states)
+
+
 def test_missing_disputed_and_stale_review():
     plan = make(b.RetentionInput(("a", "b"), 1))
     assert b.measure(ARCHIVE, plan, ()).report_bytes is None

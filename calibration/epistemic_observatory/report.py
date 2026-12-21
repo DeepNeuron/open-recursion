@@ -51,9 +51,17 @@ _RECORD_TYPES = frozenset((
 _ENUM_TYPES = frozenset((circ.Relation, cf.Relation, cf.EndpointStatus, cf.Outcome, eyd.Finding))
 
 
+def _check_text(value):
+    # JSON readers can combine two surrogate code points into one character,
+    # making distinct Python identifiers or observation values look identical.
+    if re.search(r"[\ud800-\udfff]", value):
+        raise ValueError("report text cannot contain surrogate code points")
+
+
 def _label(value):
     if type(value) is not str or not value or value.strip() != value:
         raise ValueError("expected a nonempty trimmed string")
+    _check_text(value)
 
 
 def _optional_hex(value, length):
@@ -109,7 +117,10 @@ class Provenance:
 
 def _json_value(value):
     """Encode only explicitly supported report field types."""
-    if value is None or type(value) in (bool, int, str):
+    if type(value) is str:
+        _check_text(value)
+        return value
+    if value is None or type(value) in (bool, int):
         return value
     if type(value) is float:
         if not isfinite(value):

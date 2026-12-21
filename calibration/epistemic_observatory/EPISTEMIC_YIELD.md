@@ -63,9 +63,13 @@ not verified against a currency registry; no exchange-rate imputation.
    total. Preserve all attempts, including failed retrieval, in the cost
    ledger. Do not normalize away expensive or harmful arms. The response
    may be a frozen archive response via archived_response; keep the archive
-   reference in Experiment.provenance. Generic decision-response artifacts
-   also use the existing InputArtifact type, because the archive's six
-   published probe categories are not arbitrary decision tasks.
+   reference in `Experiment.provenance`. Use a distinct ID for each entry
+   in that tuple so it can be passed directly to the
+   [report envelope](README.md#common-report-envelope). List a shared
+   archive once. Give separate revisions distinct IDs before pinning them.
+   Distinct IDs may refer to identical bytes. Generic decision-response
+   artifacts also use the existing InputArtifact type, because the archive's
+   six published probe categories are not arbitrary decision tasks.
 3. Humans independently review the pinned arm (including conditions, cost,
    response and ordered evidence). Prefer blinding to prices and arm labels
    during assessment and avoid sharing other reviewers' judgments. The

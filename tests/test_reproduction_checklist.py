@@ -2,6 +2,7 @@ import pytest
 
 from test_validate import add_result, edit, prov, repo, verification, write
 from validate import load_yaml, record_digest
+import evidence_trail
 from reproduction_checklist import report
 
 
@@ -70,3 +71,27 @@ def test_checklist_identifies_the_linked_hypothesis_and_plan(repo):
     redirected = linked()
     assert redirected["hypothesis"]["id"] == "H-9012"
     assert redirected["preregistration"]["digest"] != initial["preregistration"]["digest"]
+
+
+def test_checklist_uses_the_records_read_for_the_trail(repo, monkeypatch):
+    add_result(repo)
+    result = repo / "results/RES-0001.yaml"
+    reported = result.read_bytes()
+    edit(repo, "results/RES-0001.yaml",
+         lambda r: r.update(status="retracted", retraction_reason="Wrong sample"))
+    held = report("RES-0001", repo)
+    assert held["holds"] and held["retraction_reason"] == "Wrong sample"
+
+    # Restore a different version after the trail reads the result.
+    read = evidence_trail.load_yaml
+
+    def restore_after_read(path):
+        data = read(path)
+        if path == result:
+            result.write_bytes(reported)
+        return data
+
+    monkeypatch.setattr(evidence_trail, "load_yaml", restore_after_read)
+    assert report("RES-0001", repo) == held
+    assert result.read_bytes() == reported
+    assert not report("RES-0001", repo)["holds"]
