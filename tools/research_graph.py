@@ -41,6 +41,8 @@ def report(record_id, root):
         try:
             paths = sorted((root / folder).iterdir())
         except FileNotFoundError:
+            if (root / folder).is_symlink():
+                raise
             continue
         for path in paths:
             if path.suffix not in (".yaml", ".yml"):
@@ -77,10 +79,16 @@ def report(record_id, root):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("record_id")
-    parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
+    parser.add_argument("--root", action="append")
     args = parser.parse_args()
+    roots = args.root or []
+    if any(not root for root in roots):
+        parser.error("expected a nonempty --root (use '.' for the current directory)")
+    if len(set(roots)) > 1:
+        parser.error("conflicting --root arguments")
+    root = Path(roots[0]) if roots else ROOT
     try:
-        output = report(args.record_id, args.root)
+        output = report(args.record_id, root)
         print(json.dumps(output, indent=2, sort_keys=True))
     except (ValueError, OSError, yaml.YAMLError) as exc:
         parser.exit(2, f"{exc}\n")

@@ -46,3 +46,24 @@ def test_verification_target_scope(repo, target, flag):
     row = verification("VER-0001", "reviewer", "human-affiliated", target=target)
     write(repo, "verifications/VER-0001.yaml", row)
     assert report("VER-0001", repo)["nodes"][target] == {flag: True}
+
+
+@pytest.mark.parametrize("args", [("--root",""), ("--root",".","--root","other")])
+def test_cli_rejects_ambiguous_paths(args):
+    import subprocess
+    import sys
+    from pathlib import Path
+
+    script = Path(__file__).resolve().parents[1] / "tools/research_graph.py"
+    proc = subprocess.run([sys.executable, str(script), "RES-0001", *args],
+                          capture_output=True, text=True)
+    assert proc.returncode == 2
+    assert not proc.stdout
+
+def test_dangling_record_directory_is_not_empty(repo):
+    add_result(repo)
+    directory = repo / "verifications"
+    directory.rename(repo / "retained-verifications")
+    directory.symlink_to(repo / "nonexistent", target_is_directory=True)
+    with pytest.raises(FileNotFoundError):
+        report("RES-0001", repo)
