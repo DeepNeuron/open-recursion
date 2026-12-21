@@ -6,6 +6,8 @@ from bisect import bisect_left
 from collections import defaultdict
 from dataclasses import dataclass
 from enum import Enum
+from itertools import combinations
+from operator import attrgetter
 
 
 class Kind(str, Enum):
@@ -154,6 +156,45 @@ def _internal_contradictions(pairs, members, member_set):
             i += 1
 
 
+def _shared_claim_ancestry(claims, ancestry):
+    """Compare distinct source sets once and emit pairs in claim ID order."""
+    claims_by_sources = defaultdict(list)
+    for claim in claims:
+        sources = ancestry[claim].declared_sources
+        if sources:
+            claims_by_sources[sources].append(claim)
+
+    groups = list(claims_by_sources.items())
+    groups_by_source = defaultdict(list)
+    rows = defaultdict(list)
+    for i, (sources, members) in enumerate(groups):
+        for left, right in combinations(members, 2):
+            rows[left].append(SharedAncestry(left, right, sources))
+
+        # Index only earlier groups. Disjoint groups never meet, and all
+        # claim pairs between two groups can share their immutable overlap.
+        common = defaultdict(list)
+        for source in sources:
+            for j in groups_by_source[source]:
+                common[j].append(source)
+            groups_by_source[source].append(i)
+        for j, overlap in common.items():
+            shared = tuple(overlap)
+            _, earlier = groups[j]
+            for a in earlier:
+                for b in members:
+                    if a < b:
+                        rows[a].append(SharedAncestry(a, b, shared))
+                    else:
+                        rows[b].append(SharedAncestry(b, a, shared))
+
+    # Claim IDs from different groups may interleave.
+    by_right = attrgetter("right")
+    for left in sorted(rows):
+        rows[left].sort(key=by_right)
+        yield from rows[left]
+
+
 def analyze(graph: Graph) -> Audit:
     """Audit declared dependencies only; a source path is not proof."""
     if type(graph) is not Graph:
@@ -223,25 +264,9 @@ def analyze(graph: Graph) -> Audit:
 
     ordered = sorted(ancestry)
     claims = [n for n in ordered if kinds[n] is Kind.CLAIM]
-    by_source = defaultdict(list)
-    for claim in claims:
-        for source in ancestry[claim].declared_sources:
-            by_source[source].append(claim)
-
-    shared = []
-    for left in claims:
-        # Each source occurs once in sorted order. Group only this claim's
-        # partners so a dense report needs no second table of all pairs.
-        common = defaultdict(list)
-        for source in ancestry[left].declared_sources:
-            for right in by_source[source]:
-                if left < right:
-                    common[right].append(source)
-        for right in sorted(common):
-            shared.append(SharedAncestry(left, right, tuple(common[right])))
-
     return Audit(
         tuple(sorted(cycles, key=lambda c: c.members)),
-        tuple(ancestry[n] for n in ordered), tuple(shared),
+        tuple(ancestry[n] for n in ordered),
+        tuple(_shared_claim_ancestry(claims, ancestry)),
         tuple(sorted(unresolved, key=_edge_key)), contradictions,
     )

@@ -1,6 +1,6 @@
 """Known-answer synthetic graphs, not an empirical model evaluation."""
 from dataclasses import FrozenInstanceError
-from itertools import product
+from itertools import combinations, product
 
 import pytest
 
@@ -156,6 +156,28 @@ def test_shared_sources_grouped_once_per_claim_pair():
                 SharedAncestry("b", "c", ("z",)))
     assert audit(nodes, edges).shared_claim_ancestry == expected
     assert audit(reversed(nodes), reversed(edges)).shared_claim_ancestry == expected
+
+
+def test_equal_source_sets_reuse_pair_evidence_in_claim_order():
+    # a, c and e reach the same sources via different paths. b and d
+    # overlap with that group, while f has no declared source.
+    nodes = [node(c) for c in "fedcba"] + [node("r", Kind.REPORT)]
+    nodes += [node(s, Kind.SOURCE) for s in "wxyz"]
+    edges = [dep("a", "r"), dep("c", "r"), dep("r", "x"), dep("r", "w"),
+             dep("r", "y"), dep("e", "w"), dep("e", "y"), dep("e", "x"),
+             dep("e", "?"), dep("f", "?")]
+    edges += [dep(c, s) for c in "bd" for s in "zyx"]
+    sources = {"a": "wxy", "c": "wxy", "e": "wxy", "b": "xyz", "d": "xyz"}
+    expected = tuple(
+        SharedAncestry(a, b, tuple(sorted(set(sources[a]) & set(sources[b]))))
+        for a, b in combinations("abcde", 2)
+    )
+    for result in (audit(nodes, edges), audit(reversed(nodes), reversed(edges))):
+        pairs = result.shared_claim_ancestry
+        assert pairs == expected
+        # Ten pairs need just three immutable tuples, even when the two
+        # groups interleave and the same intersection occurs in both orders.
+        assert len({id(pair.declared_sources) for pair in pairs}) == 3
 
 
 def test_disjoint_claims_bound_source_list_reads(monkeypatch):

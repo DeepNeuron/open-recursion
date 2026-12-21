@@ -74,11 +74,16 @@ binary search to find pairs starting with that member. It checks the second
 endpoint only for those pairs. Contradictions between different components
 stay in the global list and appear in neither cycle.
 
-The audit indexes claims by reachable source ID so it can skip
-pairs with no common source. The index holds one entry for each claim
-and source it reaches. A source shared by every claim still produces one
-row per pair of claims, so the report can be quadratic in the number of
-claims. This reference implementation is for modest offline graphs.
+For shared ancestry, the audit groups claims that reach the same nonempty
+set of source IDs. It indexes each group by its sources so it can skip
+groups with no overlap. If two groups share sources, the audit computes
+their intersection once and reuses that list for every pair between them.
+Claims within a group share the full list. Each claim keeps its own
+missing links and each pair appears in claim ID order.
+
+If all claims reach one source, the report still contains one row per
+pair of claims. Serializing it repeats the shared IDs in every row.
+This reference implementation is for modest offline graphs.
 
 No network, inference, training, autonomous changes, or actuation are
 included. B-0001 and OBJ-0001 are unchanged. Related reading:
