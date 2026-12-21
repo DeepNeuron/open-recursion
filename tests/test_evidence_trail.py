@@ -317,6 +317,60 @@ def check_unavailable_target(tmp_path, gap):
     assert f"**Target SHA-256** — ` {dispute['target_sha256']} `" in rendered.stdout
 
 
+def test_model_versions_stay_with_their_records_and_require_opt_in(tmp_path):
+    add_result(tmp_path)
+    write(tmp_path, "hypotheses/H-0001.yaml", {
+        "id": "H-0001", "class": "scientific-hypothesis", "status": "proposed",
+        "statement": "A synthetic claim", "falsification_criteria": [],
+        "provenance": {"author": "claude", "date": "2026-12-10", "limitation_origin": "unknown"},
+    })
+    for path, version in (("results/RES-0001.yaml", "result-model"),
+                          ("prereg/PRE-0001.yaml", "plan-model"),
+                          ("hypotheses/H-0001.yaml", "hypothesis-model")):
+        edit(tmp_path, path, lambda r: r["provenance"].update(model_version=version))
+
+    review = verification("VER-0001", "reviewer", "human-affiliated")
+    review["provenance"].update(author="other-model", model_version="draft `v2`\n## Gaps",
+                                notes="private-notes", session="private-session")
+    write(tmp_path, "verifications/VER-0001.yaml", review)
+    write(tmp_path, "verifications/VER-0002.yaml",
+          verification("VER-0002", "reviewer", "human-affiliated"))
+
+    normal = run(tmp_path, "--format", "json")
+    detailed = run(tmp_path, "--format", "json", "--include-model-versions")
+    assert detailed.returncode == 0, detailed.stderr
+    report = json.loads(detailed.stdout)
+    first, second = report["verifications"]
+    assert first["verifier"] == "reviewer" and first["record_author"] == "other-model"
+    assert "record_model_version" not in second
+    assert first.pop("record_model_version") == "draft `v2`\n## Gaps"
+    for key, version in (("result", "result-model"), ("preregistration", "plan-model"),
+                         ("hypothesis", "hypothesis-model")):
+        assert report[key].pop("record_model_version") == version
+    assert report == json.loads(normal.stdout)
+
+    rendered = run(tmp_path, "--include-model-versions")
+    assert rendered.returncode == 0, rendered.stderr
+    assert "private-" not in detailed.stdout + rendered.stdout
+    assert "**Result model version** — ` result-model `" in rendered.stdout
+    assert "**Preregistration model version** — ` plan-model `" in rendered.stdout
+    assert "**Hypothesis model version** — ` hypothesis-model `" in rendered.stdout
+    before, after = rendered.stdout.split("- [VER-0002]")
+    assert "**Record model version** — `` draft `v2` ## Gaps ``" in before
+    assert "model version" not in after
+    assert "model version" not in run(tmp_path).stdout
+
+
+def test_missing_result_keeps_a_blank_review_model_version_distinct_from_omission(tmp_path):
+    review = verification("VER-0001", "reviewer", "human-affiliated")
+    review["provenance"]["model_version"] = ""
+    write(tmp_path, "verifications/VER-0001.yaml", review)
+    output = run(tmp_path, "--include-model-versions")
+    assert output.returncode == 1
+    assert output.stdout.count("model version") == 1
+    assert "**Record model version** — _Blank entry_" in output.stdout
+
+
 def test_direct_verifications_keep_their_own_date_and_limitation_origin(tmp_path):
     from evidence_trail import markdown, trace
 

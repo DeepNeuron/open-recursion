@@ -55,6 +55,25 @@ the original text in `result.retraction_reason`. Other statuses omit this
 field from the report. A historical pin matches the content with that
 field removed. It gives no evidence for the explanation itself.
 
+## Which model versions do the records name?
+
+```sh
+python tools/evidence_trail.py RES-0001 --include-model-versions --format json
+```
+
+The option adds `record_model_version` to each result, preregistration,
+hypothesis or direct verification that supplies `provenance.model_version`.
+Markdown shows the version beside that record. A blank value appears as
+*Blank entry*. A missing field stays absent. JSON preserves the original
+string.
+
+A human verifier might ask a model to draft the verification record.
+The version belongs to the record’s provenance. It cannot establish which
+model ran the experiment, who checked it or whether a review was independent.
+Version strings are self-reported and may contain local identifiers. Check
+them before sharing. The default output omits them. Neither mode includes
+provenance notes or session links.
+
 ## What did each verifier check?
 
 A reviewer might confirm the reported mean while leaving the variance

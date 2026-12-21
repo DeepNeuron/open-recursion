@@ -47,8 +47,8 @@ def _verification_row(verification, state):
     }
 
 
-def trace(root, result_id):
-    return trace_with_records(root, result_id)[0]
+def trace(root, result_id, *, include_model_versions=False):
+    return _trace(root, result_id, {}, include_model_versions=include_model_versions)
 
 
 def trace_with_records(root, result_id):
@@ -58,7 +58,7 @@ def trace_with_records(root, result_id):
     return report, linked
 
 
-def _trace(root, result_id, linked):
+def _trace(root, result_id, linked, *, include_model_versions=False):
     schemas = load_schemas(ROOT)
     gaps = []
 
@@ -82,6 +82,10 @@ def _trace(root, result_id, linked):
             linked[kind] = data
         return data
 
+    def add_version(row, data):
+        if include_model_versions and data is not None and "model_version" in data["provenance"]:
+            row["record_model_version"] = data["provenance"]["model_version"]
+
     result = read("results", "result", result_id, r"RES-[0-9]{4}")
     report = {"notice": NOTICE, "result": reference("results", result_id, result),
               "preregistration": None, "hypothesis": None, "verifications": [],
@@ -92,15 +96,18 @@ def _trace(root, result_id, linked):
         pins = TargetPins("result", result, digest)
         report["result"].update(status=result["status"], outcome=result["outcome"], digest=digest)
         report["result"]["deviations_from_prereg"] = result["deviations_from_prereg"]
+        add_version(report["result"], result)
         if result["status"] == "retracted":
             report["result"]["retraction_reason"] = result["retraction_reason"]
         pre_id = result["prereg"]
         pre = read("prereg", "prereg", pre_id, r"PRE-[0-9]{4}")
         report["preregistration"] = reference("prereg", pre_id, pre)
     if pre is not None:
+        add_version(report["preregistration"], pre)
         hyp_id = pre["hypothesis"]
         hyp = read("hypotheses", "hypothesis", hyp_id, r"H-[0-9]{4}")
         report["hypothesis"] = reference("hypotheses", hyp_id, hyp)
+        add_version(report["hypothesis"], hyp)
 
     for path in sorted((root / "verifications").glob("*.yaml")):
         if not re.fullmatch(r"VER-[0-9]{4}", path.stem):
@@ -115,7 +122,9 @@ def _trace(root, result_id, linked):
             state = "unpinned" if pin is None else "target-unavailable"
         else:
             state = pins.status(pin)
-        report["verifications"].append(_verification_row(verification, state))
+        row = _verification_row(verification, state)
+        add_version(row, verification)
+        report["verifications"].append(row)
 
     outcomes = {row["outcome"] for row in report["verifications"]}
     report["mixed_recorded_outcomes"] = {"confirms", "disputes"} <= outcomes
@@ -149,12 +158,18 @@ def markdown(report, *, encoding=None):
         ticks = "`" * (1 + max(map(len, re.findall("`+", text)), default=0))
         return f"{prefix}{ticks} {text} {ticks}"
 
+    def model_version(row, label, indent=""):
+        if "record_model_version" in row:
+            text = declaration(row["record_model_version"])
+            lines.append(f"{indent}- **{label} model version** {dash} {text}")
+
     result = report["result"]
     lines = [f"# Evidence trail: {result['id']}", "", report["notice"], "",
              f"- Result: [{result['id']}]({result['path']})"]
     if result["available"]:
         lines[-1] += f" {dash} {result['status']}, {result['outcome']}"
         lines.append(f"- **Result SHA-256** {dash} {declaration(result['digest'])}")
+        model_version(result, "Result")
         if "retraction_reason" in result:
             lines.append(f"- **Retraction reason** {dash} {declaration(result['retraction_reason'])}")
     else:
@@ -170,6 +185,7 @@ def markdown(report, *, encoding=None):
                 else:
                     lines[-1] += f" {dash} status: {row['status']}"
                 lines.append(f"- **{label} SHA-256** {dash} {declaration(row['digest'])}")
+                model_version(row, label)
     if result["available"]:
         notes = result["deviations_from_prereg"]
         lines.extend(["", "## Declared deviations from the plan", ""])
@@ -187,6 +203,7 @@ def markdown(report, *, encoding=None):
                            ("record_date", "Record date"),
                            ("limitation_origin", "Limitation origin")):
             lines.append(f"  - **{label}** {dash} {declaration(row[key])}")
+        model_version(row, "Record", "  ")
         if "requested_by" in row:
             lines.append(f"  - **Requested by** {dash} {declaration(row['requested_by'])}")
         if "drafted_with" in row:
@@ -236,9 +253,11 @@ def main(argv=None):
     parser.add_argument("result_id")
     parser.add_argument("--root", type=Path, default=ROOT, help="record tree (default: this checkout)")
     parser.add_argument("--format", choices=("markdown", "json"), default="markdown")
+    parser.add_argument("--include-model-versions", action="store_true",
+                        help="include each record's self-reported provenance.model_version when present")
     args = parser.parse_args(argv)
     try:
-        report = trace(args.root, args.result_id)
+        report = trace(args.root, args.result_id, include_model_versions=args.include_model_versions)
     except (ValueError, OSError) as exc:
         parser.exit(2, f"evidence trail: {exc}\n")
     if args.format == "json":
