@@ -8,10 +8,10 @@ import pytest
 from test_validate import REPO, git
 
 
-def run_deletion_test(**env):
+def run_deletion_test(*options, **env):
     # Start a fresh session so the settings are present before fixture setup.
     proc = subprocess.run(
-        [sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider",
+        [sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", *options,
          "tests/test_validate.py::test_deleting_a_record_is_detected"],
         cwd=REPO, env={**os.environ, "PYTEST_ADDOPTS": "", **env},
         capture_output=True, text=True,
@@ -29,6 +29,27 @@ def test_git_fixture_leaves_callers_index_untouched(tmp_path):
     # A hook can point to an absolute index outside the test checkout.
     run_deletion_test(GIT_INDEX_FILE=str(index))
     assert index.read_bytes() == before
+
+
+def test_git_fixture_commits_use_the_test_identity(tmp_path):
+    # A pre-commit hook can inherit the pending commit's author and date.
+    work = tmp_path / "pytest"
+    run_deletion_test(
+        "--basetemp", str(work),
+        GIT_AUTHOR_NAME="Outer Author", GIT_AUTHOR_EMAIL="author@example.invalid",
+        GIT_COMMITTER_NAME="Outer Committer", GIT_COMMITTER_EMAIL="committer@example.invalid",
+        GIT_AUTHOR_DATE="@946782245 +0000", GIT_COMMITTER_DATE="@978334200 +0000",
+    )
+    # Pytest can also create a "current" link to the same test directory.
+    repo, = {path.parent.resolve() for path in work.glob("*/repo/.git")}
+    commits = subprocess.check_output(
+        ["git", "log", "--format=%an|%ae|%cn|%ce|%at|%ct"], cwd=repo, text=True,
+    ).splitlines()
+    assert commits
+    for commit in commits:
+        *identity, authored, committed = commit.split("|")
+        assert identity == ["t", "t@example.com", "t", "t@example.com"]
+        assert authored != "946782245" and committed != "978334200"
 
 
 def test_git_fixture_does_not_run_global_hooks(tmp_path):

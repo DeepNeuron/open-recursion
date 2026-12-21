@@ -38,5 +38,10 @@ def isolate_git(monkeypatch, git_local_variables, git_settings):
     # would then write to the caller. Tests can still set their own values.
     for name in git_local_variables:
         monkeypatch.delenv(name, raising=False)
+    # --local-env-vars omits commit metadata inherited by hooks. Git uses
+    # those names and emails even when the test helper sets its own with -c.
+    for role in ("AUTHOR", "COMMITTER"):
+        for field in ("NAME", "EMAIL", "DATE"):
+            monkeypatch.delenv(f"GIT_{role}_{field}", raising=False)
     for name, value in git_settings.items():
         monkeypatch.setenv(name, value)
