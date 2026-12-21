@@ -53,8 +53,11 @@ verification whose intended target cannot be determined. The report cannot
 detect unrecorded evidence or determine which claim is true.
 
 When reviewing a partial checkout, look for `Missing verifications/` under
-gaps. An empty directory produces no such gap. A broken directory link or
-failed listing exits 2 with an error on stderr and no report.
+gaps. A readable empty directory produces no such gap. If the directory
+disappears after the tool sees its name, the listing fails. A failed
+listing or broken directory link exits 2 with an error on stderr and no
+report. Keep the snapshot stable throughout the scan. The tool reads
+separate files at different times.
 
 The result, preregistration and hypothesis must have the exact filenames
 shown in the report. For example, `results/res-0001.yaml` leaves a

@@ -143,6 +143,30 @@ def test_missing_verification_directory_is_distinct_from_an_empty_one(tmp_path):
     assert json.loads(empty.stdout) == {**report, "gaps": []}
 
 
+def test_disappearing_verification_directory_stops_report(repo, monkeypatch, capsys):
+    from pathlib import Path
+
+    import evidence_trail
+    import pytest
+
+    add_result(repo)
+    review = verification("VER-0001", "reviewer", "human-affiliated")
+    write(repo, "verifications/VER-0001.yaml", dict(review, outcome="disputes"))
+    iterdir = Path.iterdir
+
+    def move_before_listing(path):
+        if path == repo / "verifications":
+            path.rename(repo / "moved")
+        return iterdir(path)
+
+    monkeypatch.setattr(Path, "iterdir", move_before_listing)
+    with pytest.raises(SystemExit) as stopped:
+        evidence_trail.main(["RES-0001", "--root", str(repo), "--format", "json"])
+    captured = capsys.readouterr()
+    assert stopped.value.code == 2 and not captured.out
+    assert "verifications" in captured.err
+
+
 def test_failed_verification_scan_does_not_emit_an_empty_report(tmp_path):
     add_result(tmp_path)
     (tmp_path / "verifications").write_text("not a directory", encoding="utf-8")
