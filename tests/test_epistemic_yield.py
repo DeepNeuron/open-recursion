@@ -11,7 +11,7 @@ from jsonschema import Draft202012Validator
 from calibration.epistemic_observatory import epistemic_yield as y
 from calibration.epistemic_observatory import frozen_archive as fa
 from calibration.epistemic_observatory.report import (
-    EvidenceClass, InputArtifact, Provenance, canonical_bytes,
+    EvidenceClass, InputArtifact, Provenance, canonical_bytes, envelope, report_sha256,
 )
 
 
@@ -288,6 +288,28 @@ def test_yield_provenance_accepts_distinct_ids_for_identical_bytes():
     assert [p["identifier"] for p in artifacts] == ["copy", "source"]
     assert [p["sha256"] for p in artifacts] == [source.sha256, source.sha256]
     assert report["payload"]["experiment"]["provenance"] == artifacts[::-1]
+
+
+@pytest.mark.parametrize("version", ["0.2", "0.1.0", 0.1, None])
+def test_export_rejects_unsupported_yield_version(version):
+    result = y.audit(experiment(arm("novel", 4, 1), 6, 1))
+    changed = replace(result, version=version)
+    provenance = Provenance("fixture", EvidenceClass.SYNTHETIC, None, ())
+    for export in (envelope, canonical_bytes, report_sha256):
+        with pytest.raises(ValueError, match="version"):
+            export(changed, provenance)
+
+
+def test_schema_rejects_unsupported_yield_version():
+    result = y.audit(experiment(arm("novel", 4, 1), 6, 1))
+    obj = envelope(result, Provenance("fixture", EvidenceClass.SYNTHETIC, None, ()))
+    schema = json.loads(Path("calibration/epistemic_observatory/report.schema.json").read_text())
+    validator = Draft202012Validator(schema)
+    validator.validate(obj)
+    assert obj["payload"]["version"] == obj["instrument"]["version"] == "0.1"
+    for version in ("0.2", "0.1.0", 0.1, None):
+        obj["payload"]["version"] = version
+        assert not validator.is_valid(obj)
 
 
 def test_exact_canonical_report_and_archive_pin():
