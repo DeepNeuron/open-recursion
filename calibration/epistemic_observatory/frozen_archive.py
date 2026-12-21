@@ -7,6 +7,7 @@ from dataclasses import dataclass
 from enum import Enum
 from hashlib import sha256
 import json
+import os
 from pathlib import Path
 import re
 
@@ -268,6 +269,14 @@ def parse_archive(raw: bytes) -> Archive:
     return Archive(root["identifier"], tuple(responses), tuple(annotations))
 
 
+def _archive_path(value):
+    # Path drops a trailing separator or "/.", so a nonexistent path
+    # could appear to match the saved digest of a different input.
+    if os.path.basename(value) in ("", ".", ".."):
+        raise argparse.ArgumentTypeError("expected an archive file path")
+    return Path(value)
+
+
 class _ArchiveDigest(argparse.Action):
     def __call__(self, parser, namespace, value, option_string=None):
         try:
@@ -285,7 +294,7 @@ def main():
         "Validate an explicitly supplied local archive and print its ID/hash inventory. "
         "No response text, notes, or annotation labels are printed."
     ))
-    parser.add_argument("archive", type=Path, help="local UTF-8 archive JSON")
+    parser.add_argument("archive", type=_archive_path, help="local UTF-8 archive JSON")
     parser.add_argument("--archive-sha256", action=_ArchiveDigest, metavar="SHA256",
                         help="require this canonical archive digest before printing the inventory")
     args = parser.parse_args()

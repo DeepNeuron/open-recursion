@@ -105,6 +105,9 @@ Removing an annotation can leave every response pin intact. The archive
 digest covers the annotations too. Reformatting JSON or reordering records
 preserves this digest. A checksum of the raw file can differ.
 
+Supply the file name without a directory suffix. With or without the
+digest option, `copy.json/` and `copy.json/.` exit 2 without an inventory.
+
 A match prints the usual inventory. Repeated values must agree.
 The command rejects empty, malformed or conflicting digest arguments
 before reading the archive. A mismatch message means the supplied digest
@@ -113,7 +116,7 @@ After validating the records and annotation links, the command checks the
 archive digest before building the inventory. It skips the per-entry
 inventory work on a mismatch. Invalid arguments, unreadable archives and
 mismatches exit 2 with a diagnostic on stderr and no inventory.
-Omitting the option leaves the usual inventory command unchanged.
+Omitting the option prints the usual inventory for a valid archive.
 
 Python callers with a saved archive reference can use
 `manifest(archive, expected=reference)`. This checks both the archive ID

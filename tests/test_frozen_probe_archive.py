@@ -2,6 +2,7 @@
 from dataclasses import FrozenInstanceError, replace
 from hashlib import sha256
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -174,6 +175,19 @@ def test_cli_matches_canonical_archive_after_reordering(tmp_path):
     for pins in ([digest], [digest, digest]):
         args = [arg for pin in pins for arg in ("--archive-sha256", pin)]
         assert subprocess.check_output(cmd + [str(copy), *args], cwd=ROOT) == original
+
+
+@pytest.mark.parametrize("with_digest", [False, True])
+def test_cli_rejects_directory_suffix_on_archive(tmp_path, with_digest):
+    path = tmp_path / "private-archive.json"
+    path.write_bytes(FIXTURE.read_bytes())
+    digest = archive_reference(parse_archive(path.read_bytes())).sha256
+    args = ["--archive-sha256", digest] if with_digest else []
+    cmd = [sys.executable, "-m", "calibration.epistemic_observatory.frozen_archive"]
+    for suffix in (os.sep, os.sep + "."):
+        failed = subprocess.run([*cmd, str(path) + suffix, *args], cwd=ROOT, capture_output=True)
+        assert failed.returncode == 2 and not failed.stdout
+        assert failed.stderr and b"private-archive" not in failed.stderr
 
 
 def test_cli_rejects_changed_annotations_before_printing_inventory(tmp_path):
