@@ -225,6 +225,47 @@ def unique_merge_base(left, right, *, root=None):
     return ancestor
 
 
+def resolve_link(commit, path, kind, *, root=None):
+    """Resolve against Git's tree only. Never open the working tree or an external path."""
+    query = f"{commit}:{path}\0".encode(errors="surrogateescape")
+    answer = git_output("cat-file", "--batch-check", "--follow-symlinks", "-z", stdin=query, root=root)
+    fields = answer.split()
+    # Git can exit successfully and describe a dangling, external or
+    # cyclic link in place of the requested object.
+    if len(fields) != 3 or fields[1] != kind or len(fields[0]) != len(commit):
+        raise ValueError(f"cannot resolve {commit[:12]}:{str(path)!r} to a committed {kind}")
+    return fields[0]
+
+
+def tree_entries(tree):
+    # Git uses slash-separated names on every platform.
+    from pathlib import PurePosixPath
+
+    for entry in tree.split("\0"):
+        if entry:
+            metadata, name = entry.split("\t", 1)
+            mode, _, oid = metadata.split()
+            yield PurePosixPath(name), mode, oid
+
+
+def missing_linked_records(ancestor, tip, removed_dirs, *, root):
+    """Git diffs see the directory link itself, but not records under it."""
+    def names(tree):
+        listing = git_output("ls-tree", "--full-tree", "-z", tree, root=root)
+        return {name for name, mode, _ in tree_entries(listing)
+                if mode != "040000" and name.suffix == ".yaml"}
+
+    listing = git_output("ls-tree", "--full-tree", "-z", ancestor, "--", *APPEND_ONLY, root=root)
+    for path, mode, _ in tree_entries(listing):
+        if mode != "120000" or str(path) in removed_dirs:
+            continue
+        before = resolve_link(ancestor, path, "tree", root=root)
+        after = resolve_link(tip, path, "tree", root=root)
+        if before != after:
+            for name in sorted(names(before) - names(after)):
+                yield str(path / name)
+
+
 def front_matter(path: Path):
     text = path.read_text(encoding="utf-8")
     if not text.startswith("---\n"):
@@ -594,13 +635,13 @@ def validate(root, base: str | None = None) -> list[Finding]:
             ancestor = unique_merge_base(target, tip, root=root)
             changes = git_output("diff", "--name-status", "-z", "--find-renames", "--diff-filter=DR",
                                  ancestor, tip, "--", *APPEND_ONLY, root=root)
-        except (OSError, ValueError) as exc:
-            add("APPEND", "(git)", f"could not compare against {base!r}: {exc}")
-        else:
+            removed_dirs = set()
             # With -z, only NUL separates fields, regardless of core.quotePath.
             fields = iter(changes.split("\0"))
             while status := next(fields):
                 path = next(fields)
+                if path in APPEND_ONLY:
+                    removed_dirs.add(path)
                 if status.startswith("R"):
                     destination = display_git_path(next(fields))
                     message = f"append-only record was renamed to {destination}"
@@ -608,6 +649,10 @@ def validate(root, base: str | None = None) -> list[Finding]:
                     message = "append-only record was deleted"
                 if not path.endswith("README.md"):
                     add("APPEND", display_git_path(path), message)
+            for path in missing_linked_records(ancestor, tip, removed_dirs, root=root):
+                add("APPEND", display_git_path(path), "append-only record was deleted or renamed")
+        except (OSError, ValueError) as exc:
+            add("APPEND", "(git)", f"could not compare against {base!r}: {exc}")
 
     return out
 

@@ -3,7 +3,7 @@ import argparse
 from collections import defaultdict
 from pathlib import PurePosixPath
 
-from validate import RECORD_DIRS, git_output, resolve_commit, unique_merge_base
+from validate import RECORD_DIRS, git_output, resolve_commit, resolve_link, tree_entries, unique_merge_base
 
 
 def is_record(path):
@@ -22,35 +22,15 @@ def linked_roots(commits):
     return {rev for (rev, _), kind in zip(requests, kinds) if kind == "blob"}
 
 
-def resolve_link(commit, path, kind):
-    """Resolve against Git's tree only. Never open the working tree or an external path."""
-    query = f"{commit}:{path}\0".encode(errors="surrogateescape")
-    answer = git_output("cat-file", "--batch-check", "--follow-symlinks", "-z", stdin=query)
-    fields = answer.split()
-    # Git can exit successfully and describe a dangling, external or
-    # cyclic link in place of the requested object.
-    if len(fields) != 3 or fields[1] != kind or len(fields[0]) != len(commit):
-        raise ValueError(f"cannot resolve {commit[:12]}:{str(path)!r} to a committed {kind}")
-    return fields[0]
-
-
-def entries(tree):
-    for entry in tree.split("\0"):
-        if entry:
-            metadata, name = entry.split("\t", 1)
-            mode, _, oid = metadata.split()
-            yield PurePosixPath(name), mode, oid
-
-
 def records(commit):
     """Map governed filenames to Git modes and objects without checking out a proposal."""
     tree = git_output("ls-tree", "--full-tree", "-r", "-z", commit, "--", *RECORD_DIRS)
     files = {}
-    for path, mode, oid in entries(tree):
+    for path, mode, oid in tree_entries(tree):
         if mode == "120000" and str(path) in RECORD_DIRS:
             directory = resolve_link(commit, path, "tree")
             children = git_output("ls-tree", "--full-tree", "-z", directory)
-            for child, child_mode, blob in entries(children):
+            for child, child_mode, blob in tree_entries(children):
                 if child_mode != "040000" and is_record(path / child):
                     files[path / child] = (child_mode, blob)
         elif is_record(path):

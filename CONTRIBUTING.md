@@ -54,6 +54,13 @@ object store and shallow history. It ignores inherited `GIT_DIR`,
 exists only in the caller's object store, fetch it into the checkout first.
 Alternates configured in the checkout itself still work.
 
+If an append-only directory is a symbolic link at the merge base, the
+validator also compares the record filenames under that link in both
+commits. Removing a question from the destination or pointing the link
+at a directory without it reports the missing `questions/` path. This
+history check needs Git support for `cat-file --follow-symlinks -z`.
+An unresolved directory link makes the comparison incomplete.
+
 For an extracted archive, omit `--base` to check the records alone. An
 enclosing repository cannot establish the archive's history.
 

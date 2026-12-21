@@ -903,6 +903,48 @@ def git(root, *args):
                     "-c", "commit.gpgsign=false", *args], check=True, capture_output=True)
 
 
+@pytest.mark.parametrize("change", ["remove", "redirect", "edit", "missing", "unlink"])
+def test_append_compares_records_under_directory_links(repo, change):
+    # Stage the link directly. The ordinary questions/ checkout stays in
+    # place so a comparison that consults local files misses the deletion.
+    def point_to(target):
+        blob = subprocess.check_output(["git", "hash-object", "-w", "--stdin"],
+                                       cwd=repo, input=target, text=True).strip()
+        git(repo, "update-index", "--add", "--cacheinfo", f"120000,{blob},questions")
+
+    git(repo, "init", "-q", "-b", "main")
+    shutil.copytree(repo / "questions", repo / "stored")
+    git(repo, "add", "stored")
+    point_to("stored")
+    git(repo, "commit", "-qm", "Linked questions")
+    git(repo, "checkout", "-qb", "proposal")
+    if change == "redirect":
+        shutil.copytree(repo / "stored", repo / "other", ignore=shutil.ignore_patterns("GQ-0001.yaml"))
+        git(repo, "add", "other")
+        point_to("other")
+    elif change == "unlink":
+        git(repo, "update-index", "--force-remove", "questions")
+    elif change == "missing":
+        point_to("absent")
+    elif change == "edit":
+        edit(repo, "stored/GQ-0001.yaml", lambda d: d.update(title="Edited"))
+        git(repo, "add", "stored")
+    else:
+        git(repo, "rm", "stored/GQ-0001.yaml")
+    git(repo, "commit", "-qm", change)
+
+    findings = validate(repo, "main")
+    if change == "edit":
+        assert findings == []
+    elif change == "unlink":
+        assert [(f.code, f.path) for f in findings] == [("APPEND", "questions")]
+    elif change == "missing":
+        assert [(f.code, f.path) for f in findings] == [("APPEND", "(git)")]
+        assert "questions" in findings[0].message
+    else:
+        assert [(f.code, f.path) for f in findings] == [("APPEND", "questions/GQ-0001.yaml")]
+
+
 def test_append_uses_history_from_the_validated_checkout(repo, tmp_path, monkeypatch):
     # The calling repository also has a main branch, but no deletions.
     git(tmp_path, "init", "-q", "-b", "main")
