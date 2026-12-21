@@ -17,6 +17,10 @@ The validator lists the checkout root and reports a `SCHEMA` finding for
 case variants of record directory names. It reads only the expected spelling.
 A partial checkout can omit a record directory entirely.
 
+Keep records directly in their designated directory. The optional
+`README.md` must be a regular file or a link to one. If it is a directory,
+the validator reports that path and skips its contents.
+
 The validator also checks the spelling of `governance/authority.yaml` and
 the required documents `AGENTS.md`, `CONSTITUTION.md`, `GOVERNANCE.md` and
 `GOVERNANCE_LIMITATIONS.md`. It needs permission to list `governance/` to

@@ -238,6 +238,7 @@ def validate(root, base: str | None = None) -> list[Finding]:
         for path in paths:
             rel = f"{directory}/{path.name}"
             if path.name == "README.md":
+                check_regular_file("SCHEMA", rel, "expected a regular file")
                 continue
             if path.suffix != ".yaml":
                 add("SCHEMA", rel, "only .yaml records and README.md are allowed here")

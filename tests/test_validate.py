@@ -242,6 +242,19 @@ def test_record_directory_may_be_absent_but_not_invalid(repo, tmp_path, kind):
     assert "cannot list" in finding.message
 
 
+def test_readme_directory_cannot_hide_records(repo, tmp_path):
+    root = tmp_path / "snapshot"
+    shutil.copytree(repo, root, ignore=shutil.ignore_patterns("README.md"))
+    assert validate(root) == []  # The documentation is optional.
+    write(root, "verifications/README.md/VER-0001.yaml", {})
+    edit(root, "questions/GQ-0001.yaml", lambda d: d.update(raised_by="absent-user"))
+
+    assert [(f.code, f.path) for f in validate(root)] == [
+        ("SCHEMA", "verifications/README.md"),
+        ("REF", "questions/GQ-0001.yaml"),
+    ]
+
+
 def test_wrong_case_directory_cannot_supply_confirmation(repo, monkeypatch):
     add_cast(repo)
     add_result(repo, status="independently-confirmed")
