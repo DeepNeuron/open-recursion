@@ -7,7 +7,7 @@ from unittest.mock import patch
 
 import pytest
 
-from test_validate import add_result, repo  # noqa: F401
+from test_validate import add_result, repo, write  # noqa: F401
 from validate import SchemaInputError, load_schemas, load_yaml
 
 
@@ -166,6 +166,40 @@ def test_unusable_result_schema_never_produces_a_report(repo, tool, args, conten
     assert proc.stdout == "" and "Traceback" not in proc.stderr
     assert path.name in proc.stderr and detail in proc.stderr
     assert "While checking instance" not in proc.stderr
+
+
+@pytest.mark.parametrize("tool,args", [
+    ("validate.py", []),
+    pytest.param("verify_artifacts.py", ["results/RES-0001.yaml", "--artifact-root", "."],
+                 marks=pytest.mark.skipif(os.name != "posix", reason="POSIX file descriptors")),
+])
+@pytest.mark.parametrize("reproduction,field", [
+    (None, "reproduction.artifacts"),
+    ({"artifacts": {}}, "reproduction.artifacts"),
+    ({"artifacts": ""}, "reproduction.artifacts"),
+    ({"artifacts": [{"path": "a", "sha256": "b"}, {"path": []}]}, "reproduction.artifacts[1]"),
+    ({"artifacts": [{"path": "a", "sha256": None}]}, "reproduction.artifacts[0]"),
+])
+def test_incompatible_manifest_is_an_input_error(repo, tool, args, reproduction, field):
+    add_result(repo)
+    write(repo, "schemas/result.schema.yaml", {"type": "object"})
+    record = load_yaml(repo / "results/RES-0001.yaml")
+    record["reproduction"] = reproduction
+    write(repo, "results/RES-0001.yaml", record)
+    proc = run(repo, tool, *args)
+    assert proc.returncode == (1 if tool == "validate.py" else 2)
+    assert not proc.stdout and "Traceback" not in proc.stderr
+    assert "RES-0001.yaml" in proc.stderr and field in proc.stderr
+
+
+@pytest.mark.skipif(os.name != "posix", reason="POSIX file descriptors")
+def test_verifier_needs_a_string_result_id_even_if_schema_does_not(repo):
+    write(repo, "schemas/result.schema.yaml", {"type": "object"})
+    write(repo, "results/RES-0001.yaml", {"id": 1, "reproduction": {"artifacts": []}})
+    proc = run(repo, "verify_artifacts.py", "results/RES-0001.yaml", "--artifact-root", ".")
+    assert proc.returncode == 2 and not proc.stdout
+    assert "RES-0001.yaml" in proc.stderr and "string result id" in proc.stderr
+    assert "Traceback" not in proc.stderr
 
 
 def test_wrong_record_id_does_not_mask_a_broken_schema_in_the_trail(repo):

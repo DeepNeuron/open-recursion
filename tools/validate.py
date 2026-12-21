@@ -182,6 +182,24 @@ class SchemaInputError(ValueError):
     """A schema could not be used to check records."""
 
 
+def check_result_id(result, path):
+    if not isinstance(result, dict) or not isinstance(result.get("id"), str):
+        raise SchemaInputError(f"{path}: expected a string result id")
+
+
+def check_artifact_manifest(result, path):
+    """A snapshot schema may accept a manifest these tools cannot interpret."""
+    reproduction = result.get("reproduction")
+    artifacts = reproduction.get("artifacts") if isinstance(reproduction, dict) else None
+    if not isinstance(artifacts, list):
+        raise SchemaInputError(f"{path}: expected a list at reproduction.artifacts")
+    for index, item in enumerate(artifacts):
+        if (not isinstance(item, dict) or not isinstance(item.get("path"), str)
+                or not isinstance(item.get("sha256"), str)):
+            raise SchemaInputError(f"{path}: expected string path and sha256 fields "
+                                   f"at reproduction.artifacts[{index}]")
+
+
 def _structure_error(document) -> ValidationError | None:
     """Check for cyclic YAML aliases and non-string keys before JSON Schema runs."""
     pending = [(document, ())]
@@ -424,6 +442,8 @@ def validate(root, base: str | None = None) -> list[Finding]:
                 add("SCHEMA", rel, f"id {rid!r} does not match file name {path.stem!r}")
                 continue  # A misnamed file cannot supply or replace a reference target.
             if isinstance(rid, str) and not errors:
+                if kind == "result":
+                    check_artifact_manifest(data, rel)
                 records[rid] = (kind, data, rel)
 
     authority = {"grants": []}

@@ -6,7 +6,7 @@ from pathlib import Path
 
 import yaml
 
-from validate import load_schemas, load_yaml
+from validate import check_artifact_manifest, check_result_id, load_schemas, load_yaml
 
 
 def artifact_exposure(root):
@@ -43,24 +43,13 @@ def artifact_exposure(root):
         if schemas.first_error("result", result) is not None:
             excluded[path.name] = "fails result schema"
             continue
-        # A snapshot's schema can accept records that this inventory
-        # cannot interpret. Check the fields we use before counting.
-        if not isinstance(result, dict) or not isinstance(result.get("id"), str):
-            raise ValueError(f"{path}: expected a string result id")
+        check_result_id(result, path)
         if result["id"] != path.stem:
             excluded[path.name] = "ID differs from filename"
             continue
 
-        reproduction = result.get("reproduction")
-        artifacts = reproduction.get("artifacts") if isinstance(reproduction, dict) else None
-        if not isinstance(artifacts, list):
-            raise ValueError(f"{path}: expected a list at reproduction.artifacts")
-        for index, item in enumerate(artifacts):
-            if (not isinstance(item, dict) or not isinstance(item.get("path"), str)
-                    or not isinstance(item.get("sha256"), str)):
-                raise ValueError(f"{path}: expected string path and sha256 fields "
-                                 f"at reproduction.artifacts[{index}]")
-
+        check_artifact_manifest(result, path)
+        artifacts = result["reproduction"]["artifacts"]
         entries += len(artifacts)
         paths = Counter(item["path"] for item in artifacts)
         # Each group of n equal paths contributes n choose 2 unordered pairs.
