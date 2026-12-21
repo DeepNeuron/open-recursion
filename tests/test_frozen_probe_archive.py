@@ -83,6 +83,35 @@ def test_stale_text_and_missing_response_rejected():
         Archive("demo", (), (annotation(r),))
 
 
+def test_archive_checks_only_referenced_responses_once(monkeypatch):
+    r, s, t = response(), response("second", "r2"), response("third", "r3")
+    a, b = annotation(r), annotation(s, "a2", label=None)
+    again = replace(a, identifier="a3", annotator="another reviewer")
+    calls = []
+
+    def pin(item):
+        calls.append(item.identifier)
+        return response_sha256(item)
+
+    monkeypatch.setattr(frozen_archive, "response_sha256", pin)
+    unannotated = Archive("demo", (r, s, t), ())
+    assert calls == []
+    archive = replace(unannotated, annotations=(a, b, again))
+    assert sorted(calls) == ["r1", "r2"]
+
+    # An unannotated response is still part of the archive and inventory.
+    edited = replace(archive, responses=(r, s, replace(t, context="new")))
+    assert archive_reference(edited) != archive_reference(archive)
+    row = manifest(edited)["responses"][2]
+    assert row["response_sha256"] == response_sha256(edited.responses[2])
+
+    # Reusing a computed digest must not skip checking a later annotation.
+    with pytest.raises(ValueError, match="pin mismatch"):
+        replace(archive, annotations=(a, b, replace(again, response_sha256=b.response_sha256)))
+    with pytest.raises(ValueError, match="pin mismatch"):
+        replace(archive, responses=(r, replace(s, context="new"), t))
+
+
 def test_duplicate_ids_rejected():
     r = response()
     with pytest.raises(ValueError, match="duplicate response"):

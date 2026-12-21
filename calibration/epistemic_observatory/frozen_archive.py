@@ -161,15 +161,22 @@ class Archive:
             type(a) is not Annotation for a in self.annotations
         ):
             raise ValueError("annotations must be a tuple of Annotation")
-        pins = {r.identifier: response_sha256(r) for r in self.responses}
-        if len(pins) != len(self.responses):
+        responses = {r.identifier: r for r in self.responses}
+        if len(responses) != len(self.responses):
             raise ValueError("duplicate response identifier")
         if len({a.identifier for a in self.annotations}) != len(self.annotations):
             raise ValueError("duplicate annotation identifier")
+
+        # Only annotations need individual pins here. Verify every citation,
+        # including abstentions, but encode each cited response at most once.
+        pins = {}
         for annotation in self.annotations:
-            if annotation.response_id not in pins:
+            key = annotation.response_id
+            if key not in responses:
                 raise ValueError("annotation references unknown response")
-            if annotation.response_sha256 != pins[annotation.response_id]:
+            if key not in pins:
+                pins[key] = response_sha256(responses[key])
+            if annotation.response_sha256 != pins[key]:
                 raise ValueError("annotation response pin mismatch")
 
     def annotations_for(self, response_id: str) -> tuple[Annotation, ...]:
