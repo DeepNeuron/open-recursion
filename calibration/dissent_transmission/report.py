@@ -10,7 +10,7 @@ import json
 from pathlib import Path
 import re
 
-from tools.check_coverage import coverage, valid_id
+from tools.check_coverage import _read_file, coverage, valid_id
 from .score import ANSWER, ARMS, CASES, score_pair, validate_key
 
 
@@ -193,12 +193,12 @@ def main(argv=None):
                         choices=("completed", "failed-execution"))
     args = parser.parse_args(argv)
     try:
-        salts = _decode_json(args.salts.read_bytes(), "salts", object_pairs_hook=unique)
+        salts = _decode_json(_read_file(args.salts, "salts"), "salts", object_pairs_hook=unique)
         if (not isinstance(salts, dict) or set(salts) != set(COMMITTED)
                 or any(not isinstance(v, str) or not re.fullmatch("[0-9a-f]{64}", v)
                        for v in salts.values()) or len(set(salts.values())) != len(COMMITTED)):
             raise ValueError("expected three different 32-byte salts in lowercase hex")
-        raw = {k: getattr(args, k).read_bytes() for k in COMMITTED}
+        raw = {k: _read_file(getattr(args, k), k) for k in COMMITTED}
         expected = {k: getattr(args, k + "_sha256") for k in COMMITTED}
         mismatches = [k for k in raw
                       if hashlib.sha256(bytes.fromhex(salts[k]) + raw[k]).hexdigest() != expected[k]]
@@ -208,7 +208,7 @@ def main(argv=None):
         else:
             keys = _decode_json(raw["keys"], "keys", object_pairs_hook=unique)
             assignments = _decode_json(raw["assignments"], "assignments")
-            responses = args.replies.read_bytes()
+            responses = _read_file(args.replies, "replies")
             if (args.responses_sha256 is not None
                     and hashlib.sha256(responses).hexdigest() != args.responses_sha256):
                 raise ValueError("responses differ from the supplied SHA-256")

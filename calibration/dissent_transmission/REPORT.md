@@ -19,6 +19,12 @@ independent checks, role restrictions and commitments. No study has been run.
 
 ## Inputs
 
+Use regular files for all five inputs. Links to regular files work.
+Save piped data to a file first and keep the paths stable during the check.
+If the command encounters an unreadable file or a named pipe, it names
+the input on stderr and exits 2 without a report. A commitment mismatch
+still stops the check before it reads the replies.
+
 Keep the three committed files byte-for-byte intact. For each, compare
 the SHA-256 of its own 32-byte salt followed by the exact file bytes with
 the digest published before collection. Use separate random salts.

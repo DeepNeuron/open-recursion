@@ -1,7 +1,11 @@
 """Invented response tables only. No model calls, real packets or held-out keys."""
 import hashlib
 import json
+import os
+from pathlib import Path
 import random
+import subprocess
+import sys
 
 import pytest
 
@@ -223,6 +227,28 @@ def test_bad_key_is_rejected_before_a_partial_report_or_score(run, change, monke
     for rows in [replies[:-1], replies + [replies[0]], replies, []]:
         with pytest.raises(ValueError, match="p23"):
             report(keys, assignments, rows, completed=False)
+
+
+@pytest.mark.parametrize("index,label", [
+    (0, "packets"), (1, "keys"), (2, "assignments"), (3, "replies"), (4, "salts"),
+])
+@pytest.mark.parametrize("kind", ["missing", "pipe"])
+def test_file_error_names_input_before_reporting(command, tmp_path, index, label, kind):
+    args, _ = command
+    path = tmp_path / "input"
+    if kind == "pipe":
+        if not hasattr(os, "mkfifo"):
+            pytest.skip("named pipes unavailable")
+        os.mkfifo(path)
+    args[index] = str(path)
+    result = subprocess.run(
+        [sys.executable, "-m", "calibration.dissent_transmission.report", *args],
+        cwd=Path(__file__).resolve().parents[1], capture_output=True, text=True, timeout=5,
+    )
+    assert result.returncode == 2 and not result.stdout
+    assert f"{label}:" in result.stderr.splitlines()[-1]
+    if kind == "pipe":
+        assert "regular file" in result.stderr
 
 
 @pytest.mark.parametrize("index", [1, 2, 3, 4], ids=["keys", "assignments", "replies", "salts"])
