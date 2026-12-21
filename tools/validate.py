@@ -619,8 +619,23 @@ def corpus_counts(root) -> dict:
 
 
 def _snapshot(root, dest):
-    shutil.copytree(root, dest, ignore=shutil.ignore_patterns(
-        ".git", "__pycache__", ".pytest_cache"))
+    """Copy replay inputs without walking unrelated trees such as .venv."""
+    root = Path(root)
+    inputs = {name.casefold() for name in (*RECORD_DIRS, *CLASSED_DOCS, "schemas", "governance")}
+    caches = shutil.ignore_patterns(".git", "__pycache__", ".pytest_cache")
+
+    def ignore(directory, names):
+        parts = Path(directory).relative_to(root).parts
+        if not parts:
+            return {n for n in names if n.casefold() not in inputs}
+        if len(parts) == 1 and parts[0].casefold() == "schemas":
+            return {n for n in names if not n.casefold().endswith(".schema.yaml")}
+        if len(parts) == 1 and parts[0].casefold() == "governance":
+            return {n for n in names if n.casefold() != "authority.yaml"}
+        # Keep unexpected entries in record directories for SCHEMA findings.
+        return caches(directory, names)
+
+    shutil.copytree(root, dest, ignore=ignore)
 
 
 def _write_record(root, rel, data):

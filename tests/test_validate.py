@@ -983,7 +983,10 @@ def controlled_corpus(tmp_path, source=REPO):
     from validate import CLASSED_DOCS
 
     root = tmp_path / "corpus"
-    shutil.copytree(source / "schemas", root / "schemas")
+    (root / "schemas").mkdir(parents=True)
+    for path in (source / "schemas").iterdir():
+        if path.name.casefold().endswith(".schema.yaml"):
+            shutil.copy2(path, root / "schemas")
     for name in CLASSED_DOCS:
         shutil.copy2(source / name, root / name)
     for directory in RECORD_DIRS:
@@ -1031,6 +1034,39 @@ def test_corpus_counts_include_zero_kinds(tmp_path):
     assert counts["verification"] == 0
     assert set(counts) == set(RECORD_DIRS.values())
     assert sum(counts.values()) == 1
+
+
+def test_replay_snapshots_only_corpus_inputs(tmp_path):
+    import validate as validator
+
+    root = controlled_corpus(tmp_path)
+    extras = (".env", ".venv/bin/python", "schemas/local.log",
+              "schemas/.cache/old.schema.yaml", "governance/notes.txt")
+    for name in extras:
+        path = root / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text("unrelated", encoding="utf-8")
+    # The validator diagnoses unexpected record names as well as invalid YAML.
+    write(root, "hypotheses/H-9999.yaml", {})
+    write(root, "results/stray.txt", {})
+    dest = tmp_path / "snapshot"
+    validator._snapshot(root, dest)
+    assert not any((dest / name).exists() for name in extras)
+    findings = validate(dest)
+    assert findings == validate(root)
+    assert {f.path for f in findings} >= {"hypotheses/H-9999.yaml", "results/stray.txt"}
+
+
+def test_replay_skips_a_broken_local_environment_link(tmp_path):
+    root = controlled_corpus(tmp_path)
+    baseline = run_replay("PR-20", root)
+    link = root / ".venv/bin/python"
+    link.parent.mkdir(parents=True)
+    try:
+        link.symlink_to("missing")
+    except (NotImplementedError, OSError) as exc:
+        pytest.skip(f"symlink creation unavailable: {exc}")
+    assert run_replay("PR-20", root) == baseline
 
 
 def test_replay_pr20_reproduces_known_behavior(tmp_path):
