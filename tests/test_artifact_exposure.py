@@ -48,6 +48,12 @@ def test_misnamed_result_is_distinguishable_from_empty(snapshot):
     assert json.loads(run.stdout) == {**empty, "unexpected_entries": ["RES-0001.yml"]}
 
 
+def test_readme_directory_is_distinguishable_from_empty(snapshot):
+    empty = artifact_exposure(snapshot)
+    write(snapshot, "results/README.md/RES-0001.yaml", {})
+    assert artifact_exposure(snapshot) == {**empty, "unexpected_entries": ["README.md"]}
+
+
 def test_unexpected_entries_stay_outside_yaml_counts(snapshot):
     add_result(snapshot)
     folder = snapshot / "results"

@@ -3,6 +3,7 @@ import argparse
 from collections import Counter
 import json
 from pathlib import Path
+from stat import S_ISREG
 
 import yaml
 
@@ -26,7 +27,7 @@ def artifact_exposure(root):
     for path in sorted((root / "results").iterdir(), key=lambda p: p.name):
         if path.suffix == ".yaml":
             files.append(path)
-        elif path.name != "README.md":
+        elif path.name != "README.md" or not S_ISREG(path.stat().st_mode):
             unexpected.append(path.name)
 
     excluded = {}

@@ -36,9 +36,12 @@ no partial report.
 Check `unexpected_entries` for other names directly under `results/`,
 such as `RES-0001.yml` or `RES-0001.YAML`. The inventory lists these
 entries without opening them. They contribute to neither `result_files`
-nor `excluded`. The list omits `README.md` and appears only when nonempty.
-Review both fields before interpreting a zero count. A skipped file
-could contain a conflict.
+nor `excluded`. The list appears only when nonempty. The inventory
+skips a regular `README.md` file or a link to one. A directory named
+`README.md` appears in the list, and its contents stay outside the
+counts. If the metadata check fails, the command exits 2 without a
+report. Review both fields before interpreting a zero count. A skipped
+file could contain a conflict.
 
 `results_with_repeated_paths` counts manifests where the same path string
 occurs more than once. `same_path_pairs` counts unordered pairs of such
