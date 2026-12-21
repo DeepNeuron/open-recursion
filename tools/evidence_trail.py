@@ -31,8 +31,13 @@ def trace(root, result_id):
         except (ValueError, yaml.YAMLError):
             gaps.append(f"Unreadable YAML: {rel.as_posix()}")
             return None
-        if (not isinstance(data, dict) or schemas.first_error(kind, data) is not None
-                or data.get("id") != rid):
+        valid = (isinstance(data, dict) and schemas.first_error(kind, data) is None
+                 and data.get("id") == rid)
+        if valid and kind == "prereg":
+            from validate import check_prereg_links
+
+            check_prereg_links(data, rel)
+        if not valid:
             gaps.append(f"Invalid record: {rel.as_posix()}")
             return None
         return data

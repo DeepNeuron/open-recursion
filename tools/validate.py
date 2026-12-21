@@ -189,6 +189,21 @@ def check_result_strings(result, path, *fields):
             raise SchemaInputError(f"{path}: expected a string result {field}")
 
 
+def check_prereg_links(plan, path):
+    """A snapshot schema may admit a plan the reference and risk checks cannot interpret."""
+    risk = plan.get("risk_class")
+    if risk not in ("routine", "consequential"):
+        raise SchemaInputError(f"{path}: expected routine or consequential for risk_class")
+    # REF accepts an absent optional link. Never treat a required link as optional.
+    fields = ["hypothesis"]
+    if risk == "consequential" or "authorization" in plan:
+        fields.append("authorization")
+    for field in fields:
+        link = plan.get(field)
+        if not isinstance(link, str) or not link.strip():
+            raise SchemaInputError(f"{path}: expected a nonempty string for prereg {field}")
+
+
 def check_artifact_manifest(result, path):
     """A snapshot schema may accept a manifest these tools cannot interpret."""
     reproduction = result.get("reproduction")
@@ -449,6 +464,8 @@ def validate(root, base: str | None = None) -> list[Finding]:
                     # REF treats None as an absent optional link. A result
                     # requires a preregistration, and CONF reads a status.
                     check_result_strings(data, rel, "prereg", "status")
+                elif kind == "prereg":
+                    check_prereg_links(data, rel)
                 records[rid] = (kind, data, rel)
 
     authority = {"grants": []}

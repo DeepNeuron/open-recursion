@@ -1,5 +1,6 @@
 """A broken schema is a tool input error, not a finding against a record."""
 import os
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -7,7 +8,7 @@ from unittest.mock import patch
 
 import pytest
 
-from test_validate import add_result, repo, write  # noqa: F401
+from test_validate import REPO, add_result, authorization, repo, write  # noqa: F401
 from validate import SchemaInputError, load_schemas, load_yaml
 
 
@@ -357,3 +358,45 @@ def test_missing_status_cannot_hide_behind_a_permissive_schema(repo):
     assert rel in proc.stderr and "status" in proc.stderr and "Traceback" not in proc.stderr
     # The artifact inventory consumes only the ID and manifest.
     assert run(repo, "artifact_exposure.py").returncode == 0
+
+@pytest.mark.parametrize("field,value", [
+    ("hypothesis", None), ("hypothesis", ["H-0001"]), ("hypothesis", " "),
+    ("risk_class", ["consequential"]), ("risk_class", "unknown"),
+    ("authorization", None), ("authorization", ["AUTH-0001"]), ("authorization", ""),
+])
+def test_incompatible_prereg_cannot_skip_reference_or_risk_checks(repo, field, value):
+    add_result(repo)
+    rel = "prereg/PRE-0001.yaml"
+    plan = load_yaml(repo / rel)
+    if field != "hypothesis":
+        plan.update(risk_class="consequential", authorization="AUTH-0001")
+        write(repo, "authorizations/AUTH-0001.yaml", authorization("denied"))
+    plan[field] = value
+    write(repo, rel, plan)
+    # Run the checklist beside the snapshot's schemas even in a minimal fixture.
+    shutil.copy2(REPO / "tools/reproduction_checklist.py", repo / "tools")
+    # Only change the schema for the field under test.
+    schema_path = "schemas/prereg.schema.yaml"
+    schema = load_yaml(repo / schema_path)
+    schema["properties"][field] = {}
+    write(repo, schema_path, schema)
+
+    for tool, args, code in [
+        ("validate.py", [], 1),
+        ("evidence_trail.py", ["RES-0001"], 2),
+        ("reproduction_checklist.py", ["RES-0001"], 2),
+    ]:
+        proc = run(repo, tool, *args)
+        assert proc.returncode == code and not proc.stdout
+        assert rel in proc.stderr and field in proc.stderr and "Traceback" not in proc.stderr
+
+
+def test_consequential_prereg_still_needs_an_authorization_link(repo):
+    add_result(repo, risk_class="consequential")
+    schema_path = "schemas/prereg.schema.yaml"
+    schema = load_yaml(repo / schema_path)
+    del schema["allOf"]
+    write(repo, schema_path, schema)
+    proc = run(repo, "validate.py")
+    assert proc.returncode == 1 and not proc.stdout
+    assert "prereg/PRE-0001.yaml" in proc.stderr and "authorization" in proc.stderr
