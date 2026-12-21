@@ -97,9 +97,12 @@ bundle, including the summary, checkpoint, five reports and their hashes.
 A report and its updated hash can agree with each other while differing
 from the original example. The saved file supplies no instrument inputs.
 
-Use a local UTF-8 JSON file. Indentation, line endings, object key order
-and equivalent string escapes may differ. Array order and number spelling
-must match the reference output. For example, `1`, `1.0` and `true` differ.
+Use a regular local UTF-8 JSON file or a link to one. A directory suffix
+such as `demo.json/` or `demo.json/.` is invalid and exits 2.
+
+Indentation, line endings, object key order and equivalent string escapes
+may differ. Array order and number spelling must match the reference
+output. For example, `1`, `1.0` and `true` differ.
 
 - Exit 0 prints a short confirmation.
 - Exit 1 names the differing sections or reports on stderr.

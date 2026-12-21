@@ -1,6 +1,7 @@
 """Known answers and end-to-end deterministic export of synthetic fixtures."""
 from hashlib import sha256
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -104,6 +105,15 @@ def test_check_saved_bundle_without_reprinting_it(tmp_path):
         assert result.returncode == 0 and not result.stderr
         assert b"matches" in result.stdout and b"checkpoint" not in result.stdout
         assert path.read_bytes() == raw
+
+
+def test_check_rejects_directory_suffix_on_saved_file(tmp_path):
+    path = tmp_path / "private-demo.json"
+    path.write_text(json.dumps(demo.run_demo()), encoding="utf-8")
+    for suffix in (os.sep, os.sep + "."):
+        result = run_cli("--check", str(path) + suffix)
+        assert result.returncode == 2 and not result.stdout
+        assert b"regular file" in result.stderr and b"private-demo" not in result.stderr
 
 
 def test_check_detects_rewritten_report_even_with_updated_pins(tmp_path):

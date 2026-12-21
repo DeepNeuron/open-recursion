@@ -2,6 +2,7 @@
 import argparse
 from hashlib import sha256
 import json
+import os
 from pathlib import Path
 
 from calibration.epistemic_circularity import circularity as circ
@@ -156,7 +157,7 @@ def _differences(saved, expected):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
-    parser.add_argument("--check", type=Path, action="append", metavar="FILE",
+    parser.add_argument("--check", action="append", metavar="FILE",
                         help="compare one saved JSON bundle with a fresh synthetic demo")
     args = parser.parse_args(argv)
     saved = None
@@ -164,10 +165,13 @@ def main(argv=None):
         if len(args.check) != 1:
             parser.error("supply --check only once")
         path = args.check[0]
+        # Keep the supplied path for both the file check and the read.
+        # Path would silently drop a trailing separator or "/.".
+        if os.path.basename(path) in ("", ".", "..") or not os.path.isfile(path):
+            parser.exit(2, "Expected a regular file for --check.\n")
         try:
-            if not path.is_file():
-                raise ValueError("expected a regular file")
-            saved = _parse_bundle(path.read_text(encoding="utf-8"))
+            with open(path, encoding="utf-8") as stream:
+                saved = _parse_bundle(stream.read())
         except (OSError, ValueError, RecursionError):
             parser.exit(2, "Expected a readable UTF-8 JSON object with unique keys and finite numbers.\n")
 
