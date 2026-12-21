@@ -701,9 +701,9 @@ def _plant_result(root, pre_id, res_id, artifacts, *, author, hypothesis):
 
 
 def _diff_findings(label, incumbent, candidate, disagreements):
-    for finding in candidate - incumbent:
+    for finding in sorted(candidate - incumbent, key=str):
         disagreements.append((label, "candidate-only", finding))
-    for finding in incumbent - candidate:
+    for finding in sorted(incumbent - candidate, key=str):
         disagreements.append((label, "incumbent-only", finding))
 
 
