@@ -1,5 +1,6 @@
 """Report potential record ID collisions across local Git refs."""
 import argparse
+import sys
 from collections import defaultdict
 from pathlib import PurePosixPath
 
@@ -98,6 +99,21 @@ def collisions(base, refs):
     return {rid: versions for rid, versions in claims.items() if len(versions) > 1}
 
 
+def _report_label(name):
+    """Keep distinct Git names readable even when stdout would replace characters."""
+    label = display_git_path(name)
+    encoding = getattr(sys.stdout, "encoding", None)
+    if not encoding or label.isascii():
+        return label
+    # Some encodings accept a character but map it to a different one.
+    try:
+        if label.encode(encoding).decode(encoding) == label:
+            return label
+    except UnicodeError:
+        pass
+    return ascii(name)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--base", action="append", help="target ref (default: origin/main)")
@@ -112,10 +128,10 @@ def main():
 
     print(f"Potential record ID collisions: {len(conflicts)} (advisory)")
     for rid, versions in sorted(conflicts.items()):
-        print(display_git_path(rid))
+        print(_report_label(rid))
         for (path, blob), refs in sorted(versions.items()):
-            labels = ", ".join(display_git_path(ref) for ref in sorted(refs))
-            print(f"  {display_git_path(str(path))} ({blob[:12]})  {labels}")
+            labels = ", ".join(_report_label(ref) for ref in sorted(refs))
+            print(f"  {_report_label(str(path))} ({blob[:12]})  {labels}")
 
 
 if __name__ == "__main__":

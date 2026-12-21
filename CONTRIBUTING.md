@@ -73,7 +73,10 @@ inside the files.
 
 The report quotes names with control characters or undecodable bytes.
 For example, a newline in a proposed ID appears as `\n`
-so each version stays on one line. Comparisons use the original names.
+so each version stays on one line. If the output encoding would replace
+or change a character, the checker quotes the affected name with ASCII
+escapes. For example, an ASCII report shows `review/例` as
+`'review/\u4f8b'`. Comparisons use the original names.
 
 A symbolic link stores a path in Git. Two branches can store the same
 link at `questions/GQ-0001.yaml` and commit different questions at its

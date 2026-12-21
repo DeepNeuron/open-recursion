@@ -19,10 +19,10 @@ def history(tmp_path):
     return tmp_path
 
 
-def check(root, *refs):
+def check(root, *refs, encoding=None):
     return subprocess.run(
         [sys.executable, str(REPO / "tools/check_record_ids.py"), "--base", "main", *refs],
-        cwd=root, capture_output=True, text=True,
+        cwd=root, capture_output=True, text=True, encoding=encoding,
     )
 
 
@@ -148,6 +148,32 @@ def test_collision_report_keeps_git_names_on_one_line(history, suffix):
     assert len(versions) == 2
     assert all(line.startswith(f"  {path!r} (") for line in versions)
     assert {line.split(")  ")[1] for line in versions} == {"one", repr(alias)}
+
+
+@pytest.mark.parametrize("encoding", ["ascii:strict", "ascii:replace", "cp932", "utf-8"])
+def test_collision_labels_survive_output_encoding(history, monkeypatch, encoding):
+    # CP932 accepts the wave dash but decodes it as a fullwidth tilde.
+    branches = ("review/\u301c", "review/\uff5e")
+    for branch in branches:
+        git(history, "checkout", "-qb", branch, "main")
+        commit(history, history / "questions/GQ-0001.yaml", branch)
+        commit(history, history / "questions/例.yaml", branch)
+
+    codec = encoding.split(":")[0]
+    monkeypatch.setenv("PYTHONIOENCODING", encoding)
+    result = check(history, *branches, encoding=codec)
+    assert result.returncode == 0, result.stderr
+    header, rid, first, second, other, third, fourth = result.stdout.splitlines()
+    assert "collisions: 2" in header and rid == "GQ-0001"
+    assert other == (ascii("例") if codec == "ascii" else "例")
+    labels = {ascii(branches[0]) if codec != "utf-8" else branches[0],
+              ascii(branches[1]) if codec == "ascii" else branches[1]}
+    for pair, path in [((first, second), "questions/GQ-0001.yaml"),
+                       ((third, fourth), "questions/例.yaml")]:
+        if codec == "ascii" and not path.isascii():
+            path = ascii(path)
+        assert all(line.startswith(f"  {path} (") for line in pair)
+        assert {line.split(")  ")[1] for line in pair} == labels
 
 
 def test_unknown_ref_is_an_incomplete_scan(history):
