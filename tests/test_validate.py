@@ -309,6 +309,17 @@ def test_digest_rejects_named_pipes_before_reading(tmp_path, monkeypatch, capsys
     assert str(path) in output.err and "regular file" in output.err
 
 
+@pytest.mark.parametrize("suffix", [os.sep, os.sep + "."])
+def test_digest_rejects_directory_suffix_on_a_record(tmp_path, capsys, suffix):
+    path = tmp_path / "record.yaml"
+    write(tmp_path, path.name, {"id": "RES-0001"})
+    supplied = str(path) + suffix
+    assert main(["--digest", supplied]) == 1
+    output = capsys.readouterr()
+    assert not output.out
+    assert supplied in output.err and "regular file" in output.err
+
+
 def test_same_digest_argument_can_be_repeated(tmp_path, capsys):
     path = tmp_path / "with spaces.yaml"
     write(tmp_path, path.name, {"id": "RES-0001"})

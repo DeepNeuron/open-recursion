@@ -554,6 +554,8 @@ def main(argv=None) -> int:
 
 
 def run_cli(argv) -> int:
+    import os
+
     def single(option, values):
         # A wrapper must not silently replace the caller's input or skip a check.
         if not values:
@@ -584,12 +586,13 @@ def run_cli(argv) -> int:
             args.root = Path(__file__).resolve().parent.parent
 
         if args.digest:
-            path = Path(args.digest)
+            # Path("record.yaml/.") would silently select "record.yaml".
             # Opening a named pipe can wait indefinitely for a writer.
-            if not S_ISREG(path.stat().st_mode):
-                print(f"Cannot read input: {path}: expected a regular file", file=sys.stderr)
+            if (os.path.basename(args.digest) in ("", ".", "..")
+                    or not S_ISREG(os.stat(args.digest).st_mode)):
+                print(f"Cannot read input: {args.digest}: expected a regular file", file=sys.stderr)
                 return 1
-            data = load_yaml(path)
+            data = load_yaml(Path(args.digest))
             if not isinstance(data, dict):
                 print(f"Cannot digest {args.digest}: record must be a mapping", file=sys.stderr)
                 return 1
