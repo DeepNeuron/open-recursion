@@ -275,12 +275,22 @@ def main():
     parser.add_argument("--archive-sha256", action="append", metavar="SHA256",
                         help="require this canonical archive digest before printing the inventory")
     args = parser.parse_args()
+    expected = None
+    if args.archive_sha256:
+        if len(set(args.archive_sha256)) != 1:
+            parser.exit(2, "Conflicting --archive-sha256 values.\n")
+        expected = args.archive_sha256[0]
+        try:
+            _digest_label(expected)
+        except ValueError:
+            parser.exit(2, "--archive-sha256 expects 64 lowercase hex digits.\n")
+
     try:
         result = manifest(parse_archive(args.archive.read_bytes()))
     except (OSError, ValueError):
         # Do not echo exception content: malformed inputs may contain private text.
         parser.exit(2, "Invalid or unreadable frozen response archive.\n")
-    if any(pin != result["archive_sha256"] for pin in args.archive_sha256 or ()):
+    if expected is not None and expected != result["archive_sha256"]:
         parser.exit(2, "Frozen archive does not match the supplied SHA-256.\n")
     print(json.dumps(result, sort_keys=True, ensure_ascii=True, indent=2))
 

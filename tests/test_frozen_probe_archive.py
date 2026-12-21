@@ -171,7 +171,9 @@ def test_cli_matches_canonical_archive_after_reordering(tmp_path):
     original = subprocess.check_output(cmd + [str(FIXTURE)], cwd=ROOT)
     digest = json.loads(original)["archive_sha256"]
     assert sha256(copy.read_bytes()).hexdigest() != digest
-    assert subprocess.check_output(cmd + [str(copy), "--archive-sha256", digest], cwd=ROOT) == original
+    for pins in ([digest], [digest, digest]):
+        args = [arg for pin in pins for arg in ("--archive-sha256", pin)]
+        assert subprocess.check_output(cmd + [str(copy), *args], cwd=ROOT) == original
 
 
 def test_cli_rejects_changed_annotations_before_printing_inventory(tmp_path):
@@ -181,15 +183,33 @@ def test_cli_rejects_changed_annotations_before_printing_inventory(tmp_path):
     digest = archive_reference(first).sha256
     modified = Archive("demo", (r,), ())
     path.write_bytes(archive_bytes(modified))
-    current = archive_reference(modified).sha256
     cmd = [sys.executable, "-m", "calibration.epistemic_observatory.frozen_archive", str(path)]
     assert json.loads(subprocess.check_output(cmd, cwd=ROOT)) == manifest(modified)
-    for values in ((digest,), (digest, current), (current, digest), ("",)):
-        args = [arg for value in values for arg in ("--archive-sha256", value)]
-        failed = subprocess.run(cmd + args, cwd=ROOT, capture_output=True)
-        assert failed.returncode == 2
-        assert failed.stdout == b""
-        assert failed.stderr == b"Frozen archive does not match the supplied SHA-256.\n"
+    failed = subprocess.run(cmd + ["--archive-sha256", digest], cwd=ROOT, capture_output=True)
+    assert failed.returncode == 2
+    assert failed.stdout == b""
+    assert failed.stderr == b"Frozen archive does not match the supplied SHA-256.\n"
+
+
+@pytest.mark.parametrize("pins", [
+    ("",), ("PRIVATE-DIGEST",), ("A" * 64,), ("a" * 64 + "\n",),
+    ("a" * 64, "b" * 64), ("b" * 64, "a" * 64),
+])
+def test_cli_rejects_unusable_digest_arguments_before_reading(pins, monkeypatch, capsys):
+    from calibration.epistemic_observatory import frozen_archive
+
+    def unexpected_read(path):
+        pytest.fail("read the archive with unusable digest arguments")
+
+    args = [arg for pin in pins for arg in ("--archive-sha256", pin)]
+    monkeypatch.setattr(sys, "argv", ["frozen_archive", str(FIXTURE), *args])
+    monkeypatch.setattr(Path, "read_bytes", unexpected_read)
+    with pytest.raises(SystemExit) as exc:
+        frozen_archive.main()
+    assert exc.value.code == 2
+    captured = capsys.readouterr()
+    assert not captured.out
+    assert "--archive-sha256" in captured.err and "PRIVATE-DIGEST" not in captured.err
 
 
 def test_cli_manifest_repeatable_and_fails_without_echoing_private_input(tmp_path):

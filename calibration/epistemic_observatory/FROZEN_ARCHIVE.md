@@ -105,9 +105,12 @@ Removing an annotation can leave every response pin intact. The archive
 digest covers the annotations too. Reformatting JSON or reordering records
 preserves this digest. A checksum of the raw file can differ.
 
-A match prints the usual inventory. Every supplied digest must match.
-An empty or mismatched value exits 2 with an error on stderr and no
-inventory. Omitting the option leaves the usual inventory command unchanged.
+A match prints the usual inventory. Repeated values must agree.
+The command rejects empty, malformed or conflicting digest arguments
+before reading the archive. A mismatch message means the supplied digest
+was well formed and the parsed archive had a different canonical digest.
+Both kinds of error exit 2 with a diagnostic on stderr and no inventory.
+Omitting the option leaves the usual inventory command unchanged.
 
 ## Fingerprints and privacy
 
