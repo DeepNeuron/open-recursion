@@ -175,13 +175,15 @@ def analyze(graph: Graph) -> Audit:
     # The report needs these pairs in order. Reuse that order for cycle lookups.
     contradictions = tuple(sorted(contradictions))
     ancestry = {}
+    representative = {}
     missing_origins = {}
     cycles = []
     for members in _components(adjacency):
-        # All members reach the same evidence. Dependencies outside the
-        # component already have ancestry. Carry the origin IDs of missing
-        # links so each edge list is expanded only once per component.
+        # All members reach the same evidence. External dependencies have
+        # already been processed. Paths through different reports can lead
+        # to the same evidence, so collect its representative just once.
         member_set = set(members)
+        dependencies = set()
         sources = set()
         origins = set()
         for node in members:
@@ -191,16 +193,25 @@ def analyze(graph: Graph) -> Audit:
                 origins.add(node)
             for target in adjacency[node]:
                 if target not in member_set:
-                    sources.update(ancestry[target].declared_sources)
-                    origins.update(missing_origins[target])
+                    dependencies.add(representative[target])
 
-        source_ids = tuple(sorted(sources))
-        origin_ids = tuple(origins)
-        missing_edges = tuple(sorted(
-            (edge for n in origins for edge in missing_by_origin[n]), key=_edge_key
-        ))
+        if len(dependencies) == 1 and not sources and not origins:
+            # No local additions. Reuse both immutable tuples unchanged.
+            owner = dependencies.pop()
+            source_ids = ancestry[owner].declared_sources
+            missing_edges = ancestry[owner].unresolved_dependencies
+        else:
+            owner = members[0]
+            for target in dependencies:
+                sources.update(ancestry[target].declared_sources)
+                origins.update(missing_origins[target])
+            source_ids = tuple(sorted(sources))
+            missing_origins[owner] = tuple(origins)
+            missing_edges = tuple(sorted(
+                (edge for n in origins for edge in missing_by_origin[n]), key=_edge_key
+            ))
         for node in members:
-            missing_origins[node] = origin_ids
+            representative[node] = owner
             ancestry[node] = Ancestry(node, source_ids, missing_edges)
 
         if len(members) == 1 and members[0] not in adjacency[members[0]]:

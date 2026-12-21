@@ -59,7 +59,12 @@ three-node directed graphs against transitive closure.
 The audit visits strongly connected components in dependency order
 using an iterative traversal. All members of a cycle reach the same
 sources and missing dependencies, so the audit collects them once per
-component. If two paths lead to the same missing link, it appears once.
+component. When all paths inherit the same evidence from one component
+and the current component adds nothing, the audit reuses the immutable
+source and missing-link lists. This also works when a chain branches and
+rejoins. Each report still has its own ancestry entry.
+
+If two paths lead to the same missing link, it appears once.
 Links from two different nodes to the same missing target stay distinct.
 The report still lists nodes and cycles in identifier order.
 

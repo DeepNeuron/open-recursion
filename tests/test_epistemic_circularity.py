@@ -201,25 +201,53 @@ def test_evidence_flows_between_cycles_in_dependency_order():
     ]
 
 
-def test_cycle_collects_missing_dependencies_once(monkeypatch):
+@pytest.fixture
+def edge_key_calls(monkeypatch):
     from calibration.epistemic_circularity import circularity
 
-    names = [f"r{i}" for i in range(40)]
-    edges = [dep(a, b) for a, b in zip(names, names[1:] + names[:1])]
-    missing = dep(names[-1], "unknown")
-    calls = 0
+    calls = []
     key = circularity._edge_key
 
     def count(edge):
-        nonlocal calls
-        calls += 1
+        calls.append(edge)
         return key(edge)
 
     monkeypatch.setattr(circularity, "_edge_key", count)
+    return calls
+
+
+def test_cycle_collects_missing_dependencies_once(edge_key_calls):
+    names = [f"r{i}" for i in range(40)]
+    edges = [dep(a, b) for a, b in zip(names, names[1:] + names[:1])]
+    missing = dep(names[-1], "unknown")
     result = audit([node(n, Kind.REPORT) for n in names], edges + [missing])
     assert all(a.unresolved_dependencies == (missing,) for a in result.ancestry)
     # One component and the global unresolved edge list, independent of cycle size.
-    assert calls <= 2
+    assert len(edge_key_calls) <= 2
+
+
+def test_repeated_paths_reuse_inherited_evidence(edge_key_calls):
+    # Each diamond rejoins the same evidence via two different reports.
+    names = [f"r{i:02d}" for i in range(31)]
+    nodes = [node(n, Kind.REPORT) for n in names] + [node("s", Kind.SOURCE)]
+    missing = dep(names[0], "?")
+    edges = [dep(names[0], "s"), missing]
+    for i in range(0, len(names) - 1, 3):
+        a, b, c, d = names[i:i + 4]
+        edges.extend([dep(b, a), dep(c, a), dep(d, b), dep(d, c)])
+
+    result = audit(nodes, edges)
+    for row in result.ancestry[:-1]:
+        assert row.declared_sources == ("s",)
+        assert row.unresolved_dependencies == (missing,)
+    # The initial report and the global list suffice for the entire chain.
+    assert len(edge_key_calls) <= 2
+
+    # A new link to the same unknown ID must survive the next join.
+    added = dep(names[1], "?")
+    updated = audit(nodes, edges + [added])
+    assert updated.ancestry[2].unresolved_dependencies == (missing,)
+    assert updated.ancestry[-2].unresolved_dependencies == (missing, added)
 
 
 def test_internal_contradictions_keep_global_order_with_interleaved_cycles():
