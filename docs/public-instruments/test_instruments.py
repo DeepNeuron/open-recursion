@@ -2,12 +2,36 @@
 Provenance: ChatGPT GPT-6.2, requested by Deep Prasad, 2026-12-11.
 """
 import unittest
+from decimal import Decimal
 from fractions import Fraction
 from instruments import Kind, Record, evaluate_polynomial, reference_review, compare_values
 
 class InstrumentsTests(unittest.TestCase):
     def test_exact(self):
         self.assertEqual(evaluate_polynomial([1, 2, 3], Fraction(1, 2)), Fraction(11, 4))
+
+    def test_polynomial_requires_exact_inputs_before_conversion(self):
+        for value in (True, False, 0.1, Decimal("0.1"), "1/10", None):
+            with self.subTest(position="x", value=value):
+                with self.assertRaisesRegex(TypeError, "x must"):
+                    evaluate_polynomial([0, 1], value)
+            with self.subTest(position="coefficient", value=value):
+                with self.assertRaisesRegex(TypeError, "coefficient 1"):
+                    evaluate_polynomial([1, value], 2)
+
+    def test_polynomial_rejects_ambiguous_coefficient_containers(self):
+        for values in ("12", b"12", bytearray(b"12"), memoryview(b"12"),
+                       {0: 1, 1: 2}, {1, 2}, frozenset({1, 2})):
+            with self.subTest(values=values):
+                with self.assertRaisesRegex(TypeError, "ordered"):
+                    evaluate_polynomial(values, 3)
+
+    def test_polynomial_preserves_order_and_exact_results(self):
+        coefficients = iter([Fraction(1, 3), -2, 5])
+        self.assertEqual(evaluate_polynomial(coefficients, Fraction(-1, 2)), Fraction(31, 12))
+        self.assertEqual(evaluate_polynomial([0, 10], Fraction(1, 10)), 1)
+        self.assertEqual(evaluate_polynomial([], 42), Fraction(0))
+        self.assertIsInstance(evaluate_polynomial([1, 2], 3), Fraction)
 
     def test_identity(self):
         p = Record("p", Kind.PREDICTION, "calculation", Fraction(7))
