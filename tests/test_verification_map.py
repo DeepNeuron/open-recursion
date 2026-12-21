@@ -22,3 +22,32 @@ def test_scope(repo):
 def test_unknown(repo):
     with pytest.raises(ValueError):
         report("RES-9999", repo)
+
+
+@pytest.mark.parametrize("args", [("--root",""), ("--root",".","--root","other")])
+def test_cli_rejects_ambiguous_paths(args):
+    import subprocess
+    import sys
+    from pathlib import Path
+
+    script = Path(__file__).resolve().parents[1] / "tools/verification_map.py"
+    proc = subprocess.run([sys.executable, str(script), "RES-0001", *args],
+                          capture_output=True, text=True)
+    assert proc.returncode == 2
+    assert not proc.stdout
+
+def test_failed_listing_is_not_empty(repo, monkeypatch):
+    from pathlib import Path
+
+    add_result(repo)
+    iterdir = Path.iterdir
+
+    def deny(path):
+        if path == repo / "verifications":
+            raise PermissionError("cannot list verifications")
+        return iterdir(path)
+
+    assert report("RES-0001", repo)
+    monkeypatch.setattr(Path, "iterdir", deny)
+    with pytest.raises(PermissionError, match="cannot list verifications"):
+        report("RES-0001", repo)
