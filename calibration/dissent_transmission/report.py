@@ -98,7 +98,10 @@ def report(keys, assignments, replies, *, completed):
     """Pass completed=False for a failed execution, even with a full ledger."""
     if not isinstance(completed, bool):
         raise ValueError("completed must be True or False")
-    slots = schedule(keys, assignments)
+    return _report(keys, schedule(keys, assignments), replies, completed=completed)
+
+
+def _report(keys, slots, replies, *, completed):
     if not isinstance(replies, list):
         raise ValueError("replies: expected a response array")
     ledger = []
@@ -188,6 +191,19 @@ class ConsistentValue(argparse.Action):
         setattr(namespace, self.dest, values)
 
 
+def _check_ordered_roster(path, slots):
+    raw = _read_file(path, "ordered roster")
+    roster = _decode_json(raw, "ordered roster")
+    if (not isinstance(roster, list) or len(roster) != len(slots)
+            or not all(map(valid_id, roster)) or len(set(roster)) != len(roster)):
+        raise ValueError(f"ordered roster: expected {len(slots)} distinct slot IDs")
+    # schedule preserves assignment order. Replies may arrive in any order.
+    for position, (expected, assigned) in enumerate(zip(roster, slots.values()), start=1):
+        if expected != assigned:
+            raise ValueError(f"ordered roster differs from assignments at position {position}")
+    return hashlib.sha256(raw).hexdigest()
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     for name in COMMITTED:
@@ -196,6 +212,8 @@ def main(argv=None):
                             action=ConsistentValue, required=True)
     parser.add_argument("replies", type=Path)
     parser.add_argument("salts", type=Path)
+    parser.add_argument("--ordered-roster", type=Path, action=ConsistentValue, metavar="FILE",
+                        help="compare assignment IDs in order with the published slot list")
     parser.add_argument("--responses-sha256", action=ConsistentValue,
                         help="optional SHA-256 recorded when the response file was locked")
     parser.add_argument("--run-status", action=ConsistentValue, required=True,
@@ -217,12 +235,17 @@ def main(argv=None):
         else:
             keys = _decode_json(raw["keys"], "keys", object_pairs_hook=unique)
             assignments = _decode_json(raw["assignments"], "assignments")
+            slots = schedule(keys, assignments)
+            if args.ordered_roster is not None:
+                roster_sha256 = _check_ordered_roster(args.ordered_roster, slots)
             responses = _read_file(args.replies, "replies")
             if (args.responses_sha256 is not None
                     and hashlib.sha256(responses).hexdigest() != args.responses_sha256):
                 raise ValueError("responses differ from the supplied SHA-256")
-            output = report(keys, assignments, _decode_json(responses, "replies"),
-                            completed=args.run_status == "completed")
+            output = _report(keys, slots, _decode_json(responses, "replies"),
+                             completed=args.run_status == "completed")
+            if args.ordered_roster is not None:
+                output["ordered_roster_sha256"] = roster_sha256
             if args.responses_sha256 is not None:
                 output["responses_sha256"] = args.responses_sha256
     except (OSError, ValueError) as exc:

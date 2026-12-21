@@ -332,6 +332,57 @@ def test_exact_salted_commitments_and_operator_status(command, capsys):
     assert exc.value.code == 2 and "duplicate JSON key" in capsys.readouterr().err
 
 
+def test_ordered_roster_checks_assignments_not_reply_order(command, tmp_path, capsys):
+    args, paths = command
+    roster = tmp_path / "order.json"
+    slots = [row[0] for row in json.loads(paths[2].read_bytes())]
+    roster.write_bytes(json.dumps(slots).encode() + b"\r\n")
+    paths[3].write_bytes(json.dumps(json.loads(paths[3].read_bytes())[::-1]).encode())
+    assert main(args) == 0
+    baseline = json.loads(capsys.readouterr().out)
+    assert "ordered_roster_sha256" not in baseline
+    checked = [*args, "--ordered-roster", str(roster)]
+    digest = hashlib.sha256(roster.read_bytes()).hexdigest()
+    assert main(checked) == 0
+    assert json.loads(capsys.readouterr().out) == {**baseline, "ordered_roster_sha256": digest}
+
+    paths[3].write_text("[]")
+    assert main(checked) == 1
+    partial = json.loads(capsys.readouterr().out)
+    assert partial["ordered_roster_sha256"] == digest and partial["interpretation"] is None
+
+    slots[-2:] = slots[-2:][::-1]
+    roster.write_text(json.dumps(slots))
+    paths[3].unlink()  # The order disagreement must surface before reading responses.
+    with pytest.raises(SystemExit) as exc:
+        main(checked)
+    output = capsys.readouterr()
+    assert exc.value.code == 2 and not output.out
+    assert "ordered roster" in output.err and "position 143" in output.err
+    assert slots[-1] not in output.err and slots[-2] not in output.err
+
+
+def test_ordered_roster_does_not_hide_commitment_failure(command, tmp_path, capsys):
+    args, paths = command
+    paths[0].write_bytes(b"changed packets")
+    assert main([*args, "--ordered-roster", str(tmp_path / "missing")]) == 1
+    result = json.loads(capsys.readouterr().out)
+    assert result["commitment_mismatches"] == ["packets"]
+    assert "ordered_roster_sha256" not in result and "pairs" not in result
+
+
+@pytest.mark.parametrize("bad", [None, [], ["slot"] * 144, ["slot"] * 143 + [[]]])
+def test_invalid_ordered_roster_stops_before_scoring(command, tmp_path, capsys, bad):
+    args, _ = command
+    path = tmp_path / "order.json"
+    path.write_text(json.dumps(bad))
+    with pytest.raises(SystemExit) as exc:
+        main([*args, "--ordered-roster", str(path)])
+    output = capsys.readouterr()
+    assert exc.value.code == 2 and not output.out
+    assert "ordered roster" in output.err.splitlines()[-1]
+
+
 def test_optional_response_digest_checks_the_bytes_used_for_scoring(command, capsys):
     args, paths = command
     ledger = paths[3]
@@ -366,12 +417,17 @@ def test_optional_response_digest_checks_the_bytes_used_for_scoring(command, cap
 
 
 @pytest.mark.parametrize("option", [
-    "--run-status", "--packets-sha256", "--keys-sha256", "--assignments-sha256", "--responses-sha256",
+    "--run-status", "--packets-sha256", "--keys-sha256", "--assignments-sha256",
+    "--responses-sha256", "--ordered-roster",
 ])
 def test_cli_rejects_conflicting_values_in_either_order(command, option, capsys):
     args, paths = command
     if option == "--responses-sha256":
         args.extend([option, hashlib.sha256(paths[3].read_bytes()).hexdigest()])
+    if option == "--ordered-roster":
+        roster = paths[2].with_name("order.json")
+        roster.write_text(json.dumps([row[0] for row in json.loads(paths[2].read_bytes())]))
+        args.extend([option, str(roster)])
     other = "failed-execution" if option == "--run-status" else "0" * 64
     for conflict in ([option, other, *args], [*args, f"{option}={other}"]):
         with pytest.raises(SystemExit) as exc:

@@ -19,7 +19,7 @@ independent checks, role restrictions and commitments. No study has been run.
 
 ## Inputs
 
-Use regular files for all five inputs. Links to regular files work.
+Use regular files for all inputs. Links to regular files work.
 Save piped data to a file first and keep the paths stable during the check.
 If the command encounters an unreadable file or a named pipe, it names
 the input on stderr and exits 2 without a report. A commitment mismatch
@@ -64,6 +64,23 @@ python -m calibration.dissent_transmission.report \
   --assignments-sha256 "$ASSIGNMENTS_SHA256" --run-status completed
 ```
 
+## Comparing the published slot order
+
+To check the first column of `assignments.json` against the order published
+before collection, add `--ordered-roster order.json`. Supply the original
+144 distinct slot IDs in the frozen permutation as a single JSON array of
+strings. Rebuilding this list from the disclosed assignments would make
+the comparison meaningless.
+
+The command checks the three salted commitments first. It then compares
+the decoded IDs in order before reading replies. An invalid roster or a
+difference exits 2 without a report. For a difference, stderr gives the
+first differing position, starting at 1. A match adds `ordered_roster_sha256`
+to the report so others can identify the exact file used, including its
+whitespace. The command does not verify when that file was published or
+the order in which requests were sent. Check the original logs separately.
+Replies still match by slot ID. Omit the option to skip this comparison.
+
 ## Checking the locked response file
 
 Two files can cover the same slots and give different results. If you
@@ -93,9 +110,9 @@ file being scored cannot establish which version was locked.
   coverage audit without scores. Mismatched commitments identify the
   affected files and stop before scoring.
 * **Exit 2** indicates a file or input format error. Conflicting values
-  for the same commitment or run status stop the command before scoring.
+  for the same option stop the command before scoring.
   Repeating the same value is allowed.
-  JSON decoding errors name the salts, keys, assignments or replies
+  JSON decoding errors name the affected input
   on stderr. This includes nesting beyond the decoder limit. No report
   is written for these errors.
   A matching key commitment only identifies the file. The report checks
