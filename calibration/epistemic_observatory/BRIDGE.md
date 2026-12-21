@@ -41,6 +41,36 @@ verifier, experiment runner, adaptive probe selector or operational gate.
    reviews are retained, not adjudicated. No review grants standing or
    authorization.
 
+## Retain the review artifact
+
+Use `review_bytes` to save the exact JSON bytes for the reviews in their
+supplied order. They contain reviewer IDs, target digests, dispositions and
+verbatim rationales. Treat them as potentially private. Keep the bytes with
+the interpretation even if a dispute or unresolved review prevents a report.
+An empty tuple encodes as `[]`.
+
+Given a `plan` and the `measurement` returned by `measure`, check the review
+artifact against the report when one exists.
+
+```python
+from hashlib import sha256
+import json
+from calibration.epistemic_observatory.evidence_bridge import review_bytes
+
+raw = review_bytes(measurement.reviews)
+if measurement.report_bytes is not None:
+    inputs = json.loads(measurement.report_bytes)["provenance"]["input_artifacts"]
+    expected = next(item["sha256"] for item in inputs
+                    if item["identifier"] == plan.identifier + "-reviews")
+    if sha256(raw).hexdigest() != expected:
+        raise ValueError("Review artifact differs from the report")
+```
+
+Save `raw` without adding a newline or reformatting the JSON. Reordering
+reviews changes the bytes. Reviews attached later via `attach_report_reviews`
+target the report itself. Keep their tuple as a separate artifact using the
+same encoder. Encoding alone does not check targets or reviewer eligibility.
+
 ## Binding paths
 
 Indices are zero-based in the supplied immutable tuples, not inferred from

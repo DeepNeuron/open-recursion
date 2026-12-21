@@ -1,4 +1,5 @@
 from dataclasses import replace
+from hashlib import sha256
 import json
 from pathlib import Path
 
@@ -78,6 +79,45 @@ def test_interpretation_preserves_supplementary_characters():
     states = ("\U0001f680", None, "\U0001f681")
     plan = make(b.RetentionInput(states, 1))
     assert json.loads(b.interpretation_bytes(plan))["spec"]["states"] == list(states)
+
+
+def test_review_bytes_match_existing_report_pin_in_supplied_order():
+    plan = make(b.RetentionInput(("a", "b"), 1), "study")
+    reviews = (replace(review(plan, reviewer="Zé"), rationale='A "quoted" line\n🚀'),
+               review(plan, reviewer="A"))
+    result = b.measure(ARCHIVE, plan, reviews)
+    raw = b.review_bytes(result.reviews)
+    inputs = json.loads(result.report_bytes)["provenance"]["input_artifacts"]
+    assert {"identifier": "study-reviews", "sha256": sha256(raw).hexdigest()} in inputs
+    rows = json.loads(raw)
+    assert [r["reviewer"] for r in rows] == ["Zé", "A"]
+    assert rows[0]["rationale"] == reviews[0].rationale
+    assert b.review_bytes(reviews[::-1]) != raw
+
+
+def test_review_bytes_preserve_the_reference_encoding():
+    declaration = b.Review("Zé", "a" * 64, b.Disposition.DISPUTE, "line 1\nline 2")
+    assert b.review_bytes((declaration,)) == (
+        b'[{"disposition":"dispute","rationale":"line 1\\nline 2",'
+        b'"reviewer":"Z\\u00e9","target_sha256":"' + b"a" * 64 + b'"}]'
+    )
+
+
+def test_review_bytes_retain_dissent_without_a_report():
+    plan = make(b.RetentionInput(("a", "b"), 1))
+    reviews = (review(plan, b.Disposition.DISPUTE), review(plan, b.Disposition.UNRESOLVED, "other"))
+    result = b.measure(ARCHIVE, plan, reviews)
+    assert result.report_bytes is None
+    rows = json.loads(b.review_bytes(result.reviews))
+    assert [row["disposition"] for row in rows] == ["dispute", "unresolved"]
+    assert [row["reviewer"] for row in rows] == ["reviewer", "other"]
+    assert b.review_bytes(()) == b"[]"
+
+
+@pytest.mark.parametrize("reviews", [[], (None,)])
+def test_review_bytes_require_typed_immutable_declarations(reviews):
+    with pytest.raises(ValueError, match="immutable review declarations"):
+        b.review_bytes(reviews)
 
 
 def test_missing_disputed_and_stale_review():
