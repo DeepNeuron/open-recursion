@@ -3,7 +3,7 @@ import argparse
 from collections import Counter, defaultdict
 import hashlib
 import json
-from pathlib import Path
+import os
 import re
 from stat import S_ISREG
 
@@ -103,9 +103,10 @@ def _decode_json(raw, label):
 def _read_file(path, label):
     try:
         # Opening a named pipe can wait indefinitely for a writer.
-        if not S_ISREG(path.stat().st_mode):
+        if not S_ISREG(os.stat(path).st_mode):
             raise ValueError(f"{label}: expected a regular file at {str(path)!r}")
-        return path.read_bytes()
+        with open(path, "rb") as stream:
+            return stream.read()
     except OSError as exc:
         raise ValueError(f"{label}: {exc}") from exc
 
@@ -119,10 +120,13 @@ def _read_ledger(path, expected, side):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("roster", type=Path)
-    parser.add_argument("ledger", type=Path)
-    parser.add_argument("--compare-with", type=Path, action="append", metavar="LEDGER",
-                        help="count status pairs by planned ID against a second ledger")
+    # Keep the supplied spelling through argument comparison, stat and open.
+    # Path("ledger/") would silently select the regular file "ledger".
+    parser.add_argument("roster")
+    parser.add_argument("ledger")
+    parser.add_argument("--compare-with", action="append", metavar="LEDGER",
+                        help="count status pairs by planned ID against a second ledger "
+                             "(repeat only with the same spelling)")
     parser.add_argument("--roster-sha256", required=True, action="append",
                         help="digest published before observation")
     parser.add_argument("--ledger-sha256", action="append", metavar="SHA256",
