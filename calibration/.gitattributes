@@ -1,0 +1,5 @@
+# The paired-review example checks exact file digests. The Observatory
+# demo includes the fixture digest in every report. Preserve the Git bytes.
+paired-review/example/key.json -text
+paired-review/example/grades.json -text
+epistemic_observatory/demo_fixtures/investigation.json -text

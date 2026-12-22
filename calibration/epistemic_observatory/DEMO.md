@@ -55,6 +55,11 @@ reports spanning the four registered instrument types and two retention
 controls. No private data are involved. The declared code revision is null:
 the module does not infer or verify its execution environment.
 
+Every report includes the fixture digest. A change in line endings alone
+can change all five fingerprints without changing the summary. If an older
+checkout converted the fixture to CRLF, compare with a fresh checkout of
+the same revision.
+
 ## Known answers
 
 | Report | Expected illustrative observation |

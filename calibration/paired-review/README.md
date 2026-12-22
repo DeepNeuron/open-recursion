@@ -28,6 +28,11 @@ python3 calibration/paired-review/score.py --example \
   calibration/paired-review/example/key.json calibration/paired-review/example/grades.json
 ```
 
+The example key and grades use the exact bytes stored in Git. If an older
+checkout converted them to CRLF, try the command in a fresh checkout with
+the published digest. Recomputing the digest from a changed key would
+defeat the check.
+
 Supply the digest committed before the run. If a wrapper repeats
 `--key-sha256`, every value must agree. Conflicting values or a mismatch
 with the exact key bytes cause exit 2 with no score report.
