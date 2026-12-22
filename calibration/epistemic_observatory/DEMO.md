@@ -47,7 +47,7 @@ python -m calibration.epistemic_observatory.demo
 python -m pytest tests/test_epistemic_observatory_demo.py -q
 ```
 
-The module reads only its packaged
+Without arguments, the module reads only its packaged
 [fixed fixture](demo_fixtures/investigation.json) and prints a deterministic
 JSON bundle to stdout. Redirect stdout to a local file if desired. There
 are no additional dependencies or live services. The bundle has five
@@ -89,3 +89,36 @@ is produced. Each instrument retains its own interpretation limits.
 The demonstration computes only these fixed descriptive measurements;
 it does not adapt, optimize, train or act. A human may inspect and share the
 synthetic bundle. B-0001 and OBJ-0001 remain unchanged.
+
+## Check a saved bundle
+
+```sh
+python -m calibration.epistemic_observatory.demo > demo.json
+python -m calibration.epistemic_observatory.demo --check demo.json
+```
+
+The second command reruns the packaged example and compares the whole
+bundle, including the summary, checkpoint, five reports and their hashes.
+A report and its updated hash can agree with each other while differing
+from the original example. The saved file supplies no instrument inputs.
+
+Use a regular local UTF-8 JSON file or a link to one. A directory suffix
+such as `demo.json/` or `demo.json/.` is invalid and exits 2.
+
+Indentation, line endings, object key order and equivalent string escapes
+may differ. Array order and number spelling must match the reference
+output. For example, `1`, `1.0` and `true` differ.
+
+- Exit 0 prints a short confirmation.
+- Exit 1 names the differing sections or reports on stderr.
+- Exit 2 indicates an invalid invocation, unreadable file or invalid JSON
+  object, including duplicate keys. It also indicates that the packaged
+  fixture could not produce a reference bundle.
+
+Both export and comparison require a readable, regular UTF-8 fixture file
+with unique JSON keys. Each retention control must appear exactly once so
+that every summary value refers to a single report. If the fixture cannot
+be used, both commands stop before printing a bundle or comparison result.
+
+A match is relative to the current checkout and Python environment. It
+does not establish who created the file or which code produced it.

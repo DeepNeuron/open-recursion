@@ -1,6 +1,8 @@
-"""Human-run, fixed synthetic demonstration; no inference or external I/O."""
+"""Run the fixed synthetic demonstration or check a saved copy offline."""
+import argparse
 from hashlib import sha256
 import json
+import os
 from pathlib import Path
 
 from calibration.epistemic_circularity import circularity as circ
@@ -13,6 +15,16 @@ from calibration.epistemic_observatory.report import (
 
 _FIXTURE = Path(__file__).with_name("demo_fixtures") / "investigation.json"
 _ARTICLE = "https://deepprasad.substack.com/p/clear-part-ii-instruments-for-the"
+
+
+def _parse_object(text, **options):
+    from calibration.epistemic_observatory.frozen_archive import _reject_constant, _unique_object
+
+    value = json.loads(text, object_pairs_hook=_unique_object, parse_constant=_reject_constant,
+                       **options)
+    if not isinstance(value, dict):
+        raise ValueError("expected a JSON object")
+    return value
 
 
 def _reports(fixture):
@@ -53,10 +65,17 @@ def run_demo() -> dict:
     The demonstration does not accept arbitrary data, execute probes, grade
     text, select future measurements or modify any model or research record.
     """
+    if not _FIXTURE.is_file():
+        raise ValueError("expected a regular demo fixture")
     raw = _FIXTURE.read_bytes()
-    fixture = json.loads(raw)
+    fixture = _parse_object(raw.decode("utf-8"))
     if fixture["fixture_version"] != "0.1" or fixture["evidence_class"] != "synthetic":
         raise ValueError("unsupported demo fixture")
+    # The summary indexes reports by ID. A duplicate would silently replace
+    # the first measurement while leaving both reports in the checkpoint.
+    controls = fixture["retention_controls"]
+    if len(controls) != 2 or {c["id"] for c in controls} != {"balanced-null", "periodicity-control"}:
+        raise ValueError("expected each retention control exactly once")
     fixture_digest = sha256(raw).hexdigest()
     provenance = Provenance(
         "Open Recursion synthetic demonstrator", EvidenceClass.SYNTHETIC, None,
@@ -114,8 +133,60 @@ def run_demo() -> dict:
     }
 
 
-def main():
-    print(json.dumps(run_demo(), sort_keys=True, ensure_ascii=True, allow_nan=False, indent=2))
+def _parse_bundle(text):
+    def number(token):
+        # Keep the spelling and distinguish numbers from strings, booleans
+        # and arrays. JSON decoding otherwise rounds floats and True == 1.
+        return (token,)
+
+    return _parse_object(text, parse_int=number, parse_float=number)
+
+
+def _differences(saved, expected):
+    # Only print labels from the packaged demo, never supplied content.
+    if saved.keys() - expected.keys():
+        yield "unexpected fields"
+    for key, value in expected.items():
+        if key == "reports" and isinstance(saved.get(key), list) and len(saved[key]) == len(value):
+            for item, reference in zip(saved[key], value):
+                if item != reference:
+                    yield f"report {reference['id']}"
+        elif key not in saved or saved[key] != value:
+            yield key
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
+    parser.add_argument("--check", action="append", metavar="FILE",
+                        help="compare one saved JSON bundle with a fresh synthetic demo")
+    args = parser.parse_args(argv)
+    saved = None
+    if args.check:
+        if len(args.check) != 1:
+            parser.error("supply --check only once")
+        path = args.check[0]
+        # Keep the supplied path for both the file check and the read.
+        # Path would silently drop a trailing separator or "/.".
+        if os.path.basename(path) in ("", ".", "..") or not os.path.isfile(path):
+            parser.exit(2, "Expected a regular file for --check.\n")
+        try:
+            with open(path, encoding="utf-8") as stream:
+                saved = _parse_bundle(stream.read())
+        except (OSError, ValueError, RecursionError):
+            parser.exit(2, "Expected a readable UTF-8 JSON object with unique keys and finite numbers.\n")
+
+    try:
+        output = json.dumps(run_demo(), sort_keys=True, ensure_ascii=True, allow_nan=False, indent=2)
+    except (OSError, ValueError, LookupError, TypeError, RecursionError):
+        # Exit 1 means a completed comparison found a difference.
+        parser.exit(2, "Cannot generate the demo from the packaged fixture investigation.json.\n")
+    if saved is None:
+        print(output)
+        return
+    differences = list(_differences(saved, _parse_bundle(output)))
+    if differences:
+        parser.exit(1, "Saved demo differs in " + ", ".join(differences) + ".\n")
+    print("Saved bundle matches the packaged synthetic demo.")
 
 
 if __name__ == "__main__":
