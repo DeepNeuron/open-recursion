@@ -1,5 +1,5 @@
 """Synthetic archival fixtures only. No response grading or model execution."""
-from dataclasses import FrozenInstanceError, replace
+from dataclasses import FrozenInstanceError, asdict, replace
 from hashlib import sha256
 import json
 import os
@@ -10,6 +10,7 @@ import traceback
 
 import pytest
 
+from calibration.epistemic_observatory import frozen_archive
 from calibration.epistemic_observatory.frozen_archive import (
     Annotation, Archive, FrozenResponse, Probe, archive_bytes, archive_reference,
     manifest, parse_archive, response_sha256, text_sha256,
@@ -84,6 +85,35 @@ def test_stale_text_and_missing_response_rejected():
         Archive("demo", (), (annotation(r),))
 
 
+def test_archive_checks_only_referenced_responses_once(monkeypatch):
+    r, s, t = response(), response("second", "r2"), response("third", "r3")
+    a, b = annotation(r), annotation(s, "a2", label=None)
+    again = replace(a, identifier="a3", annotator="another reviewer")
+    calls = []
+
+    def pin(item):
+        calls.append(item.identifier)
+        return response_sha256(item)
+
+    monkeypatch.setattr(frozen_archive, "response_sha256", pin)
+    unannotated = Archive("demo", (r, s, t), ())
+    assert calls == []
+    archive = replace(unannotated, annotations=(a, b, again))
+    assert sorted(calls) == ["r1", "r2"]
+
+    # An unannotated response is still part of the archive and inventory.
+    edited = replace(archive, responses=(r, s, replace(t, context="new")))
+    assert archive_reference(edited) != archive_reference(archive)
+    row = manifest(edited)["responses"][2]
+    assert row["response_sha256"] == response_sha256(edited.responses[2])
+
+    # Reusing a computed digest must not skip checking a later annotation.
+    with pytest.raises(ValueError, match="pin mismatch"):
+        replace(archive, annotations=(a, b, replace(again, response_sha256=b.response_sha256)))
+    with pytest.raises(ValueError, match="pin mismatch"):
+        replace(archive, responses=(r, replace(s, context="new"), t))
+
+
 def test_duplicate_ids_rejected():
     r = response()
     with pytest.raises(ValueError, match="duplicate response"):
@@ -103,6 +133,32 @@ def test_canonical_order_independent_bytes_and_artifact_reference():
     assert ref.sha256 == sha256(archive_bytes(first)).hexdigest()
     p = Provenance("declared author", EvidenceClass.SYNTHETIC, None, (ref,))
     assert p.input_artifacts == (ref,)
+
+
+def test_inventory_pins_canonical_bytes_without_building_a_whole_archive(monkeypatch):
+    r = response('quoted "line"\r\nδ\\\U0001f310' * 1024, "z")
+    a = replace(annotation(r), label=None, note="\x00\n\t")
+    archives = (
+        Archive("empty", (), ()),
+        Archive('é"', (r, response("", "a")), (a, replace(a, identifier="a0"))),
+    )
+    saved = []
+    for archive in archives:
+        # Independent whole-object encoding checks key order, escaping and separators.
+        obj = {"archive_version": frozen_archive.VERSION, **asdict(archive)}
+        for key in ("responses", "annotations"):
+            obj[key] = sorted(obj[key], key=lambda r: r["identifier"])
+        raw = json.dumps(obj, sort_keys=True, ensure_ascii=True, separators=(",", ":")).encode()
+        assert archive_bytes(archive) == raw
+        saved.append(sha256(raw).hexdigest())
+
+    def forbid_buffering(archive):
+        pytest.fail("a reference should not require a full copy of the archive bytes")
+
+    monkeypatch.setattr(frozen_archive, "archive_bytes", forbid_buffering)
+    for archive, digest in zip(archives, saved):
+        assert archive_reference(archive).sha256 == digest
+        assert manifest(archive)["archive_sha256"] == digest
 
 
 def test_annotation_changes_archive_not_response_digest():

@@ -6,6 +6,7 @@ import argparse
 from dataclasses import dataclass
 from enum import Enum
 from hashlib import sha256
+from io import BytesIO
 import json
 from pathlib import Path
 import re
@@ -51,9 +52,11 @@ def _digest_label(value):
         raise ValueError("expected a lowercase SHA-256 hex digest")
 
 
+_ENCODER = json.JSONEncoder(ensure_ascii=True, sort_keys=True, separators=(",", ":"), allow_nan=False)
+
+
 def _canonical(value):
-    return json.dumps(value, ensure_ascii=True, sort_keys=True,
-                      separators=(",", ":"), allow_nan=False).encode("utf-8")
+    return _ENCODER.encode(value).encode("utf-8")
 
 
 def _sha(raw):
@@ -142,6 +145,11 @@ def response_sha256(response: FrozenResponse) -> str:
     return _sha(_canonical(_response_record(response)))
 
 
+def annotation_sha256(annotation: Annotation) -> str:
+    """Pin the complete canonical annotation, including the response it cites."""
+    return _sha(_canonical(_annotation_record(annotation)))
+
+
 @dataclass(frozen=True)
 class Archive:
     identifier: str
@@ -158,15 +166,22 @@ class Archive:
             type(a) is not Annotation for a in self.annotations
         ):
             raise ValueError("annotations must be a tuple of Annotation")
-        pins = {r.identifier: response_sha256(r) for r in self.responses}
-        if len(pins) != len(self.responses):
+        responses = {r.identifier: r for r in self.responses}
+        if len(responses) != len(self.responses):
             raise ValueError("duplicate response identifier")
         if len({a.identifier for a in self.annotations}) != len(self.annotations):
             raise ValueError("duplicate annotation identifier")
+
+        # Only annotations need individual pins here. Verify every citation,
+        # including abstentions, but encode each cited response at most once.
+        pins = {}
         for annotation in self.annotations:
-            if annotation.response_id not in pins:
+            key = annotation.response_id
+            if key not in responses:
                 raise ValueError("annotation references unknown response")
-            if annotation.response_sha256 != pins[annotation.response_id]:
+            if key not in pins:
+                pins[key] = response_sha256(responses[key])
+            if annotation.response_sha256 != pins[key]:
                 raise ValueError("annotation response pin mismatch")
 
     def annotations_for(self, response_id: str) -> tuple[Annotation, ...]:
@@ -178,27 +193,49 @@ class Archive:
                             key=lambda a: a.identifier))
 
 
-def archive_bytes(archive: Archive) -> bytes:
-    """Canonical local archive bytes; contains verbatim response text and notes."""
+def _records(items, record):
+    for i, item in enumerate(sorted(items, key=lambda x: x.identifier)):
+        if i:
+            yield b","
+        yield _canonical(record(item))
+
+
+def _archive_chunks(archive: Archive):
+    """Emit the four v0.1.0 keys in sorted order, encoding one record at a time."""
     if type(archive) is not Archive:
         raise ValueError("expected Archive")
-    return _canonical({
-        "archive_version": VERSION,
-        "identifier": archive.identifier,
-        "responses": [_response_record(r) for r in sorted(archive.responses, key=lambda r: r.identifier)],
-        "annotations": [_annotation_record(a) for a in sorted(archive.annotations, key=lambda a: a.identifier)],
-    })
+    yield b'{"annotations":['
+    yield from _records(archive.annotations, _annotation_record)
+    yield b'],"archive_version":'
+    yield _canonical(VERSION)
+    yield b',"identifier":'
+    yield _canonical(archive.identifier)
+    yield b',"responses":['
+    yield from _records(archive.responses, _response_record)
+    yield b']}'
+
+
+def archive_bytes(archive: Archive) -> bytes:
+    """Canonical local archive bytes; contains verbatim response text and notes."""
+    output = BytesIO()
+    for chunk in _archive_chunks(archive):
+        output.write(chunk)
+    return output.getvalue()
 
 
 def archive_reference(archive: Archive) -> InputArtifact:
-    """Explicit reference for the existing Observatory envelope provenance."""
-    digest = _sha(archive_bytes(archive))
-    return InputArtifact(archive.identifier, digest)
+    """Pin the same canonical JSON without buffering the entire encoded archive."""
+    digest = sha256()
+    for chunk in _archive_chunks(archive):
+        digest.update(chunk)
+    return InputArtifact(archive.identifier, digest.hexdigest())
 
 
-def manifest(archive: Archive) -> dict:
-    """Inventory of IDs and pins only, not a summary of the response labels."""
+def manifest(archive: Archive, *, expected: InputArtifact | None = None) -> dict:
+    """Inventory of IDs and pins only. Check any expected archive pin first."""
     ref = archive_reference(archive)
+    if expected is not None and ref != expected:
+        raise ValueError("archive pin mismatch")
     return {
         "archive_version": VERSION,
         "identifier": ref.identifier,
@@ -211,7 +248,7 @@ def manifest(archive: Archive) -> dict:
         "annotations": [
             {"identifier": a.identifier, "response_id": a.response_id,
              "response_sha256": a.response_sha256,
-             "annotation_sha256": _sha(_canonical(_annotation_record(a)))}
+             "annotation_sha256": annotation_sha256(a)}
             for a in sorted(archive.annotations, key=lambda a: a.identifier)
         ],
     }

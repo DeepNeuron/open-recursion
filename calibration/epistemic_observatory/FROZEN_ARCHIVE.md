@@ -56,6 +56,13 @@ actually supplied by a human cannot be established by this archive.
 A human reviewer is responsible for the labels and the context in which
 they are used. The implementation does not infer what labels mean.
 
+The [evidence bridge](BRIDGE.md) checks the full archive digest, so
+changing an uncited response or annotation also invalidates the reference.
+For individual citations it computes `response_sha256` on each cited
+response and `annotation_sha256` on every annotation for those responses,
+including abstentions. Each binding must supply all those annotation pins
+for each response it cites. The inventory still covers every record.
+
 ## Use locally
 
 From the repository root (Python 3.10+):
@@ -101,6 +108,17 @@ This creates a reference only: it does not evaluate the archive, populate
 a measurement, infer a counterfactual, or update standing.
 
 ## Fingerprints and privacy
+
+When loading an archive, the annotation check computes the full response
+digest once per referenced response. It checks every annotation against
+that digest, including abstentions. Unannotated responses still participate
+in ID checks, the archive digest and the complete inventory.
+
+`archive_reference` and the inventory hash the canonical JSON one record
+at a time. They use the same bytes as `archive_bytes` without keeping
+a second, fully encoded copy of the archive in memory. The input archive,
+sorted record references and individual encoded records still take space.
+The CLI still reads and parses the whole input file.
 
 Text SHA-256 is computed over exact UTF-8 bytes, without normalization.
 Full response, annotation and archive digests cover the reference Python

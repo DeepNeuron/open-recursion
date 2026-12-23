@@ -1,4 +1,5 @@
 """Explicit, offline interpretation of archived observations; no text grading."""
+from collections import defaultdict
 from dataclasses import asdict, dataclass
 from enum import Enum
 from hashlib import sha256
@@ -8,7 +9,10 @@ import re
 from calibration.epistemic_circularity import circularity as circ
 from calibration.temporal_metrology import temporal
 from calibration.counterfactual_coherence import coherence as cf
-from calibration.epistemic_observatory.frozen_archive import Archive, archive_reference, manifest
+from calibration.epistemic_observatory import frozen_archive
+from calibration.epistemic_observatory.frozen_archive import (
+    Archive, archive_reference, manifest as manifest,
+)
 from calibration.epistemic_observatory.report import (
     EvidenceClass, InputArtifact, Provenance, _check_text, canonical_bytes,
 )
@@ -193,26 +197,30 @@ def validate_bindings(archive, plan):
         raise ValueError("expected Archive and Interpretation")
     if archive_reference(archive) != plan.archive:
         raise ValueError("archive pin mismatch")
-    inventory = manifest(archive)
-    responses = {r["identifier"]: r for r in inventory["responses"]}
-    annotations = {a["identifier"]: a for a in inventory["annotations"]}
+
+    # The archive pin covers every record. Individual pins are only needed
+    # for cited responses and *all* their annotations, even omitted ones.
+    cited = {p.response_id for b in plan.bindings for p in b.evidence}
+    responses = {r.identifier: frozen_archive.response_sha256(r)
+                 for r in archive.responses if r.identifier in cited}
+    annotations = defaultdict(dict)
+    for a in archive.annotations:
+        if a.response_id in cited:
+            annotations[a.response_id][a.identifier] = frozen_archive.annotation_sha256(a)
+
     for b in plan.bindings:
+        supplied = {}
         for p in b.evidence:
-            r = responses.get(p.response_id)
-            if r is None or r["response_sha256"] != p.response_sha256:
+            if responses.get(p.response_id) != p.response_sha256:
                 raise ValueError("unknown or stale response pin")
+            # A bare response pin still requires coverage of any archived annotations.
+            ids = supplied.setdefault(p.response_id, set())
             if p.annotation_id is not None:
-                a = annotations.get(p.annotation_id)
-                if (a is None or a["annotation_sha256"] != p.annotation_sha256
-                        or a["response_id"] != p.response_id):
+                if annotations[p.response_id].get(p.annotation_id) != p.annotation_sha256:
                     raise ValueError("unknown, stale or mismatched annotation pin")
-        # Do not permit a mapping to silently omit another annotation on the same response.
-        for response_id in {p.response_id for p in b.evidence}:
-            required = {a["identifier"] for a in annotations.values()
-                        if a["response_id"] == response_id}
-            supplied = {p.annotation_id for p in b.evidence
-                        if p.response_id == response_id and p.annotation_id is not None}
-            if required != supplied:
+                ids.add(p.annotation_id)
+        for response_id, ids in supplied.items():
+            if ids != annotations[response_id].keys():
                 raise ValueError("binding omits archived annotations")
 
 
@@ -293,11 +301,12 @@ def measure(archive, plan, reviews):
 
 def attach_report_reviews(measurement, reviews):
     """Retain declared post-measurement reviews; never ratify or assign standing."""
-    if type(measurement) is not Measurement or measurement.report_sha256 is None:
+    if type(measurement) is not Measurement or measurement.report_bytes is None:
         raise ValueError("no report to review")
     if type(reviews) is not tuple or any(type(r) is not Review for r in reviews):
         raise ValueError("expected immutable review declarations")
-    if any(r.target_sha256 != measurement.report_sha256 for r in reviews):
+    target = measurement.report_sha256
+    if any(r.target_sha256 != target for r in reviews):
         raise ValueError("stale report review")
     if len({r.reviewer for r in reviews}) != len(reviews):
         raise ValueError("duplicate report review identity")
