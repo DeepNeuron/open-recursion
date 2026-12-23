@@ -236,6 +236,24 @@ def _closed(value, keys):
     return value
 
 
+def _regular_file(path):
+    # Opening a named pipe can wait indefinitely for a writer.
+    try:
+        return path.is_file()
+    except (OSError, ValueError):
+        return False
+
+
+def _response_category(record, field, enum_type):
+    # Enum(value) includes the rejected value in its error. A misplaced
+    # response or note could then appear in the caller's traceback.
+    value = record[field]
+    for member in enum_type:
+        if member.value == value:
+            return member
+    raise ValueError(f"invalid response {field}")
+
+
 def parse_archive(raw: bytes) -> Archive:
     """Read a local JSON archive strictly; no automatic annotation generation."""
     if type(raw) is not bytes:
@@ -243,7 +261,7 @@ def parse_archive(raw: bytes) -> Archive:
     try:
         root = json.loads(raw.decode("utf-8"), object_pairs_hook=_unique_object,
                           parse_constant=_reject_constant)
-    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+    except (UnicodeDecodeError, json.JSONDecodeError, RecursionError) as exc:
         raise ValueError("invalid UTF-8 JSON archive") from exc
     _closed(root, ("archive_version", "identifier", "responses", "annotations"))
     if root["archive_version"] != VERSION:
@@ -255,8 +273,8 @@ def parse_archive(raw: bytes) -> Archive:
         r = _closed(entry, ("identifier", "probe", "text", "source", "collected_by",
                             "evidence_class", "context"))
         responses.append(FrozenResponse(
-            r["identifier"], Probe(r["probe"]), r["text"], r["source"],
-            r["collected_by"], EvidenceClass(r["evidence_class"]), r["context"],
+            r["identifier"], _response_category(r, "probe", Probe), r["text"], r["source"],
+            r["collected_by"], _response_category(r, "evidence_class", EvidenceClass), r["context"],
         ))
     annotations = []
     for entry in root["annotations"]:
@@ -268,11 +286,14 @@ def parse_archive(raw: bytes) -> Archive:
 
 def main():
     parser = argparse.ArgumentParser(description=(
-        "Validate an explicitly supplied local archive and print its ID/hash inventory. "
+        "Validate a local archive and print its ID/hash inventory. "
+        "Supply a regular file or a link to one. "
         "No response text, notes, or annotation labels are printed."
     ))
     parser.add_argument("archive", type=Path, help="local UTF-8 archive JSON")
     args = parser.parse_args()
+    if not _regular_file(args.archive):
+        parser.exit(2, "Invalid or unreadable frozen response archive.\n")
     try:
         result = manifest(parse_archive(args.archive.read_bytes()))
     except (OSError, ValueError):

@@ -2,9 +2,11 @@
 from dataclasses import FrozenInstanceError, replace
 from hashlib import sha256
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
+import traceback
 
 import pytest
 
@@ -134,6 +136,19 @@ def test_malformed_or_unrecognized_archive_rejected(raw):
         parse_archive(raw)
 
 
+@pytest.mark.parametrize("field", ["probe", "evidence_class"])
+@pytest.mark.parametrize("value", ["PRIVATE-VALUE", {"text": ["PRIVATE-VALUE"]}])
+def test_invalid_response_category_names_field_without_echoing_input(field, value):
+    obj = json.loads(archive_bytes(Archive("demo", (response(),), ())))
+    obj["responses"][0][field] = value
+    raw = json.dumps(obj).encode()
+    with pytest.raises(ValueError) as error:
+        parse_archive(raw)
+    # Include any chained exception a caller would normally see.
+    assert "PRIVATE-VALUE" not in "".join(traceback.format_exception(error.value))
+    assert field in str(error.value)
+
+
 def test_nested_duplicate_key_and_extra_field_rejected():
     base = archive_bytes(Archive("demo", (response(),), ()))
     duplicate = base.replace(b'"collected_by":"collector"', b'"collected_by":"a","collected_by":"b"')
@@ -174,3 +189,43 @@ def test_cli_manifest_repeatable_and_fails_without_echoing_private_input(tmp_pat
     failed = subprocess.run(cmd, cwd=ROOT, capture_output=True)
     assert failed.returncode == 2
     assert b"PRIVATE-RESPONSE" not in failed.stdout + failed.stderr
+
+
+def test_decoder_recursion_limit_is_an_invalid_archive(monkeypatch):
+    # The decoder's nesting limit depends on the Python version and platform.
+    def too_deep(*args, **kwargs):
+        raise RecursionError("PRIVATE-DETAIL")
+
+    monkeypatch.setattr(json, "loads", too_deep)
+    with pytest.raises(ValueError, match="invalid UTF-8 JSON archive"):
+        parse_archive(b"[]")
+
+
+@pytest.mark.skipif(not hasattr(os, "mkfifo"), reason="named pipes unavailable")
+def test_cli_rejects_named_pipe_without_waiting_for_a_writer(tmp_path):
+    path = tmp_path / "PRIVATE-ARCHIVE.json"
+    os.mkfifo(path)
+    cmd = [sys.executable, "-m", "calibration.epistemic_observatory.frozen_archive", str(path)]
+    failed = subprocess.run(cmd, cwd=ROOT, capture_output=True, timeout=5)
+    assert failed.returncode == 2
+    assert failed.stdout == b""
+    assert failed.stderr == b"Invalid or unreadable frozen response archive.\n"
+
+
+def test_cli_stops_on_file_type_lookup_error(monkeypatch, capsys):
+    from calibration.epistemic_observatory import frozen_archive
+
+    def denied(path):
+        raise PermissionError("PRIVATE-PATH")
+
+    def unexpected_read(path):
+        pytest.fail("opened a path without a successful file type check")
+
+    monkeypatch.setattr(sys, "argv", ["frozen_archive", str(FIXTURE)])
+    monkeypatch.setattr(Path, "is_file", denied)
+    monkeypatch.setattr(Path, "read_bytes", unexpected_read)
+    with pytest.raises(SystemExit) as exc:
+        frozen_archive.main()
+    captured = capsys.readouterr()
+    assert exc.value.code == 2 and not captured.out
+    assert captured.err == "Invalid or unreadable frozen response archive.\n"
