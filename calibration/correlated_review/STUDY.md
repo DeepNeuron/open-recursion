@@ -96,5 +96,25 @@ summaries show counts and rates for each sibling type, rule and focal model.
 Zero denominators give null rates. Descriptive counts cannot establish
 independence, assess a reviewer or change standing.
 
+## Which pairs gave the same wrong answer?
+
+Add `--by-pair` to the command above or pass `by_pair=True` to `study`.
+Each `overall`, rule and focal summary then includes `by_pair` alongside
+the pooled `within` and `across` counts. For example,
+`altered.overall.by_pair["A1-A2"]` covers the two first passes by A on
+the 24 altered reports. The other pairs are B1-B2, A1-B1, A1-B2, A2-B1
+and A2-B2.
+
+A pooled count of 24 identical mistakes in 48 within-model pairs could
+mean 12 for each model or 24 for one and zero for the other. Check
+`usable` alongside `planned`. If either answer is unusable, the pair
+contributes only to `planned`.
+
+`both_wrong` counts pairs where both answers were wrong. `same_wrong`
+counts those that gave the same wrong number. Both rates divide by
+`usable` and are null when it is zero. Pairs share answers and cannot
+be counted as independent observations. The option leaves the primary
+contrast and interval unchanged. Runs with issues have no breakdown.
+
 For reproducible synthetic controls, run
 `python -m pytest tests/test_correlated_study.py -q`.

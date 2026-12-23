@@ -50,6 +50,73 @@ def test_positive_control_counts_and_clean_harm(fixture):
     assert report["altered"]["by_focal"]["B1"]["planned"] == 12
 
 
+def test_by_pair_distinguishes_opposite_patterns_hidden_by_pooling(fixture):
+    plan, ledger = fixture
+    summaries = []
+    for answers in [("031", "31", "32", "33"), ("32", "33", "031", "31")]:
+        for family in plan["families"]:
+            for slot, answer in zip(FIRST, answers):
+                replace(ledger, f"{family['id']}/altered/{slot}", "reported", answer)
+        pooled = study(plan, ledger, completed=True)
+        detailed = study(plan, ledger, completed=True, by_pair=True)
+        assert "by_pair" not in pooled["altered"]["overall"]
+        assert detailed["primary"] == pooled["primary"]
+        assert detailed["altered"]["overall"]["within"]["same_wrong_rate"] == 0.5
+        summaries.append((pooled, detailed["altered"]["overall"]["by_pair"]))
+    (left, a), (right, b) = summaries
+    assert left == right
+    assert (a["A1-A2"]["same_wrong"], a["B1-B2"]["same_wrong"]) == (24, 0)
+    assert (b["A1-A2"]["same_wrong"], b["B1-B2"]["same_wrong"]) == (0, 24)
+
+
+def test_by_pair_denominators_and_groups(fixture):
+    plan, ledger = fixture
+    replace(ledger, "x00/altered/A2", "reported", "10 units")
+    replace(ledger, "x01/altered/B2", "failed")
+    replace(ledger, "x02/altered/B2", "reported", "18")
+    replace(ledger, "x03/altered/A1", "reported", "10")
+    report = study(plan, ledger, completed=True, by_pair=True)
+    overall = report["altered"]["overall"]["by_pair"]
+    assert overall["A2-B2"] == dict(planned=24, usable=22, both_wrong=22, same_wrong=21,
+                                    both_wrong_rate=1, same_wrong_rate=21 / 22)
+    assert overall["A1-B1"]["both_wrong_rate"] == 23 / 24
+    assert report["altered"]["by_rule"]["replacement"]["by_pair"]["A2-B2"]["usable"] == 6
+    assert report["altered"]["by_focal"]["A1"]["by_pair"]["A2-B2"]["usable"] == 10
+    groups = {"within": ("A1-A2", "B1-B2"), "across": ("A1-B1", "A1-B2", "A2-B1", "A2-B2")}
+    for sibling in SIBLINGS:
+        s = report[sibling]
+        for group in [s["overall"], *s["by_rule"].values(), *s["by_focal"].values()]:
+            for kind, names in groups.items():
+                for key in ("planned", "usable", "both_wrong", "same_wrong"):
+                    assert sum(group["by_pair"][name][key] for name in names) == group[kind][key]
+
+
+def test_by_pair_respects_the_scoring_gate(fixture):
+    plan, ledger = fixture
+    with pytest.raises(ValueError, match="by_pair"):
+        study(plan, ledger, completed=True, by_pair="false")
+    replace(ledger, "x23/altered/cited", "unrun")
+    failed = study(plan, ledger, completed=True, by_pair=True)
+    assert failed == study(plan, ledger, completed=True)
+    assert "clean" not in failed and "altered" not in failed
+
+
+def test_by_pair_cli_missing_and_failed_runs(command, capsys):
+    args, (_, responses) = command
+    ledger = json.loads(responses.read_bytes())
+    for i in range(24):
+        replace(ledger, f"x{i:02d}/clean/A2", "failed")
+    responses.write_text(json.dumps(ledger))
+    assert main(args + ["--by-pair"]) == 0
+    pairs = json.loads(capsys.readouterr().out)["clean"]["overall"]["by_pair"]
+    assert pairs["A1-A2"] == dict(planned=24, usable=0, both_wrong=0, same_wrong=0,
+                                  both_wrong_rate=None, same_wrong_rate=None)
+    assert pairs["A1-B1"]["same_wrong_rate"] == 0
+    assert main(args[:-1] + ["failed-execution", "--by-pair"]) == 1
+    failed = json.loads(capsys.readouterr().out)
+    assert failed["primary"] is None and "clean" not in failed and "altered" not in failed
+
+
 def test_seeded_interval_is_paired_stratified_and_order_invariant(fixture):
     plan, ledger = fixture
     for i in range(24):
