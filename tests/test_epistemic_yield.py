@@ -116,6 +116,7 @@ def test_f_missing_annotations(missing):
     assert r.retrieval.value is None and r.retrieval.numerator is None
     assert r.retrieval.denominator == 1
     assert r.retrieval.status == "indeterminate"
+    assert r.retrieval.reasons == ("missing-human-annotation",)
 
 
 def test_missing_review_quality_and_missing_entire_reviewer():
@@ -149,6 +150,34 @@ def test_h_disagreement_preserved_without_mean():
     assert result.frontiers[1].nondominated == ("baseline",)
 
 
+@pytest.mark.parametrize("reviewed_arm", ["baseline", "augmented"])
+def test_missing_other_arm_keeps_known_quality_disagreement(reviewed_arm):
+    aug = arm("contested", 4, 1)
+    rated = BASE if reviewed_arm == "baseline" else aug
+    exp = y.Experiment(BASE, (aug,), ("one", "two"), (
+        annotation(BASE, "one", 5), annotation(aug, "one", 8),
+        annotation(rated, "two", 0),
+    ))
+    result = y.audit(exp).comparisons[0]
+    assert result.quality_disagreement
+    assert result.decision_status == "indeterminate"
+    assert result.measurements[0].decision.value == F(3, 2)
+    missing = result.measurements[1].decision
+    assert missing.value is None and missing.reasons == ("missing-human-annotation",)
+
+
+def test_quality_disagreement_needs_two_independent_scores_on_the_same_arm():
+    aug = arm("extra", 4, 1)
+    exp = y.Experiment(BASE, (aug,), ("one", "two", "three"), (
+        annotation(BASE, "one", 5), annotation(aug, "two", 8),
+        annotation(BASE, "two", None),
+        replace(annotation(aug, "three", 3), independently_reviewed=False),
+    ))
+    result = y.audit(exp).comparisons[0]
+    assert not result.quality_disagreement
+    assert result.decision_status == "indeterminate"
+
+
 def test_disagreement_same_scalar_different_evidence_dimensions():
     aug = arm("contested", 4, 1)
     exp = y.Experiment(BASE, (aug,), ("one", "two"), (
@@ -159,6 +188,49 @@ def test_disagreement_same_scalar_different_evidence_dimensions():
     result = y.audit(exp).comparisons[0]
     assert result.retrieval_status == "disagreement"
     assert result.decision_status == "measured"
+
+
+@pytest.mark.parametrize("baseline", [False, True])
+@pytest.mark.parametrize("gap", ["omitted", "incomplete"])
+def test_shared_item_disagreement_survives_a_gap_elsewhere(baseline, gap):
+    first = arm("first", 4, 1)
+    second = arm("second", 4, 1)
+    rated = replace(first, evidence=first.evidence + second.evidence)
+    one = annotation(rated, "one", 5)
+    two = annotation(rated, "two", 5)
+    # The second occurrence is disputed. The first is absent or incomplete.
+    dispute = replace(two.evidence[1], correctness=y.Finding.NO)
+    items = (dispute,)
+    if gap == "incomplete":
+        items += (replace(two.evidence[0], contribution=None),)
+    base, aug = (rated, BASE) if baseline else (BASE, rated)
+    result = y.audit(y.Experiment(base, (aug,), ("one", "two"),
+                                  (one, replace(two, evidence=items))))
+    if baseline:
+        assert result.baseline_evidence_disagreement
+        assert result.baseline_retrieval_status == "indeterminate"
+        rows = result.baseline_retrieval
+    else:
+        comparison = result.comparisons[0]
+        assert comparison.evidence_disagreement
+        assert comparison.retrieval_status == "indeterminate"
+        rows = comparison.measurements
+    assert rows[0].retrieval.value == 2
+    assert rows[1].retrieval.numerator is rows[1].retrieval.value is None
+    assert rows[1].retrieval.reasons == ("missing-human-annotation",)
+
+
+def test_disagreement_is_specific_to_the_evidence_occurrence():
+    first = arm("first", 4, 1)
+    pin1 = first.evidence[0].artifact
+    repeated = replace(first.evidence[0], artifact=replace(pin1, identifier="repeat"))
+    rated = replace(first, evidence=first.evidence + (repeated,))
+    one = annotation(rated, "one", 5)
+    two = annotation(rated, "two", 5, correctness=y.Finding.NO)
+    reviews = (replace(one, evidence=one.evidence[:1]), replace(two, evidence=two.evidence[1:]))
+    result = y.audit(y.Experiment(BASE, (rated,), ("one", "two"), reviews))
+    assert not result.comparisons[0].evidence_disagreement
+    assert result.comparisons[0].retrieval_status == "indeterminate"
 
 
 def test_i_pareto_frontier_tradeoff_and_equal_point():
@@ -230,6 +302,20 @@ def test_incomparable_or_missing_cost(case):
     assert result.frontiers[0].status == "indeterminate"
     if case == "conditions":
         assert r.numerator == 1 and r.denominator == 2
+
+
+@pytest.mark.parametrize("change", [{"rubric": pin("other-rubric")}, {"quality_unit": "other-unit"}])
+def test_incomparable_quality_is_not_a_missing_annotation(change):
+    aug = arm("different", 4, 1, protocol=replace(PROTOCOL, **change))
+    exp = experiment(aug, 6, 1)
+    decision = measurement(exp).decision
+    assert decision.status == "indeterminate"
+    assert decision.numerator is None and decision.denominator == 2 and decision.value is None
+    assert decision.reasons == ("incomparable-protocol",)
+
+    # Keep both reasons when a reviewer omits a score.
+    missing = measurement(experiment(aug, None, 1)).decision
+    assert missing.reasons == ("incomparable-protocol", "missing-human-annotation")
 
 
 def test_unreviewed_and_stale_annotations():
