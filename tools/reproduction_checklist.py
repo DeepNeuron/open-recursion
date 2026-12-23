@@ -50,6 +50,12 @@ def report(record_id, root):
          {"metrics": plan["metrics"], "analysis": plan["analysis_plan"]})
     task("Record discrepancies, failures and independence limits",
          {"outcome": result["outcome"], "summary": result["summary"]})
+    if trail["verifications"]:
+        # Point to every direct check without disclosing prior judgments.
+        links = [{key: row[key] for key in ("id", "path", "pin_status")}
+                 for row in trail["verifications"]]
+        task("After recording your findings, compare each verification's scope and outcome",
+             {"verifications": links})
     return {"result": trail["result"], "plan": plan["id"], "holds": holds,
             "retraction_reason": result.get("retraction_reason"), "tasks": tasks}
 

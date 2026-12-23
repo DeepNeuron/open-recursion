@@ -95,3 +95,47 @@ def test_checklist_uses_the_records_read_for_the_trail(repo, monkeypatch):
     assert report("RES-0001", repo) == held
     assert result.read_bytes() == reported
     assert not report("RES-0001", repo)["holds"]
+
+
+def test_compare_direct_verifications_after_recording_findings(repo):
+    add_result(repo)
+    original = report("RES-0001", repo)
+    other = verification("VER-0002", "reviewer", "human-affiliated", target="PRE-0001")
+    write(repo, "verifications/VER-0002.yaml", other)
+    assert report("RES-0001", repo) == original
+
+    pin = record_digest(load_yaml(repo / "results/RES-0001.yaml"))
+    dispute = verification("VER-0003", "outsider", "human-external", "reproduction")
+    write(repo, "verifications/VER-0003.yaml",
+          dict(dispute, target_sha256=pin, outcome="disputes", findings="Wrong sign"))
+    write(repo, "verifications/VER-0001.yaml",
+          verification("VER-0001", "reviewer", "human-affiliated"))
+    out = report("RES-0001", repo)
+    assert dict(out, tasks=out["tasks"][:-1]) == original
+    comparison = out["tasks"][-1]
+    assert comparison["done"] is False
+    assert comparison["recorded"] == {"verifications": [
+        {"id": "VER-0001", "path": "verifications/VER-0001.yaml", "pin_status": "unpinned"},
+        {"id": "VER-0003", "path": "verifications/VER-0003.yaml", "pin_status": "matches"},
+    ]}
+
+    # A different judgment should not reveal itself through the checklist.
+    edit(repo, "verifications/VER-0003.yaml",
+         lambda v: v.update(outcome="confirms", findings="Correct sign"))
+    assert report("RES-0001", repo) == out
+
+
+def test_single_historical_verification_preserves_retraction_hold(repo):
+    add_result(repo)
+    pin = record_digest(load_yaml(repo / "results/RES-0001.yaml"))
+    edit(repo, "results/RES-0001.yaml",
+         lambda r: r.update(status="retracted", retraction_reason="Wrong units"))
+    original = report("RES-0001", repo)
+    review = verification("VER-0001", "reviewer", "human-affiliated")
+    write(repo, "verifications/VER-0001.yaml",
+          dict(review, outcome="unable-to-verify", target_sha256=pin))
+    out = report("RES-0001", repo)
+    assert out["holds"] == original["holds"] and out["holds"]
+    assert out["tasks"][-1]["recorded"] == {"verifications": [
+        {"id": "VER-0001", "path": "verifications/VER-0001.yaml", "pin_status": "historical"},
+    ]}
