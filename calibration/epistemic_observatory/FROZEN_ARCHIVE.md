@@ -107,6 +107,37 @@ canonical digest for use in the existing [report envelope](README.md).
 This creates a reference only: it does not evaluate the archive, populate
 a measurement, infer a counterfactual, or update standing.
 
+## Check a saved archive digest
+
+Save the inventory’s `archive_sha256` separately when you freeze the archive.
+To check a later copy, pass that saved value as 64 lowercase hex digits.
+For example, with `ARCHIVE_SHA256` set to the saved value, run
+
+```sh
+python -m calibration.epistemic_observatory.frozen_archive copy.json --archive-sha256 "$ARCHIVE_SHA256"
+```
+
+Removing an annotation can leave every response pin intact. The archive
+digest covers the annotations too. Reformatting JSON or reordering records
+preserves this digest. A checksum of the raw file can differ.
+
+Supply the file name without a directory suffix. With or without the
+digest option, `copy.json/` and `copy.json/.` exit 2 without an inventory.
+
+A match prints the usual inventory. Repeated values must agree.
+The command rejects empty, malformed or conflicting digest arguments
+before reading the archive. A mismatch message means the supplied digest
+was well formed and the parsed archive had a different canonical digest.
+After validating the records and annotation links, the command checks the
+archive digest before building the inventory. It skips the per-entry
+inventory work on a mismatch. Invalid arguments, unreadable archives and
+mismatches exit 2 with a diagnostic on stderr and no inventory.
+Omitting the option prints the usual inventory for a valid archive.
+
+Python callers with a saved archive reference can use
+`manifest(archive, expected=reference)`. This checks both the archive ID
+and its canonical digest and raises `ValueError` on a mismatch.
+
 ## Fingerprints and privacy
 
 When loading an archive, the annotation check computes the full response

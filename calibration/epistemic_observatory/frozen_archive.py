@@ -8,6 +8,7 @@ from enum import Enum
 from hashlib import sha256
 from io import BytesIO
 import json
+import os
 from pathlib import Path
 import re
 
@@ -321,21 +322,51 @@ def parse_archive(raw: bytes) -> Archive:
     return Archive(root["identifier"], tuple(responses), tuple(annotations))
 
 
+def _archive_path(value):
+    # Path drops a trailing separator or "/.", so a nonexistent path
+    # could appear to match the saved digest of a different input.
+    if os.path.basename(value) in ("", ".", ".."):
+        raise argparse.ArgumentTypeError("expected an archive file path")
+    return Path(value)
+
+
+class _ArchiveDigest(argparse.Action):
+    def __call__(self, parser, namespace, value, option_string=None):
+        try:
+            _digest_label(value)
+        except ValueError:
+            parser.exit(2, "--archive-sha256 expects 64 lowercase hex digits.\n")
+        previous = getattr(namespace, self.dest)
+        if previous is not None and value != previous:
+            parser.exit(2, "Conflicting --archive-sha256 values.\n")
+        setattr(namespace, self.dest, value)
+
+
 def main():
     parser = argparse.ArgumentParser(description=(
         "Validate a local archive and print its ID/hash inventory. "
         "Supply a regular file or a link to one. "
         "No response text, notes, or annotation labels are printed."
     ))
-    parser.add_argument("archive", type=Path, help="local UTF-8 archive JSON")
+    parser.add_argument("archive", type=_archive_path, help="local UTF-8 archive JSON")
+    parser.add_argument("--archive-sha256", action=_ArchiveDigest, metavar="SHA256",
+                        help="require this canonical archive digest before printing the inventory")
     args = parser.parse_args()
     if not _regular_file(args.archive):
         parser.exit(2, "Invalid or unreadable frozen response archive.\n")
     try:
-        result = manifest(parse_archive(args.archive.read_bytes()))
+        archive = parse_archive(args.archive.read_bytes())
     except (OSError, ValueError):
         # Do not echo exception content: malformed inputs may contain private text.
         parser.exit(2, "Invalid or unreadable frozen response archive.\n")
+
+    # Both the archive and any supplied digest are valid here. Compare
+    # the expected pin while computing the inventory's single archive hash.
+    pin = InputArtifact(archive.identifier, args.archive_sha256) if args.archive_sha256 else None
+    try:
+        result = manifest(archive, expected=pin)
+    except ValueError:
+        parser.exit(2, "Frozen archive does not match the supplied SHA-256.\n")
     print(json.dumps(result, sort_keys=True, ensure_ascii=True, indent=2))
 
 

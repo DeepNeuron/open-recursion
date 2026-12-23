@@ -232,6 +232,113 @@ def test_immutable_records_and_no_mutable_collections():
         annotation(r).label = "changed"
 
 
+def test_cli_matches_canonical_archive_after_reordering(tmp_path):
+    archive = json.loads(FIXTURE.read_bytes())
+    for key in ("responses", "annotations"):
+        archive[key].reverse()
+    copy = tmp_path / "reordered.json"
+    copy.write_text(json.dumps(archive), encoding="utf-8")
+    cmd = [sys.executable, "-m", "calibration.epistemic_observatory.frozen_archive"]
+    original = subprocess.check_output(cmd + [str(FIXTURE)], cwd=ROOT)
+    digest = json.loads(original)["archive_sha256"]
+    assert sha256(copy.read_bytes()).hexdigest() != digest
+    for pins in ([digest], [digest, digest]):
+        args = [arg for pin in pins for arg in ("--archive-sha256", pin)]
+        assert subprocess.check_output(cmd + [str(copy), *args], cwd=ROOT) == original
+
+
+@pytest.mark.parametrize("with_digest", [False, True])
+def test_cli_rejects_directory_suffix_on_archive(tmp_path, with_digest):
+    path = tmp_path / "private-archive.json"
+    path.write_bytes(FIXTURE.read_bytes())
+    digest = archive_reference(parse_archive(path.read_bytes())).sha256
+    args = ["--archive-sha256", digest] if with_digest else []
+    cmd = [sys.executable, "-m", "calibration.epistemic_observatory.frozen_archive"]
+    for suffix in (os.sep, os.sep + "."):
+        failed = subprocess.run([*cmd, str(path) + suffix, *args], cwd=ROOT, capture_output=True)
+        assert failed.returncode == 2 and not failed.stdout
+        assert failed.stderr and b"private-archive" not in failed.stderr
+
+
+def test_cli_rejects_changed_annotations_before_printing_inventory(tmp_path):
+    r = response("PRIVATE-TEXT", "PRIVATE-ID")
+    first = Archive("demo", (r,), (annotation(r),))
+    path = tmp_path / "archive.json"
+    digest = archive_reference(first).sha256
+    modified = Archive("demo", (r,), ())
+    path.write_bytes(archive_bytes(modified))
+    cmd = [sys.executable, "-m", "calibration.epistemic_observatory.frozen_archive", str(path)]
+    assert json.loads(subprocess.check_output(cmd, cwd=ROOT)) == manifest(modified)
+    failed = subprocess.run(cmd + ["--archive-sha256", digest], cwd=ROOT, capture_output=True)
+    assert failed.returncode == 2
+    assert failed.stdout == b""
+    assert failed.stderr == b"Frozen archive does not match the supplied SHA-256.\n"
+
+
+@pytest.mark.parametrize("pins", [
+    ("",), ("PRIVATE-DIGEST",), ("A" * 64,), ("a" * 64 + "\n",),
+    ("a" * 64, "b" * 64), ("b" * 64, "a" * 64),
+    ("PRIVATE-DIGEST", "a" * 64), ("a" * 64, "PRIVATE-DIGEST"),
+])
+def test_cli_rejects_unusable_digest_arguments_before_reading(pins, monkeypatch, capsys):
+    from calibration.epistemic_observatory import frozen_archive
+
+    def unexpected_read(path):
+        pytest.fail("read the archive with unusable digest arguments")
+
+    args = [arg for pin in pins for arg in ("--archive-sha256", pin)]
+    monkeypatch.setattr(sys, "argv", ["frozen_archive", str(FIXTURE), *args])
+    monkeypatch.setattr(Path, "read_bytes", unexpected_read)
+    with pytest.raises(SystemExit) as exc:
+        frozen_archive.main()
+    assert exc.value.code == 2
+    captured = capsys.readouterr()
+    assert not captured.out
+    assert "--archive-sha256" in captured.err and "PRIVATE-DIGEST" not in captured.err
+    if "PRIVATE-DIGEST" in pins:
+        assert "64 lowercase hex digits" in captured.err
+
+
+def test_cli_checks_the_archive_pin_before_inventory_work(monkeypatch, capsys):
+    from calibration.epistemic_observatory import frozen_archive
+
+    expected = manifest(parse_archive(FIXTURE.read_bytes()))
+    saved = expected["archive_sha256"]
+    calls = []
+
+    def reference(archive):
+        calls.append("archive")
+        return archive_reference(archive)
+
+    def text_pin(item):
+        calls.append("text")
+        return text_sha256(item)
+
+    monkeypatch.setattr(frozen_archive, "archive_reference", reference)
+    monkeypatch.setattr(frozen_archive, "text_sha256", text_pin)
+    args = ["frozen_archive", str(FIXTURE), "--archive-sha256"]
+    monkeypatch.setattr(sys, "argv", [*args, "0" * 64])
+    with pytest.raises(SystemExit) as exc:
+        frozen_archive.main()
+    assert exc.value.code == 2 and not capsys.readouterr().out
+    assert calls == ["archive"]
+
+    calls.clear()
+    monkeypatch.setattr(sys, "argv", [*args, saved])
+    frozen_archive.main()
+    assert json.loads(capsys.readouterr().out) == expected
+    assert calls == ["archive"] + ["text"] * len(expected["responses"])
+
+
+def test_manifest_checks_both_archive_identifier_and_digest():
+    archive = parse_archive(FIXTURE.read_bytes())
+    ref = archive_reference(archive)
+    assert manifest(archive, expected=ref) == manifest(archive)
+    for stale in (replace(ref, identifier="other"), replace(ref, sha256="0" * 64)):
+        with pytest.raises(ValueError, match="archive pin mismatch"):
+            manifest(archive, expected=stale)
+
+
 def test_cli_manifest_repeatable_and_fails_without_echoing_private_input(tmp_path):
     r = response("PRIVATE-RESPONSE")
     path = tmp_path / "archive.json"
