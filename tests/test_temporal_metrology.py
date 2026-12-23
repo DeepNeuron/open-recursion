@@ -1,4 +1,5 @@
 """Synthetic known-answer tests, not empirical model measurements."""
+from collections import Counter
 from dataclasses import FrozenInstanceError
 from fractions import Fraction
 from itertools import product
@@ -85,6 +86,15 @@ def test_constant_target_with_variable_source_is_zero():
     assert r.target_entropy_bits == r.boundary_retention == 0.0
 
 
+def test_marginal_counts_use_only_complete_pairs_and_keep_multiplicity():
+    # At lag six the complete pairs are b→y twice, a→x and a→y.
+    r = measure_retention(("b", "a", "b", "unused", None, "a",
+                           "y", "x", "y", None, "unused", "y"), 6)
+    assert r.complete_pairs == 4
+    assert r.source_counts == (("a", 2), ("b", 2))
+    assert r.target_counts == (("x", 1), ("y", 3))
+
+
 def test_missing_slots_not_compressed_and_pair_conditioned_entropy():
     r = measure_retention(("a", None, "b", "a", "b"), 1)
     assert (r.possible_pairs, r.complete_pairs, r.missing_pairs) == (4, 2, 2)
@@ -123,6 +133,8 @@ def test_all_short_binary_or_missing_sequences_against_entropy_identity():
             pairs = [(a, b) for a, b in zip(states, states[lag:]) if a is not None and b is not None]
             r = measure_retention(states, lag)
             assert r.complete_pairs == len(pairs)
+            assert r.source_counts == tuple(sorted(Counter(a for a, _ in pairs).items()))
+            assert r.target_counts == tuple(sorted(Counter(b for _, b in pairs).items()))
             if pairs:
                 hx = entropy([a for a, _ in pairs])
                 hy = entropy([b for _, b in pairs])
