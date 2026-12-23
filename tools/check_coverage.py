@@ -129,6 +129,8 @@ def main():
                              "(repeat only with the same spelling)")
     parser.add_argument("--roster-sha256", required=True, action="append",
                         help="digest published before observation")
+    parser.add_argument("--include-roster-sha256", action="store_true",
+                        help="include the verified roster digest once in the report")
     parser.add_argument("--ledger-sha256", action="append", metavar="SHA256",
                         help="verify the exact bytes of the positional ledger")
     parser.add_argument("--second-ledger-sha256", action="append", metavar="SHA256",
@@ -163,6 +165,8 @@ def main():
             audits = (report,)
     except ValueError as exc:
         parser.exit(2, f"{parser.prog}: {exc}\n")
+    if args.include_roster_sha256:
+        report["roster_sha256"] = roster_sha
     for audit, digest in zip(audits, (first_sha, second_sha)):
         if digest is not None:
             audit["ledger_sha256"] = digest
