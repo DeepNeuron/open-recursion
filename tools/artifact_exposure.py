@@ -10,6 +10,27 @@ import yaml
 from validate import check_artifact_manifest, check_result_strings, load_schemas, load_yaml
 
 
+def _pair_count(counts):
+    # Each group of n equal keys contributes n choose 2 unordered pairs.
+    return sum(n * (n - 1) // 2 for n in counts.values())
+
+
+def _digest_counts(artifacts, paths):
+    """Count matching pairs and entries that differ from the first digest per path."""
+    digests = Counter()
+    first = {}
+    conflicts = 0
+    for item in artifacts:
+        path = item["path"]
+        if paths[path] == 1:
+            continue
+        digest = item["sha256"]
+        digests[path, digest] += 1
+        if first.setdefault(path, digest) != digest:
+            conflicts += 1
+    return _pair_count(digests), conflicts
+
+
 def artifact_exposure(root):
     # A case-insensitive lookup alone can read a different snapshot on disk.
     names = sorted(p.name for p in root.iterdir() if p.name.casefold() == "results")
@@ -33,7 +54,11 @@ def artifact_exposure(root):
     excluded = {}
     entries = 0
     repeated_path_results = 0
+    entries_after_first = 0
+    entries_conflicting_with_first = 0
     same_path_pairs = 0
+    matching_digest_pairs = 0
+    results_with_digest_conflicts = 0
 
     for path in files:
         try:
@@ -53,18 +78,29 @@ def artifact_exposure(root):
         artifacts = result["reproduction"]["artifacts"]
         entries += len(artifacts)
         paths = Counter(item["path"] for item in artifacts)
-        # Each group of n equal paths contributes n choose 2 unordered pairs.
-        pairs = sum(n * (n - 1) // 2 for n in paths.values())
+        # Each distinct path starts its own group within this result.
+        entries_after_first += len(artifacts) - len(paths)
+        pairs = _pair_count(paths)
         same_path_pairs += pairs
         if pairs:
             repeated_path_results += 1
+            matching, conflicts = _digest_counts(artifacts, paths)
+            entries_conflicting_with_first += conflicts
+            matching_digest_pairs += matching
+            if matching < pairs:
+                results_with_digest_conflicts += 1
 
     report = {
         "result_files": len(files),
         "eligible_results": len(files) - len(excluded),
         "artifact_entries": entries,
         "results_with_repeated_paths": repeated_path_results,
+        "entries_after_first_for_path": entries_after_first,
+        "entries_conflicting_with_first": entries_conflicting_with_first,
         "same_path_pairs": same_path_pairs,
+        "matching_digest_pairs": matching_digest_pairs,
+        "conflicting_digest_pairs": same_path_pairs - matching_digest_pairs,
+        "results_with_digest_conflicts": results_with_digest_conflicts,
         "excluded": excluded,
     }
     if unexpected:
