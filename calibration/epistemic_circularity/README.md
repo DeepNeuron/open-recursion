@@ -54,11 +54,36 @@ produced.
 
 Run `python -m pytest tests/test_epistemic_circularity.py -q`. The tests
 include synthetic known answers and exhaustive comparison of all 512
-three-node directed graphs against transitive closure. The SCC algorithm
-uses iterative graph traversal; reachability is computed separately per
-node and shared source sets per pair of claims. The report can be quadratic
-in the number of claims, and this reference implementation is for modest
-offline graphs, not large or live graphs.
+three-node directed graphs against transitive closure.
+
+The audit visits strongly connected components in dependency order
+using an iterative traversal. All members of a cycle reach the same
+sources and missing dependencies, so the audit collects them once per
+component. When all paths inherit the same evidence from one component
+and the current component adds nothing, the audit reuses the immutable
+source and missing-link lists. This also works when a chain branches and
+rejoins. Each report still has its own ancestry entry.
+
+If two paths lead to the same missing link, it appears once.
+Links from two different nodes to the same missing target stay distinct.
+The report still lists nodes and cycles in identifier order.
+
+The report lists each declared contradiction with known endpoints once,
+with the smaller identifier first. For each cycle member, the audit uses
+binary search to find pairs starting with that member. It checks the second
+endpoint only for those pairs. Contradictions between different components
+stay in the global list and appear in neither cycle.
+
+For shared ancestry, the audit groups claims that reach the same nonempty
+set of source IDs. It indexes each group by its sources so it can skip
+groups with no overlap. If two groups share sources, the audit computes
+their intersection once and reuses that list for every pair between them.
+Claims within a group share the full list. Each claim keeps its own
+missing links and each pair appears in claim ID order.
+
+If all claims reach one source, the report still contains one row per
+pair of claims. Serializing it repeats the shared IDs in every row.
+This reference implementation is for modest offline graphs.
 
 No network, inference, training, autonomous changes, or actuation are
 included. B-0001 and OBJ-0001 are unchanged. Related reading:

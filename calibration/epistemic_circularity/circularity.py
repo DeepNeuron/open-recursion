@@ -2,9 +2,12 @@
 
 No inference, model execution, truth adjudication, or operational authority.
 """
+from bisect import bisect_left
+from collections import defaultdict
 from dataclasses import dataclass
 from enum import Enum
 from itertools import combinations
+from operator import attrgetter
 
 
 class Kind(str, Enum):
@@ -102,18 +105,8 @@ def _edge_key(edge):
     return edge.origin, edge.target, edge.relation.value
 
 
-def _reachable(start, adjacency):
-    seen, pending = set(), [start]
-    while pending:
-        node = pending.pop()
-        if node not in seen:
-            seen.add(node)
-            pending.extend(adjacency[node] - seen)
-    return seen
-
-
 def _components(adjacency):
-    """Iterative Kosaraju SCCs; no recursion depth dependency."""
+    """Return strongly connected components in dependency-first order."""
     reverse = {node: set() for node in adjacency}
     for node, targets in adjacency.items():
         for target in targets:
@@ -145,7 +138,61 @@ def _components(adjacency):
                 pending.append(child)
         assigned.update(component)
         components.append(tuple(sorted(component)))
-    return tuple(sorted(components))
+    # Kosaraju's second pass visits each component before those it points to.
+    return reversed(components)
+
+
+def _internal_contradictions(pairs, members, member_set):
+    """Filter the sorted global pairs in order, without scanning other components."""
+    if not pairs:
+        return
+    for node in members:
+        # (node,) sorts just before every pair whose first endpoint is node.
+        i = bisect_left(pairs, (node,))
+        while i < len(pairs) and pairs[i][0] == node:
+            pair = pairs[i]
+            if pair[1] in member_set:
+                yield pair
+            i += 1
+
+
+def _shared_claim_ancestry(claims, ancestry):
+    """Compare distinct source sets once and emit pairs in claim ID order."""
+    claims_by_sources = defaultdict(list)
+    for claim in claims:
+        sources = ancestry[claim].declared_sources
+        if sources:
+            claims_by_sources[sources].append(claim)
+
+    groups = list(claims_by_sources.items())
+    groups_by_source = defaultdict(list)
+    rows = defaultdict(list)
+    for i, (sources, members) in enumerate(groups):
+        for left, right in combinations(members, 2):
+            rows[left].append(SharedAncestry(left, right, sources))
+
+        # Index only earlier groups. Disjoint groups never meet, and all
+        # claim pairs between two groups can share their immutable overlap.
+        common = defaultdict(list)
+        for source in sources:
+            for j in groups_by_source[source]:
+                common[j].append(source)
+            groups_by_source[source].append(i)
+        for j, overlap in common.items():
+            shared = tuple(overlap)
+            _, earlier = groups[j]
+            for a in earlier:
+                for b in members:
+                    if a < b:
+                        rows[a].append(SharedAncestry(a, b, shared))
+                    else:
+                        rows[b].append(SharedAncestry(b, a, shared))
+
+    # Claim IDs from different groups may interleave.
+    by_right = attrgetter("right")
+    for left in sorted(rows):
+        rows[left].sort(key=by_right)
+        yield from rows[left]
 
 
 def analyze(graph: Graph) -> Audit:
@@ -166,38 +213,60 @@ def analyze(graph: Graph) -> Audit:
         else:
             contradictions.add(tuple(sorted((edge.origin, edge.target))))
 
+    # The report needs these pairs in order. Reuse that order for cycle lookups.
+    contradictions = tuple(sorted(contradictions))
     ancestry = {}
-    for node in sorted(kinds):
-        reached = _reachable(node, adjacency)
-        sources = tuple(sorted(n for n in reached if kinds[n] is Kind.SOURCE))
-        missing = tuple(sorted(
-            {edge for n in reached for edge in missing_by_origin[n]}, key=_edge_key
-        ))
-        ancestry[node] = Ancestry(node, sources, missing)
-
+    representative = {}
+    missing_origins = {}
     cycles = []
     for members in _components(adjacency):
+        # All members reach the same evidence. External dependencies have
+        # already been processed. Paths through different reports can lead
+        # to the same evidence, so collect its representative just once.
+        member_set = set(members)
+        dependencies = set()
+        sources = set()
+        origins = set()
+        for node in members:
+            if kinds[node] is Kind.SOURCE:
+                sources.add(node)
+            if missing_by_origin[node]:
+                origins.add(node)
+            for target in adjacency[node]:
+                if target not in member_set:
+                    dependencies.add(representative[target])
+
+        if len(dependencies) == 1 and not sources and not origins:
+            # No local additions. Reuse both immutable tuples unchanged.
+            owner = dependencies.pop()
+            source_ids = ancestry[owner].declared_sources
+            missing_edges = ancestry[owner].unresolved_dependencies
+        else:
+            owner = members[0]
+            for target in dependencies:
+                sources.update(ancestry[target].declared_sources)
+                origins.update(missing_origins[target])
+            source_ids = tuple(sorted(sources))
+            missing_origins[owner] = tuple(origins)
+            missing_edges = tuple(sorted(
+                (edge for n in origins for edge in missing_by_origin[n]), key=_edge_key
+            ))
+        for node in members:
+            representative[node] = owner
+            ancestry[node] = Ancestry(node, source_ids, missing_edges)
+
         if len(members) == 1 and members[0] not in adjacency[members[0]]:
             continue
-        representative = ancestry[members[0]]
-        member_set = set(members)
         cycles.append(Cycle(
-            members,
-            representative.declared_sources,
-            representative.unresolved_dependencies,
-            tuple(sorted(pair for pair in contradictions if set(pair) <= member_set)),
+            members, source_ids, missing_edges,
+            tuple(_internal_contradictions(contradictions, members, member_set)),
         ))
 
-    claims = [n for n in sorted(kinds) if kinds[n] is Kind.CLAIM]
-    shared = []
-    for left, right in combinations(claims, 2):
-        common = tuple(sorted(
-            set(ancestry[left].declared_sources) & set(ancestry[right].declared_sources)
-        ))
-        if common:
-            shared.append(SharedAncestry(left, right, common))
-
+    ordered = sorted(ancestry)
+    claims = [n for n in ordered if kinds[n] is Kind.CLAIM]
     return Audit(
-        tuple(cycles), tuple(ancestry.values()), tuple(shared),
-        tuple(sorted(unresolved, key=_edge_key)), tuple(sorted(contradictions)),
+        tuple(sorted(cycles, key=lambda c: c.members)),
+        tuple(ancestry[n] for n in ordered),
+        tuple(_shared_claim_ancestry(claims, ancestry)),
+        tuple(sorted(unresolved, key=_edge_key)), contradictions,
     )
