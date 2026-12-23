@@ -237,6 +237,20 @@ class Review:
             raise ValueError("expected declared disposition")
 
 
+def _check_review_tuple(reviews):
+    if type(reviews) is not tuple or any(type(r) is not Review for r in reviews):
+        raise ValueError("expected immutable review declarations")
+
+
+def review_bytes(reviews: tuple[Review, ...]) -> bytes:
+    """Encode the ordered declarations, including reviewer IDs and verbatim rationales.
+
+    This preserves the input. It does not check targets or confer acceptance.
+    """
+    _check_review_tuple(reviews)
+    return _bytes([asdict(r) for r in reviews])
+
+
 @dataclass(frozen=True)
 class Measurement:
     interpretation: InputArtifact
@@ -253,8 +267,7 @@ def measure(archive, plan, reviews):
     """Explicit one-plan call; disputed or unreviewed inputs produce no report."""
     validate_bindings(archive, plan)
     ref = interpretation_reference(plan)
-    if type(reviews) is not tuple or any(type(r) is not Review for r in reviews):
-        raise ValueError("expected immutable review declarations")
+    _check_review_tuple(reviews)
     if len({r.reviewer for r in reviews}) != len(reviews):
         raise ValueError("duplicate review identity")
     if any(r.target_sha256 != ref.sha256 or r.reviewer == plan.author for r in reviews):
@@ -270,8 +283,7 @@ def measure(archive, plan, reviews):
         report = temporal.measure_motif(spec.snapshots, spec.cycle, spec.lag)
     else:
         report = cf.audit(spec.plan, spec.snapshots)
-    review_ref = InputArtifact(plan._review_identifier, sha256(
-        _bytes([asdict(r) for r in reviews])).hexdigest())
+    review_ref = InputArtifact(plan._review_identifier, sha256(review_bytes(reviews)).hexdigest())
     evidence_class = EvidenceClass.SYNTHETIC if archive.responses and all(
         r.evidence_class is EvidenceClass.SYNTHETIC for r in archive.responses
     ) else EvidenceClass.UNKNOWN
