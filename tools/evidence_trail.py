@@ -42,7 +42,13 @@ def _trace(root, result_id, linked):
         except (ValueError, yaml.YAMLError):
             gaps.append(f"Unreadable YAML: {rel.as_posix()}")
             return None
-        if not isinstance(data, dict) or data.get("id") != rid or not schemas[kind].is_valid(data):
+        valid = (isinstance(data, dict) and schemas.first_error(kind, data) is None
+                 and data.get("id") == rid)
+        if valid and kind == "prereg":
+            from validate import check_prereg_links
+
+            check_prereg_links(data, rel)
+        if not valid:
             gaps.append(f"Invalid record: {rel.as_posix()}")
             return None
         if kind != "verification":
@@ -53,6 +59,10 @@ def _trace(root, result_id, linked):
         return {"id": rid, "path": f"{directory}/{rid}.yaml", "available": data is not None}
 
     result = read("results", "result", result_id, r"RES-[0-9]{4}")
+    if result is not None:
+        from validate import check_result_strings
+
+        check_result_strings(result, f"results/{result_id}.yaml", "prereg", "status", "outcome")
     report = {"notice": NOTICE, "result": reference("results", result_id, result),
               "preregistration": None, "hypothesis": None, "verifications": [],
               "mixed_recorded_outcomes": False, "gaps": gaps}

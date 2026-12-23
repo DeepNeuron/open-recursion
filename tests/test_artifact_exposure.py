@@ -39,6 +39,39 @@ def test_empty_corpus(snapshot):
     }
 
 
+def test_misnamed_result_is_distinguishable_from_empty(snapshot):
+    empty = artifact_exposure(snapshot)
+    add_result(snapshot)
+    (snapshot / RESULT).rename(snapshot / "results/RES-0001.yml")
+    run = run_inventory(snapshot)
+    assert run.returncode == 0, run.stderr
+    assert json.loads(run.stdout) == {**empty, "unexpected_entries": ["RES-0001.yml"]}
+
+
+def test_readme_directory_is_distinguishable_from_empty(snapshot):
+    empty = artifact_exposure(snapshot)
+    write(snapshot, "results/README.md/RES-0001.yaml", {})
+    assert artifact_exposure(snapshot) == {**empty, "unexpected_entries": ["README.md"]}
+
+
+def test_unexpected_entries_stay_outside_yaml_counts(snapshot):
+    add_result(snapshot)
+    folder = snapshot / "results"
+    (folder / "README.md").touch()
+    (folder / "RES-0002.yaml").write_text("id: [", encoding="utf-8")
+    expected = artifact_exposure(snapshot)
+    assert "unexpected_entries" not in expected
+    assert expected["result_files"] == 2
+    assert expected["excluded"] == {"RES-0002.yaml": "unreadable YAML"}
+
+    (folder / "archive").mkdir()
+    (folder / "RES-0004.yaml.txt").touch()
+    (folder / "RES-0003.YAML").write_bytes(b"\xff")
+    assert artifact_exposure(snapshot) == {
+        **expected, "unexpected_entries": ["RES-0003.YAML", "RES-0004.yaml.txt", "archive"],
+    }
+
+
 @pytest.mark.parametrize("relative", ["results", "schemas/result.schema.yaml"])
 def test_missing_input_is_not_an_empty_corpus(snapshot, relative):
     path = snapshot / relative
@@ -46,6 +79,36 @@ def test_missing_input_is_not_an_empty_corpus(snapshot, relative):
     run = run_inventory(snapshot)
     assert run.returncode == 2
     assert "Traceback" not in run.stderr
+
+
+@pytest.mark.parametrize("record, field", [
+    ({"name": "RES-0002"}, "id"),
+    ({"id": "RES-0002"}, "reproduction.artifacts"),
+    ({"id": "RES-0002", "reproduction": {"artifacts": {}}}, "reproduction.artifacts"),
+    ({"id": "RES-0002", "reproduction": {"artifacts": ""}}, "reproduction.artifacts"),
+    ({"id": "RES-0002", "reproduction": {"artifacts": [{"path": ["a"], "sha256": SHA}]}},
+     "reproduction.artifacts[0]"),
+    ({"id": "RES-0002", "reproduction": {"artifacts": [{"path": "a", "sha256": None}]}},
+     "reproduction.artifacts[0]"),
+])
+def test_inventory_stops_when_snapshot_schema_allows_an_incompatible_record(snapshot, record, field):
+    add_result(snapshot)
+    write(snapshot, "schemas/result.schema.yaml", {"type": "object"})
+    write(snapshot, "results/RES-0002.yaml", record)
+    run = run_inventory(snapshot)
+    assert run.returncode == 2 and not run.stdout
+    assert "RES-0002.yaml" in run.stderr and field in run.stderr
+    assert "Traceback" not in run.stderr
+
+
+def test_inventory_uses_snapshot_schema_for_record_eligibility(snapshot):
+    # This snapshot permits fewer fields, but still provides a usable manifest.
+    write(snapshot, "schemas/result.schema.yaml", {"type": "object", "required": ["id"]})
+    write(snapshot, RESULT, {"id": "RES-0001", "reproduction": {"artifacts": []}})
+    write(snapshot, "results/RES-0002.yaml", {})
+    report = artifact_exposure(snapshot)
+    assert report["eligible_results"] == 1 and report["artifact_entries"] == 0
+    assert report["excluded"] == {"RES-0002.yaml": "fails result schema"}
 
 
 def test_pairs_stay_within_each_result_and_exact_path(snapshot):
