@@ -387,6 +387,188 @@ def test_unreadable_records_do_not_hide_other_findings(repo):
     assert result.stdout.endswith("4 violation(s).\n")
 
 
+@pytest.mark.parametrize("kind", ["file", "broken link"])
+def test_record_directory_may_be_absent_but_not_invalid(repo, tmp_path, kind):
+    partial = tmp_path / "partial"
+    shutil.copytree(repo, partial, ignore=shutil.ignore_patterns("verifications"))
+    # Other records may legitimately refer to the missing verifications.
+    assert not any(f.path == "verifications" for f in validate(partial))
+
+    directory = partial / "verifications"
+    if kind == "file":
+        directory.write_text("misplaced content", encoding="utf-8")
+    else:
+        if sys.platform == "win32":
+            pytest.skip("symlink creation may require privileges")
+        directory.symlink_to("absent", target_is_directory=True)
+    finding, = [f for f in validate(partial) if f.path == "verifications"]
+    assert finding.code == "SCHEMA"
+    assert "cannot list" in finding.message
+
+
+def test_readme_directory_cannot_hide_records(repo, tmp_path):
+    root = tmp_path / "snapshot"
+    shutil.copytree(repo, root, ignore=shutil.ignore_patterns("README.md"))
+    assert validate(root) == []  # The documentation is optional.
+    write(root, "verifications/README.md/VER-0001.yaml", {})
+    edit(root, "questions/GQ-0001.yaml", lambda d: d.update(raised_by="absent-user"))
+
+    assert [(f.code, f.path) for f in validate(root)] == [
+        ("SCHEMA", "verifications/README.md"),
+        ("REF", "questions/GQ-0001.yaml"),
+    ]
+
+
+def test_wrong_case_directory_cannot_supply_confirmation(repo, monkeypatch):
+    add_cast(repo)
+    add_result(repo, status="independently-confirmed")
+    write(repo, "verifications/VER-0001.yaml",
+          verification("VER-0001", "outsider", "human-external", "reproduction"))
+    assert validate(repo) == []
+
+    # Simulate a checkout where opening verifications/ still succeeds.
+    # A case-sensitive reader of the same tree cannot see this evidence.
+    original = Path.iterdir
+
+    def listing(path):
+        for entry in original(path):
+            if path == repo and entry.name == "verifications":
+                yield repo / "Verifications"
+            else:
+                yield entry
+
+    monkeypatch.setattr(Path, "iterdir", listing)
+    findings = validate(repo)
+    assert any(f.code == "SCHEMA" and f.path == "Verifications" for f in findings)
+    assert any(f.code == "CONF" and f.path == "results/RES-0001.yaml" for f in findings)
+
+
+@pytest.mark.parametrize(("rel", "code", "expected"), [
+    ("governance", "SCHEMA", "governance/authority.yaml"),
+    ("governance/authority.yaml", "SCHEMA", "governance/authority.yaml"),
+    ("GOVERNANCE.md", "CLASS", "GOVERNANCE.md"),
+])
+def test_required_path_needs_the_listed_spelling(repo, monkeypatch, rel, code, expected):
+    # A case-insensitive lookup still finds the original file.
+    original = Path.iterdir
+
+    def listing(path):
+        for entry in original(path):
+            if entry == repo / rel:
+                entry = entry.with_name(entry.name.swapcase())
+            yield entry
+
+    monkeypatch.setattr(Path, "iterdir", listing)
+    finding, = validate(repo)
+    assert (finding.code, finding.path) == (code, expected)
+    assert "missing" in finding.message
+
+
+@pytest.mark.parametrize("other,code", [
+    ("Governance", "SCHEMA"),
+    ("governance/Authority.yaml", "SCHEMA"),
+    ("governance.md", "CLASS"),
+])
+def test_required_path_cannot_have_a_second_spelling(repo, monkeypatch, other, code):
+    sibling = repo / other
+    if sibling.exists():
+        # Simulate a second entry on case-insensitive filesystems.
+        original = Path.iterdir
+
+        def listing(path):
+            yield from original(path)
+            if path == sibling.parent:
+                yield sibling
+
+        monkeypatch.setattr(Path, "iterdir", listing)
+    else:
+        if other == "Governance":
+            sibling.mkdir()
+            sibling = sibling / "authority.yaml"
+        sibling.write_text("invalid sibling", encoding="utf-8")
+
+    # Still check the real authority file and ignore the sibling's contents.
+    auth = "governance/authority.yaml"
+    edit(repo, auth, lambda d: d["provenance"].update(author="missing-author"))
+    assert {(f.code, f.path) for f in validate(repo)} == {
+        (code, other), ("REF", auth),
+    }
+
+
+def test_misplaced_sibling_does_not_hide_canonical_records(repo, monkeypatch):
+    # A case-sensitive checkout can contain both spellings.
+    original = Path.iterdir
+
+    def listing(path):
+        yield from original(path)
+        if path == repo:
+            yield repo / "Questions"
+
+    monkeypatch.setattr(Path, "iterdir", listing)
+    edit(repo, "questions/GQ-0001.yaml", lambda d: d.update(raised_by="absent-user"))
+    assert {(f.code, f.path) for f in validate(repo)} == {
+        ("SCHEMA", "Questions"), ("REF", "questions/GQ-0001.yaml"),
+    }
+
+
+@pytest.mark.parametrize("encoding", ["ascii", "ascii:replace", "utf-8"])
+def test_printing_findings_preserves_paths_messages_and_count(repo, monkeypatch, encoding):
+    for name in ("Δ.txt", "Λ.txt"):
+        (repo / "participants" / name).touch()
+    write(repo, "participants/extra.yaml", participant("extra", "Ω"))
+    (repo / "verifications/late.txt").touch()
+    monkeypatch.setenv("PYTHONIOENCODING", encoding)
+    result = subprocess.run(
+        [sys.executable, str(REPO / "tools/validate.py"), "--root", str(repo)],
+        capture_output=True, timeout=15,
+    )
+    assert result.returncode == 1
+    assert not result.stderr
+    output = result.stdout.decode(encoding.split(":")[0])
+    if encoding == "utf-8":
+        assert "participants/Δ.txt:" in output and "participants/Λ.txt:" in output
+        assert "'Ω'" in output
+    else:
+        assert r"participants/\u0394.txt" in output and r"participants/\u039b.txt" in output
+        assert r"\u03a9" in output
+    assert "[SCHEMA] verifications/late.txt:" in output
+    assert output.splitlines()[-1] == "4 violation(s)."
+
+
+def test_record_path_line_break_is_escaped_only_for_display(repo, monkeypatch, capsys):
+    original = Path.iterdir
+
+    def listing(path):
+        yield from original(path)
+        if path == repo / "results":
+            yield path / "one\ntwo.txt"
+
+    monkeypatch.setattr(Path, "iterdir", listing)
+    finding, = validate(repo)
+    assert finding.path == "results/one\ntwo.txt"
+    assert main(["--root", str(repo)]) == 1
+    assert r"results/one\ntwo.txt" in capsys.readouterr().out.splitlines()[0]
+
+
+@pytest.mark.parametrize("folder", [".", "governance", "verifications"])
+def test_record_directory_read_error_does_not_hide_other_findings(repo, monkeypatch, capsys, folder):
+    original = Path.iterdir
+
+    def denied(path):
+        if path == repo / folder:
+            raise PermissionError(13, "Permission denied", str(path))
+        return original(path)
+
+    monkeypatch.setattr(Path, "iterdir", denied)
+    edit(repo, "questions/GQ-0001.yaml", lambda d: d.update(raised_by="absent-user"))
+    assert main(["--root", str(repo)]) == 1
+    output = capsys.readouterr()
+    assert output.err == ""
+    assert f"[SCHEMA] {folder}: cannot list" in output.out
+    assert "Permission denied" in output.out
+    assert "[REF] questions/GQ-0001.yaml:" in output.out
+
+
 def test_file_open_error_is_local_to_the_record(repo, monkeypatch):
     target = repo / "results/RES-0001.yaml"
     target.write_text("id: RES-0001\n", encoding="utf-8")
@@ -401,6 +583,28 @@ def test_file_open_error_is_local_to_the_record(repo, monkeypatch):
     finding, = validate(repo)
     assert (finding.code, finding.path) == ("SCHEMA", "results/RES-0001.yaml")
     assert "Permission denied" in finding.message
+
+
+@pytest.mark.parametrize(("code", "rel"), [
+    ("SCHEMA", "questions/GQ-0001.yaml"),
+    ("SCHEMA", "governance/authority.yaml"),
+    ("CLASS", "GOVERNANCE.md"),
+])
+def test_stat_error_does_not_hide_other_findings(repo, monkeypatch, capsys, code, rel):
+    original = Path.stat
+
+    def denied(path, *args, **kwargs):
+        if path == repo / rel:
+            raise PermissionError(13, "Permission denied", str(path))
+        return original(path, *args, **kwargs)
+
+    (repo / "results/extra.txt").write_text("unexpected", encoding="utf-8")
+    monkeypatch.setattr(Path, "stat", denied)
+    assert main(["--root", str(repo)]) == 1
+    output = capsys.readouterr()
+    assert output.err == ""
+    assert f"[{code}] {rel}: cannot read file: Permission denied" in output.out
+    assert "[SCHEMA] results/extra.txt:" in output.out
 
 
 def test_unreadable_authority_and_governed_document(repo):

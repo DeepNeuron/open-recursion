@@ -8,6 +8,32 @@ Submit changes through pull requests. Seek independent human review for conseque
 
 The project is in its foundational phase. This guide does not authorize consequential experiments, autonomous self-modification, or training infrastructure. Follow applicable governance and safety boundaries; raise ambiguities before acting.
 
+## Use the recorded directory names
+
+Match the [record directories](GOVERNANCE.md#records) exactly. For example,
+Git treats `Verifications/VER-0001.yaml` and `verifications/VER-0001.yaml`
+as different paths even when your filesystem opens either spelling.
+The validator lists the checkout root and reports a `SCHEMA` finding for
+case variants of record directory names. It reads only the expected spelling.
+A partial checkout can omit a record directory entirely.
+
+Keep records directly in their designated directory. The optional
+`README.md` must be a regular file or a link to one. If it is a directory,
+the validator reports that path and skips its contents.
+
+The validator quotes paths that contain line breaks or other nonprinting
+characters. If the output encoding cannot preserve a path or message, the
+validator prints it with ASCII escapes so the remaining findings and total
+are still visible. The Python API keeps the original path and message.
+
+The validator also checks the spelling of `governance/authority.yaml` and
+the required documents `AGENTS.md`, `CONSTITUTION.md`, `GOVERNANCE.md` and
+`GOVERNANCE_LIMITATIONS.md`. It needs permission to list `governance/` to
+confirm the authority filename. If both `authority.yaml` and `Authority.yaml`
+appear in that directory, it reports the conflict and still checks
+`authority.yaml`. The same rule applies to the directory name and the
+four documents. The validator can only see entries present in the checkout.
+
 ## Check proposed record IDs
 
 Concurrent proposals can each add a different record with the same ID.
