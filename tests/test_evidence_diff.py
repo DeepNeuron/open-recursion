@@ -75,3 +75,33 @@ def test_snapshot_does_not_reopen_review(repo, monkeypatch):
     review = snapshot(repo, "RES-0001")[0]["VER-0001"]
     assert review["outcome"] == "disputes"
     assert review["digest"] == record_digest(row)
+
+
+def test_cli_rejects_disappearing_review_directory(repo, tmp_path_factory, monkeypatch, capsys):
+    import shutil
+    import sys
+    from pathlib import Path
+
+    from evidence_diff import main
+
+    add_result(repo)
+    row = dict(verification("VER-0001", "reviewer", "human-affiliated"), outcome="disputes")
+    write(repo, "verifications/VER-0001.yaml", row)
+    after = shutil.copytree(repo, tmp_path_factory.mktemp("after") / "tree")
+    assert report("RES-0001", repo, after)["changes"] == []
+    directory = after / "verifications"
+    iterdir = Path.iterdir
+
+    def disappear(path):
+        if path == directory:
+            path.rename(after / "moved")
+        return iterdir(path)
+
+    monkeypatch.setattr(Path, "iterdir", disappear)
+    monkeypatch.setattr(sys, "argv", ["evidence_diff", "RES-0001", str(repo), str(after)])
+    with pytest.raises(SystemExit) as exc:
+        main()
+    assert exc.value.code == 2
+    captured = capsys.readouterr()
+    assert not captured.out
+    assert "verifications" in captured.err

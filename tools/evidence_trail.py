@@ -240,6 +240,8 @@ def _trace(root, result_id, linked, *, include_model_versions=False):
         row = _verification_row(verification, state)
         add_version(row, verification)
         report["verifications"].append(row)
+        if "verifications" in linked:
+            linked["verifications"][path.stem] = verification
 
     # Paths from the listing can point into a different directory by the
     # time a review is read. A new review can also miss the listing.
