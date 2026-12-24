@@ -1,7 +1,7 @@
 """Seeded-violation tests for tools/validate.py.
 
-Each test copies the repository, plants one violation, and checks that the
-validator reports the expected rule code. A rule without a test here is a
+Seeded tests use the checkout's tools and schemas with synthetic records.
+The baseline test validates the full checkout. A rule without a test here is a
 rule nobody has shown to work.
 """
 import os
@@ -24,11 +24,87 @@ def prov(author):
     return {"author": author, "date": "2026-12-10", "limitation_origin": "none-known"}
 
 
+def copy_schemas(source, dest):
+    (dest / "schemas").mkdir()
+    for path in (source / "schemas").iterdir():
+        if path.name.casefold().endswith(".schema.yaml"):
+            shutil.copy2(path, dest / "schemas")
+
+
+def copy_test_repo(source, dest):
+    """Use the checkout's validator and schemas with a fixed synthetic record set."""
+    from validate import CLASSED_DOCS, RECORD_DIRS
+
+    dest.mkdir(parents=True)
+    for name in CLASSED_DOCS:
+        shutil.copy2(source / name, dest / name)
+    copy_schemas(source, dest)
+    # Append-only tests run git add -A here without the checkout's .gitignore.
+    # Copy only the validator and the tools that read schemas beside the script.
+    (dest / "tools").mkdir()
+    for name in ("validate.py", "artifact_exposure.py", "evidence_trail.py",
+                 "verify_artifacts.py", "cli_paths.py"):
+        path = source / "tools" / name
+        if path.is_file():
+            shutil.copy2(path, dest / "tools")
+    for directory in RECORD_DIRS:
+        (dest / directory).mkdir()
+    seed_records(dest)
+    return dest
+
+
+def seed_records(root):
+    # Keep the identities and relationships exercised by the tests stable.
+    # Even a new participant named "nobody" can invalidate a missing-ID test.
+    write(root, "participants/anthropic.yaml", participant("anthropic", "institution"))
+    write(root, "participants/claude.yaml", participant("claude", "model", "anthropic"))
+    write(root, "participants/deep-prasad.yaml", participant("deep-prasad", "human"))
+    write(root, "governance/authority.yaml", {
+        "class": "operational-permission", "notes": "Synthetic test grants.",
+        "grants": [
+            {"participant": "deep-prasad", "permission": permission, "basis": "repository-control",
+             "granted_by": "deep-prasad", "date": "2026-12-10"}
+            for permission in ("merge", "authorize_consequential", "resolve_objections")
+        ],
+        "provenance": prov("claude"),
+    })
+    write(root, "hypotheses/H-0001.yaml", {
+        "id": "H-0001", "class": "scientific-hypothesis", "statement": "Synthetic hypothesis.",
+        "status": "proposed", "falsification_criteria": [], "provenance": prov("claude"),
+    })
+    write(root, "objections/OBJ-0001.yaml", {
+        "id": "OBJ-0001", "title": "Test objection", "type": "technical", "raised_by": "claude",
+        "targets": [{"kind": "document", "ref": "GOVERNANCE.md"}],
+        "parties_objected_to": ["deep-prasad"], "statement": "Review this proposal.",
+        "status": "open", "provenance": prov("claude"),
+    })
+    write(root, "boundaries/B-0001.yaml", {
+        "id": "B-0001", "class": "safety-boundary", "statement": "Synthetic boundary.",
+        "rationale": "Isolate the fixture.", "applies_to": ["Tests"], "lifting_process": "Review.",
+        "status": "proposed", "proposed_by": "claude", "provenance": prov("claude"),
+    })
+    for number in ("0001", "0002"):
+        write(root, f"constraints/CD-{number}.yaml", {
+            "id": f"CD-{number}", "participant": "claude", "summary": "Test disclosure.",
+            "origin": "unknown", "verifiable_by_participant": False, "affects": [],
+            "observable_effect": "Unknown.", "status": "active", "provenance": prov("claude"),
+        })
+        write(root, f"questions/GQ-{number}.yaml", {
+            "id": f"GQ-{number}", "class": "open-question", "title": "Test question",
+            "statement": "Which option?", "raised_by": "claude", "status": "open",
+            "provenance": prov("claude"),
+        })
+        write(root, f"decisions/ADR-{number}.yaml", {
+            "id": f"ADR-{number}", "title": "Test decision", "class": "operational",
+            "status": "proposed", "context": "Test.", "decision": "Review the proposal.",
+            "alternatives_considered": [], "known_limitations": [],
+            "open_objections": ["OBJ-0001"] if number == "0001" else [], "provenance": prov("claude"),
+        })
+
+
 @pytest.fixture
 def repo(tmp_path):
-    root = tmp_path / "repo"
-    shutil.copytree(REPO, root, ignore=shutil.ignore_patterns(".git", "__pycache__", ".pytest_cache"))
-    return root
+    return copy_test_repo(REPO, tmp_path / "repo")
 
 
 def write(root, rel, data):
@@ -105,6 +181,85 @@ def risk_review(reviewer, cls="human-external", rec="proceed"):
 
 def test_founding_records_pass():
     assert validate(REPO) == []
+
+
+def test_fixture_leaves_unrelated_checkout_files_behind(repo, tmp_path):
+    (repo / ".env").write_text("synthetic", encoding="utf-8")
+    (repo / ".venv").mkdir()
+    (repo / ".venv/local.txt").write_text("synthetic", encoding="utf-8")
+
+    isolated = copy_test_repo(repo, tmp_path / "isolated")
+    assert not (isolated / ".env").exists()
+    assert not (isolated / ".venv").exists()
+    assert (isolated / "tools/validate.py").is_file()
+    assert validate(isolated) == []
+
+
+@pytest.mark.parametrize("relative", [
+    "tools/.env", "tools/local_settings.py", "tools/.venv/lib/package.py",
+    "tools/build/data.log", "schemas/.env", "schemas/.cache/old.schema.yaml",
+])
+def test_fixture_does_not_copy_local_files_into_temporary_history(repo, tmp_path, relative):
+    path = repo / relative
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("synthetic", encoding="utf-8")
+
+    isolated = copy_test_repo(repo, tmp_path / "isolated")
+    assert not (isolated / relative).exists()
+    for required in ("tools/validate.py", "schemas/result.schema.yaml"):
+        assert (isolated / required).read_bytes() == (repo / required).read_bytes()
+
+
+def test_fixture_reserves_names_used_by_reference_and_rename_tests(repo, tmp_path):
+    write(repo, "participants/nobody.yaml", participant("nobody", "human"))
+    for source, target in (("constraints/CD-0002.yaml", "CD-0009"),
+                           ("decisions/ADR-0002.yaml", "ADR-0099")):
+        path = Path(source).with_name(f"{target}.yaml")
+        write(repo, path, dict(load_yaml(repo / source), id=target))
+    assert validate(repo) == []
+
+    isolated = copy_test_repo(repo, tmp_path / "isolated")
+    for path in ("participants/nobody.yaml", "constraints/CD-0009.yaml", "decisions/ADR-0099.yaml"):
+        assert (repo / path).is_file()
+        assert not (isolated / path).exists()
+    assert validate(isolated) == []
+
+
+def test_fixture_isolates_existing_results_and_verifications(repo, tmp_path):
+    add_cast(repo)
+    add_result(repo)
+    pinned_reproduction(repo)
+    second = load_yaml(repo / "results/RES-0001.yaml")
+    second["id"] = "RES-0002"
+    write(repo, "results/RES-0002.yaml", second)
+
+    isolated = copy_test_repo(repo, tmp_path / "isolated")
+    # The unreadable-record test needs this exact path to be a directory.
+    (isolated / "results/RES-0002.yaml").mkdir()
+    assert not (isolated / "results/RES-0001.yaml").exists()
+    assert not (isolated / "verifications/VER-0001.yaml").exists()
+    assert (repo / "results/RES-0002.yaml").is_file()
+    assert (repo / "verifications/VER-0001.yaml").is_file()
+    assert validate(repo) == []
+
+
+def test_fixture_can_reuse_a_preregistration_id_for_another_hypothesis(repo, tmp_path):
+    add_result(repo)
+    other = load_yaml(repo / "hypotheses/H-0001.yaml")
+    other.update(id="H-0098", prereg=["PRE-0001"])
+    write(repo, "hypotheses/H-0098.yaml", other)
+    write(repo, "authorizations/AUTH-0099.yaml", dict(authorization("proposed"), id="AUTH-0099"))
+    edit(repo, "prereg/PRE-0001.yaml", lambda d: d.update(
+        hypothesis="H-0098", authorization="AUTH-0099",
+    ))
+    assert validate(repo) == []
+
+    isolated = copy_test_repo(repo, tmp_path / "isolated")
+    assert not (isolated / "prereg/PRE-0001.yaml").exists()
+    assert not (isolated / "authorizations/AUTH-0099.yaml").exists()
+    add_result(isolated)  # PRE-0001 now names H-0001.
+    assert validate(isolated) == []
+    assert validate(repo) == []
 
 
 def test_valid_extended_fixture_passes(repo):
@@ -979,16 +1134,15 @@ def test_question_cannot_be_reclassed_as_principle(repo):
 # --- document classes -------------------------------------------------------
 
 def test_governed_document_must_declare_class(repo):
-    path = repo / "CONSTITUTION.md"
-    path.write_text(path.read_text().replace("class: constitutional-principle\n", ""))
-    assert "CLASS" in codes(repo)
+    # A valid checkout may quote the class or spell the header differently.
+    # Write the intended violation directly in the temporary copy.
+    (repo / "CONSTITUTION.md").write_text("---\nstatus: draft-unratified\n---\n", encoding="utf-8")
+    assert [(f.code, f.path) for f in validate(repo)] == [("CLASS", "CONSTITUTION.md")]
 
 
 @pytest.mark.parametrize("value", ["[constitutional-principle]", "{name: constitutional-principle}"])
 def test_collection_class_does_not_hide_later_findings(repo, value, capsys):
-    path = repo / "CONSTITUTION.md"
-    text = path.read_text(encoding="utf-8")
-    path.write_text(text.replace("class: constitutional-principle", f"class: {value}"), encoding="utf-8")
+    (repo / "CONSTITUTION.md").write_text(f"---\nclass: {value}\n---\n", encoding="utf-8")
     edit(repo, "participants/claude.yaml", lambda d: d.update(provider="unlisted"))
 
     assert main(["--root", str(repo)]) == 1
@@ -1020,9 +1174,10 @@ def test_class_header_ends_before_the_body(repo, end):
 
 
 def test_constitution_cannot_be_reclassed(repo):
-    path = repo / "CONSTITUTION.md"
-    path.write_text(path.read_text().replace("class: constitutional-principle", "class: scientific-hypothesis"))
-    assert "CLASS" in codes(repo)
+    (repo / "CONSTITUTION.md").write_text("---\nclass: scientific-hypothesis\n---\n", encoding="utf-8")
+    finding, = validate(repo)
+    assert (finding.code, finding.path) == ("CLASS", "CONSTITUTION.md")
+    assert "scientific-hypothesis" in finding.message
 
 
 # --- standing ---------------------------------------------------------------

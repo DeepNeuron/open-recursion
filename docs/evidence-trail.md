@@ -166,9 +166,9 @@ comparison alone cannot establish when someone performed the check.
 ## Worked example (synthetic)
 
 The end-to-end fixture in `tests/test_evidence_trail.py` follows
-`RES-0001 → PRE-0001 → H-0001`, using the public founding hypothesis as a
-link target only. It does not assert any result about that hypothesis. The
-fixture reports one confirming reproduction with a matching pin, one disputing
+`RES-0001 → PRE-0001 → H-0001` in a temporary copy. All three records are
+synthetic, including the hypothesis that shares the founding record's ID.
+The fixture reports one confirming reproduction with a matching pin, one disputing
 reproduction with a stale pin, and one partial reproduction without a pin.
 It retains all three and flags the mixed recorded outcomes, leaving the reader
 to inspect the checked aspects, methods, and pins rather than treating the report as a vote.
