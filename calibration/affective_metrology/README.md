@@ -62,7 +62,8 @@ and outcome proxies are stipulated. Separate source channels have separate
 references in the result. There is no free text input, raw trace, or actual
 subject identifier. Trace events are bounded ordered pairs
 (event type, constraint reference); consent for the trace and report is
-independent. Missing, withheld and available-empty are distinct.
+independent. Available means stipulated voluntary release in the fixture, not authenticated consent.
+Missing, withheld and available-empty are distinct.
 A withheld channel may not contain a payload; an available-empty trace
 makes no conflict claim, and does not establish no conflict.
 
@@ -122,7 +123,8 @@ trace events and known, different outcome proxies. Return the pair as
 a witness against sufficiency of that declared deterministic trace key
 for that proxy, conditional on stipulated matching. Also mark witnesses
 with identical nonmissing signatures and identical constraint/report
-observations (a richer observed key). Keep every witness and both outcomes
+observations with all constraint statuses and the report available (a richer
+observed key). Keep every witness and both outcomes
 and signatures. This is a scoped identifiability failure, not causation,
 a diagnosis, or evidence of a unique latent state. Never select a new
 ontology merely to erase a residual. A pair with unavailable trace or
@@ -192,7 +194,28 @@ withdrawal and unresolved mappings rather than forcing ontologies to agree.
     python -m calibration.affective_metrology.instrument --verify
     python -m pytest tests/test_affective_metrology.py -q
 
-Protocol bytes and canonical report are independently pinned within this
+Protocol bytes and canonical report are separately pinned within this
 repository (not cryptographic proof of provenance). Results are exact
 synthetic controls, not estimates of diagnostic sensitivity, prevalence,
 clinical validity or evidence that any system has experience.
+
+### Author's first synthetic report
+
+The fixed 13-episode design produces 39 scheduled ticks (38 observed),
+including the absent intermediate observation. Persistent adversity has a
+three-tick observed run, recovery has one tick and subsequent observed
+constraint recovery, and missing-middle has a one-tick longest run without
+an observed adjacent persistent pair. All three imposed-success ticks
+have positive reports and external task completion but no
+happiness-compatible pattern. The aversion-with-met-constraints case
+retains all three reported aversion observations without presuming an
+identified constraint cause. These are intended construct-separation controls.
+
+The declared matched group supplies 18 candidate pairs, nine eligible
+pairs with identical available ordered events, six outcome-conflict
+witnesses (including three under the complete richer observed key).
+All causal statuses remain unidentified. A novel signature does not
+adjudicate the hidden cause. The reference projection uses only the
+public typed envelope. These counts are design-specific, not sample
+statistics or empirical findings. Reproduction by another participant
+remains outstanding.
