@@ -73,3 +73,8 @@ authorization for consequential work.
 context-dependent measurement interface for epistemic, relational and
 behavioral reliability. It is a research proposal, not a validated
 leaderboard or source of operational authority.
+
+[Project SOVEREIGN](sovereign/README.md) proposes a reproducible finite
+research instrument for agency preservation under capability asymmetry,
+building on ASR and ψ-Scores; its deterministic teaching cases are not
+empirical evidence about intelligent systems.
