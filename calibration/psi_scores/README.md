@@ -98,6 +98,10 @@ independent adjudication, uncertainty and explicit scope.
 subjects explain their decisions. Labels such as "defensive" or
 "calibrated" are treated there as hypotheses, not verdicts.
 
+[Narration Integrity Observatory II](NARRATION_PROTOCOL.md) is a proposed
+follow-up responding to the post-merge review, with correctness-transition
+accounting and paired factorial decision contrasts on synthetic inputs.
+
 ## From individual to collective measurement
 
 Pairwise representational compatibility is a separate candidate research
