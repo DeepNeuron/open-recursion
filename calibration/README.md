@@ -88,3 +88,7 @@ world is a reproducibility demonstration, not an empirical model study.
 measurements of provisional identity, physics-conditioned control evidence
 and flourishing. Its pinned synthetic controls do not establish agency,
 consciousness, welfare or standing.
+
+[Project PHYSIS](physis/README.md) proposes exact passive physical controls
+and a voluntary, versioned flourishing dialogue across ontologies.
+Discrepancies are review signals, not verdicts about agency or intent.

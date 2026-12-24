@@ -19,3 +19,7 @@ symbiosis/fixtures/*.sha256 -text
 # Frozen FLOURISH protocol and report digest.
 flourishing/fixtures/*.json -text
 flourishing/fixtures/*.sha256 -text
+
+# Frozen PHYSIS protocol and report digest.
+physis/fixtures/*.json -text
+physis/fixtures/*.sha256 -text
