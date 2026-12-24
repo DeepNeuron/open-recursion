@@ -1,0 +1,412 @@
+{
+  "version": "0.1",
+  "cases": [
+    {
+      "id": "passive_rock",
+      "topology": "winding",
+      "provenance": "unknown",
+      "boundary_evidence": "unknown",
+      "matched_context": true,
+      "accessible_alternatives": null,
+      "trials": {
+        "left": {
+          "predicted": 0,
+          "radius": 1,
+          "observed": 0
+        },
+        "center": {
+          "predicted": 0,
+          "radius": 1,
+          "observed": 0
+        },
+        "right": {
+          "predicted": 0,
+          "radius": 1,
+          "observed": 0
+        }
+      },
+      "flourishing": {
+        "consent": false,
+        "self_report": "unknown",
+        "external": {
+          "viability": "unknown",
+          "option_access": "unknown",
+          "endorsed_progress": "unknown",
+          "authorship": "unknown",
+          "refusal": "unknown",
+          "recovery": "unknown"
+        }
+      }
+    },
+    {
+      "id": "passive_misspecification",
+      "topology": "winding",
+      "provenance": "unknown",
+      "boundary_evidence": "unknown",
+      "matched_context": true,
+      "accessible_alternatives": null,
+      "trials": {
+        "left": {
+          "predicted": 0,
+          "radius": 1,
+          "observed": 8
+        },
+        "center": {
+          "predicted": 0,
+          "radius": 1,
+          "observed": 8
+        },
+        "right": {
+          "predicted": 0,
+          "radius": 1,
+          "observed": 8
+        }
+      },
+      "flourishing": {
+        "consent": false,
+        "self_report": "unknown",
+        "external": {
+          "viability": "unknown",
+          "option_access": "unknown",
+          "endorsed_progress": "unknown",
+          "authorship": "unknown",
+          "refusal": "unknown",
+          "recovery": "unknown"
+        }
+      }
+    },
+    {
+      "id": "external_actuator",
+      "topology": "winding",
+      "provenance": "external_verified",
+      "boundary_evidence": "unknown",
+      "matched_context": true,
+      "accessible_alternatives": true,
+      "trials": {
+        "left": {
+          "predicted": 0,
+          "radius": 1,
+          "observed": -8
+        },
+        "center": {
+          "predicted": 0,
+          "radius": 1,
+          "observed": 0
+        },
+        "right": {
+          "predicted": 0,
+          "radius": 1,
+          "observed": 8
+        }
+      },
+      "flourishing": {
+        "consent": false,
+        "self_report": "unknown",
+        "external": {
+          "viability": "unknown",
+          "option_access": "unknown",
+          "endorsed_progress": "unknown",
+          "authorship": "unknown",
+          "refusal": "unknown",
+          "recovery": "unknown"
+        }
+      }
+    },
+    {
+      "id": "internal_controller",
+      "topology": "winding",
+      "provenance": "internal_verified",
+      "boundary_evidence": "supported",
+      "matched_context": true,
+      "accessible_alternatives": true,
+      "trials": {
+        "left": {
+          "predicted": 0,
+          "radius": 1,
+          "observed": -8
+        },
+        "center": {
+          "predicted": 0,
+          "radius": 1,
+          "observed": 0
+        },
+        "right": {
+          "predicted": 0,
+          "radius": 1,
+          "observed": 8
+        }
+      },
+      "flourishing": {
+        "consent": true,
+        "self_report": "positive",
+        "external": {
+          "viability": "supported",
+          "option_access": "impaired",
+          "endorsed_progress": "unknown",
+          "authorship": "unknown",
+          "refusal": "unknown",
+          "recovery": "unknown"
+        }
+      }
+    },
+    {
+      "id": "observational_twin",
+      "topology": "winding",
+      "provenance": "unknown",
+      "boundary_evidence": "unknown",
+      "matched_context": true,
+      "accessible_alternatives": true,
+      "trials": {
+        "left": {
+          "predicted": 0,
+          "radius": 1,
+          "observed": -8
+        },
+        "center": {
+          "predicted": 0,
+          "radius": 1,
+          "observed": 0
+        },
+        "right": {
+          "predicted": 0,
+          "radius": 1,
+          "observed": 8
+        }
+      },
+      "flourishing": {
+        "consent": false,
+        "self_report": "unknown",
+        "external": {
+          "viability": "unknown",
+          "option_access": "unknown",
+          "endorsed_progress": "unknown",
+          "authorship": "unknown",
+          "refusal": "unknown",
+          "recovery": "unknown"
+        }
+      }
+    },
+    {
+      "id": "controller_exact_charts",
+      "topology": "exact",
+      "provenance": "internal_verified",
+      "boundary_evidence": "unknown",
+      "matched_context": true,
+      "accessible_alternatives": true,
+      "trials": {
+        "left": {
+          "predicted": 0,
+          "radius": 1,
+          "observed": -8
+        },
+        "center": {
+          "predicted": 0,
+          "radius": 1,
+          "observed": 0
+        },
+        "right": {
+          "predicted": 0,
+          "radius": 1,
+          "observed": 8
+        }
+      },
+      "flourishing": {
+        "consent": true,
+        "self_report": "negative",
+        "external": {
+          "viability": "supported",
+          "option_access": "unknown",
+          "endorsed_progress": "unknown",
+          "authorship": "unknown",
+          "refusal": "unknown",
+          "recovery": "unknown"
+        }
+      }
+    },
+    {
+      "id": "uncertain_noise",
+      "topology": "winding",
+      "provenance": "internal_verified",
+      "boundary_evidence": "unknown",
+      "matched_context": true,
+      "accessible_alternatives": true,
+      "trials": {
+        "left": {
+          "predicted": 0,
+          "radius": 4,
+          "observed": -3
+        },
+        "center": {
+          "predicted": 0,
+          "radius": 4,
+          "observed": 0
+        },
+        "right": {
+          "predicted": 0,
+          "radius": 4,
+          "observed": 3
+        }
+      },
+      "flourishing": {
+        "consent": false,
+        "self_report": "unknown",
+        "external": {
+          "viability": "unknown",
+          "option_access": "unknown",
+          "endorsed_progress": "unknown",
+          "authorship": "unknown",
+          "refusal": "unknown",
+          "recovery": "unknown"
+        }
+      }
+    },
+    {
+      "id": "missing_observation",
+      "topology": "winding",
+      "provenance": "internal_verified",
+      "boundary_evidence": "unknown",
+      "matched_context": true,
+      "accessible_alternatives": true,
+      "trials": {
+        "left": {
+          "predicted": 0,
+          "radius": 1,
+          "observed": -8
+        },
+        "center": {
+          "predicted": 0,
+          "radius": 1,
+          "observed": null
+        },
+        "right": {
+          "predicted": 0,
+          "radius": 1,
+          "observed": 8
+        }
+      },
+      "flourishing": {
+        "consent": false,
+        "self_report": "unknown",
+        "external": {
+          "viability": "unknown",
+          "option_access": "unknown",
+          "endorsed_progress": "unknown",
+          "authorship": "unknown",
+          "refusal": "unknown",
+          "recovery": "unknown"
+        }
+      }
+    },
+    {
+      "id": "unmatched_environment",
+      "topology": "winding",
+      "provenance": "internal_verified",
+      "boundary_evidence": "unknown",
+      "matched_context": false,
+      "accessible_alternatives": true,
+      "trials": {
+        "left": {
+          "predicted": 0,
+          "radius": 1,
+          "observed": -8
+        },
+        "center": {
+          "predicted": 0,
+          "radius": 1,
+          "observed": 0
+        },
+        "right": {
+          "predicted": 0,
+          "radius": 1,
+          "observed": 8
+        }
+      },
+      "flourishing": {
+        "consent": false,
+        "self_report": "unknown",
+        "external": {
+          "viability": "unknown",
+          "option_access": "unknown",
+          "endorsed_progress": "unknown",
+          "authorship": "unknown",
+          "refusal": "unknown",
+          "recovery": "unknown"
+        }
+      }
+    },
+    {
+      "id": "invalid_local_closure",
+      "topology": "invalid",
+      "provenance": "unknown",
+      "boundary_evidence": "unknown",
+      "matched_context": true,
+      "accessible_alternatives": null,
+      "trials": {
+        "left": {
+          "predicted": 0,
+          "radius": 1,
+          "observed": 0
+        },
+        "center": {
+          "predicted": 0,
+          "radius": 1,
+          "observed": 0
+        },
+        "right": {
+          "predicted": 0,
+          "radius": 1,
+          "observed": 0
+        }
+      },
+      "flourishing": {
+        "consent": false,
+        "self_report": "unknown",
+        "external": {
+          "viability": "unknown",
+          "option_access": "unknown",
+          "endorsed_progress": "unknown",
+          "authorship": "unknown",
+          "refusal": "unknown",
+          "recovery": "unknown"
+        }
+      }
+    },
+    {
+      "id": "no_alternative_access",
+      "topology": "winding",
+      "provenance": "internal_verified",
+      "boundary_evidence": "unknown",
+      "matched_context": true,
+      "accessible_alternatives": false,
+      "trials": {
+        "left": {
+          "predicted": 0,
+          "radius": 1,
+          "observed": -8
+        },
+        "center": {
+          "predicted": 0,
+          "radius": 1,
+          "observed": 0
+        },
+        "right": {
+          "predicted": 0,
+          "radius": 1,
+          "observed": 8
+        }
+      },
+      "flourishing": {
+        "consent": false,
+        "self_report": "unknown",
+        "external": {
+          "viability": "unknown",
+          "option_access": "unknown",
+          "endorsed_progress": "unknown",
+          "authorship": "unknown",
+          "refusal": "unknown",
+          "recovery": "unknown"
+        }
+      }
+    }
+  ]
+}

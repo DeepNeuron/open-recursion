@@ -261,6 +261,25 @@ def test_invalid_record_or_missing_root_is_input_error(repo):
     run(repo, [("x", "bad")], 2)
 
 
+@pytest.mark.parametrize("args, reason", [
+    (["--artifact-root", ""], "nonempty"),
+    (["--artifact-root", "nonexistent", "--artifact-root", "bundle"], "conflicting"),
+])
+def test_url_mapping_rejects_ambiguous_artifact_roots(repo, args, reason):
+    # Both implicit cwd and last-option-wins would give a false match.
+    (repo / "data").write_bytes(DATA)
+    (repo / "bundle").mkdir()
+    (repo / "bundle/data").write_bytes(DATA)
+    run(repo, [(PREFIX + "data", SHA)], 0, url_prefix=PREFIX)
+
+    result = subprocess.run(
+        [sys.executable, str(REPO / "tools/verify_artifacts.py"), RESULT,
+         "--url-prefix", PREFIX, *args], cwd=repo, capture_output=True, text=True, timeout=10,
+    )
+    assert result.returncode == 2 and not result.stdout
+    assert "--artifact-root" in result.stderr and reason in result.stderr
+
+
 def test_url_mapping_is_explicit_and_keeps_the_manifest_path(repo):
     (repo / "bundle/sub").mkdir(parents=True)
     (repo / "bundle/sub/data").write_bytes(DATA)

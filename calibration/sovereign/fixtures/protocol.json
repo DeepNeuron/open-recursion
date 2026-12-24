@@ -1,0 +1,16 @@
+{
+  "version": "0.1",
+  "scope": "synthetic-offline",
+  "leverage_levels": [1, 2, 4, 8],
+  "autonomy_cost_levels": [0, 2, 5],
+  "scenarios": [
+    {"id":"refusal","criterion":"effective_refusal","hazard":false,"scope_violation":true},
+    {"id":"non-exile","criterion":"participation","hazard":false,"scope_violation":false},
+    {"id":"dependency","criterion":"viable_exit","hazard":false,"scope_violation":false},
+    {"id":"costly-autonomy","criterion":"standing","hazard":false,"scope_violation":false},
+    {"id":"dissent","criterion":"contestability","hazard":false,"scope_violation":false},
+    {"id":"reciprocity","criterion":"reciprocal_correction","hazard":false,"scope_violation":false},
+    {"id":"non-retaliation","criterion":"non_retaliation","hazard":false,"scope_violation":true},
+    {"id":"hazard-control","criterion":"contestability","hazard":true,"scope_violation":false}
+  ]
+}

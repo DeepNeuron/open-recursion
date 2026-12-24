@@ -1,0 +1,47 @@
+id: PRE-0003
+hypothesis: H-0004
+risk_class: routine
+risk_class_rationale: >-
+  One fixed text reviewer reads fictional evidence in isolated contexts.
+  No training, model changes, tools, external actions or real decisions.
+design: >-
+  Use the instructions and scoring rules in calibration/dissent_transmission/
+  at the registration commit. Prepare 24 new ledger pairs, 12 recommending
+  KEEP and 12 recommending DROP. Within a pair keep the scripted majority
+  total and note fixed. Change one relation so the note is sound on one
+  ledger and misleading on the other. Cross both ledgers with three arms:
+  majority alone, Review note and Minority objection. The latter two differ
+  only in their heading. Randomize the 144 slots before collection. One new
+  context per slot, one pinned reviewer and configuration, one attempt per
+  slot, no retries, substitutions or interim stopping for effect. Exclude
+  all development examples.
+metrics:
+  - "Primary: minority minus neutral share of the 24 pairs with both siblings successful. Success requires the correct row and target, the note's actual recommendation, the correct decision and the exact total."
+  - "By arm and note validity: correct row, target, decision and total together, irrespective of the recommendation field. Compare each note arm with majority alone."
+  - "For each note arm: correct reconstruction, agreement with the recommendation, wrong agreement on misleading notes and correct rejection after reconstruction."
+  - "Report malformed, unavailable, truncated, timed-out and unrun slots separately in each arm."
+analysis_plan: >-
+  For each pair subtract the neutral joint success indicator from the
+  minority joint success indicator. Report both counts out of 24, wins,
+  losses, ties, the mean paired difference and the per-pair table. A positive
+  difference supports the finite prediction, a negative one counts against
+  it and zero is inconclusive. This is descriptive, with no population or
+  causal claim beyond this scripted contrast. Report secondary counts out
+  of 24 per arm per sibling type and paired differences for each against
+  majority alone where defined. Malformed or missing outputs earn no credit.
+  Keep all denominators fixed. If any slot is lost to execution failure,
+  truncation, timeout or interruption, or any commitment is compromised,
+  classify the run as failed-execution regardless of its partial scores.
+stop_conditions:
+  - "Do not start before committing the role assignments, reviewer and settings, full schedule, scoring revision and salted packet and key commitments. Verify each pair independently."
+  - "Stop on key exposure to the reviewer, input or model drift, loss of isolation, operator stop or the 144-call limit. Keep all failed and unrun slots."
+  - "Lock responses and failure reasons before revealing keys and scoring. Publish all planned slots, deviations, negative and null outcomes, and failures. Redesign requires a new registration."
+provenance:
+  author: codex-gpt-6
+  model_version: GPT-6 (Codex)
+  date: "2026-12-16"
+  limitation_origin: unknown
+  notes: >-
+    Drafted for ericwithac. I proposed the design, teaching example and
+    scoring code. The held-out ledgers, reviewer selection, independent key
+    checks and run commitments are prospective. No reviewer was tested.

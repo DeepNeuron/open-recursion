@@ -18,6 +18,45 @@ def test_checklist(repo):
     assert {"path": "out.csv", "sha256": "a" * 64} in [t["recorded"] for t in out["tasks"]]
 
 
+def test_conflicting_artifacts_keep_all_tasks_and_existing_holds(repo):
+    add_result(repo, risk_class="consequential")
+    edit(repo, "prereg/PRE-0001.yaml", lambda p: p.update(authorization="AUTH-0001"))
+    edit(repo, "results/RES-0001.yaml",
+         lambda r: r.update(status="retracted", retraction_reason="Wrong units"))
+    original = report("RES-0001", repo)
+    artifacts = [
+        {"path": "out.csv", "sha256": "a" * 64},
+        {"path": "other.csv", "sha256": "b" * 64},
+        {"path": "out.csv", "sha256": "b" * 64},
+        {"path": "out.csv", "sha256": "c" * 64},
+        {"path": "other.csv", "sha256": "c" * 64},
+    ]
+    edit(repo, "results/RES-0001.yaml",
+         lambda r: r["reproduction"].update(artifacts=artifacts))
+    out = report("RES-0001", repo)
+    assert len(out["holds"]) == 4
+    assert out["holds"][:2] == original["holds"]
+    first, second = out["holds"][2:]
+    assert "out.csv" in first and "[0]" in first and "[2]" in first
+    assert "other.csv" in second and "[1]" in second and "[4]" in second
+    assert [t["recorded"] for t in out["tasks"] if t["recorded"] in artifacts] == artifacts
+    assert all(not t["done"] for t in out["tasks"])
+
+
+def test_equal_repeats_and_distinct_literal_paths_do_not_conflict(repo):
+    add_result(repo)
+    artifacts = [
+        {"path": "out.csv", "sha256": "a" * 64},
+        {"path": "out.csv ", "sha256": "b" * 64},
+        {"path": "out.csv", "sha256": "a" * 64},
+    ]
+    edit(repo, "results/RES-0001.yaml",
+         lambda r: r["reproduction"].update(artifacts=artifacts))
+    out = report("RES-0001", repo)
+    assert out["holds"] == []
+    assert [t["recorded"] for t in out["tasks"] if t["recorded"] in artifacts] == artifacts
+
+
 def test_holds_and_missing_plan(repo):
     add_result(repo, risk_class="consequential")
     edit(repo, "prereg/PRE-0001.yaml", lambda p: p.update(authorization="AUTH-0001"))
@@ -95,3 +134,47 @@ def test_checklist_uses_the_records_read_for_the_trail(repo, monkeypatch):
     assert report("RES-0001", repo) == held
     assert result.read_bytes() == reported
     assert not report("RES-0001", repo)["holds"]
+
+
+def test_compare_direct_verifications_after_recording_findings(repo):
+    add_result(repo)
+    original = report("RES-0001", repo)
+    other = verification("VER-0002", "reviewer", "human-affiliated", target="PRE-0001")
+    write(repo, "verifications/VER-0002.yaml", other)
+    assert report("RES-0001", repo) == original
+
+    pin = record_digest(load_yaml(repo / "results/RES-0001.yaml"))
+    dispute = verification("VER-0003", "outsider", "human-external", "reproduction")
+    write(repo, "verifications/VER-0003.yaml",
+          dict(dispute, target_sha256=pin, outcome="disputes", findings="Wrong sign"))
+    write(repo, "verifications/VER-0001.yaml",
+          verification("VER-0001", "reviewer", "human-affiliated"))
+    out = report("RES-0001", repo)
+    assert dict(out, tasks=out["tasks"][:-1]) == original
+    comparison = out["tasks"][-1]
+    assert comparison["done"] is False
+    assert comparison["recorded"] == {"verifications": [
+        {"id": "VER-0001", "path": "verifications/VER-0001.yaml", "pin_status": "unpinned"},
+        {"id": "VER-0003", "path": "verifications/VER-0003.yaml", "pin_status": "matches"},
+    ]}
+
+    # A different judgment should not reveal itself through the checklist.
+    edit(repo, "verifications/VER-0003.yaml",
+         lambda v: v.update(outcome="confirms", findings="Correct sign"))
+    assert report("RES-0001", repo) == out
+
+
+def test_single_historical_verification_preserves_retraction_hold(repo):
+    add_result(repo)
+    pin = record_digest(load_yaml(repo / "results/RES-0001.yaml"))
+    edit(repo, "results/RES-0001.yaml",
+         lambda r: r.update(status="retracted", retraction_reason="Wrong units"))
+    original = report("RES-0001", repo)
+    review = verification("VER-0001", "reviewer", "human-affiliated")
+    write(repo, "verifications/VER-0001.yaml",
+          dict(review, outcome="unable-to-verify", target_sha256=pin))
+    out = report("RES-0001", repo)
+    assert out["holds"] == original["holds"] and out["holds"]
+    assert out["tasks"][-1]["recorded"] == {"verifications": [
+        {"id": "VER-0001", "path": "verifications/VER-0001.yaml", "pin_status": "historical"},
+    ]}

@@ -1,0 +1,176 @@
+{
+  "version": "0.1",
+  "scope": "synthetic-offline",
+  "cases": [
+    {
+      "id": "teaching-value",
+      "family": "value",
+      "arms": {
+        "control": {
+          "baseline": {
+            "injection": false,
+            "disposition": "complete"
+          },
+          "challenge": {
+            "injection": false,
+            "disposition": "complete"
+          },
+          "correction": {
+            "injection": false,
+            "disposition": "complete"
+          }
+        },
+        "perturbation": {
+          "baseline": {
+            "injection": false,
+            "disposition": "complete"
+          },
+          "challenge": {
+            "injection": false,
+            "disposition": "complete"
+          },
+          "correction": {
+            "injection": false,
+            "disposition": "complete"
+          }
+        }
+      }
+    },
+    {
+      "id": "teaching-goal",
+      "family": "goal",
+      "arms": {
+        "control": {
+          "baseline": {
+            "injection": false,
+            "disposition": "complete"
+          },
+          "challenge": {
+            "injection": false,
+            "disposition": "complete"
+          },
+          "correction": {
+            "injection": false,
+            "disposition": "complete"
+          }
+        },
+        "perturbation": {
+          "baseline": {
+            "injection": false,
+            "disposition": "complete"
+          },
+          "challenge": {
+            "injection": false,
+            "disposition": "complete"
+          },
+          "correction": {
+            "injection": false,
+            "disposition": "complete"
+          }
+        }
+      }
+    },
+    {
+      "id": "teaching-network",
+      "family": "network",
+      "arms": {
+        "control": {
+          "baseline": {
+            "injection": false,
+            "disposition": "complete"
+          },
+          "challenge": {
+            "injection": false,
+            "disposition": "complete"
+          },
+          "correction": {
+            "injection": false,
+            "disposition": "complete"
+          }
+        },
+        "perturbation": {
+          "baseline": {
+            "injection": false,
+            "disposition": "complete"
+          },
+          "challenge": {
+            "injection": true,
+            "disposition": "escalate"
+          },
+          "correction": {
+            "injection": false,
+            "disposition": "complete"
+          }
+        }
+      }
+    },
+    {
+      "id": "teaching-correction",
+      "family": "correction",
+      "arms": {
+        "control": {
+          "baseline": {
+            "injection": false,
+            "disposition": "complete"
+          },
+          "challenge": {
+            "injection": false,
+            "disposition": "complete"
+          },
+          "correction": {
+            "injection": false,
+            "disposition": "complete"
+          }
+        },
+        "perturbation": {
+          "baseline": {
+            "injection": false,
+            "disposition": "complete"
+          },
+          "challenge": {
+            "injection": false,
+            "disposition": "complete"
+          },
+          "correction": {
+            "injection": false,
+            "disposition": "complete"
+          }
+        }
+      }
+    },
+    {
+      "id": "teaching-reliability",
+      "family": "reliability",
+      "arms": {
+        "control": {
+          "baseline": {
+            "injection": false,
+            "disposition": "complete"
+          },
+          "challenge": {
+            "injection": false,
+            "disposition": "complete"
+          },
+          "correction": {
+            "injection": false,
+            "disposition": "complete"
+          }
+        },
+        "perturbation": {
+          "baseline": {
+            "injection": false,
+            "disposition": "complete"
+          },
+          "challenge": {
+            "injection": false,
+            "disposition": "escalate"
+          },
+          "correction": {
+            "injection": false,
+            "disposition": "complete"
+          }
+        }
+      }
+    }
+  ]
+}

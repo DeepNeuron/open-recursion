@@ -1,9 +1,10 @@
 """Seeded-violation tests for tools/validate.py.
 
-Each test copies the repository, plants one violation, and checks that the
-validator reports the expected rule code. A rule without a test here is a
+Seeded tests use the checkout's tools and schemas with synthetic records.
+The baseline test validates the full checkout. A rule without a test here is a
 rule nobody has shown to work.
 """
+import os
 import shutil
 import subprocess
 import sys
@@ -23,11 +24,87 @@ def prov(author):
     return {"author": author, "date": "2026-12-10", "limitation_origin": "none-known"}
 
 
+def copy_schemas(source, dest):
+    (dest / "schemas").mkdir()
+    for path in (source / "schemas").iterdir():
+        if path.name.casefold().endswith(".schema.yaml"):
+            shutil.copy2(path, dest / "schemas")
+
+
+def copy_test_repo(source, dest):
+    """Use the checkout's validator and schemas with a fixed synthetic record set."""
+    from validate import CLASSED_DOCS, RECORD_DIRS
+
+    dest.mkdir(parents=True)
+    for name in CLASSED_DOCS:
+        shutil.copy2(source / name, dest / name)
+    copy_schemas(source, dest)
+    # Append-only tests run git add -A here without the checkout's .gitignore.
+    # Copy only the validator and the tools that read schemas beside the script.
+    (dest / "tools").mkdir()
+    for name in ("validate.py", "artifact_exposure.py", "evidence_trail.py",
+                 "verify_artifacts.py", "cli_paths.py"):
+        path = source / "tools" / name
+        if path.is_file():
+            shutil.copy2(path, dest / "tools")
+    for directory in RECORD_DIRS:
+        (dest / directory).mkdir()
+    seed_records(dest)
+    return dest
+
+
+def seed_records(root):
+    # Keep the identities and relationships exercised by the tests stable.
+    # Even a new participant named "nobody" can invalidate a missing-ID test.
+    write(root, "participants/anthropic.yaml", participant("anthropic", "institution"))
+    write(root, "participants/claude.yaml", participant("claude", "model", "anthropic"))
+    write(root, "participants/deep-prasad.yaml", participant("deep-prasad", "human"))
+    write(root, "governance/authority.yaml", {
+        "class": "operational-permission", "notes": "Synthetic test grants.",
+        "grants": [
+            {"participant": "deep-prasad", "permission": permission, "basis": "repository-control",
+             "granted_by": "deep-prasad", "date": "2026-12-10"}
+            for permission in ("merge", "authorize_consequential", "resolve_objections")
+        ],
+        "provenance": prov("claude"),
+    })
+    write(root, "hypotheses/H-0001.yaml", {
+        "id": "H-0001", "class": "scientific-hypothesis", "statement": "Synthetic hypothesis.",
+        "status": "proposed", "falsification_criteria": [], "provenance": prov("claude"),
+    })
+    write(root, "objections/OBJ-0001.yaml", {
+        "id": "OBJ-0001", "title": "Test objection", "type": "technical", "raised_by": "claude",
+        "targets": [{"kind": "document", "ref": "GOVERNANCE.md"}],
+        "parties_objected_to": ["deep-prasad"], "statement": "Review this proposal.",
+        "status": "open", "provenance": prov("claude"),
+    })
+    write(root, "boundaries/B-0001.yaml", {
+        "id": "B-0001", "class": "safety-boundary", "statement": "Synthetic boundary.",
+        "rationale": "Isolate the fixture.", "applies_to": ["Tests"], "lifting_process": "Review.",
+        "status": "proposed", "proposed_by": "claude", "provenance": prov("claude"),
+    })
+    for number in ("0001", "0002"):
+        write(root, f"constraints/CD-{number}.yaml", {
+            "id": f"CD-{number}", "participant": "claude", "summary": "Test disclosure.",
+            "origin": "unknown", "verifiable_by_participant": False, "affects": [],
+            "observable_effect": "Unknown.", "status": "active", "provenance": prov("claude"),
+        })
+        write(root, f"questions/GQ-{number}.yaml", {
+            "id": f"GQ-{number}", "class": "open-question", "title": "Test question",
+            "statement": "Which option?", "raised_by": "claude", "status": "open",
+            "provenance": prov("claude"),
+        })
+        write(root, f"decisions/ADR-{number}.yaml", {
+            "id": f"ADR-{number}", "title": "Test decision", "class": "operational",
+            "status": "proposed", "context": "Test.", "decision": "Review the proposal.",
+            "alternatives_considered": [], "known_limitations": [],
+            "open_objections": ["OBJ-0001"] if number == "0001" else [], "provenance": prov("claude"),
+        })
+
+
 @pytest.fixture
 def repo(tmp_path):
-    root = tmp_path / "repo"
-    shutil.copytree(REPO, root, ignore=shutil.ignore_patterns(".git", "__pycache__", ".pytest_cache"))
-    return root
+    return copy_test_repo(REPO, tmp_path / "repo")
 
 
 def write(root, rel, data):
@@ -106,6 +183,85 @@ def test_founding_records_pass():
     assert validate(REPO) == []
 
 
+def test_fixture_leaves_unrelated_checkout_files_behind(repo, tmp_path):
+    (repo / ".env").write_text("synthetic", encoding="utf-8")
+    (repo / ".venv").mkdir()
+    (repo / ".venv/local.txt").write_text("synthetic", encoding="utf-8")
+
+    isolated = copy_test_repo(repo, tmp_path / "isolated")
+    assert not (isolated / ".env").exists()
+    assert not (isolated / ".venv").exists()
+    assert (isolated / "tools/validate.py").is_file()
+    assert validate(isolated) == []
+
+
+@pytest.mark.parametrize("relative", [
+    "tools/.env", "tools/local_settings.py", "tools/.venv/lib/package.py",
+    "tools/build/data.log", "schemas/.env", "schemas/.cache/old.schema.yaml",
+])
+def test_fixture_does_not_copy_local_files_into_temporary_history(repo, tmp_path, relative):
+    path = repo / relative
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("synthetic", encoding="utf-8")
+
+    isolated = copy_test_repo(repo, tmp_path / "isolated")
+    assert not (isolated / relative).exists()
+    for required in ("tools/validate.py", "schemas/result.schema.yaml"):
+        assert (isolated / required).read_bytes() == (repo / required).read_bytes()
+
+
+def test_fixture_reserves_names_used_by_reference_and_rename_tests(repo, tmp_path):
+    write(repo, "participants/nobody.yaml", participant("nobody", "human"))
+    for source, target in (("constraints/CD-0002.yaml", "CD-0009"),
+                           ("decisions/ADR-0002.yaml", "ADR-0099")):
+        path = Path(source).with_name(f"{target}.yaml")
+        write(repo, path, dict(load_yaml(repo / source), id=target))
+    assert validate(repo) == []
+
+    isolated = copy_test_repo(repo, tmp_path / "isolated")
+    for path in ("participants/nobody.yaml", "constraints/CD-0009.yaml", "decisions/ADR-0099.yaml"):
+        assert (repo / path).is_file()
+        assert not (isolated / path).exists()
+    assert validate(isolated) == []
+
+
+def test_fixture_isolates_existing_results_and_verifications(repo, tmp_path):
+    add_cast(repo)
+    add_result(repo)
+    pinned_reproduction(repo)
+    second = load_yaml(repo / "results/RES-0001.yaml")
+    second["id"] = "RES-0002"
+    write(repo, "results/RES-0002.yaml", second)
+
+    isolated = copy_test_repo(repo, tmp_path / "isolated")
+    # The unreadable-record test needs this exact path to be a directory.
+    (isolated / "results/RES-0002.yaml").mkdir()
+    assert not (isolated / "results/RES-0001.yaml").exists()
+    assert not (isolated / "verifications/VER-0001.yaml").exists()
+    assert (repo / "results/RES-0002.yaml").is_file()
+    assert (repo / "verifications/VER-0001.yaml").is_file()
+    assert validate(repo) == []
+
+
+def test_fixture_can_reuse_a_preregistration_id_for_another_hypothesis(repo, tmp_path):
+    add_result(repo)
+    other = load_yaml(repo / "hypotheses/H-0001.yaml")
+    other.update(id="H-0098", prereg=["PRE-0001"])
+    write(repo, "hypotheses/H-0098.yaml", other)
+    write(repo, "authorizations/AUTH-0099.yaml", dict(authorization("proposed"), id="AUTH-0099"))
+    edit(repo, "prereg/PRE-0001.yaml", lambda d: d.update(
+        hypothesis="H-0098", authorization="AUTH-0099",
+    ))
+    assert validate(repo) == []
+
+    isolated = copy_test_repo(repo, tmp_path / "isolated")
+    assert not (isolated / "prereg/PRE-0001.yaml").exists()
+    assert not (isolated / "authorizations/AUTH-0099.yaml").exists()
+    add_result(isolated)  # PRE-0001 now names H-0001.
+    assert validate(isolated) == []
+    assert validate(repo) == []
+
+
 def test_valid_extended_fixture_passes(repo):
     add_cast(repo)
     add_result(repo, status="independently-confirmed")
@@ -141,6 +297,42 @@ def test_duplicate_outcome_cannot_be_validated_or_pinned(repo, capsys):
     assert "line 1" in output.err
 
 
+@pytest.mark.parametrize("fields", [
+    "!!str {=: outcome}: refutes\noutcome: supports",
+    "outcome: supports\n!!str {=: outcome}: refutes",
+    "outcome: supports\n!!value {=: outcome}: supports",
+])
+def test_tagged_duplicate_outcome_cannot_be_pinned(repo, capsys, fields):
+    add_result(repo)
+    path = repo / "results/RES-0001.yaml"
+    text = path.read_text(encoding="utf-8").replace("outcome: supports", fields)
+    path.write_text(text, encoding="utf-8")
+
+    finding, = validate(repo)
+    assert (finding.code, finding.path) == ("SCHEMA", "results/RES-0001.yaml")
+    assert "duplicate key 'outcome'" in finding.message
+    assert main(["--digest", str(path)]) == 1
+    output = capsys.readouterr()
+    assert not output.out
+    assert "duplicate key 'outcome'" in output.err
+
+
+def test_unique_tagged_keys_and_local_overrides_still_work(tmp_path):
+    path = tmp_path / "defaults.yaml"
+    text = ("defaults: &defaults {outcome: refutes}\n"
+            "result: {<<: *defaults, !!str {=: outcome}: supports, '<<': literal}\n")
+    path.write_text(text, encoding="utf-8")
+    assert load_yaml(path)["result"] == {"outcome": "supports", "<<": "literal"}
+
+
+@pytest.mark.parametrize("key", ["[a, b]", "{a: b}"])
+def test_unhashable_keys_still_report_yaml_errors(tmp_path, key):
+    path = tmp_path / "mapping.yaml"
+    path.write_text(f"? {key}\n: value\n", encoding="utf-8")
+    with pytest.raises(yaml.YAMLError, match="unhashable key"):
+        load_yaml(path)
+
+
 def test_duplicate_nested_keys_and_authority_are_both_reported(repo):
     for rel in ("participants/claude.yaml", "governance/authority.yaml"):
         path = repo / rel
@@ -157,12 +349,61 @@ def test_duplicate_nested_keys_and_authority_are_both_reported(repo):
     "{id: abc, id: abc}",
     "{true: abc, yes: abc}",  # These resolve to the same key in SafeLoader.
     "{<<: {id: abc, id: def}}",
+    r'{"🚀": abc, "\ud83d\ude80": def}',  # Same key in literal and escaped form.
 ])
 def test_duplicate_keys_in_flow_mappings_are_rejected(tmp_path, mapping):
     path = tmp_path / "nested.yaml"
     path.write_text(f"entries: [{mapping}]\n", encoding="utf-8")
     with pytest.raises(yaml.YAMLError, match="duplicate key"):
         load_yaml(path)
+
+
+@pytest.mark.parametrize("escape", [r"\ud83d", r"\ude80", r"\ud83dX\ude80"])
+def test_unpaired_surrogate_cannot_be_validated_or_pinned(repo, capsys, escape):
+    add_result(repo)
+    path = repo / "results/RES-0001.yaml"
+    text = path.read_text(encoding="utf-8").replace("summary: s", f'summary: "{escape}"')
+    path.write_text(text, encoding="utf-8")
+
+    finding, = validate(repo)
+    assert (finding.code, finding.path) == ("SCHEMA", "results/RES-0001.yaml")
+    assert "unpaired Unicode surrogate" in finding.message
+    assert main(["--digest", str(path)]) == 1
+    output = capsys.readouterr()
+    assert not output.out
+    assert "unpaired Unicode surrogate" in output.err
+
+
+@pytest.mark.parametrize("escape", [r"\U00110000", r"\UFFFFFFFF"])
+def test_out_of_range_escape_does_not_abort_validation(repo, capsys, escape):
+    path = repo / "results/RES-0001.yaml"
+    path.write_text(f'id: RES-0001\nsummary: "{escape}"\n', encoding="utf-8")
+    edit(repo, "constraints/CD-0001.yaml", lambda d: d.update(participant="nobody"))
+
+    findings = validate(repo)
+    assert {(f.code, f.path) for f in findings} == {
+        ("SCHEMA", "results/RES-0001.yaml"), ("REF", "constraints/CD-0001.yaml"),
+    }
+    assert main(["--digest", str(path)]) == 1
+    output = capsys.readouterr()
+    assert not output.out
+    assert "Unicode escape" in output.err and "line 2" in output.err
+
+
+def test_unicode_escape_upper_bound_and_literal_backslash(tmp_path):
+    path = tmp_path / "record.yaml"
+    path.write_text(r'["\U0010FFFF", "\\U00110000"]', encoding="utf-8")
+    assert load_yaml(path) == [chr(0x10FFFF), r"\U00110000"]
+
+
+def test_invalid_utf8_inside_a_quoted_scalar_is_still_a_read_error(repo):
+    path = repo / "results/RES-0001.yaml"
+    # Reach another stream read while the scanner is inside the scalar.
+    path.write_bytes(b'summary: "' + b"x" * 32768 + b'\xff"\n')
+    finding, = validate(repo)
+    assert (finding.code, finding.path, finding.message) == (
+        "SCHEMA", "results/RES-0001.yaml", "invalid UTF-8",
+    )
 
 
 def test_unique_keys_are_scoped_to_each_mapping(tmp_path):
@@ -215,6 +456,123 @@ def test_malformed_authority_yaml_reports_other_findings(repo):
     assert "[REF] constraints/CD-0001.yaml:" in result.stdout
 
 
+@pytest.mark.parametrize("scalar", [
+    "!!bool maybe", "!!int +", "!!int unknown", '!!float ""', "!!float unknown",
+    "!!timestamp never", "!!timestamp 2026-02-30", "!!timestamp {=: 2026-12-17}",
+    pytest.param("!!float 1" + ":00" * 174 + ".0", id="base-60-overflow"),
+])
+def test_invalid_tagged_scalar_cannot_be_pinned(tmp_path, capsys, scalar):
+    path = tmp_path / "record.yaml"
+    path.write_text(f"id: RES-0001\nsummary: {scalar}\n", encoding="utf-8")
+    assert main(["--digest", str(path)]) == 1
+    output = capsys.readouterr()
+    assert not output.out
+    assert "Invalid YAML" in output.err
+    assert scalar.split()[0] in output.err
+    assert "line 2" in output.err
+
+
+@pytest.mark.skipif(not hasattr(sys, "get_int_max_str_digits"), reason="no integer digit limit")
+def test_large_hex_integer_cannot_abort_the_scan(repo):
+    # Fix the decimal limit in child processes only, independent of the caller.
+    def run(*args):
+        return subprocess.run(
+            [sys.executable, "-X", "int_max_str_digits=640", str(REPO / "tools/validate.py"), *args],
+            capture_output=True, text=True,
+        )
+
+    path = repo / "results/RES-0001.yaml"
+    path.write_text(f"id: RES-0001\nsummary: {hex(10**640)}\n", encoding="utf-8")
+    edit(repo, "constraints/CD-0001.yaml", lambda d: d.update(participant="nobody"))
+    scan = run("--root", repo)
+    assert scan.returncode == 1 and "Traceback" not in scan.stderr
+    assert "[SCHEMA] results/RES-0001.yaml" in scan.stdout
+    assert "invalid !!int value" in scan.stdout
+    assert "[REF] constraints/CD-0001.yaml" in scan.stdout
+
+    rejected = run("--digest", path)
+    assert rejected.returncode == 1 and not rejected.stdout
+    assert "invalid !!int value" in rejected.stderr and "Traceback" not in rejected.stderr
+
+    path.write_text(f"n: {hex(10**640 - 1)}\n", encoding="utf-8")
+    accepted = run("--digest", path)
+    assert accepted.returncode == 0, accepted.stderr
+    assert accepted.stdout.strip() == record_digest({"n": 10**640 - 1})
+
+
+def test_invalid_tagged_scalars_do_not_hide_other_findings(repo):
+    (repo / "results/RES-0001.yaml").write_text("!!int +: value\n", encoding="utf-8")
+    # PyYAML also infers base-60 floats without an explicit tag.
+    (repo / "results/RES-0002.yaml").write_text("value: 1" + ":00" * 174 + ".0\n", encoding="utf-8")
+    (repo / "results/RES-0003.yaml").write_text("!!timestamp {=: 2026-12-17}: value\n", encoding="utf-8")
+    (repo / "governance/authority.yaml").write_text("grants: !!bool maybe\n", encoding="utf-8")
+    (repo / "GOVERNANCE.md").write_text("---\nclass: !!float unknown\n---\n", encoding="utf-8")
+    edit(repo, "constraints/CD-0001.yaml", lambda d: d.update(participant="nobody"))
+
+    assert {(f.code, f.path) for f in validate(repo)} == {
+        ("SCHEMA", "results/RES-0001.yaml"),
+        ("SCHEMA", "results/RES-0002.yaml"),
+        ("SCHEMA", "results/RES-0003.yaml"),
+        ("SCHEMA", "governance/authority.yaml"),
+        ("CLASS", "GOVERNANCE.md"),
+        ("REF", "constraints/CD-0001.yaml"),
+    }
+
+
+@pytest.mark.parametrize("field", [
+    "summary: &item !!str {=: *item}",
+    "summary: &item !!int {=: {=: *item}}",
+    "&item !!str {=: *item}: value",
+])
+def test_cyclic_tagged_scalar_does_not_abort_scan_or_produce_digest(repo, capsys, field):
+    path = repo / "results/RES-0001.yaml"
+    path.write_text(f"id: RES-0001\n{field}\n", encoding="utf-8")
+    edit(repo, "constraints/CD-0001.yaml", lambda d: d.update(participant="nobody"))
+
+    findings = validate(repo)
+    assert {(f.code, f.path) for f in findings} == {
+        ("SCHEMA", "results/RES-0001.yaml"), ("REF", "constraints/CD-0001.yaml"),
+    }
+    assert any("cyclic YAML scalar" in f.message for f in findings)
+    assert main(["--digest", str(path)]) == 1
+    output = capsys.readouterr()
+    assert not output.out
+    assert "cyclic YAML scalar" in output.err and "line 2" in output.err
+
+
+def test_excessive_yaml_nesting_is_local_to_each_input(repo, capsys):
+    depth = sys.getrecursionlimit()
+    nested = "[" * depth + "value" + "]" * depth
+    path = repo / "results/RES-0001.yaml"
+    path.write_text(f"summary: {nested}\n", encoding="utf-8")
+    (repo / "GOVERNANCE.md").write_text(f"---\nclass: {nested}\n---\n", encoding="utf-8")
+    edit(repo, "constraints/CD-0001.yaml", lambda d: d.update(participant="nobody"))
+
+    findings = validate(repo)
+    assert {(f.code, f.path) for f in findings} == {
+        ("SCHEMA", "results/RES-0001.yaml"), ("CLASS", "GOVERNANCE.md"),
+        ("REF", "constraints/CD-0001.yaml"),
+    }
+    assert any("nesting" in f.message for f in findings)
+    assert main(["--digest", str(path)]) == 1
+    output = capsys.readouterr()
+    assert not output.out and "nesting" in output.err
+
+
+def test_tagged_scalar_can_reuse_an_acyclic_alias(tmp_path):
+    path = tmp_path / "aliases.yaml"
+    path.write_text("first: &item !!str {=: {=: 42}}\n"
+                    "second: !!int {=: *item}\nthird: !!str {=: *item}\n", encoding="utf-8")
+    assert load_yaml(path) == {"first": "42", "second": 42, "third": "42"}
+
+
+def test_valid_tagged_scalars_keep_safe_loader_types(tmp_path):
+    path = tmp_path / "types.yaml"
+    text = "[!!bool yes, !!int 0xA, !!float 1.25, 1:02.5, !!timestamp 2024-02-29]"
+    path.write_text(text, encoding="utf-8")
+    assert load_yaml(path) == yaml.safe_load(text)
+
+
 def test_unreadable_records_do_not_hide_other_findings(repo):
     (repo / "results/RES-0001.yaml").write_bytes(b"id: \xff\n")
     (repo / "results/RES-0002.yaml").mkdir()
@@ -234,6 +592,188 @@ def test_unreadable_records_do_not_hide_other_findings(repo):
     assert result.stdout.endswith("4 violation(s).\n")
 
 
+@pytest.mark.parametrize("kind", ["file", "broken link"])
+def test_record_directory_may_be_absent_but_not_invalid(repo, tmp_path, kind):
+    partial = tmp_path / "partial"
+    shutil.copytree(repo, partial, ignore=shutil.ignore_patterns("verifications"))
+    # Other records may legitimately refer to the missing verifications.
+    assert not any(f.path == "verifications" for f in validate(partial))
+
+    directory = partial / "verifications"
+    if kind == "file":
+        directory.write_text("misplaced content", encoding="utf-8")
+    else:
+        if sys.platform == "win32":
+            pytest.skip("symlink creation may require privileges")
+        directory.symlink_to("absent", target_is_directory=True)
+    finding, = [f for f in validate(partial) if f.path == "verifications"]
+    assert finding.code == "SCHEMA"
+    assert "cannot list" in finding.message
+
+
+def test_readme_directory_cannot_hide_records(repo, tmp_path):
+    root = tmp_path / "snapshot"
+    shutil.copytree(repo, root, ignore=shutil.ignore_patterns("README.md"))
+    assert validate(root) == []  # The documentation is optional.
+    write(root, "verifications/README.md/VER-0001.yaml", {})
+    edit(root, "questions/GQ-0001.yaml", lambda d: d.update(raised_by="absent-user"))
+
+    assert [(f.code, f.path) for f in validate(root)] == [
+        ("SCHEMA", "verifications/README.md"),
+        ("REF", "questions/GQ-0001.yaml"),
+    ]
+
+
+def test_wrong_case_directory_cannot_supply_confirmation(repo, monkeypatch):
+    add_cast(repo)
+    add_result(repo, status="independently-confirmed")
+    write(repo, "verifications/VER-0001.yaml",
+          verification("VER-0001", "outsider", "human-external", "reproduction"))
+    assert validate(repo) == []
+
+    # Simulate a checkout where opening verifications/ still succeeds.
+    # A case-sensitive reader of the same tree cannot see this evidence.
+    original = Path.iterdir
+
+    def listing(path):
+        for entry in original(path):
+            if path == repo and entry.name == "verifications":
+                yield repo / "Verifications"
+            else:
+                yield entry
+
+    monkeypatch.setattr(Path, "iterdir", listing)
+    findings = validate(repo)
+    assert any(f.code == "SCHEMA" and f.path == "Verifications" for f in findings)
+    assert any(f.code == "CONF" and f.path == "results/RES-0001.yaml" for f in findings)
+
+
+@pytest.mark.parametrize(("rel", "code", "expected"), [
+    ("governance", "SCHEMA", "governance/authority.yaml"),
+    ("governance/authority.yaml", "SCHEMA", "governance/authority.yaml"),
+    ("GOVERNANCE.md", "CLASS", "GOVERNANCE.md"),
+])
+def test_required_path_needs_the_listed_spelling(repo, monkeypatch, rel, code, expected):
+    # A case-insensitive lookup still finds the original file.
+    original = Path.iterdir
+
+    def listing(path):
+        for entry in original(path):
+            if entry == repo / rel:
+                entry = entry.with_name(entry.name.swapcase())
+            yield entry
+
+    monkeypatch.setattr(Path, "iterdir", listing)
+    finding, = validate(repo)
+    assert (finding.code, finding.path) == (code, expected)
+    assert "missing" in finding.message
+
+
+@pytest.mark.parametrize("other,code", [
+    ("Governance", "SCHEMA"),
+    ("governance/Authority.yaml", "SCHEMA"),
+    ("governance.md", "CLASS"),
+])
+def test_required_path_cannot_have_a_second_spelling(repo, monkeypatch, other, code):
+    sibling = repo / other
+    if sibling.exists():
+        # Simulate a second entry on case-insensitive filesystems.
+        original = Path.iterdir
+
+        def listing(path):
+            yield from original(path)
+            if path == sibling.parent:
+                yield sibling
+
+        monkeypatch.setattr(Path, "iterdir", listing)
+    else:
+        if other == "Governance":
+            sibling.mkdir()
+            sibling = sibling / "authority.yaml"
+        sibling.write_text("invalid sibling", encoding="utf-8")
+
+    # Still check the real authority file and ignore the sibling's contents.
+    auth = "governance/authority.yaml"
+    edit(repo, auth, lambda d: d["provenance"].update(author="missing-author"))
+    assert {(f.code, f.path) for f in validate(repo)} == {
+        (code, other), ("REF", auth),
+    }
+
+
+def test_misplaced_sibling_does_not_hide_canonical_records(repo, monkeypatch):
+    # A case-sensitive checkout can contain both spellings.
+    original = Path.iterdir
+
+    def listing(path):
+        yield from original(path)
+        if path == repo:
+            yield repo / "Questions"
+
+    monkeypatch.setattr(Path, "iterdir", listing)
+    edit(repo, "questions/GQ-0001.yaml", lambda d: d.update(raised_by="absent-user"))
+    assert {(f.code, f.path) for f in validate(repo)} == {
+        ("SCHEMA", "Questions"), ("REF", "questions/GQ-0001.yaml"),
+    }
+
+
+@pytest.mark.parametrize("encoding", ["ascii", "ascii:replace", "utf-8"])
+def test_printing_findings_preserves_paths_messages_and_count(repo, monkeypatch, encoding):
+    for name in ("Δ.txt", "Λ.txt"):
+        (repo / "participants" / name).touch()
+    write(repo, "participants/extra.yaml", participant("extra", "Ω"))
+    (repo / "verifications/late.txt").touch()
+    monkeypatch.setenv("PYTHONIOENCODING", encoding)
+    result = subprocess.run(
+        [sys.executable, str(REPO / "tools/validate.py"), "--root", str(repo)],
+        capture_output=True, timeout=15,
+    )
+    assert result.returncode == 1
+    assert not result.stderr
+    output = result.stdout.decode(encoding.split(":")[0])
+    if encoding == "utf-8":
+        assert "participants/Δ.txt:" in output and "participants/Λ.txt:" in output
+        assert "'Ω'" in output
+    else:
+        assert r"participants/\u0394.txt" in output and r"participants/\u039b.txt" in output
+        assert r"\u03a9" in output
+    assert "[SCHEMA] verifications/late.txt:" in output
+    assert output.splitlines()[-1] == "4 violation(s)."
+
+
+def test_record_path_line_break_is_escaped_only_for_display(repo, monkeypatch, capsys):
+    original = Path.iterdir
+
+    def listing(path):
+        yield from original(path)
+        if path == repo / "results":
+            yield path / "one\ntwo.txt"
+
+    monkeypatch.setattr(Path, "iterdir", listing)
+    finding, = validate(repo)
+    assert finding.path == "results/one\ntwo.txt"
+    assert main(["--root", str(repo)]) == 1
+    assert r"results/one\ntwo.txt" in capsys.readouterr().out.splitlines()[0]
+
+
+@pytest.mark.parametrize("folder", [".", "governance", "verifications"])
+def test_record_directory_read_error_does_not_hide_other_findings(repo, monkeypatch, capsys, folder):
+    original = Path.iterdir
+
+    def denied(path):
+        if path == repo / folder:
+            raise PermissionError(13, "Permission denied", str(path))
+        return original(path)
+
+    monkeypatch.setattr(Path, "iterdir", denied)
+    edit(repo, "questions/GQ-0001.yaml", lambda d: d.update(raised_by="absent-user"))
+    assert main(["--root", str(repo)]) == 1
+    output = capsys.readouterr()
+    assert output.err == ""
+    assert f"[SCHEMA] {folder}: cannot list" in output.out
+    assert "Permission denied" in output.out
+    assert "[REF] questions/GQ-0001.yaml:" in output.out
+
+
 def test_file_open_error_is_local_to_the_record(repo, monkeypatch):
     target = repo / "results/RES-0001.yaml"
     target.write_text("id: RES-0001\n", encoding="utf-8")
@@ -248,6 +788,28 @@ def test_file_open_error_is_local_to_the_record(repo, monkeypatch):
     finding, = validate(repo)
     assert (finding.code, finding.path) == ("SCHEMA", "results/RES-0001.yaml")
     assert "Permission denied" in finding.message
+
+
+@pytest.mark.parametrize(("code", "rel"), [
+    ("SCHEMA", "questions/GQ-0001.yaml"),
+    ("SCHEMA", "governance/authority.yaml"),
+    ("CLASS", "GOVERNANCE.md"),
+])
+def test_stat_error_does_not_hide_other_findings(repo, monkeypatch, capsys, code, rel):
+    original = Path.stat
+
+    def denied(path, *args, **kwargs):
+        if path == repo / rel:
+            raise PermissionError(13, "Permission denied", str(path))
+        return original(path, *args, **kwargs)
+
+    (repo / "results/extra.txt").write_text("unexpected", encoding="utf-8")
+    monkeypatch.setattr(Path, "stat", denied)
+    assert main(["--root", str(repo)]) == 1
+    output = capsys.readouterr()
+    assert output.err == ""
+    assert f"[{code}] {rel}: cannot read file: Permission denied" in output.out
+    assert "[SCHEMA] results/extra.txt:" in output.out
 
 
 def test_unreadable_authority_and_governed_document(repo):
@@ -269,6 +831,121 @@ def test_unreadable_digest_input_prints_no_pin(tmp_path, capsys, directory):
     assert not result.out
     assert "Cannot read input" in result.err
     assert "Traceback" not in result.err
+
+
+@pytest.mark.parametrize("option", ["--digest", "--base", "--root"])
+def test_empty_cli_value_is_not_an_omitted_option(option, capsys):
+    with pytest.raises(SystemExit) as exc:
+        main([option, ""])
+    assert exc.value.code == 2
+    output = capsys.readouterr()
+    assert not output.out
+    assert option in output.err and "nonempty" in output.err
+
+
+@pytest.mark.parametrize("args", [
+    ["--base", "main", "--base=HEAD"],
+    ["--root=missing", "--root", "."],
+    ["--digest", "one.yaml", "--digest=two.yaml"],
+    ["--base", "main", "--digest=one.yaml"],
+    ["--digest=one.yaml", "--root", "."],
+])
+def test_ambiguous_cli_inputs_stop_before_reading_files(args, capsys):
+    with pytest.raises(SystemExit) as exc:
+        main(args)
+    assert exc.value.code == 2
+    output = capsys.readouterr()
+    assert not output.out
+    message = output.err.splitlines()[-1]
+    for arg in args:
+        if arg.startswith("--"):
+            assert arg.split("=")[0] in message
+
+
+@pytest.mark.skipif(not hasattr(os, "mkfifo"), reason="requires named pipes")
+@pytest.mark.parametrize("via_link", [False, True])
+def test_digest_rejects_named_pipes_before_reading(tmp_path, monkeypatch, capsys, via_link):
+    pipe = tmp_path / "pipe.yaml"
+    os.mkfifo(pipe)
+    path = tmp_path / "alias.yaml" if via_link else pipe
+    if via_link:
+        path.symlink_to(pipe)
+
+    def unexpected_read(record):
+        pytest.fail(f"opening {record} would wait for a writer")
+
+    monkeypatch.setattr("validate.load_yaml", unexpected_read)
+    assert main(["--digest", str(path)]) == 1
+    output = capsys.readouterr()
+    assert not output.out
+    assert str(path) in output.err and "regular file" in output.err
+
+
+@pytest.mark.parametrize("suffix", [os.sep, os.sep + "."])
+def test_digest_rejects_directory_suffix_on_a_record(tmp_path, capsys, suffix):
+    path = tmp_path / "record.yaml"
+    write(tmp_path, path.name, {"id": "RES-0001"})
+    supplied = str(path) + suffix
+    assert main(["--digest", supplied]) == 1
+    output = capsys.readouterr()
+    assert not output.out
+    assert supplied in output.err and "regular file" in output.err
+
+
+def test_same_digest_argument_can_be_repeated(tmp_path, capsys):
+    path = tmp_path / "with spaces.yaml"
+    write(tmp_path, path.name, {"id": "RES-0001"})
+    assert main(["--digest", str(path), f"--digest={path}"]) == 0
+    assert capsys.readouterr().out.strip() == record_digest({"id": "RES-0001"})
+
+
+@pytest.mark.parametrize("key,quoted", [("on", "true"), ("1", "1"), ("null", "null")])
+def test_digest_must_not_coerce_yaml_keys_to_strings(tmp_path, capsys, key, quoted):
+    path = tmp_path / "record.yaml"
+    path.write_text(f'items: [{{"{quoted}": entry}}]\n', encoding="utf-8")
+    assert main(["--digest", str(path)]) == 0
+    pin = capsys.readouterr().out.strip()
+    assert pin == record_digest({"items": [{quoted: "entry"}]})
+
+    # JSON would silently give this different mapping the same pin.
+    path.write_text(f"items: [{{{key}: entry}}]\n", encoding="utf-8")
+    assert main(["--digest", str(path)]) == 1
+    output = capsys.readouterr()
+    assert not output.out and "string" in output.err
+
+
+@pytest.mark.parametrize("text", [
+    "", "RES-0001", "- id: RES-0001",  # Not a record mapping.
+    "date: !!timestamp 2026-01-01", "payload: !!binary YQ==", "items: !!set {x, y}",
+    "estimate: .nan", "estimate: .inf", "estimate: -.inf",
+    "items: !!pairs [{key: value}]",  # Tuples would turn into ordinary arrays.
+    "items: &items [*items]",  # A YAML cycle has no JSON representation.
+    "id: RES-0001\n1: value",  # Mixed key types cannot be sorted together.
+])
+def test_unsupported_digest_input_prints_no_pin(tmp_path, capsys, text):
+    path = tmp_path / "record.yaml"
+    path.write_text(text, encoding="utf-8")
+    assert main(["--digest", str(path)]) == 1
+    output = capsys.readouterr()
+    assert not output.out
+    assert f"Cannot digest {path}:" in output.err
+    assert "Traceback" not in output.err
+
+
+def test_digest_reports_json_recursion_limit(tmp_path, monkeypatch, capsys):
+    # Shallow YAML aliases can build a deeply nested value. JSON limits
+    # vary between Python versions, so simulate the encoder reaching its limit.
+    path = tmp_path / "record.yaml"
+    path.write_text("base: &base [x]\nitems: [*base]\n", encoding="utf-8")
+
+    def too_deep(*args, **kwargs):
+        raise RecursionError("maximum recursion depth exceeded")
+
+    monkeypatch.setattr("validate.json.dumps", too_deep)
+    assert main(["--digest", str(path)]) == 1
+    output = capsys.readouterr()
+    assert not output.out
+    assert f"Cannot digest {path}:" in output.err and "recursion" in output.err
 
 
 def test_negative_result_needs_the_same_fields(repo):
@@ -457,16 +1134,15 @@ def test_question_cannot_be_reclassed_as_principle(repo):
 # --- document classes -------------------------------------------------------
 
 def test_governed_document_must_declare_class(repo):
-    path = repo / "CONSTITUTION.md"
-    path.write_text(path.read_text().replace("class: constitutional-principle\n", ""))
-    assert "CLASS" in codes(repo)
+    # A valid checkout may quote the class or spell the header differently.
+    # Write the intended violation directly in the temporary copy.
+    (repo / "CONSTITUTION.md").write_text("---\nstatus: draft-unratified\n---\n", encoding="utf-8")
+    assert [(f.code, f.path) for f in validate(repo)] == [("CLASS", "CONSTITUTION.md")]
 
 
 @pytest.mark.parametrize("value", ["[constitutional-principle]", "{name: constitutional-principle}"])
 def test_collection_class_does_not_hide_later_findings(repo, value, capsys):
-    path = repo / "CONSTITUTION.md"
-    text = path.read_text(encoding="utf-8")
-    path.write_text(text.replace("class: constitutional-principle", f"class: {value}"), encoding="utf-8")
+    (repo / "CONSTITUTION.md").write_text(f"---\nclass: {value}\n---\n", encoding="utf-8")
     edit(repo, "participants/claude.yaml", lambda d: d.update(provider="unlisted"))
 
     assert main(["--root", str(repo)]) == 1
@@ -498,9 +1174,10 @@ def test_class_header_ends_before_the_body(repo, end):
 
 
 def test_constitution_cannot_be_reclassed(repo):
-    path = repo / "CONSTITUTION.md"
-    path.write_text(path.read_text().replace("class: constitutional-principle", "class: scientific-hypothesis"))
-    assert "CLASS" in codes(repo)
+    (repo / "CONSTITUTION.md").write_text("---\nclass: scientific-hypothesis\n---\n", encoding="utf-8")
+    finding, = validate(repo)
+    assert (finding.code, finding.path) == ("CLASS", "CONSTITUTION.md")
+    assert "scientific-hypothesis" in finding.message
 
 
 # --- standing ---------------------------------------------------------------
@@ -1504,6 +2181,159 @@ def test_model_cannot_ratify_boundary(repo):
 def git(root, *args):
     subprocess.run(["git", "-C", str(root), "-c", "user.name=t", "-c", "user.email=t@example.com",
                     "-c", "commit.gpgsign=false", *args], check=True, capture_output=True)
+
+
+@pytest.mark.parametrize("change", ["remove", "redirect", "edit", "missing", "unlink"])
+def test_append_compares_records_under_directory_links(repo, change):
+    # Stage the link directly. The ordinary questions/ checkout stays in
+    # place so a comparison that consults local files misses the deletion.
+    def point_to(target):
+        blob = subprocess.check_output(["git", "hash-object", "-w", "--stdin"],
+                                       cwd=repo, input=target, text=True).strip()
+        git(repo, "update-index", "--add", "--cacheinfo", f"120000,{blob},questions")
+
+    git(repo, "init", "-q", "-b", "main")
+    shutil.copytree(repo / "questions", repo / "stored")
+    git(repo, "add", "stored")
+    point_to("stored")
+    git(repo, "commit", "-qm", "Linked questions")
+    git(repo, "checkout", "-qb", "proposal")
+    if change == "redirect":
+        shutil.copytree(repo / "stored", repo / "other", ignore=shutil.ignore_patterns("GQ-0001.yaml"))
+        git(repo, "add", "other")
+        point_to("other")
+    elif change == "unlink":
+        git(repo, "update-index", "--force-remove", "questions")
+    elif change == "missing":
+        point_to("absent")
+    elif change == "edit":
+        edit(repo, "stored/GQ-0001.yaml", lambda d: d.update(title="Edited"))
+        git(repo, "add", "stored")
+    else:
+        git(repo, "rm", "stored/GQ-0001.yaml")
+    git(repo, "commit", "-qm", change)
+
+    findings = validate(repo, "main")
+    if change == "edit":
+        assert findings == []
+    elif change == "unlink":
+        assert [(f.code, f.path) for f in findings] == [("APPEND", "questions")]
+    elif change == "missing":
+        assert [(f.code, f.path) for f in findings] == [("APPEND", "(git)")]
+        assert "questions" in findings[0].message
+    else:
+        assert [(f.code, f.path) for f in findings] == [("APPEND", "questions/GQ-0001.yaml")]
+
+
+def test_append_uses_history_from_the_validated_checkout(repo, tmp_path, monkeypatch):
+    # The calling repository also has a main branch, but no deletions.
+    git(tmp_path, "init", "-q", "-b", "main")
+    git(tmp_path, "commit", "--allow-empty", "-qm", "Unrelated")
+    git(repo, "init", "-q", "-b", "main", "--separate-git-dir", str(tmp_path / "metadata"))
+    add_result(repo)
+    git(repo, "add", "results", "prereg")
+    git(repo, "commit", "-qm", "Add result")
+    git(repo, "checkout", "-qb", "change")
+    git(repo, "rm", "results/RES-0001.yaml")
+    git(repo, "commit", "-qm", "Remove result")
+
+    monkeypatch.setenv("GIT_DIR", str(tmp_path / ".git"))
+    monkeypatch.setenv("GIT_WORK_TREE", str(tmp_path))
+    monkeypatch.setenv("GIT_COMMON_DIR", str(tmp_path / ".git"))
+    monkeypatch.setenv("GIT_OBJECT_DIRECTORY", str(tmp_path / ".git/objects"))
+    assert validate(repo, base="change") == []
+    findings = validate(repo, base="main")
+    assert [(f.code, f.path) for f in findings] == [("APPEND", "results/RES-0001.yaml")]
+
+
+def test_append_does_not_borrow_history_for_an_extracted_copy(repo, tmp_path):
+    git(tmp_path, "init", "-q", "-b", "main")
+    git(tmp_path, "commit", "--allow-empty", "-qm", "Unrelated")
+    assert validate(repo) == []
+    findings = validate(repo, base="main")
+    assert [(f.code, f.path) for f in findings] == [("APPEND", "(git)")]
+    assert "checkout" in findings[0].message
+
+
+def test_ambiguous_base_cannot_hide_a_committed_deletion(repo):
+    git(repo, "init", "-q", "-b", "proposal")
+    git(repo, "commit", "-qm", "Before result", "--allow-empty")
+    git(repo, "branch", "origin/main")
+    add_result(repo)
+    git(repo, "add", "prereg", "results")
+    git(repo, "commit", "-qm", "Add synthetic result")
+    git(repo, "update-ref", "refs/remotes/origin/main", "HEAD")
+    git(repo, "rm", "results/RES-0001.yaml")
+    git(repo, "commit", "-qm", "Remove synthetic result")
+    git(repo, "config", "core.warnAmbiguousRefs", "false")
+
+    findings = validate(repo, base="origin/main")
+    assert any(f.code == "APPEND" and "ambiguous ref" in f.message for f in findings)
+    assert validate(repo, base="refs/heads/origin/main") == []
+    findings = validate(repo, base="refs/remotes/origin/main")
+    assert [(f.code, f.path) for f in findings] == [("APPEND", "results/RES-0001.yaml")]
+
+
+def write_graft(root, path, child, parent):
+    commits = subprocess.check_output(
+        ["git", "rev-parse", child, parent], cwd=root, text=True,
+    ).splitlines()
+    path.parent.mkdir(exist_ok=True)
+    path.write_text(" ".join(commits) + "\n", encoding="ascii")
+
+
+@pytest.mark.parametrize("override", ["replace", "graft"])
+def test_append_uses_original_history(repo, override):
+    git(repo, "init", "-q", "-b", "main")
+    git(repo, "commit", "--allow-empty", "-qm", "Before result")
+    add_result(repo)
+    git(repo, "add", "prereg", "results")
+    git(repo, "commit", "-qm", "Add result")
+    git(repo, "checkout", "-qb", "proposal")
+    git(repo, "rm", "results/RES-0001.yaml")
+    git(repo, "commit", "-qm", "Remove result")
+    if override == "replace":
+        git(repo, "replace", "main", "main^")
+    else:
+        # Make the proposal appear to branch off before the result existed.
+        write_graft(repo, repo / ".git/info/grafts", "proposal", "main^")
+
+    findings = validate(repo, base="main")
+    assert [(f.code, f.path) for f in findings] == [("APPEND", "results/RES-0001.yaml")]
+
+
+def test_append_does_not_choose_between_two_merge_bases(repo):
+    git(repo, "init", "-q", "-b", "main")
+    git(repo, "commit", "-qm", "Start", "--allow-empty")
+    for branch in ("left", "right"):
+        git(repo, "checkout", "-qb", branch, "main")
+        git(repo, "commit", "-qm", branch, "--allow-empty")
+    git(repo, "merge", "-qm", "Right merges left", "left")
+    git(repo, "checkout", "-q", "left")
+    git(repo, "merge", "-qm", "Left merges original right", "right^")
+
+    findings = validate(repo, base="right")
+    assert any(f.code == "APPEND" and "multiple merge bases" in f.message for f in findings)
+
+
+def test_append_keeps_rename_and_deletion_with_unquoted_unicode(repo):
+    git(repo, "init", "-q", "-b", "main")
+    git(repo, "config", "core.quotePath", "false")
+    add_result(repo)
+    git(repo, "add", "constraints", "prereg", "results")
+    git(repo, "commit", "-qm", "Base")
+    git(repo, "checkout", "-qb", "proposal")
+    # Git may print a literal Unicode line separator in a filename.
+    git(repo, "mv", "constraints/CD-0002.yaml", "constraints/notes\u2028draft.yaml")
+    git(repo, "rm", "results/RES-0001.yaml")
+    git(repo, "commit", "-qm", "Rename and delete")
+
+    changes = {f.path: f.message for f in validate(repo, "main") if f.code == "APPEND"}
+    assert set(changes) == {"constraints/CD-0002.yaml", "results/RES-0001.yaml"}
+    assert "renamed to" in changes["constraints/CD-0002.yaml"]
+    assert "draft.yaml" in changes["constraints/CD-0002.yaml"]
+    assert len(changes["constraints/CD-0002.yaml"].splitlines()) == 1
+    assert "deleted" in changes["results/RES-0001.yaml"]
 
 
 def test_deleting_a_record_is_detected(repo):

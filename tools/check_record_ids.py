@@ -1,74 +1,137 @@
 """Report potential record ID collisions across local Git refs."""
 import argparse
+import sys
 from collections import defaultdict
 from pathlib import PurePosixPath
-import subprocess
 
-from validate import RECORD_DIRS
-
-
-def git(*args):
-    result = subprocess.run(["git", *args], capture_output=True)
-    if result.returncode:
-        detail = result.stderr.decode(errors="replace").strip()
-        raise ValueError(f"git {' '.join(args)}: {detail or 'comparison failed'}")
-    return result.stdout.decode(errors="surrogateescape")
+from validate import (
+    RECORD_DIRS, display_git_path, git_output, resolve_commit, resolve_link, tree_entries, unique_merge_base,
+)
 
 
-def resolve(ref):
-    return git("rev-parse", "--verify", "--end-of-options", f"{ref}^{{commit}}").strip()
+def is_record(path):
+    return path.parent.as_posix() in RECORD_DIRS and path.suffix == ".yaml"
+
+
+def linked_roots(commits):
+    """Detect linked directories even when only their contents changed."""
+    # Only fixed directory names and resolved commit IDs enter this line protocol.
+    requests = [(rev, name) for rev in sorted(commits) for name in RECORD_DIRS]
+    queries = "".join(f"{rev}:{name}\n" for rev, name in requests)
+    kinds = git_output("cat-file", "--batch-check=%(objecttype)", stdin=queries.encode()).splitlines()
+    if len(kinds) != len(requests):
+        raise ValueError("incomplete record directory lookup")
+    # A directory link is stored as a blob, an ordinary directory as a tree.
+    return {rev for (rev, _), kind in zip(requests, kinds) if kind == "blob"}
 
 
 def records(commit):
-    """Map governed filenames to blob IDs without checking out a proposal."""
-    tree = git("ls-tree", "--full-tree", "-r", "-z", commit, "--", *RECORD_DIRS)
+    """Map governed filenames to Git modes and objects without checking out a proposal."""
+    tree = git_output("ls-tree", "--full-tree", "-r", "-z", commit, "--", *RECORD_DIRS)
     files = {}
-    for entry in tree.split("\0"):
-        if not entry:
-            continue
-        metadata, name = entry.split("\t", 1)
-        path = PurePosixPath(name)
-        if path.parent.as_posix() in RECORD_DIRS and path.suffix == ".yaml":
-            files[path] = metadata.split()[2]
+    for path, mode, oid in tree_entries(tree):
+        if mode == "120000" and str(path) in RECORD_DIRS:
+            directory = resolve_link(commit, path, "tree")
+            children = git_output("ls-tree", "--full-tree", "-z", directory)
+            for child, child_mode, blob in tree_entries(children):
+                if child_mode != "040000" and is_record(path / child):
+                    files[path / child] = (child_mode, blob)
+        elif is_record(path):
+            files[path] = (mode, oid)
     return files
 
 
-def collisions(base, refs):
-    base_commit = resolve(base)
-    claims = defaultdict(dict)
-    for ref in dict.fromkeys(refs):
-        tip = resolve(ref)
-        ancestors = git("merge-base", "--all", base_commit, tip).splitlines()
-        if len(ancestors) != 1:
-            raise ValueError(f"{base} and {ref} have multiple merge bases")
-        previous = records(ancestors[0])
-        for path, blob in records(tip).items():
+def record_object(commit, path, mode, oid):
+    if mode == "120000":
+        return resolve_link(commit, path, "blob")
+    return oid
+
+
+def added_records(ancestor, tip, linked=None):
+    if linked is None:
+        linked = linked_roots({ancestor, tip})
+    # Git's ordinary diff cannot see through a linked directory. Compare
+    # its listed names so an edit still does not claim a new identifier.
+    if ancestor in linked or tip in linked:
+        previous = records(ancestor)
+        for path, entry in records(tip).items():
             if path not in previous:
-                claims[path.stem].setdefault((path, blob), []).append(ref)
+                yield path, record_object(tip, path, *entry)
+        return
+
+    # Root the comparison even when called from a subdirectory. A rename
+    # claims its new filename regardless of the old file's contents.
+    paths = [f":(top,literal){directory}" for directory in RECORD_DIRS]
+    changes = git_output("diff-tree", "-r", "-z", "--raw", "--no-commit-id",
+                         "--no-relative", "--no-renames", "--no-abbrev", "--ignore-submodules=none",
+                         "--diff-filter=A", ancestor, tip, "--", *paths)
+    # Raw -z additions alternate metadata and a literal pathname.
+    fields = iter(changes.split("\0"))
+    while header := next(fields):
+        _, mode, _, blob, _ = header.split()
+        path = PurePosixPath(next(fields))
+        if is_record(path):
+            yield path, record_object(tip, path, mode, blob)
+
+
+def collisions(base, refs):
+    base_commit = resolve_commit(base)
+    comparisons = []
+    commits = set()
+    for ref in dict.fromkeys(refs):
+        tip = resolve_commit(ref)
+        ancestor = unique_merge_base(base_commit, tip)
+        comparisons.append((ref, ancestor, tip))
+        commits.update((ancestor, tip))
+    linked = linked_roots(commits)
+
+    claims = defaultdict(dict)
+    for ref, ancestor, tip in comparisons:
+        for path, blob in added_records(ancestor, tip, linked):
+            claims[path.stem].setdefault((path, blob), []).append(ref)
 
     # An ID may have landed on the base since a proposal branched off.
-    for path, blob in records(base_commit).items():
+    for path, entry in records(base_commit).items():
         if path.stem in claims:
+            blob = record_object(base_commit, path, *entry)
             claims[path.stem].setdefault((path, blob), []).append(base)
 
     return {rid: versions for rid, versions in claims.items() if len(versions) > 1}
 
 
+def _report_label(name):
+    """Keep distinct Git names readable even when stdout would replace characters."""
+    label = display_git_path(name)
+    encoding = getattr(sys.stdout, "encoding", None)
+    if not encoding or label.isascii():
+        return label
+    # Some encodings accept a character but map it to a different one.
+    try:
+        if label.encode(encoding).decode(encoding) == label:
+            return label
+    except UnicodeError:
+        pass
+    return ascii(name)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--base", default="origin/main", help="target ref (default: origin/main)")
+    parser.add_argument("--base", action="append", help="target ref (default: origin/main)")
     parser.add_argument("refs", nargs="+", help="proposal branches, fetched PR refs or commit IDs")
     args = parser.parse_args()
+    if args.base and len(set(args.base)) > 1:
+        parser.error("conflicting --base values")
     try:
-        conflicts = collisions(args.base, args.refs)
+        conflicts = collisions(args.base[0] if args.base else "origin/main", args.refs)
     except (OSError, ValueError) as exc:
         parser.exit(2, f"{parser.prog}: could not compare proposals: {exc}\n")
 
     print(f"Potential record ID collisions: {len(conflicts)} (advisory)")
     for rid, versions in sorted(conflicts.items()):
-        print(rid)
+        print(_report_label(rid))
         for (path, blob), refs in sorted(versions.items()):
-            print(f"  {path} ({blob[:12]})  {', '.join(sorted(refs))}")
+            labels = ", ".join(_report_label(ref) for ref in sorted(refs))
+            print(f"  {_report_label(str(path))} ({blob[:12]})  {labels}")
 
 
 if __name__ == "__main__":

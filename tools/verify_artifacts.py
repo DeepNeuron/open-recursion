@@ -10,7 +10,7 @@ from pathlib import Path, PureWindowsPath
 
 import yaml
 
-from validate import load_schemas, load_yaml
+from validate import check_artifact_manifest, check_result_strings, load_schemas, load_yaml
 
 
 def require_entry(parent, name, listings):
@@ -136,11 +136,13 @@ def result_path(value):
 
 
 def main(argv=None):
+    from cli_paths import ReportRoot
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--url-prefix", type=url_directory, action="append",
                         help="map an exact HTTPS directory prefix to the artifact root, offline")
     parser.add_argument("result", type=result_path)
-    parser.add_argument("--artifact-root", type=Path, required=True)
+    parser.add_argument("--artifact-root", action=ReportRoot, required=True)
     args = parser.parse_args(argv)
     if args.url_prefix and len(set(args.url_prefix)) > 1:
         parser.error("conflicting --url-prefix values")
@@ -148,12 +150,14 @@ def main(argv=None):
     if (not hasattr(os, "O_NOFOLLOW") or not hasattr(os, "O_DIRECTORY")
             or os.listdir not in os.supports_fd):
         parser.error("requires POSIX directory descriptors and O_NOFOLLOW")
-    schema = load_schemas(Path(__file__).resolve().parents[1])["result"]
     try:
+        schemas = load_schemas(Path(__file__).resolve().parents[1])
         result = load_yaml(args.result)
-        error = next(schema.iter_errors(result), None)
+        error = schemas.first_error("result", result)
         if error:
             parser.error(f"invalid result at {error.json_path}: {error.message}")
+        check_result_strings(result, args.result, "id")
+        check_artifact_manifest(result, args.result)
         if args.result.name != result["id"] + ".yaml":
             parser.error("result filename must match the record id")
         # The spelling supplied on the command line may be an alias.

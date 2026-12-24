@@ -1,4 +1,5 @@
 """Synthetic known-answer tests, not empirical model measurements."""
+from collections import Counter
 from dataclasses import FrozenInstanceError
 from fractions import Fraction
 from itertools import product
@@ -7,7 +8,7 @@ from math import log2
 import pytest
 
 from calibration.epistemic_circularity.circularity import Edge, Graph, Kind, Node, Relation
-from calibration.temporal_metrology.temporal import measure_motif, measure_retention
+from calibration.temporal_metrology.temporal import _lagged_pairs, measure_motif, measure_retention
 
 
 def test_balanced_independent_pairs():
@@ -32,6 +33,29 @@ def test_nonuniform_perfect_dependence():
     assert r.source_entropy_bits == pytest.approx(expected)
     assert r.mutual_information_bits == pytest.approx(expected)
     assert r.boundary_retention == pytest.approx(1.0)
+
+
+def test_retention_orders_the_full_joint_table_at_most_once(monkeypatch):
+    from calibration.temporal_metrology import temporal
+
+    # The two marginal entropy sorts are much smaller than the joint table.
+    sizes = []
+
+    def track_sort(values, **kwargs):
+        rows = sorted(values, **kwargs)
+        sizes.append(len(rows))
+        return rows
+
+    monkeypatch.setattr(temporal, "sorted", track_sort, raising=False)
+    labels = "ponmlkjihgfedcba"
+    pairs = list(product(labels, repeat=2)) * 2
+    sources, targets = zip(*pairs)
+    r = measure_retention(sources + targets, len(pairs))
+
+    assert r.joint_counts == tuple((a, b, 2) for a, b in product(sorted(labels), repeat=2))
+    assert r.complete_pairs == len(pairs)
+    assert r.boundary_retention == 0.0
+    assert sizes.count(len(r.joint_counts)) <= 1
 
 
 def test_asymmetry_uses_source_not_target_entropy():
@@ -60,6 +84,15 @@ def test_constant_target_with_variable_source_is_zero():
     r = measure_retention(("a", "b", "c", "x", "x", "x"), 3)
     assert r.source_entropy_bits > 0
     assert r.target_entropy_bits == r.boundary_retention == 0.0
+
+
+def test_marginal_counts_use_only_complete_pairs_and_keep_multiplicity():
+    # At lag six the complete pairs are b→y twice, a→x and a→y.
+    r = measure_retention(("b", "a", "b", "unused", None, "a",
+                           "y", "x", "y", None, "unused", "y"), 6)
+    assert r.complete_pairs == 4
+    assert r.source_counts == (("a", 2), ("b", 2))
+    assert r.target_counts == (("x", 1), ("y", 3))
 
 
 def test_missing_slots_not_compressed_and_pair_conditioned_entropy():
@@ -100,6 +133,8 @@ def test_all_short_binary_or_missing_sequences_against_entropy_identity():
             pairs = [(a, b) for a, b in zip(states, states[lag:]) if a is not None and b is not None]
             r = measure_retention(states, lag)
             assert r.complete_pairs == len(pairs)
+            assert r.source_counts == tuple(sorted(Counter(a for a, _ in pairs).items()))
+            assert r.target_counts == tuple(sorted(Counter(b for _, b in pairs).items()))
             if pairs:
                 hx = entropy([a for a, _ in pairs])
                 hy = entropy([b for _, b in pairs])
@@ -115,6 +150,46 @@ def test_all_short_binary_or_missing_sequences_against_entropy_identity():
 def graph(ids=("a", "b"), edges=(("a", "b"), ("b", "a")), relation=Relation.DEPENDS_ON):
     return Graph(tuple(Node(n, Kind.CLAIM) for n in ids),
                  tuple(Edge(a, b, relation) for a, b in edges))
+
+
+def test_first_lagged_pair_does_not_require_the_remaining_slots():
+    class Slots:
+        def __len__(self):
+            return 4
+
+        def __getitem__(self, index):
+            assert isinstance(index, int) and index < 3
+            return ("a", None, "b")[index]
+
+    assert next(_lagged_pairs(Slots(), 2)) == ("a", "b")
+
+
+def test_all_short_motif_sequences_against_explicit_pairs():
+    declared = {True: graph(), False: graph(edges=()), None: None}
+    for states in product(declared, repeat=4):
+        snapshots = tuple(declared[state] for state in states)
+        for lag in range(1, len(states) + 1):
+            r = measure_motif(snapshots, ("a", "b"), lag)
+            pairs = list(zip(states, states[lag:]))
+            complete = [(a, b) for a, b in pairs if a is not None and b is not None]
+            targets = [b for a, b in complete if a]
+            assert r.observations == states
+            assert r.possible_pairs == len(pairs)
+            assert r.complete_pairs == len(complete)
+            assert r.missing_pairs == len(pairs) - len(complete)
+            assert r.active_start_pairs == len(targets)
+            assert r.active_start_missing_target == pairs.count((True, None))
+            assert r.persistent_pairs == sum(targets)
+            assert r.endpoint_persistence == (Fraction(sum(targets), len(targets)) if targets else None)
+
+
+def test_lag_beyond_platform_index_range_has_no_pairs():
+    lag = 10**100
+    retention = measure_retention(("a", "b"), lag)
+    motif = measure_motif((graph(), graph()), ("a", "b"), lag)
+    assert retention.possible_pairs == motif.possible_pairs == 0
+    assert retention.joint_counts == () and retention.boundary_retention is None
+    assert motif.occupancy == 1 and motif.endpoint_persistence is None
 
 
 def test_motif_counts_and_missing_endpoint():

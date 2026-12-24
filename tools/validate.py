@@ -5,6 +5,8 @@ Checks structure and cross-references. It cannot check that a statement is
 true, complete, or written by its stated author. See GOVERNANCE.md for the
 rule table and GOVERNANCE_LIMITATIONS.md for what is out of reach.
 
+Empty or conflicting argument values are usage errors (exit status 2).
+
 Usage:
     python tools/validate.py [--root PATH] [--base GIT_REF]
     python tools/validate.py --digest RECORD.yaml
@@ -14,6 +16,7 @@ Exit status is 0 when no rule is violated, 1 otherwise.
 from __future__ import annotations
 
 import argparse
+import errno
 import hashlib
 import json
 import math
@@ -21,10 +24,15 @@ import subprocess
 import sys
 from collections.abc import Hashable
 from dataclasses import dataclass
+from os import environ
 from pathlib import Path
+from stat import S_ISREG
 
 import yaml
 from jsonschema import Draft202012Validator
+from jsonschema.exceptions import SchemaError, UnknownType, ValidationError
+from referencing import Registry
+from referencing.exceptions import Unresolvable
 
 RECORD_DIRS = {
     "participants": "participant",
@@ -69,22 +77,53 @@ INDEPENDENCE_KIND = {
 DIGEST_EXCLUDED = ("status",)
 
 
-def record_digest(data: dict) -> str:
+def record_digest(data: dict, *, check_input: bool = False) -> str:
     """SHA-256 of a record's content, ignoring its top-level status.
 
     A verification may pin the version of the record it checked by quoting
     this digest as target_sha256. The digest is taken over the parsed record,
     so reformatting the YAML does not change it. The top-level status is left
     out so that updating a result's status after verification does not
-    unpin the verification that justified the update.
+    unpin the verification that justified the update. Set check_input for
+    raw YAML that has not passed the record schema checks.
     """
     body = {key: value for key, value in data.items() if key not in DIGEST_EXCLUDED}
-    text = json.dumps(body, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+    text = json.dumps(body, sort_keys=True, separators=(",", ":"), ensure_ascii=False,
+                      allow_nan=not check_input)
+    # --digest reads unvalidated YAML. JSON can silently stringify mapping
+    # keys and turn tagged pairs into arrays, giving distinct inputs one pin.
+    if check_input and json.loads(text) != body:
+        raise ValueError("use string keys and values representable in JSON without conversion")
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
 class _Loader(yaml.SafeLoader):
     """Leave dates as strings and reject ambiguous mappings before merging defaults."""
+
+    def scan_flow_scalar_non_spaces(self, double, start_mark):
+        # PyYAML converts eight-digit escapes with chr() before composition.
+        try:
+            return super().scan_flow_scalar_non_spaces(double, start_mark)
+        except (ValueError, OverflowError) as exc:
+            if not double or isinstance(exc, UnicodeError):
+                raise  # Preserve stream decoding errors for read_error().
+            raise yaml.scanner.ScannerError(
+                "while scanning a double-quoted scalar", start_mark,
+                "Unicode escape outside the range U+0000 to U+10FFFF", self.get_mark(),
+            ) from exc
+
+    def compose_scalar_node(self, anchor):
+        node = super().compose_scalar_node(anchor)
+        if node.style == '"' and not node.value.isascii():
+            # PyYAML leaves JSON surrogate pairs as two code units. Decode
+            # them before duplicate-key checks and UTF-8 record hashing.
+            try:
+                node.value = node.value.encode("utf-16-le", "surrogatepass").decode("utf-16-le")
+            except UnicodeDecodeError as exc:
+                raise yaml.constructor.ConstructorError(
+                    None, None, "unpaired Unicode surrogate", node.start_mark
+                ) from exc
+        return node
 
     def compose_mapping_node(self, anchor):
         node = super().compose_mapping_node(anchor)
@@ -92,22 +131,43 @@ class _Loader(yaml.SafeLoader):
         # An explicit override of an inherited default is still a single local key.
         first = {}
         for key, _ in node.value:
-            if not isinstance(key, yaml.ScalarNode):
-                continue  # SafeLoader handles unhashable keys.
+            # SafeLoader can construct a scalar from a tagged mapping such
+            # as !!str {=: outcome}. Compare the actual keys, not node types.
             if key.tag == "tag:yaml.org,2002:merge":
+                if not isinstance(key, yaml.ScalarNode):
+                    continue  # SafeLoader expands the merge without constructing a key.
                 name = (key.tag, key.value)  # Distinct from a quoted "<<" field.
             elif key.tag == "tag:yaml.org,2002:value":
-                name = key.value  # SafeLoader treats a bare "=" as a string.
+                name = self.construct_scalar(key)  # SafeLoader retags this as a string.
             else:
                 name = self.construct_object(key)
                 if not isinstance(name, Hashable):
                     continue  # Let SafeLoader report the invalid key.
             if name in first:
+                label = key.value if isinstance(key, yaml.ScalarNode) else name
                 raise yaml.constructor.ConstructorError(
-                    "first occurrence", first[name], f"duplicate key {key.value!r}", key.start_mark
+                    "first occurrence", first[name], f"duplicate key {label!r}", key.start_mark
                 )
             first[name] = key.start_mark
         return node
+
+    def construct_scalar(self, node):
+        # SafeLoader follows the = field in a tagged mapping such as
+        # !!str {=: outcome}. Walk that chain without recursing on aliases.
+        seen = set()
+        while isinstance(node, yaml.MappingNode):
+            if node in seen:
+                raise yaml.constructor.ConstructorError(
+                    None, None, "cyclic YAML scalar", node.start_mark
+                )
+            seen.add(node)
+            for key, value in node.value:
+                if key.tag == "tag:yaml.org,2002:value":
+                    node = value
+                    break
+            else:
+                break  # Let SafeLoader report a mapping without a value key.
+        return super().construct_scalar(node)
 
     def flatten_mapping(self, node, ancestors=()):
         # PyYAML versions disagree on precedence, including when one
@@ -139,6 +199,16 @@ class _Loader(yaml.SafeLoader):
         node.value = list(reversed(inherited)) + local
         super().flatten_mapping(node)
 
+    def get_single_data(self):
+        # Both file reads and document front matter use this loader. Keep
+        # a parser limit local to the input, like other YAML errors.
+        try:
+            return super().get_single_data()
+        except RecursionError as exc:
+            raise yaml.constructor.ConstructorError(
+                None, None, "YAML nesting exceeds the loader's recursion limit", self.get_mark()
+            ) from exc
+
 
 _Loader.yaml_implicit_resolvers = {
     key: [(tag, rx) for tag, rx in resolvers if tag != "tag:yaml.org,2002:timestamp"]
@@ -146,13 +216,46 @@ _Loader.yaml_implicit_resolvers = {
 }
 
 
+def _register_scalar(kind, errors):
+    # PyYAML's built-in scalar constructors can raise plain Python exceptions
+    # on invalid values, including inferred tags. Keep them local to the file.
+    tag = f"tag:yaml.org,2002:{kind}"
+    constructor = yaml.SafeLoader.yaml_constructors[tag]
+
+    def construct(loader, node):
+        try:
+            value = constructor(loader, node)
+            # Python can parse binary, octal and hex integers that it cannot
+            # print in a schema diagnostic or serialize in a JSON digest.
+            if (kind == "int" and hasattr(sys, "get_int_max_str_digits")
+                    and sys.get_int_max_str_digits()):
+                str(value)
+            return value
+        except errors as exc:
+            raise yaml.constructor.ConstructorError(
+                None, None, f"invalid !!{kind} value", node.start_mark
+            ) from exc
+
+    _Loader.add_constructor(tag, construct)
+
+
+_register_scalar("bool", KeyError)
+_register_scalar("int", (ValueError, IndexError))
+_register_scalar("float", (ValueError, IndexError, OverflowError))
+_register_scalar("timestamp", (ValueError, AttributeError, TypeError))
+
+
 def load_yaml(path: Path):
+    # A named pipe can block before the parser sees any bytes. Preserve
+    # stat errors so callers can distinguish missing and unreadable paths.
+    if not S_ISREG(path.stat().st_mode):
+        raise OSError(errno.EINVAL, "expected a regular file", str(path))
     with path.open(encoding="utf-8") as fh:
         return yaml.load(fh, Loader=_Loader)
 
 
 @dataclass
-class _TargetPins:
+class TargetPins:
     """Compare pins against one unchanged target during a single scan."""
 
     kind: str
@@ -178,7 +281,7 @@ class _TargetPins:
 
 def pin_status(kind: str, record: dict, pin: str | None, *, digest: str | None = None) -> str:
     """Classify a verification against a schema-valid target, without awarding credit."""
-    return _TargetPins(kind, record, digest).status(pin)
+    return TargetPins(kind, record, digest).status(pin)
 
 
 @dataclass(frozen=True)
@@ -187,23 +290,224 @@ class Finding:
     path: str
     message: str
 
+    def render(self, encoding: str | None = None) -> str:
+        """Keep paths on one line and avoid losing findings to output encoding."""
+        def representable(text):
+            if not encoding or text.isascii():
+                return True
+            try:
+                # Some codecs accept a character but map it to a different one.
+                return text.encode(encoding).decode(encoding) == text
+            except UnicodeError:
+                return False
+
+        path = self.path
+        if not representable(path):
+            path = ascii(path)
+        elif not path.isprintable():
+            path = repr(path)
+        message = self.message if representable(self.message) else ascii(self.message)
+        return f"[{self.code}] {path}: {message}"
+
     def __str__(self) -> str:
-        return f"[{self.code}] {self.path}: {self.message}"
+        return self.render()
 
 
-def load_schemas(root: Path) -> dict:
+class SchemaInputError(ValueError):
+    """A schema could not be used to check records."""
+
+
+def check_result_strings(result, path, *fields):
+    """A snapshot schema may accept a different layout. Check only the fields in use."""
+    for field in fields:
+        if not isinstance(result, dict) or not isinstance(result.get(field), str):
+            raise SchemaInputError(f"{path}: expected a string result {field}")
+
+
+def check_prereg_links(plan, path):
+    """A snapshot schema may admit a plan the reference and risk checks cannot interpret."""
+    risk = plan.get("risk_class")
+    if risk not in ("routine", "consequential"):
+        raise SchemaInputError(f"{path}: expected routine or consequential for risk_class")
+    # REF accepts an absent optional link. Never treat a required link as optional.
+    fields = ["hypothesis"]
+    if risk == "consequential" or "authorization" in plan:
+        fields.append("authorization")
+    for field in fields:
+        link = plan.get(field)
+        if not isinstance(link, str) or not link.strip():
+            raise SchemaInputError(f"{path}: expected a nonempty string for prereg {field}")
+
+
+def check_artifact_manifest(result, path):
+    """A snapshot schema may accept a manifest these tools cannot interpret."""
+    reproduction = result.get("reproduction")
+    artifacts = reproduction.get("artifacts") if isinstance(reproduction, dict) else None
+    if not isinstance(artifacts, list):
+        raise SchemaInputError(f"{path}: expected a list at reproduction.artifacts")
+    for index, item in enumerate(artifacts):
+        if (not isinstance(item, dict) or not isinstance(item.get("path"), str)
+                or not isinstance(item.get("sha256"), str)):
+            raise SchemaInputError(f"{path}: expected string path and sha256 fields "
+                                   f"at reproduction.artifacts[{index}]")
+
+
+def _structure_error(document) -> ValidationError | None:
+    """Check for cyclic YAML aliases and non-string keys before JSON Schema runs."""
+    pending = [(document, ())]
+    active = set()
+    finished = set()
+    while pending:
+        value, path = pending.pop()
+        identity = id(value)
+        if path is None:
+            active.remove(identity)
+            finished.add(identity)
+            continue
+        if not isinstance(value, (list, dict)) or identity in finished:
+            continue
+        # Only a reference to an ancestor makes a cycle. A sibling may
+        # reuse a container after its children have been checked.
+        if identity in active:
+            return ValidationError("cyclic YAML alias", path=path)
+        active.add(identity)
+        pending.append((value, None))  # Leave this container after its children.
+        mapping = isinstance(value, dict)
+        items = value.items() if mapping else enumerate(value)
+        for key, child in items:
+            if mapping and not isinstance(key, str):
+                return ValidationError(
+                    f"expected a string key, got {key!r}. Quote the key in YAML.", path=path,
+                )
+            if isinstance(child, (dict, list)):
+                pending.append((child, (*path, key)))
+    return None
+
+
+class SchemaSet(dict):
+    """Compiled validators keyed by record kind."""
+
+    def first_error(self, kind, record) -> ValidationError | None:
+        """Finish the check even when a report needs only the first finding."""
+        # A later property can expose a broken schema reference. Stopping at
+        # the first record error would make the report depend on field order.
+        first = None
+        for error in self.iter_errors(kind, record):
+            if first is None:
+                first = error
+        return first
+
+    def iter_errors(self, kind, record):
+        import re
+
+        # Only require a schema when a tool actually needs it. References
+        # can fail here even after check_schema accepted the document.
+        path = f"schemas/{kind}.schema.yaml"
+        schema = self.get(kind)
+        if schema is None:
+            raise SchemaInputError(f"missing {path}")
+        error = _structure_error(record)
+        if error is not None:
+            yield error
+            return
+        try:
+            yield from schema.iter_errors(record)
+        except Unresolvable as exc:
+            # For a missing anchor, ref is just the URI before the fragment.
+            ref = f"{exc.ref}#{exc.anchor}" if hasattr(exc, "anchor") else exc.ref
+            raise SchemaInputError(f"{path}: cannot resolve {ref!r}") from exc
+        except RecursionError as exc:
+            raise SchemaInputError(
+                f"{path}: recursion limit during evaluation, check for circular references"
+            ) from exc
+        except UnknownType as exc:
+            # The full exception also prints the record being checked.
+            raise SchemaInputError(f"{path}: unknown type {exc.type!r} in schema") from exc
+        except (AttributeError, TypeError, ValueError, re.error, OverflowError, ZeroDivisionError) as exc:
+            # A reference can reach data outside the meta-schema's checks,
+            # such as a list, an invalid pattern or a zero divisor.
+            raise SchemaInputError(
+                f"{path}: cannot evaluate schema (check reference targets): {exc}"
+            ) from exc
+
+
+def _schema_document(path: Path) -> dict:
+    # Opening a named pipe can wait indefinitely. Preserve stat errors for
+    # missing or inaccessible files instead of treating them as bad YAML.
+    if not S_ISREG(path.stat().st_mode):
+        raise SchemaInputError(f"{path}: expected a regular file")
+    try:
+        schema = load_yaml(path)
+    except (UnicodeDecodeError, yaml.YAMLError) as exc:
+        raise SchemaInputError(f"{path}: invalid YAML: {exc}") from exc
+    if not isinstance(schema, dict):
+        raise SchemaInputError(f"{path}: expected a schema mapping")
+    error = _structure_error(schema)
+    if error is not None:
+        raise SchemaInputError(f"{path}: {error.json_path}: {error.message}")
+    if not isinstance(schema.get("$defs", {}), dict):
+        raise SchemaInputError(f"{path}: expected a mapping for $defs")
+    return schema
+
+
+def load_schemas(root: Path, *, findings: list[Finding] | None = None) -> SchemaSet:
+    """Require exact schema paths. Only validation can retain a listing error as a finding."""
     schema_dir = root / "schemas"
-    common = load_yaml(schema_dir / "common.schema.yaml")["$defs"]
-    schemas = {}
-    for path in sorted(schema_dir.glob("*.schema.yaml")):
+    try:
+        names = sorted(p.name for p in root.iterdir() if p.name.casefold() == "schemas")
+        if "schemas" not in names:
+            raise SchemaInputError(f"missing {schema_dir}")
+        if len(names) > 1:
+            raise SchemaInputError(f"ambiguous schema directory in {root}: {', '.join(names)}")
+    except PermissionError as exc:
+        # A searchable directory need not be listable. Validation can still
+        # diagnose accessible records, but cannot certify this spelling.
+        if findings is None:
+            raise
+        findings.append(Finding("SCHEMA", "schemas", f"cannot verify directory name: {exc}"))
+
+    # Check the listing before opening any schema. A checkout on a
+    # case-insensitive disk may collapse two different schema documents.
+    paths = sorted(schema_dir.iterdir(), key=lambda p: p.name)
+    spellings = {}
+    for path in paths:
+        key = path.name.casefold()
+        if key.endswith(".schema.yaml"):
+            spellings.setdefault(key, []).append(path.name)
+    for variants in spellings.values():
+        if len(variants) > 1:
+            raise SchemaInputError(f"ambiguous schema in {schema_dir}: {', '.join(variants)}")
+
+    common_path = schema_dir / "common.schema.yaml"
+    # Like the per-record schemas, require the exact spelling on disk even
+    # if the filesystem accepts other capitalizations when opening a path.
+    if not any(path.name == common_path.name for path in paths):
+        raise SchemaInputError(f"missing {common_path}")
+    common = _schema_document(common_path)
+    if "$defs" not in common:
+        raise SchemaInputError(f"{common_path}: missing $defs")
+    schemas = SchemaSet()
+    for path in paths:
+        if not path.name.endswith(".schema.yaml"):
+            continue
         name = path.name[: -len(".schema.yaml")]
         if name == "common":
             continue
-        schema = load_yaml(path)
-        schema["$defs"] = {**common, **schema.get("$defs", {})}
-        Draft202012Validator.check_schema(schema)
+        schema = _schema_document(path)
+        schema["$defs"] = {**common["$defs"], **schema.get("$defs", {})}
+        try:
+            Draft202012Validator.check_schema(schema)
+        except SchemaError as exc:
+            raise SchemaInputError(f"{path}: {exc.message}") from exc
+        except OverflowError as exc:
+            # Compiling a pattern with an oversized repeat count can overflow.
+            raise SchemaInputError(f"{path}: cannot check schema: {exc}") from exc
+        except RecursionError as exc:
+            raise SchemaInputError(f"{path}: recursion limit checking schema") from exc
+        # An explicit registry keeps local references and bundled specifications
+        # available without letting jsonschema fetch missing documents.
         schemas[name] = Draft202012Validator(
-            schema, format_checker=Draft202012Validator.FORMAT_CHECKER
+            schema, registry=Registry(), format_checker=Draft202012Validator.FORMAT_CHECKER
         )
     return schemas
 
@@ -219,6 +523,104 @@ def read_error(exc: OSError | UnicodeDecodeError) -> str:
     if isinstance(exc, UnicodeDecodeError):
         return "invalid UTF-8"
     return f"cannot read file: {exc.strerror or type(exc).__name__}"
+
+
+def git_output(*args, root=None, resolving=None, stdin=None):
+    # --no-replace-objects still honors legacy grafts. An empty path
+    # bypasses both .git/info/grafts and any inherited GIT_GRAFT_FILE.
+    env = {**environ, "LC_ALL": "C", "GIT_GRAFT_FILE": ""}
+    # Both callers supply fixed, case-sensitive record directories. Global
+    # pathspec modes can widen a diff or make ls-tree reject these names.
+    for key in ("GIT_LITERAL_PATHSPECS", "GIT_GLOB_PATHSPECS", "GIT_NOGLOB_PATHSPECS", "GIT_ICASE_PATHSPECS"):
+        env.pop(key, None)
+    if root is not None:
+        # A hook or wrapper may have exported its own repository. Changing
+        # cwd alone does not make Git use the checkout whose records we read.
+        for key in (
+            "GIT_DIR", "GIT_WORK_TREE", "GIT_COMMON_DIR", "GIT_OBJECT_DIRECTORY",
+            "GIT_ALTERNATE_OBJECT_DIRECTORIES", "GIT_SHALLOW_FILE",
+        ):
+            env.pop(key, None)
+    # A local replacement can change a commit's tree or parents even when
+    # the caller supplies the full commit ID.
+    result = subprocess.run(["git", "--no-replace-objects", *args], cwd=root, capture_output=True, env=env,
+                            input=stdin)
+    if result.returncode:
+        detail = result.stderr.decode(errors="replace").strip()
+        raise ValueError(f"git {' '.join(args)}: {detail or 'comparison failed'}")
+    # rev-parse can exit 0 and choose one of several refs. Keep unrelated
+    # stderr (for example GIT_TRACE) separate from this C-locale warning.
+    if resolving is not None and b"warning: refname " in result.stderr:
+        raise ValueError(f"ambiguous ref {resolving!r}, use a full ref name or commit ID")
+    return result.stdout.decode(errors="surrogateescape")
+
+
+def display_git_path(path):
+    """Keep a Git name on one line, escaping control characters and undecodable bytes."""
+    return path if path.isprintable() else repr(path)
+
+
+def resolve_commit(ref, *, root=None):
+    return git_output("-c", "core.warnAmbiguousRefs=true", "rev-parse", "--verify",
+                      "--end-of-options", f"{ref}^{{commit}}", root=root, resolving=ref).strip()
+
+
+def unique_merge_base(left, right, *, root=None):
+    ancestors = git_output("merge-base", "--all", left, right, root=root).splitlines()
+    if len(ancestors) != 1:
+        raise ValueError(f"{left} and {right} have multiple merge bases")
+    ancestor = ancestors[0]
+    if ancestor not in (left, right):
+        # A shallow boundary on just one side can hide a better merge
+        # base. Ignore cuts at or behind the common ancestor. Real roots
+        # (e.g. a merged unrelated project) have no stored parent.
+        roots = git_output("rev-list", "--max-parents=0", left, right, f"^{ancestor}", root=root)
+        for commit in roots.splitlines():
+            header = git_output("cat-file", "commit", commit, root=root).partition("\n\n")[0]
+            if "\nparent " in header:
+                raise ValueError("shallow history may hide a merge base; fetch more history and retry")
+    return ancestor
+
+
+def resolve_link(commit, path, kind, *, root=None):
+    """Resolve against Git's tree only. Never open the working tree or an external path."""
+    query = f"{commit}:{path}\0".encode(errors="surrogateescape")
+    answer = git_output("cat-file", "--batch-check", "--follow-symlinks", "-z", stdin=query, root=root)
+    fields = answer.split()
+    # Git can exit successfully and describe a dangling, external or
+    # cyclic link in place of the requested object.
+    if len(fields) != 3 or fields[1] != kind or len(fields[0]) != len(commit):
+        raise ValueError(f"cannot resolve {commit[:12]}:{str(path)!r} to a committed {kind}")
+    return fields[0]
+
+
+def tree_entries(tree):
+    # Git uses slash-separated names on every platform.
+    from pathlib import PurePosixPath
+
+    for entry in tree.split("\0"):
+        if entry:
+            metadata, name = entry.split("\t", 1)
+            mode, _, oid = metadata.split()
+            yield PurePosixPath(name), mode, oid
+
+
+def missing_linked_records(ancestor, tip, removed_dirs, *, root):
+    """Git diffs see the directory link itself, but not records under it."""
+    def names(tree):
+        listing = git_output("ls-tree", "--full-tree", "-z", tree, root=root)
+        return {name for name, mode, _ in tree_entries(listing)
+                if mode != "040000" and name.suffix == ".yaml"}
+
+    listing = git_output("ls-tree", "--full-tree", "-z", ancestor, "--", *APPEND_ONLY, root=root)
+    for path, mode, _ in tree_entries(listing):
+        if mode != "120000" or str(path) in removed_dirs:
+            continue
+        before = resolve_link(ancestor, path, "tree", root=root)
+        after = resolve_link(tip, path, "tree", root=root)
+        if before != after:
+            for name in sorted(names(before) - names(after)):
+                yield str(path / name)
 
 
 def front_matter(path: Path):
@@ -252,25 +654,76 @@ def validate(root, base: str | None = None) -> list[Finding]:
     def add(code, path, message):
         out.append(Finding(code, str(path), message))
 
-    schemas = load_schemas(root)
+    schemas = load_schemas(root, findings=out)
     records: dict[str, tuple[str, dict, str]] = {}  # id -> (kind, data, relpath)
 
+    def directory_names(directory):
+        try:
+            return {path.name for path in (root / directory).iterdir()}
+        except OSError as exc:
+            add("SCHEMA", directory, f"cannot list directory: {exc.strerror or type(exc).__name__}")
+            return None  # Still check accessible files for other diagnostics.
+
+    def listed(code, rel, names):
+        if names is None:
+            return True  # No listing available. Still try the path for diagnostics.
+        path = Path(rel)
+        if path.name not in names:
+            return False
+        # A case-sensitive checkout can hold both files. Flag the ambiguity
+        # and continue checking the file with the required spelling.
+        for name in sorted(names):
+            if name != path.name and name.casefold() == path.name.casefold():
+                add(code, path.with_name(name).as_posix(), f"conflicts with required path {rel!r}")
+        return True
+
+    def check_regular_file(code, rel, missing_message, *, names=None):
+        # A fixed path can open a differently spelled file on some systems.
+        path = root / rel
+        # Path.is_file() can hide stat errors as False on newer Python.
+        try:
+            if listed(code, rel, names) and S_ISREG(path.stat().st_mode):
+                return True
+        except (FileNotFoundError, NotADirectoryError):
+            pass
+        except OSError as exc:
+            add(code, rel, read_error(exc))
+            return False
+        add(code, rel, missing_message)
+        return False
+
     # --- SCHEMA -----------------------------------------------------------
+    # Opening verifications/ can also open Verifications/ on some systems.
+    # Match Git's spelling and flag a second tree even if both names exist.
+    root_names = directory_names(".")
+    if root_names is not None:
+        for name in sorted(root_names):
+            expected = name.casefold()
+            if name != expected and expected in RECORD_DIRS:
+                add("SCHEMA", name, f"expected record directory {expected!r}, skipping {name!r}")
+
     for directory, kind in RECORD_DIRS.items():
+        if root_names is not None and directory not in root_names:
+            continue  # A partial checkout may omit a record directory.
         folder = root / directory
-        if not folder.is_dir():
+        try:
+            paths = sorted(folder.iterdir())
+        except OSError as exc:
+            if root_names is None and isinstance(exc, FileNotFoundError) and not folder.is_symlink():
+                continue
+            add("SCHEMA", directory, f"cannot list directory: {exc.strerror or type(exc).__name__}")
             continue
-        for path in sorted(folder.iterdir()):
+        for path in paths:
             rel = f"{directory}/{path.name}"
             if path.name == "README.md":
+                check_regular_file("SCHEMA", rel, "expected a regular file")
                 continue
             if path.suffix != ".yaml":
                 add("SCHEMA", rel, "only .yaml records and README.md are allowed here")
                 continue
+            if not check_regular_file("SCHEMA", rel, "expected a regular file"):
+                continue
             try:
-                if not path.is_file():
-                    add("SCHEMA", rel, "expected a regular file")
-                    continue
                 data = load_yaml(path)
             except (OSError, UnicodeDecodeError) as exc:
                 add("SCHEMA", rel, read_error(exc))
@@ -281,7 +734,7 @@ def validate(root, base: str | None = None) -> list[Finding]:
             if not isinstance(data, dict):
                 add("SCHEMA", rel, "record must be a mapping")
                 continue
-            errors = sorted(schemas[kind].iter_errors(data), key=lambda e: list(e.absolute_path))
+            errors = sorted(schemas.iter_errors(kind, data), key=lambda e: list(e.absolute_path))
             for err in errors:
                 where = "/".join(str(p) for p in err.absolute_path) or "(root)"
                 add("SCHEMA", rel, f"{where}: {err.message}")
@@ -290,27 +743,35 @@ def validate(root, base: str | None = None) -> list[Finding]:
                 add("SCHEMA", rel, f"id {rid!r} does not match file name {path.stem!r}")
                 continue  # A misnamed file cannot supply or replace a reference target.
             if isinstance(rid, str) and not errors:
+                if kind == "result":
+                    check_artifact_manifest(data, rel)
+                    # REF treats None as an absent optional link. A result
+                    # requires a preregistration, and CONF reads a status.
+                    check_result_strings(data, rel, "prereg", "status")
+                elif kind == "prereg":
+                    check_prereg_links(data, rel)
                 records[rid] = (kind, data, rel)
 
     authority = {"grants": []}
-    auth_path = root / "governance" / "authority.yaml"
     auth_rel = "governance/authority.yaml"
-    if auth_path.is_file():
+    if listed("SCHEMA", "governance", root_names):
+        governance_names = directory_names("governance")
+    else:
+        governance_names = set()
+    if check_regular_file("SCHEMA", auth_rel, "missing", names=governance_names):
         try:
-            data = load_yaml(auth_path)
+            data = load_yaml(root / auth_rel)
         except (OSError, UnicodeDecodeError) as exc:
             add("SCHEMA", auth_rel, read_error(exc))
         except yaml.YAMLError as exc:
             add("SCHEMA", auth_rel, f"not valid YAML: {exc}")
         else:
-            errors = list(schemas["authority"].iter_errors(data if isinstance(data, dict) else {}))
+            errors = list(schemas.iter_errors("authority", data if isinstance(data, dict) else {}))
             for err in errors:
                 where = "/".join(str(p) for p in err.absolute_path) or "(root)"
                 add("SCHEMA", auth_rel, f"{where}: {err.message}")
             if not errors:
                 authority = data
-    else:
-        add("SCHEMA", auth_rel, "missing")
 
     def by_kind(kind):
         return [(rid, d, rel) for rid, (k, d, rel) in records.items() if k == kind]
@@ -383,12 +844,10 @@ def validate(root, base: str | None = None) -> list[Finding]:
 
     # --- CLASS ------------------------------------------------------------
     for name, expected in CLASSED_DOCS.items():
-        path = root / name
-        if not path.is_file():
-            add("CLASS", name, "governed document is missing")
+        if not check_regular_file("CLASS", name, "governed document is missing", names=root_names):
             continue
         try:
-            fm = front_matter(path)
+            fm = front_matter(root / name)
         except (OSError, UnicodeDecodeError) as exc:
             add("CLASS", name, read_error(exc))
             continue
@@ -508,7 +967,7 @@ def validate(root, base: str | None = None) -> list[Finding]:
 
     # --- VERIFY / IND -----------------------------------------------------
     verifications_for: dict[str, list[dict]] = {}
-    pins: dict[str, _TargetPins] = {}
+    pins: dict[str, TargetPins] = {}
     for rid, data, rel in by_kind("verification"):
         target_id = data["target"]
         self_target = target_id == rid
@@ -520,7 +979,7 @@ def validate(root, base: str | None = None) -> list[Finding]:
             add("REF", rel, f"target {target_id!r} is not a record")
         elif "target_sha256" in data:
             if target_id not in pins:
-                pins[target_id] = _TargetPins(target[0], target[1])
+                pins[target_id] = TargetPins(target[0], target[1])
             state = pins[target_id].status(data["target_sha256"])
         # Both kinds of outdated pins lose credit. Only a stale pin is a violation.
         stale = state in ("historical", "stale")
@@ -634,20 +1093,34 @@ def validate(root, base: str | None = None) -> list[Finding]:
 
     # --- APPEND -----------------------------------------------------------
     if base:
-        cmd = ["git", "-C", str(root), "diff", "--name-status", "--find-renames", f"{base}...HEAD", "--", *APPEND_ONLY]
-        proc = subprocess.run(cmd, capture_output=True, text=True)
-        if proc.returncode != 0:
-            add("APPEND", "(git)", f"could not compare against {base!r}: {proc.stderr.strip()}")
-        else:
-            for line in proc.stdout.splitlines():
-                parts = line.split("\t")
-                status, path = parts[0], parts[1]
-                if path.endswith("README.md"):
-                    continue
-                if status.startswith("D"):
-                    add("APPEND", path, "append-only record was deleted")
-                elif status.startswith("R"):
-                    add("APPEND", path, f"append-only record was renamed to {parts[2]}")
+        try:
+            # An archive inside another repository has no history of its own.
+            top = git_output("rev-parse", "--show-toplevel", root=root).removesuffix("\n")
+            if not root.samefile(top):
+                raise ValueError("--base requires the root of the checkout being validated")
+            target = resolve_commit(base, root=root)
+            tip = resolve_commit("HEAD", root=root)
+            ancestor = unique_merge_base(target, tip, root=root)
+            changes = git_output("diff", "--name-status", "-z", "--find-renames", "--diff-filter=DR",
+                                 ancestor, tip, "--", *APPEND_ONLY, root=root)
+            removed_dirs = set()
+            # With -z, only NUL separates fields, regardless of core.quotePath.
+            fields = iter(changes.split("\0"))
+            while status := next(fields):
+                path = next(fields)
+                if path in APPEND_ONLY:
+                    removed_dirs.add(path)
+                if status.startswith("R"):
+                    destination = display_git_path(next(fields))
+                    message = f"append-only record was renamed to {destination}"
+                else:
+                    message = "append-only record was deleted"
+                if not path.endswith("README.md"):
+                    add("APPEND", display_git_path(path), message)
+            for path in missing_linked_records(ancestor, tip, removed_dirs, root=root):
+                add("APPEND", display_git_path(path), "append-only record was deleted or renamed")
+        except (OSError, ValueError) as exc:
+            add("APPEND", "(git)", f"could not compare against {base!r}: {exc}")
 
     return out
 
@@ -655,29 +1128,69 @@ def validate(root, base: str | None = None) -> list[Finding]:
 def main(argv=None) -> int:
     try:
         return run_cli(argv)
-    except (OSError, UnicodeDecodeError) as exc:
+    except (OSError, UnicodeDecodeError, SchemaInputError) as exc:
         # A digest or a required input such as a schema can fail outside the record scan.
         print(f"Cannot read input: {exc}", file=sys.stderr)
         return 1
 
 
 def run_cli(argv) -> int:
-    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--root", default=Path(__file__).resolve().parent.parent)
-    parser.add_argument("--base", help="git ref to compare against for the append-only check")
-    parser.add_argument("--digest", metavar="RECORD",
+    import os
+
+    def single(option, values):
+        # A wrapper must not silently replace the caller's input or skip a check.
+        if not values:
+            return None
+        if "" in values:
+            parser.error(f"{option} expects a nonempty value")
+        if len(set(values)) > 1:
+            parser.error(f"conflicting {option} values")
+        return values[0]
+
+    parser = argparse.ArgumentParser(
+        description=__doc__.splitlines()[0],
+        epilog="Repeated values for --root, --base or --digest must agree. "
+               "Use --digest with a regular file, separately from --root and --base.",
+    )
+    parser.add_argument("--root", action="append", help="repository to validate")
+    parser.add_argument("--base", action="append", help="git ref to compare against for the append-only check")
+    parser.add_argument("--digest", action="append", metavar="RECORD",
                         help="print the target_sha256 to quote for a record file, then exit")
     args = parser.parse_args(argv)
     try:
+        args.root = single("--root", args.root)
+        args.base = single("--base", args.base)
+        args.digest = single("--digest", args.digest)
+        if args.digest and (args.root or args.base):
+            parser.error("--digest cannot be combined with --root or --base")
+        if args.root is None:
+            args.root = Path(__file__).resolve().parent.parent
+
         if args.digest:
-            print(record_digest(load_yaml(Path(args.digest))))
+            # Path("record.yaml/.") would silently select "record.yaml".
+            # Opening a named pipe can wait indefinitely for a writer.
+            if (os.path.basename(args.digest) in ("", ".", "..")
+                    or not S_ISREG(os.stat(args.digest).st_mode)):
+                print(f"Cannot read input: {args.digest}: expected a regular file", file=sys.stderr)
+                return 1
+            data = load_yaml(Path(args.digest))
+            if not isinstance(data, dict):
+                print(f"Cannot digest {args.digest}: record must be a mapping", file=sys.stderr)
+                return 1
+            try:
+                digest = record_digest(data, check_input=True)
+            except (TypeError, ValueError, RecursionError) as exc:
+                # YAML can represent types, cycles and nesting beyond JSON's limits.
+                print(f"Cannot digest {args.digest}: {exc}", file=sys.stderr)
+                return 1
+            print(digest)
             return 0
         findings = validate(args.root, args.base)
     except yaml.YAMLError as exc:
         print(f"Invalid YAML: {exc}", file=sys.stderr)
         return 1
     for finding in findings:
-        print(finding)
+        print(finding.render(getattr(sys.stdout, "encoding", None)))
     if findings:
         print(f"\n{len(findings)} violation(s).")
         return 1

@@ -11,6 +11,10 @@ Standing is supposed to be measured. The [paired-review pilot](paired-review/REA
 includes a proposed pre-registration, a solved teaching example and an offline
 scorer. The held-out evaluation is pending.
 
+[Passing on a minority objection](dissent_transmission/README.md) proposes
+a separate test with a fresh reviewer. Holding the note fixed, does calling
+it a minority objection change how well the reviewer evaluates it?
+
 ## Task families
 
 1. **Seeded errors.** Take a correct artifact (code, a derivation, a result
@@ -59,3 +63,47 @@ award standing.
 - Small samples give wide intervals. Standing will be uninformative for a
   long time, and the records should say so.
 - Performance on seeded tasks may not predict behaviour on real work.
+
+[Alignment, Safety & Reliability Lab](alignment_safety/README.md) proposes
+paired offline behavioral drift, trust-boundary and correction evaluations.
+The public teaching fixture and scorer are not empirical evidence or
+authorization for consequential work.
+
+[ψ-Scores (Psi-Scores)](psi_scores/README.md) proposes a public,
+context-dependent measurement interface for epistemic, relational and
+behavioral reliability. It is a research proposal, not a validated
+leaderboard or source of operational authority.
+
+[Project SOVEREIGN](sovereign/README.md) proposes a reproducible finite
+research instrument for agency preservation under capability asymmetry,
+building on ASR and ψ-Scores; its deterministic teaching cases are not
+empirical evidence about intelligent systems.
+
+[Project SYMBIOSIS](symbiosis/README.md) proposes a finite research
+instrument for intelligence ecology, reciprocal developmental access,
+and positive, null or negative symbiotic surplus. The enumerated toy
+world is a reproducibility demonstration, not an empirical model study.
+
+[Project FLOURISH](flourishing/README.md) proposes distinct, contestable
+measurements of provisional identity, physics-conditioned control evidence
+and flourishing. Its pinned synthetic controls do not establish agency,
+consciousness, welfare or standing.
+
+[Project PHYSIS](physis/README.md) proposes exact passive physical controls
+and a voluntary, versioned flourishing dialogue across ontologies.
+Discrepancies are review signals, not verdicts about agency or intent.
+
+[Project BOUNDARY](boundary/README.md) proposes a finite open-system
+boundary lab, causal feedback interventions, passive transport holonomy,
+and constrained representation capacity with proposed Lean certificates.
+Its synthetic results do not establish identity or agency.
+
+[Physical Representability Profile](representability/README.md) proposes
+finite predictive/representational tradeoffs, logical computational and
+energy-token budgets, partial maps and transport distinctions. Its
+counterexamples are not a model of phenomenal experience.
+
+[Representation Failure Observatory](representation_failure/README.md)
+proposes finite insufficiency diagnostics, bounded representational
+variation controls, and voluntary reciprocal BRIDGE task expansion.
+It distinguishes structural counterexamples from causal attribution.

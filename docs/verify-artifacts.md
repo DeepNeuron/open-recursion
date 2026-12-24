@@ -9,6 +9,10 @@ the artifact directory but causes an input error on the result file.
 python tools/verify_artifacts.py results/RES-0001.yaml --artifact-root ./bundle
 ```
 
+Use `--artifact-root .` to select the current directory explicitly. An
+empty value or conflicting `--artifact-root` arguments cause exit 2
+without a JSON report, including when using `--url-prefix`.
+
 For example, a manifest path of `tables/a.csv` reads `./bundle/tables/a.csv`.
 Use POSIX relative paths with no blank, dot or parent components. The tool
 opens regular files under the selected directory without following symbolic
