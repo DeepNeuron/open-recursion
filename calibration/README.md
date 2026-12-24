@@ -92,3 +92,8 @@ consciousness, welfare or standing.
 [Project PHYSIS](physis/README.md) proposes exact passive physical controls
 and a voluntary, versioned flourishing dialogue across ontologies.
 Discrepancies are review signals, not verdicts about agency or intent.
+
+[Project BOUNDARY](boundary/README.md) proposes a finite open-system
+boundary lab, causal feedback interventions, passive transport holonomy,
+and constrained representation capacity with proposed Lean certificates.
+Its synthetic results do not establish identity or agency.
