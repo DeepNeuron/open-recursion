@@ -37,13 +37,16 @@ def report(record_id, root):
     nodes = {}
     parents, children = defaultdict(set), defaultdict(set)
     edges = []
+    names = {entry.name for entry in root.iterdir()}
+    folders = {folder for folder, _, _ in KINDS}
+    for name in sorted(names):
+        expected = name.casefold()
+        if expected in folders and expected != name:
+            raise ValueError(f"Unexpected {name}, expected {expected}/")
     for folder, kind, field in KINDS:
-        try:
-            paths = sorted((root / folder).iterdir())
-        except FileNotFoundError:
-            if (root / folder).is_symlink():
-                raise
+        if folder not in names:
             continue
+        paths = sorted((root / folder).iterdir())
         for path in paths:
             if path.suffix not in (".yaml", ".yml"):
                 continue

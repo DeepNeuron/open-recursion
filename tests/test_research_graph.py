@@ -67,3 +67,46 @@ def test_dangling_record_directory_is_not_empty(repo):
     directory.symlink_to(repo / "nonexistent", target_is_directory=True)
     with pytest.raises(FileNotFoundError):
         report("RES-0001", repo)
+
+
+def test_verification_directory_spelling(repo):
+    add_result(repo)
+    row = dict(verification("VER-0001", "reviewer", "human-affiliated"), outcome="disputes")
+    write(repo, "verifications/VER-0001.yaml", row)
+    assert report("RES-0001", repo)["downstream"] == ["VER-0001"]
+    staging = repo / "staging"
+    (repo / "verifications").rename(staging)
+    staging.rename(repo / "Verifications")
+    with pytest.raises(ValueError, match="Unexpected Verifications"):
+        report("RES-0001", repo)
+
+
+def test_ambiguous_root_names(repo, monkeypatch):
+    from pathlib import Path
+
+    iterdir = Path.iterdir
+
+    def ambiguous(path):
+        yield from iterdir(path)
+        if path == repo:
+            yield repo / "Verifications"
+
+    monkeypatch.setattr(Path, "iterdir", ambiguous)
+    with pytest.raises(ValueError, match="Unexpected Verifications"):
+        report("H-0001", repo)
+
+
+@pytest.mark.parametrize("folder", ["", "verifications"])
+def test_graph_surfaces_listing_errors(repo, monkeypatch, folder):
+    from pathlib import Path
+
+    iterdir = Path.iterdir
+
+    def deny(path):
+        if path == repo / folder:
+            raise PermissionError("listing denied")
+        return iterdir(path)
+
+    monkeypatch.setattr(Path, "iterdir", deny)
+    with pytest.raises(PermissionError, match="listing denied"):
+        report("H-0001", repo)
