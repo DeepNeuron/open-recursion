@@ -21,8 +21,16 @@ entropies use base-two logarithms and the same paired sample:
 Only observed positive joint counts enter the sum. The result is an
 asymmetric, normalized descriptive estimate in [0,1]. It is undefined when
 no complete pair exists or the paired source entropy is zero. A constant
-target with nonconstant source yields zero, not undefined. Source and target
-marginals, joint counts, pair counts and missing pair counts are reported.
+target with nonconstant source yields zero, not undefined.
+
+The Python report exposes the source and target marginals as `source_counts`
+and `target_counts`. Each is a tuple of `(label, count)` pairs sorted by label.
+Each side totals `complete_pairs` and is empty when there are no complete
+pairs. Both are derived on demand from `joint_counts`. The
+[Observatory JSON](../epistemic_observatory/README.md) keeps only the joint
+counts for this breakdown. Sum the third column by the first label for
+source counts or by the second label for target counts.
+
 None marks a missing slot; observations are not compressed or imputed.
 A pair crossing an unobserved intermediate slot remains eligible if both
 endpoints exist. The caller must establish the common sampling cadence and
@@ -74,6 +82,10 @@ from calibration.temporal_metrology.temporal import measure_retention
 print(measure_retention(tuple("00110"), lag=1))  # four balanced joint cells, BRS = 0
 print(measure_retention(tuple("01010"), lag=1))  # periodic, BRS = 1
 print(measure_retention(tuple("aaaa"), lag=1))   # zero entropy, BRS undefined
+
+r = measure_retention(("a", "a", "b", "x", "y", "y"), lag=3)
+assert r.source_counts == (("a", 2), ("b", 1))
+assert r.target_counts == (("x", 1), ("y", 2))
 ```
 
 `python -m pytest tests/test_temporal_metrology.py -q`

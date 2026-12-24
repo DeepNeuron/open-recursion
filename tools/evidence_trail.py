@@ -75,7 +75,13 @@ def _trace(root, result_id, linked, *, include_model_versions=False):
         except (ValueError, yaml.YAMLError):
             gaps.append(f"Unreadable YAML: {rel.as_posix()}")
             return None
-        if not isinstance(data, dict) or data.get("id") != rid or not schemas[kind].is_valid(data):
+        valid = (isinstance(data, dict) and schemas.first_error(kind, data) is None
+                 and data.get("id") == rid)
+        if valid and kind == "prereg":
+            from validate import check_prereg_links
+
+            check_prereg_links(data, rel)
+        if not valid:
             gaps.append(f"Invalid record: {rel.as_posix()}")
             return None
         if kind != "verification":
@@ -87,6 +93,10 @@ def _trace(root, result_id, linked, *, include_model_versions=False):
             row["record_model_version"] = data["provenance"]["model_version"]
 
     result = read("results", "result", result_id, r"RES-[0-9]{4}")
+    if result is not None:
+        from validate import check_result_strings
+
+        check_result_strings(result, f"results/{result_id}.yaml", "prereg", "status", "outcome")
     report = {"notice": NOTICE, "result": reference("results", result_id, result),
               "preregistration": None, "hypothesis": None, "verifications": [],
               "mixed_recorded_outcomes": False, "gaps": gaps}
@@ -249,9 +259,11 @@ def markdown(report, *, encoding=None):
 
 
 def main(argv=None):
+    from cli_paths import ReportRoot
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("result_id")
-    parser.add_argument("--root", type=Path, default=ROOT, help="record tree (default: this checkout)")
+    parser.add_argument("--root", action=ReportRoot, default=ROOT, help="record tree (default: this checkout)")
     parser.add_argument("--format", choices=("markdown", "json"), default="markdown")
     parser.add_argument("--include-model-versions", action="store_true",
                         help="include each record's self-reported provenance.model_version when present")

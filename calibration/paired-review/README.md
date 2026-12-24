@@ -28,9 +28,20 @@ python3 calibration/paired-review/score.py --example \
   calibration/paired-review/example/key.json calibration/paired-review/example/grades.json
 ```
 
+The example key and grades use the exact bytes stored in Git. If an older
+checkout converted them to CRLF, try the command in a fresh checkout with
+the published digest. Recomputing the digest from a changed key would
+defeat the check.
+
 Supply the digest committed before the run. If a wrapper repeats
 `--key-sha256`, every value must agree. Conflicting values or a mismatch
 with the exact key bytes cause exit 2 with no score report.
+
+Use regular files for the answer key and mapped grades. A link to a regular
+file works. Directory suffixes such as `key.json/` and `grades.json/.` are
+invalid. Save piped JSON to a file first and keep both paths stable while
+scoring. If a file cannot be read or decoded as a JSON object, the command
+names the affected input on stderr and exits 2 without a score report.
 
 ## Before issuing held-out cases
 

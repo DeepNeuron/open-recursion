@@ -89,7 +89,12 @@ except for a cryptographic collision. No hash is embedded in the bytes it
 hashes.
 
 Unsupported envelope or instrument versions must not be interpreted as
-known versions. An incompatible envelope or payload change requires a new
+known versions. Epistemic Yield also records its instrument version in
+`payload.version`. The Python exporter and JSON Schema require the string
+`"0.1"` there, matching `instrument.version`. The envelope has its own
+`schema_version` of `"0.1.0"`.
+
+An incompatible envelope or payload change requires a new
 version and independently reviewed specification. Existing report values
 must not be silently reinterpreted.
 

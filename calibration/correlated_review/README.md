@@ -122,6 +122,10 @@ accuracy over the bare challenge here. Wholly below zero counts against
 it. Otherwise call the comparison inconclusive. With just two ledgers per
 cell, also publish every paired difference and the raw counts.
 
+A [worked example](INTERVAL.md) shows how exchanging two opaque family
+IDs can move a simulated endpoint to the decision threshold while
+leaving the observed scores unchanged.
+
 **Secondary checks.** Report these separately, with no additional pass criteria.
 
 - For each report type, compare A1–A2 and B1–B2 with the four A–B pairs.

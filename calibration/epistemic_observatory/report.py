@@ -143,6 +143,10 @@ def envelope(report, provenance: Provenance) -> dict:
         raise ValueError("expected Provenance")
     if type(report) not in _INSTRUMENTS:
         raise ValueError("unsupported instrument report")
+    if type(report) is eyd.Audit and (
+        type(report.version) is not str or report.version != INSTRUMENT_VERSION
+    ):
+        raise ValueError("unsupported epistemic-yield payload version")
     instrument, limitations = _INSTRUMENTS[type(report)]
     return {
         "schema_version": SCHEMA_VERSION,

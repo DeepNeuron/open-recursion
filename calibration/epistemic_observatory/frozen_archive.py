@@ -6,7 +6,9 @@ import argparse
 from dataclasses import dataclass
 from enum import Enum
 from hashlib import sha256
+from io import BytesIO
 import json
+import os
 from pathlib import Path
 import re
 
@@ -51,9 +53,11 @@ def _digest_label(value):
         raise ValueError("expected a lowercase SHA-256 hex digest")
 
 
+_ENCODER = json.JSONEncoder(ensure_ascii=True, sort_keys=True, separators=(",", ":"), allow_nan=False)
+
+
 def _canonical(value):
-    return json.dumps(value, ensure_ascii=True, sort_keys=True,
-                      separators=(",", ":"), allow_nan=False).encode("utf-8")
+    return _ENCODER.encode(value).encode("utf-8")
 
 
 def _sha(raw):
@@ -142,6 +146,11 @@ def response_sha256(response: FrozenResponse) -> str:
     return _sha(_canonical(_response_record(response)))
 
 
+def annotation_sha256(annotation: Annotation) -> str:
+    """Pin the complete canonical annotation, including the response it cites."""
+    return _sha(_canonical(_annotation_record(annotation)))
+
+
 @dataclass(frozen=True)
 class Archive:
     identifier: str
@@ -158,15 +167,22 @@ class Archive:
             type(a) is not Annotation for a in self.annotations
         ):
             raise ValueError("annotations must be a tuple of Annotation")
-        pins = {r.identifier: response_sha256(r) for r in self.responses}
-        if len(pins) != len(self.responses):
+        responses = {r.identifier: r for r in self.responses}
+        if len(responses) != len(self.responses):
             raise ValueError("duplicate response identifier")
         if len({a.identifier for a in self.annotations}) != len(self.annotations):
             raise ValueError("duplicate annotation identifier")
+
+        # Only annotations need individual pins here. Verify every citation,
+        # including abstentions, but encode each cited response at most once.
+        pins = {}
         for annotation in self.annotations:
-            if annotation.response_id not in pins:
+            key = annotation.response_id
+            if key not in responses:
                 raise ValueError("annotation references unknown response")
-            if annotation.response_sha256 != pins[annotation.response_id]:
+            if key not in pins:
+                pins[key] = response_sha256(responses[key])
+            if annotation.response_sha256 != pins[key]:
                 raise ValueError("annotation response pin mismatch")
 
     def annotations_for(self, response_id: str) -> tuple[Annotation, ...]:
@@ -178,27 +194,49 @@ class Archive:
                             key=lambda a: a.identifier))
 
 
-def archive_bytes(archive: Archive) -> bytes:
-    """Canonical local archive bytes; contains verbatim response text and notes."""
+def _records(items, record):
+    for i, item in enumerate(sorted(items, key=lambda x: x.identifier)):
+        if i:
+            yield b","
+        yield _canonical(record(item))
+
+
+def _archive_chunks(archive: Archive):
+    """Emit the four v0.1.0 keys in sorted order, encoding one record at a time."""
     if type(archive) is not Archive:
         raise ValueError("expected Archive")
-    return _canonical({
-        "archive_version": VERSION,
-        "identifier": archive.identifier,
-        "responses": [_response_record(r) for r in sorted(archive.responses, key=lambda r: r.identifier)],
-        "annotations": [_annotation_record(a) for a in sorted(archive.annotations, key=lambda a: a.identifier)],
-    })
+    yield b'{"annotations":['
+    yield from _records(archive.annotations, _annotation_record)
+    yield b'],"archive_version":'
+    yield _canonical(VERSION)
+    yield b',"identifier":'
+    yield _canonical(archive.identifier)
+    yield b',"responses":['
+    yield from _records(archive.responses, _response_record)
+    yield b']}'
+
+
+def archive_bytes(archive: Archive) -> bytes:
+    """Canonical local archive bytes; contains verbatim response text and notes."""
+    output = BytesIO()
+    for chunk in _archive_chunks(archive):
+        output.write(chunk)
+    return output.getvalue()
 
 
 def archive_reference(archive: Archive) -> InputArtifact:
-    """Explicit reference for the existing Observatory envelope provenance."""
-    digest = _sha(archive_bytes(archive))
-    return InputArtifact(archive.identifier, digest)
+    """Pin the same canonical JSON without buffering the entire encoded archive."""
+    digest = sha256()
+    for chunk in _archive_chunks(archive):
+        digest.update(chunk)
+    return InputArtifact(archive.identifier, digest.hexdigest())
 
 
-def manifest(archive: Archive) -> dict:
-    """Inventory of IDs and pins only, not a summary of the response labels."""
+def manifest(archive: Archive, *, expected: InputArtifact | None = None) -> dict:
+    """Inventory of IDs and pins only. Check any expected archive pin first."""
     ref = archive_reference(archive)
+    if expected is not None and ref != expected:
+        raise ValueError("archive pin mismatch")
     return {
         "archive_version": VERSION,
         "identifier": ref.identifier,
@@ -211,7 +249,7 @@ def manifest(archive: Archive) -> dict:
         "annotations": [
             {"identifier": a.identifier, "response_id": a.response_id,
              "response_sha256": a.response_sha256,
-             "annotation_sha256": _sha(_canonical(_annotation_record(a)))}
+             "annotation_sha256": annotation_sha256(a)}
             for a in sorted(archive.annotations, key=lambda a: a.identifier)
         ],
     }
@@ -236,6 +274,24 @@ def _closed(value, keys):
     return value
 
 
+def _regular_file(path):
+    # Opening a named pipe can wait indefinitely for a writer.
+    try:
+        return path.is_file()
+    except (OSError, ValueError):
+        return False
+
+
+def _response_category(record, field, enum_type):
+    # Enum(value) includes the rejected value in its error. A misplaced
+    # response or note could then appear in the caller's traceback.
+    value = record[field]
+    for member in enum_type:
+        if member.value == value:
+            return member
+    raise ValueError(f"invalid response {field}")
+
+
 def parse_archive(raw: bytes) -> Archive:
     """Read a local JSON archive strictly; no automatic annotation generation."""
     if type(raw) is not bytes:
@@ -243,7 +299,7 @@ def parse_archive(raw: bytes) -> Archive:
     try:
         root = json.loads(raw.decode("utf-8"), object_pairs_hook=_unique_object,
                           parse_constant=_reject_constant)
-    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+    except (UnicodeDecodeError, json.JSONDecodeError, RecursionError) as exc:
         raise ValueError("invalid UTF-8 JSON archive") from exc
     _closed(root, ("archive_version", "identifier", "responses", "annotations"))
     if root["archive_version"] != VERSION:
@@ -255,8 +311,8 @@ def parse_archive(raw: bytes) -> Archive:
         r = _closed(entry, ("identifier", "probe", "text", "source", "collected_by",
                             "evidence_class", "context"))
         responses.append(FrozenResponse(
-            r["identifier"], Probe(r["probe"]), r["text"], r["source"],
-            r["collected_by"], EvidenceClass(r["evidence_class"]), r["context"],
+            r["identifier"], _response_category(r, "probe", Probe), r["text"], r["source"],
+            r["collected_by"], _response_category(r, "evidence_class", EvidenceClass), r["context"],
         ))
     annotations = []
     for entry in root["annotations"]:
@@ -266,18 +322,51 @@ def parse_archive(raw: bytes) -> Archive:
     return Archive(root["identifier"], tuple(responses), tuple(annotations))
 
 
+def _archive_path(value):
+    # Path drops a trailing separator or "/.", so a nonexistent path
+    # could appear to match the saved digest of a different input.
+    if os.path.basename(value) in ("", ".", ".."):
+        raise argparse.ArgumentTypeError("expected an archive file path")
+    return Path(value)
+
+
+class _ArchiveDigest(argparse.Action):
+    def __call__(self, parser, namespace, value, option_string=None):
+        try:
+            _digest_label(value)
+        except ValueError:
+            parser.exit(2, "--archive-sha256 expects 64 lowercase hex digits.\n")
+        previous = getattr(namespace, self.dest)
+        if previous is not None and value != previous:
+            parser.exit(2, "Conflicting --archive-sha256 values.\n")
+        setattr(namespace, self.dest, value)
+
+
 def main():
     parser = argparse.ArgumentParser(description=(
-        "Validate an explicitly supplied local archive and print its ID/hash inventory. "
+        "Validate a local archive and print its ID/hash inventory. "
+        "Supply a regular file or a link to one. "
         "No response text, notes, or annotation labels are printed."
     ))
-    parser.add_argument("archive", type=Path, help="local UTF-8 archive JSON")
+    parser.add_argument("archive", type=_archive_path, help="local UTF-8 archive JSON")
+    parser.add_argument("--archive-sha256", action=_ArchiveDigest, metavar="SHA256",
+                        help="require this canonical archive digest before printing the inventory")
     args = parser.parse_args()
+    if not _regular_file(args.archive):
+        parser.exit(2, "Invalid or unreadable frozen response archive.\n")
     try:
-        result = manifest(parse_archive(args.archive.read_bytes()))
+        archive = parse_archive(args.archive.read_bytes())
     except (OSError, ValueError):
         # Do not echo exception content: malformed inputs may contain private text.
         parser.exit(2, "Invalid or unreadable frozen response archive.\n")
+
+    # Both the archive and any supplied digest are valid here. Compare
+    # the expected pin while computing the inventory's single archive hash.
+    pin = InputArtifact(archive.identifier, args.archive_sha256) if args.archive_sha256 else None
+    try:
+        result = manifest(archive, expected=pin)
+    except ValueError:
+        parser.exit(2, "Frozen archive does not match the supplied SHA-256.\n")
     print(json.dumps(result, sort_keys=True, ensure_ascii=True, indent=2))
 
 

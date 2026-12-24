@@ -22,10 +22,25 @@ jobs:
       - name: Validate records
         env:
           EVENT: ${{ github.event_name }}
-          BASE_REF: ${{ github.base_ref }}
+          PUSH_BEFORE: ${{ github.event.before }}
+          PUSH_CREATED: ${{ github.event.created }}
         run: |
           if [ "$EVENT" = "pull_request" ]; then
-            python tools/validate.py --base "origin/$BASE_REF"
+            # The test merge keeps the original base as its first parent.
+            # A rerun can fetch a newer branch that already includes the PR.
+            if ! git rev-parse --verify -q HEAD^2 >/dev/null; then
+              echo "::error::Expected a pull request merge with both parents available."
+              exit 1
+            fi
+            python tools/validate.py --base HEAD^1
+          elif [ "$PUSH_CREATED" != "true" ]; then
+            # --base compares from the merge base. A missing or divergent
+            # previous tip cannot establish what this push removed.
+            if ! git merge-base --is-ancestor "$PUSH_BEFORE" HEAD; then
+              echo "::error::Cannot verify append-only records. Check for missing or rewritten main history."
+              exit 1
+            fi
+            python tools/validate.py --base "$PUSH_BEFORE"
           elif git rev-parse --verify -q HEAD~1 >/dev/null; then
             python tools/validate.py --base HEAD~1
           else

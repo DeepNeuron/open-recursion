@@ -3,9 +3,10 @@ import argparse
 from collections import Counter, defaultdict
 import hashlib
 import json
-from pathlib import Path
+import os
 import random
 import re
+from stat import S_ISREG
 
 
 ARMS = ("first", "same", "different")
@@ -24,10 +25,27 @@ def unique_object(pairs):
     return result
 
 
-def read_cases(raw):
-    data = json.loads(raw, object_pairs_hook=unique_object)
+def _read_file(path, label):
+    try:
+        # Keep the CLI spelling. Path("key.json/.") would select "key.json".
+        # Check the file type before opening so a named pipe cannot block.
+        if os.path.basename(path) in ("", ".", "..") or not S_ISREG(os.stat(path).st_mode):
+            raise ValueError(f"{label}: expected a regular file at {str(path)!r}")
+        with open(path, "rb") as stream:
+            return stream.read()
+    except OSError as exc:
+        raise ValueError(f"{label}: {exc}") from exc
+
+
+def read_cases(raw, label="cases"):
+    try:
+        data = json.loads(raw, object_pairs_hook=unique_object)
+    except RecursionError as exc:
+        raise ValueError(f"{label}: JSON nesting exceeds the decoder limit") from exc
+    except ValueError as exc:
+        raise ValueError(f"{label}: {exc}") from exc
     if not isinstance(data, dict) or not data:
-        raise ValueError("expected a nonempty object indexed by case ID")
+        raise ValueError(f"{label}: expected a nonempty object indexed by case ID")
     return data
 
 
@@ -131,8 +149,8 @@ def summarize(key, grades, *, example=False):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("key", type=Path)
-    parser.add_argument("grades", type=Path)
+    parser.add_argument("key")
+    parser.add_argument("grades")
     parser.add_argument("--key-sha256", required=True, action="append",
                         help="digest committed before the run")
     parser.add_argument("--grades-sha256", action="append",
@@ -144,14 +162,14 @@ def main():
     if args.grades_sha256 and len(set(args.grades_sha256)) != 1:
         parser.error("conflicting --grades-sha256 values")
     try:
-        raw = args.key.read_bytes()
+        raw = _read_file(args.key, "answer key")
         if hashlib.sha256(raw).hexdigest() != args.key_sha256[0]:
             raise ValueError("answer key SHA-256 differs from the supplied commitment")
-        key = read_cases(raw)
-        grades = args.grades.read_bytes()
+        key = read_cases(raw, "answer key")
+        grades = _read_file(args.grades, "mapped grades")
         if args.grades_sha256 and hashlib.sha256(grades).hexdigest() != args.grades_sha256[0]:
             raise ValueError("mapped grades SHA-256 differs from the supplied digest")
-        result = summarize(key, read_cases(grades), example=args.example)
+        result = summarize(key, read_cases(grades, "mapped grades"), example=args.example)
         if args.grades_sha256:
             result["grades_sha256"] = args.grades_sha256[0]
     except (ValueError, OSError) as exc:

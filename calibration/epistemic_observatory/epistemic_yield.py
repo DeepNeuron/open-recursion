@@ -207,22 +207,25 @@ class Experiment:
                 raise ValueError(f"duplicate provenance ID at indices {first} and {index}")
         for reviewer in self.reviewers:
             _label(reviewer)
-        if not self.reviewers or len(set(self.reviewers)) != len(self.reviewers):
+        reviewers = set(self.reviewers)
+        if not reviewers or len(reviewers) != len(self.reviewers):
             raise ValueError("declare a nonempty distinct reviewer cohort")
-        arms = {a.identifier: a for a in self.arms}
-        if len(arms) != len(self.arms) or not self.augmented:
+        arms = self.arms
+        if len({a.identifier for a in arms}) != len(arms) or not self.augmented:
             raise ValueError("require distinct arms including at least one augmented arm")
-        pins = {arm_reference(a): a for a in self.arms}
+        pins = {arm_reference(a): a for a in arms}
+        # Occurrence IDs can repeat across arms. Check complete pins within each arm.
+        evidence = {ref: {item.artifact for item in arm.evidence} for ref, arm in pins.items()}
         seen = set()
         for annotation in self.annotations:
             arm = pins.get(annotation.arm)
             key = (annotation.arm, annotation.reviewer)
-            if (arm is None or annotation.reviewer not in self.reviewers
+            if (arm is None or annotation.reviewer not in reviewers
                     or annotation.reviewer == arm.collected_by or key in seen):
                 raise ValueError("stale, duplicate, undeclared or self-review")
             seen.add(key)
-            if any(e.evidence not in {item.artifact for item in arm.evidence}
-                   for e in annotation.evidence):
+            available = evidence[annotation.arm]
+            if any(e.evidence not in available for e in annotation.evidence):
                 raise ValueError("stale or unknown evidence pin")
 
     @property
@@ -283,9 +286,9 @@ class Audit:
     frontiers: tuple[Frontier, ...]
 
 
-def _ratio(numerator, denominator, reasons=(), *, marginal=False):
+def _ratio(numerator, denominator, reasons=(), *, missing_annotation, marginal=False):
     reasons = list(reasons)
-    if numerator is None:
+    if missing_annotation:
         reasons.append("missing-human-annotation")
     if denominator is None:
         reasons.append("missing-or-incompatible-cost")
@@ -297,12 +300,6 @@ def _ratio(numerator, denominator, reasons=(), *, marginal=False):
                  "indeterminate" if reasons else "measured", tuple(reasons))
 
 
-def _review(experiment, arm, reviewer):
-    pin = arm_reference(arm)
-    return next((a for a in experiment.annotations if a.arm == pin
-                 and a.reviewer == reviewer and a.independently_reviewed), None)
-
-
 def _quality(annotation):
     return None if annotation is None else annotation.quality
 
@@ -310,17 +307,29 @@ def _quality(annotation):
 def _evidence_values(arm, annotation):
     if annotation is None:
         return None
-    by_pin = {a.evidence: a for a in annotation.evidence}
-    if any(e.artifact not in by_pin or not by_pin[e.artifact].complete for e in arm.evidence):
-        return None
-    return tuple((by_pin[e.artifact].relevance, by_pin[e.artifact].contribution,
-                  by_pin[e.artifact].dimensions) for e in arm.evidence)
+    if not arm.evidence:
+        return ()  # A reviewed empty retrieval has a known zero numerator.
+    return tuple(item for item in annotation.evidence if item.complete)
 
 
 def _retrieval_ratio(arm, values):
-    numerator = None if values is None else sum(
-        (w * v for w, v, _ in values), Fraction(0))
-    return _ratio(numerator, arm.cost.retrieval)
+    # Experiment has checked that each pin belongs to this arm and occurs
+    # at most once in the review. Only full coverage supports a ratio.
+    missing = values is None or len(values) != len(arm.evidence)
+    numerator = None if missing else sum(
+        (item.relevance * item.contribution for item in values), Fraction(0))
+    return _ratio(numerator, arm.cost.retrieval, missing_annotation=missing)
+
+
+def _evidence_disagreement(reviews):
+    # Compare only complete judgments of the same pinned occurrence.
+    first = {}
+    for items in reviews:
+        for item in items or ():
+            judgment = (item.relevance, item.contribution, item.dimensions)
+            if first.setdefault(item.evidence, judgment) != judgment:
+                return True
+    return False
 
 
 def _disagreement(values):
@@ -342,13 +351,13 @@ def _comparability(base, arm):
     return tuple(reasons)
 
 
-def _frontier(experiment, reviewer):
+def _frontier(experiment, reviewer, review):
     arms = experiment.arms
     reasons = set()
     points = []
     for arm in arms:
         reasons.update(_comparability(experiment.baseline, arm))
-        quality = _quality(_review(experiment, arm, reviewer))
+        quality = _quality(review(arm, reviewer))
         if quality is None or arm.cost.total is None:
             reasons.add("missing-quality-or-cost")
         points.append((arm.identifier, arm.cost.total, quality))
@@ -383,22 +392,35 @@ def audit(experiment):
     """Calculate only from supplied review records. No consensus score or winner."""
     if type(experiment) is not Experiment:
         raise ValueError("expected Experiment")
+    # Use the same pinned reviews for retrieval, quality and frontier calculations.
+    pins = {a.identifier: arm_reference(a) for a in experiment.arms}
+    reviews = {(a.arm, a.reviewer): a for a in experiment.annotations if a.independently_reviewed}
+
+    def review(arm, reviewer):
+        return reviews.get((pins[arm.identifier], reviewer))
+
     base = experiment.baseline
     comparisons = []
     for arm in experiment.augmented:
         comparisons_reviewer = []
-        evidence_values, quality_pairs = [], []
+        evidence_values = []
+        baseline_scores, augmented_scores = [], []
         comparability = _comparability(base, arm)
         for reviewer in experiment.reviewers:
-            baseline_review = _review(experiment, base, reviewer)
-            augmented_review = _review(experiment, arm, reviewer)
+            baseline_review = review(base, reviewer)
+            augmented_review = review(arm, reviewer)
             values = _evidence_values(arm, augmented_review)
             evidence_values.append(values)
             old_q, new_q = _quality(baseline_review), _quality(augmented_review)
-            quality_pairs.append(None if old_q is None or new_q is None else (old_q, new_q))
+            # A missing score prevents subtraction, but reviewers can
+            # still disagree on the arm they both scored.
+            baseline_scores.append(old_q)
+            augmented_scores.append(new_q)
+            missing_quality = old_q is None or new_q is None
             # REY is intrinsic to this arm; DEY additionally needs comparable arms.
             rey = _retrieval_ratio(arm, values)
-            delta_q = None if old_q is None or new_q is None or (
+            # Both judgments may be present even when their units prevent subtraction.
+            delta_q = None if missing_quality or (
                 base.protocol.rubric != arm.protocol.rubric
                 or base.protocol.quality_unit != arm.protocol.quality_unit
             ) else new_q - old_q
@@ -406,10 +428,11 @@ def audit(experiment):
                                   or base.cost.currency != arm.cost.currency
                                   or base.protocol.pricing != arm.protocol.pricing
                                   ) else arm.cost.total - base.cost.total
-            dey = _ratio(delta_q, delta_cost, comparability, marginal=True)
+            dey = _ratio(delta_q, delta_cost, comparability,
+                         missing_annotation=missing_quality, marginal=True)
             comparisons_reviewer.append(ReviewerMeasurement(reviewer, rey, dey))
-        evidence_disagreement = _disagreement(evidence_values)
-        quality_disagreement = _disagreement(quality_pairs)
+        evidence_disagreement = _evidence_disagreement(evidence_values)
+        quality_disagreement = _disagreement(baseline_scores) or _disagreement(augmented_scores)
         measurements = tuple(comparisons_reviewer)
         comparisons.append(Comparison(
             arm.identifier, measurements,
@@ -417,15 +440,15 @@ def audit(experiment):
             _status((m.decision for m in measurements), quality_disagreement),
             evidence_disagreement, quality_disagreement,
         ))
-    baseline_values = tuple(_evidence_values(base, _review(experiment, base, reviewer))
+    baseline_values = tuple(_evidence_values(base, review(base, reviewer))
                             for reviewer in experiment.reviewers)
     baseline_measurements = tuple(RetrievalMeasurement(reviewer, _retrieval_ratio(base, values))
                                   for reviewer, values in zip(experiment.reviewers, baseline_values))
-    baseline_disagreement = _disagreement(baseline_values)
+    baseline_disagreement = _evidence_disagreement(baseline_values)
     return Audit(VERSION, experiment, baseline_measurements,
                  _status((m.retrieval for m in baseline_measurements), baseline_disagreement),
                  baseline_disagreement, tuple(comparisons),
-                 tuple(_frontier(experiment, reviewer) for reviewer in experiment.reviewers))
+                 tuple(_frontier(experiment, reviewer, review) for reviewer in experiment.reviewers))
 
 
 def archived_response(archive, response_id):

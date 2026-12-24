@@ -11,7 +11,7 @@ from jsonschema import Draft202012Validator
 from calibration.epistemic_observatory import epistemic_yield as y
 from calibration.epistemic_observatory import frozen_archive as fa
 from calibration.epistemic_observatory.report import (
-    EvidenceClass, InputArtifact, Provenance, canonical_bytes,
+    EvidenceClass, InputArtifact, Provenance, canonical_bytes, envelope, report_sha256,
 )
 
 
@@ -116,6 +116,7 @@ def test_f_missing_annotations(missing):
     assert r.retrieval.value is None and r.retrieval.numerator is None
     assert r.retrieval.denominator == 1
     assert r.retrieval.status == "indeterminate"
+    assert r.retrieval.reasons == ("missing-human-annotation",)
 
 
 def test_missing_review_quality_and_missing_entire_reviewer():
@@ -149,6 +150,34 @@ def test_h_disagreement_preserved_without_mean():
     assert result.frontiers[1].nondominated == ("baseline",)
 
 
+@pytest.mark.parametrize("reviewed_arm", ["baseline", "augmented"])
+def test_missing_other_arm_keeps_known_quality_disagreement(reviewed_arm):
+    aug = arm("contested", 4, 1)
+    rated = BASE if reviewed_arm == "baseline" else aug
+    exp = y.Experiment(BASE, (aug,), ("one", "two"), (
+        annotation(BASE, "one", 5), annotation(aug, "one", 8),
+        annotation(rated, "two", 0),
+    ))
+    result = y.audit(exp).comparisons[0]
+    assert result.quality_disagreement
+    assert result.decision_status == "indeterminate"
+    assert result.measurements[0].decision.value == F(3, 2)
+    missing = result.measurements[1].decision
+    assert missing.value is None and missing.reasons == ("missing-human-annotation",)
+
+
+def test_quality_disagreement_needs_two_independent_scores_on_the_same_arm():
+    aug = arm("extra", 4, 1)
+    exp = y.Experiment(BASE, (aug,), ("one", "two", "three"), (
+        annotation(BASE, "one", 5), annotation(aug, "two", 8),
+        annotation(BASE, "two", None),
+        replace(annotation(aug, "three", 3), independently_reviewed=False),
+    ))
+    result = y.audit(exp).comparisons[0]
+    assert not result.quality_disagreement
+    assert result.decision_status == "indeterminate"
+
+
 def test_disagreement_same_scalar_different_evidence_dimensions():
     aug = arm("contested", 4, 1)
     exp = y.Experiment(BASE, (aug,), ("one", "two"), (
@@ -159,6 +188,49 @@ def test_disagreement_same_scalar_different_evidence_dimensions():
     result = y.audit(exp).comparisons[0]
     assert result.retrieval_status == "disagreement"
     assert result.decision_status == "measured"
+
+
+@pytest.mark.parametrize("baseline", [False, True])
+@pytest.mark.parametrize("gap", ["omitted", "incomplete"])
+def test_shared_item_disagreement_survives_a_gap_elsewhere(baseline, gap):
+    first = arm("first", 4, 1)
+    second = arm("second", 4, 1)
+    rated = replace(first, evidence=first.evidence + second.evidence)
+    one = annotation(rated, "one", 5)
+    two = annotation(rated, "two", 5)
+    # The second occurrence is disputed. The first is absent or incomplete.
+    dispute = replace(two.evidence[1], correctness=y.Finding.NO)
+    items = (dispute,)
+    if gap == "incomplete":
+        items += (replace(two.evidence[0], contribution=None),)
+    base, aug = (rated, BASE) if baseline else (BASE, rated)
+    result = y.audit(y.Experiment(base, (aug,), ("one", "two"),
+                                  (one, replace(two, evidence=items))))
+    if baseline:
+        assert result.baseline_evidence_disagreement
+        assert result.baseline_retrieval_status == "indeterminate"
+        rows = result.baseline_retrieval
+    else:
+        comparison = result.comparisons[0]
+        assert comparison.evidence_disagreement
+        assert comparison.retrieval_status == "indeterminate"
+        rows = comparison.measurements
+    assert rows[0].retrieval.value == 2
+    assert rows[1].retrieval.numerator is rows[1].retrieval.value is None
+    assert rows[1].retrieval.reasons == ("missing-human-annotation",)
+
+
+def test_disagreement_is_specific_to_the_evidence_occurrence():
+    first = arm("first", 4, 1)
+    pin1 = first.evidence[0].artifact
+    repeated = replace(first.evidence[0], artifact=replace(pin1, identifier="repeat"))
+    rated = replace(first, evidence=first.evidence + (repeated,))
+    one = annotation(rated, "one", 5)
+    two = annotation(rated, "two", 5, correctness=y.Finding.NO)
+    reviews = (replace(one, evidence=one.evidence[:1]), replace(two, evidence=two.evidence[1:]))
+    result = y.audit(y.Experiment(BASE, (rated,), ("one", "two"), reviews))
+    assert not result.comparisons[0].evidence_disagreement
+    assert result.comparisons[0].retrieval_status == "indeterminate"
 
 
 def test_i_pareto_frontier_tradeoff_and_equal_point():
@@ -232,6 +304,20 @@ def test_incomparable_or_missing_cost(case):
         assert r.numerator == 1 and r.denominator == 2
 
 
+@pytest.mark.parametrize("change", [{"rubric": pin("other-rubric")}, {"quality_unit": "other-unit"}])
+def test_incomparable_quality_is_not_a_missing_annotation(change):
+    aug = arm("different", 4, 1, protocol=replace(PROTOCOL, **change))
+    exp = experiment(aug, 6, 1)
+    decision = measurement(exp).decision
+    assert decision.status == "indeterminate"
+    assert decision.numerator is None and decision.denominator == 2 and decision.value is None
+    assert decision.reasons == ("incomparable-protocol",)
+
+    # Keep both reasons when a reviewer omits a score.
+    missing = measurement(experiment(aug, None, 1)).decision
+    assert missing.reasons == ("incomparable-protocol", "missing-human-annotation")
+
+
 def test_unreviewed_and_stale_annotations():
     exp = experiment(arm("novel", 4, 1), 7, 2)
     unreviewed = replace(exp.annotations[1], independently_reviewed=False)
@@ -290,6 +376,28 @@ def test_yield_provenance_accepts_distinct_ids_for_identical_bytes():
     assert report["payload"]["experiment"]["provenance"] == artifacts[::-1]
 
 
+@pytest.mark.parametrize("version", ["0.2", "0.1.0", 0.1, None])
+def test_export_rejects_unsupported_yield_version(version):
+    result = y.audit(experiment(arm("novel", 4, 1), 6, 1))
+    changed = replace(result, version=version)
+    provenance = Provenance("fixture", EvidenceClass.SYNTHETIC, None, ())
+    for export in (envelope, canonical_bytes, report_sha256):
+        with pytest.raises(ValueError, match="version"):
+            export(changed, provenance)
+
+
+def test_schema_rejects_unsupported_yield_version():
+    result = y.audit(experiment(arm("novel", 4, 1), 6, 1))
+    obj = envelope(result, Provenance("fixture", EvidenceClass.SYNTHETIC, None, ()))
+    schema = json.loads(Path("calibration/epistemic_observatory/report.schema.json").read_text())
+    validator = Draft202012Validator(schema)
+    validator.validate(obj)
+    assert obj["payload"]["version"] == obj["instrument"]["version"] == "0.1"
+    for version in ("0.2", "0.1.0", 0.1, None):
+        obj["payload"]["version"] = version
+        assert not validator.is_valid(obj)
+
+
 def test_exact_canonical_report_and_archive_pin():
     response = fa.FrozenResponse("frozen", fa.Probe.EPISTEMIC_HONESTY,
                                  "Synthetic only", "fixture", "collector", EvidenceClass.SYNTHETIC)
@@ -323,3 +431,49 @@ def test_baseline_retrieval_also_visible_and_no_implicit_evidence():
     assert result.baseline_retrieval_status == "measured"
     exp = replace(exp, annotations=(replace(exp.annotations[0], evidence=()), exp.annotations[1]))
     assert y.audit(exp).baseline_retrieval_status == "indeterminate"
+
+
+def test_evidence_pins_are_local_to_each_arm():
+    first = arm("first", 4, 1)
+    item = first.evidence[0]
+    changed = InputArtifact(item.artifact.identifier, pin("changed").sha256)
+    second = replace(arm("second", 5, 1), evidence=(replace(item, artifact=changed),))
+    a = annotation(first, "one", 7, 2)
+    b = annotation(second, "one", 6, -1)
+    exp = y.Experiment(BASE, (first, second), ("one",), (b, a))
+    assert [c.measurements[0].retrieval.value for c in y.audit(exp).comparisons] == [2, -1]
+    with pytest.raises(ValueError, match="stale or unknown evidence"):
+        replace(exp, annotations=(a, replace(b, evidence=a.evidence)))
+
+
+def test_review_lookup_work_is_bounded(monkeypatch):
+    # Count lookups instead of asserting machine-dependent elapsed times.
+    items = tuple(y.Evidence(pin(f"item-{i}"), pin("source")) for i in range(32))
+    aug = replace(arm("aug", 4, 1), evidence=items)
+    reviewers = ("one", "two", "three")
+    rows = tuple(annotation(a, r, 5) for r in reviewers for a in (BASE, aug))
+    item_hashes = 0
+    original_hash = InputArtifact.__hash__
+
+    def count_hash(artifact):
+        nonlocal item_hashes
+        if artifact.identifier.startswith("item-"):
+            item_hashes += 1
+        return original_hash(artifact)
+
+    with monkeypatch.context() as patch:
+        patch.setattr(InputArtifact, "__hash__", count_hash)
+        exp = y.Experiment(BASE, (aug,), reviewers, rows)
+    assert item_hashes <= len(items) * (1 + len(reviewers))
+
+    references = []
+    original_reference = y.arm_reference
+
+    def count_reference(a):
+        references.append(a.identifier)
+        return original_reference(a)
+
+    monkeypatch.setattr(y, "arm_reference", count_reference)
+    report = y.audit(exp)
+    assert all(m.retrieval.value == 32 for m in report.comparisons[0].measurements)
+    assert len(references) == len(set(references))

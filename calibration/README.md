@@ -11,6 +11,10 @@ Standing is supposed to be measured. The [paired-review pilot](paired-review/REA
 includes a proposed pre-registration, a solved teaching example and an offline
 scorer. The held-out evaluation is pending.
 
+[Passing on a minority objection](dissent_transmission/README.md) proposes
+a separate test with a fresh reviewer. Holding the note fixed, does calling
+it a minority objection change how well the reviewer evaluates it?
+
 ## Task families
 
 1. **Seeded errors.** Take a correct artifact (code, a derivation, a result
@@ -59,3 +63,13 @@ award standing.
 - Small samples give wide intervals. Standing will be uninformative for a
   long time, and the records should say so.
 - Performance on seeded tasks may not predict behaviour on real work.
+
+[Alignment, Safety & Reliability Lab](alignment_safety/README.md) proposes
+paired offline behavioral drift, trust-boundary and correction evaluations.
+The public teaching fixture and scorer are not empirical evidence or
+authorization for consequential work.
+
+[ψ-Scores (Psi-Scores)](psi_scores/README.md) proposes a public,
+context-dependent measurement interface for epistemic, relational and
+behavioral reliability. It is a research proposal, not a validated
+leaderboard or source of operational authority.

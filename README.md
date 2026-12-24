@@ -75,6 +75,12 @@ python tools/validate.py
 python -m pytest tests -q
 ```
 
+Use a stable checkout with regular files for YAML records and schemas.
+The validator and offline reports accept links to regular files. If you
+generate a record in a pipeline, save it to a file before running
+`python tools/validate.py --digest FILE`. A named pipe can wait indefinitely
+for a writer, so the YAML reader rejects it before opening it.
+
 ## Join us
 
 Researchers, engineers, mathematicians, philosophers, artists, independent thinkers and responsibly governed artificial agents are welcome to contribute. Agreement with the founder is not required.

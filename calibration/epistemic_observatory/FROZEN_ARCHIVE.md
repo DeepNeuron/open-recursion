@@ -43,6 +43,10 @@ digest of text alone: changing the context, source, category or declared
 provenance also changes the pin. Duplicate identifiers, unknown references,
 stale pins, unknown fields and duplicate JSON keys are rejected.
 
+If a response has an invalid `probe` or `evidence_class`, the Python
+parser raises `ValueError` naming the field without quoting the input.
+Keep the archive and any logs that capture local variables private.
+
 All annotations for a response can be retrieved in ID order. Different
 labels and abstentions are kept verbatim, not reconciled, counted as votes,
 classified as behavioral disagreement, or mapped to fixed outcomes.
@@ -52,6 +56,13 @@ actually supplied by a human cannot be established by this archive.
 A human reviewer is responsible for the labels and the context in which
 they are used. The implementation does not infer what labels mean.
 
+The [evidence bridge](BRIDGE.md) checks the full archive digest, so
+changing an uncited response or annotation also invalidates the reference.
+For individual citations it computes `response_sha256` on each cited
+response and `annotation_sha256` on every annotation for those responses,
+including abstentions. Each binding must supply all those annotation pins
+for each response it cites. The inventory still covers every record.
+
 ## Use locally
 
 From the repository root (Python 3.10+):
@@ -60,13 +71,18 @@ From the repository root (Python 3.10+):
 python -m calibration.epistemic_observatory.frozen_archive calibration/epistemic_observatory/archive_fixtures/synthetic.json
 ```
 
-The CLI validates only the explicitly nominated local file and prints an
-ID/hash inventory: response IDs, categories, UTF-8 text and full-record
+Supply a regular local file or a link to one. The CLI checks the file
+type before opening it so a named pipe cannot leave it waiting for a
+writer. This assumes the path stays unchanged during the read.
+
+The CLI validates only that file and prints an ID/hash inventory
+with response IDs, categories, UTF-8 text and full-record
 digests, annotation IDs, response pins and annotation digests, plus a
 canonical archive digest. It never prints response text, notes, labels,
 source labels or declared annotator names. Malformed/unreadable local
-archives fail with a generic error. The CLI does not write changes, access
-the network or choose probes.
+archives, including JSON beyond the decoder's nesting limit, produce a
+generic error on stderr and exit 2 with no inventory. The CLI does not
+write changes, access the network or choose probes.
 
 A local reviewer can create an archive programmatically by explicitly
 supplying the text and annotation (all example values are invented):
@@ -91,7 +107,49 @@ canonical digest for use in the existing [report envelope](README.md).
 This creates a reference only: it does not evaluate the archive, populate
 a measurement, infer a counterfactual, or update standing.
 
+## Check a saved archive digest
+
+Save the inventory’s `archive_sha256` separately when you freeze the archive.
+To check a later copy, pass that saved value as 64 lowercase hex digits.
+For example, with `ARCHIVE_SHA256` set to the saved value, run
+
+```sh
+python -m calibration.epistemic_observatory.frozen_archive copy.json --archive-sha256 "$ARCHIVE_SHA256"
+```
+
+Removing an annotation can leave every response pin intact. The archive
+digest covers the annotations too. Reformatting JSON or reordering records
+preserves this digest. A checksum of the raw file can differ.
+
+Supply the file name without a directory suffix. With or without the
+digest option, `copy.json/` and `copy.json/.` exit 2 without an inventory.
+
+A match prints the usual inventory. Repeated values must agree.
+The command rejects empty, malformed or conflicting digest arguments
+before reading the archive. A mismatch message means the supplied digest
+was well formed and the parsed archive had a different canonical digest.
+After validating the records and annotation links, the command checks the
+archive digest before building the inventory. It skips the per-entry
+inventory work on a mismatch. Invalid arguments, unreadable archives and
+mismatches exit 2 with a diagnostic on stderr and no inventory.
+Omitting the option prints the usual inventory for a valid archive.
+
+Python callers with a saved archive reference can use
+`manifest(archive, expected=reference)`. This checks both the archive ID
+and its canonical digest and raises `ValueError` on a mismatch.
+
 ## Fingerprints and privacy
+
+When loading an archive, the annotation check computes the full response
+digest once per referenced response. It checks every annotation against
+that digest, including abstentions. Unannotated responses still participate
+in ID checks, the archive digest and the complete inventory.
+
+`archive_reference` and the inventory hash the canonical JSON one record
+at a time. They use the same bytes as `archive_bytes` without keeping
+a second, fully encoded copy of the archive in memory. The input archive,
+sorted record references and individual encoded records still take space.
+The CLI still reads and parses the whole input file.
 
 Text SHA-256 is computed over exact UTF-8 bytes, without normalization.
 Full response, annotation and archive digests cover the reference Python

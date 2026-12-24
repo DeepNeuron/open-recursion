@@ -2,6 +2,7 @@
 from collections import Counter
 from dataclasses import dataclass
 from fractions import Fraction
+from itertools import islice
 from math import fsum, log2
 
 from calibration.epistemic_circularity.circularity import Edge, Graph, Relation
@@ -33,6 +34,23 @@ class Retention:
     status: str
     uncertainty: str = "not-estimated"
 
+    @property
+    def source_counts(self) -> tuple[tuple[str, int], ...]:
+        """Counts by starting label among complete pairs, sorted by label."""
+        return _label_counts((a, count) for a, _, count in self.joint_counts)
+
+    @property
+    def target_counts(self) -> tuple[tuple[str, int], ...]:
+        """Counts by ending label among complete pairs, sorted by label."""
+        return _label_counts((b, count) for _, b, count in self.joint_counts)
+
+
+def _label_counts(entries):
+    counts = Counter()
+    for label, count in entries:
+        counts[label] += count
+    return tuple(sorted(counts.items()))
+
 
 def _entropy(counts, n):
     return -fsum((c / n) * log2(c / n) for c in sorted(counts))
@@ -47,6 +65,20 @@ def validate_retention_input(states: tuple[str | None, ...], lag: int) -> None:
         raise ValueError("states must be a tuple of trimmed labels or None")
 
 
+def _lagged_pairs(values, lag):
+    """Pair slots without copying the tail or closing gaps in the sequence."""
+    if lag >= len(values):  # A valid lag can exceed islice's index limit.
+        return iter(())
+    return zip(values, islice(values, lag, None))
+
+
+def _joint_counts(states, lag):
+    # Sort the complete pairs once, in report order. Release the pair
+    # counter before building the two marginal counts.
+    pairs = Counter(pair for pair in _lagged_pairs(states, lag) if None not in pair)
+    return tuple(sorted((a, b, count) for (a, b), count in pairs.items()))
+
+
 def measure_retention(states: tuple[str | None, ...], lag: int) -> Retention:
     """Plug-in I(X_t; X_(t+lag))/H(X_t) on the same complete pairs.
 
@@ -55,13 +87,11 @@ def measure_retention(states: tuple[str | None, ...], lag: int) -> Retention:
     """
     validate_retention_input(states, lag)
     possible = max(len(states) - lag, 0)
-    pairs = Counter(
-        (a, b) for a, b in zip(states, states[lag:])
-        if a is not None and b is not None
-    )
-    n = sum(pairs.values())
+    joint_counts = _joint_counts(states, lag)
+    n = 0
     a_counts, b_counts = Counter(), Counter()
-    for (a, b), count in pairs.items():
+    for a, b, count in joint_counts:
+        n += count
         a_counts[a] += count
         b_counts[b] += count
     hx = hy = mi = score = None
@@ -72,7 +102,7 @@ def measure_retention(states: tuple[str | None, ...], lag: int) -> Retention:
         hy = _entropy(b_counts.values(), n)
         mi = fsum(
             (c / n) * log2((c * n) / (a_counts[a] * b_counts[b]))
-            for (a, b), c in sorted(pairs.items())
+            for a, b, c in joint_counts
         )
         # Exact bounds hold analytically; clamp only floating-point roundoff.
         upper = min(hx, hy)
@@ -86,7 +116,7 @@ def measure_retention(states: tuple[str | None, ...], lag: int) -> Retention:
             score = mi / hx
     return Retention(
         lag, len(states), possible, n, possible - n, len(a_counts), len(b_counts),
-        tuple((a, b, c) for (a, b), c in sorted(pairs.items())),
+        joint_counts,
         hx, hy, mi, score, status,
     )
 
@@ -143,21 +173,22 @@ def measure_motif(
         Edge(a, b, Relation.DEPENDS_ON)
         for a, b in zip(cycle, cycle[1:] + cycle[:1])
     }
-    declared = []
-    for graph in snapshots:
+
+    def observe(graph):
         if graph is None or not members <= {node.identifier for node in graph.nodes}:
-            declared.append(None)
-        else:
-            declared.append(edges <= set(graph.edges))
-    observations = tuple(declared)
-    present = sum(v is True for v in observations)
-    absent = sum(v is False for v in observations)
+            return None
+        return edges <= set(graph.edges)
+
+    observations = tuple(observe(graph) for graph in snapshots)
+    present = observations.count(True)
+    absent = observations.count(False)
     possible = max(len(observations) - lag, 0)
-    paired = tuple(zip(observations, observations[lag:]))
-    complete = sum(a is not None and b is not None for a, b in paired)
-    active_start = sum(a is True and b is not None for a, b in paired)
-    persistent = sum(a is True and b is True for a, b in paired)
-    missing_target = sum(a is True and b is None for a, b in paired)
+    # At most nine endpoint combinations, including unknowns on either side.
+    counts = Counter(_lagged_pairs(observations, lag))
+    complete = sum(n for pair, n in counts.items() if None not in pair)
+    persistent = counts[True, True]
+    active_start = persistent + counts[True, False]
+    missing_target = counts[True, None]
     return MotifPersistence(
         cycle, lag, observations, present, absent, len(observations) - present - absent,
         Fraction(present, present + absent) if present + absent else None,

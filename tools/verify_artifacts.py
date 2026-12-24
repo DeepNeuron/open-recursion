@@ -10,7 +10,7 @@ from pathlib import Path, PureWindowsPath
 
 import yaml
 
-from validate import load_schemas, load_yaml
+from validate import check_artifact_manifest, check_result_strings, load_schemas, load_yaml
 
 
 def local_sha256(root_fd, name):
@@ -54,19 +54,30 @@ def check(root_fd, item):
     return row
 
 
+def result_path(value):
+    # Path("RES-0001.yaml/.") would silently select the regular file.
+    if os.path.basename(value) in ("", ".", ".."):
+        raise argparse.ArgumentTypeError("expected a result file path")
+    return Path(value)
+
+
 def main(argv=None):
+    from cli_paths import ReportRoot
+
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("result", type=Path)
-    parser.add_argument("--artifact-root", type=Path, required=True)
+    parser.add_argument("result", type=result_path)
+    parser.add_argument("--artifact-root", action=ReportRoot, required=True)
     args = parser.parse_args(argv)
     if not hasattr(os, "O_NOFOLLOW") or not hasattr(os, "O_DIRECTORY"):
         parser.error("requires POSIX directory descriptors and O_NOFOLLOW")
-    schema = load_schemas(Path(__file__).resolve().parents[1])["result"]
     try:
+        schemas = load_schemas(Path(__file__).resolve().parents[1])
         result = load_yaml(args.result)
-        error = next(schema.iter_errors(result), None)
+        error = schemas.first_error("result", result)
         if error:
             parser.error(f"invalid result at {error.json_path}: {error.message}")
+        check_result_strings(result, args.result, "id")
+        check_artifact_manifest(result, args.result)
         if args.result.name != result["id"] + ".yaml":
             parser.error("result filename must match the record id")
         root = os.open(args.artifact_root, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)

@@ -180,6 +180,35 @@ def test_unreadable_file_names_its_role_without_waiting(tmp_path, index, label, 
         assert "regular file" in run.stderr
 
 
+@pytest.mark.parametrize("index,label", [(0, "roster"), (1, "first ledger"), (2, "second ledger")])
+def test_coverage_does_not_strip_a_directory_suffix_from_a_file(tmp_path, index, label):
+    paths = [tmp_path / name for name in ("roster", "first", "second")]
+    for path, raw in zip(paths, (b'["a"]', b'[["a","reported"]]', b'[["a","failed"]]')):
+        path.write_bytes(raw)
+    digest = hashlib.sha256(paths[0].read_bytes()).hexdigest()
+    for suffix in (os.sep, os.sep + "."):
+        args = list(map(str, paths))
+        args[index] += suffix
+        run = subprocess.run(
+            [sys.executable, TOOLS / "check_coverage.py", *args[:2],
+             "--roster-sha256", digest, "--compare-with", args[2]],
+            capture_output=True, text=True, timeout=5,
+        )
+        assert run.returncode == 2 and not run.stdout
+        assert label in run.stderr and "Traceback" not in run.stderr
+
+
+def test_repeated_comparison_uses_the_supplied_spelling(compare_ledgers, tmp_path):
+    rows = [["a", "reported"]]
+    second = str(tmp_path / "second")
+    repeated = compare_ledgers(["a"], rows, rows, "--compare-with", second)
+    assert repeated.returncode == 0
+    for other in (second + os.sep, os.path.join(tmp_path, ".", "second")):
+        conflict = compare_ledgers(["a"], rows, rows, "--compare-with", other)
+        assert conflict.returncode == 2 and not conflict.stdout
+        assert "conflicting --compare-with" in conflict.stderr
+
+
 def test_invalid_shared_roster_is_not_attributed_to_either_ledger(compare_ledgers):
     run = compare_ledgers(["a", "a"], [], [])
     assert run.returncode == 2 and not run.stdout
@@ -297,3 +326,40 @@ def test_each_ledger_digest_is_optional_but_cannot_be_overridden(compare_ledgers
         conflict = compare_ledgers(["a"], rows, rows, flag, a, flag, b)
         assert conflict.returncode == 2 and not conflict.stdout
         assert "conflict" in conflict.stderr and flag in conflict.stderr
+
+
+@pytest.mark.parametrize("paired", [False, True])
+def test_include_roster_sha256_identifies_exact_input_even_with_gaps(tmp_path, paired):
+    roster, ledger = tmp_path / "roster", tmp_path / "ledger"
+    ledger.write_bytes(b'[["a","reported"]]')
+    command = [sys.executable, TOOLS / "check_coverage.py", roster, ledger]
+    if paired:
+        other = tmp_path / "second"
+        other.write_bytes(b'[["a","failed"]]')
+        command.extend(["--compare-with", other])
+
+    def run(digest, *options):
+        return subprocess.run([*command, "--roster-sha256", digest, *options],
+                              capture_output=True, text=True)
+
+    flag = "--include-roster-sha256"
+    for raw, code in [(b'["a"]', 0), (b'["a","b"]', 1)]:
+        roster.write_bytes(raw)
+        digest = hashlib.sha256(raw).hexdigest()
+        original = run(digest)
+        assert original.returncode == code
+        assert "roster_sha256" not in json.loads(original.stdout)
+
+        # A final newline changes the commitment without changing any slot.
+        for data in (raw, raw + b"\n"):
+            roster.write_bytes(data)
+            expected = hashlib.sha256(data).hexdigest()
+            checked = run(expected, flag)
+            assert checked.returncode == code, checked.stderr
+            assert json.loads(checked.stdout) == {
+                **json.loads(original.stdout), "roster_sha256": expected,
+            }
+
+        mismatch = run(digest, flag)
+        assert mismatch.returncode == 2 and not mismatch.stdout
+        assert "commitment" in mismatch.stderr

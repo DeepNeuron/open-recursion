@@ -374,7 +374,9 @@
               "baseline_evidence_disagreement"
             ],
             "properties": {
-              "version": {},
+              "version": {
+                "const": "0.1"
+              },
               "experiment": {},
               "comparisons": {},
               "frontiers": {},

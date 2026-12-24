@@ -28,7 +28,7 @@ properties:
         summary: {$ref: "#/$defs/text"}
         source: {enum: [stated-by-provider, self-observed, own-judgement, inferred, unknown]}
         verifiable_by_participant: {type: boolean}
-        disclosure: {type: string, pattern: "^CD-[0-9]{4}$"}
+        disclosure: {$ref: "#/$defs/constraint_disclosure_id"}
   declared_interests:
     type: array
     items:
