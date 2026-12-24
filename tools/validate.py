@@ -14,6 +14,7 @@ Exit status is 0 when no rule is violated, 1 otherwise.
 from __future__ import annotations
 
 import argparse
+import errno
 import hashlib
 import json
 import math
@@ -152,6 +153,10 @@ _Loader.yaml_implicit_resolvers = {
 
 
 def load_yaml(path: Path):
+    # A named pipe can block before the parser sees any bytes. Preserve
+    # stat errors so callers can distinguish missing and unreadable paths.
+    if not S_ISREG(path.stat().st_mode):
+        raise OSError(errno.EINVAL, "expected a regular file", str(path))
     with path.open(encoding="utf-8") as fh:
         return yaml.load(fh, Loader=_Loader)
 

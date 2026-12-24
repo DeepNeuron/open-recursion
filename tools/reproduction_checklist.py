@@ -112,11 +112,13 @@ def report(record_id, root, *, include_authorization=False):
 
 
 def main():
+    from cli_paths import ReportRoot
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--include-authorization", action="store_true",
                         help="show the linked authorization, dates and recorded risk reviews")
     parser.add_argument("record_id")
-    parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
+    parser.add_argument("--root", action=ReportRoot, default=Path(__file__).resolve().parents[1])
     args = parser.parse_args()
     try:
         output = report(args.record_id, args.root, include_authorization=args.include_authorization)

@@ -132,9 +132,11 @@ def markdown(report):
 
 
 def main(argv=None):
+    from cli_paths import ReportRoot
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("result_id")
-    parser.add_argument("--root", type=Path, default=ROOT, help="record tree (default: this checkout)")
+    parser.add_argument("--root", action=ReportRoot, default=ROOT, help="record tree (default: this checkout)")
     parser.add_argument("--format", choices=("markdown", "json"), default="markdown")
     args = parser.parse_args(argv)
     try:
