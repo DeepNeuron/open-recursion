@@ -3,7 +3,10 @@ import argparse
 import json
 import re
 import sys
+from os.path import samestat
 from pathlib import Path
+from stat import S_ISREG
+from urllib.parse import quote
 
 import yaml
 
@@ -108,6 +111,16 @@ def trace_with_records(root, result_id):
 def _trace(root, result_id, linked, *, include_model_versions=False):
     schemas = load_schemas(ROOT)
     gaps = []
+    # A checkout can contain both verifications/ and Verifications/. Never
+    # combine them or let a case-insensitive lookup choose which to read.
+    try:
+        root_names = {path.name for path in root.iterdir()}
+    except FileNotFoundError:
+        root_names = set()
+    for name in sorted(root_names):
+        expected = name.casefold()
+        if name != expected and expected in {"results", "prereg", "hypotheses", "verifications"}:
+            gaps.append(f"Skipped {name} (expected {expected}/)")
 
     def read(directory, kind, rid, pattern):
         if not re.fullmatch(pattern, rid):
@@ -115,6 +128,20 @@ def _trace(root, result_id, linked, *, include_model_versions=False):
         rel = Path(directory) / f"{rid}.yaml"
         path = root / rel
         try:
+            # Opening a path can accept the wrong case. Verification names
+            # already come from the directory listing below.
+            if directory not in root_names:
+                raise FileNotFoundError(path)
+            if kind != "verification":
+                # Look for case variants and .yml copies of this ID, even
+                # when the exact .yaml name comes first in the listing.
+                spellings = {path.name.casefold(), f"{rid}.yml".casefold()}
+                names = sorted(p.name for p in path.parent.iterdir() if p.name.casefold() in spellings)
+                for name in names:
+                    if name != path.name:
+                        gaps.append(f"Skipped {directory}/{name} (expected {path.name})")
+                if path.name not in names:
+                    raise FileNotFoundError(path)
             data = load_yaml(path)
         except FileNotFoundError:
             gaps.append(f"Missing {rel.as_posix()}")
@@ -175,12 +202,32 @@ def _trace(root, result_id, linked, *, include_model_versions=False):
         report["hypothesis"] = reference("hypotheses", hyp_id, hyp)
         add_version(report["hypothesis"], hyp)
 
-    for path in sorted((root / "verifications").glob("*.yaml")):
-        if not re.fullmatch(r"VER-[0-9]{4}", path.stem):
-            gaps.append(f"Invalid verification filename: verifications/{path.name}")
+    # glob can silently suppress directory read errors, hiding reviews.
+    if "verifications" not in root_names:
+        gaps.append("Missing verifications/")
+        return report
+
+    directory = root / "verifications"
+    before = directory.stat()
+    for path in sorted(directory.iterdir()):
+        if path.name == "README.md":
+            if not S_ISREG(path.stat().st_mode):
+                gaps.append("Expected a regular file: verifications/README.md")
+            continue
+        if not re.fullmatch(r"VER-[0-9]{4}\.yaml", path.name):
+            # Keep unexpected names on one line and literal in Markdown.
+            name = quote(path.name, errors="surrogateescape")
+            gaps.append(f"Invalid verification filename: verifications/{name}")
             continue
         verification = read("verifications", "verification", path.stem, r"VER-[0-9]{4}")
-        if verification is None or verification["target"] != result_id:
+        if verification is None:
+            continue
+        target = verification["target"]
+        if target != result_id:
+            # A YAML block can retain a final newline. Flag the near match
+            # without attributing the review or its pin to this result.
+            if target.strip() == result_id:
+                gaps.append(f"Skipped verifications/{path.name} (whitespace around target {result_id})")
             continue
         _check_verification(verification, f"verifications/{path.name}: verification",
                             include_model_versions=include_model_versions)
@@ -193,6 +240,12 @@ def _trace(root, result_id, linked, *, include_model_versions=False):
         row = _verification_row(verification, state)
         add_version(row, verification)
         report["verifications"].append(row)
+
+    # Paths from the listing can point into a different directory by the
+    # time a review is read. A new review can also miss the listing.
+    after = directory.stat()
+    if not samestat(before, after) or before.st_mtime_ns != after.st_mtime_ns:
+        raise OSError(f"{directory} changed during the verification scan")
 
     outcomes = {row["outcome"] for row in report["verifications"]}
     report["mixed_recorded_outcomes"] = {"confirms", "disputes"} <= outcomes

@@ -184,6 +184,57 @@ Missing or invalid records appear under gaps; the scan can encounter an invalid
 verification whose intended target cannot be determined. The report cannot
 detect unrecorded evidence or determine which claim is true.
 
+When reviewing a partial checkout, look for `Missing verifications/` under
+gaps. A readable empty directory produces no such gap. If the directory
+disappears after the tool sees its name, the listing fails. A failed
+listing or broken directory link exits 2 with an error on stderr and no
+report.
+
+Keep the snapshot stable throughout the scan. The command compares the
+verification directory’s identity and modification time before listing it
+and after reading the reviews. An observed change stops the report with
+exit 2. For example, a dispute added after the listing could otherwise go
+unreported. This check can miss changes within one timestamp interval
+and edits to existing files. It cannot establish that separate files
+came from the same snapshot.
+
+The result, preregistration and hypothesis must have the exact filenames
+shown in the report. If the only copy is `results/res-0001.yaml`, the
+report lists both gaps, even on a case-insensitive filesystem.
+
+- `Skipped results/res-0001.yaml (expected RES-0001.yaml)`
+- `Missing results/RES-0001.yaml`
+
+The scan also names copies with a `.yml` extension, such as `RES-0001.yml`.
+It reads only the exact `.yaml` filename. When both spellings exist,
+the skipped copy still appears under gaps. A matching pin applies only
+to the record read.
+Check the original archive for conflicting copies if your
+filesystem can store only one spelling. The command needs permission to
+list the checkout root and the record directories it visits.
+
+Directory names also count. If one review is in `verifications/` and
+another is in `Verifications/`, the report reads only the first directory
+and lists the skipped spelling under gaps. It cannot tell whether the
+skipped directory contains a dispute. Check that directory before drawing
+conclusions from the listed reviews.
+
+Only `VER-NNNN.yaml` entries are read as reviews. The scan skips the
+optional `README.md` file or a link to a regular file with that name.
+A directory named `README.md` produces a gap. The scan does not descend
+into it. If the metadata check fails, the command exits 2.
+
+Other names appear under gaps, including a review saved with a `.yml`
+extension. Unexpected names use percent encoding for special characters
+so each gap stays on one line.
+
+A verification must target the exact result ID. A YAML block such as
+`target: |` can retain a final newline, making the target `"RES-0001\n"`.
+If removing surrounding whitespace would yield the requested ID, both
+formats name the skipped file under gaps. Its outcome and pin stay out
+of the report. Check the original record before interpreting the omission.
+When writing a new review, use `target: RES-0001` or a block with `|-`.
+
 Exit 0 means the requested result was readable, not that the trail is complete.
 Exit 1 means the result was missing or invalid. Exit 2 means invalid input or
 an I/O error. If this checkout’s schemas accept a record that lacks a field
