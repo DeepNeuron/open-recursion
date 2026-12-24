@@ -4,6 +4,7 @@ Each test copies the repository, plants one violation, and checks that the
 validator reports the expected rule code. A rule without a test here is a
 rule nobody has shown to work.
 """
+import os
 import shutil
 import subprocess
 import sys
@@ -626,6 +627,121 @@ def test_unreadable_digest_input_prints_no_pin(tmp_path, capsys, directory):
     assert not result.out
     assert "Cannot read input" in result.err
     assert "Traceback" not in result.err
+
+
+@pytest.mark.parametrize("option", ["--digest", "--base", "--root"])
+def test_empty_cli_value_is_not_an_omitted_option(option, capsys):
+    with pytest.raises(SystemExit) as exc:
+        main([option, ""])
+    assert exc.value.code == 2
+    output = capsys.readouterr()
+    assert not output.out
+    assert option in output.err and "nonempty" in output.err
+
+
+@pytest.mark.parametrize("args", [
+    ["--base", "main", "--base=HEAD"],
+    ["--root=missing", "--root", "."],
+    ["--digest", "one.yaml", "--digest=two.yaml"],
+    ["--base", "main", "--digest=one.yaml"],
+    ["--digest=one.yaml", "--root", "."],
+])
+def test_ambiguous_cli_inputs_stop_before_reading_files(args, capsys):
+    with pytest.raises(SystemExit) as exc:
+        main(args)
+    assert exc.value.code == 2
+    output = capsys.readouterr()
+    assert not output.out
+    message = output.err.splitlines()[-1]
+    for arg in args:
+        if arg.startswith("--"):
+            assert arg.split("=")[0] in message
+
+
+@pytest.mark.skipif(not hasattr(os, "mkfifo"), reason="requires named pipes")
+@pytest.mark.parametrize("via_link", [False, True])
+def test_digest_rejects_named_pipes_before_reading(tmp_path, monkeypatch, capsys, via_link):
+    pipe = tmp_path / "pipe.yaml"
+    os.mkfifo(pipe)
+    path = tmp_path / "alias.yaml" if via_link else pipe
+    if via_link:
+        path.symlink_to(pipe)
+
+    def unexpected_read(record):
+        pytest.fail(f"opening {record} would wait for a writer")
+
+    monkeypatch.setattr("validate.load_yaml", unexpected_read)
+    assert main(["--digest", str(path)]) == 1
+    output = capsys.readouterr()
+    assert not output.out
+    assert str(path) in output.err and "regular file" in output.err
+
+
+@pytest.mark.parametrize("suffix", [os.sep, os.sep + "."])
+def test_digest_rejects_directory_suffix_on_a_record(tmp_path, capsys, suffix):
+    path = tmp_path / "record.yaml"
+    write(tmp_path, path.name, {"id": "RES-0001"})
+    supplied = str(path) + suffix
+    assert main(["--digest", supplied]) == 1
+    output = capsys.readouterr()
+    assert not output.out
+    assert supplied in output.err and "regular file" in output.err
+
+
+def test_same_digest_argument_can_be_repeated(tmp_path, capsys):
+    path = tmp_path / "with spaces.yaml"
+    write(tmp_path, path.name, {"id": "RES-0001"})
+    assert main(["--digest", str(path), f"--digest={path}"]) == 0
+    assert capsys.readouterr().out.strip() == record_digest({"id": "RES-0001"})
+
+
+@pytest.mark.parametrize("key,quoted", [("on", "true"), ("1", "1"), ("null", "null")])
+def test_digest_must_not_coerce_yaml_keys_to_strings(tmp_path, capsys, key, quoted):
+    path = tmp_path / "record.yaml"
+    path.write_text(f'items: [{{"{quoted}": entry}}]\n', encoding="utf-8")
+    assert main(["--digest", str(path)]) == 0
+    pin = capsys.readouterr().out.strip()
+    assert pin == record_digest({"items": [{quoted: "entry"}]})
+
+    # JSON would silently give this different mapping the same pin.
+    path.write_text(f"items: [{{{key}: entry}}]\n", encoding="utf-8")
+    assert main(["--digest", str(path)]) == 1
+    output = capsys.readouterr()
+    assert not output.out and "string" in output.err
+
+
+@pytest.mark.parametrize("text", [
+    "", "RES-0001", "- id: RES-0001",  # Not a record mapping.
+    "date: !!timestamp 2026-01-01", "payload: !!binary YQ==", "items: !!set {x, y}",
+    "estimate: .nan", "estimate: .inf", "estimate: -.inf",
+    "items: !!pairs [{key: value}]",  # Tuples would turn into ordinary arrays.
+    "items: &items [*items]",  # A YAML cycle has no JSON representation.
+    "id: RES-0001\n1: value",  # Mixed key types cannot be sorted together.
+])
+def test_unsupported_digest_input_prints_no_pin(tmp_path, capsys, text):
+    path = tmp_path / "record.yaml"
+    path.write_text(text, encoding="utf-8")
+    assert main(["--digest", str(path)]) == 1
+    output = capsys.readouterr()
+    assert not output.out
+    assert f"Cannot digest {path}:" in output.err
+    assert "Traceback" not in output.err
+
+
+def test_digest_reports_json_recursion_limit(tmp_path, monkeypatch, capsys):
+    # Shallow YAML aliases can build a deeply nested value. JSON limits
+    # vary between Python versions, so simulate the encoder reaching its limit.
+    path = tmp_path / "record.yaml"
+    path.write_text("base: &base [x]\nitems: [*base]\n", encoding="utf-8")
+
+    def too_deep(*args, **kwargs):
+        raise RecursionError("maximum recursion depth exceeded")
+
+    monkeypatch.setattr("validate.json.dumps", too_deep)
+    assert main(["--digest", str(path)]) == 1
+    output = capsys.readouterr()
+    assert not output.out
+    assert f"Cannot digest {path}:" in output.err and "recursion" in output.err
 
 
 def test_negative_result_needs_the_same_fields(repo):

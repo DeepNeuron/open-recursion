@@ -5,6 +5,8 @@ Checks structure and cross-references. It cannot check that a statement is
 true, complete, or written by its stated author. See GOVERNANCE.md for the
 rule table and GOVERNANCE_LIMITATIONS.md for what is out of reach.
 
+Empty or conflicting argument values are usage errors (exit status 2).
+
 Usage:
     python tools/validate.py [--root PATH] [--base GIT_REF]
     python tools/validate.py --digest RECORD.yaml
@@ -75,17 +77,23 @@ INDEPENDENCE_KIND = {
 DIGEST_EXCLUDED = ("status",)
 
 
-def record_digest(data: dict) -> str:
+def record_digest(data: dict, *, check_input: bool = False) -> str:
     """SHA-256 of a record's content, ignoring its top-level status.
 
     A verification may pin the version of the record it checked by quoting
     this digest as target_sha256. The digest is taken over the parsed record,
     so reformatting the YAML does not change it. The top-level status is left
     out so that updating a result's status after verification does not
-    unpin the verification that justified the update.
+    unpin the verification that justified the update. Set check_input for
+    raw YAML that has not passed the record schema checks.
     """
     body = {key: value for key, value in data.items() if key not in DIGEST_EXCLUDED}
-    text = json.dumps(body, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+    text = json.dumps(body, sort_keys=True, separators=(",", ":"), ensure_ascii=False,
+                      allow_nan=not check_input)
+    # --digest reads unvalidated YAML. JSON can silently stringify mapping
+    # keys and turn tagged pairs into arrays, giving distinct inputs one pin.
+    if check_input and json.loads(text) != body:
+        raise ValueError("use string keys and values representable in JSON without conversion")
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
@@ -1102,15 +1110,55 @@ def main(argv=None) -> int:
 
 
 def run_cli(argv) -> int:
-    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--root", default=Path(__file__).resolve().parent.parent)
-    parser.add_argument("--base", help="git ref to compare against for the append-only check")
-    parser.add_argument("--digest", metavar="RECORD",
+    import os
+
+    def single(option, values):
+        # A wrapper must not silently replace the caller's input or skip a check.
+        if not values:
+            return None
+        if "" in values:
+            parser.error(f"{option} expects a nonempty value")
+        if len(set(values)) > 1:
+            parser.error(f"conflicting {option} values")
+        return values[0]
+
+    parser = argparse.ArgumentParser(
+        description=__doc__.splitlines()[0],
+        epilog="Repeated values for --root, --base or --digest must agree. "
+               "Use --digest with a regular file, separately from --root and --base.",
+    )
+    parser.add_argument("--root", action="append", help="repository to validate")
+    parser.add_argument("--base", action="append", help="git ref to compare against for the append-only check")
+    parser.add_argument("--digest", action="append", metavar="RECORD",
                         help="print the target_sha256 to quote for a record file, then exit")
     args = parser.parse_args(argv)
     try:
+        args.root = single("--root", args.root)
+        args.base = single("--base", args.base)
+        args.digest = single("--digest", args.digest)
+        if args.digest and (args.root or args.base):
+            parser.error("--digest cannot be combined with --root or --base")
+        if args.root is None:
+            args.root = Path(__file__).resolve().parent.parent
+
         if args.digest:
-            print(record_digest(load_yaml(Path(args.digest))))
+            # Path("record.yaml/.") would silently select "record.yaml".
+            # Opening a named pipe can wait indefinitely for a writer.
+            if (os.path.basename(args.digest) in ("", ".", "..")
+                    or not S_ISREG(os.stat(args.digest).st_mode)):
+                print(f"Cannot read input: {args.digest}: expected a regular file", file=sys.stderr)
+                return 1
+            data = load_yaml(Path(args.digest))
+            if not isinstance(data, dict):
+                print(f"Cannot digest {args.digest}: record must be a mapping", file=sys.stderr)
+                return 1
+            try:
+                digest = record_digest(data, check_input=True)
+            except (TypeError, ValueError, RecursionError) as exc:
+                # YAML can represent types, cycles and nesting beyond JSON's limits.
+                print(f"Cannot digest {args.digest}: {exc}", file=sys.stderr)
+                return 1
+            print(digest)
             return 0
         findings = validate(args.root, args.base)
     except yaml.YAMLError as exc:
