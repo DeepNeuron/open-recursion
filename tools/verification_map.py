@@ -13,10 +13,17 @@ from evidence_trail import trace
 def report(record_id, root):
     if not (root / "verifications").is_dir():
         raise ValueError("Missing verification directory")
+    try:
+        aspects = load_schemas(ROOT)["verification"].schema["properties"]["checked"]["items"]["enum"]
+    except (KeyError, TypeError) as exc:
+        raise ValueError("Expected an inline checked aspect enum in the verification schema") from exc
+    if (not isinstance(aspects, list) or not aspects
+            or not all(isinstance(a, str) and a.strip() for a in aspects)
+            or len(set(aspects)) != len(aspects)):
+        raise ValueError("Expected a nonempty list of distinct checked aspect names")
     trail = trace(root, record_id)
     if trail["gaps"]:
         raise ValueError("; ".join(trail["gaps"]))
-    aspects = load_schemas(ROOT)["verification"].schema["properties"]["checked"]["items"]["enum"]
     groups = {aspect: [] for aspect in aspects}
     for row in trail["verifications"]:
         for aspect in sorted(set(row["checked"])):

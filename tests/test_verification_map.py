@@ -51,3 +51,27 @@ def test_failed_listing_is_not_empty(repo, monkeypatch):
     monkeypatch.setattr(Path, "iterdir", deny)
     with pytest.raises(PermissionError, match="cannot list verifications"):
         report("RES-0001", repo)
+
+
+@pytest.mark.parametrize("items", [
+    {"enum": []}, {"$ref": "#/$defs/aspects"}, {"enum": "provenance"},
+    {"enum": [" "]}, {"enum": ["provenance", "provenance"]},
+])
+def test_cli_rejects_unusable_aspect_enum(repo, monkeypatch, capsys, items):
+    import sys
+    from types import SimpleNamespace
+
+    import verification_map
+
+    add_result(repo)
+    schema = {"properties": {"checked": {"items": items}},
+              "$defs": {"aspects": {"enum": ["provenance"]}}}
+    monkeypatch.setattr(verification_map, "load_schemas",
+                        lambda _: {"verification": SimpleNamespace(schema=schema)})
+    monkeypatch.setattr(sys, "argv", ["verification_map", "RES-0001", "--root", str(repo)])
+    with pytest.raises(SystemExit) as exc:
+        verification_map.main()
+    assert exc.value.code == 2
+    captured = capsys.readouterr()
+    assert not captured.out
+    assert "checked aspect" in captured.err
