@@ -23,3 +23,7 @@ flourishing/fixtures/*.sha256 -text
 # Frozen PHYSIS protocol and report digest.
 physis/fixtures/*.json -text
 physis/fixtures/*.sha256 -text
+
+# Frozen BOUNDARY protocol and report digest.
+boundary/fixtures/*.json -text
+boundary/fixtures/*.sha256 -text
