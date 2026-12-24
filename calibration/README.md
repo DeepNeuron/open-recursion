@@ -97,3 +97,8 @@ Discrepancies are review signals, not verdicts about agency or intent.
 boundary lab, causal feedback interventions, passive transport holonomy,
 and constrained representation capacity with proposed Lean certificates.
 Its synthetic results do not establish identity or agency.
+
+[Physical Representability Profile](representability/README.md) proposes
+finite predictive/representational tradeoffs, logical computational and
+energy-token budgets, partial maps and transport distinctions. Its
+counterexamples are not a model of phenomenal experience.
