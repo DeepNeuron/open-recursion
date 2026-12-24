@@ -83,3 +83,8 @@ empirical evidence about intelligent systems.
 instrument for intelligence ecology, reciprocal developmental access,
 and positive, null or negative symbiotic surplus. The enumerated toy
 world is a reproducibility demonstration, not an empirical model study.
+
+[Project FLOURISH](flourishing/README.md) proposes distinct, contestable
+measurements of provisional identity, physics-conditioned control evidence
+and flourishing. Its pinned synthetic controls do not establish agency,
+consciousness, welfare or standing.
