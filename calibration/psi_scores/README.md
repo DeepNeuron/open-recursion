@@ -92,6 +92,12 @@ trustworthiness number, or use it to authorize actions. A future
 comparison requires matched conditions, justified rubrics, sampling,
 independent adjudication, uncertainty and explicit scope.
 
+## Narration
+
+[Narration as a measured object](NARRATION.md) proposes tests for how
+subjects explain their decisions. Labels such as "defensive" or
+"calibrated" are treated there as hypotheses, not verdicts.
+
 ## From individual to collective measurement
 
 Pairwise representational compatibility is a separate candidate research
