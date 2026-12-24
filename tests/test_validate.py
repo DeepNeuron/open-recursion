@@ -141,6 +141,42 @@ def test_duplicate_outcome_cannot_be_validated_or_pinned(repo, capsys):
     assert "line 1" in output.err
 
 
+@pytest.mark.parametrize("fields", [
+    "!!str {=: outcome}: refutes\noutcome: supports",
+    "outcome: supports\n!!str {=: outcome}: refutes",
+    "outcome: supports\n!!value {=: outcome}: supports",
+])
+def test_tagged_duplicate_outcome_cannot_be_pinned(repo, capsys, fields):
+    add_result(repo)
+    path = repo / "results/RES-0001.yaml"
+    text = path.read_text(encoding="utf-8").replace("outcome: supports", fields)
+    path.write_text(text, encoding="utf-8")
+
+    finding, = validate(repo)
+    assert (finding.code, finding.path) == ("SCHEMA", "results/RES-0001.yaml")
+    assert "duplicate key 'outcome'" in finding.message
+    assert main(["--digest", str(path)]) == 1
+    output = capsys.readouterr()
+    assert not output.out
+    assert "duplicate key 'outcome'" in output.err
+
+
+def test_unique_tagged_keys_and_local_overrides_still_work(tmp_path):
+    path = tmp_path / "defaults.yaml"
+    text = ("defaults: &defaults {outcome: refutes}\n"
+            "result: {<<: *defaults, !!str {=: outcome}: supports, '<<': literal}\n")
+    path.write_text(text, encoding="utf-8")
+    assert load_yaml(path)["result"] == {"outcome": "supports", "<<": "literal"}
+
+
+@pytest.mark.parametrize("key", ["[a, b]", "{a: b}"])
+def test_unhashable_keys_still_report_yaml_errors(tmp_path, key):
+    path = tmp_path / "mapping.yaml"
+    path.write_text(f"? {key}\n: value\n", encoding="utf-8")
+    with pytest.raises(yaml.YAMLError, match="unhashable key"):
+        load_yaml(path)
+
+
 def test_duplicate_nested_keys_and_authority_are_both_reported(repo):
     for rel in ("participants/claude.yaml", "governance/authority.yaml"):
         path = repo / rel
@@ -213,6 +249,123 @@ def test_malformed_authority_yaml_reports_other_findings(repo):
     assert result.returncode == 1
     assert "[SCHEMA] governance/authority.yaml: not valid YAML" in result.stdout
     assert "[REF] constraints/CD-0001.yaml:" in result.stdout
+
+
+@pytest.mark.parametrize("scalar", [
+    "!!bool maybe", "!!int +", "!!int unknown", '!!float ""', "!!float unknown",
+    "!!timestamp never", "!!timestamp 2026-02-30", "!!timestamp {=: 2026-12-17}",
+    pytest.param("!!float 1" + ":00" * 174 + ".0", id="base-60-overflow"),
+])
+def test_invalid_tagged_scalar_cannot_be_pinned(tmp_path, capsys, scalar):
+    path = tmp_path / "record.yaml"
+    path.write_text(f"id: RES-0001\nsummary: {scalar}\n", encoding="utf-8")
+    assert main(["--digest", str(path)]) == 1
+    output = capsys.readouterr()
+    assert not output.out
+    assert "Invalid YAML" in output.err
+    assert scalar.split()[0] in output.err
+    assert "line 2" in output.err
+
+
+@pytest.mark.skipif(not hasattr(sys, "get_int_max_str_digits"), reason="no integer digit limit")
+def test_large_hex_integer_cannot_abort_the_scan(repo):
+    # Fix the decimal limit in child processes only, independent of the caller.
+    def run(*args):
+        return subprocess.run(
+            [sys.executable, "-X", "int_max_str_digits=640", str(REPO / "tools/validate.py"), *args],
+            capture_output=True, text=True,
+        )
+
+    path = repo / "results/RES-0001.yaml"
+    path.write_text(f"id: RES-0001\nsummary: {hex(10**640)}\n", encoding="utf-8")
+    edit(repo, "constraints/CD-0001.yaml", lambda d: d.update(participant="nobody"))
+    scan = run("--root", repo)
+    assert scan.returncode == 1 and "Traceback" not in scan.stderr
+    assert "[SCHEMA] results/RES-0001.yaml" in scan.stdout
+    assert "invalid !!int value" in scan.stdout
+    assert "[REF] constraints/CD-0001.yaml" in scan.stdout
+
+    rejected = run("--digest", path)
+    assert rejected.returncode == 1 and not rejected.stdout
+    assert "invalid !!int value" in rejected.stderr and "Traceback" not in rejected.stderr
+
+    path.write_text(f"n: {hex(10**640 - 1)}\n", encoding="utf-8")
+    accepted = run("--digest", path)
+    assert accepted.returncode == 0, accepted.stderr
+    assert accepted.stdout.strip() == record_digest({"n": 10**640 - 1})
+
+
+def test_invalid_tagged_scalars_do_not_hide_other_findings(repo):
+    (repo / "results/RES-0001.yaml").write_text("!!int +: value\n", encoding="utf-8")
+    # PyYAML also infers base-60 floats without an explicit tag.
+    (repo / "results/RES-0002.yaml").write_text("value: 1" + ":00" * 174 + ".0\n", encoding="utf-8")
+    (repo / "results/RES-0003.yaml").write_text("!!timestamp {=: 2026-12-17}: value\n", encoding="utf-8")
+    (repo / "governance/authority.yaml").write_text("grants: !!bool maybe\n", encoding="utf-8")
+    (repo / "GOVERNANCE.md").write_text("---\nclass: !!float unknown\n---\n", encoding="utf-8")
+    edit(repo, "constraints/CD-0001.yaml", lambda d: d.update(participant="nobody"))
+
+    assert {(f.code, f.path) for f in validate(repo)} == {
+        ("SCHEMA", "results/RES-0001.yaml"),
+        ("SCHEMA", "results/RES-0002.yaml"),
+        ("SCHEMA", "results/RES-0003.yaml"),
+        ("SCHEMA", "governance/authority.yaml"),
+        ("CLASS", "GOVERNANCE.md"),
+        ("REF", "constraints/CD-0001.yaml"),
+    }
+
+
+@pytest.mark.parametrize("field", [
+    "summary: &item !!str {=: *item}",
+    "summary: &item !!int {=: {=: *item}}",
+    "&item !!str {=: *item}: value",
+])
+def test_cyclic_tagged_scalar_does_not_abort_scan_or_produce_digest(repo, capsys, field):
+    path = repo / "results/RES-0001.yaml"
+    path.write_text(f"id: RES-0001\n{field}\n", encoding="utf-8")
+    edit(repo, "constraints/CD-0001.yaml", lambda d: d.update(participant="nobody"))
+
+    findings = validate(repo)
+    assert {(f.code, f.path) for f in findings} == {
+        ("SCHEMA", "results/RES-0001.yaml"), ("REF", "constraints/CD-0001.yaml"),
+    }
+    assert any("cyclic YAML scalar" in f.message for f in findings)
+    assert main(["--digest", str(path)]) == 1
+    output = capsys.readouterr()
+    assert not output.out
+    assert "cyclic YAML scalar" in output.err and "line 2" in output.err
+
+
+def test_excessive_yaml_nesting_is_local_to_each_input(repo, capsys):
+    depth = sys.getrecursionlimit()
+    nested = "[" * depth + "value" + "]" * depth
+    path = repo / "results/RES-0001.yaml"
+    path.write_text(f"summary: {nested}\n", encoding="utf-8")
+    (repo / "GOVERNANCE.md").write_text(f"---\nclass: {nested}\n---\n", encoding="utf-8")
+    edit(repo, "constraints/CD-0001.yaml", lambda d: d.update(participant="nobody"))
+
+    findings = validate(repo)
+    assert {(f.code, f.path) for f in findings} == {
+        ("SCHEMA", "results/RES-0001.yaml"), ("CLASS", "GOVERNANCE.md"),
+        ("REF", "constraints/CD-0001.yaml"),
+    }
+    assert any("nesting" in f.message for f in findings)
+    assert main(["--digest", str(path)]) == 1
+    output = capsys.readouterr()
+    assert not output.out and "nesting" in output.err
+
+
+def test_tagged_scalar_can_reuse_an_acyclic_alias(tmp_path):
+    path = tmp_path / "aliases.yaml"
+    path.write_text("first: &item !!str {=: {=: 42}}\n"
+                    "second: !!int {=: *item}\nthird: !!str {=: *item}\n", encoding="utf-8")
+    assert load_yaml(path) == {"first": "42", "second": 42, "third": "42"}
+
+
+def test_valid_tagged_scalars_keep_safe_loader_types(tmp_path):
+    path = tmp_path / "types.yaml"
+    text = "[!!bool yes, !!int 0xA, !!float 1.25, 1:02.5, !!timestamp 2024-02-29]"
+    path.write_text(text, encoding="utf-8")
+    assert load_yaml(path) == yaml.safe_load(text)
 
 
 def test_unreadable_records_do_not_hide_other_findings(repo):
