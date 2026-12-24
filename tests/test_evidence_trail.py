@@ -579,6 +579,25 @@ def test_missing_result_and_bad_id_have_distinct_exit_codes(repo):
     assert "invalid result ID" in invalid.stderr
 
 
+def test_json_surrogate_pair_preserves_the_result_pin(repo):
+    add_cast(repo)
+    add_result(repo, status="independently-confirmed")
+    edit(repo, "results/RES-0001.yaml", lambda d: d.update(summary=r"Launch 🚀 vs literal \ud83d\ude80"))
+    pinned_reproduction(repo)
+    path = repo / "results/RES-0001.yaml"
+    record = load_yaml(path)
+    # The default JSON encoder writes the rocket as two Unicode escapes.
+    path.write_text(json.dumps(record), encoding="utf-8")
+    assert load_yaml(path) == record
+    assert not codes(repo)
+
+    proc = run(repo, "--format", "json")
+    assert proc.returncode == 0, proc.stderr
+    report = json.loads(proc.stdout)
+    assert report["result"]["digest"] == record_digest(record)
+    assert report["verifications"][0]["pin_status"] == "matches"
+
+
 def test_check_scope_distinguishes_otherwise_identical_verifications(repo):
     add_result(repo)
     entry = verification("VER-0001", "reviewer", "human-affiliated", method="review")
