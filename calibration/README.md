@@ -78,3 +78,8 @@ leaderboard or source of operational authority.
 research instrument for agency preservation under capability asymmetry,
 building on ASR and ψ-Scores; its deterministic teaching cases are not
 empirical evidence about intelligent systems.
+
+[Project SYMBIOSIS](symbiosis/README.md) proposes a finite research
+instrument for intelligence ecology, reciprocal developmental access,
+and positive, null or negative symbiotic surplus. The enumerated toy
+world is a reproducibility demonstration, not an empirical model study.

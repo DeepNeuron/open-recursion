@@ -11,3 +11,7 @@ alignment_safety/fixtures/*.sha256 -text
 # Frozen SOVEREIGN teaching protocol.
 sovereign/fixtures/*.json -text
 sovereign/fixtures/*.sha256 -text
+
+# Frozen SYMBIOSIS teaching protocol and reference digest.
+symbiosis/fixtures/*.json -text
+symbiosis/fixtures/*.sha256 -text
