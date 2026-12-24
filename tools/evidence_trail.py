@@ -7,7 +7,10 @@ from pathlib import Path
 
 import yaml
 
-from validate import TargetPins, load_schemas, load_yaml, record_digest
+from validate import (
+    SchemaInputError, TargetPins, check_prereg_links, check_result_strings,
+    load_schemas, load_yaml, record_digest,
+)
 
 ROOT = Path(__file__).resolve().parent.parent
 NOTICE = ("This report describes records on disk. Pins check the recorded target, "
@@ -22,6 +25,50 @@ def reference(directory, rid, data):
         row[field] = data[field]
         row["digest"] = record_digest(data)
     return row
+
+
+def _check_text_fields(data, location, *required, optional=()):
+    """Check only the fields the trail uses, after the snapshot schema accepts a record."""
+    if not isinstance(data, dict):
+        raise SchemaInputError(f"{location}: expected a mapping")
+    for key in (*required, *optional):
+        if key in optional and key not in data:
+            continue
+        if not isinstance(data.get(key), str):
+            raise SchemaInputError(f"{location}.{key}: expected a string")
+
+
+def _check_text_list(items, location, *, nonempty=False):
+    if not isinstance(items, list) or (nonempty and not items):
+        expected = "a nonempty list" if nonempty else "a list"
+        raise SchemaInputError(f"{location}: expected {expected}")
+    for index, item in enumerate(items):
+        if not isinstance(item, str):
+            raise SchemaInputError(f"{location}[{index}]: expected a string")
+
+
+def _check_verification(record, path, *, include_model_versions):
+    _check_text_fields(record, path, "verifier", "method", "outcome",
+                       optional=("target_sha256", "findings", "not_checked"))
+    _check_text_list(record.get("checked"), f"{path}.checked", nonempty=True)
+    _check_text_fields(record.get("evidence"), f"{path}.evidence",
+                       optional=("log_sha256", "ci_run", "notes"))
+
+    provenance = record.get("provenance")
+    optional = ("requested_by", "model_version") if include_model_versions else ("requested_by",)
+    _check_text_fields(provenance, f"{path}.provenance", "author", "date", "limitation_origin",
+                       optional=optional)
+    if "drafted_with" in provenance:
+        _check_text_list(provenance["drafted_with"], f"{path}.provenance.drafted_with")
+
+    independence = record.get("independence")
+    _check_text_fields(independence, f"{path}.independence", "class", "justification")
+    if "lineage" in independence:
+        _check_text_fields(independence["lineage"], f"{path}.independence.lineage",
+                           "relationship", optional=("direction", "source", "notes"))
+    if "procedure" in independence:
+        _check_text_fields(independence["procedure"], f"{path}.independence.procedure",
+                           "method", "inputs", "prior_outputs", optional=("notes",))
 
 
 def _verification_row(verification, state):
@@ -77,15 +124,28 @@ def _trace(root, result_id, linked, *, include_model_versions=False):
             return None
         valid = (isinstance(data, dict) and schemas.first_error(kind, data) is None
                  and data.get("id") == rid)
-        if valid and kind == "prereg":
-            from validate import check_prereg_links
-
-            check_prereg_links(data, rel)
         if not valid:
             gaps.append(f"Invalid record: {rel.as_posix()}")
             return None
-        if kind != "verification":
-            linked[kind] = data
+        if kind == "result":
+            check_result_strings(data, rel, "prereg", "status", "outcome")
+            _check_text_list(data.get("deviations_from_prereg"), f"{rel}: deviations_from_prereg")
+            if data["status"] == "retracted":
+                check_result_strings(data, rel, "retraction_reason")
+                if not data["retraction_reason"].strip():
+                    raise SchemaInputError(f"{rel}: expected a nonblank retraction_reason")
+        elif kind == "prereg":
+            check_prereg_links(data, rel)
+        elif kind == "hypothesis":
+            _check_text_fields(data, f"{rel}: hypothesis", "status")
+        elif kind == "verification":
+            # Only the target is needed to decide whether this record belongs in the trail.
+            _check_text_fields(data, f"{rel}: verification", "target")
+            return data
+        if include_model_versions:
+            _check_text_fields(data.get("provenance"), f"{rel}: provenance",
+                               optional=("model_version",))
+        linked[kind] = data
         return data
 
     def add_version(row, data):
@@ -93,10 +153,6 @@ def _trace(root, result_id, linked, *, include_model_versions=False):
             row["record_model_version"] = data["provenance"]["model_version"]
 
     result = read("results", "result", result_id, r"RES-[0-9]{4}")
-    if result is not None:
-        from validate import check_result_strings
-
-        check_result_strings(result, f"results/{result_id}.yaml", "prereg", "status", "outcome")
     report = {"notice": NOTICE, "result": reference("results", result_id, result),
               "preregistration": None, "hypothesis": None, "verifications": [],
               "mixed_recorded_outcomes": False, "gaps": gaps}
@@ -126,6 +182,8 @@ def _trace(root, result_id, linked, *, include_model_versions=False):
         verification = read("verifications", "verification", path.stem, r"VER-[0-9]{4}")
         if verification is None or verification["target"] != result_id:
             continue
+        _check_verification(verification, f"verifications/{path.name}: verification",
+                            include_model_versions=include_model_versions)
         pin = verification.get("target_sha256")
         # A verification names its target even in a partial checkout.
         if result is None:

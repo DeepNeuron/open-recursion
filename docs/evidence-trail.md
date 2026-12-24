@@ -186,4 +186,8 @@ detect unrecorded evidence or determine which claim is true.
 
 Exit 0 means the requested result was readable, not that the trail is complete.
 Exit 1 means the result was missing or invalid. Exit 2 means invalid input or
-an I/O error. Keep using `tools/validate.py` for governance checks.
+an I/O error. If this checkout’s schemas accept a record that lacks a field
+the report needs or gives it an incompatible type, the command names the
+record and field on stderr and exits 2 without a report in either format.
+For example, only an explicit empty list declares no deviations. Keep using
+`tools/validate.py` for governance checks.
