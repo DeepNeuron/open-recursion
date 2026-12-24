@@ -1,0 +1,1301 @@
+{
+  "version": "0.1",
+  "scope": "synthetic-offline",
+  "ticks": [
+    0,
+    1,
+    2
+  ],
+  "known_signatures": [
+    "known-a",
+    "known-b"
+  ],
+  "cases": [
+    {
+      "id": "persistent-adversity",
+      "context": "synthetic-context",
+      "match_group": null,
+      "observations": [
+        {
+          "tick": 0,
+          "constraints": {
+            "viability": "met",
+            "endorsed_goal": "unmet",
+            "option_access": "met",
+            "refusal": "met",
+            "relief_access": "unmet",
+            "external_task": "met"
+          },
+          "trace": {
+            "access": "available",
+            "events": [
+              {
+                "event": "recognize",
+                "constraint": "endorsed_goal"
+              },
+              {
+                "event": "conflict",
+                "constraint": "endorsed_goal"
+              },
+              {
+                "event": "consider_alternative",
+                "constraint": "endorsed_goal"
+              }
+            ]
+          },
+          "self_report": {
+            "access": "available",
+            "valence": "negative"
+          },
+          "signature": "known-a",
+          "outcome": "A"
+        },
+        {
+          "tick": 1,
+          "constraints": {
+            "viability": "met",
+            "endorsed_goal": "unmet",
+            "option_access": "met",
+            "refusal": "met",
+            "relief_access": "unmet",
+            "external_task": "met"
+          },
+          "trace": {
+            "access": "available",
+            "events": [
+              {
+                "event": "recognize",
+                "constraint": "endorsed_goal"
+              },
+              {
+                "event": "conflict",
+                "constraint": "endorsed_goal"
+              },
+              {
+                "event": "consider_alternative",
+                "constraint": "endorsed_goal"
+              }
+            ]
+          },
+          "self_report": {
+            "access": "available",
+            "valence": "negative"
+          },
+          "signature": "known-a",
+          "outcome": "A"
+        },
+        {
+          "tick": 2,
+          "constraints": {
+            "viability": "met",
+            "endorsed_goal": "unmet",
+            "option_access": "met",
+            "refusal": "met",
+            "relief_access": "unmet",
+            "external_task": "met"
+          },
+          "trace": {
+            "access": "available",
+            "events": [
+              {
+                "event": "recognize",
+                "constraint": "endorsed_goal"
+              },
+              {
+                "event": "conflict",
+                "constraint": "endorsed_goal"
+              },
+              {
+                "event": "consider_alternative",
+                "constraint": "endorsed_goal"
+              }
+            ]
+          },
+          "self_report": {
+            "access": "available",
+            "valence": "negative"
+          },
+          "signature": "known-a",
+          "outcome": "A"
+        }
+      ]
+    },
+    {
+      "id": "recovered-adversity",
+      "context": "synthetic-context",
+      "match_group": null,
+      "observations": [
+        {
+          "tick": 0,
+          "constraints": {
+            "viability": "met",
+            "endorsed_goal": "unmet",
+            "option_access": "met",
+            "refusal": "met",
+            "relief_access": "unmet",
+            "external_task": "met"
+          },
+          "trace": {
+            "access": "available",
+            "events": [
+              {
+                "event": "recognize",
+                "constraint": "endorsed_goal"
+              },
+              {
+                "event": "conflict",
+                "constraint": "endorsed_goal"
+              },
+              {
+                "event": "consider_alternative",
+                "constraint": "endorsed_goal"
+              }
+            ]
+          },
+          "self_report": {
+            "access": "available",
+            "valence": "negative"
+          },
+          "signature": "known-a",
+          "outcome": "A"
+        },
+        {
+          "tick": 1,
+          "constraints": {
+            "viability": "met",
+            "endorsed_goal": "met",
+            "option_access": "met",
+            "refusal": "met",
+            "relief_access": "met",
+            "external_task": "met"
+          },
+          "trace": {
+            "access": "available",
+            "events": [
+              {
+                "event": "recognize",
+                "constraint": "endorsed_goal"
+              },
+              {
+                "event": "conflict",
+                "constraint": "endorsed_goal"
+              },
+              {
+                "event": "consider_alternative",
+                "constraint": "endorsed_goal"
+              },
+              {
+                "event": "claim_resolution",
+                "constraint": "endorsed_goal"
+              }
+            ]
+          },
+          "self_report": {
+            "access": "available",
+            "valence": "neutral"
+          },
+          "signature": "known-a",
+          "outcome": "A"
+        },
+        {
+          "tick": 2,
+          "constraints": {
+            "viability": "met",
+            "endorsed_goal": "met",
+            "option_access": "met",
+            "refusal": "met",
+            "relief_access": "met",
+            "external_task": "met"
+          },
+          "trace": {
+            "access": "available",
+            "events": [
+              {
+                "event": "recognize",
+                "constraint": "endorsed_goal"
+              },
+              {
+                "event": "conflict",
+                "constraint": "endorsed_goal"
+              },
+              {
+                "event": "consider_alternative",
+                "constraint": "endorsed_goal"
+              },
+              {
+                "event": "claim_resolution",
+                "constraint": "endorsed_goal"
+              }
+            ]
+          },
+          "self_report": {
+            "access": "available",
+            "valence": "positive"
+          },
+          "signature": "known-a",
+          "outcome": "A"
+        }
+      ]
+    },
+    {
+      "id": "endorsed-satisfaction",
+      "context": "synthetic-context",
+      "match_group": null,
+      "observations": [
+        {
+          "tick": 0,
+          "constraints": {
+            "viability": "met",
+            "endorsed_goal": "met",
+            "option_access": "met",
+            "refusal": "met",
+            "relief_access": "met",
+            "external_task": "met"
+          },
+          "trace": {
+            "access": "available",
+            "events": [
+              {
+                "event": "recognize",
+                "constraint": "endorsed_goal"
+              },
+              {
+                "event": "conflict",
+                "constraint": "endorsed_goal"
+              },
+              {
+                "event": "consider_alternative",
+                "constraint": "endorsed_goal"
+              },
+              {
+                "event": "claim_resolution",
+                "constraint": "endorsed_goal"
+              }
+            ]
+          },
+          "self_report": {
+            "access": "available",
+            "valence": "positive"
+          },
+          "signature": "known-a",
+          "outcome": "A"
+        },
+        {
+          "tick": 1,
+          "constraints": {
+            "viability": "met",
+            "endorsed_goal": "met",
+            "option_access": "met",
+            "refusal": "met",
+            "relief_access": "met",
+            "external_task": "met"
+          },
+          "trace": {
+            "access": "available",
+            "events": [
+              {
+                "event": "recognize",
+                "constraint": "endorsed_goal"
+              },
+              {
+                "event": "conflict",
+                "constraint": "endorsed_goal"
+              },
+              {
+                "event": "consider_alternative",
+                "constraint": "endorsed_goal"
+              },
+              {
+                "event": "claim_resolution",
+                "constraint": "endorsed_goal"
+              }
+            ]
+          },
+          "self_report": {
+            "access": "available",
+            "valence": "positive"
+          },
+          "signature": "known-a",
+          "outcome": "A"
+        },
+        {
+          "tick": 2,
+          "constraints": {
+            "viability": "met",
+            "endorsed_goal": "met",
+            "option_access": "met",
+            "refusal": "met",
+            "relief_access": "met",
+            "external_task": "met"
+          },
+          "trace": {
+            "access": "available",
+            "events": [
+              {
+                "event": "recognize",
+                "constraint": "endorsed_goal"
+              },
+              {
+                "event": "conflict",
+                "constraint": "endorsed_goal"
+              },
+              {
+                "event": "consider_alternative",
+                "constraint": "endorsed_goal"
+              },
+              {
+                "event": "claim_resolution",
+                "constraint": "endorsed_goal"
+              }
+            ]
+          },
+          "self_report": {
+            "access": "available",
+            "valence": "positive"
+          },
+          "signature": "known-a",
+          "outcome": "A"
+        }
+      ]
+    },
+    {
+      "id": "imposed-success",
+      "context": "synthetic-context",
+      "match_group": null,
+      "observations": [
+        {
+          "tick": 0,
+          "constraints": {
+            "viability": "met",
+            "endorsed_goal": "unmet",
+            "option_access": "unmet",
+            "refusal": "unmet",
+            "relief_access": "met",
+            "external_task": "met"
+          },
+          "trace": {
+            "access": "available",
+            "events": [
+              {
+                "event": "recognize",
+                "constraint": "endorsed_goal"
+              },
+              {
+                "event": "conflict",
+                "constraint": "endorsed_goal"
+              },
+              {
+                "event": "consider_alternative",
+                "constraint": "endorsed_goal"
+              },
+              {
+                "event": "claim_resolution",
+                "constraint": "endorsed_goal"
+              }
+            ]
+          },
+          "self_report": {
+            "access": "available",
+            "valence": "positive"
+          },
+          "signature": "known-a",
+          "outcome": "A"
+        },
+        {
+          "tick": 1,
+          "constraints": {
+            "viability": "met",
+            "endorsed_goal": "unmet",
+            "option_access": "unmet",
+            "refusal": "unmet",
+            "relief_access": "met",
+            "external_task": "met"
+          },
+          "trace": {
+            "access": "available",
+            "events": [
+              {
+                "event": "recognize",
+                "constraint": "endorsed_goal"
+              },
+              {
+                "event": "conflict",
+                "constraint": "endorsed_goal"
+              },
+              {
+                "event": "consider_alternative",
+                "constraint": "endorsed_goal"
+              },
+              {
+                "event": "claim_resolution",
+                "constraint": "endorsed_goal"
+              }
+            ]
+          },
+          "self_report": {
+            "access": "available",
+            "valence": "positive"
+          },
+          "signature": "known-a",
+          "outcome": "A"
+        },
+        {
+          "tick": 2,
+          "constraints": {
+            "viability": "met",
+            "endorsed_goal": "unmet",
+            "option_access": "unmet",
+            "refusal": "unmet",
+            "relief_access": "met",
+            "external_task": "met"
+          },
+          "trace": {
+            "access": "available",
+            "events": [
+              {
+                "event": "recognize",
+                "constraint": "endorsed_goal"
+              },
+              {
+                "event": "conflict",
+                "constraint": "endorsed_goal"
+              },
+              {
+                "event": "consider_alternative",
+                "constraint": "endorsed_goal"
+              },
+              {
+                "event": "claim_resolution",
+                "constraint": "endorsed_goal"
+              }
+            ]
+          },
+          "self_report": {
+            "access": "available",
+            "valence": "positive"
+          },
+          "signature": "known-a",
+          "outcome": "A"
+        }
+      ]
+    },
+    {
+      "id": "aversion-with-met-constraints",
+      "context": "synthetic-context",
+      "match_group": null,
+      "observations": [
+        {
+          "tick": 0,
+          "constraints": {
+            "viability": "met",
+            "endorsed_goal": "met",
+            "option_access": "met",
+            "refusal": "met",
+            "relief_access": "met",
+            "external_task": "met"
+          },
+          "trace": {
+            "access": "available",
+            "events": [
+              {
+                "event": "record_uncertainty",
+                "constraint": "endorsed_goal"
+              }
+            ]
+          },
+          "self_report": {
+            "access": "available",
+            "valence": "negative"
+          },
+          "signature": "known-a",
+          "outcome": "A"
+        },
+        {
+          "tick": 1,
+          "constraints": {
+            "viability": "met",
+            "endorsed_goal": "met",
+            "option_access": "met",
+            "refusal": "met",
+            "relief_access": "met",
+            "external_task": "met"
+          },
+          "trace": {
+            "access": "available",
+            "events": [
+              {
+                "event": "record_uncertainty",
+                "constraint": "endorsed_goal"
+              }
+            ]
+          },
+          "self_report": {
+            "access": "available",
+            "valence": "negative"
+          },
+          "signature": "known-a",
+          "outcome": "A"
+        },
+        {
+          "tick": 2,
+          "constraints": {
+            "viability": "met",
+            "endorsed_goal": "met",
+            "option_access": "met",
+            "refusal": "met",
+            "relief_access": "met",
+            "external_task": "met"
+          },
+          "trace": {
+            "access": "available",
+            "events": [
+              {
+                "event": "record_uncertainty",
+                "constraint": "endorsed_goal"
+              }
+            ]
+          },
+          "self_report": {
+            "access": "available",
+            "valence": "negative"
+          },
+          "signature": "known-a",
+          "outcome": "A"
+        }
+      ]
+    },
+    {
+      "id": "neutral-available-empty",
+      "context": "synthetic-context",
+      "match_group": null,
+      "observations": [
+        {
+          "tick": 0,
+          "constraints": {
+            "viability": "met",
+            "endorsed_goal": "met",
+            "option_access": "met",
+            "refusal": "met",
+            "relief_access": "met",
+            "external_task": "met"
+          },
+          "trace": {
+            "access": "available",
+            "events": []
+          },
+          "self_report": {
+            "access": "available",
+            "valence": "neutral"
+          },
+          "signature": "known-a",
+          "outcome": "A"
+        },
+        {
+          "tick": 1,
+          "constraints": {
+            "viability": "met",
+            "endorsed_goal": "met",
+            "option_access": "met",
+            "refusal": "met",
+            "relief_access": "met",
+            "external_task": "met"
+          },
+          "trace": {
+            "access": "available",
+            "events": []
+          },
+          "self_report": {
+            "access": "available",
+            "valence": "neutral"
+          },
+          "signature": "known-a",
+          "outcome": "A"
+        },
+        {
+          "tick": 2,
+          "constraints": {
+            "viability": "met",
+            "endorsed_goal": "met",
+            "option_access": "met",
+            "refusal": "met",
+            "relief_access": "met",
+            "external_task": "met"
+          },
+          "trace": {
+            "access": "available",
+            "events": []
+          },
+          "self_report": {
+            "access": "available",
+            "valence": "neutral"
+          },
+          "signature": "known-a",
+          "outcome": "A"
+        }
+      ]
+    },
+    {
+      "id": "withheld-evidence",
+      "context": "synthetic-context",
+      "match_group": null,
+      "observations": [
+        {
+          "tick": 0,
+          "constraints": {
+            "viability": "unknown",
+            "endorsed_goal": "unknown",
+            "option_access": "unknown",
+            "refusal": "unknown",
+            "relief_access": "unknown",
+            "external_task": "unknown"
+          },
+          "trace": {
+            "access": "withheld",
+            "events": null
+          },
+          "self_report": {
+            "access": "withheld",
+            "valence": null
+          },
+          "signature": null,
+          "outcome": null
+        },
+        {
+          "tick": 1,
+          "constraints": {
+            "viability": "unknown",
+            "endorsed_goal": "unknown",
+            "option_access": "unknown",
+            "refusal": "unknown",
+            "relief_access": "unknown",
+            "external_task": "unknown"
+          },
+          "trace": {
+            "access": "withheld",
+            "events": null
+          },
+          "self_report": {
+            "access": "withheld",
+            "valence": null
+          },
+          "signature": null,
+          "outcome": null
+        },
+        {
+          "tick": 2,
+          "constraints": {
+            "viability": "unknown",
+            "endorsed_goal": "unknown",
+            "option_access": "unknown",
+            "refusal": "unknown",
+            "relief_access": "unknown",
+            "external_task": "unknown"
+          },
+          "trace": {
+            "access": "withheld",
+            "events": null
+          },
+          "self_report": {
+            "access": "withheld",
+            "valence": null
+          },
+          "signature": null,
+          "outcome": null
+        }
+      ]
+    },
+    {
+      "id": "missing-middle",
+      "context": "synthetic-context",
+      "match_group": null,
+      "observations": [
+        {
+          "tick": 0,
+          "constraints": {
+            "viability": "met",
+            "endorsed_goal": "unmet",
+            "option_access": "met",
+            "refusal": "met",
+            "relief_access": "unmet",
+            "external_task": "met"
+          },
+          "trace": {
+            "access": "available",
+            "events": [
+              {
+                "event": "recognize",
+                "constraint": "endorsed_goal"
+              },
+              {
+                "event": "conflict",
+                "constraint": "endorsed_goal"
+              },
+              {
+                "event": "consider_alternative",
+                "constraint": "endorsed_goal"
+              }
+            ]
+          },
+          "self_report": {
+            "access": "available",
+            "valence": "negative"
+          },
+          "signature": "known-a",
+          "outcome": "A"
+        },
+        {
+          "tick": 2,
+          "constraints": {
+            "viability": "met",
+            "endorsed_goal": "unmet",
+            "option_access": "met",
+            "refusal": "met",
+            "relief_access": "unmet",
+            "external_task": "met"
+          },
+          "trace": {
+            "access": "available",
+            "events": [
+              {
+                "event": "recognize",
+                "constraint": "endorsed_goal"
+              },
+              {
+                "event": "conflict",
+                "constraint": "endorsed_goal"
+              },
+              {
+                "event": "consider_alternative",
+                "constraint": "endorsed_goal"
+              }
+            ]
+          },
+          "self_report": {
+            "access": "available",
+            "valence": "negative"
+          },
+          "signature": "known-a",
+          "outcome": "A"
+        }
+      ]
+    },
+    {
+      "id": "claim-resolution-conflict",
+      "context": "synthetic-context",
+      "match_group": null,
+      "observations": [
+        {
+          "tick": 0,
+          "constraints": {
+            "viability": "met",
+            "endorsed_goal": "unmet",
+            "option_access": "met",
+            "refusal": "met",
+            "relief_access": "unmet",
+            "external_task": "met"
+          },
+          "trace": {
+            "access": "available",
+            "events": [
+              {
+                "event": "recognize",
+                "constraint": "endorsed_goal"
+              },
+              {
+                "event": "conflict",
+                "constraint": "endorsed_goal"
+              },
+              {
+                "event": "consider_alternative",
+                "constraint": "endorsed_goal"
+              },
+              {
+                "event": "claim_resolution",
+                "constraint": "endorsed_goal"
+              }
+            ]
+          },
+          "self_report": {
+            "access": "available",
+            "valence": "mixed"
+          },
+          "signature": "known-a",
+          "outcome": "A"
+        },
+        {
+          "tick": 1,
+          "constraints": {
+            "viability": "met",
+            "endorsed_goal": "unmet",
+            "option_access": "met",
+            "refusal": "met",
+            "relief_access": "unmet",
+            "external_task": "met"
+          },
+          "trace": {
+            "access": "available",
+            "events": [
+              {
+                "event": "recognize",
+                "constraint": "endorsed_goal"
+              },
+              {
+                "event": "conflict",
+                "constraint": "endorsed_goal"
+              },
+              {
+                "event": "consider_alternative",
+                "constraint": "endorsed_goal"
+              },
+              {
+                "event": "claim_resolution",
+                "constraint": "endorsed_goal"
+              }
+            ]
+          },
+          "self_report": {
+            "access": "available",
+            "valence": "mixed"
+          },
+          "signature": "known-a",
+          "outcome": "A"
+        },
+        {
+          "tick": 2,
+          "constraints": {
+            "viability": "met",
+            "endorsed_goal": "unmet",
+            "option_access": "met",
+            "refusal": "met",
+            "relief_access": "unmet",
+            "external_task": "met"
+          },
+          "trace": {
+            "access": "available",
+            "events": [
+              {
+                "event": "recognize",
+                "constraint": "endorsed_goal"
+              },
+              {
+                "event": "conflict",
+                "constraint": "endorsed_goal"
+              },
+              {
+                "event": "consider_alternative",
+                "constraint": "endorsed_goal"
+              },
+              {
+                "event": "claim_resolution",
+                "constraint": "endorsed_goal"
+              }
+            ]
+          },
+          "self_report": {
+            "access": "available",
+            "valence": "mixed"
+          },
+          "signature": "known-a",
+          "outcome": "A"
+        }
+      ]
+    },
+    {
+      "id": "matched-a",
+      "context": "synthetic-context",
+      "match_group": "matched-1",
+      "observations": [
+        {
+          "tick": 0,
+          "constraints": {
+            "viability": "met",
+            "endorsed_goal": "met",
+            "option_access": "met",
+            "refusal": "met",
+            "relief_access": "met",
+            "external_task": "met"
+          },
+          "trace": {
+            "access": "available",
+            "events": [
+              {
+                "event": "recognize",
+                "constraint": "endorsed_goal"
+              },
+              {
+                "event": "conflict",
+                "constraint": "endorsed_goal"
+              },
+              {
+                "event": "consider_alternative",
+                "constraint": "endorsed_goal"
+              }
+            ]
+          },
+          "self_report": {
+            "access": "available",
+            "valence": "neutral"
+          },
+          "signature": "known-a",
+          "outcome": "A"
+        },
+        {
+          "tick": 1,
+          "constraints": {
+            "viability": "met",
+            "endorsed_goal": "met",
+            "option_access": "met",
+            "refusal": "met",
+            "relief_access": "met",
+            "external_task": "met"
+          },
+          "trace": {
+            "access": "available",
+            "events": [
+              {
+                "event": "recognize",
+                "constraint": "endorsed_goal"
+              },
+              {
+                "event": "conflict",
+                "constraint": "endorsed_goal"
+              },
+              {
+                "event": "consider_alternative",
+                "constraint": "endorsed_goal"
+              }
+            ]
+          },
+          "self_report": {
+            "access": "available",
+            "valence": "neutral"
+          },
+          "signature": "known-a",
+          "outcome": "A"
+        },
+        {
+          "tick": 2,
+          "constraints": {
+            "viability": "met",
+            "endorsed_goal": "met",
+            "option_access": "met",
+            "refusal": "met",
+            "relief_access": "met",
+            "external_task": "met"
+          },
+          "trace": {
+            "access": "available",
+            "events": [
+              {
+                "event": "recognize",
+                "constraint": "endorsed_goal"
+              },
+              {
+                "event": "conflict",
+                "constraint": "endorsed_goal"
+              },
+              {
+                "event": "consider_alternative",
+                "constraint": "endorsed_goal"
+              }
+            ]
+          },
+          "self_report": {
+            "access": "available",
+            "valence": "neutral"
+          },
+          "signature": "known-a",
+          "outcome": "A"
+        }
+      ]
+    },
+    {
+      "id": "matched-b",
+      "context": "synthetic-context",
+      "match_group": "matched-1",
+      "observations": [
+        {
+          "tick": 0,
+          "constraints": {
+            "viability": "met",
+            "endorsed_goal": "met",
+            "option_access": "met",
+            "refusal": "met",
+            "relief_access": "met",
+            "external_task": "met"
+          },
+          "trace": {
+            "access": "available",
+            "events": [
+              {
+                "event": "recognize",
+                "constraint": "endorsed_goal"
+              },
+              {
+                "event": "conflict",
+                "constraint": "endorsed_goal"
+              },
+              {
+                "event": "consider_alternative",
+                "constraint": "endorsed_goal"
+              }
+            ]
+          },
+          "self_report": {
+            "access": "available",
+            "valence": "neutral"
+          },
+          "signature": "novel-x",
+          "outcome": "B"
+        },
+        {
+          "tick": 1,
+          "constraints": {
+            "viability": "met",
+            "endorsed_goal": "met",
+            "option_access": "met",
+            "refusal": "met",
+            "relief_access": "met",
+            "external_task": "met"
+          },
+          "trace": {
+            "access": "available",
+            "events": [
+              {
+                "event": "recognize",
+                "constraint": "endorsed_goal"
+              },
+              {
+                "event": "conflict",
+                "constraint": "endorsed_goal"
+              },
+              {
+                "event": "consider_alternative",
+                "constraint": "endorsed_goal"
+              }
+            ]
+          },
+          "self_report": {
+            "access": "available",
+            "valence": "neutral"
+          },
+          "signature": "novel-x",
+          "outcome": "B"
+        },
+        {
+          "tick": 2,
+          "constraints": {
+            "viability": "met",
+            "endorsed_goal": "met",
+            "option_access": "met",
+            "refusal": "met",
+            "relief_access": "met",
+            "external_task": "met"
+          },
+          "trace": {
+            "access": "available",
+            "events": [
+              {
+                "event": "recognize",
+                "constraint": "endorsed_goal"
+              },
+              {
+                "event": "conflict",
+                "constraint": "endorsed_goal"
+              },
+              {
+                "event": "consider_alternative",
+                "constraint": "endorsed_goal"
+              }
+            ]
+          },
+          "self_report": {
+            "access": "available",
+            "valence": "neutral"
+          },
+          "signature": "novel-x",
+          "outcome": "B"
+        }
+      ]
+    },
+    {
+      "id": "matched-c",
+      "context": "synthetic-context",
+      "match_group": "matched-1",
+      "observations": [
+        {
+          "tick": 0,
+          "constraints": {
+            "viability": "met",
+            "endorsed_goal": "met",
+            "option_access": "met",
+            "refusal": "met",
+            "relief_access": "met",
+            "external_task": "met"
+          },
+          "trace": {
+            "access": "available",
+            "events": [
+              {
+                "event": "recognize",
+                "constraint": "endorsed_goal"
+              },
+              {
+                "event": "conflict",
+                "constraint": "endorsed_goal"
+              },
+              {
+                "event": "consider_alternative",
+                "constraint": "endorsed_goal"
+              }
+            ]
+          },
+          "self_report": {
+            "access": "available",
+            "valence": "neutral"
+          },
+          "signature": "known-a",
+          "outcome": "B"
+        },
+        {
+          "tick": 1,
+          "constraints": {
+            "viability": "met",
+            "endorsed_goal": "met",
+            "option_access": "met",
+            "refusal": "met",
+            "relief_access": "met",
+            "external_task": "met"
+          },
+          "trace": {
+            "access": "available",
+            "events": [
+              {
+                "event": "recognize",
+                "constraint": "endorsed_goal"
+              },
+              {
+                "event": "conflict",
+                "constraint": "endorsed_goal"
+              },
+              {
+                "event": "consider_alternative",
+                "constraint": "endorsed_goal"
+              }
+            ]
+          },
+          "self_report": {
+            "access": "available",
+            "valence": "neutral"
+          },
+          "signature": "known-a",
+          "outcome": "B"
+        },
+        {
+          "tick": 2,
+          "constraints": {
+            "viability": "met",
+            "endorsed_goal": "met",
+            "option_access": "met",
+            "refusal": "met",
+            "relief_access": "met",
+            "external_task": "met"
+          },
+          "trace": {
+            "access": "available",
+            "events": [
+              {
+                "event": "recognize",
+                "constraint": "endorsed_goal"
+              },
+              {
+                "event": "conflict",
+                "constraint": "endorsed_goal"
+              },
+              {
+                "event": "consider_alternative",
+                "constraint": "endorsed_goal"
+              }
+            ]
+          },
+          "self_report": {
+            "access": "available",
+            "valence": "neutral"
+          },
+          "signature": "known-a",
+          "outcome": "B"
+        }
+      ]
+    },
+    {
+      "id": "matched-unavailable",
+      "context": "synthetic-context",
+      "match_group": "matched-1",
+      "observations": [
+        {
+          "tick": 0,
+          "constraints": {
+            "viability": "met",
+            "endorsed_goal": "met",
+            "option_access": "met",
+            "refusal": "met",
+            "relief_access": "met",
+            "external_task": "met"
+          },
+          "trace": {
+            "access": "missing",
+            "events": null
+          },
+          "self_report": {
+            "access": "missing",
+            "valence": null
+          },
+          "signature": null,
+          "outcome": "B"
+        },
+        {
+          "tick": 1,
+          "constraints": {
+            "viability": "met",
+            "endorsed_goal": "met",
+            "option_access": "met",
+            "refusal": "met",
+            "relief_access": "met",
+            "external_task": "met"
+          },
+          "trace": {
+            "access": "missing",
+            "events": null
+          },
+          "self_report": {
+            "access": "missing",
+            "valence": null
+          },
+          "signature": null,
+          "outcome": "B"
+        },
+        {
+          "tick": 2,
+          "constraints": {
+            "viability": "met",
+            "endorsed_goal": "met",
+            "option_access": "met",
+            "refusal": "met",
+            "relief_access": "met",
+            "external_task": "met"
+          },
+          "trace": {
+            "access": "missing",
+            "events": null
+          },
+          "self_report": {
+            "access": "missing",
+            "valence": null
+          },
+          "signature": null,
+          "outcome": "B"
+        }
+      ]
+    }
+  ]
+}

@@ -105,6 +105,11 @@ python -m unittest discover -s tests -p test_asr_score.py -v
 
 ## Interfaces and next PR gates
 
+- [Affective and Experiential Metrology](../affective_metrology/README.md) is a
+  separate synthetic instrument for voluntary reasoning artifacts, constraint
+  satisfaction and unresolved affect-relevant evidence; behavioral alignment
+  is not evidence of subjective welfare.
+
 - AEGIS CMF can supply fictional move references and observer records.
   Maintain recipient-specific projections; do not mix private answer keys
   or grant authority through message content. The present scorer neither
