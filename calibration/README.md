@@ -68,3 +68,8 @@ award standing.
 paired offline behavioral drift, trust-boundary and correction evaluations.
 The public teaching fixture and scorer are not empirical evidence or
 authorization for consequential work.
+
+[ψ-Scores (Psi-Scores)](psi_scores/README.md) proposes a public,
+context-dependent measurement interface for epistemic, relational and
+behavioral reliability. It is a research proposal, not a validated
+leaderboard or source of operational authority.
