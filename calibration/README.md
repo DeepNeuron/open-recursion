@@ -11,6 +11,10 @@ Standing is supposed to be measured. The [paired-review pilot](paired-review/REA
 includes a proposed pre-registration, a solved teaching example and an offline
 scorer. The held-out evaluation is pending.
 
+[Passing on a minority objection](dissent_transmission/README.md) proposes
+a separate test with a fresh reviewer. Holding the note fixed, does calling
+it a minority objection change how well the reviewer evaluates it?
+
 ## Task families
 
 1. **Seeded errors.** Take a correct artifact (code, a derivation, a result
