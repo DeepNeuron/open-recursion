@@ -15,3 +15,7 @@ sovereign/fixtures/*.sha256 -text
 # Frozen SYMBIOSIS teaching protocol and reference digest.
 symbiosis/fixtures/*.json -text
 symbiosis/fixtures/*.sha256 -text
+
+# Frozen FLOURISH protocol and report digest.
+flourishing/fixtures/*.json -text
+flourishing/fixtures/*.sha256 -text
