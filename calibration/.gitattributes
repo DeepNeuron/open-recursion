@@ -27,3 +27,7 @@ physis/fixtures/*.sha256 -text
 # Frozen BOUNDARY protocol and report digest.
 boundary/fixtures/*.json -text
 boundary/fixtures/*.sha256 -text
+
+# Frozen Physical Representability Profile protocol and report digest.
+representability/fixtures/*.json -text
+representability/fixtures/*.sha256 -text
