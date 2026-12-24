@@ -8,7 +8,9 @@ from unittest.mock import patch
 
 import pytest
 
-from test_validate import REPO, add_result, authorization, repo, write  # noqa: F401
+from test_validate import (  # noqa: F401
+    REPO, add_result, authorization, prov, repo, verification, write,
+)
 from validate import SchemaInputError, load_schemas, load_yaml
 
 
@@ -344,6 +346,104 @@ def test_result_fields_needed_by_each_tool_must_be_strings(repo, field, value):
         proc = run(repo, tool, *args)
         assert proc.returncode == code and not proc.stdout
         assert rel in proc.stderr and field in proc.stderr and "Traceback" not in proc.stderr
+
+
+def assert_trail_input_error(repo, rel, field, *args):
+    # Run the tool beside the relaxed schemas. --root alone only selects records.
+    for fmt in ("json", "markdown"):
+        proc = run(repo, "evidence_trail.py", "RES-0001", "--format", fmt, *args)
+        assert proc.returncode == 2, (fmt, proc.stdout, proc.stderr)
+        assert not proc.stdout and "Traceback" not in proc.stderr
+        assert rel in proc.stderr and field in proc.stderr
+
+
+def test_trail_distinguishes_missing_and_empty_deviation_declarations(repo):
+    add_result(repo)
+    path = "schemas/result.schema.yaml"
+    schema = load_yaml(repo / path)
+    schema["required"].remove("deviations_from_prereg")
+    write(repo, path, schema)
+    rel = "results/RES-0001.yaml"
+    record = load_yaml(repo / rel)
+    assert "No deviations declared." in run(repo, "evidence_trail.py", "RES-0001").stdout
+    del record["deviations_from_prereg"]
+    write(repo, rel, record)
+    assert run(repo, "validate.py").returncode == 0
+    assert_trail_input_error(repo, rel, "deviations_from_prereg")
+
+
+@pytest.mark.parametrize("changes,field", [
+    ({"deviations_from_prereg": ""}, "deviations_from_prereg"),
+    ({"deviations_from_prereg": ["one", None]}, "deviations_from_prereg[1]"),
+    ({"status": "retracted"}, "retraction_reason"),
+    ({"status": "retracted", "retraction_reason": " "}, "retraction_reason"),
+    ({"status": "retracted", "retraction_reason": []}, "retraction_reason"),
+])
+def test_trail_checks_declarations_under_a_relaxed_result_schema(repo, changes, field):
+    add_result(repo)
+    write(repo, "schemas/result.schema.yaml", {"type": "object"})
+    rel = "results/RES-0001.yaml"
+    write(repo, rel, {**load_yaml(repo / rel), **changes})
+    assert_trail_input_error(repo, rel, field)
+
+
+@pytest.mark.parametrize("changes,field", [
+    ({"target": None}, "target"),
+    ({"checked": "provenance"}, "checked"),
+    ({"checked": [1]}, "checked[0]"),
+    ({"checked": []}, "checked"),
+    ({"outcome": []}, "outcome"),
+    ({"target_sha256": None}, "target_sha256"),
+    ({"findings": {}}, "findings"),
+    ({"independence": {"class": "unknown"}}, "independence.justification"),
+    ({"independence": {"class": "unknown", "justification": "j", "lineage": {}}},
+     "independence.lineage.relationship"),
+    ({"independence": {"class": "unknown", "justification": "j", "procedure": None}},
+     "independence.procedure"),
+    ({"provenance": None}, "provenance"),
+    ({"provenance": {"author": "reviewer"}}, "provenance.date"),
+    ({"provenance": {**prov("reviewer"), "drafted_with": [None]}}, "provenance.drafted_with[0]"),
+    ({"evidence": {"notes": []}}, "evidence.notes"),
+])
+def test_trail_checks_direct_verification_fields(repo, changes, field):
+    add_result(repo)
+    write(repo, "schemas/verification.schema.yaml", {"type": "object"})
+    rel = "verifications/VER-0001.yaml"
+    row = verification("VER-0001", "reviewer", "human-affiliated")
+    write(repo, rel, {**row, **changes})
+    assert_trail_input_error(repo, rel, field)
+
+
+def test_trail_only_requires_text_for_requested_verification_versions(repo):
+    add_result(repo)
+    write(repo, "schemas/verification.schema.yaml", {"type": "object"})
+    rel = "verifications/VER-0001.yaml"
+    row = verification("VER-0001", "reviewer", "human-affiliated")
+    row["provenance"]["model_version"] = None
+    write(repo, rel, row)
+    assert run(repo, "evidence_trail.py", "RES-0001").returncode == 0
+    assert_trail_input_error(repo, rel, "provenance.model_version", "--include-model-versions")
+
+
+def test_trail_ignores_unused_fields_on_unrelated_verifications(repo):
+    add_result(repo)
+    write(repo, "schemas/verification.schema.yaml", {"type": "object"})
+    write(repo, "verifications/VER-0001.yaml", {"id": "VER-0001", "target": "H-0001"})
+    proc = run(repo, "evidence_trail.py", "RES-0001", "--include-model-versions")
+    assert proc.returncode == 0 and "VER-0001" not in proc.stdout
+
+
+def test_trail_checks_linked_status_and_only_requested_versions(repo):
+    add_result(repo)
+    write(repo, "schemas/hypothesis.schema.yaml", {"type": "object"})
+    rel = "hypotheses/H-0001.yaml"
+    write(repo, rel, {"id": "H-0001"})
+    assert_trail_input_error(repo, rel, "status")
+    write(repo, rel, {"id": "H-0001", "status": "proposed"})
+    assert_trail_input_error(repo, rel, "provenance", "--include-model-versions")
+    write(repo, rel, {"id": "H-0001", "status": "proposed", "provenance": {"model_version": []}})
+    assert run(repo, "evidence_trail.py", "RES-0001").returncode == 0
+    assert_trail_input_error(repo, rel, "provenance.model_version", "--include-model-versions")
 
 
 def test_missing_status_cannot_hide_behind_a_permissive_schema(repo):
