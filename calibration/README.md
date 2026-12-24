@@ -102,3 +102,8 @@ Its synthetic results do not establish identity or agency.
 finite predictive/representational tradeoffs, logical computational and
 energy-token budgets, partial maps and transport distinctions. Its
 counterexamples are not a model of phenomenal experience.
+
+[Representation Failure Observatory](representation_failure/README.md)
+proposes finite insufficiency diagnostics, bounded representational
+variation controls, and voluntary reciprocal BRIDGE task expansion.
+It distinguishes structural counterexamples from causal attribution.
