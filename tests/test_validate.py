@@ -15,7 +15,7 @@ import yaml
 
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "tools"))
-from validate import load_yaml, main, record_digest, validate  # noqa: E402
+from validate import RECORD_DIRS, corpus_counts, format_replay_report, load_yaml, main, record_digest, run_replay, validate  # noqa: E402
 
 SHA = "a" * 64
 
@@ -2356,3 +2356,624 @@ def test_renaming_a_record_is_detected(repo):
     git(repo, "mv", "constraints/CD-0002.yaml", "constraints/CD-0009.yaml")
     git(repo, "commit", "-q", "-m", "rename")
     assert "APPEND" in codes(repo, base="main")
+
+
+# --- validation and replay --------------------------------------------------
+
+def test_replay_keeps_artifact_binding_in_ordinary_validation(repo):
+    add_result(repo)
+    edit(repo, "results/RES-0001.yaml", lambda d: d["reproduction"]["artifacts"].append(
+        {"path": "out.csv", "sha256": "b" * 64}))
+    findings = validate(repo)
+    assert [(f.code, f.path) for f in findings] == [("ARTIFACT", "results/RES-0001.yaml")]
+    assert "[0]" in findings[0].message and "[1]" in findings[0].message
+    replay = run_replay("PR-20", repo)
+    assert replay.incumbent_findings == []
+    assert replay.candidate_shadow_findings == findings
+    assert validate(repo) == findings
+
+
+def test_replay_artifact_digests_are_scoped_to_path_and_result(repo):
+    add_result(repo)
+    rel = "results/RES-0001.yaml"
+    second = load_yaml(repo / rel)
+    second["id"] = "RES-0002"
+    second["reproduction"]["artifacts"][0]["sha256"] = "b" * 64
+    write(repo, "results/RES-0002.yaml", second)
+    edit(repo, rel, lambda d: d["reproduction"]["artifacts"].extend([
+        {"path": "out.csv", "sha256": SHA},
+        {"path": "copy.csv", "sha256": SHA},
+        {"path": "other/out.csv", "sha256": "c" * 64},
+    ]))
+    replay = run_replay("PR-20", repo)
+    assert replay.compat_ok
+    assert replay.candidate_shadow_findings == []
+
+
+@pytest.mark.parametrize("args", [
+    ["--shadow", "ARTIFACT"],
+    ["--shadow", "SCHEMA"],
+    ["--replay", "PR-20", "--base", "origin/main"],
+    ["--replay", "PR-20", "--digest", "hypotheses/H-0001.yaml"],
+    ["--replay", "unregistered"],
+])
+def test_cli_rejects_rule_overrides_and_mixed_replay_commands(repo, args, capsys):
+    with pytest.raises(SystemExit) as error:
+        main(["--root", str(repo), *args])
+    assert error.value.code == 2
+    assert capsys.readouterr().out == ""
+
+
+def test_replay_pass_does_not_imply_valid_records(repo, capsys):
+    (repo / "results/RES-0001.yaml").write_text("id: [", encoding="utf-8")
+    assert main(["--root", str(repo), "--replay", "PR-20"]) == 0
+    report = capsys.readouterr().out
+    assert "VERDICT: PASS" in report
+    assert "Diagnostic only" in report
+    assert "OK: records" not in report
+    assert main(["--root", str(repo)]) == 1
+    assert "[SCHEMA] results/RES-0001.yaml" in capsys.readouterr().out
+
+
+def test_cli_conflicting_manifest_exits_1(repo, capsys):
+    # The R1 regression test: the historical shadow setting lives only
+    # inside --replay, so ordinary CLI validation of a conflicting
+    # artifact manifest is a violation and exits 1.
+    add_result(repo)
+    edit(repo, "results/RES-0001.yaml", lambda d: d["reproduction"]["artifacts"].append(
+        {"path": "out.csv", "sha256": "b" * 64}))
+    assert main(["--root", str(repo)]) == 1
+    assert "ARTIFACT" in capsys.readouterr().out
+
+
+# --- replay -----------------------------------------------------------------
+
+def controlled_corpus(tmp_path, source=REPO):
+    """Use the checkout's schemas and governed documents with fixed test records."""
+    from validate import CLASSED_DOCS
+
+    root = tmp_path / "corpus"
+    (root / "schemas").mkdir(parents=True)
+    for path in (source / "schemas").iterdir():
+        if path.name.casefold().endswith(".schema.yaml"):
+            shutil.copy2(path, root / "schemas")
+    for name in CLASSED_DOCS:
+        shutil.copy2(source / name, root / name)
+    for directory in RECORD_DIRS:
+        (root / directory).mkdir()
+
+    # add_result uses claude and H-0001. The checkout's hypothesis can
+    # reference a plan that this fixture deliberately leaves out.
+    write(root, "participants/anthropic.yaml", participant("anthropic", "institution"))
+    write(root, "participants/claude.yaml", participant("claude", "model", "anthropic"))
+    write(root, "governance/authority.yaml", {
+        "class": "operational-permission", "grants": [], "provenance": prov("claude"),
+    })
+    write(root, "hypotheses/H-0001.yaml", {
+        "id": "H-0001", "class": "scientific-hypothesis", "statement": "Test hypothesis.",
+        "status": "proposed", "falsification_criteria": [], "provenance": prov("claude"),
+    })
+    return root
+
+
+def test_controlled_corpus_omits_checkout_plans_and_their_references(tmp_path):
+    checkout = controlled_corpus(tmp_path / "source")
+    add_result(checkout)
+    edit(checkout, "hypotheses/H-0001.yaml", lambda h: h.update(
+        status="preregistered", prereg=["PRE-0001"], falsification_criteria=["Synthetic mismatch."]))
+    assert validate(checkout) == []
+
+    root = controlled_corpus(tmp_path, source=checkout)
+    counts = corpus_counts(root)
+    assert counts["prereg"] == counts["result"] == 0
+    assert validate(root) == []
+
+
+def test_corpus_counts_include_zero_kinds(tmp_path):
+    # A controlled corpus, not the checkout: this test asserted the
+    # checkout's participant count and broke whenever a participant
+    # record was added. One participant file and empty directories for
+    # every other kind are enough.
+    root = tmp_path / "corpus"
+    for directory in RECORD_DIRS:
+        (root / directory).mkdir(parents=True)
+    write(root, "participants/someone.yaml", participant("someone", "human"))
+    counts = corpus_counts(root)
+    assert counts["participant"] == 1
+    assert counts["result"] == 0
+    assert counts["verification"] == 0
+    assert set(counts) == set(RECORD_DIRS.values())
+    assert sum(counts.values()) == 1
+
+
+def test_replay_snapshots_only_corpus_inputs(tmp_path):
+    import validate as validator
+
+    root = controlled_corpus(tmp_path)
+    extras = (".env", ".venv/bin/python", "schemas/local.log",
+              "schemas/.cache/old.schema.yaml", "governance/notes.txt")
+    for name in extras:
+        path = root / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text("unrelated", encoding="utf-8")
+    # The validator diagnoses unexpected record names as well as invalid YAML.
+    write(root, "hypotheses/H-9999.yaml", {})
+    write(root, "results/stray.txt", {})
+    dest = tmp_path / "snapshot"
+    validator._snapshot(root, dest)
+    assert not any((dest / name).exists() for name in extras)
+    findings = validate(dest)
+    assert findings == validate(root)
+    assert {f.path for f in findings} >= {"hypotheses/H-9999.yaml", "results/stray.txt"}
+
+
+def test_replay_skips_a_broken_local_environment_link(tmp_path):
+    root = controlled_corpus(tmp_path)
+    baseline = run_replay("PR-20", root)
+    link = root / ".venv/bin/python"
+    link.parent.mkdir(parents=True)
+    try:
+        link.symlink_to("missing")
+    except (NotImplementedError, OSError) as exc:
+        pytest.skip(f"symlink creation unavailable: {exc}")
+    assert run_replay("PR-20", root) == baseline
+
+
+# --- snapshot fidelity (PR #53 review) ---------------------------------------
+
+def _plant_link(path, target):
+    try:
+        path.symlink_to(target)
+    except (NotImplementedError, OSError) as exc:
+        pytest.skip(f"symlink creation unavailable: {exc}")
+
+
+def test_snapshot_preserves_unexpected_results_entries(tmp_path):
+    import validate as validator
+
+    root = controlled_corpus(tmp_path)
+    cache = root / "results" / ".pytest_cache"
+    cache.mkdir()
+    (cache / "note.txt").write_text("cached", encoding="utf-8")
+    (root / "results" / "stray.txt").write_text("stray", encoding="utf-8")
+    dest = tmp_path / "snapshot"
+    assert validator._snapshot(root, dest) == []
+    # The unexpected directory itself is preserved, but its contents
+    # are not traversed (PR #53 review, second round): the validator
+    # reads record directories one level deep, so the entry's name and
+    # type are all a faithful capture needs.
+    assert (dest / "results" / ".pytest_cache").is_dir()
+    assert not (dest / "results" / ".pytest_cache" / "note.txt").exists()
+    assert (dest / "results" / "stray.txt").exists()
+    # The snapshot earns exactly the findings the original earns,
+    # including the SCHEMA finding for the unexpected cache directory
+    # that the ignore-based copy used to drop silently.
+    assert validate(dest) == validate(root)
+    result = run_replay("PR-20", root)
+    assert any(f.code == "SCHEMA" and f.path == "results/.pytest_cache"
+               for f in result.incumbent_findings)
+
+
+def test_snapshot_does_not_follow_results_symlink_to_outside(tmp_path):
+    import validate as validator
+
+    root = controlled_corpus(tmp_path)
+    outside = tmp_path / "outside"
+    outside.mkdir()
+    (outside / "SECRET.yaml").write_text("secret: true\n", encoding="utf-8")
+    _plant_link(root / "results" / "linked-outside", outside)
+    dest = tmp_path / "snapshot"
+    assert validator._snapshot(root, dest) == []
+    entry = dest / "results" / "linked-outside"
+    # The link is preserved as a link with the same target; its contents
+    # are not materialised as real files inside the snapshot.
+    assert entry.is_symlink()
+    assert entry.readlink() == outside
+    assert {f.path for f in validate(dest)} >= {"results/linked-outside"}
+    assert {f.path for f in validate(root)} >= {"results/linked-outside"}
+
+
+def test_snapshot_preserves_dangling_results_symlink(tmp_path):
+    import validate as validator
+
+    root = controlled_corpus(tmp_path)
+    _plant_link(root / "results" / "dangling-link", tmp_path / "missing-target")
+    dest = tmp_path / "snapshot"
+    assert validator._snapshot(root, dest) == []
+    entry = dest / "results" / "dangling-link"
+    assert entry.is_symlink()
+    assert entry.readlink() == tmp_path / "missing-target"
+    # Replay returns a structured report instead of dying inside the copy.
+    result = run_replay("PR-20", root)
+    report = format_replay_report(result)
+    assert "REPLAY REPORT" in report and "VERDICT:" in report
+    assert any(f.code == "SCHEMA" and f.path == "results/dangling-link"
+               for f in result.incumbent_findings)
+
+
+def test_dangling_yaml_symlink_is_a_finding_not_a_crash(tmp_path):
+    root = controlled_corpus(tmp_path)
+    _plant_link(root / "results" / "BROKEN.yaml", tmp_path / "missing.yaml")
+    findings = validate(root)
+    assert any(f.code == "SCHEMA" and f.path == "results/BROKEN.yaml"
+               for f in findings)
+
+
+def test_uncapturable_entry_fails_replay_with_a_snapshot_leg(tmp_path):
+    import os
+
+    root = controlled_corpus(tmp_path)
+    try:
+        os.mkfifo(root / "results" / "a-pipe")
+    except (AttributeError, OSError) as exc:
+        pytest.skip(f"fifo creation unavailable: {exc}")
+    result = run_replay("PR-20", root)
+    assert result.verdict == "FAIL"
+    assert "snapshot" in result.failed_legs
+    assert any("results/a-pipe" in p for p in result.snapshot_problems)
+    assert "INCOMPLETE" in format_replay_report(result)
+
+
+# --- snapshot isolation (PR #53 review, second round) ------------------------
+
+@pytest.mark.parametrize("directory", ["results", "prereg"])
+def test_replay_never_writes_through_a_linked_input_directory(tmp_path, directory):
+    import validate as validator
+
+    root = controlled_corpus(tmp_path)
+    external = tmp_path / "external"
+    external.mkdir()
+    shutil.rmtree(root / directory)
+    _plant_link(root / directory, external)
+    result = run_replay("PR-20", root)
+    # Nothing was planted through the link, and the replay fails its
+    # snapshot leg naming the linked input instead of passing over it.
+    assert list(external.iterdir()) == []
+    assert result.verdict == "FAIL"
+    assert "snapshot" in result.failed_legs
+    assert any(p.startswith(directory + ":") for p in result.snapshot_problems)
+    dest = tmp_path / "snapshot"
+    assert any(p.startswith(directory + ":")
+               for p in validator._snapshot(root, dest))
+    assert not (dest / directory).exists()
+
+
+def test_replay_dangling_symlink_on_a_fixture_path_is_structured(tmp_path):
+    root = controlled_corpus(tmp_path)
+    _plant_link(root / "results" / "RES-9001.yaml", tmp_path / "missing.yaml")
+    # The occupied check must see the dangling link: following it with
+    # .exists() misses it and the exclusive create used to raise an
+    # unhandled FileExistsError instead of returning a failed replay.
+    result = run_replay("PR-20", root)
+    assert result.verdict == "FAIL"
+    assert [f.path for f in result.fixture_problems] == ["results/RES-9001.yaml"]
+    assert "occupied" in result.fixture_problems[0].message
+    assert result.failed_legs == ["fixture-validity", "catch"]
+
+
+def test_snapshot_does_not_traverse_unexpected_directories(tmp_path):
+    import validate as validator
+
+    root = controlled_corpus(tmp_path)
+    nested = root / "results" / ".git" / "nested"
+    nested.mkdir(parents=True)
+    (nested / "SENTINEL.txt").write_text("sentinel", encoding="utf-8")
+    (root / "results" / ".git" / "config").write_text("x", encoding="utf-8")
+    dest = tmp_path / "snapshot"
+    assert validator._snapshot(root, dest) == []
+    # The entry itself is preserved under its own name and type, so
+    # the snapshot earns the same finding; nothing inside it is
+    # materialised.
+    assert (dest / "results" / ".git").is_dir()
+    assert not (dest / "results" / ".git").is_symlink()
+    assert list((dest / "results" / ".git").iterdir()) == []
+    assert validate(dest) == validate(root)
+
+
+def test_replay_pr20_reproduces_known_behavior(tmp_path):
+    result = run_replay("PR-20", controlled_corpus(tmp_path))
+    assert result.catch_ok
+    assert result.compat_ok
+    assert result.counts_ok
+    assert result.verdict == "PASS"
+    # the corpus composition is part of the result, zero counts included,
+    # so the vacuous historical false-alarm leg is visible as vacuous
+    assert result.counts["result"] == 0
+    assert result.exposure["eligible_results"] == 0
+    # the one disagreement — the candidate catches what the incumbent
+    # cannot — is recorded as a diagnostic and does not fail the replay
+    assert [(label, direction, f.code) for label, direction, f in result.disagreements] == [
+        ("catch antigen", "candidate-only", "ARTIFACT")
+    ]
+
+
+# --- replay review regressions (PR #53) -------------------------------------
+
+def test_incumbent_skips_artifact_check(repo, monkeypatch):
+    import validate as validator
+
+    add_result(repo)
+    calls = []
+    check = validator._check_artifacts
+
+    def tracked(add, data, rel):
+        calls.append(data["id"])
+        check(add, data, rel)
+
+    monkeypatch.setattr(validator, "_check_artifacts", tracked)
+    assert run_replay("PR-20", repo).verdict == "PASS"
+    # Each snapshot runs twice. Only the candidate checks artifacts.
+    assert calls.count("RES-0001") == 3
+    for rid in ("RES-9001", "RES-9002", "RES-9003"):
+        assert calls.count(rid) == 1
+
+
+@pytest.mark.parametrize("corpus, leg", [
+    ("historical", "compatibility"), ("catch", "catch"), ("compat", "compatibility"),
+])
+def test_replay_explains_duplicate_binding_findings(tmp_path, monkeypatch, corpus, leg):
+    import validate as validator
+
+    # The verdict compares lists. The set of disagreements cannot show
+    # a second copy of a finding already present in both runs.
+    repo = controlled_corpus(tmp_path)
+    add_result(repo, status="reproduced")
+    compare = validator._compare_pr20
+
+    def repeat_finding(root):
+        incumbent, binding, shadow = compare(root)
+        if root.name == corpus:
+            binding.append(next(f for f in binding if f.code == "CONF"))
+        return incumbent, binding, shadow
+
+    monkeypatch.setattr(validator, "_compare_pr20", repeat_finding)
+    result = run_replay("PR-20", repo)
+    assert result.failed_legs == [leg]
+    detail = result.catch_detail if leg == "catch" else result.compat_detail
+    label = "compatibility" if corpus == "compat" else corpus
+    assert f"binding findings differ on the {label} corpus" in detail
+    assert "(1 incumbent, 2 candidate)" in detail
+    assert "identical under incumbent and candidate on all three" not in result.compat_detail
+
+
+def test_replay_reports_an_incumbent_catch(tmp_path, monkeypatch):
+    import validate as validator
+
+    compare = validator._compare_pr20
+
+    def also_caught(root):
+        incumbent, binding, shadow = compare(root)
+        return incumbent + shadow, binding, shadow
+
+    monkeypatch.setattr(validator, "_compare_pr20", also_caught)
+    result = run_replay("PR-20", controlled_corpus(tmp_path))
+    assert result.failed_legs == ["catch"]
+    assert "incumbent reported ARTIFACT" in result.catch_detail
+    assert "all three corpora" not in result.compat_detail
+
+
+def test_replay_catch_is_pinned_to_the_planted_record(repo):
+    # A historical record with conflicting digests is not a second
+    # planted catch: the catch leg credits only RES-9001, and the
+    # historical hit is scored by the historical part of compatibility.
+    add_result(repo)
+    edit(repo, "results/RES-0001.yaml", lambda d: d["reproduction"]["artifacts"].append(
+        {"path": "out.csv", "sha256": "b" * 64}))
+    result = run_replay("PR-20", repo)
+    assert result.catch_ok
+    assert "reports 1" in result.catch_detail
+    assert "results/RES-9001.yaml" in result.catch_detail
+    assert not result.compat_ok
+    assert "on the historical corpus: 1" in result.compat_detail
+    assert "(RES-9002, RES-9003): 0" in result.compat_detail
+
+
+def test_replay_fails_when_a_schema_change_swallows_the_clean_fixture(repo):
+    # Reviewer's control: cap artifacts at 2 and RES-9002's four entries
+    # fail the schema in both runs, so the artifact loop never sees its
+    # same-path pair. The replay must not report a full PASS over a
+    # fixture that was never exercised.
+    edit(repo, "schemas/result.schema.yaml",
+         lambda d: d["properties"]["reproduction"]["properties"]["artifacts"].update(maxItems=2))
+    result = run_replay("PR-20", repo)
+    assert result.verdict == "FAIL"
+    assert not result.compat_ok
+    assert any(f.path == "results/RES-9002.yaml" for f in result.fixture_problems)
+    assert "results/RES-9002.yaml" in result.compat_detail
+
+
+def test_replay_catch_cannot_pass_on_a_historical_record_alone(repo):
+    # The schema rejects only the planted catch record; a conflicting
+    # historical record is also present. The catch leg must fail — it
+    # may not pass on the historical record's finding instead.
+    add_result(repo)
+    edit(repo, "results/RES-0001.yaml", lambda d: d["reproduction"]["artifacts"].append(
+        {"path": "out.csv", "sha256": "b" * 64}))
+    edit(repo, "schemas/result.schema.yaml", lambda d: d.update(
+        {"not": {"properties": {"id": {"const": "RES-9001"}}, "required": ["id"]}}))
+    result = run_replay("PR-20", repo)
+    assert result.verdict == "FAIL"
+    assert not result.catch_ok
+    assert any(f.path == "results/RES-9001.yaml" for f in result.fixture_problems)
+
+
+def test_replay_vacuity_follows_eligible_results_not_file_count(repo):
+    # One malformed result file raises the raw count to 1 while leaving
+    # zero eligible results: the exposure counts say so, and the
+    # historical leg is still recorded as vacuous.
+    (repo / "results" / "RES-0001.yaml").write_text("id: [\n", encoding="utf-8")
+    result = run_replay("PR-20", repo)
+    assert result.verdict == "PASS"
+    assert result.counts["result"] == 1
+    assert result.exposure["result_files"] == 1
+    assert result.exposure["eligible_results"] == 0
+    assert "RES-0001.yaml" in result.exposure["excluded"]
+    assert "vacuous" in format_replay_report(result)
+
+
+@pytest.mark.parametrize("paths, pairs", [
+    ([], 0),
+    (["out.csv"], 0),
+    (["out.csv", "other/out.csv"], 0),
+    (["out.csv", "out.csv"], 1),
+])
+def test_replay_reports_opportunities_within_a_result(tmp_path, paths, pairs):
+    root = controlled_corpus(tmp_path)
+    add_result(root)
+    edit(root, "results/RES-0001.yaml", lambda d: d["reproduction"].update(
+        artifacts=[{"path": path, "sha256": SHA} for path in paths]))
+    result = run_replay("PR-20", root)
+    assert result.verdict == "PASS"
+    assert result.exposure["eligible_results"] == 1
+    assert result.exposure["same_path_pairs"] == pairs
+    assert ("vacuous" in format_replay_report(result)) == (pairs == 0)
+
+
+def test_replay_does_not_infer_exposure_from_file_count(tmp_path, monkeypatch):
+    root = controlled_corpus(tmp_path)
+    add_result(root)
+    monkeypatch.setattr("validate._result_exposure", lambda root: None)
+    result = run_replay("PR-20", root)
+    assert result.counts["result"] == 1
+    report = format_replay_report(result)
+    assert "comparison opportunities unknown" in report
+    assert "vacuous" not in report
+
+
+def occupy_fixture_path(root, rel):
+    template = "results/RES-0001.yaml" if rel.startswith("results/") else "prereg/PRE-0001.yaml"
+    record = load_yaml(root / template)
+    record["id"] = Path(rel).stem
+    write(root, rel, record)
+    return record
+
+
+@pytest.mark.parametrize("rel", [
+    "prereg/PRE-9001.yaml", "results/RES-9001.yaml",
+    "prereg/PRE-9002.yaml", "results/RES-9002.yaml",
+    "prereg/PRE-9003.yaml", "results/RES-9003.yaml",
+])
+def test_replay_rejects_occupied_fixture_paths(tmp_path, rel):
+    # Replacing a pinned target makes its verification stale in both
+    # runs. Comparing their binding findings alone misses the overwrite.
+    root = controlled_corpus(tmp_path)
+    add_cast(root)
+    add_result(root)
+    record = occupy_fixture_path(root, rel)
+    pin = verification("VER-0001", "outsider", "human-external", target=record["id"])
+    pin["target_sha256"] = record_digest(record)
+    write(root, "verifications/VER-0001.yaml", pin)
+    assert validate(root) == []
+
+    result = run_replay("PR-20", root)
+    assert result.verdict == "FAIL"
+    assert [f.path for f in result.fixture_problems] == [rel]
+    assert "occupied" in result.fixture_problems[0].message
+    leg = "catch" if "9001" in rel else "compatibility"
+    assert result.failed_legs == ["fixture-validity", leg]
+    assert "all three corpora" not in format_replay_report(result)
+    assert result.incumbent_findings == []
+    assert result.counts["result"] == (2 if rel.startswith("results/") else 1)
+    assert load_yaml(root / rel) == record
+
+
+def test_replay_reports_all_collisions_before_planting(tmp_path, monkeypatch, capsys):
+    root = controlled_corpus(tmp_path)
+    add_result(root)
+    for rel in ("prereg/PRE-9001.yaml", "prereg/PRE-9003.yaml"):
+        occupy_fixture_path(root, rel)
+    (root / "results/RES-0001.yaml").unlink()
+    assert validate(root) == []
+
+    def forbidden(*args):
+        pytest.fail("neither fixture group has all its paths available")
+
+    monkeypatch.setattr("validate._plant_result", forbidden)
+    assert main(["--root", str(root), "--replay", "PR-20"]) == 1
+    report = capsys.readouterr().out
+    assert "Fixture validity: FAIL" in report
+    assert "prereg/PRE-9001.yaml" in report
+    assert "prereg/PRE-9003.yaml" in report
+    assert "false-alarm evidence is the compatibility leg" not in report
+    assert "VERDICT: FAIL" in report
+
+
+@pytest.mark.parametrize("directory", ["participants", "hypotheses"])
+@pytest.mark.parametrize("problem", ["missing", "null", "id-only"])
+def test_replay_needs_a_usable_first_record_for_each_reference(tmp_path, directory, problem):
+    root = controlled_corpus(tmp_path)
+    folder = root / directory
+    first = min(folder.glob("*.yaml"))
+    if problem == "missing":
+        shutil.rmtree(folder)
+        expected = directory + "/"
+    else:
+        # An ID alone is enough to copy, but cannot resolve as a record.
+        write(root, first.relative_to(root), {"id": first.stem} if problem == "id-only" else None)
+        expected = first.relative_to(root).as_posix()
+
+    result = run_replay("PR-20", root)
+    assert [(f.code, f.path) for f in result.fixture_problems] == [("FIXTURE", expected)]
+    assert result.verdict == "FAIL" and result.counts_ok
+    assert not result.catch_ok and not result.compat_ok
+    assert result.disagreements == []
+
+
+@pytest.mark.parametrize("directory", ["participants", "hypotheses", "prereg", "results"])
+def test_replay_rejects_misnamed_fixture_directories(tmp_path, directory, monkeypatch):
+    root = controlled_corpus(tmp_path)
+    actual = directory.capitalize()
+    (root / directory).rename(root / actual)
+
+    def forbidden(*args, **kwargs):
+        pytest.fail("the fixture would use a differently spelled directory")
+
+    monkeypatch.setattr("validate._plant_result", forbidden)
+    result = run_replay("PR-20", root)
+    assert result.verdict == "FAIL" and not result.catch_ok and not result.compat_ok
+    problem, = result.fixture_problems
+    assert problem.code == "FIXTURE" and problem.path == actual + "/"
+    assert directory + "/" in problem.message
+
+
+@pytest.mark.parametrize("occupied", [False, True])
+def test_replay_can_create_absent_output_directories_but_not_replace_files(tmp_path, occupied):
+    root = controlled_corpus(tmp_path)
+    for directory in ("prereg", "results"):
+        (root / directory).rmdir()
+        if occupied:
+            (root / directory).write_text("occupied", encoding="utf-8")
+
+    result = run_replay("PR-20", root)
+    if occupied:
+        assert result.verdict == "FAIL"
+        assert {f.path for f in result.fixture_problems} == {"prereg", "results"}
+    else:
+        assert result.verdict == "PASS"
+        assert not (root / "prereg").exists() and not (root / "results").exists()
+
+
+def test_replay_lists_bad_sources_and_occupied_paths_before_writing(tmp_path, monkeypatch, capsys):
+    root = controlled_corpus(tmp_path)
+    first = min((root / "participants").glob("*.yaml"))
+    first.write_bytes(b"\xff")
+    (root / "hypotheses/H-0001.yaml").write_text("id: [", encoding="utf-8")
+    write(root, "results/RES-9002.yaml", {})
+
+    def forbidden(*args, **kwargs):
+        pytest.fail("a shared fixture source is unusable")
+
+    monkeypatch.setattr("validate._plant_result", forbidden)
+    assert main(["--root", str(root), "--replay", "PR-20"]) == 1
+    report = capsys.readouterr().out
+    assert "Fixture validity: FAIL" in report and "VERDICT: FAIL" in report
+    for name in (first.relative_to(root).as_posix(), "hypotheses/H-0001.yaml", "results/RES-9002.yaml"):
+        assert name in report
+
+
+def test_replay_keeps_unrelated_historical_errors_separate(tmp_path):
+    root = controlled_corpus(tmp_path)
+    write(root, "hypotheses/H-9999.yaml", {})
+    result = run_replay("PR-20", root)
+    assert any(f.path == "hypotheses/H-9999.yaml" for f in result.incumbent_findings)
+    assert result.verdict == "PASS" and not result.fixture_problems
