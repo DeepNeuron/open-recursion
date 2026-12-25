@@ -81,6 +81,16 @@ the checks, find shared sources and preserve dissent. Try the
 [three-review challenge](skills/independent-review/README.md) offline
 or use the optional script with an [evidence trail](docs/evidence-trail.md).
 
+## Check whether a reviewed file changed
+
+A benchmark header can stay the same while the result changes underneath it.
+Use [revision-audit](skills/revision-audit/SKILL.md) to check the whole file
+and a selected line range separately. Try the [offline example](skills/revision-audit/README.md).
+
+```sh
+npx skills add DeepNeuron/open-recursion --skill revision-audit
+```
+
 ## Governance scaffold
 
 A draft constitution and a set of checkable records sit alongside this statement. They are unratified and await independent review.
