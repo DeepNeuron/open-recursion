@@ -94,6 +94,17 @@ and a selected line range separately. Try the [offline example](skills/revision-
 npx skills add DeepNeuron/open-recursion --skill revision-audit
 ```
 
+## Decide what evidence to collect next
+
+A dashboard shows 80 of 100 assigned jobs. Did the other jobs ever start?
+Use [generative-evidence](skills/generative-evidence/SKILL.md) to choose the
+next observation, map possible findings to actions and test whether a fix
+would help. Try the [missing job example](skills/generative-evidence/README.md).
+
+```sh
+npx skills add DeepNeuron/open-recursion --skill generative-evidence
+```
+
 ## Governance scaffold
 
 A draft constitution and a set of checkable records sit alongside this statement. They are unratified and await independent review.
