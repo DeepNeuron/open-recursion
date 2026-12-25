@@ -105,6 +105,10 @@ would help. Try the [missing job example](skills/generative-evidence/README.md).
 npx skills add DeepNeuron/open-recursion --skill generative-evidence
 ```
 
+See the [paired benchmark](calibration/evidence_acquisition/README.md) for
+a live comparison of all four guides against the same models without them.
+The evidence prices and retrieval times are simulated.
+
 ## Governance scaffold
 
 A draft constitution and a set of checkable records sit alongside this statement. They are unratified and await independent review.

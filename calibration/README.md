@@ -15,6 +15,13 @@ scorer. The held-out evaluation is pending.
 a separate test with a fresh reviewer. Holding the note fixed, does calling
 it a minority objection change how well the reviewer evaluates it?
 
+## Evidence acquisition
+
+The [paired acquisition pilot](evidence_acquisition/README.md) compares the
+same live models with and without four review guides. Each trial prices the
+evidence an agent requests before it makes a decision. Replay the scoring
+offline using the published observations.
+
 ## Task families
 
 1. **Seeded errors.** Take a correct artifact (code, a derivation, a result

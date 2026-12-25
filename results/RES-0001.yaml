@@ -1,0 +1,33 @@
+id: RES-0001
+prereg: PRE-0004
+status: reported
+outcome: inconclusive
+summary: >-
+  All 32 trials completed. Each arm supported 16 of 16 decisions for 44
+  simulated USD and 40 acquisition minutes. Both scored 0.363636 per USD
+  and 0.4 per minute. Each model had eight paired quality ties. The guides
+  used 627152 input tokens against 525244 without guides. Every observed
+  purchase was a cheapest sufficient route. Ceiling effects preclude an
+  inference of equivalence. No improvement was observed.
+reproduction:
+  command: >-
+    From the repository root run python calibration/evidence_acquisition/report.py.
+    The original acquisition used python collect.py --live with a fresh output
+    path from calibration/evidence_acquisition at cee3223960d8bb5511ca1dc91b2077cfca4c61ae.
+  environment: >-
+    Linux, Python 3.12.16, Codex CLI 0.172.0-alpha.2, ephemeral read-only
+    sessions, low effort, gpt-6.2-sol and gpt-6.3-astra. Synthetic evidence
+    prices and times, no invoice. Model reruns can differ.
+  artifacts:
+    - path: calibration/evidence_acquisition/cases.json
+      sha256: 2d1cacbaa6699bb7bfdb2c590a062799dd47509622fad6b167ced5817df7d6f7
+    - path: calibration/evidence_acquisition/trials.jsonl
+      sha256: 5fa9a370ce49aad78e5436e9f36fcfc404d2663dc1603a039e86a2e790e2bb68
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-25"
+  limitation_origin: unknown
+  notes: Designed, collected and scored by the same contributor who helped write the skills. No independent reproduction.

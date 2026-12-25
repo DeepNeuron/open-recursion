@@ -1,0 +1,39 @@
+id: PRE-0005
+hypothesis: H-0006
+risk_class: routine
+risk_class_rationale: >-
+  A bounded evaluation using synthetic menu choices only, with the same
+  read-only settings as PRE-0004. No training, operational action or model change.
+evaluation_data_sha256: 878fbbed970d249c49485ceeff2a7dc0e5fa1ea4312af5c1c8b4684b782b5c39
+design: >-
+  Separate exploratory follow-up after observing the ceiling in RES-0001.
+  Freeze calibration/evidence_acquisition/stress.json and the collector,
+  scorer and four guides in this commit. Use --stress with seed 177,
+  four cases per model, and two pairs per model submitted baseline first.
+  Same two models, budgets, two phases, full-text guide treatment, no tools,
+  four workers and fresh sessions as PRE-0004. Test integer feasibility,
+  shared upstream lineage, complementary file receipts and a binding
+  process threshold. Do not combine with the original run.
+metrics:
+  - One point per keyed decision with a sufficient set. Zero for failures, unsupported guesses or incorrect decisions.
+  - Total points per simulated dollar and separately per serial acquisition minute, pooled across these eight pairs only. Free decisions remain in totals.
+  - Report supported counts, correct choices, paired quality wins, losses and ties, token use, summed call times and per-model results.
+analysis_plan: >-
+  Apply the same joint rule as PRE-0004 to these eight pairs only.
+  Support requires strictly higher efficiency on both metrics and no
+  quality loss. Lower quality or either strictly lower efficiency refutes
+  the finite prediction. Otherwise inconclusive, including undefined
+  ratios. Invalid or over-budget orders buy nothing. Retain purchased
+  costs on decision errors. Any infrastructure, timeout or tool failure
+  makes the run failed-execution. Preserve every outcome. The design was
+  informed by the preceding results and cannot serve as confirmatory evidence.
+stop_conditions:
+  - Freeze before collection. At most 32 CLI invocations. One per phase, 180 seconds each. No reruns, substitution, early stopping for scores or additional arms.
+  - Stop on operator request or key leakage. Record failures and unrun observations.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-25"
+  limitation_origin: unknown
+  notes: The author knows the first pilot outcomes and wrote the follow-up cases. No independent key validation.

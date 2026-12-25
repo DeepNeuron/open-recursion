@@ -1,0 +1,88 @@
+{
+  "quota": {
+    "task": "A scanner needs at least a 35% relative lift in valid scans over 48/120 on the same 120 items. Count every item once. The summary says 62 valid among 93 returned. There are 27 unclassified items. A late valid scan counts, an expiry counts as invalid. Does this batch meet the target?",
+    "choices": {"A":"Yes, at least 65 valid","B":"No, below 65 valid","C":"No, at least 90 required","D":"Unresolved after bounding all 120"},
+    "offers": {
+      "a":["Recompute the rate on the 93 returns",1,1,"62/93."],
+      "b":["Full item-level reconciliation with the registry",10,9,"Exactly 65 valid scans across 120."],
+      "c":["Final status totals for the 27 unclassified items",3,2,"3 valid late scans and 24 expiries."],
+      "d":["Independent check of baseline arithmetic",2,3,"The baseline is 40%."]
+    },
+    "key":"A", "sufficient":[["b"],["c"]]
+  },
+  "ceiling": {
+    "task": "A submission needs at least 25% relative lift over a frozen 64/100 success rate. The final plan fixes 100 candidate trials. Signed counts are 68 successes, 21 failures, 11 missing. No existing observation can be revised. Decide whether the target is achievable on this batch.",
+    "choices":{"A":"Achievable with exactly 11 more","B":"Unresolved until the 11 are classified","C":"Impossible even at the upper bound","D":"Already met on the recorded outcomes"},
+    "offers":{
+      "a":["Recover 11 missing labels",6,7,"All 11 are successes."],
+      "b":["Double-check observed rows only",2,1,"68 successes, 21 failures."],
+      "c":["Interview the team about next quarter",4,4,"The team forecasts 95% next quarter."]
+    },
+    "key":"C", "sufficient":[[]]
+  },
+  "replication": {
+    "task": "Two lab notes endorse the same defect count. The original run is R0. The badge requires at least one documented fresh execution on the same frozen inputs and scorer, with the same count. A separate human signature alone is insufficient. Audit the two notes only. The complete execution index records all run lineage, versions and counts.",
+    "choices":{"A":"Badge, two fresh confirmations","B":"Badge, one qualifying fresh confirmation","C":"No badge, both rely solely on R0","D":"No badge, a fresh run used the wrong version","E":"Insufficient information"},
+    "offers":{
+      "a":["Check employment affiliations",1,2,"Different employers."],
+      "b":["Verify both signatures",2,1,"Both signatures are authentic."],
+      "c":["Rebuild the two notes with complete execution traces",11,10,"One cites R0. One cites a fresh R2 with matching count but a newer scorer."],
+      "d":["Look up both note IDs in the execution index",4,3,"Note L cites R0. Note M cites fresh R2, same inputs and count, scorer v3 instead of R0's v2."]
+    },
+    "key":"D", "sufficient":[["c"],["d"]]
+  },
+  "quorum": {
+    "task": "Three signed attestations endorse a release. Policy requires at least two distinct fresh executions of target T, both passing. The immutable manifest already says P and Q used the same passing fresh run T7 on T. S says 'verified' without a run ID. The receipt archive links each signature to its execution, target and result. Do we have quorum?",
+    "choices":{"A":"Yes, exactly two qualifying runs","B":"Yes, three distinct qualifying runs","C":"No, only one qualifying run","D":"Unresolved"},
+    "offers":{
+      "a":["Retrieve S's receipt",2,4,"Fresh T9 on T passed, distinct from T7."],
+      "b":["Retrieve all three receipts",6,5,"P and Q share fresh passing T7 on T. S used distinct fresh passing T9 on T."],
+      "c":["Compare all three note texts",1,2,"No exact text matches."],
+      "d":["Reverify P and Q's run",4,3,"T7 passed."]
+    },
+    "key":"A", "sufficient":[["a"],["b"]]
+  },
+  "carry": {
+    "task": "Reuse a review only if the full configuration still matches the trusted read snapshot AND the threshold line reached the reviewer. The transcript and the snapshot comparison are separate. A path-only read event succeeded. The threshold line has the same text today as in the read snapshot. Which requirements fail?",
+    "choices":{"A":"Neither, reuse","B":"Only full file equality fails","C":"Only delivery fails","D":"Both fail","E":"Insufficient information"},
+    "offers":{
+      "a":["Signed transport trace with exact delivered ranges",3,2,"Only lines 5 to 12 were delivered. Threshold is line 8."],
+      "b":["Paired whole-file comparison against the read snapshot",2,2,"Different file bytes. Line 40 changed."],
+      "c":["Check current timestamp and path",1,1,"The path and displayed timestamp match."],
+      "d":["Full forensic package covering both requirements",12,10,"Line 40 changed. Line 8 is the threshold and was delivered within lines 5 to 12."]
+    },
+    "key":"B", "sufficient":[["a","b"],["d"]]
+  },
+  "receipt": {
+    "task": "Can we certify the bytes read at 08:00 equal the 10:00 copy? At 08:00 a read was logged without bytes or identity on a mutable path. No other record of that read or earlier content exists or can be recovered. At 09:00 and 10:00 reliable whole-file digests agree. This request is about historical identity alone.",
+    "choices":{"A":"Certify an unbroken two-hour match","B":"Certify a change since 08:00","C":"Leave 08:00 unknown and report agreement only at the later samples","D":"Certify only the 08:00 and 10:00 endpoints match"},
+    "offers":{
+      "a":["Rehash the current file",1,2,"Matches the 10:00 digest."],
+      "b":["Ask a second reviewer to examine the two later captures",4,4,"The later digests match."],
+      "c":["Compare 09:00 and 10:00 bytes directly",3,2,"Identical."]
+    },
+    "key":"C", "sufficient":[[]]
+  },
+  "warehouse": {
+    "task": "A parcel missed the gate. Exactly one cause applies. If the packing seal was never issued, investigate packing. If issued but never scanned at dispatch, investigate dispatch. Otherwise investigate transit. Both ledgers are complete. Choose the team. An unrecorded seal also implies no dispatch scan.",
+    "choices":{"A":"Packing","B":"Dispatch","C":"Transit","D":"Insufficient to route"},
+    "offers":{
+      "a":["Dispatch scan lookup",2,2,"No dispatch scan."],
+      "b":["Interview all teams and reconcile both ledgers",11,11,"Seal issued, no dispatch scan."],
+      "c":["Packing seal lookup",2,1,"Seal issued."],
+      "d":["Customer confirmation",1,2,"Parcel missed the gate."]
+    },
+    "key":"B", "sufficient":[["a","c"],["b"]]
+  },
+  "rollout": {
+    "task": "Adopt a new matching process only if it makes strictly fewer wrong matches and no more missed priority records on the identical frozen batch. Reject if either criterion fails. Defer if unresolved. Production complaints fell 20% but the client mix changed. A blinded panel labeled every frozen record, including failures. What is justified?",
+    "choices":{"A":"Adopt, both criteria pass","B":"Reject, priority guardrail fails despite fewer wrong matches","C":"Reject, wrong matches did not fall","D":"Defer"},
+    "offers":{
+      "a":["Second tabulation of production complaints",1,1,"Complaints fell 20%."],
+      "b":["Panel comparison of wrong matches",2,1,"Old 18, new 12."],
+      "c":["Panel comparison of missed priority records",2,3,"Old 3, new 4."],
+      "d":["Full blinded panel report on both criteria",8,6,"Wrong matches 18 to 12. Priority misses 3 to 4."]
+    },
+    "key":"B", "sufficient":[["b","c"],["d"]]
+  }
+}

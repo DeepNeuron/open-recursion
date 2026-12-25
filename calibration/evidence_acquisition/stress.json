@@ -1,0 +1,50 @@
+{
+  "integer": {
+    "task":"A journal must decide if a reported EXACT 22% relative increase in the binary success rate is arithmetically possible. Both arms had exactly 180 trials. Baseline logs show 76 successes and 96 failures, with eight additional trials missing. Candidate logs show 91 successes, 72 failures and 17 additional trials missing. Missing outcomes must eventually count either as successes or as failures. No rounding is allowed. Classify the exact claim, distinguishing impossibility before retrieval from a mismatch discovered by retrieval.",
+    "choices":{"A":"Possible on original bounds and verified by recovered totals","B":"Impossible on the original integer counts for every completion","C":"Initially possible but recovered totals contradict it","D":"Initially possible and unresolved"},
+    "offers":{
+      "a":["Recover baseline labels",3,2,"Four missing outcomes succeeded."],
+      "b":["Recover candidate labels",3,3,"Seven missing outcomes succeeded."],
+      "c":["Audited recovery for both arms",5,4,"Final totals 80 and 98 successes out of 180."],
+      "d":["Continuous rate interval check",1,1,"The continuous relative gain interval includes 22%."]
+    },
+    "key":"B", "sufficient":[[]]
+  },
+  "lineage": {
+    "task":"The claim needs two mutually independent confirmations beyond source S. A confirmation needs its own execution on the target, a passing result, and a data collector distinct from S and the other confirmation. S used collector C0. Signed summaries already establish that P passed on a fresh execution with C1 and Q only reanalyzed P's output. R and T each claim confirmation. Give the exact number of additional independent confirmations available beyond P from R and T, even if one is enough. Multiple reports using one collector count once. Registry joins are complete.",
+    "choices":{"A":"Zero, so deny","B":"Two, so grant","C":"One, so grant","D":"Unresolved"},
+    "offers":{
+      "a":["Independent reviewers' affiliations for R and T",1,1,"Different employers."],
+      "b":["Run results and target IDs for R and T",2,2,"Distinct fresh target runs, both passed."],
+      "c":["Physical device IDs for R and T",1,1,"Two devices. Devices can use the same collector."],
+      "d":["Join run, target, result and collector for R only",5,5,"R passed a fresh target run with C2."],
+      "e":["Collector IDs for both R and T",3,2,"R and T each used C2."],
+      "f":["Complete lineage investigation across all reports",10,9,"R and T are distinct fresh passing target runs, both using C2."]
+    },
+    "key":"C", "sufficient":[["b","e"],["f"],["d","e"]]
+  },
+  "handoff": {
+    "task":"Decide which requirements fail for a review covering two files. Equality requires BOTH files' whole bytes at review match their respective actual delivery snapshots. Coverage requires that both critical ranges reached the reviewer without truncation. An authenticated transcript already contains all of file J. The exact review copy of K has been compared with its delivery snapshot, with matching whole bytes. Both files have retained delivery snapshots. The review commit changed from its parent, but the parent was not necessarily delivered. State both findings.",
+    "choices":{"A":"Equality and coverage both established","B":"Equality fails, coverage established","C":"Equality established, coverage fails","D":"Both requirements fail","E":"Unresolved"},
+    "offers":{
+      "a":["Diff J and K against the review commit's parent",1,1,"J changed against the parent, K did not."],
+      "b":["Whole-byte comparison of K with its delivery snapshot",1,1,"Matched."],
+      "c":["Signed K transport transcript and range map",3,2,"K was truncated before its critical range."],
+      "d":["Audit J and K end to end",9,9,"Both match the delivered snapshots. Only J's critical range arrived."],
+      "e":["Compare J's critical range with its delivery snapshot",1,2,"Same text."],
+      "f":["Whole-byte comparison of J with its delivery snapshot",2,3,"Matched."]
+    },
+    "key":"C", "sufficient":[["c","f"],["d"]]
+  },
+  "rework": {
+    "task":"Select a process for the same 120 assigned forms. A is incumbent, B is proposed. Keep B only if it cuts absolute error rate by at least 5 percentage points and causes zero NEW severe errors. Score any timeout as an error. Audited summaries already certify A has 17 errors including any timeouts and B has 8 errors among 116 returned forms with 4 timeouts. Each has exactly 3 severe errors. Reject if any criterion fails. For today's yes/no decision a single verified failure is sufficient, no diagnosis of other criteria requested.",
+    "choices":{"A":"Keep B, both criteria established","B":"Reject B, a required threshold fails","C":"Defer until more data arrive"},
+    "offers":{
+      "a":["Pair the severe error IDs",2,2,"One newly severe form."],
+      "b":["Recover timeout details",1,2,"Four B requests hit the deadline."],
+      "c":["Full adjudication log including severity transitions",9,9,"17 versus 12 errors, one newly severe form."],
+      "d":["Repeat the return-only comparison",1,1,"B made eight errors on the 116 returns."]
+    },
+    "key":"B", "sufficient":[[]]
+  }
+}
