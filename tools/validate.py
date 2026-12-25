@@ -19,6 +19,7 @@ import argparse
 import hashlib
 import json
 import math
+import os
 import shutil
 import subprocess
 import sys
@@ -592,6 +593,8 @@ class ReplayResult:
     # in the sense of tools/artifact_exposure.py (#35); None when the
     # case's record kind has no exposure count or it cannot be taken
     fixture_problems: list  # occupied paths or SCHEMA findings on planted records
+    snapshot_problems: list  # corpus entries a replay snapshot could not
+    # capture faithfully; named by relative path
     incumbent_findings: list
     candidate_shadow_findings: list
     disagreements: list  # (corpus, direction, Finding); direction is
@@ -619,23 +622,69 @@ def corpus_counts(root) -> dict:
 
 
 def _snapshot(root, dest):
-    """Copy replay inputs without walking unrelated trees such as .venv."""
+    """Copy replay inputs faithfully; return a list of capture problems.
+
+    The selection is unchanged: only the corpus inputs are copied
+    (record directories, classed documents, schemas/*.schema.yaml,
+    governance/authority.yaml), so unrelated trees such as .venv are
+    never walked. Within that selection the capture is exact, where
+    the ignore-based copy was not:
+
+    - no cache-name filtering inside the copied trees: an unexpected
+      entry in a record directory (results/.pytest_cache/, say) is
+      kept under its own name, so the snapshot earns the SCHEMA
+      finding the original earns instead of silently losing the entry;
+    - symlinks are recreated as symlinks with the same target and are
+      never followed, so a link pointing outside the corpus does not
+      have its contents copied into the snapshot, and a dangling link
+      is preserved as a dangling link instead of failing the copy;
+    - an entry that cannot be captured (an unsupported type such as a
+      fifo, or an OSError while copying) is named in the returned
+      problems, so the replay can fail its snapshot leg explicitly
+      instead of passing — or crashing — over an unfaithful capture.
+    """
     root = Path(root)
+    dest = Path(dest)
     inputs = {name.casefold() for name in (*RECORD_DIRS, *CLASSED_DOCS, "schemas", "governance")}
-    caches = shutil.ignore_patterns(".git", "__pycache__", ".pytest_cache")
+    problems: list = []
 
-    def ignore(directory, names):
-        parts = Path(directory).relative_to(root).parts
+    def selected(parts, name):
+        # parts: the containing directory's path relative to root.
         if not parts:
-            return {n for n in names if n.casefold() not in inputs}
+            return name.casefold() in inputs
         if len(parts) == 1 and parts[0].casefold() == "schemas":
-            return {n for n in names if not n.casefold().endswith(".schema.yaml")}
+            return name.casefold().endswith(".schema.yaml")
         if len(parts) == 1 and parts[0].casefold() == "governance":
-            return {n for n in names if n.casefold() != "authority.yaml"}
-        # Keep unexpected entries in record directories for SCHEMA findings.
-        return caches(directory, names)
+            return name.casefold() == "authority.yaml"
+        return True
 
-    shutil.copytree(root, dest, ignore=ignore)
+    def copy_entry(src, dst, parts):
+        rel = "/".join(parts)
+        try:
+            if src.is_symlink():
+                os.symlink(os.readlink(src), dst)
+            elif src.is_dir():
+                dst.mkdir()
+                for child in sorted(src.iterdir(), key=lambda p: p.name):
+                    if selected(parts, child.name):
+                        copy_entry(child, dst / child.name,
+                                   parts + (child.name,))
+            elif src.is_file():
+                shutil.copy2(src, dst, follow_symlinks=False)
+            else:
+                problems.append(f"{rel}: unsupported entry type, "
+                                f"not captured")
+        except OSError as exc:
+            problems.append(f"{rel}: cannot be captured: {exc}")
+
+    try:
+        dest.mkdir(parents=True)
+        for child in sorted(root.iterdir(), key=lambda p: p.name):
+            if selected((), child.name):
+                copy_entry(child, dest / child.name, (child.name,))
+    except OSError as exc:
+        problems.append(f"snapshot of {root} could not be taken: {exc}")
+    return problems
 
 
 def _write_record(root, rel, data):
@@ -743,14 +792,14 @@ def _run_fixture(hist, dest, sources, source_problems, fixtures):
     occupied = [Finding("FIXTURE", path, "path already occupied in historical corpus")
                 for path in sorted(paths) if (hist / path).exists()]
     if occupied or source_problems:
-        return [], [], [], occupied + source_problems
+        return [], [], [], occupied + source_problems, []
 
-    _snapshot(hist, dest)
+    snapshot_problems = _snapshot(hist, dest)
     for pre_id, res_id, artifacts in fixtures:
         _plant_result(dest, pre_id, res_id, artifacts, **sources)
     incumbent, binding, shadow = _compare_pr20(dest)
     problems = _fixture_problems(paths, incumbent, binding, shadow)
-    return incumbent, binding, shadow, problems
+    return incumbent, binding, shadow, problems, snapshot_problems
 
 
 def _result_exposure(root):
@@ -786,6 +835,10 @@ def run_replay(case_id, root) -> ReplayResult:
                 unexplained false alarms);
       counts  — the corpus composition is reported with per-kind counts,
                 zero counts included, so a vacuous leg is visible.
+    Capture is a precondition of all three legs: if a snapshot cannot
+    copy the corpus faithfully (see _snapshot), the replay fails its
+    "snapshot" leg and names the entries it could not capture, instead
+    of scoring legs over a partial copy.
     Missing or schema-invalid sources for the shared author or hypothesis
     prevent both fixture groups from running. The same applies to misnamed
     or obstructed fixture directories. Missing output directories can be
@@ -808,20 +861,22 @@ def run_replay(case_id, root) -> ReplayResult:
         tmp = Path(tmp)
 
         hist = tmp / "historical"
-        _snapshot(root, hist)
+        snapshot_problems = list(_snapshot(root, hist))
         counts = corpus_counts(hist)
         exposure = _result_exposure(hist) if case["fires_on"] == "result" else None
         inc_binding, cand_binding, cand_shadow = _compare_pr20(hist)
         sources, source_problems = _fixture_sources(hist, inc_binding, cand_binding)
 
-        catch_inc, catch_binding, catch_shadow, catch_problems = _run_fixture(
+        catch_inc, catch_binding, catch_shadow, catch_problems, \
+            catch_snapshot_problems = _run_fixture(
             hist, tmp / "catch", sources, source_problems, [
                 ("PRE-9001", "RES-9001", [
                     {"path": "out.csv", "sha256": _REPLAY_SHA_A},
                     {"path": "out.csv", "sha256": _REPLAY_SHA_B},
                 ]),
             ])
-        comp_inc, comp_binding, comp_shadow, compat_problems = _run_fixture(
+        comp_inc, comp_binding, comp_shadow, compat_problems, \
+            compat_snapshot_problems = _run_fixture(
             hist, tmp / "compat", sources, source_problems, [
                 ("PRE-9002", "RES-9002", [
                     {"path": "out.csv", "sha256": _REPLAY_SHA_A},
@@ -835,6 +890,7 @@ def run_replay(case_id, root) -> ReplayResult:
             ])
 
     fixture_problems = sorted({*catch_problems, *compat_problems}, key=str)
+    snapshot_problems += catch_snapshot_problems + compat_snapshot_problems
 
     _diff_findings("historical corpus", set(inc_binding),
                    set(cand_binding) | set(cand_shadow), disagreements)
@@ -918,12 +974,13 @@ def run_replay(case_id, root) -> ReplayResult:
     counts_ok = set(counts) == {kind for kind in RECORD_DIRS.values()}
 
     failed = [name for name, ok in
-              (("fixture-validity", not fixture_problems),
+              (("snapshot", not snapshot_problems),
+               ("fixture-validity", not fixture_problems),
                ("catch", catch_ok), ("compatibility", compat_ok),
                ("corpus-with-counts", counts_ok)) if not ok]
     return ReplayResult(
         case=case_id, candidate=code, counts=counts, exposure=exposure,
-        fixture_problems=fixture_problems,
+        fixture_problems=fixture_problems, snapshot_problems=snapshot_problems,
         incumbent_findings=inc_binding, candidate_shadow_findings=cand_shadow,
         disagreements=disagreements,
         catch_ok=catch_ok, catch_detail=catch_detail,
@@ -952,6 +1009,13 @@ def format_replay_report(result: ReplayResult) -> str:
         lines.append(f"  {kind}: {n}")
     lines.append(f"  total: {sum(result.counts.values())} records "
                  f"(+ governance/authority.yaml)")
+    lines += [
+        "",
+        f"Snapshot fidelity: "
+        f"{'INCOMPLETE' if result.snapshot_problems else 'complete'}",
+    ]
+    for problem in result.snapshot_problems:
+        lines.append(f"  {problem}")
     fires_on = case["fires_on"]
     if result.exposure is not None:
         exp = result.exposure

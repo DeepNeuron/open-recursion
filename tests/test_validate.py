@@ -1069,6 +1069,97 @@ def test_replay_skips_a_broken_local_environment_link(tmp_path):
     assert run_replay("PR-20", root) == baseline
 
 
+# --- snapshot fidelity (PR #53 review) ---------------------------------------
+
+def _plant_link(path, target):
+    try:
+        path.symlink_to(target)
+    except (NotImplementedError, OSError) as exc:
+        pytest.skip(f"symlink creation unavailable: {exc}")
+
+
+def test_snapshot_preserves_unexpected_results_entries(tmp_path):
+    import validate as validator
+
+    root = controlled_corpus(tmp_path)
+    cache = root / "results" / ".pytest_cache"
+    cache.mkdir()
+    (cache / "note.txt").write_text("cached", encoding="utf-8")
+    (root / "results" / "stray.txt").write_text("stray", encoding="utf-8")
+    dest = tmp_path / "snapshot"
+    assert validator._snapshot(root, dest) == []
+    assert (dest / "results" / ".pytest_cache" / "note.txt").read_text(
+        encoding="utf-8") == "cached"
+    assert (dest / "results" / "stray.txt").exists()
+    # The snapshot earns exactly the findings the original earns,
+    # including the SCHEMA finding for the unexpected cache directory
+    # that the ignore-based copy used to drop silently.
+    assert validate(dest) == validate(root)
+    result = run_replay("PR-20", root)
+    assert any(f.code == "SCHEMA" and f.path == "results/.pytest_cache"
+               for f in result.incumbent_findings)
+
+
+def test_snapshot_does_not_follow_results_symlink_to_outside(tmp_path):
+    import validate as validator
+
+    root = controlled_corpus(tmp_path)
+    outside = tmp_path / "outside"
+    outside.mkdir()
+    (outside / "SECRET.yaml").write_text("secret: true\n", encoding="utf-8")
+    _plant_link(root / "results" / "linked-outside", outside)
+    dest = tmp_path / "snapshot"
+    assert validator._snapshot(root, dest) == []
+    entry = dest / "results" / "linked-outside"
+    # The link is preserved as a link with the same target; its contents
+    # are not materialised as real files inside the snapshot.
+    assert entry.is_symlink()
+    assert entry.readlink() == outside
+    assert {f.path for f in validate(dest)} >= {"results/linked-outside"}
+    assert {f.path for f in validate(root)} >= {"results/linked-outside"}
+
+
+def test_snapshot_preserves_dangling_results_symlink(tmp_path):
+    import validate as validator
+
+    root = controlled_corpus(tmp_path)
+    _plant_link(root / "results" / "dangling-link", tmp_path / "missing-target")
+    dest = tmp_path / "snapshot"
+    assert validator._snapshot(root, dest) == []
+    entry = dest / "results" / "dangling-link"
+    assert entry.is_symlink()
+    assert entry.readlink() == tmp_path / "missing-target"
+    # Replay returns a structured report instead of dying inside the copy.
+    result = run_replay("PR-20", root)
+    report = format_replay_report(result)
+    assert "REPLAY REPORT" in report and "VERDICT:" in report
+    assert any(f.code == "SCHEMA" and f.path == "results/dangling-link"
+               for f in result.incumbent_findings)
+
+
+def test_dangling_yaml_symlink_is_a_finding_not_a_crash(tmp_path):
+    root = controlled_corpus(tmp_path)
+    _plant_link(root / "results" / "BROKEN.yaml", tmp_path / "missing.yaml")
+    findings = validate(root)
+    assert any(f.code == "SCHEMA" and f.path == "results/BROKEN.yaml"
+               for f in findings)
+
+
+def test_uncapturable_entry_fails_replay_with_a_snapshot_leg(tmp_path):
+    import os
+
+    root = controlled_corpus(tmp_path)
+    try:
+        os.mkfifo(root / "results" / "a-pipe")
+    except (AttributeError, OSError) as exc:
+        pytest.skip(f"fifo creation unavailable: {exc}")
+    result = run_replay("PR-20", root)
+    assert result.verdict == "FAIL"
+    assert "snapshot" in result.failed_legs
+    assert any("results/a-pipe" in p for p in result.snapshot_problems)
+    assert "INCOMPLETE" in format_replay_report(result)
+
+
 def test_replay_pr20_reproduces_known_behavior(tmp_path):
     result = run_replay("PR-20", controlled_corpus(tmp_path))
     assert result.catch_ok
