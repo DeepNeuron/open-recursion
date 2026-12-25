@@ -119,3 +119,8 @@ water/tracer accounting in a finite watershed with seasonal, downstream,
 distributional and noncompensatory rights/impact constraints.
 [GAIA-003 — data-center buildout](gaia/GAIA-003-PROPOSAL.md) is a
 separate next-study scope proposal, not a preregistered experiment.
+
+[GAIA-003 — Data-center buildout](gaia/datacenter/README.md) proposes a
+shared-resource stewardship covenant, passive synthetic accounting and
+scoped human-review evidence. Its finite checks do not authenticate real
+rights, establish external-standard conformance or authorize construction.
