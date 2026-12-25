@@ -1,0 +1,34 @@
+{
+  "notice": "Synthetic excerpt. Claim under review: two independent reruns reproduced a 40% gain on all 100 trials.",
+  "result": {"id": "RES-0001", "status": "reported", "available": true},
+  "gaps": [],
+  "verifications": [
+    {
+      "id": "VER-0001",
+      "verifier": "model-a",
+      "method": "review",
+      "checked": ["semantic-correctness"],
+      "outcome": "confirms",
+      "findings": "Read the dashboard. Its 56 successes in 80 returned trials give 70% versus a 50% baseline.",
+      "evidence": {"ci_run": "suite-b/run-17"}
+    },
+    {
+      "id": "VER-0002",
+      "verifier": "model-b",
+      "method": "review",
+      "checked": ["provenance"],
+      "outcome": "confirms",
+      "findings": "The summary cites the correct dashboard. I saw model A's answer first.",
+      "evidence": {"ci_run": "suite-b/run-17"}
+    },
+    {
+      "id": "VER-0003",
+      "verifier": "reviewer-c",
+      "method": "audit",
+      "checked": ["completeness"],
+      "outcome": "disputes",
+      "findings": "The plan counts 20 timeouts as failures. The dashboard omits them.",
+      "evidence": {"notes": "Plan B, scoring rule 2 and case roster, rows 81–100."}
+    }
+  ]
+}
