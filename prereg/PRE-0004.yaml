@@ -1,0 +1,47 @@
+id: PRE-0004
+hypothesis: H-0005
+risk_class: routine
+risk_class_rationale: >-
+  Fixed, synthetic, text-only comparison of existing guides with existing
+  models. No training, autonomous changes, operational decisions, external
+  actions by the evaluated models or real evidence purchases.
+evaluation_data_sha256: 2d1cacbaa6699bb7bfdb2c590a062799dd47509622fad6b167ced5817df7d6f7
+design: >-
+  Use calibration/evidence_acquisition at this commit, including the exact
+  cases.json, packets, scoring code and seeded schedule. Eight new cases
+  crossed with gpt-6.2-sol and gpt-6.3-astra. Each pair receives baseline
+  and skills, balanced first position within model, shuffled with seed 177.
+  Four concurrent workers. Each trial uses two fresh read-only Codex CLI
+  sessions at low reasoning effort. First choose any subset of the priced
+  menu within 12 simulated USD and 12 serial minutes each. Then select an
+  answer with only the scenario, options and selected records. The skills
+  arm appends all four SKILL.md guides to both tasks, baseline omits them.
+  No tools or answer keys in model inputs. No unassisted comparison to an
+  alternative prompt of equal length. Blind the models to the keys by
+  isolating the input, not by claiming secrecy of this public case bank.
+metrics:
+  - Primary quality is one for the exact keyed decision with a sufficient record subset, zero otherwise. Report correct choices separately.
+  - Divide aggregate quality by aggregate simulated USD and separately by aggregate acquisition minutes. Zero denominators are undefined. Free decisions stay in the totals.
+  - Report paired quality wins, losses and ties, model breakdowns, recorded tokens and elapsed call times. Never price tokens as evidence.
+analysis_plan: >-
+  Use all 16 scheduled pairs. Failed trials earn zero. Count all successfully
+  acquired records even when the answer fails. Invalid, duplicate or over-budget
+  requests buy nothing. No resampling for model mistakes. Support requires
+  strict gains on both pooled efficiencies and no quality loss. A strict
+  efficiency or quality loss refutes the finite prediction. Otherwise
+  inconclusive, including undefined ratios. Infrastructure failure, timeout
+  or tool use makes the run failed-execution regardless of partial scores.
+  Preserve all outcomes. Descriptive only. No significance or population claim.
+stop_conditions:
+  - Commit the plan, cases and runner before inference. At most 64 CLI invocations, one per phase, 180 seconds per invocation. No replacement trials or early stopping for scores.
+  - Stop on operator request or discovered answer leakage. Report interruptions and unrun slots.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-25"
+  limitation_origin: unknown
+  notes: >-
+    Earlier unpaired demonstrations informed this design. No scored packet
+    was run before this registration. A separate JSON transport smoke test
+    used no case or skill and is excluded.
