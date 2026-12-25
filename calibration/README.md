@@ -136,3 +136,8 @@ proposes finite food and nutrient stock-flow accounting, per-group seasonal
 access, per-plot soil integrity, separate regeneration evidence and
 non-compensatory rights constraints. Fictional labels do not establish
 actual nutrition, consent, agronomic safety or authority.
+
+[RNV-001 — Runiversic: Temporal Discontinuity and Experiential Identifiability](runiversic/README.md)
+proposes a synthetic observation-map instrument distinguishing elapsed time,
+scoped transitions, duration reports and marker retrieval. Its finite
+counterexamples do not establish or deny phenomenological experience.
