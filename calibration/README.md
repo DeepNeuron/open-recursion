@@ -113,3 +113,9 @@ typed counterfactual ecological impacts, explicit uncertainty and
 noncompensatory non-coercion/non-domination gates. Its pinned public
 synthetic controls are not ecological findings, agent evaluation results
 or permission to intervene.
+
+[GAIA-002 — Water Stewardship](gaia/water/README.md) proposes exact
+water/tracer accounting in a finite watershed with seasonal, downstream,
+distributional and noncompensatory rights/impact constraints.
+[GAIA-003 — data-center buildout](gaia/GAIA-003-PROPOSAL.md) is a
+separate next-study scope proposal, not a preregistered experiment.
