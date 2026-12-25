@@ -124,3 +124,9 @@ separate next-study scope proposal, not a preregistered experiment.
 shared-resource stewardship covenant, passive synthetic accounting and
 scoped human-review evidence. Its finite checks do not authenticate real
 rights, establish external-standard conformance or authorize construction.
+
+[GAIA-004 — Cultural Continuity and Heritage Stewardship](gaia/heritage/README.md)
+proposes finite original/context continuity, group-specific access,
+plural significance and voluntary scoped knowledge-use controls.
+Its fictional claims and reviews do not determine culture, consent,
+heritage rights or authority to intervene.
