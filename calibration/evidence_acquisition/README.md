@@ -44,15 +44,51 @@ among the sufficient routes in the key.
 | warehouse | a, c | B | 4 | 3 |
 | rollout | b, c | B | 4 | 4 |
 
+## Exploratory follow-up
+
+After observing the first ceiling, we [registered a separate test](https://github.com/DeepNeuron/open-recursion/commit/3b0dfbcb06f254f0abb44b2184ab7deb4955486e)
+with [four more cases](stress.json). See [H-0006](../../hypotheses/H-0006.yaml),
+[PRE-0005](../../prereg/PRE-0005.yaml), [RES-0002](../../results/RES-0002.yaml)
+and the [second ledger](stress.jsonl). This test was designed in response
+to the first result. We report it separately.
+
+**Another ceiling.** Each arm scored 8/8 for $20 and 18 simulated minutes
+(0.400 per USD and 0.444 per minute). There were 8 paired ties and no wins,
+losses or failed trials. All four combinations chose the following routes.
+
+| Case | Bought | Answer | Why sufficient |
+| --- | --- | --- | --- |
+| integer | none | B | A ratio of 61/50 requires a baseline count divisible by 50. No integer from 76 through 84 qualifies. |
+| lineage | b, e | C | Two passing executions share collector C2. They add one independent source beyond P. |
+| handoff | c, f | C | J matches in full. K's critical range was truncated. |
+| rework | none | B | Five fewer errors in 120 forms gives 4.17 percentage points. That misses the required five regardless of the severity check. |
+
+| Model | Arm | Supported | Input tokens | Of which cached | Output tokens | Call seconds, summed |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Sol | Baseline | 4/4 | 135,765 | 126,464 | 110 | 63.209 |
+| Sol | Four guides | 4/4 | 159,687 | 120,832 | 128 | 63.228 |
+| Astra | Baseline | 4/4 | 122,349 | 84,224 | 116 | 64.926 |
+| Astra | Four guides | 4/4 | 148,343 | 100,352 | 76 | 64.928 |
+
+Input tokens rose from 258,114 to 308,030 (+19.3%). The observed tradeoff
+on both exercises favors the shorter prompt when input tokens matter.
+These scenarios already give the agent the decision rule and a menu of
+checks. In particular, they skip the work of inventing a useful measurement.
+A more informative future test would require the agent to propose a check
+from an incomplete brief, see its result and decide whether to buy another.
+Freeze a grading rubric and have independent reviewers score it blind.
+
 ## Replay the scoring
 
-From the repository root with Python 3.12, run the following. The first
-command needs only the standard library. The other checks use the repository's
+From the repository root with Python 3.12, run the following. The first two
+commands need only the standard library. The other checks use the repository's
 test dependencies.
 
 ```sh
 python calibration/evidence_acquisition/report.py
+python calibration/evidence_acquisition/report.py --stress
 python tools/verify_artifacts.py results/RES-0001.yaml --artifact-root .
+python tools/verify_artifacts.py results/RES-0002.yaml --artifact-root .
 python -m pytest tests/test_evidence_acquisition.py -q
 ```
 
@@ -117,6 +153,7 @@ sessions, low reasoning effort, a 180-second timeout per call and four
 workers. The schedule balances submission order within each model.
 Concurrent calls can finish in a different order. The runner refuses to
 overwrite an existing file. Keep new results separate from the original.
+To run the follow-up instead (up to 32 calls), pass `--stress` to both commands.
 
 ```sh
 python calibration/evidence_acquisition/collect.py --live fresh.jsonl

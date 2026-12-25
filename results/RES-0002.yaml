@@ -1,0 +1,33 @@
+id: RES-0002
+prereg: PRE-0005
+status: reported
+outcome: inconclusive
+summary: >-
+  The separate exploratory follow-up also reached the ceiling. All 16
+  trials completed. Both arms scored 8 of 8 supported decisions, each
+  spending 20 simulated USD and 18 simulated minutes. Each scored 0.4 per
+  USD and 0.444444 per minute. Four paired quality ties per model. Guide
+  input was 308030 tokens versus 258114 without guides. No claim of
+  general equivalence or improvement.
+reproduction:
+  command: >-
+    From the repository root run python calibration/evidence_acquisition/report.py --stress.
+    Live collection used python collect.py --live --stress with a fresh output
+    path in calibration/evidence_acquisition at 3b0dfbcb06f254f0abb44b2184ab7deb4955486e.
+  environment: >-
+    Linux, Python 3.12.16, Codex CLI 0.172.0-alpha.2, ephemeral read-only
+    sessions, low effort, gpt-6.2-sol and gpt-6.3-astra. Synthetic evidence
+    prices and times, no invoice. Model reruns can differ.
+  artifacts:
+    - path: calibration/evidence_acquisition/stress.json
+      sha256: 878fbbed970d249c49485ceeff2a7dc0e5fa1ea4312af5c1c8b4684b782b5c39
+    - path: calibration/evidence_acquisition/stress.jsonl
+      sha256: aefce3b47d814648515071e633e2ad9c4e77e61a50280f15cb6f2f4d9a3decfe
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-25"
+  limitation_origin: unknown
+  notes: Same author, models and scoring rule as the first pilot. Informed by RES-0001. No independent reproduction.

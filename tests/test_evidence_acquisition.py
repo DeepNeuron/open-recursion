@@ -143,3 +143,55 @@ def test_duplicate_fields_and_invalid_telemetry(pilot):
     row["calls"][0]["cached_input_tokens"] = 15
     with pytest.raises(ValueError):
         r.check(row, slot)
+
+
+def test_followup_is_separate_and_frozen(pilot):
+    b, _, r = pilot
+    reg = yaml.safe_load((ROOT / "prereg" / "PRE-0005.yaml").read_text(encoding="utf8"))
+    digest = hashlib.sha256((PILOT / "stress.json").read_bytes()).hexdigest()
+    assert reg["evaluation_data_sha256"] == digest
+    assert set(b.CASES).isdisjoint(b.STRESS)
+    assert len(set(b.schedule(b.STRESS))) == 16
+    with pytest.raises(ValueError):
+        r.evaluate(r.load(PILOT / "trials.jsonl"), b.STRESS)
+
+
+def test_arithmetic_keys(pilot):
+    b, _, _ = pilot
+    # Integer arithmetic on the planned denominators, without rounding.
+    assert 64 * 100 < 48 * 135 <= 65 * 100
+    assert (68 + 11) * 100 < 64 * 125
+    assert not any(100 * new == 122 * old
+                   for old in range(76, 85) for new in range(91, 109))
+    assert (17 - (8 + 4)) * 100 < 5 * 120
+    for name, key in (("integer", "B"), ("rework", "B")):
+        assert b.score(b.STRESS[name], [], key)["quality"] == 1
+
+
+def test_two_partial_receipts_are_required(pilot):
+    b, _, _ = pilot
+    case = b.STRESS["handoff"]
+    for ids in (["c"], ["f"], ["c", "e"], ["a", "b", "c", "e"]):
+        assert b.score(case, ids, "C")["quality"] == 0
+    for ids in (["c", "f"], ["d"]):
+        assert b.score(case, ids, "C")["quality"] == 1
+
+
+def test_first_run_report_replays(pilot):
+    b, _, r = pilot
+    result = r.evaluate(r.load(PILOT / "trials.jsonl"))
+    assert result["outcome"] == "inconclusive"
+    assert result["pooled"]["paired"] == {"wins": 0, "ties": 16, "losses": 0}
+    for arm in b.ARMS:
+        totals = result["pooled"][arm]
+        assert (totals["supported"], totals["usd"], totals["minutes"]) == (16, 44, 40)
+
+
+def test_followup_report_replays(pilot):
+    b, _, r = pilot
+    result = r.evaluate(r.load(PILOT / "stress.jsonl"), b.STRESS)
+    assert result["outcome"] == "inconclusive"
+    assert result["pooled"]["paired"] == {"wins": 0, "ties": 8, "losses": 0}
+    for arm in b.ARMS:
+        totals = result["pooled"][arm]
+        assert (totals["supported"], totals["usd"], totals["minutes"]) == (8, 20, 18)
