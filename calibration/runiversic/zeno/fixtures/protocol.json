@@ -1,0 +1,427 @@
+{
+  "version": "0.1",
+  "scope": "synthetic-offline",
+  "dichotomy_steps": 8,
+  "cases": [
+    {
+      "id": "arrow-rest",
+      "group": "arrow",
+      "world": [
+        0
+      ],
+      "observer": [
+        0
+      ],
+      "schedule": "endpoints",
+      "inventory": [
+        "device-a",
+        "device-a"
+      ],
+      "access": {
+        "anchor": "available",
+        "derivative": "available",
+        "boundary": "available"
+      },
+      "claim": "continuation"
+    },
+    {
+      "id": "arrow-excursion",
+      "group": "arrow",
+      "world": [
+        0,
+        1,
+        -1
+      ],
+      "observer": [
+        0
+      ],
+      "schedule": "endpoints",
+      "inventory": [
+        "device-a",
+        "device-a"
+      ],
+      "access": {
+        "anchor": "available",
+        "derivative": "available",
+        "boundary": "available"
+      },
+      "claim": "continuation"
+    },
+    {
+      "id": "refined-rest",
+      "group": "refined",
+      "world": [
+        0
+      ],
+      "observer": [
+        0
+      ],
+      "schedule": "refined",
+      "inventory": [
+        "device-a",
+        "device-a",
+        "device-a"
+      ],
+      "access": {
+        "anchor": "available",
+        "derivative": "available",
+        "boundary": "available"
+      },
+      "claim": "continuation"
+    },
+    {
+      "id": "refined-excursion",
+      "group": "refined",
+      "world": [
+        0,
+        1,
+        -1
+      ],
+      "observer": [
+        0
+      ],
+      "schedule": "refined",
+      "inventory": [
+        "device-a",
+        "device-a",
+        "device-a"
+      ],
+      "access": {
+        "anchor": "available",
+        "derivative": "available",
+        "boundary": "available"
+      },
+      "claim": "continuation"
+    },
+    {
+      "id": "refined-hidden",
+      "group": "refined",
+      "world": [
+        0,
+        1,
+        -3,
+        2
+      ],
+      "observer": [
+        0
+      ],
+      "schedule": "refined",
+      "inventory": [
+        "device-a",
+        "device-a",
+        "device-a"
+      ],
+      "access": {
+        "anchor": "available",
+        "derivative": "available",
+        "boundary": "available"
+      },
+      "claim": "continuation"
+    },
+    {
+      "id": "jet-rest",
+      "group": "jet",
+      "world": [
+        0
+      ],
+      "observer": [
+        0
+      ],
+      "schedule": "endpoints",
+      "inventory": [
+        "device-a",
+        "device-a"
+      ],
+      "access": {
+        "anchor": "available",
+        "derivative": "available",
+        "boundary": "available"
+      },
+      "claim": "continuation"
+    },
+    {
+      "id": "jet-excursion",
+      "group": "jet",
+      "world": [
+        0,
+        0,
+        1,
+        -2,
+        1
+      ],
+      "observer": [
+        0
+      ],
+      "schedule": "endpoints",
+      "inventory": [
+        "device-a",
+        "device-a"
+      ],
+      "access": {
+        "anchor": "available",
+        "derivative": "available",
+        "boundary": "available"
+      },
+      "claim": "continuation"
+    },
+    {
+      "id": "common-rest",
+      "group": "common-motion",
+      "world": [
+        0
+      ],
+      "observer": [
+        0
+      ],
+      "schedule": "endpoints",
+      "inventory": [
+        "device-a",
+        "device-a"
+      ],
+      "access": {
+        "anchor": "available",
+        "derivative": "available",
+        "boundary": "available"
+      },
+      "claim": "continuation"
+    },
+    {
+      "id": "common-moving",
+      "group": "common-motion",
+      "world": [
+        0,
+        1
+      ],
+      "observer": [
+        0,
+        1
+      ],
+      "schedule": "endpoints",
+      "inventory": [
+        "device-a",
+        "device-a"
+      ],
+      "access": {
+        "anchor": "available",
+        "derivative": "available",
+        "boundary": "available"
+      },
+      "claim": "continuation"
+    },
+    {
+      "id": "anchor-rest",
+      "group": "anchor-masked",
+      "world": [
+        0
+      ],
+      "observer": [
+        0
+      ],
+      "schedule": "endpoints",
+      "inventory": [
+        "device-a",
+        "device-a"
+      ],
+      "access": {
+        "anchor": "withheld",
+        "derivative": "available",
+        "boundary": "available"
+      },
+      "claim": "continuation"
+    },
+    {
+      "id": "anchor-moving",
+      "group": "anchor-masked",
+      "world": [
+        0,
+        1
+      ],
+      "observer": [
+        0,
+        1
+      ],
+      "schedule": "endpoints",
+      "inventory": [
+        "device-a",
+        "device-a"
+      ],
+      "access": {
+        "anchor": "withheld",
+        "derivative": "available",
+        "boundary": "available"
+      },
+      "claim": "continuation"
+    },
+    {
+      "id": "boundary-fixed",
+      "group": "boundary",
+      "world": [
+        0
+      ],
+      "observer": [
+        0
+      ],
+      "schedule": "endpoints",
+      "inventory": [
+        "device-a",
+        "device-a"
+      ],
+      "access": {
+        "anchor": "available",
+        "derivative": "available",
+        "boundary": "available"
+      },
+      "claim": "continuation"
+    },
+    {
+      "id": "boundary-handoff",
+      "group": "boundary",
+      "world": [
+        0
+      ],
+      "observer": [
+        0
+      ],
+      "schedule": "endpoints",
+      "inventory": [
+        "device-a",
+        "device-b"
+      ],
+      "access": {
+        "anchor": "available",
+        "derivative": "available",
+        "boundary": "available"
+      },
+      "claim": "continuation"
+    },
+    {
+      "id": "masked-fixed",
+      "group": "boundary-masked",
+      "world": [
+        0
+      ],
+      "observer": [
+        0
+      ],
+      "schedule": "endpoints",
+      "inventory": [
+        "device-a",
+        "device-a"
+      ],
+      "access": {
+        "anchor": "available",
+        "derivative": "available",
+        "boundary": "withheld"
+      },
+      "claim": "continuation"
+    },
+    {
+      "id": "masked-handoff",
+      "group": "boundary-masked",
+      "world": [
+        0
+      ],
+      "observer": [
+        0
+      ],
+      "schedule": "endpoints",
+      "inventory": [
+        "device-a",
+        "device-b"
+      ],
+      "access": {
+        "anchor": "available",
+        "derivative": "available",
+        "boundary": "withheld"
+      },
+      "claim": "continuation"
+    },
+    {
+      "id": "fixed-rest",
+      "group": "fixed-inventory",
+      "world": [
+        0
+      ],
+      "observer": [
+        0
+      ],
+      "schedule": "endpoints",
+      "inventory": [
+        "device-a",
+        "device-a"
+      ],
+      "access": {
+        "anchor": "available",
+        "derivative": "available",
+        "boundary": "available"
+      },
+      "claim": "continuation"
+    },
+    {
+      "id": "fixed-moving",
+      "group": "fixed-inventory",
+      "world": [
+        0,
+        1
+      ],
+      "observer": [
+        0
+      ],
+      "schedule": "endpoints",
+      "inventory": [
+        "device-a",
+        "device-a"
+      ],
+      "access": {
+        "anchor": "available",
+        "derivative": "available",
+        "boundary": "available"
+      },
+      "claim": "continuation"
+    },
+    {
+      "id": "missing-derivative-rest",
+      "group": "derivative-masked",
+      "world": [
+        0
+      ],
+      "observer": [
+        0
+      ],
+      "schedule": "endpoints",
+      "inventory": [
+        "device-a",
+        "device-a"
+      ],
+      "access": {
+        "anchor": "available",
+        "derivative": "missing",
+        "boundary": "available"
+      },
+      "claim": "continuation"
+    },
+    {
+      "id": "missing-derivative-excursion",
+      "group": "derivative-masked",
+      "world": [
+        0,
+        1,
+        -1
+      ],
+      "observer": [
+        0
+      ],
+      "schedule": "endpoints",
+      "inventory": [
+        "device-a",
+        "device-a"
+      ],
+      "access": {
+        "anchor": "available",
+        "derivative": "missing",
+        "boundary": "available"
+      },
+      "claim": "continuation"
+    }
+  ]
+}

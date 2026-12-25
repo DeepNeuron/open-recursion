@@ -165,3 +165,8 @@ These counts are teaching-fixture properties, not estimates about minds.
 extends the research programme with a synthetic component/lineage instrument
 and a carefully scoped biological-to-artificial realization analogy.
 It does not change the RNV-001 protocol or pins.
+
+[RNV-003 — Zeno, Temporal Sampling and Observer-Boundary Relativity](zeno/README.md)
+extends the programme with exact finite trajectory, observer-frame and
+component-inventory observation-map controls. Operational boundary
+decoupling does not imply independence from physical realization.
