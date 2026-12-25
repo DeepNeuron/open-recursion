@@ -67,6 +67,20 @@ denominators and rewrite the claim**. Or [run the four offline examples](skills/
 with Python alone. Can you contribute a case where the arithmetic checks
 out but the conclusion still fails?
 
+## Compare independent reviews
+
+Two models confirm a benchmark gain. One checked the arithmetic. The other
+checked the dashboard citation. Did anyone rerun the experiment?
+
+```sh
+npx skills add DeepNeuron/open-recursion --skill independent-review
+```
+
+Use [independent-review](skills/independent-review/SKILL.md) to compare
+the checks, find shared sources and preserve dissent. Try the
+[three-review challenge](skills/independent-review/README.md) offline
+or use the optional script with an [evidence trail](docs/evidence-trail.md).
+
 ## Governance scaffold
 
 A draft constitution and a set of checkable records sit alongside this statement. They are unratified and await independent review.
