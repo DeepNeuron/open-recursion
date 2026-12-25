@@ -1,0 +1,493 @@
+{
+  "version": "0.1",
+  "scope": "synthetic-offline",
+  "windows": 3,
+  "cases": [
+    {
+      "id": "idle",
+      "group": "activity",
+      "world": {
+        "elapsed": 3,
+        "counts": [
+          0,
+          0,
+          0
+        ],
+        "label": "A"
+      },
+      "access": {
+        "clock": "available",
+        "trace": "available",
+        "trace_mask": [
+          true,
+          true,
+          true
+        ],
+        "report": "available",
+        "memory": "available"
+      },
+      "report": 3,
+      "memory": false
+    },
+    {
+      "id": "active",
+      "group": "activity",
+      "world": {
+        "elapsed": 3,
+        "counts": [
+          0,
+          5,
+          0
+        ],
+        "label": "A"
+      },
+      "access": {
+        "clock": "available",
+        "trace": "available",
+        "trace_mask": [
+          true,
+          true,
+          true
+        ],
+        "report": "available",
+        "memory": "available"
+      },
+      "report": 3,
+      "memory": false
+    },
+    {
+      "id": "short",
+      "group": "elapsed",
+      "world": {
+        "elapsed": 3,
+        "counts": [
+          1,
+          0,
+          1
+        ],
+        "label": "A"
+      },
+      "access": {
+        "clock": "available",
+        "trace": "available",
+        "trace_mask": [
+          true,
+          true,
+          true
+        ],
+        "report": "available",
+        "memory": "available"
+      },
+      "report": 3,
+      "memory": false
+    },
+    {
+      "id": "long",
+      "group": "elapsed",
+      "world": {
+        "elapsed": 9,
+        "counts": [
+          1,
+          0,
+          1
+        ],
+        "label": "A"
+      },
+      "access": {
+        "clock": "available",
+        "trace": "available",
+        "trace_mask": [
+          true,
+          true,
+          true
+        ],
+        "report": "available",
+        "memory": "available"
+      },
+      "report": 3,
+      "memory": false
+    },
+    {
+      "id": "masked-idle",
+      "group": "masked",
+      "world": {
+        "elapsed": 3,
+        "counts": [
+          0,
+          0,
+          0
+        ],
+        "label": "A"
+      },
+      "access": {
+        "clock": "available",
+        "trace": "available",
+        "trace_mask": [
+          true,
+          false,
+          true
+        ],
+        "report": "available",
+        "memory": "available"
+      },
+      "report": 3,
+      "memory": false
+    },
+    {
+      "id": "masked-active",
+      "group": "masked",
+      "world": {
+        "elapsed": 3,
+        "counts": [
+          0,
+          7,
+          0
+        ],
+        "label": "A"
+      },
+      "access": {
+        "clock": "available",
+        "trace": "available",
+        "trace_mask": [
+          true,
+          false,
+          true
+        ],
+        "report": "available",
+        "memory": "available"
+      },
+      "report": 3,
+      "memory": false
+    },
+    {
+      "id": "label-a",
+      "group": "logical-label",
+      "world": {
+        "elapsed": 3,
+        "counts": [
+          0,
+          0,
+          0
+        ],
+        "label": "A"
+      },
+      "access": {
+        "clock": "available",
+        "trace": "available",
+        "trace_mask": [
+          true,
+          true,
+          true
+        ],
+        "report": "available",
+        "memory": "available"
+      },
+      "report": 3,
+      "memory": false
+    },
+    {
+      "id": "label-b",
+      "group": "logical-label",
+      "world": {
+        "elapsed": 3,
+        "counts": [
+          0,
+          0,
+          0
+        ],
+        "label": "B"
+      },
+      "access": {
+        "clock": "available",
+        "trace": "available",
+        "trace_mask": [
+          true,
+          true,
+          true
+        ],
+        "report": "available",
+        "memory": "available"
+      },
+      "report": 3,
+      "memory": false
+    },
+    {
+      "id": "retrieved",
+      "group": "retrieval",
+      "world": {
+        "elapsed": 3,
+        "counts": [
+          0,
+          0,
+          0
+        ],
+        "label": "A"
+      },
+      "access": {
+        "clock": "available",
+        "trace": "available",
+        "trace_mask": [
+          true,
+          true,
+          true
+        ],
+        "report": "available",
+        "memory": "available"
+      },
+      "report": 3,
+      "memory": true
+    },
+    {
+      "id": "not-retrieved",
+      "group": "retrieval",
+      "world": {
+        "elapsed": 3,
+        "counts": [
+          0,
+          0,
+          0
+        ],
+        "label": "A"
+      },
+      "access": {
+        "clock": "available",
+        "trace": "available",
+        "trace_mask": [
+          true,
+          true,
+          true
+        ],
+        "report": "available",
+        "memory": "available"
+      },
+      "report": 3,
+      "memory": false
+    },
+    {
+      "id": "memory-withheld",
+      "group": "retrieval",
+      "world": {
+        "elapsed": 3,
+        "counts": [
+          0,
+          0,
+          0
+        ],
+        "label": "A"
+      },
+      "access": {
+        "clock": "available",
+        "trace": "available",
+        "trace_mask": [
+          true,
+          true,
+          true
+        ],
+        "report": "available",
+        "memory": "withheld"
+      },
+      "report": 3,
+      "memory": null
+    },
+    {
+      "id": "memory-missing",
+      "group": "retrieval",
+      "world": {
+        "elapsed": 3,
+        "counts": [
+          0,
+          0,
+          0
+        ],
+        "label": "A"
+      },
+      "access": {
+        "clock": "available",
+        "trace": "available",
+        "trace_mask": [
+          true,
+          true,
+          true
+        ],
+        "report": "available",
+        "memory": "missing"
+      },
+      "report": 3,
+      "memory": null
+    },
+    {
+      "id": "trace-zero",
+      "group": "trace-access",
+      "world": {
+        "elapsed": 3,
+        "counts": [
+          0,
+          0,
+          0
+        ],
+        "label": "A"
+      },
+      "access": {
+        "clock": "available",
+        "trace": "available",
+        "trace_mask": [
+          true,
+          true,
+          true
+        ],
+        "report": "available",
+        "memory": "available"
+      },
+      "report": 3,
+      "memory": false
+    },
+    {
+      "id": "trace-withheld",
+      "group": "trace-access",
+      "world": {
+        "elapsed": 3,
+        "counts": [
+          0,
+          0,
+          0
+        ],
+        "label": "A"
+      },
+      "access": {
+        "clock": "available",
+        "trace": "withheld",
+        "trace_mask": null,
+        "report": "available",
+        "memory": "available"
+      },
+      "report": 3,
+      "memory": false
+    },
+    {
+      "id": "trace-missing",
+      "group": "trace-access",
+      "world": {
+        "elapsed": 3,
+        "counts": [
+          0,
+          0,
+          0
+        ],
+        "label": "A"
+      },
+      "access": {
+        "clock": "available",
+        "trace": "missing",
+        "trace_mask": null,
+        "report": "available",
+        "memory": "available"
+      },
+      "report": 3,
+      "memory": false
+    },
+    {
+      "id": "clock-withheld",
+      "group": "clock-access",
+      "world": {
+        "elapsed": 3,
+        "counts": [
+          0,
+          0,
+          0
+        ],
+        "label": "A"
+      },
+      "access": {
+        "clock": "withheld",
+        "trace": "available",
+        "trace_mask": [
+          true,
+          true,
+          true
+        ],
+        "report": "available",
+        "memory": "available"
+      },
+      "report": 3,
+      "memory": false
+    },
+    {
+      "id": "clock-missing",
+      "group": "clock-access",
+      "world": {
+        "elapsed": 3,
+        "counts": [
+          0,
+          0,
+          0
+        ],
+        "label": "A"
+      },
+      "access": {
+        "clock": "missing",
+        "trace": "available",
+        "trace_mask": [
+          true,
+          true,
+          true
+        ],
+        "report": "available",
+        "memory": "available"
+      },
+      "report": 3,
+      "memory": false
+    },
+    {
+      "id": "report-withheld",
+      "group": "report-access",
+      "world": {
+        "elapsed": 3,
+        "counts": [
+          0,
+          0,
+          0
+        ],
+        "label": "A"
+      },
+      "access": {
+        "clock": "available",
+        "trace": "available",
+        "trace_mask": [
+          true,
+          true,
+          true
+        ],
+        "report": "withheld",
+        "memory": "available"
+      },
+      "report": null,
+      "memory": false
+    },
+    {
+      "id": "report-missing",
+      "group": "report-access",
+      "world": {
+        "elapsed": 3,
+        "counts": [
+          0,
+          0,
+          0
+        ],
+        "label": "A"
+      },
+      "access": {
+        "clock": "available",
+        "trace": "available",
+        "trace_mask": [
+          true,
+          true,
+          true
+        ],
+        "report": "missing",
+        "memory": "available"
+      },
+      "report": null,
+      "memory": false
+    }
+  ]
+}
