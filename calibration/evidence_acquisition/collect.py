@@ -8,7 +8,7 @@ import tempfile
 import time
 from pathlib import Path
 
-from benchmark import BUDGET, CASES, costs, packet, schedule
+from benchmark import BUDGET, CASES, STRESS, costs, packet, schedule
 
 
 def strict_object(pairs):
@@ -57,9 +57,9 @@ def call(model, prompt):
         log["ms"] = round(1000 * (time.monotonic() - start))
 
 
-def trial(slot, invoke=call):
+def trial(slot, invoke=call, *, cases=CASES):
     model, name, arm = slot
-    case = CASES[name]
+    case = cases[name]
     row = dict(model=model, case=name, arm=arm, buy=[], answer=None, calls=[])
     for field in ("buy", "answer"):
         acquired = None if field == "buy" else row["buy"]
@@ -91,11 +91,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--live", action="store_true", required=True)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--stress", action="store_true")
     args = parser.parse_args()
+    cases = STRESS if args.stress else CASES
     # Keep the randomized slot order in the file even if responses arrive out of order.
     with args.output.open("x", encoding="utf8") as out:
         with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
-            for i, row in enumerate(pool.map(trial, schedule()), 1):
+            for i, row in enumerate(pool.map(lambda slot: trial(slot, cases=cases), schedule(cases)), 1):
                 print(json.dumps(row, separators=(",", ":")), file=out, flush=True)
                 print(i, row["status"], flush=True)
 

@@ -7,17 +7,18 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 CASES = json.loads((HERE / "cases.json").read_text(encoding="utf8"))
+STRESS = json.loads((HERE / "stress.json").read_text(encoding="utf8"))
 MODELS = ("gpt-6.2-sol", "gpt-6.3-astra")
 ARMS = ("baseline", "skills")
 GUIDES = ("claim-audit", "independent-review", "revision-audit", "generative-evidence")
 BUDGET = 12  # each of USD and minutes
 
 
-def schedule():
+def schedule(cases=CASES):
     rng = random.Random(177)
-    pairs = list(itertools.product(MODELS, CASES))
+    pairs = list(itertools.product(MODELS, cases))
     rng.shuffle(pairs)
-    first = {model: set(rng.sample(list(CASES), 4)) for model in MODELS}
+    first = {model: set(rng.sample(list(cases), len(cases) // 2)) for model in MODELS}
     return [(model, name, arm) for model, name in pairs
             for arm in (ARMS if name in first[model] else ARMS[::-1])]
 

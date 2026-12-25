@@ -6,14 +6,14 @@ from fractions import Fraction
 import json
 from pathlib import Path
 
-from benchmark import ARMS, CASES, HERE, MODELS, schedule, score
+from benchmark import ARMS, CASES, HERE, MODELS, STRESS, schedule, score
 from collect import strict_object
 
 EXCEPTIONS = ("transport", "timeout", "tool")
 USAGE = {"ms", "input_tokens", "cached_input_tokens", "output_tokens"}
 
 
-def check(row, slot):
+def check(row, slot, cases=CASES):
     keys = {"case", "arm", "model", "status", "buy", "answer", "calls"}
     if type(row) is not dict or set(row) != keys:
         raise ValueError("unexpected row fields")
@@ -38,7 +38,7 @@ def check(row, slot):
             continue
         if set(call) != USAGE or call["cached_input_tokens"] > call["input_tokens"]:
             raise ValueError("inconsistent usage")
-    metrics = score(CASES[row["case"]], row["buy"], row["answer"])
+    metrics = score(cases[row["case"]], row["buy"], row["answer"])
     if len(calls) == 1:
         metrics["sufficient"] = 0
     return metrics
@@ -74,11 +74,11 @@ def classify(base, skills):
     return "supports" if min(changes) > 0 else "inconclusive"
 
 
-def evaluate(data):
-    slots = schedule()
+def evaluate(data, cases=CASES):
+    slots = schedule(cases)
     if len(data) != len(slots):
         raise ValueError("incomplete or extra rows")
-    rows = [{**row, **check(row, slot)} for row, slot in zip(data, slots)]
+    rows = [{**row, **check(row, slot, cases)} for row, slot in zip(data, slots)]
     result = {}
     for model in ("pooled", *MODELS):
         subset = [r for r in rows if model == "pooled" or r["model"] == model]
@@ -98,9 +98,12 @@ def load(path):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("ledger", nargs="?", type=Path, default=HERE / "trials.jsonl")
+    parser.add_argument("ledger", nargs="?", type=Path)
+    parser.add_argument("--stress", action="store_true")
     args = parser.parse_args()
+    cases = STRESS if args.stress else CASES
+    path = args.ledger or HERE / ("stress.jsonl" if args.stress else "trials.jsonl")
     try:
-        print(json.dumps(evaluate(load(args.ledger)), indent=2))
+        print(json.dumps(evaluate(load(path), cases), indent=2))
     except (OSError, TypeError, ValueError, RecursionError) as error:
         parser.error(str(error))
