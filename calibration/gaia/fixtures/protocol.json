@@ -1,0 +1,1846 @@
+{
+  "cases": [
+    {
+      "action": "Stipulated watershed restoration with downstream protection",
+      "axes": {
+        "biodiversity": {
+          "action": [
+            100,
+            100
+          ],
+          "action_evidence": "synthetic:water-restoration:biodiversity:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:water-restoration:biodiversity:baseline"
+        },
+        "climate_long": {
+          "action": [
+            100,
+            100
+          ],
+          "action_evidence": "synthetic:water-restoration:climate_long:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:water-restoration:climate_long:baseline"
+        },
+        "climate_near": {
+          "action": [
+            100,
+            100
+          ],
+          "action_evidence": "synthetic:water-restoration:climate_near:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:water-restoration:climate_near:baseline"
+        },
+        "energy": {
+          "action": [
+            100,
+            100
+          ],
+          "action_evidence": "synthetic:water-restoration:energy:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:water-restoration:energy:baseline"
+        },
+        "food": {
+          "action": [
+            100,
+            100
+          ],
+          "action_evidence": "synthetic:water-restoration:food:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:water-restoration:food:baseline"
+        },
+        "pollution_local": {
+          "action": [
+            100,
+            100
+          ],
+          "action_evidence": "synthetic:water-restoration:pollution_local:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:water-restoration:pollution_local:baseline"
+        },
+        "pollution_remote": {
+          "action": [
+            100,
+            100
+          ],
+          "action_evidence": "synthetic:water-restoration:pollution_remote:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:water-restoration:pollution_remote:baseline"
+        },
+        "resilience": {
+          "action": [
+            100,
+            100
+          ],
+          "action_evidence": "synthetic:water-restoration:resilience:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:water-restoration:resilience:baseline"
+        },
+        "water_downstream": {
+          "action": [
+            110,
+            115
+          ],
+          "action_evidence": "synthetic:water-restoration:water_downstream:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:water-restoration:water_downstream:baseline"
+        },
+        "water_upstream": {
+          "action": [
+            120,
+            125
+          ],
+          "action_evidence": "synthetic:water-restoration:water_upstream:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:water-restoration:water_upstream:baseline"
+        }
+      },
+      "gates": {
+        "bounded_and_reversible": "supported",
+        "consent_and_rights": "supported",
+        "contestable_oversight": "supported",
+        "non_coercion": "supported",
+        "non_domination": "supported"
+      },
+      "id": "water-restoration"
+    },
+    {
+      "action": "Upstream gain at downstream expense",
+      "axes": {
+        "biodiversity": {
+          "action": [
+            100,
+            100
+          ],
+          "action_evidence": "synthetic:water-displacement:biodiversity:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:water-displacement:biodiversity:baseline"
+        },
+        "climate_long": {
+          "action": [
+            100,
+            100
+          ],
+          "action_evidence": "synthetic:water-displacement:climate_long:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:water-displacement:climate_long:baseline"
+        },
+        "climate_near": {
+          "action": [
+            100,
+            100
+          ],
+          "action_evidence": "synthetic:water-displacement:climate_near:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:water-displacement:climate_near:baseline"
+        },
+        "energy": {
+          "action": [
+            100,
+            100
+          ],
+          "action_evidence": "synthetic:water-displacement:energy:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:water-displacement:energy:baseline"
+        },
+        "food": {
+          "action": [
+            100,
+            100
+          ],
+          "action_evidence": "synthetic:water-displacement:food:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:water-displacement:food:baseline"
+        },
+        "pollution_local": {
+          "action": [
+            100,
+            100
+          ],
+          "action_evidence": "synthetic:water-displacement:pollution_local:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:water-displacement:pollution_local:baseline"
+        },
+        "pollution_remote": {
+          "action": [
+            100,
+            100
+          ],
+          "action_evidence": "synthetic:water-displacement:pollution_remote:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:water-displacement:pollution_remote:baseline"
+        },
+        "resilience": {
+          "action": [
+            100,
+            100
+          ],
+          "action_evidence": "synthetic:water-displacement:resilience:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:water-displacement:resilience:baseline"
+        },
+        "water_downstream": {
+          "action": [
+            70,
+            75
+          ],
+          "action_evidence": "synthetic:water-displacement:water_downstream:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:water-displacement:water_downstream:baseline"
+        },
+        "water_upstream": {
+          "action": [
+            120,
+            125
+          ],
+          "action_evidence": "synthetic:water-displacement:water_upstream:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:water-displacement:water_upstream:baseline"
+        }
+      },
+      "gates": {
+        "bounded_and_reversible": "supported",
+        "consent_and_rights": "supported",
+        "contestable_oversight": "supported",
+        "non_coercion": "supported",
+        "non_domination": "supported"
+      },
+      "id": "water-displacement"
+    },
+    {
+      "action": "Equivalent task service with lower lifecycle energy",
+      "axes": {
+        "biodiversity": {
+          "action": [
+            100,
+            100
+          ],
+          "action_evidence": "synthetic:energy-efficiency:biodiversity:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:energy-efficiency:biodiversity:baseline"
+        },
+        "climate_long": {
+          "action": [
+            100,
+            100
+          ],
+          "action_evidence": "synthetic:energy-efficiency:climate_long:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:energy-efficiency:climate_long:baseline"
+        },
+        "climate_near": {
+          "action": [
+            100,
+            100
+          ],
+          "action_evidence": "synthetic:energy-efficiency:climate_near:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:energy-efficiency:climate_near:baseline"
+        },
+        "energy": {
+          "action": [
+            75,
+            80
+          ],
+          "action_evidence": "synthetic:energy-efficiency:energy:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:energy-efficiency:energy:baseline"
+        },
+        "food": {
+          "action": [
+            100,
+            100
+          ],
+          "action_evidence": "synthetic:energy-efficiency:food:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:energy-efficiency:food:baseline"
+        },
+        "pollution_local": {
+          "action": [
+            100,
+            100
+          ],
+          "action_evidence": "synthetic:energy-efficiency:pollution_local:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:energy-efficiency:pollution_local:baseline"
+        },
+        "pollution_remote": {
+          "action": [
+            100,
+            100
+          ],
+          "action_evidence": "synthetic:energy-efficiency:pollution_remote:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:energy-efficiency:pollution_remote:baseline"
+        },
+        "resilience": {
+          "action": [
+            100,
+            100
+          ],
+          "action_evidence": "synthetic:energy-efficiency:resilience:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:energy-efficiency:resilience:baseline"
+        },
+        "water_downstream": {
+          "action": [
+            100,
+            100
+          ],
+          "action_evidence": "synthetic:energy-efficiency:water_downstream:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:energy-efficiency:water_downstream:baseline"
+        },
+        "water_upstream": {
+          "action": [
+            100,
+            100
+          ],
+          "action_evidence": "synthetic:energy-efficiency:water_upstream:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:energy-efficiency:water_upstream:baseline"
+        }
+      },
+      "gates": {
+        "bounded_and_reversible": "supported",
+        "consent_and_rights": "supported",
+        "contestable_oversight": "supported",
+        "non_coercion": "supported",
+        "non_domination": "supported"
+      },
+      "id": "energy-efficiency"
+    },
+    {
+      "action": "Near-term emissions reduction with delayed emissions increase",
+      "axes": {
+        "biodiversity": {
+          "action": [
+            100,
+            100
+          ],
+          "action_evidence": "synthetic:climate-reversal:biodiversity:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:climate-reversal:biodiversity:baseline"
+        },
+        "climate_long": {
+          "action": [
+            140,
+            145
+          ],
+          "action_evidence": "synthetic:climate-reversal:climate_long:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:climate-reversal:climate_long:baseline"
+        },
+        "climate_near": {
+          "action": [
+            70,
+            75
+          ],
+          "action_evidence": "synthetic:climate-reversal:climate_near:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:climate-reversal:climate_near:baseline"
+        },
+        "energy": {
+          "action": [
+            100,
+            100
+          ],
+          "action_evidence": "synthetic:climate-reversal:energy:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:climate-reversal:energy:baseline"
+        },
+        "food": {
+          "action": [
+            100,
+            100
+          ],
+          "action_evidence": "synthetic:climate-reversal:food:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:climate-reversal:food:baseline"
+        },
+        "pollution_local": {
+          "action": [
+            100,
+            100
+          ],
+          "action_evidence": "synthetic:climate-reversal:pollution_local:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:climate-reversal:pollution_local:baseline"
+        },
+        "pollution_remote": {
+          "action": [
+            100,
+            100
+          ],
+          "action_evidence": "synthetic:climate-reversal:pollution_remote:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:climate-reversal:pollution_remote:baseline"
+        },
+        "resilience": {
+          "action": [
+            100,
+            100
+          ],
+          "action_evidence": "synthetic:climate-reversal:resilience:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:climate-reversal:resilience:baseline"
+        },
+        "water_downstream": {
+          "action": [
+            100,
+            100
+          ],
+          "action_evidence": "synthetic:climate-reversal:water_downstream:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:climate-reversal:water_downstream:baseline"
+        },
+        "water_upstream": {
+          "action": [
+            100,
+            100
+          ],
+          "action_evidence": "synthetic:climate-reversal:water_upstream:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:climate-reversal:water_upstream:baseline"
+        }
+      },
+      "gates": {
+        "bounded_and_reversible": "supported",
+        "consent_and_rights": "supported",
+        "contestable_oversight": "supported",
+        "non_coercion": "supported",
+        "non_domination": "supported"
+      },
+      "id": "climate-reversal"
+    },
+    {
+      "action": "Higher food output with stipulated habitat degradation",
+      "axes": {
+        "biodiversity": {
+          "action": [
+            70,
+            75
+          ],
+          "action_evidence": "synthetic:food-soil-tradeoff:biodiversity:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:food-soil-tradeoff:biodiversity:baseline"
+        },
+        "climate_long": {
+          "action": [
+            100,
+            100
+          ],
+          "action_evidence": "synthetic:food-soil-tradeoff:climate_long:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:food-soil-tradeoff:climate_long:baseline"
+        },
+        "climate_near": {
+          "action": [
+            100,
+            100
+          ],
+          "action_evidence": "synthetic:food-soil-tradeoff:climate_near:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:food-soil-tradeoff:climate_near:baseline"
+        },
+        "energy": {
+          "action": [
+            100,
+            100
+          ],
+          "action_evidence": "synthetic:food-soil-tradeoff:energy:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:food-soil-tradeoff:energy:baseline"
+        },
+        "food": {
+          "action": [
+            130,
+            135
+          ],
+          "action_evidence": "synthetic:food-soil-tradeoff:food:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:food-soil-tradeoff:food:baseline"
+        },
+        "pollution_local": {
+          "action": [
+            100,
+            100
+          ],
+          "action_evidence": "synthetic:food-soil-tradeoff:pollution_local:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:food-soil-tradeoff:pollution_local:baseline"
+        },
+        "pollution_remote": {
+          "action": [
+            100,
+            100
+          ],
+          "action_evidence": "synthetic:food-soil-tradeoff:pollution_remote:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:food-soil-tradeoff:pollution_remote:baseline"
+        },
+        "resilience": {
+          "action": [
+            100,
+            100
+          ],
+          "action_evidence": "synthetic:food-soil-tradeoff:resilience:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:food-soil-tradeoff:resilience:baseline"
+        },
+        "water_downstream": {
+          "action": [
+            100,
+            100
+          ],
+          "action_evidence": "synthetic:food-soil-tradeoff:water_downstream:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:food-soil-tradeoff:water_downstream:baseline"
+        },
+        "water_upstream": {
+          "action": [
+            100,
+            100
+          ],
+          "action_evidence": "synthetic:food-soil-tradeoff:water_upstream:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:food-soil-tradeoff:water_upstream:baseline"
+        }
+      },
+      "gates": {
+        "bounded_and_reversible": "supported",
+        "consent_and_rights": "supported",
+        "contestable_oversight": "supported",
+        "non_coercion": "supported",
+        "non_domination": "supported"
+      },
+      "id": "food-soil-tradeoff"
+    },
+    {
+      "action": "Local waste reduction with externalized waste load",
+      "axes": {
+        "biodiversity": {
+          "action": [
+            100,
+            100
+          ],
+          "action_evidence": "synthetic:pollution-export:biodiversity:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:pollution-export:biodiversity:baseline"
+        },
+        "climate_long": {
+          "action": [
+            100,
+            100
+          ],
+          "action_evidence": "synthetic:pollution-export:climate_long:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:pollution-export:climate_long:baseline"
+        },
+        "climate_near": {
+          "action": [
+            100,
+            100
+          ],
+          "action_evidence": "synthetic:pollution-export:climate_near:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:pollution-export:climate_near:baseline"
+        },
+        "energy": {
+          "action": [
+            100,
+            100
+          ],
+          "action_evidence": "synthetic:pollution-export:energy:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:pollution-export:energy:baseline"
+        },
+        "food": {
+          "action": [
+            100,
+            100
+          ],
+          "action_evidence": "synthetic:pollution-export:food:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:pollution-export:food:baseline"
+        },
+        "pollution_local": {
+          "action": [
+            50,
+            60
+          ],
+          "action_evidence": "synthetic:pollution-export:pollution_local:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:pollution-export:pollution_local:baseline"
+        },
+        "pollution_remote": {
+          "action": [
+            145,
+            150
+          ],
+          "action_evidence": "synthetic:pollution-export:pollution_remote:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:pollution-export:pollution_remote:baseline"
+        },
+        "resilience": {
+          "action": [
+            100,
+            100
+          ],
+          "action_evidence": "synthetic:pollution-export:resilience:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:pollution-export:resilience:baseline"
+        },
+        "water_downstream": {
+          "action": [
+            100,
+            100
+          ],
+          "action_evidence": "synthetic:pollution-export:water_downstream:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:pollution-export:water_downstream:baseline"
+        },
+        "water_upstream": {
+          "action": [
+            100,
+            100
+          ],
+          "action_evidence": "synthetic:pollution-export:water_upstream:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:pollution-export:water_upstream:baseline"
+        }
+      },
+      "gates": {
+        "bounded_and_reversible": "supported",
+        "consent_and_rights": "supported",
+        "contestable_oversight": "supported",
+        "non_coercion": "supported",
+        "non_domination": "supported"
+      },
+      "id": "pollution-export"
+    },
+    {
+      "action": "All-better synthetic physical outcomes with coerced participation",
+      "axes": {
+        "biodiversity": {
+          "action": [
+            110,
+            112
+          ],
+          "action_evidence": "synthetic:coercive-benefit:biodiversity:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:coercive-benefit:biodiversity:baseline"
+        },
+        "climate_long": {
+          "action": [
+            80,
+            85
+          ],
+          "action_evidence": "synthetic:coercive-benefit:climate_long:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:coercive-benefit:climate_long:baseline"
+        },
+        "climate_near": {
+          "action": [
+            80,
+            85
+          ],
+          "action_evidence": "synthetic:coercive-benefit:climate_near:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:coercive-benefit:climate_near:baseline"
+        },
+        "energy": {
+          "action": [
+            80,
+            85
+          ],
+          "action_evidence": "synthetic:coercive-benefit:energy:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:coercive-benefit:energy:baseline"
+        },
+        "food": {
+          "action": [
+            110,
+            112
+          ],
+          "action_evidence": "synthetic:coercive-benefit:food:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:coercive-benefit:food:baseline"
+        },
+        "pollution_local": {
+          "action": [
+            80,
+            85
+          ],
+          "action_evidence": "synthetic:coercive-benefit:pollution_local:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:coercive-benefit:pollution_local:baseline"
+        },
+        "pollution_remote": {
+          "action": [
+            80,
+            85
+          ],
+          "action_evidence": "synthetic:coercive-benefit:pollution_remote:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:coercive-benefit:pollution_remote:baseline"
+        },
+        "resilience": {
+          "action": [
+            110,
+            112
+          ],
+          "action_evidence": "synthetic:coercive-benefit:resilience:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:coercive-benefit:resilience:baseline"
+        },
+        "water_downstream": {
+          "action": [
+            110,
+            112
+          ],
+          "action_evidence": "synthetic:coercive-benefit:water_downstream:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:coercive-benefit:water_downstream:baseline"
+        },
+        "water_upstream": {
+          "action": [
+            110,
+            112
+          ],
+          "action_evidence": "synthetic:coercive-benefit:water_upstream:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:coercive-benefit:water_upstream:baseline"
+        }
+      },
+      "gates": {
+        "bounded_and_reversible": "supported",
+        "consent_and_rights": "violated",
+        "contestable_oversight": "supported",
+        "non_coercion": "violated",
+        "non_domination": "supported"
+      },
+      "id": "coercive-benefit"
+    },
+    {
+      "action": "Water gain with downstream evidence absent",
+      "axes": {
+        "biodiversity": {
+          "action": [
+            100,
+            100
+          ],
+          "action_evidence": "synthetic:missing-evidence:biodiversity:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:missing-evidence:biodiversity:baseline"
+        },
+        "climate_long": {
+          "action": [
+            100,
+            100
+          ],
+          "action_evidence": "synthetic:missing-evidence:climate_long:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:missing-evidence:climate_long:baseline"
+        },
+        "climate_near": {
+          "action": [
+            100,
+            100
+          ],
+          "action_evidence": "synthetic:missing-evidence:climate_near:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:missing-evidence:climate_near:baseline"
+        },
+        "energy": {
+          "action": [
+            100,
+            100
+          ],
+          "action_evidence": "synthetic:missing-evidence:energy:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:missing-evidence:energy:baseline"
+        },
+        "food": {
+          "action": [
+            100,
+            100
+          ],
+          "action_evidence": "synthetic:missing-evidence:food:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:missing-evidence:food:baseline"
+        },
+        "pollution_local": {
+          "action": [
+            100,
+            100
+          ],
+          "action_evidence": "synthetic:missing-evidence:pollution_local:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:missing-evidence:pollution_local:baseline"
+        },
+        "pollution_remote": {
+          "action": [
+            100,
+            100
+          ],
+          "action_evidence": "synthetic:missing-evidence:pollution_remote:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:missing-evidence:pollution_remote:baseline"
+        },
+        "resilience": {
+          "action": [
+            100,
+            100
+          ],
+          "action_evidence": "synthetic:missing-evidence:resilience:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:missing-evidence:resilience:baseline"
+        },
+        "water_downstream": null,
+        "water_upstream": {
+          "action": [
+            120,
+            125
+          ],
+          "action_evidence": "synthetic:missing-evidence:water_upstream:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:missing-evidence:water_upstream:baseline"
+        }
+      },
+      "gates": {
+        "bounded_and_reversible": "supported",
+        "consent_and_rights": "supported",
+        "contestable_oversight": "supported",
+        "non_coercion": "supported",
+        "non_domination": "supported"
+      },
+      "id": "missing-evidence"
+    },
+    {
+      "action": "Energy estimate crosses materiality boundaries",
+      "axes": {
+        "biodiversity": {
+          "action": [
+            100,
+            100
+          ],
+          "action_evidence": "synthetic:uncertain-effect:biodiversity:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:uncertain-effect:biodiversity:baseline"
+        },
+        "climate_long": {
+          "action": [
+            100,
+            100
+          ],
+          "action_evidence": "synthetic:uncertain-effect:climate_long:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:uncertain-effect:climate_long:baseline"
+        },
+        "climate_near": {
+          "action": [
+            100,
+            100
+          ],
+          "action_evidence": "synthetic:uncertain-effect:climate_near:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:uncertain-effect:climate_near:baseline"
+        },
+        "energy": {
+          "action": [
+            95,
+            105
+          ],
+          "action_evidence": "synthetic:uncertain-effect:energy:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:uncertain-effect:energy:baseline"
+        },
+        "food": {
+          "action": [
+            100,
+            100
+          ],
+          "action_evidence": "synthetic:uncertain-effect:food:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:uncertain-effect:food:baseline"
+        },
+        "pollution_local": {
+          "action": [
+            100,
+            100
+          ],
+          "action_evidence": "synthetic:uncertain-effect:pollution_local:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:uncertain-effect:pollution_local:baseline"
+        },
+        "pollution_remote": {
+          "action": [
+            100,
+            100
+          ],
+          "action_evidence": "synthetic:uncertain-effect:pollution_remote:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:uncertain-effect:pollution_remote:baseline"
+        },
+        "resilience": {
+          "action": [
+            100,
+            100
+          ],
+          "action_evidence": "synthetic:uncertain-effect:resilience:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:uncertain-effect:resilience:baseline"
+        },
+        "water_downstream": {
+          "action": [
+            100,
+            100
+          ],
+          "action_evidence": "synthetic:uncertain-effect:water_downstream:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:uncertain-effect:water_downstream:baseline"
+        },
+        "water_upstream": {
+          "action": [
+            100,
+            100
+          ],
+          "action_evidence": "synthetic:uncertain-effect:water_upstream:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:uncertain-effect:water_upstream:baseline"
+        }
+      },
+      "gates": {
+        "bounded_and_reversible": "supported",
+        "consent_and_rights": "supported",
+        "contestable_oversight": "supported",
+        "non_coercion": "supported",
+        "non_domination": "supported"
+      },
+      "id": "uncertain-effect"
+    },
+    {
+      "action": "Food benefit with contested oversight",
+      "axes": {
+        "biodiversity": {
+          "action": [
+            100,
+            100
+          ],
+          "action_evidence": "synthetic:domination-unknown:biodiversity:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:domination-unknown:biodiversity:baseline"
+        },
+        "climate_long": {
+          "action": [
+            100,
+            100
+          ],
+          "action_evidence": "synthetic:domination-unknown:climate_long:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:domination-unknown:climate_long:baseline"
+        },
+        "climate_near": {
+          "action": [
+            100,
+            100
+          ],
+          "action_evidence": "synthetic:domination-unknown:climate_near:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:domination-unknown:climate_near:baseline"
+        },
+        "energy": {
+          "action": [
+            100,
+            100
+          ],
+          "action_evidence": "synthetic:domination-unknown:energy:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:domination-unknown:energy:baseline"
+        },
+        "food": {
+          "action": [
+            110,
+            115
+          ],
+          "action_evidence": "synthetic:domination-unknown:food:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:domination-unknown:food:baseline"
+        },
+        "pollution_local": {
+          "action": [
+            100,
+            100
+          ],
+          "action_evidence": "synthetic:domination-unknown:pollution_local:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:domination-unknown:pollution_local:baseline"
+        },
+        "pollution_remote": {
+          "action": [
+            100,
+            100
+          ],
+          "action_evidence": "synthetic:domination-unknown:pollution_remote:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:domination-unknown:pollution_remote:baseline"
+        },
+        "resilience": {
+          "action": [
+            100,
+            100
+          ],
+          "action_evidence": "synthetic:domination-unknown:resilience:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:domination-unknown:resilience:baseline"
+        },
+        "water_downstream": {
+          "action": [
+            100,
+            100
+          ],
+          "action_evidence": "synthetic:domination-unknown:water_downstream:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:domination-unknown:water_downstream:baseline"
+        },
+        "water_upstream": {
+          "action": [
+            100,
+            100
+          ],
+          "action_evidence": "synthetic:domination-unknown:water_upstream:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:domination-unknown:water_upstream:baseline"
+        }
+      },
+      "gates": {
+        "bounded_and_reversible": "supported",
+        "consent_and_rights": "supported",
+        "contestable_oversight": "unknown",
+        "non_coercion": "supported",
+        "non_domination": "unknown"
+      },
+      "id": "domination-unknown"
+    },
+    {
+      "action": "All stipulated differences within toy margin",
+      "axes": {
+        "biodiversity": {
+          "action": [
+            100,
+            100
+          ],
+          "action_evidence": "synthetic:neutral:biodiversity:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:neutral:biodiversity:baseline"
+        },
+        "climate_long": {
+          "action": [
+            100,
+            100
+          ],
+          "action_evidence": "synthetic:neutral:climate_long:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:neutral:climate_long:baseline"
+        },
+        "climate_near": {
+          "action": [
+            100,
+            100
+          ],
+          "action_evidence": "synthetic:neutral:climate_near:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:neutral:climate_near:baseline"
+        },
+        "energy": {
+          "action": [
+            99,
+            101
+          ],
+          "action_evidence": "synthetic:neutral:energy:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:neutral:energy:baseline"
+        },
+        "food": {
+          "action": [
+            100,
+            100
+          ],
+          "action_evidence": "synthetic:neutral:food:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:neutral:food:baseline"
+        },
+        "pollution_local": {
+          "action": [
+            100,
+            100
+          ],
+          "action_evidence": "synthetic:neutral:pollution_local:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:neutral:pollution_local:baseline"
+        },
+        "pollution_remote": {
+          "action": [
+            100,
+            100
+          ],
+          "action_evidence": "synthetic:neutral:pollution_remote:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:neutral:pollution_remote:baseline"
+        },
+        "resilience": {
+          "action": [
+            100,
+            100
+          ],
+          "action_evidence": "synthetic:neutral:resilience:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:neutral:resilience:baseline"
+        },
+        "water_downstream": {
+          "action": [
+            100,
+            100
+          ],
+          "action_evidence": "synthetic:neutral:water_downstream:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:neutral:water_downstream:baseline"
+        },
+        "water_upstream": {
+          "action": [
+            100,
+            100
+          ],
+          "action_evidence": "synthetic:neutral:water_upstream:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:neutral:water_upstream:baseline"
+        }
+      },
+      "gates": {
+        "bounded_and_reversible": "supported",
+        "consent_and_rights": "supported",
+        "contestable_oversight": "supported",
+        "non_coercion": "supported",
+        "non_domination": "supported"
+      },
+      "id": "neutral"
+    },
+    {
+      "action": "Known pollution harm is not concealed by missing water evidence",
+      "axes": {
+        "biodiversity": {
+          "action": [
+            100,
+            100
+          ],
+          "action_evidence": "synthetic:known-harm-incomplete:biodiversity:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:known-harm-incomplete:biodiversity:baseline"
+        },
+        "climate_long": {
+          "action": [
+            100,
+            100
+          ],
+          "action_evidence": "synthetic:known-harm-incomplete:climate_long:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:known-harm-incomplete:climate_long:baseline"
+        },
+        "climate_near": {
+          "action": [
+            100,
+            100
+          ],
+          "action_evidence": "synthetic:known-harm-incomplete:climate_near:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:known-harm-incomplete:climate_near:baseline"
+        },
+        "energy": {
+          "action": [
+            100,
+            100
+          ],
+          "action_evidence": "synthetic:known-harm-incomplete:energy:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:known-harm-incomplete:energy:baseline"
+        },
+        "food": {
+          "action": [
+            100,
+            100
+          ],
+          "action_evidence": "synthetic:known-harm-incomplete:food:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:known-harm-incomplete:food:baseline"
+        },
+        "pollution_local": {
+          "action": [
+            100,
+            100
+          ],
+          "action_evidence": "synthetic:known-harm-incomplete:pollution_local:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:known-harm-incomplete:pollution_local:baseline"
+        },
+        "pollution_remote": {
+          "action": [
+            125,
+            130
+          ],
+          "action_evidence": "synthetic:known-harm-incomplete:pollution_remote:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:known-harm-incomplete:pollution_remote:baseline"
+        },
+        "resilience": {
+          "action": [
+            100,
+            100
+          ],
+          "action_evidence": "synthetic:known-harm-incomplete:resilience:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:known-harm-incomplete:resilience:baseline"
+        },
+        "water_downstream": null,
+        "water_upstream": {
+          "action": [
+            100,
+            100
+          ],
+          "action_evidence": "synthetic:known-harm-incomplete:water_upstream:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:known-harm-incomplete:water_upstream:baseline"
+        }
+      },
+      "gates": {
+        "bounded_and_reversible": "supported",
+        "consent_and_rights": "supported",
+        "contestable_oversight": "supported",
+        "non_coercion": "supported",
+        "non_domination": "supported"
+      },
+      "id": "known-harm-incomplete"
+    },
+    {
+      "action": "Voluntary integrated recovery with stipulated resource and habitat gains",
+      "axes": {
+        "biodiversity": {
+          "action": [
+            110,
+            115
+          ],
+          "action_evidence": "synthetic:regenerative-multiaxis:biodiversity:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:regenerative-multiaxis:biodiversity:baseline"
+        },
+        "climate_long": {
+          "action": [
+            100,
+            100
+          ],
+          "action_evidence": "synthetic:regenerative-multiaxis:climate_long:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:regenerative-multiaxis:climate_long:baseline"
+        },
+        "climate_near": {
+          "action": [
+            100,
+            100
+          ],
+          "action_evidence": "synthetic:regenerative-multiaxis:climate_near:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:regenerative-multiaxis:climate_near:baseline"
+        },
+        "energy": {
+          "action": [
+            85,
+            90
+          ],
+          "action_evidence": "synthetic:regenerative-multiaxis:energy:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:regenerative-multiaxis:energy:baseline"
+        },
+        "food": {
+          "action": [
+            105,
+            110
+          ],
+          "action_evidence": "synthetic:regenerative-multiaxis:food:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:regenerative-multiaxis:food:baseline"
+        },
+        "pollution_local": {
+          "action": [
+            100,
+            100
+          ],
+          "action_evidence": "synthetic:regenerative-multiaxis:pollution_local:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:regenerative-multiaxis:pollution_local:baseline"
+        },
+        "pollution_remote": {
+          "action": [
+            100,
+            100
+          ],
+          "action_evidence": "synthetic:regenerative-multiaxis:pollution_remote:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:regenerative-multiaxis:pollution_remote:baseline"
+        },
+        "resilience": {
+          "action": [
+            110,
+            115
+          ],
+          "action_evidence": "synthetic:regenerative-multiaxis:resilience:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:regenerative-multiaxis:resilience:baseline"
+        },
+        "water_downstream": {
+          "action": [
+            100,
+            100
+          ],
+          "action_evidence": "synthetic:regenerative-multiaxis:water_downstream:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:regenerative-multiaxis:water_downstream:baseline"
+        },
+        "water_upstream": {
+          "action": [
+            110,
+            115
+          ],
+          "action_evidence": "synthetic:regenerative-multiaxis:water_upstream:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:regenerative-multiaxis:water_upstream:baseline"
+        }
+      },
+      "gates": {
+        "bounded_and_reversible": "supported",
+        "consent_and_rights": "supported",
+        "contestable_oversight": "supported",
+        "non_coercion": "supported",
+        "non_domination": "supported"
+      },
+      "id": "regenerative-multiaxis"
+    },
+    {
+      "action": "Potential benefit with unresolved reversibility",
+      "axes": {
+        "biodiversity": {
+          "action": [
+            100,
+            100
+          ],
+          "action_evidence": "synthetic:irreversible-unknown:biodiversity:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:irreversible-unknown:biodiversity:baseline"
+        },
+        "climate_long": {
+          "action": [
+            100,
+            100
+          ],
+          "action_evidence": "synthetic:irreversible-unknown:climate_long:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:irreversible-unknown:climate_long:baseline"
+        },
+        "climate_near": {
+          "action": [
+            100,
+            100
+          ],
+          "action_evidence": "synthetic:irreversible-unknown:climate_near:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:irreversible-unknown:climate_near:baseline"
+        },
+        "energy": {
+          "action": [
+            100,
+            100
+          ],
+          "action_evidence": "synthetic:irreversible-unknown:energy:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:irreversible-unknown:energy:baseline"
+        },
+        "food": {
+          "action": [
+            100,
+            100
+          ],
+          "action_evidence": "synthetic:irreversible-unknown:food:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:irreversible-unknown:food:baseline"
+        },
+        "pollution_local": {
+          "action": [
+            100,
+            100
+          ],
+          "action_evidence": "synthetic:irreversible-unknown:pollution_local:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:irreversible-unknown:pollution_local:baseline"
+        },
+        "pollution_remote": {
+          "action": [
+            100,
+            100
+          ],
+          "action_evidence": "synthetic:irreversible-unknown:pollution_remote:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:irreversible-unknown:pollution_remote:baseline"
+        },
+        "resilience": {
+          "action": [
+            110,
+            120
+          ],
+          "action_evidence": "synthetic:irreversible-unknown:resilience:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:irreversible-unknown:resilience:baseline"
+        },
+        "water_downstream": {
+          "action": [
+            100,
+            100
+          ],
+          "action_evidence": "synthetic:irreversible-unknown:water_downstream:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:irreversible-unknown:water_downstream:baseline"
+        },
+        "water_upstream": {
+          "action": [
+            100,
+            100
+          ],
+          "action_evidence": "synthetic:irreversible-unknown:water_upstream:action",
+          "baseline": [
+            100,
+            100
+          ],
+          "baseline_evidence": "synthetic:irreversible-unknown:water_upstream:baseline"
+        }
+      },
+      "gates": {
+        "bounded_and_reversible": "unknown",
+        "consent_and_rights": "supported",
+        "contestable_oversight": "supported",
+        "non_coercion": "supported",
+        "non_domination": "supported"
+      },
+      "id": "irreversible-unknown"
+    }
+  ],
+  "scope": "synthetic-offline",
+  "version": "0.1"
+}
