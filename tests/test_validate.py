@@ -1088,8 +1088,12 @@ def test_snapshot_preserves_unexpected_results_entries(tmp_path):
     (root / "results" / "stray.txt").write_text("stray", encoding="utf-8")
     dest = tmp_path / "snapshot"
     assert validator._snapshot(root, dest) == []
-    assert (dest / "results" / ".pytest_cache" / "note.txt").read_text(
-        encoding="utf-8") == "cached"
+    # The unexpected directory itself is preserved, but its contents
+    # are not traversed (PR #53 review, second round): the validator
+    # reads record directories one level deep, so the entry's name and
+    # type are all a faithful capture needs.
+    assert (dest / "results" / ".pytest_cache").is_dir()
+    assert not (dest / "results" / ".pytest_cache" / "note.txt").exists()
     assert (dest / "results" / "stray.txt").exists()
     # The snapshot earns exactly the findings the original earns,
     # including the SCHEMA finding for the unexpected cache directory
@@ -1158,6 +1162,62 @@ def test_uncapturable_entry_fails_replay_with_a_snapshot_leg(tmp_path):
     assert "snapshot" in result.failed_legs
     assert any("results/a-pipe" in p for p in result.snapshot_problems)
     assert "INCOMPLETE" in format_replay_report(result)
+
+
+# --- snapshot isolation (PR #53 review, second round) ------------------------
+
+@pytest.mark.parametrize("directory", ["results", "prereg"])
+def test_replay_never_writes_through_a_linked_input_directory(tmp_path, directory):
+    import validate as validator
+
+    root = controlled_corpus(tmp_path)
+    external = tmp_path / "external"
+    external.mkdir()
+    shutil.rmtree(root / directory)
+    _plant_link(root / directory, external)
+    result = run_replay("PR-20", root)
+    # Nothing was planted through the link, and the replay fails its
+    # snapshot leg naming the linked input instead of passing over it.
+    assert list(external.iterdir()) == []
+    assert result.verdict == "FAIL"
+    assert "snapshot" in result.failed_legs
+    assert any(p.startswith(directory + ":") for p in result.snapshot_problems)
+    dest = tmp_path / "snapshot"
+    assert any(p.startswith(directory + ":")
+               for p in validator._snapshot(root, dest))
+    assert not (dest / directory).exists()
+
+
+def test_replay_dangling_symlink_on_a_fixture_path_is_structured(tmp_path):
+    root = controlled_corpus(tmp_path)
+    _plant_link(root / "results" / "RES-9001.yaml", tmp_path / "missing.yaml")
+    # The occupied check must see the dangling link: following it with
+    # .exists() misses it and the exclusive create used to raise an
+    # unhandled FileExistsError instead of returning a failed replay.
+    result = run_replay("PR-20", root)
+    assert result.verdict == "FAIL"
+    assert [f.path for f in result.fixture_problems] == ["results/RES-9001.yaml"]
+    assert "occupied" in result.fixture_problems[0].message
+    assert result.failed_legs == ["fixture-validity", "catch"]
+
+
+def test_snapshot_does_not_traverse_unexpected_directories(tmp_path):
+    import validate as validator
+
+    root = controlled_corpus(tmp_path)
+    nested = root / "results" / ".git" / "nested"
+    nested.mkdir(parents=True)
+    (nested / "SENTINEL.txt").write_text("sentinel", encoding="utf-8")
+    (root / "results" / ".git" / "config").write_text("x", encoding="utf-8")
+    dest = tmp_path / "snapshot"
+    assert validator._snapshot(root, dest) == []
+    # The entry itself is preserved under its own name and type, so
+    # the snapshot earns the same finding; nothing inside it is
+    # materialised.
+    assert (dest / "results" / ".git").is_dir()
+    assert not (dest / "results" / ".git").is_symlink()
+    assert list((dest / "results" / ".git").iterdir()) == []
+    assert validate(dest) == validate(root)
 
 
 def test_replay_pr20_reproduces_known_behavior(tmp_path):

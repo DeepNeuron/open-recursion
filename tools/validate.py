@@ -641,7 +641,18 @@ def _snapshot(root, dest):
     - an entry that cannot be captured (an unsupported type such as a
       fifo, or an OSError while copying) is named in the returned
       problems, so the replay can fail its snapshot leg explicitly
-      instead of passing — or crashing — over an unfaithful capture.
+      instead of passing — or crashing — over an unfaithful capture;
+    - a canonical input that is itself a symlink (a record directory
+      such as results/, say) is named in the returned problems and is
+      not captured at all: recreating the link would leave the
+      snapshot aliasing the source tree, so later validation and
+      fixture planting would follow it and write outside the captured
+      corpus;
+    - a directory inside a record directory is always unexpected —
+      the validator allows only record files and README.md there and
+      reads one level deep — so the entry itself is preserved (the
+      snapshot earns the same finding for its name and type) but its
+      contents are never traversed or materialised.
     """
     root = Path(root)
     dest = Path(dest)
@@ -662,9 +673,18 @@ def _snapshot(root, dest):
         rel = "/".join(parts)
         try:
             if src.is_symlink():
+                if len(parts) == 1:
+                    problems.append(
+                        f"{rel}: canonical input is a symbolic link; "
+                        f"not captured")
+                    return
                 os.symlink(os.readlink(src), dst)
             elif src.is_dir():
                 dst.mkdir()
+                if len(parts) == 2 and parts[0].casefold() in RECORD_DIRS:
+                    # An unexpected directory inside a record
+                    # directory: preserve the entry, never traverse it.
+                    return
                 for child in sorted(src.iterdir(), key=lambda p: p.name):
                     if selected(parts, child.name):
                         copy_entry(child, dst / child.name,
@@ -786,15 +806,25 @@ def _run_fixture(hist, dest, sources, source_problems, fixtures):
     Replacing a historical record could invalidate a pin in both runs
     and leave the binding findings identical. Skip only the affected
     group so the other comparisons still provide diagnostics.
+
+    A fixture path counts as occupied when any directory entry exists
+    there, including a dangling symlink: an existence check that
+    follows links misses the link, and the exclusive create then
+    raises instead of returning a structured failure. The group is
+    also not planted when its snapshot of the historical corpus is
+    incomplete — planting over a partial copy could write outside the
+    captured corpus, so the snapshot leg carries that failure.
     """
     paths = {path for pre_id, res_id, _ in fixtures
              for path in (f"prereg/{pre_id}.yaml", f"results/{res_id}.yaml")}
     occupied = [Finding("FIXTURE", path, "path already occupied in historical corpus")
-                for path in sorted(paths) if (hist / path).exists()]
+                for path in sorted(paths) if os.path.lexists(hist / path)]
     if occupied or source_problems:
         return [], [], [], occupied + source_problems, []
 
     snapshot_problems = _snapshot(hist, dest)
+    if snapshot_problems:
+        return [], [], [], [], snapshot_problems
     for pre_id, res_id, artifacts in fixtures:
         _plant_result(dest, pre_id, res_id, artifacts, **sources)
     incumbent, binding, shadow = _compare_pr20(dest)
@@ -838,7 +868,9 @@ def run_replay(case_id, root) -> ReplayResult:
     Capture is a precondition of all three legs: if a snapshot cannot
     copy the corpus faithfully (see _snapshot), the replay fails its
     "snapshot" leg and names the entries it could not capture, instead
-    of scoring legs over a partial copy.
+    of scoring legs over a partial copy. An incomplete capture also
+    stops the fixture groups from being planted at all — the captured
+    corpus is the only tree the replay may write to.
     Missing or schema-invalid sources for the shared author or hypothesis
     prevent both fixture groups from running. The same applies to misnamed
     or obstructed fixture directories. Missing output directories can be
@@ -867,27 +899,37 @@ def run_replay(case_id, root) -> ReplayResult:
         inc_binding, cand_binding, cand_shadow = _compare_pr20(hist)
         sources, source_problems = _fixture_sources(hist, inc_binding, cand_binding)
 
-        catch_inc, catch_binding, catch_shadow, catch_problems, \
-            catch_snapshot_problems = _run_fixture(
-            hist, tmp / "catch", sources, source_problems, [
-                ("PRE-9001", "RES-9001", [
-                    {"path": "out.csv", "sha256": _REPLAY_SHA_A},
-                    {"path": "out.csv", "sha256": _REPLAY_SHA_B},
-                ]),
-            ])
-        comp_inc, comp_binding, comp_shadow, compat_problems, \
-            compat_snapshot_problems = _run_fixture(
-            hist, tmp / "compat", sources, source_problems, [
-                ("PRE-9002", "RES-9002", [
-                    {"path": "out.csv", "sha256": _REPLAY_SHA_A},
-                    {"path": "out.csv", "sha256": _REPLAY_SHA_A},
-                    {"path": "copy.csv", "sha256": _REPLAY_SHA_A},
-                    {"path": "other/out.csv", "sha256": _REPLAY_SHA_C},
-                ]),
-                ("PRE-9003", "RES-9003", [
-                    {"path": "out.csv", "sha256": _REPLAY_SHA_B},
-                ]),
-            ])
+        if snapshot_problems:
+            # The captured corpus is incomplete, so no fixture group
+            # is planted over it: planting could write outside the
+            # snapshot. The snapshot leg carries the failure and the
+            # fixture legs stay unscored.
+            catch_inc, catch_binding, catch_shadow, catch_problems, \
+                catch_snapshot_problems = [], [], [], [], []
+            comp_inc, comp_binding, comp_shadow, compat_problems, \
+                compat_snapshot_problems = [], [], [], [], []
+        else:
+            catch_inc, catch_binding, catch_shadow, catch_problems, \
+                catch_snapshot_problems = _run_fixture(
+                hist, tmp / "catch", sources, source_problems, [
+                    ("PRE-9001", "RES-9001", [
+                        {"path": "out.csv", "sha256": _REPLAY_SHA_A},
+                        {"path": "out.csv", "sha256": _REPLAY_SHA_B},
+                    ]),
+                ])
+            comp_inc, comp_binding, comp_shadow, compat_problems, \
+                compat_snapshot_problems = _run_fixture(
+                hist, tmp / "compat", sources, source_problems, [
+                    ("PRE-9002", "RES-9002", [
+                        {"path": "out.csv", "sha256": _REPLAY_SHA_A},
+                        {"path": "out.csv", "sha256": _REPLAY_SHA_A},
+                        {"path": "copy.csv", "sha256": _REPLAY_SHA_A},
+                        {"path": "other/out.csv", "sha256": _REPLAY_SHA_C},
+                    ]),
+                    ("PRE-9003", "RES-9003", [
+                        {"path": "out.csv", "sha256": _REPLAY_SHA_B},
+                    ]),
+                ])
 
     fixture_problems = sorted({*catch_problems, *compat_problems}, key=str)
     snapshot_problems += catch_snapshot_problems + compat_snapshot_problems
