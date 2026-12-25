@@ -6,10 +6,9 @@ only arithmetic for two binary success rates.
 
 ## Try the challenge
 
-From the repository root, install for your project with
-`npx skills add . --skill claim-audit`. From another project, use
-`npx skills add DeepNeuron/open-recursion --skill claim-audit` once the
-skill is on the default branch.
+Once installed, the skill already includes all four cases and the optional
+checker. You can also use a local checkout. Review the instructions and
+helper before use. No further installation is needed for this challenge.
 
 > Use claim-audit to review the four synthetic claims in the skill's
 > examples/rates.json. Cite each record ID, identify the weakest assumption
