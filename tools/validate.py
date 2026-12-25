@@ -25,7 +25,7 @@ import subprocess
 import sys
 import tempfile
 from collections.abc import Hashable
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 import yaml
@@ -606,6 +606,9 @@ class ReplayResult:
     counts_ok: bool
     verdict: str  # "PASS" or "FAIL"
     failed_legs: list
+    not_run_legs: list = field(default_factory=list)  # legs left
+    # unscored because a capture was incomplete; reported as
+    # NOT RUN / UNSCORED, never as PASS or as scored failures
 
 
 def corpus_counts(root) -> dict:
@@ -652,7 +655,17 @@ def _snapshot(root, dest):
       the validator allows only record files and README.md there and
       reads one level deep — so the entry itself is preserved (the
       snapshot earns the same finding for its name and type) but its
-      contents are never traversed or materialised.
+      contents are never traversed or materialised;
+    - a symlink at a path the validator itself opens — a schema file,
+      governance/authority.yaml, or a record file — is not captured
+      either: recreating it would leave the replay reading whatever
+      the link points at, outside the captured corpus. A schema link
+      is rejected even when dangling, because load_schemas opens
+      every schema file and the failure would escape the comparison
+      as a crash; a record or authority link is rejected when its
+      target exists, while a dangling one cannot be read through —
+      the validator reports it as a finding — so it is recreated
+      inert, preserving that finding.
     """
     root = Path(root)
     dest = Path(dest)
@@ -669,6 +682,29 @@ def _snapshot(root, dest):
             return name.casefold() == "authority.yaml"
         return True
 
+    def validator_reads(parts):
+        # Whether the validator opens the entry at `parts` itself (as
+        # opposed to diagnosing its name or type): a schema file, the
+        # authority record, or a record file. `parts` includes the
+        # entry's own name as its last element.
+        if len(parts) != 2:
+            return False
+        head, name = parts[0].casefold(), parts[1].casefold()
+        if head == "schemas":
+            return name.endswith(".schema.yaml")
+        if head == "governance":
+            return name == "authority.yaml"
+        return head in RECORD_DIRS and name.endswith(".yaml")
+
+    def link_resolves(src):
+        # Whether the link's target chain ends at an existing entry.
+        # Only the target's existence is checked; its contents are
+        # never opened or traversed.
+        target = os.readlink(src)
+        if not os.path.isabs(target):
+            target = os.path.normpath(os.path.join(src.parent, target))
+        return os.path.exists(target)
+
     def copy_entry(src, dst, parts):
         rel = "/".join(parts)
         try:
@@ -677,6 +713,13 @@ def _snapshot(root, dest):
                     problems.append(
                         f"{rel}: canonical input is a symbolic link; "
                         f"not captured")
+                    return
+                if validator_reads(parts) and (
+                        parts[0].casefold() == "schemas"
+                        or link_resolves(src)):
+                    problems.append(
+                        f"{rel}: symbolic link at a path the validator "
+                        f"reads; not captured")
                     return
                 os.symlink(os.readlink(src), dst)
             elif src.is_dir():
@@ -868,9 +911,15 @@ def run_replay(case_id, root) -> ReplayResult:
     Capture is a precondition of all three legs: if a snapshot cannot
     copy the corpus faithfully (see _snapshot), the replay fails its
     "snapshot" leg and names the entries it could not capture, instead
-    of scoring legs over a partial copy. An incomplete capture also
-    stops the fixture groups from being planted at all — the captured
-    corpus is the only tree the replay may write to.
+    of scoring legs over a partial copy. An incomplete initial capture
+    returns that structured failure before any exposure measurement,
+    schema loading, comparison, source selection or fixture planting,
+    with every other leg reported NOT RUN / UNSCORED; the corpus
+    counts in such a result are the partial inventory of what was
+    captured, not evaluated evidence. The same fail-closed rule
+    applies per fixture group: a group whose own snapshot is
+    incomplete is not planted, and its leg is unscored rather than
+    passed or failed over empty finding lists.
     Missing or schema-invalid sources for the shared author or hypothesis
     prevent both fixture groups from running. The same applies to misnamed
     or obstructed fixture directories. Missing output directories can be
@@ -895,41 +944,55 @@ def run_replay(case_id, root) -> ReplayResult:
         hist = tmp / "historical"
         snapshot_problems = list(_snapshot(root, hist))
         counts = corpus_counts(hist)
+        if snapshot_problems:
+            # The captured corpus is incomplete, so nothing is scored
+            # over it: return the structured failure before exposure
+            # measurement, schema loading, comparison, source
+            # selection or fixture planting. The counts above are the
+            # partial inventory of the capture, not evaluated
+            # evidence, and every other leg is NOT RUN / UNSCORED.
+            detail = (
+                "not run: the snapshot of the corpus is incomplete "
+                "(see the snapshot problems above), so no comparison "
+                "was made and no fixtures were planted; this leg is "
+                "unscored"
+            )
+            return ReplayResult(
+                case=case_id, candidate=code, counts=counts,
+                exposure=None, fixture_problems=[],
+                snapshot_problems=snapshot_problems,
+                incumbent_findings=[], candidate_shadow_findings=[],
+                disagreements=[], catch_ok=False, catch_detail=detail,
+                compat_ok=False, compat_detail=detail, counts_ok=False,
+                verdict="FAIL", failed_legs=["snapshot"],
+                not_run_legs=["fixture-validity", "catch",
+                               "compatibility", "corpus-with-counts"],
+            )
         exposure = _result_exposure(hist) if case["fires_on"] == "result" else None
         inc_binding, cand_binding, cand_shadow = _compare_pr20(hist)
         sources, source_problems = _fixture_sources(hist, inc_binding, cand_binding)
 
-        if snapshot_problems:
-            # The captured corpus is incomplete, so no fixture group
-            # is planted over it: planting could write outside the
-            # snapshot. The snapshot leg carries the failure and the
-            # fixture legs stay unscored.
-            catch_inc, catch_binding, catch_shadow, catch_problems, \
-                catch_snapshot_problems = [], [], [], [], []
-            comp_inc, comp_binding, comp_shadow, compat_problems, \
-                compat_snapshot_problems = [], [], [], [], []
-        else:
-            catch_inc, catch_binding, catch_shadow, catch_problems, \
-                catch_snapshot_problems = _run_fixture(
-                hist, tmp / "catch", sources, source_problems, [
-                    ("PRE-9001", "RES-9001", [
-                        {"path": "out.csv", "sha256": _REPLAY_SHA_A},
-                        {"path": "out.csv", "sha256": _REPLAY_SHA_B},
-                    ]),
-                ])
-            comp_inc, comp_binding, comp_shadow, compat_problems, \
-                compat_snapshot_problems = _run_fixture(
-                hist, tmp / "compat", sources, source_problems, [
-                    ("PRE-9002", "RES-9002", [
-                        {"path": "out.csv", "sha256": _REPLAY_SHA_A},
-                        {"path": "out.csv", "sha256": _REPLAY_SHA_A},
-                        {"path": "copy.csv", "sha256": _REPLAY_SHA_A},
-                        {"path": "other/out.csv", "sha256": _REPLAY_SHA_C},
-                    ]),
-                    ("PRE-9003", "RES-9003", [
-                        {"path": "out.csv", "sha256": _REPLAY_SHA_B},
-                    ]),
-                ])
+        catch_inc, catch_binding, catch_shadow, catch_problems, \
+            catch_snapshot_problems = _run_fixture(
+            hist, tmp / "catch", sources, source_problems, [
+                ("PRE-9001", "RES-9001", [
+                    {"path": "out.csv", "sha256": _REPLAY_SHA_A},
+                    {"path": "out.csv", "sha256": _REPLAY_SHA_B},
+                ]),
+            ])
+        comp_inc, comp_binding, comp_shadow, compat_problems, \
+            compat_snapshot_problems = _run_fixture(
+            hist, tmp / "compat", sources, source_problems, [
+                ("PRE-9002", "RES-9002", [
+                    {"path": "out.csv", "sha256": _REPLAY_SHA_A},
+                    {"path": "out.csv", "sha256": _REPLAY_SHA_A},
+                    {"path": "copy.csv", "sha256": _REPLAY_SHA_A},
+                    {"path": "other/out.csv", "sha256": _REPLAY_SHA_C},
+                ]),
+                ("PRE-9003", "RES-9003", [
+                    {"path": "out.csv", "sha256": _REPLAY_SHA_B},
+                ]),
+            ])
 
     fixture_problems = sorted({*catch_problems, *compat_problems}, key=str)
     snapshot_problems += catch_snapshot_problems + compat_snapshot_problems
@@ -1013,13 +1076,43 @@ def run_replay(case_id, root) -> ReplayResult:
             "cannot be scored: " + "; ".join(str(f) for f in compat_problems)
         )
 
+    # A fixture group whose own snapshot is incomplete was never
+    # planted, so its leg is unscored — not passed on equal empty
+    # finding lists, and not failed as if its fixtures had run.
+    catch_not_run = bool(catch_snapshot_problems) and not catch_problems
+    compat_not_run = bool(compat_snapshot_problems) and not compat_problems
+    if catch_not_run:
+        catch_ok = False
+        catch_detail = (
+            "not run: the catch fixture group's snapshot of the "
+            "historical corpus is incomplete (see the snapshot "
+            "problems above), so nothing was planted and this leg "
+            "is unscored"
+        )
+    if compat_not_run:
+        compat_ok = False
+        compat_detail = (
+            "not run: the compatibility fixture group's snapshot of "
+            "the historical corpus is incomplete (see the snapshot "
+            "problems above), so nothing was planted and this leg "
+            "is unscored"
+        )
+    not_run_legs = []
+    if (catch_not_run or compat_not_run) and not fixture_problems:
+        not_run_legs.append("fixture-validity")
+    if catch_not_run:
+        not_run_legs.append("catch")
+    if compat_not_run:
+        not_run_legs.append("compatibility")
+
     counts_ok = set(counts) == {kind for kind in RECORD_DIRS.values()}
 
     failed = [name for name, ok in
               (("snapshot", not snapshot_problems),
                ("fixture-validity", not fixture_problems),
                ("catch", catch_ok), ("compatibility", compat_ok),
-               ("corpus-with-counts", counts_ok)) if not ok]
+               ("corpus-with-counts", counts_ok))
+              if not ok and name not in not_run_legs]
     return ReplayResult(
         case=case_id, candidate=code, counts=counts, exposure=exposure,
         fixture_problems=fixture_problems, snapshot_problems=snapshot_problems,
@@ -1029,6 +1122,7 @@ def run_replay(case_id, root) -> ReplayResult:
         compat_ok=compat_ok, compat_detail=compat_detail,
         counts_ok=counts_ok,
         verdict="PASS" if not failed else "FAIL", failed_legs=failed,
+        not_run_legs=not_run_legs,
     )
 
 
@@ -1103,34 +1197,60 @@ def format_replay_report(result: ReplayResult) -> str:
     if result.disagreements:
         for label, direction, finding in result.disagreements:
             lines.append(f"  [{label} / {direction}] {finding}")
+    elif "corpus-with-counts" in result.not_run_legs:
+        lines.append("  none — the capture was incomplete, so no "
+                     "corpora were compared")
     else:
         lines.append("  none on the corpora compared")
-    lines += [
-        "",
-        f"Fixture validity: "
-        f"{'FAIL' if result.fixture_problems else 'PASS'}",
-    ]
-    if result.fixture_problems:
+
+    def leg_label(name, ok):
+        if name in result.not_run_legs:
+            return "NOT RUN — UNSCORED"
+        return "PASS" if ok else "FAIL"
+
+    lines += [""]
+    if "fixture-validity" in result.not_run_legs:
+        lines.append("Fixture validity: NOT RUN — UNSCORED")
+        lines.append("  the fixtures of an incompletely captured "
+                     "group were not planted, so their validity is "
+                     "unscored")
+    elif result.fixture_problems:
+        lines.append("Fixture validity: FAIL")
         lines.append("  the following fixtures are unusable:")
         for problem in result.fixture_problems:
             lines.append(f"  {problem}")
     else:
+        lines.append("Fixture validity: PASS")
         lines.append("  every planted record validates in both runs; "
                      "the legs below are scored over usable fixtures")
+    counts_detail = (
+        "  the counts above are the partial inventory of an "
+        "incomplete capture, not the composition of the corpus; "
+        "this leg is unscored"
+        if "corpus-with-counts" in result.not_run_legs else
+        "  corpus composition is stated above with per-kind counts, "
+        "zero counts included"
+    )
+    verdict_suffix = ""
+    if result.failed_legs or result.not_run_legs:
+        parts = []
+        if result.failed_legs:
+            parts.append(f"failed legs: {', '.join(result.failed_legs)}")
+        if result.not_run_legs:
+            parts.append(f"not run: {', '.join(result.not_run_legs)}")
+        verdict_suffix = f" ({'; '.join(parts)})"
     lines += [
         "",
-        f"Leg 1 — catch: {'PASS' if result.catch_ok else 'FAIL'}",
+        f"Leg 1 — catch: {leg_label('catch', result.catch_ok)}",
         f"  {result.catch_detail}",
-        f"Leg 2 — compatibility: {'PASS' if result.compat_ok else 'FAIL'}",
+        f"Leg 2 — compatibility: "
+        f"{leg_label('compatibility', result.compat_ok)}",
         f"  {result.compat_detail}",
         f"Leg 3 — corpus-with-counts: "
-        f"{'PASS' if result.counts_ok else 'FAIL'}",
-        "  corpus composition is stated above with per-kind counts, zero "
-        "counts included",
+        f"{leg_label('corpus-with-counts', result.counts_ok)}",
+        counts_detail,
         "",
-        f"VERDICT: {result.verdict}"
-        + (f" (failed legs: {', '.join(result.failed_legs)})"
-           if result.failed_legs else ""),
+        f"VERDICT: {result.verdict}{verdict_suffix}",
     ]
     return "\n".join(lines)
 

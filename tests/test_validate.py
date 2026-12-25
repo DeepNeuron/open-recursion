@@ -1237,6 +1237,196 @@ def test_replay_pr20_reproduces_known_behavior(tmp_path):
     ]
 
 
+# --- snapshot self-containment (PR #53 review, third round) ------------------
+
+def test_snapshot_rejects_a_linked_schemas_directory(tmp_path):
+    import validate as validator
+
+    root = controlled_corpus(tmp_path)
+    external = tmp_path / "external-schemas"
+    external.mkdir()
+    for path in (root / "schemas").iterdir():
+        shutil.copy2(path, external)
+    shutil.rmtree(root / "schemas")
+    _plant_link(root / "schemas", external)
+    dest = tmp_path / "snapshot"
+    problems = validator._snapshot(root, dest)
+    assert any(p.startswith("schemas:") for p in problems)
+    assert not (dest / "schemas").exists()
+    # The replay returns a structured failure instead of dying inside
+    # the comparison when it loads the missing common schema.
+    result = run_replay("PR-20", root)
+    assert result.verdict == "FAIL"
+    assert result.failed_legs == ["snapshot"]
+    assert set(result.not_run_legs) == {
+        "fixture-validity", "catch", "compatibility", "corpus-with-counts"}
+    report = format_replay_report(result)
+    assert "Fixture validity: NOT RUN — UNSCORED" in report
+    assert "Fixture validity: PASS" not in report
+    assert "compatibility: PASS" not in report
+
+
+def test_replay_does_not_read_an_external_schema_through_a_link(tmp_path, monkeypatch):
+    import validate as validator
+
+    root = controlled_corpus(tmp_path)
+    external = tmp_path / "external-common.schema.yaml"
+    shutil.copy2(root / "schemas" / "common.schema.yaml", external)
+    before = external.read_bytes()
+    (root / "schemas" / "common.schema.yaml").unlink()
+    _plant_link(root / "schemas" / "common.schema.yaml", external)
+
+    opened = []
+    load_yaml = validator.load_yaml
+
+    def spying_load_yaml(path):
+        opened.append(Path(path))
+        return load_yaml(path)
+
+    monkeypatch.setattr(validator, "load_yaml", spying_load_yaml)
+    dest = tmp_path / "snapshot"
+    problems = validator._snapshot(root, dest)
+    assert any(p.startswith("schemas/common.schema.yaml:") for p in problems)
+    assert not (dest / "schemas" / "common.schema.yaml").exists()
+    result = run_replay("PR-20", root)
+    assert result.verdict == "FAIL"
+    assert any(p.startswith("schemas/common.schema.yaml:")
+               for p in result.snapshot_problems)
+    # The external target was never opened, and is byte-unchanged.
+    assert external not in opened
+    assert external.read_bytes() == before
+
+
+def test_replay_relative_schema_link_to_an_omitted_input_fails_structured(tmp_path):
+    root = controlled_corpus(tmp_path)
+    shutil.copy2(root / "schemas" / "common.schema.yaml",
+                 root / "common-real.yaml")
+    (root / "schemas" / "common.schema.yaml").unlink()
+    _plant_link(root / "schemas" / "common.schema.yaml", "../common-real.yaml")
+    # The link's target is not a copied input, so a recreated link
+    # would dangle in the snapshot; the capture names it instead.
+    result = run_replay("PR-20", root)
+    assert result.verdict == "FAIL"
+    assert result.failed_legs == ["snapshot"]
+    assert any(p.startswith("schemas/common.schema.yaml:")
+               for p in result.snapshot_problems)
+    assert "REPLAY REPORT" in format_replay_report(result)
+
+
+def test_snapshot_rejects_a_dangling_schema_link(tmp_path):
+    import validate as validator
+
+    root = controlled_corpus(tmp_path)
+    (root / "schemas" / "common.schema.yaml").unlink()
+    _plant_link(root / "schemas" / "common.schema.yaml", "missing-common.yaml")
+    dest = tmp_path / "snapshot"
+    problems = validator._snapshot(root, dest)
+    # load_schemas opens every schema file, so even a dangling schema
+    # link is dereferenced — as a crash — if it reaches the snapshot.
+    assert any(p.startswith("schemas/common.schema.yaml:") for p in problems)
+    result = run_replay("PR-20", root)
+    assert result.verdict == "FAIL"
+    assert result.failed_legs == ["snapshot"]
+
+
+def test_replay_does_not_read_consumed_record_or_authority_links(tmp_path, monkeypatch):
+    import validate as validator
+
+    root = controlled_corpus(tmp_path)
+    add_result(root)
+    opened = []
+    load_yaml = validator.load_yaml
+
+    def spying_load_yaml(path):
+        opened.append(Path(path))
+        return load_yaml(path)
+
+    monkeypatch.setattr(validator, "load_yaml", spying_load_yaml)
+    externals = {}
+    for rel in ("results/RES-0001.yaml", "governance/authority.yaml"):
+        external = tmp_path / ("external-" + Path(rel).name)
+        shutil.copy2(root / rel, external)
+        externals[rel] = (external, external.read_bytes())
+        (root / rel).unlink()
+        _plant_link(root / rel, external)
+    result = run_replay("PR-20", root)
+    assert result.verdict == "FAIL"
+    assert result.failed_legs == ["snapshot"]
+    for rel, (external, before) in externals.items():
+        assert any(p.startswith(rel + ":") for p in result.snapshot_problems)
+        assert external not in opened
+        assert external.read_bytes() == before
+
+
+def test_incomplete_capture_runs_no_comparison_or_planting(tmp_path, monkeypatch):
+    import validate as validator
+
+    root = controlled_corpus(tmp_path)
+    external = tmp_path / "external"
+    external.mkdir()
+    shutil.rmtree(root / "results")
+    _plant_link(root / "results", external)
+
+    def forbidden(*args, **kwargs):
+        raise AssertionError(
+            "replay measured, compared or planted over an incomplete capture")
+
+    for name in ("_result_exposure", "_compare_pr20",
+                 "_fixture_sources", "_run_fixture"):
+        monkeypatch.setattr(validator, name, forbidden)
+    result = run_replay("PR-20", root)
+    assert result.verdict == "FAIL"
+    assert result.failed_legs == ["snapshot"]
+    assert set(result.not_run_legs) == {
+        "fixture-validity", "catch", "compatibility", "corpus-with-counts"}
+    assert list(external.iterdir()) == []
+
+
+def test_report_has_no_pass_for_checks_skipped_by_incomplete_capture(tmp_path):
+    root = controlled_corpus(tmp_path)
+    external = tmp_path / "external"
+    external.mkdir()
+    shutil.rmtree(root / "results")
+    _plant_link(root / "results", external)
+    result = run_replay("PR-20", root)
+    report = format_replay_report(result)
+    assert result.verdict == "FAIL"
+    assert result.failed_legs == ["snapshot"]
+    assert "Fixture validity: NOT RUN — UNSCORED" in report
+    assert "Leg 1 — catch: NOT RUN — UNSCORED" in report
+    assert "Leg 2 — compatibility: NOT RUN — UNSCORED" in report
+    assert "Fixture validity: PASS" not in report
+    assert "Leg 2 — compatibility: PASS" not in report
+    assert list(external.iterdir()) == []
+
+
+def test_a_fixture_groups_incomplete_snapshot_leaves_its_leg_unscored(
+        tmp_path, monkeypatch):
+    import validate as validator
+
+    root = controlled_corpus(tmp_path)
+    snapshot = validator._snapshot
+
+    def fail_the_catch_group(source, dest):
+        if Path(dest).name == "catch":
+            return ["synthetic group capture problem"]
+        return snapshot(source, dest)
+
+    monkeypatch.setattr(validator, "_snapshot", fail_the_catch_group)
+    result = run_replay("PR-20", root)
+    assert result.verdict == "FAIL"
+    assert "snapshot" in result.failed_legs
+    assert "catch" in result.not_run_legs
+    assert "catch" not in result.failed_legs
+    assert "fixture-validity" in result.not_run_legs
+    # The other group still ran and scored.
+    assert result.compat_ok
+    assert "compatibility" not in result.not_run_legs
+    report = format_replay_report(result)
+    assert "Leg 1 — catch: NOT RUN — UNSCORED" in report
+    assert "Leg 2 — compatibility: PASS" in report
+
+
 # --- replay review regressions (PR #53) -------------------------------------
 
 def test_incumbent_skips_artifact_check(repo, monkeypatch):
