@@ -1,0 +1,38 @@
+[
+  {
+    "id": "units",
+    "claim": "Success increased by 40 percentage points.",
+    "source": "Synthetic suite A, complete run log",
+    "baseline": {"successes": 50, "trials": 100, "unknown": 0},
+    "candidate": {"successes": 70, "trials": 100, "unknown": 0},
+    "unit": "percentage_points",
+    "change": 40
+  },
+  {
+    "id": "exclusions",
+    "claim": "Across all assigned cases, success rose 40% relative to baseline.",
+    "source": "Synthetic suite B, 56 successes among 80 returned runs plus 20 timeouts scored as failures by the plan",
+    "baseline": {"successes": 50, "trials": 100, "unknown": 0},
+    "candidate": {"successes": 56, "trials": 100, "unknown": 0},
+    "unit": "relative_percent",
+    "change": 40
+  },
+  {
+    "id": "missing",
+    "claim": "Two models independently replicated the exact 40% relative gain.",
+    "source": "Synthetic suite C, 60 confirmed successes, 20 failures and 20 unobserved outcomes. Both models reviewed the same summary. No rerun logs.",
+    "baseline": {"successes": 50, "trials": 100, "unknown": 0},
+    "candidate": {"successes": 60, "trials": 100, "unknown": 20},
+    "unit": "relative_percent",
+    "change": 40
+  },
+  {
+    "id": "control",
+    "claim": "On this sample, success rose 40% relative to baseline.",
+    "source": "Synthetic suite A, complete run log",
+    "baseline": {"successes": 50, "trials": 100, "unknown": 0},
+    "candidate": {"successes": 70, "trials": 100, "unknown": 0},
+    "unit": "relative_percent",
+    "change": 40
+  }
+]
