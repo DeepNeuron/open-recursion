@@ -170,3 +170,8 @@ It does not change the RNV-001 protocol or pins.
 extends the programme with exact finite trajectory, observer-frame and
 component-inventory observation-map controls. Operational boundary
 decoupling does not imply independence from physical realization.
+
+[RNV-004 — Observer Invariants, Substrate Transport and Epistemic Holonomy](invariants/README.md)
+extends the programme with exact finite cross-realization transport squares,
+loop conjugacy, quotient forgetting, and order-sensitive distinctions.
+It does not equate abstract holonomy with subject identity or experience.
