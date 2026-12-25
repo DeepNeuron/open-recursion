@@ -130,3 +130,9 @@ proposes finite original/context continuity, group-specific access,
 plural significance and voluntary scoped knowledge-use controls.
 Its fictional claims and reviews do not determine culture, consent,
 heritage rights or authority to intervene.
+
+[GAIA-005 — Food Security, Regenerative Agriculture and Soil Stewardship](gaia/food/README.md)
+proposes finite food and nutrient stock-flow accounting, per-group seasonal
+access, per-plot soil integrity, separate regeneration evidence and
+non-compensatory rights constraints. Fictional labels do not establish
+actual nutrition, consent, agronomic safety or authority.
