@@ -1,0 +1,24 @@
+{
+  "actions": {
+    "never_started": "inspect_dispatch",
+    "stopped_early": "inspect_worker",
+    "report_omission": "inspect_reporting"
+  },
+  "checks": {
+    "start_ledger": {
+      "never_started": ["no_start"],
+      "stopped_early": ["started"],
+      "report_omission": ["started"]
+    },
+    "worker_terminal_log": {
+      "never_started": ["no_worker"],
+      "stopped_early": ["aborted"],
+      "report_omission": ["committed"]
+    },
+    "dashboard_reread": {
+      "never_started": ["blank"],
+      "stopped_early": ["blank"],
+      "report_omission": ["blank"]
+    }
+  }
+}
