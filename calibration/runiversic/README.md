@@ -158,3 +158,10 @@ clock or report is withheld or missing. The two masked cases have an
 observed lower bound of zero but no identified total or zero verdict.
 All 19 phenomenological time fields are unidentified by design.
 These counts are teaching-fixture properties, not estimates about minds.
+
+## Companion proposal
+
+[RNV-002 — Physical Realization, Distributed Cognition and Identity Continuity](physical_realization/README.md)
+extends the research programme with a synthetic component/lineage instrument
+and a carefully scoped biological-to-artificial realization analogy.
+It does not change the RNV-001 protocol or pins.

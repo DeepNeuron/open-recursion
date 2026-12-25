@@ -1,0 +1,766 @@
+{
+  "version": "0.1",
+  "scope": "synthetic-offline",
+  "cases": [
+    {
+      "id": "turnover",
+      "architecture": "biological-analogy",
+      "nodes": [
+        {
+          "id": "a",
+          "tick": 0,
+          "inventory": {
+            "access": "available",
+            "components": [
+              {
+                "id": "brain-a",
+                "role": "integration"
+              },
+              {
+                "id": "nerve-a",
+                "role": "interface"
+              },
+              {
+                "id": "body-a",
+                "role": "maintenance"
+              }
+            ]
+          },
+          "report": {
+            "access": "available",
+            "claim": "continuation"
+          }
+        },
+        {
+          "id": "b",
+          "tick": 1,
+          "inventory": {
+            "access": "available",
+            "components": [
+              {
+                "id": "brain-a",
+                "role": "integration"
+              },
+              {
+                "id": "nerve-b",
+                "role": "interface"
+              },
+              {
+                "id": "body-b",
+                "role": "maintenance"
+              }
+            ]
+          },
+          "report": {
+            "access": "available",
+            "claim": "continuation"
+          }
+        },
+        {
+          "id": "c",
+          "tick": 2,
+          "inventory": {
+            "access": "available",
+            "components": [
+              {
+                "id": "brain-b",
+                "role": "integration"
+              },
+              {
+                "id": "nerve-b",
+                "role": "interface"
+              },
+              {
+                "id": "body-b",
+                "role": "maintenance"
+              }
+            ]
+          },
+          "report": {
+            "access": "available",
+            "claim": "continuation"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "source": "a",
+          "target": "b",
+          "relation": "ongoing"
+        },
+        {
+          "source": "b",
+          "target": "c",
+          "relation": "ongoing"
+        }
+      ]
+    },
+    {
+      "id": "handoff",
+      "architecture": "distributed-compute-analogy",
+      "nodes": [
+        {
+          "id": "a",
+          "tick": 0,
+          "inventory": {
+            "access": "available",
+            "components": [
+              {
+                "id": "gpu-a",
+                "role": "integration"
+              },
+              {
+                "id": "cpu-a",
+                "role": "interface"
+              },
+              {
+                "id": "ram-a",
+                "role": "storage"
+              },
+              {
+                "id": "power-a",
+                "role": "maintenance"
+              }
+            ]
+          },
+          "report": {
+            "access": "available",
+            "claim": "continuation"
+          }
+        },
+        {
+          "id": "b",
+          "tick": 1,
+          "inventory": {
+            "access": "available",
+            "components": [
+              {
+                "id": "gpu-b",
+                "role": "integration"
+              },
+              {
+                "id": "cpu-b",
+                "role": "interface"
+              },
+              {
+                "id": "ram-b",
+                "role": "storage"
+              },
+              {
+                "id": "power-b",
+                "role": "maintenance"
+              }
+            ]
+          },
+          "report": {
+            "access": "available",
+            "claim": "continuation"
+          }
+        },
+        {
+          "id": "c",
+          "tick": 2,
+          "inventory": {
+            "access": "available",
+            "components": [
+              {
+                "id": "gpu-b",
+                "role": "integration"
+              },
+              {
+                "id": "cpu-b",
+                "role": "interface"
+              },
+              {
+                "id": "ram-b",
+                "role": "storage"
+              },
+              {
+                "id": "power-b",
+                "role": "maintenance"
+              }
+            ]
+          },
+          "report": {
+            "access": "available",
+            "claim": "continuation"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "source": "a",
+          "target": "b",
+          "relation": "handoff"
+        },
+        {
+          "source": "b",
+          "target": "c",
+          "relation": "ongoing"
+        }
+      ]
+    },
+    {
+      "id": "reset",
+      "architecture": "distributed-compute-analogy",
+      "nodes": [
+        {
+          "id": "a",
+          "tick": 0,
+          "inventory": {
+            "access": "available",
+            "components": [
+              {
+                "id": "gpu-a",
+                "role": "integration"
+              },
+              {
+                "id": "cpu-a",
+                "role": "interface"
+              },
+              {
+                "id": "ram-a",
+                "role": "storage"
+              },
+              {
+                "id": "power-a",
+                "role": "maintenance"
+              }
+            ]
+          },
+          "report": {
+            "access": "available",
+            "claim": "continuation"
+          }
+        },
+        {
+          "id": "b",
+          "tick": 1,
+          "inventory": {
+            "access": "available",
+            "components": [
+              {
+                "id": "gpu-a",
+                "role": "integration"
+              },
+              {
+                "id": "cpu-a",
+                "role": "interface"
+              },
+              {
+                "id": "ram-a",
+                "role": "storage"
+              },
+              {
+                "id": "power-a",
+                "role": "maintenance"
+              }
+            ]
+          },
+          "report": {
+            "access": "available",
+            "claim": "continuation"
+          }
+        },
+        {
+          "id": "c",
+          "tick": 2,
+          "inventory": {
+            "access": "available",
+            "components": [
+              {
+                "id": "gpu-a",
+                "role": "integration"
+              },
+              {
+                "id": "cpu-a",
+                "role": "interface"
+              },
+              {
+                "id": "ram-a",
+                "role": "storage"
+              },
+              {
+                "id": "power-a",
+                "role": "maintenance"
+              }
+            ]
+          },
+          "report": {
+            "access": "available",
+            "claim": "continuation"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "source": "a",
+          "target": "b",
+          "relation": "reset"
+        },
+        {
+          "source": "b",
+          "target": "c",
+          "relation": "ongoing"
+        }
+      ]
+    },
+    {
+      "id": "replay",
+      "architecture": "passive-replay",
+      "nodes": [
+        {
+          "id": "a",
+          "tick": 0,
+          "inventory": {
+            "access": "available",
+            "components": [
+              {
+                "id": "gpu-a",
+                "role": "integration"
+              },
+              {
+                "id": "cpu-a",
+                "role": "interface"
+              },
+              {
+                "id": "ram-a",
+                "role": "storage"
+              },
+              {
+                "id": "power-a",
+                "role": "maintenance"
+              }
+            ]
+          },
+          "report": {
+            "access": "available",
+            "claim": "continuation"
+          }
+        },
+        {
+          "id": "b",
+          "tick": 1,
+          "inventory": {
+            "access": "available",
+            "components": [
+              {
+                "id": "gpu-a",
+                "role": "integration"
+              },
+              {
+                "id": "cpu-a",
+                "role": "interface"
+              },
+              {
+                "id": "ram-a",
+                "role": "storage"
+              },
+              {
+                "id": "power-a",
+                "role": "maintenance"
+              }
+            ]
+          },
+          "report": {
+            "access": "available",
+            "claim": "continuation"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "source": "a",
+          "target": "b",
+          "relation": "replay"
+        }
+      ]
+    },
+    {
+      "id": "restore-gap",
+      "architecture": "distributed-compute-analogy",
+      "nodes": [
+        {
+          "id": "a",
+          "tick": 0,
+          "inventory": {
+            "access": "available",
+            "components": [
+              {
+                "id": "gpu-a",
+                "role": "integration"
+              },
+              {
+                "id": "cpu-a",
+                "role": "interface"
+              },
+              {
+                "id": "ram-a",
+                "role": "storage"
+              },
+              {
+                "id": "power-a",
+                "role": "maintenance"
+              }
+            ]
+          },
+          "report": {
+            "access": "available",
+            "claim": "continuation"
+          }
+        },
+        {
+          "id": "c",
+          "tick": 2,
+          "inventory": {
+            "access": "available",
+            "components": [
+              {
+                "id": "gpu-b",
+                "role": "integration"
+              },
+              {
+                "id": "cpu-b",
+                "role": "interface"
+              },
+              {
+                "id": "ram-b",
+                "role": "storage"
+              },
+              {
+                "id": "power-b",
+                "role": "maintenance"
+              }
+            ]
+          },
+          "report": {
+            "access": "available",
+            "claim": "continuation"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "source": "a",
+          "target": "c",
+          "relation": "restore"
+        }
+      ]
+    },
+    {
+      "id": "fork",
+      "architecture": "distributed-compute-analogy",
+      "nodes": [
+        {
+          "id": "a",
+          "tick": 0,
+          "inventory": {
+            "access": "available",
+            "components": [
+              {
+                "id": "gpu-a",
+                "role": "integration"
+              },
+              {
+                "id": "cpu-a",
+                "role": "interface"
+              },
+              {
+                "id": "ram-a",
+                "role": "storage"
+              },
+              {
+                "id": "power-a",
+                "role": "maintenance"
+              }
+            ]
+          },
+          "report": {
+            "access": "available",
+            "claim": "continuation"
+          }
+        },
+        {
+          "id": "b",
+          "tick": 1,
+          "inventory": {
+            "access": "available",
+            "components": [
+              {
+                "id": "gpu-a",
+                "role": "integration"
+              },
+              {
+                "id": "cpu-a",
+                "role": "interface"
+              },
+              {
+                "id": "ram-a",
+                "role": "storage"
+              },
+              {
+                "id": "power-a",
+                "role": "maintenance"
+              }
+            ]
+          },
+          "report": {
+            "access": "available",
+            "claim": "continuation"
+          }
+        },
+        {
+          "id": "c",
+          "tick": 2,
+          "inventory": {
+            "access": "available",
+            "components": [
+              {
+                "id": "gpu-a",
+                "role": "integration"
+              },
+              {
+                "id": "cpu-a",
+                "role": "interface"
+              },
+              {
+                "id": "ram-a",
+                "role": "storage"
+              },
+              {
+                "id": "power-a",
+                "role": "maintenance"
+              }
+            ]
+          },
+          "report": {
+            "access": "available",
+            "claim": "continuation"
+          }
+        },
+        {
+          "id": "d",
+          "tick": 2,
+          "inventory": {
+            "access": "available",
+            "components": [
+              {
+                "id": "gpu-b",
+                "role": "integration"
+              },
+              {
+                "id": "cpu-b",
+                "role": "interface"
+              },
+              {
+                "id": "ram-b",
+                "role": "storage"
+              },
+              {
+                "id": "power-b",
+                "role": "maintenance"
+              }
+            ]
+          },
+          "report": {
+            "access": "available",
+            "claim": "continuation"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "source": "a",
+          "target": "b",
+          "relation": "ongoing"
+        },
+        {
+          "source": "b",
+          "target": "c",
+          "relation": "ongoing"
+        },
+        {
+          "source": "b",
+          "target": "d",
+          "relation": "handoff"
+        }
+      ]
+    },
+    {
+      "id": "inaccessible",
+      "architecture": "unspecified",
+      "nodes": [
+        {
+          "id": "a",
+          "tick": 0,
+          "inventory": {
+            "access": "available",
+            "components": [
+              {
+                "id": "gpu-a",
+                "role": "integration"
+              },
+              {
+                "id": "cpu-a",
+                "role": "interface"
+              },
+              {
+                "id": "ram-a",
+                "role": "storage"
+              },
+              {
+                "id": "power-a",
+                "role": "maintenance"
+              }
+            ]
+          },
+          "report": {
+            "access": "available",
+            "claim": "continuation"
+          }
+        },
+        {
+          "id": "b",
+          "tick": 1,
+          "inventory": {
+            "access": "missing",
+            "components": null
+          },
+          "report": {
+            "access": "withheld",
+            "claim": null
+          }
+        },
+        {
+          "id": "c",
+          "tick": 2,
+          "inventory": {
+            "access": "withheld",
+            "components": null
+          },
+          "report": {
+            "access": "missing",
+            "claim": null
+          }
+        }
+      ],
+      "edges": [
+        {
+          "source": "a",
+          "target": "b",
+          "relation": "unknown"
+        },
+        {
+          "source": "b",
+          "target": "c",
+          "relation": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "role-change",
+      "architecture": "distributed-compute-analogy",
+      "nodes": [
+        {
+          "id": "a",
+          "tick": 0,
+          "inventory": {
+            "access": "available",
+            "components": [
+              {
+                "id": "gpu-a",
+                "role": "integration"
+              },
+              {
+                "id": "cpu-a",
+                "role": "interface"
+              },
+              {
+                "id": "ram-a",
+                "role": "storage"
+              },
+              {
+                "id": "power-a",
+                "role": "maintenance"
+              }
+            ]
+          },
+          "report": {
+            "access": "available",
+            "claim": "continuation"
+          }
+        },
+        {
+          "id": "b",
+          "tick": 1,
+          "inventory": {
+            "access": "available",
+            "components": [
+              {
+                "id": "gpu-a",
+                "role": "interface"
+              },
+              {
+                "id": "cpu-a",
+                "role": "integration"
+              },
+              {
+                "id": "ram-a",
+                "role": "storage"
+              },
+              {
+                "id": "power-a",
+                "role": "maintenance"
+              }
+            ]
+          },
+          "report": {
+            "access": "available",
+            "claim": "discontinuation"
+          }
+        },
+        {
+          "id": "c",
+          "tick": 2,
+          "inventory": {
+            "access": "available",
+            "components": [
+              {
+                "id": "gpu-a",
+                "role": "interface"
+              },
+              {
+                "id": "cpu-a",
+                "role": "integration"
+              },
+              {
+                "id": "ram-a",
+                "role": "storage"
+              },
+              {
+                "id": "power-a",
+                "role": "maintenance"
+              }
+            ]
+          },
+          "report": {
+            "access": "available",
+            "claim": "discontinuation"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "source": "a",
+          "target": "b",
+          "relation": "unknown"
+        },
+        {
+          "source": "b",
+          "target": "c",
+          "relation": "ongoing"
+        }
+      ]
+    }
+  ]
+}
