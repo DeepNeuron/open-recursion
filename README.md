@@ -49,6 +49,24 @@ These are proposed philosophical commitments informed by the [ASI Safety Fund co
 
 This is a foundational documentation and governance phase, not an operational autonomous research system. No research ambition overrides applicable safeguards. Dissent about the project's aims is welcome.
 
+## Try a claim audit
+
+A team reports a **40% improvement**. It counted 56 successes in 80 returned
+runs. The plan also counted 20 timeouts as failures. With a baseline of
+50 successes in 100 trials, what can the team actually claim?
+
+Install the [claim-audit skill](skills/claim-audit/SKILL.md) in a project
+with a compatible coding agent.
+
+```sh
+npx skills add DeepNeuron/open-recursion --skill claim-audit
+```
+
+Ask your agent to **use claim-audit on the example above, show both
+denominators and rewrite the claim**. Or [run the four offline examples](skills/claim-audit/README.md)
+with Python alone. Can you contribute a case where the arithmetic checks
+out but the conclusion still fails?
+
 ## Governance scaffold
 
 A draft constitution and a set of checkable records sit alongside this statement. They are unratified and await independent review.
