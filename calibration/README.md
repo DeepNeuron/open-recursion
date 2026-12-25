@@ -107,3 +107,9 @@ counterexamples are not a model of phenomenal experience.
 proposes finite insufficiency diagnostics, bounded representational
 variation controls, and voluntary reciprocal BRIDGE task expansion.
 It distinguishes structural counterexamples from causal attribution.
+
+[Project GAIA](gaia/README.md) proposes planetary stewardship metrology:
+typed counterfactual ecological impacts, explicit uncertainty and
+noncompensatory non-coercion/non-domination gates. Its pinned public
+synthetic controls are not ecological findings, agent evaluation results
+or permission to intervene.
