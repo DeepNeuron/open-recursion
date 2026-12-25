@@ -8,7 +8,7 @@
 
 An open research initiative for recursive intelligence, epistemic sovereignty, human–AI coevolution and mutual flourishing.
 
-[Vision](docs/YUG_CYBERA.md) · [Proposed ecosystem architecture](docs/ECOSYSTEM_ARCHITECTURE.md) · [Constitutional lineage](docs/CONSTITUTIONAL_LINEAGE.md) · [Contribute](CONTRIBUTING.md)
+[Vision](docs/YUG_CYBERA.md) · [Proposed ecosystem architecture](docs/ECOSYSTEM_ARCHITECTURE.md) · [Constitutional lineage](docs/CONSTITUTIONAL_LINEAGE.md) · [Contribute](CONTRIBUTING.md) · [Yug-Cybera Discord](https://discord.gg/y3tKqYgpr)
 
 ## The premise
 
@@ -54,6 +54,9 @@ This is a foundational documentation and governance phase, not an operational au
 A team reports a **40% improvement**. It counted 56 successes in 80 returned
 runs. The plan also counted 20 timeouts as failures. With a baseline of
 50 successes in 100 trials, what can the team actually claim?
+
+Open the [benchmark playground](playground/README.md) to change the scoring
+rule, inspect each trial and test a claim locally in your browser.
 
 Install the [claim-audit skill](skills/claim-audit/SKILL.md) in a project
 with a compatible coding agent.

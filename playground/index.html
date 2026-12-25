@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Benchmark playground · Open Recursion</title>
+<meta name="description" content="Explore how scoring rules, missing outcomes and denominators change a benchmark claim. Runs entirely in your browser.">
+<link rel="stylesheet" href="style.css">
+<script defer src="score.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<svg aria-hidden="true" style="display:none" xmlns="http://www.w3.org/2000/svg">
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/></symbol>
+<symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 3c-1 .4-1 1-1 2m0 3h.01"/></symbol>
+<symbol id="reset" viewBox="0 0 24 24"><path d="M3 4v6h6M4 9a8 8 0 1 1 1 8"/></symbol>
+</svg>
+<header><nav class="wrap">
+<div class="brand"><svg id="mark" aria-hidden="true" viewBox="-21 -21 42 42"><circle r="2" fill="currentColor"/></svg>Open Recursion</div>
+<button id="about" class="plain"><svg><use href="#help"/></svg>How it works</button>
+<a href="https://github.com/DeepNeuron/open-recursion" class="github" aria-label="GitHub repository"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 1a11 11 0 0 0-3.48 21.44c.55.1.75-.24.75-.53v-2.05c-3.06.66-3.7-1.3-3.7-1.3-.5-1.27-1.22-1.61-1.22-1.61-1-.68.08-.67.08-.67 1.1.08 1.68 1.14 1.68 1.14.98 1.68 2.57 1.19 3.2.91.1-.71.39-1.19.7-1.47-2.44-.28-5.01-1.22-5.01-5.44 0-1.2.43-2.18 1.13-2.95-.11-.28-.49-1.4.11-2.91 0 0 .92-.3 3.03 1.13a10.4 10.4 0 0 1 5.5 0c2.1-1.43 3.02-1.13 3.02-1.13.6 1.51.22 2.63.11 2.91a4.26 4.26 0 0 1 1.13 2.95c0 4.23-2.58 5.16-5.03 5.43.4.35.75 1.01.75 2.04v3.02c0 .29.2.64.76.53A11 11 0 0 0 12 1Z"/></svg><span>GitHub</span></a>
+</nav></header>
+<main class="wrap">
+<section class="intro">
+<div><h1>Benchmark playground</h1><p>Change the scoring rules. See which claims hold up.</p></div>
+<div class="actions"><button id="resetCase" class="plain"><svg><use href="#reset"/></svg>Reset</button><button class="primary" id="challenge"><svg><use href="#copy"/></svg>Copy challenge</button></div>
+</section>
+<div id="cases" role="group" aria-label="Synthetic examples"></div>
+<div class="layout">
+<section class="panel view" aria-label="Benchmark results">
+<div id="error" hidden role="alert"></div>
+<div id="results">
+<div class="numbers" aria-live="polite" aria-atomic="true">
+<div><span>Claimed change</span><strong id="headline"></strong></div>
+<div><span id="measure">Scored change</span><strong id="gain"></strong></div>
+<span id="badge"></span>
+</div>
+<div class="compare">
+<div class="plot"><div class="plothead"><b>Baseline</b><span id="leftRate"></span></div>
+<div id="left" class="matrix" role="img"></div><p id="leftTotal"></p></div>
+<div class="plot"><div class="plothead"><b>Candidate</b><span id="rightRate"></span></div>
+<div id="right" class="matrix" role="img"></div><p id="rightTotal"></p></div>
+</div>
+<div class="legend"><span><i class="won"></i>Success</span><span><i></i>Failure</span><span id="flagKey"><i class="flag"></i><span id="flagText"></span></span></div>
+</div>
+</section>
+<section class="panel controls" aria-label="Test conditions">
+<h2>Test conditions</h2>
+<div class="fields">
+<label>Trials per group<input id="total" type="number" min="1" max="200" required></label>
+<label>Claimed change<input id="claim" type="number" min="-20000" max="20000" required></label>
+</div>
+<fieldset><legend>Claim unit</legend>
+<div class="choices"><label><input type="radio" name="unit" value="relative">Relative %</label><label><input type="radio" name="unit" value="points">Percentage points</label></div>
+</fieldset>
+<div class="fields"><label>Baseline wins<input id="base" type="number" min="0" required></label>
+<label>Candidate wins<input id="wins" type="number" min="0" required></label></div>
+<label class="pair">Flagged trials <input id="flagged" type="number" min="0" required></label>
+<input type="range" id="slider" aria-label="Number of flagged candidate trials" min="0" step="1">
+<fieldset><legend>How should flagged trials count?</legend>
+<div class="choices"><label><input type="radio" name="policy" value="fail">Fail</label><label><input type="radio" name="policy" value="exclude">Exclude</label><label><input type="radio" name="policy" value="unknown">Unknown</label></div></fieldset>
+<p id="note"></p>
+</section>
+</div>
+<section class="panel math" id="explain">
+<div class="mathhead"><h2>Check the math</h2><button class="plain" id="report"><svg><use href="#copy"/></svg>Copy result</button></div>
+<p id="summary"></p>
+<details><summary>Show calculation</summary><p id="steps"></p></details>
+</section>
+<footer><span>Synthetic cases · Runs in your browser</span><a href="https://github.com/DeepNeuron/open-recursion/tree/main/skills/claim-audit">View claim-audit</a></footer>
+</main>
+<dialog id="guide" aria-labelledby="guideTitle">
+<h2 id="guideTitle">How it works</h2>
+<p>Each square is one trial. The synthetic groups start with the same number of trials. The baseline has complete results. Flagged candidate trials are separate from confirmed wins.</p>
+<p><b>Fail</b> keeps flagged trials in the denominator with zero wins. <b>Exclude</b> removes them. <b>Unknown</b> keeps them and shows every possible rate between the two extremes.</p>
+<p>Relative change compares the difference to the baseline rate. Percentage points measure the difference directly. The verdict checks the exact claim before rounding the display.</p>
+<p>Copy a challenge for another reviewer, then compare answers. A numerical match alone cannot establish a cause, a fair scoring plan or independent replication.</p>
+<form method="dialog"><button class="primary">Close</button></form>
+</dialog>
+<dialog id="manual" aria-labelledby="manualTitle"><h2 id="manualTitle">Copy text</h2><textarea aria-label="Select to copy" readonly></textarea><form method="dialog"><button class="primary">Close</button></form></dialog>
+<div id="notice" role="status"></div>
+</body></html>
