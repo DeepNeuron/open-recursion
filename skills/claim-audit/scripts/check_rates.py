@@ -48,14 +48,26 @@ def check(row):
     else:
         raise ValueError("unit must be percentage_points or relative_percent")
 
-    # Bounds are conservative. A value inside the interval may be unattainable
-    # with integer counts, so only a point interval can establish a match.
+    # A possible completion of the missing outcomes is not an observation.
     if not low <= row["change"] <= high:
         verdict = "mismatch"
     elif low == high:
         verdict = "match"
     else:
         verdict = "unresolved"
+        if low_b == high_b:
+            change = Fraction(row["change"], 100)
+            target_rate = (low_b + change if row["unit"] == "percentage_points"
+                           else low_b * (1 + change))
+            candidate = row["candidate"]
+            target = target_rate * candidate["trials"]
+            # The bounds check above guarantees the target is in range.
+            if target.denominator != 1:
+                verdict = "mismatch"
+                result["reason"] = "exact change requires a fractional success count"
+            else:
+                result["required_candidate_successes"] = target.numerator
+                result["required_unknown_successes"] = target.numerator - candidate["successes"]
     return dict(result, arithmetic=verdict, bounds=[str(low), str(high)])
 
 

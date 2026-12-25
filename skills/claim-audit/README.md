@@ -53,11 +53,21 @@ be baseline and candidate success rates. The two units are
 nonbinary metrics separately.
 
 The script returns exact rational bounds as strings. It compares the lowest
-candidate rate with the highest baseline rate and vice versa. A range can
-contain unattainable values between discrete counts. Only a single exact
-value can match. A possibly zero baseline leaves relative change unresolved.
+candidate rate with the highest baseline rate and vice versa. With a fixed
+baseline and missing candidate outcomes, an attainable exact claim returns
+`required_candidate_successes` (total) and `required_unknown_successes`
+(among the unknowns). The verdict stays unresolved until the outcomes are
+known. A fractional required count is a mismatch. With an uncertain
+baseline the bounds can include unattainable values. A possibly zero
+baseline leaves relative change unresolved.
 Exit 0 means the batch was processed, including mismatches. Invalid input
 exits 2 without a partial report.
+
+For example, a baseline of 60/120 and a 50% relative gain imply a target
+rate of 75%. That requires 0.75 × 120 = 90 successes. With 72 confirmed,
+18 of the 24 unknowns must succeed. Check it both ways. 90/120 divided
+by 60/120 gives 1.5, while three extra successes give 75/120 divided
+by 60/120, or 1.25. The latter is only a 25% gain.
 
 The checker trusts the supplied encoding. It cannot tell if the prose,
 population or source differs from the entered numbers. It never opens a

@@ -46,6 +46,48 @@ def test_challenge_and_control():
     ]
 
 
+def test_relative_target_is_a_rate_not_a_success_count(control):
+    # A 50% gain on 60/120 requires 75% of 120, not 75 successes.
+    control["baseline"].update(successes=60, trials=120)
+    control["candidate"].update(successes=72, trials=120, unknown=24)
+    control.update(change=50, claim="The full-set relative gain was 50%.")
+    result, = json.loads(run(json.dumps([control])).stdout)
+    assert result["bounds"] == ["20", "60"]
+    assert result["arithmetic"] == "unresolved"
+    assert result["required_candidate_successes"] == 90
+    assert result["required_unknown_successes"] == 18
+
+    # Substitute both the proposed answer and the original model error.
+    for extra, verdict, gain in [(18, "match", "50"), (3, "mismatch", "25")]:
+        control["candidate"].update(successes=72 + extra, unknown=0)
+        checked, = json.loads(run(json.dumps([control])).stdout)
+        assert checked["arithmetic"] == verdict
+        assert checked["bounds"] == [gain, gain]
+
+
+@pytest.mark.parametrize("unit,change,required", [
+    ("percentage_points", 25, 6),
+    ("relative_percent", -50, 2),
+    ("relative_percent", 100, 8),
+    ("percentage_points", -50, 0),
+])
+def test_target_uses_candidate_denominator(control, unit, change, required):
+    control["candidate"].update(successes=0, trials=8, unknown=8)
+    control.update(unit=unit, change=change)
+    result, = json.loads(run(json.dumps([control])).stdout)
+    assert result["arithmetic"] == "unresolved"
+    assert result["required_candidate_successes"] == required
+    assert result["required_unknown_successes"] == required
+
+
+def test_fractional_target_within_bounds_is_impossible(control):
+    control["candidate"].update(successes=1, trials=3, unknown=1)
+    control["change"] = 0
+    result, = json.loads(run(json.dumps([control])).stdout)
+    assert result["arithmetic"] == "mismatch"  # 1.5 successes cannot occur.
+    assert "required_unknown_successes" not in result
+
+
 @pytest.mark.parametrize("unit,change,expected,limits", [
     ("relative_percent", 0, "unresolved", ["-200/3", "0"]),
     ("relative_percent", -67, "mismatch", ["-200/3", "0"]),
@@ -59,6 +101,7 @@ def test_unknowns_in_both_groups(control, unit, change, expected, limits):
     result, = json.loads(proc.stdout)
     assert result["arithmetic"] == expected
     assert result["bounds"] == limits
+    assert "required_unknown_successes" not in result
 
 
 @pytest.mark.parametrize("unknown", [0, 10])

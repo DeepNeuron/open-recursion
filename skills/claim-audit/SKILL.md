@@ -30,6 +30,14 @@ Do not run experiments, publish findings or modify records.
    Compare absolute percentage points and relative percent. Check whether
    cohorts, scoring rules and time budgets match. State uncertainty where
    available. A sample difference alone cannot establish causality.
+   For an exact gain with known baseline rate B and claimed change g in
+   percent, compute target rate T = B × (1 + g/100) for relative change
+   or B + g/100 for percentage points. Relative change needs B > 0.
+   Multiply T by **all candidate trials** to get the required success count.
+   Subtract confirmed successes to find how many unknowns must succeed.
+   Show the substitution back into the original rate and change. Never
+   round a fractional count or treat a possible completion as observed.
+   If the baseline is uncertain, give bounds instead of a unique count.
 4. Look for the strongest contrary result, dissent, excluded cases and any
    change from a predeclared plan. Check data, code, seeds where relevant,
    and whether someone else actually reran the same procedure. Identify
