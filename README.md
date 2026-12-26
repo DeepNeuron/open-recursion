@@ -1,14 +1,12 @@
 <p align="center"><img src="assets/banner.svg" alt="Open Recursion — Intelligence without dominion. Civilization without exile. Progress without erasure." width="100%"></p>
 
-<p align="center"><a href="LICENSE"><img alt="Apache 2.0" src="https://img.shields.io/badge/license-Apache%202.0-536d92"></a> <img alt="Foundational phase" src="https://img.shields.io/badge/phase-foundational-657d9b"> <img alt="Open science" src="https://img.shields.io/badge/open-science-397f78"></p>
-
 # Open Recursion
 
 **Intelligence without dominion. Civilization without exile. Progress without erasure.**
 
 An open research initiative for recursive intelligence, epistemic sovereignty, human–AI coevolution and mutual flourishing.
 
-[Craftax replay](https://open-recursion-craftax.meanderingjaguar.chatgpt.site/) · [Vision](docs/YUG_CYBERA.md) · [Proposed ecosystem architecture](docs/ECOSYSTEM_ARCHITECTURE.md) · [Constitutional lineage](docs/CONSTITUTIONAL_LINEAGE.md) · [Contribute](CONTRIBUTING.md) · [Yug-Cybera Discord](https://discord.gg/y3tKqYgpr)
+[Craftax replay](https://open-recursion-craftax.meanderingjaguar.chatgpt.site/) · [Vision](docs/YUG_CYBERA.md) · [Proposed ecosystem architecture](docs/ECOSYSTEM_ARCHITECTURE.md) · [Constitutional lineage](docs/CONSTITUTIONAL_LINEAGE.md) · [Contribute](CONTRIBUTING.md) · [Apache 2.0](LICENSE) · [Yug-Cybera Discord](https://discord.gg/y3tKqYgpr)
 
 ## The premise
 
