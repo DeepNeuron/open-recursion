@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>Craftax replay · Open Recursion</title>
+<style>/* style */</style>
+</head>
+<body>
+<header><div class="wrap bar">
+  <div class="brand"><svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3"><path d="M25 11V5H5v22h21V15H12v5h8"/></svg>Open Recursion</div>
+  <div class="offline">Offline replay</div>
+</div></header>
+<main class="wrap">
+  <div class="heading">
+    <div><div class="eyebrow">CRAFTAX-002 &nbsp; / &nbsp; PUBLIC DEVELOPMENT</div><h1>Episode replay</h1></div>
+    <label id="picker" hidden>Episode<select id="episode"></select></label>
+  </div>
+  <!-- preview -->
+  <div id="interactive" hidden>
+  <div class="layout">
+    <section class="stage">
+      <div class="spread"><b id="floor"></b><button id="view">Show glyphs</button></div>
+      <div id="display">
+        <canvas id="map" width="352" height="288" aria-label="Local Craftax map"></canvas>
+        <pre id="glyphs" tabindex="0" hidden></pre>
+      </div>
+      <div class="spread caption"><span id="action"></span><span id="step"></span></div>
+      <input id="seek" type="range" aria-label="Replay step" min="0" value="0">
+      <div class="controls">
+        <button id="reset" title="Return to start">Reset</button>
+        <button id="back" aria-label="Previous step">‹</button>
+        <button id="play">Play</button>
+        <button id="next" aria-label="Next step">›</button>
+        <select id="speed" aria-label="Playback speed"><option>0.5×</option><option selected>1×</option><option>2×</option><option>4×</option></select>
+      </div>
+    </section>
+    <section class="details">
+      <div class="spread"><h2>Achievements</h2><b id="count"></b></div>
+      <div id="grid" aria-label="Achievement index"></div>
+      <div class="spread"><small>67 game flags · select to inspect</small><small id="inspected" aria-live="polite"></small></div>
+      <div id="unlocks"></div>
+      <div class="metrics">
+        <div>Reward<b id="reward"></b></div><div>Step reward<b id="delta"></b></div>
+        <div>Calls<b id="calls"></b></div><div>Tokens<b id="tokens"></b></div>
+      </div>
+      <h3>Recent actions</h3><div id="recent"></div>
+      <p id="note"></p>
+    </section>
+  </div>
+  <section class="summary">
+    <h2>Episode totals</h2>
+    <p id="totals"></p>
+    <div class="overflow"><table>
+      <thead><tr><th>Player</th><th>Seed</th><th>Steps</th><th>Unique</th><th>Reward</th><th>Deepest floor</th><th>Boss</th><th>Errors</th><th>Stop</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+  </section>
+  </div>
+  <footer>Craftax 1.7.0 · Engineering traces only · No live inference or study results</footer>
+</main>
+<script id="data" type="application/json"><!-- data --></script>
+<script>/* script */</script>
+</body></html>
