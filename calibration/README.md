@@ -22,6 +22,13 @@ same live models with and without four review guides. Each trial prices the
 evidence an agent requests before it makes a decision. Replay the scoring
 offline using the published observations.
 
+## Open-weight evidence review
+
+[Can a small model follow a changing paper trail?](open_weight_evidence/README.md)
+compares two Qwen3 configurations with and without all five review guides.
+Each of six claims appears twice. A single document changes the right
+answer. Replay the verdict and citation scores offline.
+
 ## Task families
 
 1. **Seeded errors.** Take a correct artifact (code, a derivation, a result
