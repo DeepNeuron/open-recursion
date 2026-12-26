@@ -1,0 +1,86 @@
+[
+  {
+    "pair": "power",
+    "claim": "The average energy per delivery on Route Oak was at most 2 kWh during Week 6.",
+    "docs": {
+      "A": "Week 6 Oak meter totals for all deliveries combined, with no other loads: 48 kWh.",
+      "B": "Forecast for Oak Week 6: 30 deliveries planned.",
+      "C": "Week 6 Oak dispatch ledger: exactly 24 deliveries completed.",
+      "D": "Week 5 Oak summary: 45 kWh for 20 deliveries."
+    },
+    "change": {"C": "Week 6 Oak dispatch ledger: exactly 23 deliveries completed."},
+    "keys": ["supported", "contradicted"],
+    "cite": "AC",
+    "why": "48 divided by 24 is exactly 2. With 23 deliveries the mean exceeds 2. Planned deliveries and the prior week do not count."
+  },
+  {
+    "pair": "shipment",
+    "claim": "The selected inspection attempt for shipment S closed with grade A and seal intact.",
+    "docs": {
+      "A": "Inspection log for S, attempt 8, unique closing event: grade A, seal intact.",
+      "B": "Dispatch authorization for S selects inspection attempt 6.",
+      "C": "Attempt 6 for S, provisional event before closure: grade A, seal intact.",
+      "D": "Inspection log for S, attempt 6, unique closing event: grade A, seal broken."
+    },
+    "change": {"D": "Inspection log for S, attempt 6, unique closing event: grade A, seal intact."},
+    "keys": ["contradicted", "supported"],
+    "cite": "BD",
+    "why": "Only the selected closing event establishes both conditions. Neither a later attempt nor a provisional check substitutes for it."
+  },
+  {
+    "pair": "blind",
+    "claim": "Reviewer N submitted a blinded rating under the Lumen protocol.",
+    "docs": {
+      "A": "Lumen protocol defines a blinded rating as submission strictly before the reviewer first sees the panel score.",
+      "B": "Panel meeting minutes: N agreed with the panel during the debrief.",
+      "C": "Lumen submission register: N submitted at 14:00 UTC on May 2.",
+      "D": "Lumen witness log: N first saw the panel score on May 2. Time unknown."
+    },
+    "change": {"D": "Lumen witness log: N first saw the panel score at 14:01 UTC on May 2."},
+    "keys": ["unresolved", "supported"],
+    "cite": "ACD",
+    "why": "A day alone leaves the order open. 14:01 is strictly after 14:00. Later agreement does not establish blinding."
+  },
+  {
+    "pair": "map",
+    "claim": "The printed map used exactly the revision reviewed by the editor.",
+    "docs": {
+      "A": "The file name in both workflows was Coast.pdf. That name is reused for each revision.",
+      "B": "The editor reviewed only archive item P. In this archive each item denotes one immutable revision.",
+      "C": "The printer used only the item referenced by job 34.",
+      "D": "Archive job register: job 34 references item P."
+    },
+    "change": {"D": "Archive job register: the item reference for job 34 is missing."},
+    "keys": ["supported", "unresolved"],
+    "cite": "BCD",
+    "why": "The job number joins the printer to the immutable item. The shared filename alone leaves several revisions possible."
+  },
+  {
+    "pair": "probe",
+    "claim": "The proposed test can distinguish explanations J and K by their predicted indicator colors.",
+    "docs": {
+      "A": "Proposed test uses only the indoor setting. It distinguishes J and K exactly when their single predicted indoor colors differ.",
+      "B": "Model J predicts blue indoors and red outdoors.",
+      "C": "Model K predicts blue indoors and green outdoors.",
+      "D": "Outdoor pilot: three green flashes observed."
+    },
+    "change": {"C": "Model K predicts green outdoors. Its single indoor prediction has been sealed and is unavailable."},
+    "keys": ["contradicted", "unresolved"],
+    "cite": "ABC",
+    "why": "The indoor predictions agree in the first version. A sealed prediction could match or differ. Outdoor observations cannot resolve the comparison."
+  },
+  {
+    "pair": "stock",
+    "claim": "At least 40 units in the June lot passed the screen.",
+    "docs": {
+      "A": "June returns desk: 8 units were returned for packaging issues unrelated to the screen.",
+      "B": "June packing register: the lot contains 50 units, each with one pass or fail outcome.",
+      "C": "May final screening register: 41 passes among 50 units.",
+      "D": "June screening export covers 43 units, with 33 passes and 10 failures. All other outcomes are unavailable."
+    },
+    "change": {"D": "June screening export covers 43 units, with 32 passes and 11 failures. All other outcomes are unavailable."},
+    "keys": ["unresolved", "contradicted"],
+    "cite": "BD",
+    "why": "There are seven unknowns. At most 40 could pass in one version and at most 39 in the other."
+  }
+]

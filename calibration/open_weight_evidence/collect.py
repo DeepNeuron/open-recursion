@@ -23,11 +23,16 @@ def call(path, data=None, timeout=1800):
 
 
 @contextmanager
-def server(executable, weights):
+def server(executable, weights, *, kv_cache="q8_0"):
+    # PRE-0006 keeps its original context, flash attention and cache flags.
+    context, flags = {
+        "q8_0": ("6144", ["-fa", "--no-mmap"]),
+        "f16": ("4864", ["--no-mmap"]),
+    }[kv_cache]
     cmd = [str(executable.resolve()), "-m", str(weights.resolve()), "--host", "127.0.0.1",
-           "--port", "18084", "-c", "6144", "-np", "1", "-t", "3", "-tb", "3",
-           "-b", "512", "-ub", "256", "--no-webui", "-fa", "--no-mmap",
-           "-ctk", "q8_0", "-ctv", "q8_0"]
+           "--port", "18084", "-c", context, "-np", "1", "-t", "3", "-tb", "3",
+           "-b", "512", "-ub", "256", "--no-webui", *flags,
+           "-ctk", kv_cache, "-ctv", kv_cache]
     with subprocess.Popen(cmd) as process:
         try:
             for _ in range(120):
