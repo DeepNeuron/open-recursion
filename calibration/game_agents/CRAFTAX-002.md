@@ -16,6 +16,11 @@ python -m calibration.game_agents.replay -o craftax.html
 
 Open the resulting HTML locally. It includes the data, styles and controls.
 No server, JAX, model files or package installation is needed for the examples.
+Previews with JavaScript disabled show each example at its first unlock.
+Use Previous and Next to step through the frames when the preview supports
+form controls. Static previews show at most eight episodes. For traces over
+64 frames they show only the beginning, first unlock and preceding step,
+and end. Open the file in a browser for full playback.
 
 - On **seed 71**, select **Collect wood**. Step 13 is the first observation
   with flag 0. Back up to step 12 to see the difference. The replay combines

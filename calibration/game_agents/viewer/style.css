@@ -145,3 +145,28 @@ footer { font-size: 12px; text-align: center; margin: 24px 0 32px }
   .caption { font-size: 12px }
 }
 #back, #next { font: 600 25px/1 system-ui; padding-block: 0; padding-bottom: 4px }
+
+/* Native radio groups work in static previews with scripting disabled. */
+.snapshots { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(335px,100%), 1fr)); gap: 18px; margin-top: 18px }
+.snapshots p { margin-top: 4px }
+.position { position: absolute; opacity: 0; width: 1px; height: 1px }
+.position:not(:checked) + .snapshot { display: none }
+.position:focus-visible + .snapshot { outline: 2px solid var(--gold); outline-offset: 4px }
+.snapshot { margin-top: 16px }
+.snapshot .spread { flex-wrap: wrap; margin: 12px 0 }
+.snapshot strong { color: var(--mint) }
+.snapshot b { font: 14px var(--mono) }
+.snapshot label, .snapshot span {
+  text-align: center; flex: 1; border-radius: 9px; padding: 14px 5px;
+  font: 600 14px system-ui, sans-serif; text-transform: none; letter-spacing: 0;
+  background: #203240; color: var(--text);
+}
+.snapshot label { cursor: pointer }
+.snapshot span { opacity: .45 }
+.board { display: grid; grid-template-columns: repeat(11,1fr); overflow: hidden; border-radius: 10px }
+.board i { display: grid; place-items: center; aspect-ratio: 1; background: #41694b; color: #70af71; font: bold clamp(14px,4vw,25px) monospace }
+.board .tree { color: #72e4a7; background: #1c513c }
+.board .water { color: #84d5ef; background: #266c88 }
+.board .sand { color: #dfc990; background: #b89b64 }
+.board .rock { color: #e0e8ea; background: #62707e }
+.board .agent { color: #142521; background: var(--gold) }

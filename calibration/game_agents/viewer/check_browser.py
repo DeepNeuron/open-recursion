@@ -52,6 +52,19 @@ def main():
             check(page, path.as_uri())
             page.close()
             print(width, "passed")
+        page = browser.new_page(viewport={"width": 390, "height": 844},
+                                java_script_enabled=False, offline=True)
+        page.goto(path.as_uri())
+        expect(page.locator("#preview")).to_be_visible()
+        expect(page.locator("#interactive")).to_be_hidden()
+        expect(page.locator(".board:visible")).to_have_count(2)
+        first = page.locator(".snapshots section").first
+        expect(first.locator(".snapshot:visible")).to_contain_text("Collect Wood")
+        first.locator(".snapshot:visible label").first.click()
+        expect(first.locator(".snapshot:visible")).to_contain_text("Step 12 / 32")
+        first.locator(".snapshot:visible label").last.click()
+        expect(first.locator(".snapshot:visible")).to_contain_text("Collect Wood")
+        print("Script-free preview passed")
         browser.close()
 
 

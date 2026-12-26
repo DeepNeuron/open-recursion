@@ -220,3 +220,7 @@ document.addEventListener("keydown", e => {
   e.preventDefault();
 });
 select(0);
+// Reveal controls only after the first map and dashboard have rendered.
+byId("picker").hidden = false;
+byId("interactive").hidden = false;
+byId("preview").hidden = true;

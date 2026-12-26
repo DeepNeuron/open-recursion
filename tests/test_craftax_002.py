@@ -177,3 +177,15 @@ def test_failures_survive():
     result = replay.summarize(log)
     assert not result["frames"] and result["errors"] == 1 and result["score"]["failed"]
     assert replay.render([log])
+
+
+def test_preview_without_scripting():
+    html = replay.render(replay.examples())
+    static = html.split('<script id="data"')[0]
+    assert static.count('class="board"') == 66
+    assert static.count('class="position"') == 66
+    assert 'aria-label="Step 13" checked' in static
+    assert 'aria-label="Step 12" checked' in static
+    assert 'id="interactive" hidden' in static
+    assert 'Collect Wood' in static and 'Collect Drink' in static
+    assert 'synthetic' in static

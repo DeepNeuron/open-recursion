@@ -15,8 +15,10 @@
 <main class="wrap">
   <div class="heading">
     <div><div class="eyebrow">CRAFTAX-002 &nbsp; / &nbsp; PUBLIC DEVELOPMENT</div><h1>Episode replay</h1></div>
-    <label>Episode<select id="episode"></select></label>
+    <label id="picker" hidden>Episode<select id="episode"></select></label>
   </div>
+  <!-- preview -->
+  <div id="interactive" hidden>
   <div class="layout">
     <section class="stage">
       <div class="spread"><b id="floor"></b><button id="view">Show glyphs</button></div>
@@ -55,6 +57,7 @@
       <tbody id="rows"></tbody>
     </table></div>
   </section>
+  </div>
   <footer>Craftax 1.7.0 · Engineering traces only · No live inference or study results</footer>
 </main>
 <script id="data" type="application/json"><!-- data --></script>

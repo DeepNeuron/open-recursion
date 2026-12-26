@@ -8,6 +8,7 @@ from .eval.score import score
 from .oracle import Frame, earned
 from .qwen.adapter import FrozenQwen, PROFILE_SHA256
 from .qwen.demo import demo
+from .viewer.preview import preview
 
 ROOT = Path(__file__).resolve().parent
 VIEW = ROOT / "viewer"
@@ -84,12 +85,13 @@ def render(logs):
     episodes = [summarize(log) for log in logs]
     if not episodes:
         raise ValueError("empty collection")
-    payload = json.dumps(dict(episodes=episodes, names=load(VIEW / "achievements.json")),
+    names = load(VIEW / "achievements.json")
+    payload = json.dumps(dict(episodes=episodes, names=names),
                          allow_nan=False, separators=(",", ":")).replace("<", r"\u003c")
     page = (VIEW / "index.html").read_text(encoding="utf-8")
     for marker, filename in [("/* style */", "style.css"), ("/* script */", "viewer.js")]:
         page = page.replace(marker, (VIEW / filename).read_text(encoding="utf-8"))
-    return page.replace("<!-- data -->", payload)
+    return page.replace("<!-- data -->", payload).replace("<!-- preview -->", preview(episodes, names))
 
 
 def main():
