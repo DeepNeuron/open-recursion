@@ -1,0 +1,24 @@
+{
+  "left": {
+    "id": "check-A",
+    "target": "synthetic-gain@v1",
+    "complete": true,
+    "nodes": {
+      "batch": {"kind": "run", "ref": "suite-b/run-17"},
+      "code": {"kind": "scorer", "ref": "dashboard/v1"},
+      "rate": {"kind": "calculate", "inputs": ["batch", "code"]},
+      "answer": {"kind": "verdict", "inputs": ["rate"]}
+    }
+  },
+  "right": {
+    "id": "check-B",
+    "target": "synthetic-gain@v1",
+    "complete": true,
+    "nodes": {
+      "records": {"kind": "run", "ref": "suite-b/run-18"},
+      "program": {"kind": "scorer", "ref": "dashboard/v1"},
+      "count": {"kind": "calculate", "inputs": ["program", "records"]},
+      "result": {"kind": "verdict", "inputs": ["count"]}
+    }
+  }
+}

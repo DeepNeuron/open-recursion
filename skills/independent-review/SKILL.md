@@ -67,3 +67,9 @@ check, use `python3 -I scripts/overlap.py examples/shared-run.json` from
 this skill's directory. See [the example and limitations](README.md).
 Check the original records for scope, lineage and procedure. The helper
 cannot authenticate declarations or establish independence.
+
+When both reviews explicitly document the inputs and checks behind a
+verdict on the same revision, [compare their declared graphs](README.md#compare-the-structure-of-two-checks)
+with the optional EVI-002.1 helper. Use only shareable evidence. Leave
+missing steps unknown. Report the shared sources alongside the structural
+distance. Neither can decide whether a reviewer was independent.
