@@ -1,0 +1,10 @@
+{
+  "adopted": false,
+  "approvals": [],
+  "base": "bbcb33f0a77d5475468a855b11e996c4545a97c5",
+  "enabled_skills": [],
+  "harness_and_prompt_sha256": "4845edd2a94ea4adeb53421efd74373a6c0fe8266eb5082ae0ea4ffdc3080d85",
+  "model": "offline-mock-v1",
+  "skill_manifest_sha256": "af3dd8d9ac39bab4f34a2ee1fca57038c2db7d41d492c494bb74d03283557d8d",
+  "status": "engineering-fixture-only"
+}

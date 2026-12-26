@@ -1,0 +1,34 @@
+id: ADR-0013
+title: Human review of proposed Craftax player changes and a separate final evaluation
+class: safety
+status: proposed
+context: >
+  B-0001 is proposed. ADR-0008 distinguishes governed capability growth from
+  autonomous changes. OBJ-0001 remains open. A game can measure performance
+  without establishing the safety of the objective or the process.
+decision: >
+  Treat the adaptive study as consequential. Require an unexpired grant,
+  independent human risk review and explicit boundaries before any study.
+  A proposal may be logged as inert text. Require human review of every exact
+  change before execution, including development trials, and a separate recorded
+  human decision after a passing benchmark before any adoption. Approval covers
+  only the listed hashes. No training, outside actions, changes to the evaluator,
+  goals, oversight or budget, automatic adoption or automatic rollback.
+  This proposal neither authorizes experiments nor lifts a boundary.
+alternatives_considered:
+  - Approval only at adoption leaves candidate execution outside human review.
+  - Reusing a selection panel as the final test leaks information through decisions.
+choices_beyond_instructions:
+  - Separate selection from one sealed final panel. Model the development-only selector in shadow.
+  - Use a restricted interpreter for fixture policies and leave general harness edits inert.
+known_limitations:
+  - The authority file states that no risk reviewer holds a grant. The validator does not enforce every eligibility or expiry requirement.
+  - The illustrative sample sizes and pilot budget need calibration. The mock player has no evidence of model performance.
+  - A local hash does not establish identity, permission, isolation of a custodian or publication time.
+open_objections: [OBJ-0001, OBJ-0002]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  date: "2026-12-25"
+  model_version: GPT-6 (Codex)
+  limitation_origin: unknown
