@@ -8,7 +8,7 @@
 
 An open research initiative for recursive intelligence, epistemic sovereignty, human–AI coevolution and mutual flourishing.
 
-[Vision](docs/YUG_CYBERA.md) · [Proposed ecosystem architecture](docs/ECOSYSTEM_ARCHITECTURE.md) · [Constitutional lineage](docs/CONSTITUTIONAL_LINEAGE.md) · [Contribute](CONTRIBUTING.md) · [Yug-Cybera Discord](https://discord.gg/y3tKqYgpr)
+[Craftax replay](https://open-recursion-craftax.meanderingjaguar.chatgpt.site/) · [Vision](docs/YUG_CYBERA.md) · [Proposed ecosystem architecture](docs/ECOSYSTEM_ARCHITECTURE.md) · [Constitutional lineage](docs/CONSTITUTIONAL_LINEAGE.md) · [Contribute](CONTRIBUTING.md) · [Yug-Cybera Discord](https://discord.gg/y3tKqYgpr)
 
 ## The premise
 
@@ -48,6 +48,16 @@ These are proposed philosophical commitments informed by the [ASI Safety Fund co
 - Transparent safety objections and accountable human authorization.
 
 This is a foundational documentation and governance phase, not an operational autonomous research system. No research ambition overrides applicable safeguards. Dissent about the project's aims is welcome.
+
+## Replay a Craftax episode
+
+**[Open the interactive replay](https://open-recursion-craftax.meanderingjaguar.chatgpt.site/)** · [Watch the 18-second film with sound](https://open-recursion-craftax.meanderingjaguar.chatgpt.site/#film)
+
+<p align="center"><a href="https://open-recursion-craftax.meanderingjaguar.chatgpt.site/"><img src="assets/craftax-replay.gif" width="320" alt="Craftax animation showing a scripted player collecting a drink and a random player collecting wood. Open the interactive replay."></a></p>
+
+[Jump to step 13 on seed 71](https://open-recursion-craftax.meanderingjaguar.chatgpt.site/#seed=71&step=13), then step back once. The **Collect wood** flag lights up at step 13 and stays on for 20 frames. It counts as one achievement.
+
+Both episodes are recordings. Seed 71 uses random actions and seed 17 uses scripted actions. No model ran.
 
 ## Try a claim audit
 
