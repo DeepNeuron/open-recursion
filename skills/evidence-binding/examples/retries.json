@@ -1,0 +1,12 @@
+[
+  {
+    "scope": {"entity": "inventory", "revision": "v1", "run": "demo"},
+    "attempt": "A", "phase": "final",
+    "fields": {"status": "ready", "total": 30}
+  },
+  {
+    "scope": {"entity": "inventory", "revision": "v1", "run": "demo"},
+    "attempt": "B", "phase": "final",
+    "fields": {"status": "failed", "total": 3}
+  }
+]
