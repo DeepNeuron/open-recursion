@@ -31,6 +31,12 @@ seven contradicted. With the guides it called all twelve supported.
 Both strategies got four right. Across the eight unresolved trials in
 each arm, the baseline identified zero and the guides identified one.
 
+## Follow-up
+
+[Does a shorter prompt help?](compression/README.md) compares all five
+guides with a compact digest, a single routed guide and a baseline on
+fresh records. Its results are separate from this run.
+
 ## Why check citations separately?
 
 For `replication-1`, both datasets include session 82. The 4B baseline
