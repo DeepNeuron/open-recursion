@@ -1,0 +1,17 @@
+id: H-0008
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  On these paired synthetic multi-document trails, giving both Qwen3
+  configurations all five Open Recursion guides increases the pooled
+  number of correct verdicts with exactly the required evidence.
+falsification_criteria:
+  - A strict pooled decrease refutes the directional prediction for this fixed panel. A tie is inconclusive.
+prereg: [PRE-0006]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-25"
+  limitation_origin: unknown
+  notes: Same contributor helped develop the guides and designed and keyed these cases.
