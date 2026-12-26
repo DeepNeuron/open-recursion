@@ -1,0 +1,18 @@
+id: H-0009
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  On this fixed panel of two Qwen3 configurations and twelve evidence
+  trails, a combined digest of five guides adding at most 500 tokens
+  produces more correct verdicts with exact citations than the five
+  complete guides together.
+falsification_criteria:
+  - Fewer joint matches for the digest refute this finite prediction. Equal counts are inconclusive.
+prereg: [PRE-0007]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-25"
+  limitation_origin: unknown
+  notes: The negative result in RES-0003 motivated this new evaluation.

@@ -1,0 +1,39 @@
+id: RES-0005
+prereg: PRE-0008
+status: reported
+outcome: inconclusive
+summary: >-
+  All 96 responses completed with no restarts. The digest, five full
+  guides and baseline each earned one joint match in 24 trials. Routing
+  earned two. Compact versus full had one win, one loss and 22 ties.
+  Verdict scores were 10/24 for both compact and full, 9/24 for baseline
+  and 13/24 for routing. Total added input over baseline fell from
+  94,584 tokens with full guides to 7,032 with compact, a 92.6% reduction.
+  The digest added 293 tokens per case including framing. Wording and
+  length changed together. This tie on a small synthetic panel cannot
+  establish equivalence.
+reproduction:
+  command: >-
+    Run python calibration/open_weight_evidence/compact.py --check-prompts
+    at the reported revision. For new inference see
+    calibration/open_weight_evidence/compression/README.md and use code from
+    77539320b866564fdffd3f49d1ebcffbafb5aafb.
+  environment: >-
+    Linux x86_64 CPU, Python 3.12.16, llama.cpp b6062, OpenMP, 3 threads,
+    Q8_0 KV cache, 4608 context, non-thinking greedy generation. Qwen3
+    4B Q4_K_M and 1.7B Q8_0. Weight hashes in pilot.py.
+  artifacts:
+    - path: calibration/open_weight_evidence/compression/cases.json
+      sha256: 6c9ee73e8d2844d69216dd82bfbc242eb3a3696e266981b37b66118773eeb63a
+    - path: calibration/open_weight_evidence/compression/compact.md
+      sha256: 14c139d646c5ee3a82b37a819049b6c0515613b99270aa709998806f7400361d
+    - path: calibration/open_weight_evidence/compression/trials.jsonl
+      sha256: c0f27af3b23979a667cd0d69363952e8b06852ad74309872a9e02cb05ef159ab
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-25"
+  limitation_origin: unknown
+  notes: Same contributor helped develop the guides, designed the comparison, collected responses and scored them. New collection after RES-0004. No independent reproduction.

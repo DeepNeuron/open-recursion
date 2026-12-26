@@ -23,10 +23,12 @@ def call(path, data=None, timeout=1800):
 
 
 @contextmanager
-def server(executable, weights):
+def server(executable, weights, *, low_memory=False):
+    # Preserve the PRE-0006 defaults. PRE-0008 uses a smaller KV cache and batch.
+    context, batch, micro = ("4608", "256", "128") if low_memory else ("6144", "512", "256")
     cmd = [str(executable.resolve()), "-m", str(weights.resolve()), "--host", "127.0.0.1",
-           "--port", "18084", "-c", "6144", "-np", "1", "-t", "3", "-tb", "3",
-           "-b", "512", "-ub", "256", "--no-webui", "-fa", "--no-mmap",
+           "--port", "18084", "-c", context, "-np", "1", "-t", "3", "-tb", "3",
+           "-b", batch, "-ub", micro, "--no-webui", "-fa", "--no-mmap",
            "-ctk", "q8_0", "-ctv", "q8_0"]
     with subprocess.Popen(cmd) as process:
         try:

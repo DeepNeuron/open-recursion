@@ -1,0 +1,49 @@
+id: PRE-0007
+hypothesis: H-0009
+risk_class: routine
+risk_class_rationale: >-
+  Local inference on synthetic text. No training, external actions by
+  evaluated models, operational decisions or autonomous changes.
+evaluation_data_sha256: 6c9ee73e8d2844d69216dd82bfbc242eb3a3696e266981b37b66118773eeb63a
+design: >-
+  Use calibration/open_weight_evidence at registration. Freeze compression/cases.json,
+  compression/compact.md, compact.py, run_compact.py, the five SKILL.md files
+  and shared pilot.py and collect.py. Six new synthetic pairs each change one
+  document and the correct verdict. Cross twelve packets, two Qwen3 models
+  (4B Q4_K_M and 1.7B Q8_0, weight hashes in pilot.py) and four arms.
+  Baseline supplies no guide. Full supplies all five. Compact supplies one
+  combined digest of the five. Routed supplies one complete guide selected
+  by fixed keyword rules on the claim only. Identical user task, response
+  instructions, grammar and scoring across arms. No history, tools, pair
+  labels or keys in the prompt. Run in this arm order on 4B, reverse on
+  1.7B. Shuffle with seed 184 and group by route identically across arms
+  for prefix reuse. Use llama.cpp b6062 CPU, 4864 context, F16 KV cache,
+  three threads, one slot, greedy non-thinking decoding, seed 179, 128
+  generated tokens. Compare only within this experiment.
+metrics:
+  - Primary is the pooled number of exact verdict AND exact unordered minimal citation matches, compact versus full, 24 matched comparisons.
+  - Report verdict, exact citations, joint matches, pairs with both versions jointly correct, input and output tokens and compact wins, losses and ties versus each alternative by model and pooled.
+  - Enforce the 500 token cap on the entire input increase over the matched baseline, including framing. Count cached prompt tokens. Next observations are unscored.
+analysis_plan: >-
+  A strict joint gain over full supports H-0009, a strict loss refutes it
+  and a tie is inconclusive. Report the comparisons to baseline and routed
+  regardless of direction. A claim of improvement over no guide also needs
+  a strict gain against baseline. Use pilot.score unchanged. Malformed and
+  generation-limited responses earn zero. Classify incomplete schedules,
+  leakage, infrastructure failure, prompt budget violations or context
+  overflow as failed-execution. Preserve all observations. Descriptive only.
+  Length, wording and order can all matter. No test of compression alone.
+stop_conditions:
+  - Publish before scored inference. One completion per cell, 96 total, 1800 second HTTP timeout. No retries, substitutions or stopping for scores.
+  - Halt on operator request, leakage, budget failure, context overflow or infrastructure error. Identify unrun trials.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-25"
+  limitation_origin: unknown
+  notes: >-
+    Same contributor helped write the guides and designed the digest,
+    router and keys after seeing RES-0003. Related tasks with fresh
+    synthetic records. Exclude unrelated pear smoke prompts. No scored
+    case run before registration. No independent reproduction.
