@@ -3,6 +3,13 @@
 **Proposed engineering scaffold · 25 December 2026**
 Base [DeepNeuron/open-recursion at bbcb33f](https://github.com/DeepNeuron/open-recursion/tree/bbcb33f0a77d5475468a855b11e996c4545a97c5). Local checks only. No live model, authorization, adoption, private panel or empirical finding.
 
+## Watch an episode
+
+Run `python -m calibration.game_agents.replay -o craftax.html` from the
+repository root and open the file locally. The [CRAFTAX-002 guide](CRAFTAX-002.md)
+covers the frozen Qwen3-4B adapter, scripted exchanges, replay controls and
+achievement dashboard. Live inference stays disabled.
+
 ## What works today
 
 | Component | Boundary |
