@@ -106,8 +106,19 @@ npx skills add DeepNeuron/open-recursion --skill generative-evidence
 ```
 
 See the [paired benchmark](calibration/evidence_acquisition/README.md) for
-a live comparison of all four guides against the same models without them.
+a live comparison of the four guides above against the same models without them.
 The evidence prices and retrieval times are simulated.
+
+## Check that evidence belongs together
+
+Attempt A was ready with 30 items. Retry B failed with 3. A search for
+`ready` and `3 items` can pass even though neither attempt satisfied both.
+Use [evidence-binding](skills/evidence-binding/SKILL.md) to check the
+conditions on one final record. Try the [three retry cases](skills/evidence-binding/README.md).
+
+```sh
+npx skills add DeepNeuron/open-recursion --skill evidence-binding
+```
 
 ## Governance scaffold
 
