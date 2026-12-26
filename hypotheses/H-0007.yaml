@@ -1,0 +1,22 @@
+id: H-0007
+class: scientific-hypothesis
+status: proposed
+stated_by: codex-gpt-6
+statement: >
+  On a previously unused set of Craftax seeds, the player after one round of
+  human-reviewed skill, curriculum and harness proposals unlocks more distinct
+  achievements per episode on average than its frozen generation-zero baseline.
+  Both use identical model weights, decoding settings and per-episode caps.
+  If no candidate qualifies, the treatment retains the incumbent.
+falsification_criteria:
+  - The upper endpoint of the paired descriptive 95% interval for T minus B2 is below zero. An interval touching zero is inconclusive.
+open_questions:
+  - Which frozen player, runtime and improver versions can an independent team reproduce?
+  - What effect can the final seed count resolve at the measured episode cost?
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  date: "2026-12-25"
+  model_version: GPT-6 (Codex)
+  limitation_origin: unknown
+  notes: Proposed only. No authorization or held-out results.

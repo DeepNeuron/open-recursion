@@ -1,0 +1,10 @@
+[
+  {
+    "id": "wood_demo",
+    "description": "wood tree interaction fixture",
+    "parents": [],
+    "generation": 0,
+    "status": "test-only",
+    "sha256": "9a553a0ffae37ee3fbe9d91bac570908807b5e356b0cad49df277e1e13dd7b0f"
+  }
+]
