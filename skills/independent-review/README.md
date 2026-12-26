@@ -81,3 +81,27 @@ records or assigns an independence class.
 Can you construct two separate runs that repeat the same hidden error?
 Include a synthetic example, the shared dependency and one observation
 that could distinguish the competing explanations. Leave private logs out.
+
+## Compare the structure of two checks
+
+Two teams run different batches. They both use the same scoring program.
+Does changing the run ID remove the risk of a common scoring error?
+
+From this directory, try the synthetic pair with Python 3.10 or newer.
+
+```sh
+python3 -I scripts/topology.py examples/topology.json
+```
+
+The [pair](examples/topology.json) has three matching edges out of three.
+Similarity is 1 and distance is 0. Look at `shared_declared_sources` too.
+The teams share `dashboard/v1` even though they cite different runs.
+Check how that scorer handles timeouts before trusting either claim.
+
+Change the second scorer reference to `other/v2`. Structural similarity
+stays at 1 while the shared source list empties. Now change the second
+source kind from `scorer` to `plan`. Two edges match out of four in the
+union, giving distance 0.5. This measures a change in the declared checks.
+It gives no estimate of error correlation or independence.
+
+See the [input format, metric and limits](TOPOLOGY.md) before using real reviews.
