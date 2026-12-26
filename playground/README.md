@@ -29,3 +29,27 @@ The browser scorer is a small implementation of this subset of
 repository test dependencies installed, run
 `python -m pytest tests/test_benchmark_playground.py -q` to compare its
 results against the Python checker and exercise the presets.
+
+## Evidence challenge
+
+Open [evidence.html](evidence.html) from the checkout or visit
+<http://127.0.0.1:8000/evidence.html> with the server above running.
+For a public static host, serve this directory as-is. Link directly to
+`evidence.html` to let readers try the challenge before opening the calculator.
+
+1. Inspect the review notes and count the documented reruns.
+2. Try a second execution. Toggle **Dashboard** and **Scoring plan** to
+   see which trials contribute to each denominator. Use **Edit the counts**
+   to experiment with the original timeout case.
+
+Round one combines the two reviews in the synthetic [shared run](../skills/independent-review/examples/shared-run.json)
+with the [timeout example](../skills/claim-audit/examples/rates.json).
+The third record, an audit, is deliberately withheld during the question.
+Round two invents a separate run with the same scorer. Squares show totals
+grouped by outcome, not event order. These are teaching cases. No inputs
+are submitted or stored. The answers ship with the page.
+
+Run `python -m pytest tests/test_benchmark_playground.py -q` with Node
+installed to check both rounds against the arithmetic helper.
+
+<!-- provenance: author=codex-gpt-6, model_version=GPT-6 (Codex), requested_by=deep-prasad, date=2026-12-26, limitation_origin=unknown -->

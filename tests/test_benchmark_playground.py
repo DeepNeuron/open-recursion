@@ -77,3 +77,35 @@ def test_invalid_counts_and_fractional_target():
       console.log(JSON.stringify(score({...presets[0], total:4,base:2,wins:2,
         flagged:2,policy:'unknown',claim:25}).fractional));
     """)
+
+
+def test_evidence_rounds_match_claim_audit():
+    data = node("""
+      const {rounds, measure} = require('./playground/evidence.js');
+      console.log(JSON.stringify(rounds.map(r => r.runs.map(run => [
+        run, measure(run, 'exclude'), measure(run, 'fail')
+      ]))));
+    """)
+    first, second = data
+    assert first == second[:1]
+    assert [run["id"] for run, *_ in second] == [17, 18]
+    trail = json.loads((ROOT / "skills/independent-review/examples/shared-run.json").read_text())
+    reviews = [v for v in trail["verifications"] if v["method"] == "review"]
+    assert [r["evidence"]["ci_run"] for r in reviews] == ["suite-b/run-17"] * 2
+
+    cases = []
+    for (run, dashboard, plan), gain in zip(second, [12, 26], strict=True):
+        assert run["claim"] == dashboard["gain"] == 40
+        assert dashboard["n"] == run["total"] - run["flagged"]
+        assert plan["n"] == run["total"] == 100
+        assert plan["gain"] == gain
+        for view in (dashboard, plan):
+            cases.append(dict(
+                id=str(len(cases)), source="synthetic", claim="relative gain",
+                change=view["gain"], unit="relative_percent",
+                baseline=dict(successes=run["base"], trials=run["total"], unknown=0),
+                candidate=dict(successes=run["wins"], trials=view["n"], unknown=0)))
+    checker = ROOT / "skills/claim-audit/scripts/check_rates.py"
+    answers = json.loads(subprocess.check_output(
+        [sys.executable, "-I", str(checker)], input=json.dumps(cases), text=True))
+    assert [a["arithmetic"] for a in answers] == ["match"] * 4

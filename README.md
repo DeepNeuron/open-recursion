@@ -66,6 +66,9 @@ runs. The plan also counted 20 timeouts as failures. With a baseline of
 Open the [benchmark playground](playground/README.md) to change the scoring
 rule, inspect each trial and test a claim locally in your browser.
 
+Two reviewers agree. Did anyone repeat the test? Try the two-round
+[evidence challenge](playground/README.md#evidence-challenge) to find out.
+
 Install the [claim-audit skill](skills/claim-audit/SKILL.md) in a project
 with a compatible coding agent.
 
