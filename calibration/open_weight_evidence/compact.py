@@ -1,4 +1,4 @@
-"""PRE-0007. Compare guide delivery using the PRE-0006 task and scorer."""
+"""PRE-0008. Compare guide delivery using the PRE-0006 task and scorer."""
 
 import argparse
 import json
@@ -73,7 +73,7 @@ def summarize(rows, check_prompts=False):
         for field in ("input_tokens", "prefill_tokens", "output_tokens"):
             if type(row[field]) is not int or row[field] < 0:
                 raise ValueError("invalid token count")
-        if (not 0 < row["input_tokens"] <= 4864 - row["output_tokens"]
+        if (not 0 < row["input_tokens"] <= 4608 - row["output_tokens"]
                 or row["prefill_tokens"] > row["input_tokens"] or row["output_tokens"] > 128):
             raise ValueError("invalid context or generation length")
         scores[model, arm, name] = pilot.score(CASES[name], row)

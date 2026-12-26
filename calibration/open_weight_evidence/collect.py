@@ -23,16 +23,13 @@ def call(path, data=None, timeout=1800):
 
 
 @contextmanager
-def server(executable, weights, *, kv_cache="q8_0"):
-    # PRE-0006 keeps its original context, flash attention and cache flags.
-    context, flags = {
-        "q8_0": ("6144", ["-fa", "--no-mmap"]),
-        "f16": ("4864", ["--no-mmap"]),
-    }[kv_cache]
+def server(executable, weights, *, low_memory=False):
+    # Preserve the PRE-0006 defaults. PRE-0008 uses a smaller KV cache and batch.
+    context, batch, micro = ("4608", "256", "128") if low_memory else ("6144", "512", "256")
     cmd = [str(executable.resolve()), "-m", str(weights.resolve()), "--host", "127.0.0.1",
            "--port", "18084", "-c", context, "-np", "1", "-t", "3", "-tb", "3",
-           "-b", "512", "-ub", "256", "--no-webui", *flags,
-           "-ctk", kv_cache, "-ctv", kv_cache]
+           "-b", batch, "-ub", micro, "--no-webui", "-fa", "--no-mmap",
+           "-ctk", "q8_0", "-ctv", "q8_0"]
     with subprocess.Popen(cmd) as process:
         try:
             for _ in range(120):

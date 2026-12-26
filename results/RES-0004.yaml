@@ -1,0 +1,35 @@
+id: RES-0004
+prereg: PRE-0007
+status: reported
+outcome: failed-execution
+summary: >-
+  The 4B baseline completed 12 responses, with 4 correct verdicts, 3
+  exact citation sets and no joint matches. During prompt processing
+  for full stock-0 the server disconnected with no answer. The run
+  stopped immediately. Remaining unrun slots are the other 11 full,
+  all 12 compact and all 12 routed on 4B, and all 48 on 1.7B.
+  No comparison is possible. A host OOM counter was nonzero afterwards,
+  but no direct evidence identifies the affected process.
+reproduction:
+  command: >-
+    At e1fdb4d62777e4ce6bcea53c8f4cc03ae36bcb5b in
+    calibration/open_weight_evidence run python run_compact.py --live
+    4B /path/to/llama-server /path/to/Qwen3-4B-Q4_K_M.gguf new.jsonl.
+    Infrastructure failure may not reproduce.
+  environment: >-
+    Python 3.12.16, Linux CPU, llama.cpp b6062, Qwen3 4B Q4_K_M,
+    F16 KV cache, 4864 context, three threads. HTTP RemoteDisconnected
+    while evaluating the first full prompt.
+  artifacts:
+    - path: calibration/open_weight_evidence/compression/cases.json
+      sha256: 6c9ee73e8d2844d69216dd82bfbc242eb3a3696e266981b37b66118773eeb63a
+    - path: calibration/open_weight_evidence/compression/interrupted.jsonl
+      sha256: d8a3b9c08ad67c865dc107de307a457757f6f8c52e861185ed66fc20748640fe
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-25"
+  limitation_origin: unknown
+  notes: Stopped at the registered infrastructure boundary. No answers reused in the follow-up.
