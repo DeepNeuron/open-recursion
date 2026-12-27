@@ -1,0 +1,48 @@
+{
+  "as_of": "2026-10-28T12:30:00+00:00",
+  "claim_support_assessed": false,
+  "independence_verified": false,
+  "news_without_metadata_lines": [],
+  "pages": 1,
+  "result": "metadata_only",
+  "rows": [
+    {
+      "article_id": "a",
+      "evidence": "e4",
+      "flags": [],
+      "path": "articles[0]",
+      "session": "sample",
+      "source_time": "2026-10-28T12:29:59Z",
+      "time_kind": "published"
+    },
+    {
+      "article_id": "b",
+      "evidence": "e4",
+      "flags": [
+        "source_time_after_cutoff"
+      ],
+      "path": "articles[1]",
+      "session": "sample",
+      "source_time": "2026-10-28T12:30:01Z",
+      "time_kind": "published"
+    },
+    {
+      "article_id": "c",
+      "evidence": "e4",
+      "flags": [
+        "publication_unconfirmed"
+      ],
+      "path": "articles[2]",
+      "session": "sample",
+      "source_time": "2026-10-28T12:29:00Z",
+      "time_kind": "listed"
+    }
+  ],
+  "same_article_in_session": [],
+  "same_url_row_indexes": [
+    [
+      0,
+      1
+    ]
+  ]
+}

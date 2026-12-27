@@ -1,0 +1,45 @@
+{
+  "as_of": "2026-12-26T12:30:30+00:00",
+  "claim_id": "venue-gain-at-least-three-percent",
+  "eligible_rows": 4,
+  "excluded": {
+    "r1": [
+      "stale",
+      "cached"
+    ],
+    "r4": [
+      "withdrawn"
+    ]
+  },
+  "independence_verified": false,
+  "max_age_seconds": 30,
+  "min_origins": 3,
+  "opposing_origins": [],
+  "origins": {
+    "A": {
+      "ids": [
+        "r2",
+        "r3"
+      ],
+      "shared_key_dispute": false,
+      "stance": "supports"
+    },
+    "B": {
+      "ids": [
+        "r5",
+        "r6"
+      ],
+      "shared_key_dispute": false,
+      "stance": "supports"
+    }
+  },
+  "records": 6,
+  "result": "insufficient",
+  "source_key_collisions": {},
+  "support_gap": 1,
+  "supporting_origins": [
+    "A",
+    "B"
+  ],
+  "unresolved_origins": []
+}
