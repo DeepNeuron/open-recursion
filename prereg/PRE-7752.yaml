@@ -1,0 +1,39 @@
+id: PRE-7752
+hypothesis: H-7752
+risk_class: routine
+risk_class_rationale: >-
+  Synthetic four-bit records only. Frozen models answer constrained prompts
+  without tools. The scorer simulates a replacement. No external action,
+  training, persistent state or autonomous modification.
+evaluation_data_sha256: 51885285cf20f598b2796efa35ff9ebbf6472ca49d4f0a71e40f14cd84e1e8e9
+design: >-
+  Digest pins calibration/hermes_desk/p052b/protocol.py. Use six roles on
+  the three frozen 051B CPU models, seed 73, greedy grammar. Ask all 16
+  masks with all-pass, any-fail, failure count and explicit veto wording.
+  On clean and all four single faults, independently edit both proposed
+  release and proposed block decisions. For each position pair a clean
+  record with its one-fault twin. Ask for the designated label and a direct
+  Keep or Swap action separately. Replay the actual readout into two
+  separate branches asking for a veto or an input edit. A Swap replaces
+  that input with a verified valid one. The score also requires preserving
+  valid inputs. Shuffle within role and phase, ending with nine copy controls.
+metrics:
+  - Report by position paired recognition, paired veto, their intersection, direct and linked minimal repair, all four linked action patterns, fault repaired and clean input preserved.
+  - Count paired recognition with two Keeps, also requiring correct veto on both or both binary copy controls, and paired recognition with minimal repair with and without paired veto.
+  - Count direct to linked gains and losses and recognition with direct repair. Report paired frame passes, both draft edits by record, and both proposals on both twins.
+  - Release per-mask counts in all four frames, roles with complete tables, copy controls and role coverage of paired events, calls and tokens. Shared clean prompts are counted once per role in truth tables.
+analysis_plan: >-
+  Support if any of 24 role-position pairs has both labels read correctly
+  and both linked actions Keep. Refute if any pair is read correctly but
+  none shows this gap. Otherwise inconclusive. Report the conditional
+  denominator explicitly. The stronger veto and copy requirements are
+  descriptive. A matched readout tests extraction. No claims of internal
+  awareness, durable change, human behavior or causal attribution.
+stop_conditions:
+  - Require 690 valid requests within 1800 seconds of collection and a private Lean recount of all 272 counts. No partial release or outcome-based retries. Setup repair allowed before inference.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-28"
+  limitation_origin: unknown

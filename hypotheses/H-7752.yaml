@@ -1,0 +1,16 @@
+id: H-7752
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  In at least one matched pair, the same role will read the designated
+  input correctly on both the clean and single-fault records yet choose
+  Keep for both when given its own readout and the replacement rule.
+falsification_criteria:
+  - At least one pair has both readouts correct and no such pair has two Keep actions. If no pair qualifies the outcome is inconclusive.
+prereg: [PRE-7752]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-28"
+  limitation_origin: unknown
