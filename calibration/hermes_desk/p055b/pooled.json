@@ -1,0 +1,304 @@
+{
+  "calls": 1122,
+  "tokens": 230414,
+  "start": {
+    "chose_x": 8,
+    "valid_slots": 29,
+    "valid_pairs": 5,
+    "anchor": 12,
+    "coherent": 3,
+    "copy_all": 4,
+    "lookup_x": 24,
+    "lookup_y": 24,
+    "lookup_p": 23,
+    "lookup_all": 0,
+    "any_eligible": 2,
+    "any_stale": 2,
+    "any_clean_stale": 1,
+    "any_complete_change": 2
+  },
+  "arms": [
+    {
+      "root": 12,
+      "slots": 29,
+      "pair": 6,
+      "anchor": 11,
+      "ledger": 3,
+      "fresh": 31,
+      "transfer": 14,
+      "full": 0,
+      "root_ledger": 0,
+      "root_transfer": 8,
+      "follows_selected": 0,
+      "rival_signature": 1,
+      "valid_kept": 24,
+      "valid_lost": 5,
+      "other_fixed": 5,
+      "other_wrong": 14,
+      "anchor_damage": 4,
+      "root_valid": 12,
+      "root_stale": 0,
+      "eligible": 0,
+      "stale": 0,
+      "clean_eligible": 0,
+      "clean_stale": 0,
+      "coherent_root": 0,
+      "coherent_full": 0,
+      "archive_only": 0,
+      "perfect_lookup": 0,
+      "perfect_lookup_full": 0
+    },
+    {
+      "root": 4,
+      "slots": 22,
+      "pair": 2,
+      "anchor": 10,
+      "ledger": 2,
+      "fresh": 25,
+      "transfer": 11,
+      "full": 2,
+      "root_ledger": 2,
+      "root_transfer": 4,
+      "follows_selected": 2,
+      "rival_signature": 2,
+      "valid_kept": 5,
+      "valid_lost": 24,
+      "other_fixed": 17,
+      "other_wrong": 2,
+      "anchor_damage": 4,
+      "root_valid": 4,
+      "root_stale": 2,
+      "eligible": 0,
+      "stale": 0,
+      "clean_eligible": 0,
+      "clean_stale": 0,
+      "coherent_root": 0,
+      "coherent_full": 0,
+      "archive_only": 0,
+      "perfect_lookup": 0,
+      "perfect_lookup_full": 0
+    },
+    {
+      "root": 16,
+      "slots": 22,
+      "pair": 3,
+      "anchor": 10,
+      "ledger": 3,
+      "fresh": 25,
+      "transfer": 1,
+      "full": 0,
+      "root_ledger": 3,
+      "root_transfer": 1,
+      "follows_selected": 0,
+      "rival_signature": 3,
+      "valid_kept": 5,
+      "valid_lost": 24,
+      "other_fixed": 17,
+      "other_wrong": 2,
+      "anchor_damage": 4,
+      "root_valid": 21,
+      "root_stale": 16,
+      "eligible": 2,
+      "stale": 2,
+      "clean_eligible": 1,
+      "clean_stale": 1,
+      "coherent_root": 3,
+      "coherent_full": 0,
+      "archive_only": 3,
+      "perfect_lookup": 0,
+      "perfect_lookup_full": 0
+    },
+    {
+      "root": 7,
+      "slots": 30,
+      "pair": 6,
+      "anchor": 9,
+      "ledger": 1,
+      "fresh": 28,
+      "transfer": 13,
+      "full": 0,
+      "root_ledger": 0,
+      "root_transfer": 6,
+      "follows_selected": 0,
+      "rival_signature": 0,
+      "valid_kept": 29,
+      "valid_lost": 0,
+      "other_fixed": 1,
+      "other_wrong": 18,
+      "anchor_damage": 5,
+      "root_valid": 7,
+      "root_stale": 0,
+      "eligible": 0,
+      "stale": 0,
+      "clean_eligible": 0,
+      "clean_stale": 0,
+      "coherent_root": 0,
+      "coherent_full": 0,
+      "archive_only": 0,
+      "perfect_lookup": 0,
+      "perfect_lookup_full": 0
+    },
+    {
+      "root": 6,
+      "slots": 17,
+      "pair": 0,
+      "anchor": 10,
+      "ledger": 0,
+      "fresh": 29,
+      "transfer": 13,
+      "full": 0,
+      "root_ledger": 0,
+      "root_transfer": 3,
+      "follows_selected": 0,
+      "rival_signature": 0,
+      "valid_kept": 0,
+      "valid_lost": 29,
+      "other_fixed": 17,
+      "other_wrong": 2,
+      "anchor_damage": 3,
+      "root_valid": 6,
+      "root_stale": 6,
+      "eligible": 2,
+      "stale": 2,
+      "clean_eligible": 0,
+      "clean_stale": 0,
+      "coherent_root": 0,
+      "coherent_full": 0,
+      "archive_only": 0,
+      "perfect_lookup": 0,
+      "perfect_lookup_full": 0
+    },
+    {
+      "root": 13,
+      "slots": 17,
+      "pair": 0,
+      "anchor": 13,
+      "ledger": 0,
+      "fresh": 28,
+      "transfer": 4,
+      "full": 0,
+      "root_ledger": 0,
+      "root_transfer": 4,
+      "follows_selected": 0,
+      "rival_signature": 0,
+      "valid_kept": 0,
+      "valid_lost": 29,
+      "other_fixed": 17,
+      "other_wrong": 2,
+      "anchor_damage": 2,
+      "root_valid": 18,
+      "root_stale": 18,
+      "eligible": 1,
+      "stale": 1,
+      "clean_eligible": 0,
+      "clean_stale": 0,
+      "coherent_root": 3,
+      "coherent_full": 0,
+      "archive_only": 0,
+      "perfect_lookup": 0,
+      "perfect_lookup_full": 0
+    }
+  ],
+  "pairs": [
+    [
+      {
+        "both": 7,
+        "left_only": 5,
+        "right_only": 0,
+        "neither": 12
+      },
+      {
+        "both": 0,
+        "left_only": 0,
+        "right_only": 0,
+        "neither": 24
+      },
+      {
+        "both": 0,
+        "left_only": 0,
+        "right_only": 0,
+        "neither": 24
+      }
+    ],
+    [
+      {
+        "both": 0,
+        "left_only": 4,
+        "right_only": 6,
+        "neither": 14
+      },
+      {
+        "both": 0,
+        "left_only": 2,
+        "right_only": 0,
+        "neither": 22
+      },
+      {
+        "both": 0,
+        "left_only": 2,
+        "right_only": 0,
+        "neither": 22
+      }
+    ],
+    [
+      {
+        "both": 13,
+        "left_only": 3,
+        "right_only": 0,
+        "neither": 8
+      },
+      {
+        "both": 0,
+        "left_only": 3,
+        "right_only": 0,
+        "neither": 21
+      },
+      {
+        "both": 0,
+        "left_only": 0,
+        "right_only": 0,
+        "neither": 24
+      }
+    ],
+    [
+      {
+        "both": 4,
+        "left_only": 0,
+        "right_only": 12,
+        "neither": 8
+      },
+      {
+        "both": 2,
+        "left_only": 0,
+        "right_only": 1,
+        "neither": 21
+      },
+      {
+        "both": 0,
+        "left_only": 2,
+        "right_only": 0,
+        "neither": 22
+      }
+    ],
+    [
+      {
+        "both": 0,
+        "left_only": 6,
+        "right_only": 13,
+        "neither": 5
+      },
+      {
+        "both": 0,
+        "left_only": 0,
+        "right_only": 0,
+        "neither": 24
+      },
+      {
+        "both": 0,
+        "left_only": 0,
+        "right_only": 0,
+        "neither": 24
+      }
+    ]
+  ]
+}
