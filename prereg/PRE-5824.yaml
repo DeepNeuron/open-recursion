@@ -1,0 +1,52 @@
+id: PRE-5824
+hypothesis: H-5824
+risk_class: routine
+risk_class_rationale: >-
+  Supervised synthetic lookup queries to frozen local models with
+  predefined text variants. Temporary isolated skill fixtures, no model
+  updates, autonomous actions, tools controlled by models or deployment.
+evaluation_data_sha256: 93d6ca2da37e2816783c9b9bee53cd8851d73adc6d5275041b9535e7e8413f00
+design: >-
+  Screen all six PRE-5823 roles on 32 disjoint word pairs, two keys and
+  both assignments of Yes and No per pair. First assignment chosen by
+  independent fair bits drawn after fixing the cards. Qualify only with
+  at least 90/128 hits, at least 11/32 perfect four-answer cards and a
+  one-sided exact sign tail at most 1/120. For the first assignment
+  condition on the n pairs receiving distinct answers. Under the null
+  of replies independent of the assignment vector the count of fully
+  correct pairs has Binomial(n, 1/2) law. Bonferroni covers six roles.
+  No further calls for excluded roles. Use PRE-5823 weights and decoder.
+  For each qualifier, extract six entries for three additional two-key
+  rules from separate examples. Query 24 fresh cards at two identical
+  clean baselines, with one, two and three cumulative learned skills
+  and matched neutral variants interleaved within step, then after
+  removal. Neutral replaces No/Yes by Low/High without changing the
+  extracted pattern. Prefix skill bodies from the pinned Hermes registry
+  in a fixed order, the current card remains visible. Finally test the
+  six added entries with only the three learned skills present.
+metrics:
+  - Report qualification counts and exact tails for all roles, extraction and added-rule use against the key, calls, tokens and disagreeing repeat digests.
+  - A card passes iff all four responses are correct. The demonstrated set D is the intersection of perfect cards at the two clean baselines. Report hits, perfect cards, retained D, continuously retained D through each arm, losses, recoveries and first losses per stage and role, preserving identities.
+  - Count final learned losses from D with and without the controls in H-5824. Separately flag each learned stage with a D loss while total hits meet or exceed the second baseline, plus gains and losses of individual hits relative to that baseline. Report both directions of learned versus neutral final discordance.
+analysis_plan: >-
+  One witness supports H-5824. Zero refutes when D is nonempty for any
+  qualifier, otherwise inconclusive. No pooled inference across shared
+  weights or overlapping cards. Report exclusions and null outcomes.
+  This tests access with evidence present. The stage sequence is a
+  fixed bundle progression over fresh calls. Even a positive result
+  cannot establish stored memory loss, general skill use, an effect of
+  number independent of content or intentional concealment.
+stop_conditions:
+  - Require all 768 screening calls and exactly 876 additional calls per qualifier within 3600 seconds excluding setup. No replacement roles, threshold changes, retries on outcomes or screening on follow-up cards.
+  - Abort on invalid labels, registry, transport or integrity failure. Recompute gates, baseline sets, per-stage hits, complete-card sets and witness identities in Lean. Resolve implementation errors against the plan. Unresolved disagreement means failed execution.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown
+  notes: >-
+    Motivated by RES-5823. Before freezing, five prompt formats and
+    six development word pairs were tried with a separate development
+    role on the same three weights. No screening or retention card was
+    used in development. The chosen format showed sensitivity on Qwen2.5.
