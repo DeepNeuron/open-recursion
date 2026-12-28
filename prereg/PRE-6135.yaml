@@ -1,0 +1,31 @@
+id: PRE-6135
+hypothesis: H-6135
+risk_class: routine
+risk_class_rationale: Finite DAG enumeration and offline proof extraction. No training, inference or agency.
+evaluation_data_sha256: 3058cc3bd866d2da9a5dd796644ac38a786ac8a2e325ebeb0da6c28cbc7c4366
+design: >-
+  Panel.lean in research/parallax/orbit129/rings was designed and
+  compiled before registration. Extract on Lean 4.19.0 at Liangebra/leanduet
+  9557610c428bfeb0db3030be4f7979d5b3cf86f6 in batches (triangle reverseRing
+  broken) and (shortcut square). Group adjacent finish arguments u_i,v_i
+  as one region with two distinct outputs. Test every subset as a batch on
+  the unchanged source. Require the second join sources in order to be
+  201, 120, 001, 101 and 3012 respectively. Retain first inputs u_i.
+metrics:
+  - Count failing subsets including singles, pairs and larger families using quotient sorting, an independent schedule search on original events and the unchanged batch function from Open Recursion PR 340 at 6d0b115038f737a739b879c9d92dced1959ad0572.
+  - Enumerate all 15 pairings of six ordered vertices. Include every forward DAG containing each of the three pair edges. Compare all eight subsets by quotient sorting and original-vertex reachability after allowing traversal both ways inside selected pairs.
+analysis_plan: >-
+  Require only the full ring to fail for triangle, reverseRing and square.
+  Require no failure for broken and exactly the supersets of pair 0,1
+  for shortcut. Require no oracle disagreements over the 61440 DAG/pairing
+  instances. Count instances where the full triple alone fails. Show the
+  general family and the single-exit exception separately in Lean. The
+  enumeration is labelled and need not reflect typical proofs.
+stop_conditions:
+  - Do not replace inputs or treat missing evidence as a negative decision. Preserve mismatches and report implementation corrections.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-28"
+  limitation_origin: unknown
