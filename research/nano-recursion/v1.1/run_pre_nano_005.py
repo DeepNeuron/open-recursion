@@ -437,6 +437,8 @@ def main() -> None:
 
     best_ood_loop = max(v["exact_board_acc"] for v in loop_eval["ood_hard"].values())
     ood_gain_pp = round((best_ood_loop - flat_eval["ood_hard"]["exact_board_acc"]) * 100.0, 2)
+    ood_curve = [loop_eval["ood_hard"][str(k)]["exact_board_acc"] for k in ks]
+    gate1_monotonic = all(ood_curve[i + 1] >= ood_curve[i] for i in range(len(ood_curve) - 1))
     best_adap = max(
         [v for v in adaptive_eval.values() if v["acc_retention_vs_fixed48"] >= 0.95] or list(adaptive_eval.values()),
         key=lambda v: v["speedup_vs_fixed48"],
@@ -461,6 +463,8 @@ def main() -> None:
             "param_ratio_flat_over_looped": round(flat_info["params"] / loop_info["params"], 2),
             "gate1_ood_hard_gain_pp": ood_gain_pp,
             "gate1_pass_25pp": bool(ood_gain_pp >= 25.0),
+            "gate1_monotonic_through_k64": bool(gate1_monotonic),
+            "gate1_both_pass": bool(ood_gain_pp >= 25.0 and gate1_monotonic),
             "gate2_best_adaptive_speedup": best_adap["speedup_vs_fixed48"],
             "gate2_best_adaptive_retention": best_adap["acc_retention_vs_fixed48"],
             "gate2_pass_2x_and_95pct": bool(best_adap["speedup_vs_fixed48"] >= 2.0 and best_adap["acc_retention_vs_fixed48"] >= 0.95),
