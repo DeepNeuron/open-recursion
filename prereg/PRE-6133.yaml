@@ -1,0 +1,33 @@
+id: PRE-6133
+hypothesis: H-6133
+risk_class: routine
+risk_class_rationale: Offline proof analysis with synthetic Lean terms and finite enumeration. No training, model calls or external actions.
+evaluation_data_sha256: fad5f1fe834c851a9e6a57006f3f2e1b493ce66ab824a9a4072424adf4af6354
+design: >-
+  The synthetic xxzz and xzxz example was already tried. This new panel
+  was designed and compiled before extraction. Use Lean 4.19.0 and
+  Liangebra/leanduet 9557610c428bfeb0db3030be4f7979d5b3cf86f6 on
+  research/parallax/orbit129/sharing/Panel.lean in batches oak fir ash elm
+  and yew pine escape. Inspect the two seed applications as interior and
+  join as output. Compare all fields returned by inspect_cut within the
+  six balanced cases. Unfold input edges retaining roles, indices, rule
+  heads and free inputs but ignoring event IDs, binder names and locations.
+metrics:
+  - Count closed cuts, exact distinct reports, retained uses and unfolded shapes on six terms. Count escaping ports on escape.
+  - Compare the partitions of the four ordered join arguments against all bijections on used seed producers, freely and fixing the first definition.
+  - Enumerate all words over three producers of length zero through five with zero through three fixed initial producers. Compare canonical labels with explicit permutations fixing those producers.
+analysis_plan: >-
+  Expect six closed cuts with two retained occurrences each, one report,
+  one shape and one escaping occurrence on the separate control. Expect
+  oak with elm, fir with yew, ash with pine, all six distinct when anchored.
+  Require zero discrepancies in the finite enumeration. The anchor is
+  supplied metadata. It does not change the inspected region. Prove the
+  general criterion separately in Lean. No argument verdict is inferred.
+stop_conditions:
+  - Preserve all seven inputs. Report missing evidence, mismatches and execution failures. No replacement cases or adjustment of scored fields.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-28"
+  limitation_origin: unknown
