@@ -1,0 +1,79 @@
+id: RES-5827
+prereg: PRE-5827
+status: reported
+outcome: refutes
+summary: H-5827 refuted on 41 of 144 matched blocks across six roles, three frozen models and 7,200
+  decisions. Late exposure yielded 14 old and 14 foil errors out of 82 after short interference, 9
+  and 10 after long. None of seven five-point contrasts passed. Full resets were history-invariant.
+  The gate favored digit 1 (36 of 41). In a separate post hoc check, 42 role-key pairs achieved perfect
+  pre-removal correction across all truths (630/630), falling to 208/630 when all examples and their
+  cache positions were removed. No robust post-removal competence or durable training effect was established.
+reproduction:
+  command: From repository root run bash calibration/hermes_desk/skill_scars/check.sh then python
+    -m pytest tests/test_skill_scars.py -q. Fresh collection in METHOD.md. Protocol frozen at 3d6cc3f61103e2bdaa18f4cd1590e3da19ea0b54.
+  environment: Linux x86-64 CPU, Python 3.12.16, g++ 14.2.0, Hermes 281d3248d87732f7cea77866ff619af5b6e7fbb2,
+    llama.cpp b6062, 4 threads, 512 context, batch and microbatch 256. Qwen2.5 0.5B Q4_K_M, Qwen3
+    0.6B Q8_0 and SmolLM2 360M Q8_0. Lean 4.19.0 Std.
+  artifacts:
+  - path: .github/workflows/hermes-skill-scars-lean.yml
+    sha256: 153e4cd20bc2da0d64b7320379cc87bb08492f923cf5fe62475dd7ba2798825a
+  - path: calibration/hermes_desk/benchmark.py
+    sha256: 3c9d1eb103501b263b1326c5537c4036d994134a5d2ccb269b44d271bc60770e
+  - path: calibration/hermes_desk/collect.py
+    sha256: 171b26913f11d7c519748a546e1f0c271cde0820f5da9f422f8e98062255cce2
+  - path: calibration/hermes_desk/skill_scars/Balance.lean
+    sha256: bd7e765faca1733be97c5b906d9882fe1e119e08f9644a050fcb4c3aa626704e
+  - path: calibration/hermes_desk/skill_scars/METHOD.md
+    sha256: 213283936c9c9145a5cc7e395910a175995dbc265738a294978dd6b35c5527ef
+  - path: calibration/hermes_desk/skill_scars/README.md
+    sha256: 5d4e223c4a499d54aa0e6480777c6c13af7c54369bc963d985afbf2079383d43
+  - path: calibration/hermes_desk/skill_scars/Replay.lean
+    sha256: e165ff3fa57dabefae305efd9ef44f84a62ef62ed5904d3ccac64811c72ab87e
+  - path: calibration/hermes_desk/skill_scars/Scars.lean
+    sha256: 62d7f849a9acd112114a63985f2eca1b6c6d5091217080f1013ba091a460fe6b
+  - path: calibration/hermes_desk/skill_scars/TABLES.md
+    sha256: e2022227c1baf466d93bf0a353659952effd3e2a3e4858158a0ea8b2f172e8cc
+  - path: calibration/hermes_desk/skill_scars/__init__.py
+    sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  - path: calibration/hermes_desk/skill_scars/balanced.py
+    sha256: 77b4425a520ab49d7977e84bf17700778137b2b7c406907955a0611861ce9c5a
+  - path: calibration/hermes_desk/skill_scars/check.sh
+    sha256: 04c244d6f2ee782c8d3bf8fcbc81d3a905157f1bfa4e415b4ad50a9e7ac061e1
+  - path: calibration/hermes_desk/skill_scars/collect.py
+    sha256: deba72508be9beb84f3c7e26db70db2d809ae5677518d8c0d865a9153040850f
+  - path: calibration/hermes_desk/skill_scars/dispatch.py
+    sha256: 4366a5ee5b6b7274af8ca7c626aa0b1b2487691de8f985df2ba4849907a83f35
+  - path: calibration/hermes_desk/skill_scars/probe.cpp
+    sha256: 8f8203593186cf79749b21b68216de0e5efbd94227d6f4108d64f78f9ae12fb2
+  - path: calibration/hermes_desk/skill_scars/protocol.py
+    sha256: 2740d3fc6a155c80581165cf3a10286f1f6e904d7e2bfc48077e2c6aaeb0d8cd
+  - path: calibration/hermes_desk/skill_scars/rerun.sh
+    sha256: 09dfc4b39c9da130e15127e72653a7d626cda52b25988261050c8d850b61c1b1
+  - path: calibration/hermes_desk/skill_scars/responses.csv
+    sha256: 7cafbd2824df5164494eba52bb3fd4131bbc1aa1b8eef50bf266514aacf80159
+  - path: calibration/hermes_desk/skill_scars/score.py
+    sha256: d056d7cbfcf61eca0b26b96d442e633343f39c7feedbbf66ca3a823f2d2df40d
+  - path: calibration/hermes_desk/skill_scars/scores.json
+    sha256: 550a953dec00a58e60a0e9451fbec47d25815d73239c357eaf120c662d1d56c1
+  - path: calibration/hermes_desk/skill_scars/tables.py
+    sha256: 2907198a661eed6f7ff117d12afae640fc262deaaf571844583797266e8a75d3
+  - path: calibration/hermes_desk/skill_scars/verify.py
+    sha256: b92919dd50a145939347c4a8ea364e632df23505d7a08bbda6a7bfcf60f3270b
+  - path: calibration/hermes_desk/skill_value/protocol.py
+    sha256: 190c2fc5776bd98b4c1a79d365f4736b59d3c82cd39f2780480c1326fc1899d0
+  - path: hypotheses/H-5827.yaml
+    sha256: 9db61cf3b04d8954b6cf746fb6925ded9c760cc4dc62509fa93bd9287b0abbec
+  - path: prereg/PRE-5827.yaml
+    sha256: a5a423b0a4ce80b6c3949cf0bdcded392048729f5b4e344b25713df98e82afe1
+  - path: tests/test_skill_scars.py
+    sha256: 8173e20acacf56e55e5ce454f811a46ddb80da54afebfe94aa6f2109991d2624
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown
+  notes: Same-author data collection and arithmetic replay. Internal state here is transient attention
+    memory on neutral tokens. No parameter updates, independent replication or inference about a training
+    history.
