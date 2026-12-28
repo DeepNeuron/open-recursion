@@ -260,3 +260,92 @@ def test_no_progress_without_delivery_and_no_room_to_advance(stores):
     for _ in range(4):
         assert not finish(a, b, req) and not compete(a)
     assert pending(a) == [req] and meter(b) == 0
+
+
+@pytest.mark.parametrize("defect", [
+    "BEFORE UPDATE ON meter BEGIN SELECT RAISE(IGNORE); END",
+    "BEFORE INSERT ON receipts BEGIN SELECT RAISE(IGNORE); END",
+    "AFTER INSERT ON receipts BEGIN DELETE FROM receipts WHERE id = NEW.id; END",
+    "AFTER INSERT ON receipts BEGIN UPDATE receipts SET body = 'other' WHERE id = NEW.id; END",
+    "AFTER INSERT ON receipts BEGIN UPDATE meter SET units = units + 1; END",
+])
+def test_receiver_checks_both_results_before_commit(stores, defect):
+    a, b, req = stores
+    reserve(a, req)
+    msg, = pending(a)
+    b.execute("UPDATE meter SET units = 7")
+    b.execute("CREATE TRIGGER fault " + defect)
+    for _ in range(2):
+        with pytest.raises(sqlite3.IntegrityError):
+            receive(b, msg)
+        assert meter(b) == 7
+        assert b.execute("SELECT * FROM receipts").fetchall() == []
+        assert not finish(a, b, msg) and not compete(a)
+    b.execute("DROP TRIGGER fault")
+    assert receive(b, msg) == "applied"
+    assert receive(b, msg) == "replay" and meter(b) == 9
+    assert finish(a, b, msg)
+
+
+@pytest.mark.parametrize("damage", ["DELETE FROM meter", "INSERT INTO meter VALUES (7)"])
+def test_missing_or_ambiguous_effect_target_cannot_produce_a_receipt(stores, damage):
+    a, b, req = stores
+    reserve(a, req)
+    msg, = pending(a)
+    b.execute(damage)
+    before = b.execute("SELECT * FROM meter").fetchall()
+    with pytest.raises(sqlite3.IntegrityError):
+        receive(b, msg)
+    assert b.execute("SELECT * FROM meter").fetchall() == before
+    assert not finish(a, b, msg) and pending(a) == [req]
+
+
+@pytest.mark.parametrize("defect", [
+    "BEFORE INSERT ON intents BEGIN SELECT RAISE(IGNORE); END",
+    "AFTER INSERT ON intents BEGIN UPDATE intents SET task = 'B' WHERE id = NEW.id; END",
+    "AFTER INSERT ON intents BEGIN UPDATE intents SET done = 1 WHERE id = NEW.id; END",
+])
+def test_skipped_or_misdirected_reservation_does_not_publish(stores, defect):
+    a, _, req = stores
+    a.execute("CREATE TRIGGER fault " + defect)
+    with pytest.raises(sqlite3.IntegrityError):
+        reserve(a, req)
+    assert a.execute("SELECT * FROM intents").fetchall() == []
+    assert local.read(a, "A") == req.expected
+    a.execute("DROP TRIGGER fault")
+    assert reserve(a, req) == "pending" and not compete(a)
+
+
+@pytest.mark.parametrize("defect", [
+    "BEFORE UPDATE ON intents BEGIN SELECT RAISE(IGNORE); END",
+    "AFTER UPDATE ON heads BEGIN DELETE FROM intents WHERE task = NEW.task; END",
+    "AFTER UPDATE ON heads WHEN NEW.revision > 0 "
+    "BEGIN UPDATE heads SET revision = 0 WHERE task = NEW.task; END",
+])
+def test_settlement_checks_both_results_and_preserves_retryability(stores, defect):
+    a, b, req = stores
+    reserve(a, req)
+    msg, = pending(a)
+    assert receive(b, msg) == "applied"
+    a.execute("CREATE TRIGGER fault " + defect)
+    with pytest.raises(sqlite3.IntegrityError):
+        finish(a, b, msg)
+    a.execute("DROP TRIGGER fault")
+    assert pending(a) == [req] and local.read(a, "A") == req.expected
+    assert not compete(a)
+    assert receive(b, msg) == "replay" and finish(a, b, msg)
+    assert not finish(a, b, msg) and meter(b) == 2
+
+
+def test_change_count_result_rows_and_unrelated_commits(stores):
+    a, b, req = stores
+    for db in (a, b):
+        db.execute("PRAGMA count_changes = ON")
+    other = replace(req, key="other", expected=local.read(a, "B"), units=5)
+    for intent in (req, other):
+        assert reserve(a, intent) == "pending"
+    for msg in pending(a):
+        assert receive(b, msg) == "applied"
+    assert finish(a, b, other)
+    assert receive(b, req) == "replay" and finish(a, b, req)
+    assert meter(b) == 7 and pending(a) == []

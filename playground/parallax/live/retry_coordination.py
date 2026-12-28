@@ -67,23 +67,37 @@ def initialize(authority, receiver):
     """)
 
 
+def _intent(authority, key):
+    return authority.execute("SELECT task, body, done FROM intents WHERE id = ?",
+                             (key,)).fetchone()
+
+
+def _meter_value(receiver):
+    rows = receiver.execute("SELECT units FROM meter LIMIT 2").fetchall()
+    if len(rows) != 1:
+        raise sqlite3.IntegrityError("Expected exactly one receiver meter")
+    return rows[0][0]
+
+
 def reserve(authority, request):
     """Persist the outbox entry and exclude competing writes at the same instant."""
     s = request.expected
     with _write(authority):
-        prior = authority.execute("SELECT body, done FROM intents WHERE id = ?",
-                                  (request.key,)).fetchone()
+        prior = _intent(authority, request.key)
         if prior:
-            if prior[0] != request.body():
+            if prior[:2] != (s.task, request.body()):
                 return "conflict"
-            return "done" if prior[1] else "pending"
+            return "done" if prior[2] else "pending"
         if s.revision >= 2**63 - 1 or local.read(authority, s.task) != s:
             return "conflict"
         if authority.execute("SELECT 1 FROM intents WHERE task = ? AND done = 0",
                              (s.task,)).fetchone():
             return "busy"
         authority.execute("INSERT INTO intents(id, task, body) VALUES (?, ?, ?)",
-                          (request.key, s.task, request.body()))
+                          (request.key, s.task, request.body())).fetchall()
+        if (_intent(authority, request.key) != (s.task, request.body(), 0)
+                or local.read(authority, s.task) != s):
+            raise sqlite3.IntegrityError("Reservation did not preserve the expected intent and head")
     return "pending"
 
 
@@ -110,8 +124,15 @@ def receive(receiver, request):
         prior = _receipt(receiver, request.key)
         if prior:
             return "replay" if prior[0] == request.body() else "conflict"
+        before = _meter_value(receiver)
         receiver.execute("UPDATE meter SET units = units + ?", (request.units,)).fetchall()
-        receiver.execute("INSERT INTO receipts VALUES (?, ?)", (request.key, request.body()))
+        receiver.execute("INSERT INTO receipts VALUES (?, ?)",
+                         (request.key, request.body())).fetchall()
+        # A trigger can ignore a statement or change its result after it runs.
+        # Check both final values inside the same write transaction.
+        if (_meter_value(receiver) != before + request.units
+                or _receipt(receiver, request.key) != (request.body(),)):
+            raise sqlite3.IntegrityError("Effect and receipt did not both take effect")
     return "applied"
 
 
@@ -123,12 +144,12 @@ def finish(authority, receiver, request):
         return False
     s = request.expected
     with _write(authority):
-        mark = authority.execute(
-            "UPDATE intents SET done = 1 WHERE id = ? AND body = ? AND done = 0",
-            (request.key, request.body()))
+        if _intent(authority, request.key) != (s.task, request.body(), 0):
+            return False
+        mark = authority.execute("UPDATE intents SET done = 1 WHERE id = ?", (request.key,))
         mark.fetchall()
         if mark.rowcount != 1:
-            return False
+            raise sqlite3.IntegrityError("Failed to mark the pending intent done")
         if local.read(authority, s.task) != s:
             raise ValueError("Reserved head changed")
         result = s.state.advance("retry", local.Outcome("COMPLETED", request.units))
@@ -136,8 +157,10 @@ def finish(authority, receiver, request):
             "UPDATE heads SET revision = revision + 1, payload = ? WHERE task = ?",
             (result.dump(), s.task))
         change.fetchall()
-        if change.rowcount != 1:
-            raise ValueError("Failed to advance reserved head")
+        expected = local.Snapshot(s.task, s.generation, s.revision + 1, result)
+        if (change.rowcount != 1 or local.read(authority, s.task) != expected
+                or _intent(authority, request.key) != (s.task, request.body(), 1)):
+            raise sqlite3.IntegrityError("Settlement did not advance both intent and head")
     return True
 
 
