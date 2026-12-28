@@ -1,0 +1,58 @@
+[
+  {
+    "value": 10,
+    "score": 1.0,
+    "trace": "target",
+    "custom_only": "unknown",
+    "default": "invoked"
+  },
+  {
+    "value": 10,
+    "score": 1.0,
+    "trace": "other",
+    "custom_only": "unknown",
+    "default": "not_invoked"
+  },
+  {
+    "value": 10,
+    "score": 1.0,
+    "trace": "none",
+    "custom_only": "unknown",
+    "default": "not_invoked"
+  },
+  {
+    "value": 10,
+    "score": 1.0,
+    "trace": "absent",
+    "custom_only": "unknown",
+    "default": "unknown"
+  },
+  {
+    "value": 11,
+    "score": 0.0,
+    "trace": "target",
+    "custom_only": "unknown",
+    "default": "invoked"
+  },
+  {
+    "value": 11,
+    "score": 0.0,
+    "trace": "other",
+    "custom_only": "unknown",
+    "default": "not_invoked"
+  },
+  {
+    "value": 11,
+    "score": 0.0,
+    "trace": "none",
+    "custom_only": "unknown",
+    "default": "not_invoked"
+  },
+  {
+    "value": 11,
+    "score": 0.0,
+    "trace": "absent",
+    "custom_only": "unknown",
+    "default": "unknown"
+  }
+]
