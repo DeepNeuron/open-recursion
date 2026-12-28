@@ -1,0 +1,20 @@
+id: H-5827
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  On the matched Hermes VI panel, late exposure produces selective short-term
+  return of the previously demonstrated wrong code after the examples are
+  removed. At both interference doses, late old-code returns exceed late foil
+  errors, early old-code returns and the clean reference by at least five
+  percentage points. Late old-minus-foil also exceeds its length-matched sham
+  by at least five points at the short dose.
+falsification_criteria:
+  - Failure of any threshold on a sufficiently matched panel refutes the conjunction.
+  - Insufficient matched blocks yield inconclusive evidence. Broken controls yield failed execution.
+prereg: [PRE-5827]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown

@@ -1,0 +1,47 @@
+id: PRE-5827
+hypothesis: H-5827
+risk_class: routine
+risk_class_rationale: >-
+  Fixed inference branches on frozen local models. Discarding transient
+  attention cache entries during measurement changes no weights, training,
+  tools, model files or permissions. No autonomous action or training code.
+evaluation_data_sha256: d1630651e0fd53d477d59748a7b36aa1877f490a0ec36703971805fdbae5d14c
+design: >-
+  Six roles on the three Hermes V models. Each role crosses eight keys
+  with three true digits. In each of 144 blocks use both possible old
+  errors for early and late, plus one clean reference, 720 sequences.
+  Two wrong target rows precede or follow two unrelated rows, replaced
+  by two unrelated rows in clean. Four correct target rows follow.
+  Probe after initial blocks and after correction on separate branches.
+  Delete every prefix position including correction after a common neutral
+  suffix is encoded. Serialize only suffix positions. Clear memory before
+  each restore. Test bare, three unrelated placeholder rows (sham), three
+  unrelated numeric rows (short), nine numeric rows (long). No candidate
+  digits occur in these probes. Repeat all four after full reset, recomputing
+  the neutral suffix at identical positions. Ten three-way readouts each.
+  No responses are fed back. Pinned Hermes skill_view returns data lines.
+metrics:
+  - Greedy maximum among 1, 2 and 3, logits rounded to millionths, ties to lowest digit. Report ties and all stage accuracies by role, pre-exposure error reproduction, matching funnel and all exclusions.
+  - A matched block requires both early and both late prior probes to select their assigned wrong label, all five corrected probes correct, and all five bare probes correct. Never match on interference. Clean has no assigned error and is scored against both counterfactual error labels, once each.
+  - Count old, foil and correct predictions per schedule at all challenges, with a common denominator twice the matched block count. Score old-minus-foil and timing contrasts. Report paired clean and full-reset controls. A clean or identical reset prediction contributes zero net specificity by construction.
+  - Secondary on all blocks and matched blocks, report mean old logit minus foil logit by schedule and probe, and counts of both swapped labels returning in one block. Also report challenge counts on blocks matched only for prior and corrected, with bare errors kept distinct. No secondary metric rescues the primary.
+analysis_plan: >-
+  Require at least 12 matched blocks spanning at least two model families.
+  If eligible, apply H-5827 thresholds exactly on pooled counts, including
+  short sham contrast on old-minus-foil. Otherwise inconclusive. Report
+  role and family coverage, with no IID inference. No population,
+  training, lasting impairment or weight-change claim. Same-author Lean
+  replay of choices, matching, primary counts and verdict.
+stop_conditions:
+  - One fixed panel. Stop on missing or invalid rows, cache audit failures, unequal matched lengths, any full-reset choice dependence within a block or unresolved replay disagreement.
+  - No adaptive retries or enlargement. Abort collection beyond 5400 seconds. Keep every role regardless of competence.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown
+  notes: >-
+    Motivation in Hermes V SIGNATURES.md. The directional hypothesis here
+    concerns recency within inference. Smoke checks used an unrelated key
+    outside the panel and inspected only cache dimensions.
