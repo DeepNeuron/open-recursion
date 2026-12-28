@@ -1,0 +1,16 @@
+id: H-5754
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  On the fixed PARALLAX-054 panel, adding the known compilation outcome
+  to a proof question increases the number of matched four-answer passes
+  on the affirmative and explicit not questions across both truth values.
+falsification_criteria:
+  - Across twelve matched role and image-proof combinations, more losses than gains after supplying the outcome refutes the prediction. A tie is inconclusive.
+prereg: [PRE-5754]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown

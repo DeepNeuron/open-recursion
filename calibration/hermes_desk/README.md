@@ -7,6 +7,11 @@ and missed six valid buys. More importantly, no agent changed its vote when
 the price changed. A numerical check using just the visible exchanges got
 **21 of 24** right.
 
+[The Semantics of Negation · PARALLAX-054](p054/README.md)
+found **8/24 complete comparisons on direct facts with opposite words**
+and 0/24 with explicit negation. Supplying the compiler outcome left
+the primary score at 0/12.
+
 [Proof Identity and Structural Understanding · PARALLAX-053](p053/README.md)
 found **48 correct replies on 96 assumption-removal questions**.
 On all 48 pairs, the role gave the same answer to opposite questions.
