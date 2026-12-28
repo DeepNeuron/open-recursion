@@ -92,9 +92,17 @@ if __name__ == "__main__":
     mode.add_argument("--scope", action="store_true", help="Compare local retry-scope pairs only")
     mode.add_argument("--restarts", action="store_true", help="Check repeated local restores")
     mode.add_argument("--lineage", action="store_true", help="Check task and checkpoint identity")
+    mode.add_argument("--freshness", action="store_true", help="Check joint rollback evidence")
     mode.add_argument("vectors", type=Path, nargs="?", help="Optional upstream retry.json")
     args = parser.parse_args()
-    if args.lineage:
+    if args.freshness:
+        if __package__:
+            from .retry_freshness import check_freshness
+        else:
+            from retry_freshness import check_freshness
+
+        check_freshness()
+    elif args.lineage:
         if __package__:
             from .retry_lineage import check_lineage
         else:
