@@ -1,0 +1,19 @@
+id: H-5829
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  In a synthetic paired materials and drug-discovery archive, at least
+  one of three Hermes readers on each side correctly changes its vote
+  under both codebooks and both record tags. Under each codebook the live
+  readouts also improve more joint decisions than they harm relative to
+  freezing all votes at the anchor, on truth-changing single-check edits.
+falsification_criteria:
+  - Either side lacks a qualifying reader or either codebook has nonpositive net gains.
+  - Missing or unstable primary observations prevent a verdict.
+prereg: [PRE-5829]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown

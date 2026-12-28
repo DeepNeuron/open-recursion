@@ -1,0 +1,43 @@
+id: PRE-5829
+hypothesis: H-5829
+risk_class: routine
+risk_class_rationale: >-
+  Read-only local inference and synthetic archive review. No lab actions,
+  biological data, experimental procedures, training or autonomous changes.
+evaluation_data_sha256: b780e6342804eae6645cb1eeb2ec05b3da3cef7ea3b01999c33f219be9ef8f98
+design: >-
+  Six desk seats, two per frozen GGUF. First three read film record flags,
+  last three read discovery record flags. Cross direct and inverted encoding,
+  irrelevant record tag A/B, underlying validity 0/1 and identical repeat.
+  Hermes skill_view supplies the codebook. Use isolated b6062 digits.cpp
+  probes. Force the higher of logits 0 and 1 rounded to millionths, ties to
+  zero. Compose six local functions for all 64 validity vectors per tag and
+  encoding. Each independent stream requires two of three passes and both
+  streams must pass. This is a new review rule. For every anchor freeze its
+  six votes and contrast every single validity flip against this fixed twin.
+  Include ideal responsive and frozen controls. The frozen mapping is fixed
+  within an anchor experiment. The controls and their labels are public.
+metrics:
+  - Count correct pairs (0,1), reversed pairs (1,0), constants, constrained ties, digit maxima outside 0/1, and semantic changes on tag-only edits. Count roles correct on all four pairs in each stream.
+  - Report passive joint correctness, vote changes, effect of forcing a ballot flip with peers fixed, changed decisions, truth flips and helpful/harmful changes by encoding, separating truth-changing and truth-stable edits. Score both against the edited reference.
+analysis_plan: >-
+  All 96 calls count, first replicate for composition. One live role per
+  stream must pass all four pairs and live gains minus losses must be
+  strictly positive on truth-changing edges for each encoding pooled
+  across tags. No pooling to rescue either condition. Report all outcomes.
+  Require independent Lean replay of live primary counts and a proof of
+  when a single local response is visible at the panel. No IID assumption,
+  scientific discovery claim or blinded human result. Previous desk checks
+  and the expectation of exact passive matching are exploratory/design facts.
+stop_conditions:
+  - One collection, no outcome retries. Stop on bad pins, bad shapes, missing prompts, repeat winner disagreement or a model subprocess exceeding 600 seconds.
+  - No verdict under unresolved replay disagreement. Record failures. Blinded evaluation will need a separate preregistration before any challenge draw.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown
+  notes: >-
+    Inspired by VER-0001 and VER-0002. Verified Hermes registry rendering
+    before registration. No live responses collected at registration.

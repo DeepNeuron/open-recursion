@@ -1,0 +1,136 @@
+{
+  "audit": {
+    "calls": 96,
+    "binary_ties": 0,
+    "outside_binary": 0
+  },
+  "controls": {
+    "ideal": {
+      "passive_correct": 64,
+      "switch": {
+        "edges": 96,
+        "responses": 96,
+        "pivotal": 96,
+        "changes": 96,
+        "gains": 96,
+        "harms": 0,
+        "live_correct": 96,
+        "frozen_correct": 0
+      },
+      "stable": {
+        "edges": 288,
+        "responses": 288,
+        "pivotal": 0,
+        "changes": 0,
+        "gains": 0,
+        "harms": 0,
+        "live_correct": 288,
+        "frozen_correct": 288
+      }
+    },
+    "min_changed_flags": {
+      "1": 39,
+      "2": 18,
+      "3": 6,
+      "4": 1
+    }
+  },
+  "live": {
+    "roles": {
+      "quotes": [
+        "correct",
+        "correct",
+        "always0",
+        "always0"
+      ],
+      "charts": [
+        "correct",
+        "correct",
+        "always0",
+        "always0"
+      ],
+      "momentum": [
+        "always1",
+        "always1",
+        "always1",
+        "always1"
+      ],
+      "tape": [
+        "correct",
+        "correct",
+        "always0",
+        "always0"
+      ],
+      "scanner": [
+        "correct",
+        "correct",
+        "always0",
+        "always0"
+      ],
+      "alerts": [
+        "always1",
+        "always1",
+        "always1",
+        "always1"
+      ]
+    },
+    "qualified": [
+      0,
+      0
+    ],
+    "tag_changes": 0,
+    "by_mode": [
+      {
+        "passive_correct": 88,
+        "switch": {
+          "edges": 192,
+          "responses": 128,
+          "pivotal": 128,
+          "changes": 64,
+          "gains": 64,
+          "harms": 0,
+          "live_correct": 128,
+          "frozen_correct": 64
+        },
+        "stable": {
+          "edges": 576,
+          "responses": 384,
+          "pivotal": 160,
+          "changes": 128,
+          "gains": 64,
+          "harms": 64,
+          "live_correct": 400,
+          "frozen_correct": 400
+        }
+      },
+      {
+        "passive_correct": 96,
+        "switch": {
+          "edges": 192,
+          "responses": 0,
+          "pivotal": 0,
+          "changes": 0,
+          "gains": 0,
+          "harms": 0,
+          "live_correct": 96,
+          "frozen_correct": 96
+        },
+        "stable": {
+          "edges": 576,
+          "responses": 0,
+          "pivotal": 0,
+          "changes": 0,
+          "gains": 0,
+          "harms": 0,
+          "live_correct": 480,
+          "frozen_correct": 480
+        }
+      }
+    ],
+    "switch_net": [
+      64,
+      0
+    ],
+    "verdict": "refutes"
+  }
+}
