@@ -5,10 +5,11 @@ can reject a stale retry after two searches have already happened. Here
 one database owns the authorizing checkpoint. A second database owns the
 effect, an increment to a usage meter. They share no transaction.
 
-**Claim for this model.** Each accepted intent produces at most one
+**Claim for this model.** Each intent produces at most one
 committed increment, and the exact authorizing state is still current
-when that increment commits. Eventual delivery, recovery and successful
-local commits give at least one increment and eventual settlement. The
+when that increment commits. With no cancellation, eventual delivery,
+recovery and successful local commits give one increment and eventual
+settlement. With cancellation the receiver decides which outcome wins. The
 handler may run repeatedly. The stores can temporarily disagree about
 completion.
 
@@ -49,7 +50,7 @@ different cancellation rules or a shared transaction change the problem.
 | Deliver | If unseen, increment the meter and store the receipt together. Otherwise compare the body and replay or reject. | Redeliver the same intent. A delayed copy after settlement finds the retained receipt. |
 | Settle | After reading a committed matching receipt, mark done and advance the held checkpoint together. | Retry settlement. A completed intent cannot advance the task twice. |
 
-The first effect must precede release because release requires its receipt.
+On the execution path, the first effect precedes release because release requires its receipt.
 No competing change can commit during that interval. The receipt survives
 release, so a later copy cannot create a new effect. A permanently silent
 receiver leaves the task blocked. Other tasks can still progress.
@@ -62,6 +63,70 @@ records, representable counts and eventual recovery for progress. It does
 not cover an independent physical action outside the receiver transaction,
 abandoned reservations, or a requirement that revocation always take effect
 immediately. There is no shared clock or automatic expiry.
+
+## Can we revoke a request already in flight?
+
+**A cancellation request can lose.** Once the receiver has committed the
+effect, the only truthful response is `too late`, even if the reply was
+lost. A successful revocation means zero effects for that ID, including
+after delayed copies arrive. Exactly one committed **decision** survives
+the race. Only an execution decision has exactly one effect.
+
+| First receiver commit | Meter change | Later execution copy | Later cancellation | Authority settlement |
+| --- | --- | --- | --- | --- |
+| Applied | Add the requested units once | replay | too late | done |
+| Revoked | None | revoked | revoked | revoked |
+
+1. `request_cancel` persists `cancelling` and stops fresh execution
+   dispatches. The task remains held. A worker may already have a copy.
+2. At the receiver, `receive` and `cancel` contend for the same permanent
+   decision row. Each uses a local write transaction. The first commit
+   fixes the outcome for the exact ID and body. A failed transaction
+   decides nothing. A different body conflicts.
+3. After restart, drain `cancellations` and resend. On `revoked`, call
+   `confirm_revocation`. On `too late`, call `finish`. Both verify the
+   matching committed decision. Only the winner can settle, once. Both
+   consume the held revision so an old snapshot cannot be reused.
+   Revocation leaves the prior outcome and usage unchanged.
+
+**Why a timeout cannot guarantee progress.** After requesting cancellation,
+the authority may see the same held state and silence in three histories.
+The receiver may have applied, revoked or seen neither message. Reporting
+success is wrong in the first history. Reporting execution is wrong in
+the second. Releasing the hold in the third permits a delayed first copy
+to run after an intervening write. Any finite timeout can expire before
+that copy arrives. Without additional evidence, the safe local answer is
+`cancelling`. Independent tasks can still proceed. This task can remain
+blocked indefinitely if communication never recovers.
+
+This argument assumes unbounded message delays and no independent way to
+disable execution. The authority cannot give unilateral cancellation
+priority over a previously sent message. A receiver that forgets revocation
+decisions can execute a delayed copy. The fixture retains decisions for the
+whole replay horizon. It creates fresh databases and provides no migration
+for earlier example schemas.
+
+### Replay the race
+
+```sh
+python -m playground.parallax.live.check_retry --revocation
+python -m pytest tests/test_retry_revocation.py tests/test_retry_coordination.py -q
+```
+
+[The schedule checker](retry_revocation.py) starts after a cancellation
+request with two execution copies already in flight. It orders those
+copies, two cancellation messages, two receipt checks and a competing
+write in all 630 distinct ways. A separate oracle uses the positions of
+the first delivery and the first subsequent receipt check. It compares
+the observed responses, meter, held state and final checkpoint. Execution
+and revocation each win 315 orders by symmetry. The hold blocks 330
+competing writes. In 42 orders both checks occur too early and a later
+recovery check settles the decision. These are counts, not probabilities.
+
+[The controls](../../../tests/test_retry_revocation.py) include separate
+connections racing on one file, restart after a lost reply, suppressed
+writes, wrong bodies, an unavailable receiver and deliberate deletion of
+the permanent decision. These are local database effects only.
 
 ## What does a receipt actually establish?
 
@@ -115,5 +180,5 @@ provenance:
   model_version: GPT-6 (Codex)
   date: "2026-12-28"
   limitation_origin: unknown
-  notes: Local SQLite controls for two independent stores and their commit checks.
+  notes: Local SQLite controls for two stores, commit checks and revocation.
 ```

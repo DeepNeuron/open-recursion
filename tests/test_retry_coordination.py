@@ -144,7 +144,7 @@ def test_no_early_publication_or_uncommitted_acknowledgment(stores):
     assert reserve(a, req) == "pending"
     assert not finish(a, b, req)
     b.execute("BEGIN")
-    b.execute("INSERT INTO receipts VALUES (?, ?)", (req.key, req.body()))
+    b.execute("INSERT INTO receipts VALUES (?, ?, 'applied')", (req.key, req.body()))
     with pytest.raises(ValueError):
         finish(a, b, req)
     b.rollback()
@@ -247,7 +247,7 @@ def test_receipt_first_can_suppress_the_only_effect(stores):
     a, b, req = stores
     reserve(a, req)
     msg, = pending(a)
-    b.execute("INSERT INTO receipts VALUES (?, ?)", (msg.key, msg.body()))
+    b.execute("INSERT INTO receipts VALUES (?, ?, 'applied')", (msg.key, msg.body()))
     assert receive(b, msg) == "replay" and finish(a, b, msg)
     assert meter(b) == 0
 
@@ -303,7 +303,7 @@ def test_missing_or_ambiguous_effect_target_cannot_produce_a_receipt(stores, dam
 @pytest.mark.parametrize("defect", [
     "BEFORE INSERT ON intents BEGIN SELECT RAISE(IGNORE); END",
     "AFTER INSERT ON intents BEGIN UPDATE intents SET task = 'B' WHERE id = NEW.id; END",
-    "AFTER INSERT ON intents BEGIN UPDATE intents SET done = 1 WHERE id = NEW.id; END",
+    "AFTER INSERT ON intents BEGIN UPDATE intents SET status = 'done' WHERE id = NEW.id; END",
 ])
 def test_skipped_or_misdirected_reservation_does_not_publish(stores, defect):
     a, _, req = stores

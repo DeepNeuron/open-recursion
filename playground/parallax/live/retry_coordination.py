@@ -47,28 +47,32 @@ def initialize(authority, receiver):
     authority.executescript("""
         CREATE TABLE intents (
             id TEXT PRIMARY KEY NOT NULL, task TEXT NOT NULL, body TEXT NOT NULL,
-            done INTEGER NOT NULL DEFAULT 0
+            status TEXT NOT NULL DEFAULT 'pending'
+                CHECK(status IN ('pending', 'cancelling', 'done', 'revoked'))
         );
-        CREATE UNIQUE INDEX pending_task ON intents(task) WHERE done = 0;
+        CREATE UNIQUE INDEX pending_task ON intents(task) WHERE status IN ('pending', 'cancelling');
         CREATE TRIGGER hold_insert BEFORE INSERT ON heads
-        WHEN EXISTS (SELECT 1 FROM intents WHERE task = NEW.task AND done = 0)
+        WHEN EXISTS (SELECT 1 FROM intents WHERE task = NEW.task AND status IN ('pending', 'cancelling'))
         BEGIN SELECT RAISE(IGNORE); END;
         CREATE TRIGGER hold_update BEFORE UPDATE ON heads
-        WHEN EXISTS (SELECT 1 FROM intents WHERE task IN (OLD.task, NEW.task) AND done = 0)
+        WHEN EXISTS (SELECT 1 FROM intents WHERE task IN (OLD.task, NEW.task) AND status IN ('pending', 'cancelling'))
         BEGIN SELECT RAISE(IGNORE); END;
         CREATE TRIGGER hold_delete BEFORE DELETE ON heads
-        WHEN EXISTS (SELECT 1 FROM intents WHERE task = OLD.task AND done = 0)
+        WHEN EXISTS (SELECT 1 FROM intents WHERE task = OLD.task AND status IN ('pending', 'cancelling'))
         BEGIN SELECT RAISE(IGNORE); END;
     """)
     receiver.executescript("""
         CREATE TABLE meter (units INTEGER NOT NULL CHECK(typeof(units) = 'integer'));
         INSERT INTO meter VALUES (0);
-        CREATE TABLE receipts (id TEXT PRIMARY KEY NOT NULL, body TEXT NOT NULL);
+        CREATE TABLE receipts (
+            id TEXT PRIMARY KEY NOT NULL, body TEXT NOT NULL,
+            decision TEXT NOT NULL CHECK(decision IN ('applied', 'revoked'))
+        );
     """)
 
 
 def _intent(authority, key):
-    return authority.execute("SELECT task, body, done FROM intents WHERE id = ?",
+    return authority.execute("SELECT task, body, status FROM intents WHERE id = ?",
                              (key,)).fetchone()
 
 
@@ -87,25 +91,52 @@ def reserve(authority, request):
         if prior:
             if prior[:2] != (s.task, request.body()):
                 return "conflict"
-            return "done" if prior[2] else "pending"
+            return prior[2]
         if s.revision >= 2**63 - 1 or local.read(authority, s.task) != s:
             return "conflict"
-        if authority.execute("SELECT 1 FROM intents WHERE task = ? AND done = 0",
+        if authority.execute("SELECT 1 FROM intents WHERE task = ? AND status IN ('pending', 'cancelling')",
                              (s.task,)).fetchone():
             return "busy"
         authority.execute("INSERT INTO intents(id, task, body) VALUES (?, ?, ?)",
                           (request.key, s.task, request.body())).fetchall()
-        if (_intent(authority, request.key) != (s.task, request.body(), 0)
+        if (_intent(authority, request.key) != (s.task, request.body(), "pending")
                 or local.read(authority, s.task) != s):
             raise sqlite3.IntegrityError("Reservation did not preserve the expected intent and head")
     return "pending"
 
 
+def request_cancel(authority, request):
+    """Stop new dispatches. A previously dispatched copy may still win."""
+    s = request.expected
+    with _write(authority):
+        prior = _intent(authority, request.key)
+        if not prior or prior[:2] != (s.task, request.body()):
+            return "conflict"
+        if prior[2] != "pending":
+            return prior[2]
+        authority.execute("UPDATE intents SET status = 'cancelling' WHERE id = ?",
+                          (request.key,)).fetchall()
+        if (_intent(authority, request.key) != (s.task, request.body(), "cancelling")
+                or local.read(authority, s.task) != s):
+            raise sqlite3.IntegrityError("Failed to retain the hold during cancellation")
+    return "cancelling"
+
+
 def pending(authority):
-    """Reconstruct only durably reserved requests after a dispatcher restart."""
+    """Execution messages still eligible for dispatch."""
+    return _messages(authority, "pending")
+
+
+def cancellations(authority):
+    """Cancellation messages to send or resend, including after restart."""
+    return _messages(authority, "cancelling")
+
+
+def _messages(authority, status):
     if authority.in_transaction:
         raise ValueError("Cannot publish from an open transaction")
-    rows = authority.execute("SELECT id, body FROM intents WHERE done = 0 ORDER BY id")
+    rows = authority.execute("SELECT id, body FROM intents WHERE status = ? ORDER BY id",
+                             (status,))
     requests = []
     for key, body in rows:
         task, generation, revision, payload, units = json.loads(body)
@@ -115,51 +146,81 @@ def pending(authority):
 
 
 def _receipt(receiver, key):
-    return receiver.execute("SELECT body FROM receipts WHERE id = ?", (key,)).fetchone()
+    return receiver.execute("SELECT body, decision FROM receipts WHERE id = ?", (key,)).fetchone()
 
 
 def receive(receiver, request):
-    """Only for messages from pending(). Delayed copies may outlive the hold."""
+    """Deliver a trusted execution message, possibly after cancellation."""
+    return _decide(receiver, request, "applied")
+
+
+def cancel(receiver, request):
+    """Deliver a trusted cancellation message. The first committed decision wins."""
+    return _decide(receiver, request, "revoked")
+
+
+def _decide(receiver, request, decision):
     with _write(receiver):
         prior = _receipt(receiver, request.key)
         if prior:
-            return "replay" if prior[0] == request.body() else "conflict"
+            if prior[0] != request.body():
+                return "conflict"
+            if prior[1] == "revoked":
+                return "revoked"
+            return "replay" if decision == "applied" else "too late"
         before = _meter_value(receiver)
-        receiver.execute("UPDATE meter SET units = units + ?", (request.units,)).fetchall()
-        receiver.execute("INSERT INTO receipts VALUES (?, ?)",
-                         (request.key, request.body())).fetchall()
-        # A trigger can ignore a statement or change its result after it runs.
-        # Check both final values inside the same write transaction.
-        if (_meter_value(receiver) != before + request.units
-                or _receipt(receiver, request.key) != (request.body(),)):
-            raise sqlite3.IntegrityError("Effect and receipt did not both take effect")
-    return "applied"
+        delta = request.units if decision == "applied" else 0
+        if delta:
+            receiver.execute("UPDATE meter SET units = units + ?", (delta,)).fetchall()
+        receiver.execute("INSERT INTO receipts VALUES (?, ?, ?)",
+                         (request.key, request.body(), decision)).fetchall()
+        # Check both final values after any triggers, inside the same transaction.
+        if (_meter_value(receiver) != before + delta
+                or _receipt(receiver, request.key) != (request.body(), decision)):
+            raise sqlite3.IntegrityError("Meter and receipt disagree with the decision")
+    return decision
 
 
 def finish(authority, receiver, request):
-    """Read a committed, permanent receipt. Release and advance in one local commit."""
+    """Settle execution even if a cancellation request crossed its receipt."""
+    return _settle(authority, receiver, request, "applied")
+
+
+def confirm_revocation(authority, receiver, request):
+    """Release only on a matching committed revocation, with no usage change."""
+    return _settle(authority, receiver, request, "revoked")
+
+
+def _settle(authority, receiver, request, decision):
     if receiver.in_transaction:
         raise ValueError("Cannot acknowledge an uncommitted receipt")
-    if _receipt(receiver, request.key) != (request.body(),):
+    if _receipt(receiver, request.key) != (request.body(), decision):
         return False
     s = request.expected
+    status = "done" if decision == "applied" else "revoked"
     with _write(authority):
-        if _intent(authority, request.key) != (s.task, request.body(), 0):
+        prior = _intent(authority, request.key)
+        if not prior or prior[:2] != (s.task, request.body()):
             return False
-        mark = authority.execute("UPDATE intents SET done = 1 WHERE id = ?", (request.key,))
+        if prior[2] != "cancelling" and not (prior[2] == "pending" and decision == "applied"):
+            return False
+        mark = authority.execute("UPDATE intents SET status = ? WHERE id = ?", (status, request.key))
         mark.fetchall()
         if mark.rowcount != 1:
-            raise sqlite3.IntegrityError("Failed to mark the pending intent done")
+            raise sqlite3.IntegrityError("Failed to close the intent")
         if local.read(authority, s.task) != s:
             raise ValueError("Reserved head changed")
-        result = s.state.advance("retry", local.Outcome("COMPLETED", request.units))
+        # Revocation also consumes the version. Old snapshots cannot be reused.
+        result = s.state
+        if decision == "applied":
+            result = result.advance("retry", local.Outcome("COMPLETED", request.units))
         change = authority.execute(
             "UPDATE heads SET revision = revision + 1, payload = ? WHERE task = ?",
             (result.dump(), s.task))
         change.fetchall()
         expected = local.Snapshot(s.task, s.generation, s.revision + 1, result)
         if (change.rowcount != 1 or local.read(authority, s.task) != expected
-                or _intent(authority, request.key) != (s.task, request.body(), 1)):
+                or _intent(authority, request.key) != (s.task, request.body(), status)):
             raise sqlite3.IntegrityError("Settlement did not advance both intent and head")
     return True
 
