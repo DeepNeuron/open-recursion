@@ -1,0 +1,18 @@
+id: H-5826
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  In Hermes V, on each of three held-out model architectures, the
+  four-edge decoder of direct answers identifies the four histories
+  above 25 percent and above its matched reset score, averaging equally
+  over the other two source architectures on disjoint topics.
+falsification_criteria:
+  - A target at or below either threshold refutes this finite conjunction.
+  - Missing trials or unresolved verification disagreements yield no verdict.
+prereg: [PRE-5826]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown
