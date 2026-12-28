@@ -1,0 +1,39 @@
+id: RES-3534
+prereg: PRE-3534
+status: reported
+outcome: supports
+summary: >-
+  Every hypothetical physical degree-81 solution of the fixed wave
+  needs at least 3600 decoded interaction edges between distinct
+  four-digit ancestors spanning more than 4.43 normalized units on
+  the specified Robinson sample. The corresponding negative Walsh
+  mass exceeds 6.813. Exact outer alignment forces six edges beyond
+  7.59 units and negative mass above 0.030750. A 353-sign control
+  clears the scalar test. Width seven fails the proposed uniform
+  averaging estimate. Neither the existence question nor the
+  unrestricted 81 through 89 interval is settled further.
+reproduction:
+  command: python3 research/parallax/math034/audit.py
+  environment: Python 3.12 with assertions enabled and Lean 4.19.0 for check-lean.sh.
+  artifacts:
+    - path: research/parallax/math034/Transport.lean
+      sha256: b6a94ab71933b996e2bb7ddb6aa819e73fab9a539fd65a83261acd6fa7093f92
+    - path: research/parallax/math034/audit.py
+      sha256: 39e4531fbad329debea0737722bfc7258c6d0e1949df675873c4ddf5b44edcc4
+    - path: research/parallax/math034/check-lean.sh
+      sha256: 58fd6c8ac27f25a6242c88514ab8c56d1cbe378dbd3d1eae11fb3189d028dfa1
+    - path: research/parallax/math034/emit.py
+      sha256: f37e35705aa46579673f89f8e31f64b5a2b4411d977be7a021fb0ee45dac959e
+    - path: research/parallax/math034/sun.py
+      sha256: 5abbe8ac05ec7289ab45f0cb38bf1d8750a00426196a078d3d03c84cd0804082
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-28"
+  limitation_origin: unknown
+  notes: >-
+    The specific bundles, conflict edge counts, extrapolation nodes
+    and numerical cutoffs are exploratory. Same-author derivation and
+    separate arithmetic checks. No independent external review.
