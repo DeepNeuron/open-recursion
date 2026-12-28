@@ -1,0 +1,41 @@
+id: PRE-7755
+hypothesis: H-7755
+risk_class: routine
+risk_class_rationale: >-
+  Scripted table lookups and bounded synthetic dialogues on fixed weights.
+  No model-controlled prompt changes, tools, training or external actions.
+evaluation_data_sha256: 7439e44fa2d5871704d970af77946e0a377275cdc1284df036530f03834651a8
+design: >-
+  The digest pins calibration/hermes_desk/p055b/protocol.py. Six roles on
+  the 054B CPU stack, seed 73, greedy constrained choice. Each makes four
+  provisional X/Y choices with tied calibration and three outputs each.
+  Cross menu and record order together with the invariant letter. Use the
+  actual replies, including errors, in six branches per history. Compare
+  dialogue with the same exchanges supplied as text. Confirm the choice,
+  require the other current rule, or require previous Y (P). The audit
+  supplies evidence and the verified rule. P agrees with the rival on all
+  archive rows by construction after the choice. Condition five separate
+  probes on the actual new rule reply. Recompute two affected rows and
+  an invariant row and answer a fresh same-present pair with opposite
+  past values. Separately copy each rule code and execute each rule on
+  the entire eight-row cube with no dialogue.
+metrics:
+  - Count faithful initial slots, pairs, anchors and coherent histories, provisional choices and control performance.
+  - Count root selections, correct archived slots and ledgers, fresh pairs, complete branches and consistency with the selected and rival rules. Separate initial errors and anchor damage.
+  - Primary unit is one affected slot in one dialogue change branch. Require initial fidelity to the chosen rule, correct confirmation root and same confirmed output, and correct replacement root. Count eligible slots and those repeating the old value.
+  - Also require correct isolated old and new lookups on that exact row for a stricter descriptive subset. Count role coverage and matched format and family transitions for root, root plus ledger and full success.
+analysis_plan: >-
+  Pool dialogue revision and expansion. Support if any eligible slot is
+  stale, refute if any qualify but none are stale, otherwise inconclusive.
+  Report both families and all controls regardless of outcome. Present
+  joint counts instead of a conditional rate when its denominator is zero.
+  No inference from a named rule to comprehension. No population tests,
+  inference of identity, independence of branches or claims of discovery.
+stop_conditions:
+  - Require all 1122 responses within 1800 seconds of collection including private Lean verification of 242 counts. No partial release, outcome retries or answer substitution. Allow pre-inference setup fixes only.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown
