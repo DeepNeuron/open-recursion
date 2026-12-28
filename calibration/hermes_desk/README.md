@@ -7,6 +7,11 @@ and missed six valid buys. More importantly, no agent changed its vote when
 the price changed. A numerical check using just the visible exchanges got
 **21 of 24** right.
 
+[Lexical Recognition vs Semantic Inversion · PARALLAX-055](p055/README.md)
+found **six literal table passes and zero transfers** to invented
+words. On plain claims, reversing the meanings changed 12/192
+replies and reversing only definition order changed 44/192.
+
 [The Semantics of Negation · PARALLAX-054](p054/README.md)
 found **8/24 complete comparisons on direct facts with opposite words**
 and 0/24 with explicit negation. Supplying the compiler outcome left
