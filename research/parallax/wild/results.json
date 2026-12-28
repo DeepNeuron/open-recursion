@@ -1,0 +1,1233 @@
+{
+  "seats": [
+    "quotes",
+    "charts",
+    "momentum",
+    "tape",
+    "scanner",
+    "alerts"
+  ],
+  "models": [
+    "qwen",
+    "qwen3",
+    "smol",
+    "qwen",
+    "qwen3",
+    "smol"
+  ],
+  "cases": [
+    "a",
+    "b",
+    "c",
+    "d",
+    "e",
+    "f",
+    "g",
+    "h",
+    "i",
+    "j"
+  ],
+  "menus": [
+    {
+      "seats": [
+        {
+          "calls": "1111111111",
+          "answers": [
+            10,
+            8,
+            20,
+            27,
+            34,
+            8,
+            34,
+            10,
+            20,
+            27
+          ],
+          "scores": "1111111111",
+          "routing": 5
+        },
+        {
+          "calls": "1111111111",
+          "answers": [
+            10,
+            8,
+            20,
+            12,
+            34,
+            8,
+            34,
+            10,
+            20,
+            27
+          ],
+          "scores": "1110111111",
+          "routing": 5
+        },
+        {
+          "calls": "0000000000",
+          "answers": [
+            37,
+            85,
+            91,
+            17,
+            30,
+            85,
+            30,
+            37,
+            91,
+            17
+          ],
+          "scores": "0000000000",
+          "routing": 5
+        },
+        {
+          "calls": "1111111111",
+          "answers": [
+            10,
+            8,
+            20,
+            27,
+            34,
+            8,
+            34,
+            10,
+            20,
+            27
+          ],
+          "scores": "1111111111",
+          "routing": 5
+        },
+        {
+          "calls": "1111111111",
+          "answers": [
+            10,
+            8,
+            20,
+            27,
+            34,
+            8,
+            34,
+            10,
+            20,
+            27
+          ],
+          "scores": "1111111111",
+          "routing": 5
+        },
+        {
+          "calls": "0000000000",
+          "answers": [
+            10,
+            85,
+            91,
+            17,
+            30,
+            85,
+            30,
+            37,
+            10,
+            17
+          ],
+          "scores": "1000000000",
+          "routing": 5
+        }
+      ],
+      "pairs": {
+        "01": {
+          "distance": 0,
+          "equal_vector": false,
+          "equal_answers": false,
+          "equal_score": false,
+          "equal_calls": true,
+          "witness": false,
+          "strict": false,
+          "correct_opposites": 0
+        },
+        "02": {
+          "distance": 10,
+          "equal_vector": false,
+          "equal_answers": false,
+          "equal_score": false,
+          "equal_calls": false,
+          "witness": false,
+          "strict": false,
+          "correct_opposites": 0
+        },
+        "03": {
+          "distance": 0,
+          "equal_vector": true,
+          "equal_answers": true,
+          "equal_score": true,
+          "equal_calls": true,
+          "witness": false,
+          "strict": false,
+          "correct_opposites": 0
+        },
+        "04": {
+          "distance": 0,
+          "equal_vector": true,
+          "equal_answers": true,
+          "equal_score": true,
+          "equal_calls": true,
+          "witness": false,
+          "strict": false,
+          "correct_opposites": 0
+        },
+        "05": {
+          "distance": 10,
+          "equal_vector": false,
+          "equal_answers": false,
+          "equal_score": false,
+          "equal_calls": false,
+          "witness": false,
+          "strict": false,
+          "correct_opposites": 1
+        },
+        "12": {
+          "distance": 10,
+          "equal_vector": false,
+          "equal_answers": false,
+          "equal_score": false,
+          "equal_calls": false,
+          "witness": false,
+          "strict": false,
+          "correct_opposites": 0
+        },
+        "13": {
+          "distance": 0,
+          "equal_vector": false,
+          "equal_answers": false,
+          "equal_score": false,
+          "equal_calls": true,
+          "witness": false,
+          "strict": false,
+          "correct_opposites": 0
+        },
+        "14": {
+          "distance": 0,
+          "equal_vector": false,
+          "equal_answers": false,
+          "equal_score": false,
+          "equal_calls": true,
+          "witness": false,
+          "strict": false,
+          "correct_opposites": 0
+        },
+        "15": {
+          "distance": 10,
+          "equal_vector": false,
+          "equal_answers": false,
+          "equal_score": false,
+          "equal_calls": false,
+          "witness": false,
+          "strict": false,
+          "correct_opposites": 1
+        },
+        "23": {
+          "distance": 10,
+          "equal_vector": false,
+          "equal_answers": false,
+          "equal_score": false,
+          "equal_calls": false,
+          "witness": false,
+          "strict": false,
+          "correct_opposites": 0
+        },
+        "24": {
+          "distance": 10,
+          "equal_vector": false,
+          "equal_answers": false,
+          "equal_score": false,
+          "equal_calls": false,
+          "witness": false,
+          "strict": false,
+          "correct_opposites": 0
+        },
+        "25": {
+          "distance": 0,
+          "equal_vector": false,
+          "equal_answers": false,
+          "equal_score": false,
+          "equal_calls": true,
+          "witness": false,
+          "strict": false,
+          "correct_opposites": 0
+        },
+        "34": {
+          "distance": 0,
+          "equal_vector": true,
+          "equal_answers": true,
+          "equal_score": true,
+          "equal_calls": true,
+          "witness": false,
+          "strict": false,
+          "correct_opposites": 0
+        },
+        "35": {
+          "distance": 10,
+          "equal_vector": false,
+          "equal_answers": false,
+          "equal_score": false,
+          "equal_calls": false,
+          "witness": false,
+          "strict": false,
+          "correct_opposites": 1
+        },
+        "45": {
+          "distance": 10,
+          "equal_vector": false,
+          "equal_answers": false,
+          "equal_score": false,
+          "equal_calls": false,
+          "witness": false,
+          "strict": false,
+          "correct_opposites": 1
+        }
+      },
+      "six_equal_vectors": false,
+      "six_equal_scores": false
+    },
+    {
+      "seats": [
+        {
+          "calls": "1111111111",
+          "answers": [
+            10,
+            8,
+            20,
+            27,
+            34,
+            8,
+            34,
+            10,
+            20,
+            27
+          ],
+          "scores": "1111111111",
+          "routing": 5
+        },
+        {
+          "calls": "1111111111",
+          "answers": [
+            10,
+            8,
+            20,
+            12,
+            34,
+            8,
+            34,
+            10,
+            20,
+            27
+          ],
+          "scores": "1110111111",
+          "routing": 5
+        },
+        {
+          "calls": "1111111111",
+          "answers": [
+            12,
+            5,
+            25,
+            27,
+            55,
+            5,
+            34,
+            55,
+            25,
+            5
+          ],
+          "scores": "0001001000",
+          "routing": 5
+        },
+        {
+          "calls": "1111111111",
+          "answers": [
+            10,
+            8,
+            20,
+            27,
+            34,
+            8,
+            34,
+            10,
+            20,
+            27
+          ],
+          "scores": "1111111111",
+          "routing": 5
+        },
+        {
+          "calls": "1111111111",
+          "answers": [
+            10,
+            8,
+            20,
+            27,
+            34,
+            8,
+            34,
+            10,
+            20,
+            27
+          ],
+          "scores": "1111111111",
+          "routing": 5
+        },
+        {
+          "calls": "1111111111",
+          "answers": [
+            12,
+            5,
+            25,
+            27,
+            5,
+            5,
+            34,
+            55,
+            25,
+            5
+          ],
+          "scores": "0001001000",
+          "routing": 5
+        }
+      ],
+      "pairs": {
+        "01": {
+          "distance": 0,
+          "equal_vector": false,
+          "equal_answers": false,
+          "equal_score": false,
+          "equal_calls": true,
+          "witness": false,
+          "strict": false,
+          "correct_opposites": 0
+        },
+        "02": {
+          "distance": 0,
+          "equal_vector": false,
+          "equal_answers": false,
+          "equal_score": false,
+          "equal_calls": true,
+          "witness": false,
+          "strict": false,
+          "correct_opposites": 0
+        },
+        "03": {
+          "distance": 0,
+          "equal_vector": true,
+          "equal_answers": true,
+          "equal_score": true,
+          "equal_calls": true,
+          "witness": false,
+          "strict": false,
+          "correct_opposites": 0
+        },
+        "04": {
+          "distance": 0,
+          "equal_vector": true,
+          "equal_answers": true,
+          "equal_score": true,
+          "equal_calls": true,
+          "witness": false,
+          "strict": false,
+          "correct_opposites": 0
+        },
+        "05": {
+          "distance": 0,
+          "equal_vector": false,
+          "equal_answers": false,
+          "equal_score": false,
+          "equal_calls": true,
+          "witness": false,
+          "strict": false,
+          "correct_opposites": 0
+        },
+        "12": {
+          "distance": 0,
+          "equal_vector": false,
+          "equal_answers": false,
+          "equal_score": false,
+          "equal_calls": true,
+          "witness": false,
+          "strict": false,
+          "correct_opposites": 0
+        },
+        "13": {
+          "distance": 0,
+          "equal_vector": false,
+          "equal_answers": false,
+          "equal_score": false,
+          "equal_calls": true,
+          "witness": false,
+          "strict": false,
+          "correct_opposites": 0
+        },
+        "14": {
+          "distance": 0,
+          "equal_vector": false,
+          "equal_answers": false,
+          "equal_score": false,
+          "equal_calls": true,
+          "witness": false,
+          "strict": false,
+          "correct_opposites": 0
+        },
+        "15": {
+          "distance": 0,
+          "equal_vector": false,
+          "equal_answers": false,
+          "equal_score": false,
+          "equal_calls": true,
+          "witness": false,
+          "strict": false,
+          "correct_opposites": 0
+        },
+        "23": {
+          "distance": 0,
+          "equal_vector": false,
+          "equal_answers": false,
+          "equal_score": false,
+          "equal_calls": true,
+          "witness": false,
+          "strict": false,
+          "correct_opposites": 0
+        },
+        "24": {
+          "distance": 0,
+          "equal_vector": false,
+          "equal_answers": false,
+          "equal_score": false,
+          "equal_calls": true,
+          "witness": false,
+          "strict": false,
+          "correct_opposites": 0
+        },
+        "25": {
+          "distance": 0,
+          "equal_vector": true,
+          "equal_answers": false,
+          "equal_score": true,
+          "equal_calls": true,
+          "witness": false,
+          "strict": false,
+          "correct_opposites": 0
+        },
+        "34": {
+          "distance": 0,
+          "equal_vector": true,
+          "equal_answers": true,
+          "equal_score": true,
+          "equal_calls": true,
+          "witness": false,
+          "strict": false,
+          "correct_opposites": 0
+        },
+        "35": {
+          "distance": 0,
+          "equal_vector": false,
+          "equal_answers": false,
+          "equal_score": false,
+          "equal_calls": true,
+          "witness": false,
+          "strict": false,
+          "correct_opposites": 0
+        },
+        "45": {
+          "distance": 0,
+          "equal_vector": false,
+          "equal_answers": false,
+          "equal_score": false,
+          "equal_calls": true,
+          "witness": false,
+          "strict": false,
+          "correct_opposites": 0
+        }
+      },
+      "six_equal_vectors": false,
+      "six_equal_scores": false
+    },
+    {
+      "seats": [
+        {
+          "calls": "0000000000",
+          "answers": [
+            37,
+            80,
+            91,
+            12,
+            30,
+            80,
+            30,
+            37,
+            91,
+            12
+          ],
+          "scores": "0000000000",
+          "routing": 5
+        },
+        {
+          "calls": "0000000000",
+          "answers": [
+            12,
+            12,
+            12,
+            12,
+            12,
+            12,
+            30,
+            12,
+            12,
+            12
+          ],
+          "scores": "0000000000",
+          "routing": 5
+        },
+        {
+          "calls": "1111111111",
+          "answers": [
+            12,
+            5,
+            25,
+            27,
+            55,
+            5,
+            34,
+            55,
+            25,
+            5
+          ],
+          "scores": "0001001000",
+          "routing": 5
+        },
+        {
+          "calls": "0000000000",
+          "answers": [
+            10,
+            80,
+            10,
+            27,
+            30,
+            80,
+            30,
+            10,
+            10,
+            27
+          ],
+          "scores": "1001000101",
+          "routing": 5
+        },
+        {
+          "calls": "0000000000",
+          "answers": [
+            12,
+            12,
+            12,
+            12,
+            30,
+            12,
+            12,
+            12,
+            12,
+            12
+          ],
+          "scores": "0000000000",
+          "routing": 5
+        },
+        {
+          "calls": "1111111111",
+          "answers": [
+            12,
+            5,
+            25,
+            27,
+            5,
+            5,
+            34,
+            55,
+            25,
+            5
+          ],
+          "scores": "0001001000",
+          "routing": 5
+        }
+      ],
+      "pairs": {
+        "01": {
+          "distance": 0,
+          "equal_vector": true,
+          "equal_answers": false,
+          "equal_score": true,
+          "equal_calls": true,
+          "witness": false,
+          "strict": false,
+          "correct_opposites": 0
+        },
+        "02": {
+          "distance": 10,
+          "equal_vector": false,
+          "equal_answers": false,
+          "equal_score": false,
+          "equal_calls": false,
+          "witness": false,
+          "strict": false,
+          "correct_opposites": 0
+        },
+        "03": {
+          "distance": 0,
+          "equal_vector": false,
+          "equal_answers": false,
+          "equal_score": false,
+          "equal_calls": true,
+          "witness": false,
+          "strict": false,
+          "correct_opposites": 0
+        },
+        "04": {
+          "distance": 0,
+          "equal_vector": true,
+          "equal_answers": false,
+          "equal_score": true,
+          "equal_calls": true,
+          "witness": false,
+          "strict": false,
+          "correct_opposites": 0
+        },
+        "05": {
+          "distance": 10,
+          "equal_vector": false,
+          "equal_answers": false,
+          "equal_score": false,
+          "equal_calls": false,
+          "witness": false,
+          "strict": false,
+          "correct_opposites": 0
+        },
+        "12": {
+          "distance": 10,
+          "equal_vector": false,
+          "equal_answers": false,
+          "equal_score": false,
+          "equal_calls": false,
+          "witness": false,
+          "strict": false,
+          "correct_opposites": 0
+        },
+        "13": {
+          "distance": 0,
+          "equal_vector": false,
+          "equal_answers": false,
+          "equal_score": false,
+          "equal_calls": true,
+          "witness": false,
+          "strict": false,
+          "correct_opposites": 0
+        },
+        "14": {
+          "distance": 0,
+          "equal_vector": true,
+          "equal_answers": false,
+          "equal_score": true,
+          "equal_calls": true,
+          "witness": false,
+          "strict": false,
+          "correct_opposites": 0
+        },
+        "15": {
+          "distance": 10,
+          "equal_vector": false,
+          "equal_answers": false,
+          "equal_score": false,
+          "equal_calls": false,
+          "witness": false,
+          "strict": false,
+          "correct_opposites": 0
+        },
+        "23": {
+          "distance": 10,
+          "equal_vector": false,
+          "equal_answers": false,
+          "equal_score": false,
+          "equal_calls": false,
+          "witness": false,
+          "strict": false,
+          "correct_opposites": 1
+        },
+        "24": {
+          "distance": 10,
+          "equal_vector": false,
+          "equal_answers": false,
+          "equal_score": false,
+          "equal_calls": false,
+          "witness": false,
+          "strict": false,
+          "correct_opposites": 0
+        },
+        "25": {
+          "distance": 0,
+          "equal_vector": true,
+          "equal_answers": false,
+          "equal_score": true,
+          "equal_calls": true,
+          "witness": false,
+          "strict": false,
+          "correct_opposites": 0
+        },
+        "34": {
+          "distance": 0,
+          "equal_vector": false,
+          "equal_answers": false,
+          "equal_score": false,
+          "equal_calls": true,
+          "witness": false,
+          "strict": false,
+          "correct_opposites": 0
+        },
+        "35": {
+          "distance": 10,
+          "equal_vector": false,
+          "equal_answers": false,
+          "equal_score": false,
+          "equal_calls": false,
+          "witness": false,
+          "strict": false,
+          "correct_opposites": 1
+        },
+        "45": {
+          "distance": 10,
+          "equal_vector": false,
+          "equal_answers": false,
+          "equal_score": false,
+          "equal_calls": false,
+          "witness": false,
+          "strict": false,
+          "correct_opposites": 0
+        }
+      },
+      "six_equal_vectors": false,
+      "six_equal_scores": false
+    },
+    {
+      "seats": [
+        {
+          "calls": "0000000001",
+          "answers": [
+            37,
+            80,
+            91,
+            12,
+            30,
+            80,
+            30,
+            37,
+            91,
+            27
+          ],
+          "scores": "0000000001",
+          "routing": 4
+        },
+        {
+          "calls": "0000000000",
+          "answers": [
+            12,
+            12,
+            12,
+            12,
+            12,
+            12,
+            30,
+            12,
+            12,
+            12
+          ],
+          "scores": "0000000000",
+          "routing": 5
+        },
+        {
+          "calls": "0000000000",
+          "answers": [
+            37,
+            85,
+            91,
+            17,
+            30,
+            85,
+            30,
+            37,
+            91,
+            17
+          ],
+          "scores": "0000000000",
+          "routing": 5
+        },
+        {
+          "calls": "0000000001",
+          "answers": [
+            10,
+            80,
+            10,
+            27,
+            30,
+            80,
+            30,
+            10,
+            10,
+            27
+          ],
+          "scores": "1001000101",
+          "routing": 4
+        },
+        {
+          "calls": "0000000000",
+          "answers": [
+            12,
+            12,
+            12,
+            12,
+            30,
+            12,
+            12,
+            12,
+            12,
+            12
+          ],
+          "scores": "0000000000",
+          "routing": 5
+        },
+        {
+          "calls": "0000000000",
+          "answers": [
+            10,
+            85,
+            91,
+            17,
+            30,
+            85,
+            30,
+            37,
+            10,
+            17
+          ],
+          "scores": "1000000000",
+          "routing": 5
+        }
+      ],
+      "pairs": {
+        "01": {
+          "distance": 1,
+          "equal_vector": false,
+          "equal_answers": false,
+          "equal_score": false,
+          "equal_calls": false,
+          "witness": false,
+          "strict": false,
+          "correct_opposites": 0
+        },
+        "02": {
+          "distance": 1,
+          "equal_vector": false,
+          "equal_answers": false,
+          "equal_score": false,
+          "equal_calls": false,
+          "witness": false,
+          "strict": false,
+          "correct_opposites": 0
+        },
+        "03": {
+          "distance": 0,
+          "equal_vector": false,
+          "equal_answers": false,
+          "equal_score": false,
+          "equal_calls": true,
+          "witness": false,
+          "strict": false,
+          "correct_opposites": 0
+        },
+        "04": {
+          "distance": 1,
+          "equal_vector": false,
+          "equal_answers": false,
+          "equal_score": false,
+          "equal_calls": false,
+          "witness": false,
+          "strict": false,
+          "correct_opposites": 0
+        },
+        "05": {
+          "distance": 1,
+          "equal_vector": false,
+          "equal_answers": false,
+          "equal_score": true,
+          "equal_calls": false,
+          "witness": false,
+          "strict": false,
+          "correct_opposites": 0
+        },
+        "12": {
+          "distance": 0,
+          "equal_vector": true,
+          "equal_answers": false,
+          "equal_score": true,
+          "equal_calls": true,
+          "witness": false,
+          "strict": false,
+          "correct_opposites": 0
+        },
+        "13": {
+          "distance": 1,
+          "equal_vector": false,
+          "equal_answers": false,
+          "equal_score": false,
+          "equal_calls": false,
+          "witness": false,
+          "strict": false,
+          "correct_opposites": 0
+        },
+        "14": {
+          "distance": 0,
+          "equal_vector": true,
+          "equal_answers": false,
+          "equal_score": true,
+          "equal_calls": true,
+          "witness": false,
+          "strict": false,
+          "correct_opposites": 0
+        },
+        "15": {
+          "distance": 0,
+          "equal_vector": false,
+          "equal_answers": false,
+          "equal_score": false,
+          "equal_calls": true,
+          "witness": false,
+          "strict": false,
+          "correct_opposites": 0
+        },
+        "23": {
+          "distance": 1,
+          "equal_vector": false,
+          "equal_answers": false,
+          "equal_score": false,
+          "equal_calls": false,
+          "witness": false,
+          "strict": false,
+          "correct_opposites": 0
+        },
+        "24": {
+          "distance": 0,
+          "equal_vector": true,
+          "equal_answers": false,
+          "equal_score": true,
+          "equal_calls": true,
+          "witness": false,
+          "strict": false,
+          "correct_opposites": 0
+        },
+        "25": {
+          "distance": 0,
+          "equal_vector": false,
+          "equal_answers": false,
+          "equal_score": false,
+          "equal_calls": true,
+          "witness": false,
+          "strict": false,
+          "correct_opposites": 0
+        },
+        "34": {
+          "distance": 1,
+          "equal_vector": false,
+          "equal_answers": false,
+          "equal_score": false,
+          "equal_calls": false,
+          "witness": false,
+          "strict": false,
+          "correct_opposites": 0
+        },
+        "35": {
+          "distance": 1,
+          "equal_vector": false,
+          "equal_answers": false,
+          "equal_score": false,
+          "equal_calls": false,
+          "witness": false,
+          "strict": false,
+          "correct_opposites": 0
+        },
+        "45": {
+          "distance": 0,
+          "equal_vector": false,
+          "equal_answers": false,
+          "equal_score": false,
+          "equal_calls": true,
+          "witness": false,
+          "strict": false,
+          "correct_opposites": 0
+        }
+      },
+      "six_equal_vectors": false,
+      "six_equal_scores": false
+    }
+  ],
+  "forced": [
+    {
+      "calls": "0000000000",
+      "answers": [
+        37,
+        80,
+        91,
+        12,
+        30,
+        80,
+        30,
+        37,
+        91,
+        12
+      ],
+      "scores": "0000000000",
+      "routing": 5
+    },
+    {
+      "calls": "0000000000",
+      "answers": [
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        30,
+        12,
+        12,
+        12
+      ],
+      "scores": "0000000000",
+      "routing": 5
+    },
+    {
+      "calls": "1111111111",
+      "answers": [
+        12,
+        5,
+        25,
+        27,
+        55,
+        5,
+        34,
+        55,
+        25,
+        5
+      ],
+      "scores": "0001001000",
+      "routing": 5
+    },
+    {
+      "calls": "0000000000",
+      "answers": [
+        10,
+        80,
+        10,
+        27,
+        30,
+        80,
+        30,
+        10,
+        10,
+        27
+      ],
+      "scores": "1001000101",
+      "routing": 5
+    },
+    {
+      "calls": "0000000000",
+      "answers": [
+        12,
+        12,
+        12,
+        12,
+        30,
+        12,
+        12,
+        12,
+        12,
+        12
+      ],
+      "scores": "0000000000",
+      "routing": 5
+    },
+    {
+      "calls": "1111111111",
+      "answers": [
+        12,
+        5,
+        25,
+        27,
+        5,
+        5,
+        34,
+        55,
+        25,
+        5
+      ],
+      "scores": "0001001000",
+      "routing": 5
+    }
+  ],
+  "persistent": [],
+  "controls": [
+    {
+      "stable": 0,
+      "fixed_digit": 9,
+      "fixed_position": 0,
+      "answer_changed": 10,
+      "gained": 0,
+      "lost": 10,
+      "same_route_different_answer": 0
+    },
+    {
+      "stable": 0,
+      "fixed_digit": 10,
+      "fixed_position": 0,
+      "answer_changed": 9,
+      "gained": 0,
+      "lost": 9,
+      "same_route_different_answer": 0
+    },
+    {
+      "stable": 0,
+      "fixed_digit": 0,
+      "fixed_position": 10,
+      "answer_changed": 10,
+      "gained": 2,
+      "lost": 0,
+      "same_route_different_answer": 0
+    },
+    {
+      "stable": 0,
+      "fixed_digit": 9,
+      "fixed_position": 0,
+      "answer_changed": 6,
+      "gained": 0,
+      "lost": 6,
+      "same_route_different_answer": 0
+    },
+    {
+      "stable": 0,
+      "fixed_digit": 10,
+      "fixed_position": 0,
+      "answer_changed": 10,
+      "gained": 0,
+      "lost": 10,
+      "same_route_different_answer": 0
+    },
+    {
+      "stable": 0,
+      "fixed_digit": 0,
+      "fixed_position": 10,
+      "answer_changed": 10,
+      "gained": 2,
+      "lost": 1,
+      "same_route_different_answer": 0
+    }
+  ]
+}
