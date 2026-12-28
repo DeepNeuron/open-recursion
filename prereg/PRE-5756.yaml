@@ -1,0 +1,33 @@
+id: PRE-5756
+hypothesis: H-5756
+risk_class: routine
+risk_class_rationale: Fixed local arithmetic programs and synthetic traces. No training, network actions by agents, or human data.
+design: >-
+  Freeze cases.json as ordered ID, task kind, two quantities, expected
+  sum and intended activation. A invokes a sum skill only for receipts.
+  B invokes it only for inventory. Both compute directly otherwise.
+  Hide the final two columns from the programs. Count actual invocations
+  outside the programs. Score exact integer equality. Project away the
+  per-case call bits but keep their sum. Freeze prior knowledge that
+  the NVIDIA off-scope example can score correct with unknown activation.
+  That example is motivation and a separate external software control.
+evaluation_data_sha256: ac71d9fd06429c2da6b3fe32ed45fee0a67ff59058b444600e3a897a6c4d671c
+metrics:
+  - Equality of ordered IDs, labels, answers, score vectors and total calls. Hamming distance between calls and agreement with intended routing.
+  - For all 1024 possible traces and 1024 observation masks compare partitions with and without total calls, and count traces consistent with five calls.
+  - Compare the ambiguity of a fixed pair, all traces, and routing compliance. Test missing records and permutation of case assignments.
+analysis_plan: >-
+  Support requires both perfect scores, ten complementary calls, a shared
+  total of five, and a collision for every eight-case mask with totals.
+  Enumerate independently of the two programs. Check the erasure claim
+  and the fixed-mask recovery threshold in Lean. Perturb the skill,
+  permute tasks, withhold evidence and enrich observations as controls.
+  These are deterministic constructions with no inference to model populations.
+stop_conditions:
+  - Stop after the finite sweep. Report a counterexample to either prediction as refutation and a broken harness as failed execution.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown

@@ -1,0 +1,19 @@
+id: H-5756
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  PARALLAX-056. Two fixed policies on ten matched tasks can agree on
+  every answer, score, authored coverage label and total skill call count,
+  yet disagree on every case about whether they called the skill.
+  Even with an exact call total, no fixed mask of eight case observations
+  suffices to reconstruct every possible ten-bit trace.
+falsification_criteria:
+  - Any unequal public field, noncomplementary call or incorrect answer refutes the pair.
+  - A fixed eight-case mask separating all traces with totals refutes the second claim.
+prereg: [PRE-5756]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown
