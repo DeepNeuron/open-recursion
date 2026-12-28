@@ -188,7 +188,25 @@ on all type-3 sites with all signs positive, where the lower polynomial
 alone exceeds 500. The paired test witnesses a failure that persists
 under changes to those lower terms.
 
-## 6. Discovery and verification limits
+## 6. Redistribution across four profiles
+
+The failed test invites a repair. Move a magnitude $t$ from
+$(3,4,2,2)$ to $(2,5,2,2)$. These belong to the same original pair,
+so this preserves all 24 group sums. To fix the first challenge
+requires at least 0.00250760615. But [transfer.json](transfer.json)
+pairs the receiver with $(2,6,1,2)$ at counts $(80,204,77,80)$.
+It has room for less than 0.00246471809.
+
+In fact arbitrary signed redistribution inside these four profiles
+fails if their total is retained. The two new groups are disjoint.
+The absolute value of their combined signed signal is 0.09065093308976.
+Their costs are below 0.046494842 and 0.044113204. By the triangle
+inequality, the net contribution of these four profiles must change
+by more than **0.000042887**. Other coefficients can be varied freely.
+This is a restriction on repairs of the mixed example. A different
+initial choice of the four-profile total remains possible.
+
+## 7. Discovery and verification limits
 
 A preliminary search using common sign layers and single profiles
 gave bounds above the threshold. An early trial overflowed fixed-width
@@ -200,8 +218,8 @@ optimization. For each chosen grid the moment system was solved
 again over the rationals. We chose the logical coefficients by
 minimizing the sign-layer peak at fixed signal, split the paired
 budgets in proportion to individual capacities and assigned the
-remainder to count 13. The last challenge was selected after examining
-the control. Neither grid optimality nor blind evaluation is claimed.
+remainder to count 13. Both challenges were selected after examining
+the control. The second arose during exploratory repair after the first PR commit. Neither grid optimality nor blind evaluation is claimed.
 
 Lean checks integer monomial moments including cost 81, coverage,
 the budget inequalities and the finite controls stated in Bound.lean.

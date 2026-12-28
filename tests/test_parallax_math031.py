@@ -60,3 +60,22 @@ def test_subsampling_identity_by_literal_subsets():
             def prob(sample):
                 return Q(sum(sum(s) == k for s in combinations(sample, 3)), comb(len(sample), 3))
             assert prob(population) == sum(prob(s) for s in combinations(population, 5))/21
+
+
+def test_redistributing_inside_one_original_pair_cannot_repair_both():
+    first, second = m.read('challenge'), m.read('transfer')
+    v = m.weights()
+    source, receiver = (3, 4, 2, 2), (2, 5, 2, 2)
+    assert any(set(map(tuple, r[0])) == {source, receiver} for r in m.read('pairs'))
+
+    def excess(row, moved):
+        values = dict(v)
+        values[source] -= moved
+        values[receiver] += moved
+        return sum(values[tuple(a)] for a in row[0]) - m.joint.rule(row)
+
+    deficit, room = excess(first, 0), -excess(second, 0)
+    assert 0 < room < deficit
+    assert excess(first, deficit) == 0 < excess(second, deficit)
+    assert excess(second, room) == 0 < excess(first, room)
+    assert deficit-room > Q(42887, 10**9)

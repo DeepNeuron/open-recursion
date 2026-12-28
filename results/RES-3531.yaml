@@ -9,7 +9,8 @@ summary: >-
   more than 0.004496 from counts at most 13. A mixed control passes
   the 269 earlier rows and 24 new ones, the sign-layer and common-phase
   tests and separate profile checks. It fails a different pairing by
-  a factor of 1.053933 rounded and violates the pointwise box. Common
+  a factor of 1.053933 rounded and violates the pointwise box.
+  Two pairings force a net change above 0.000042887 across four profiles. Common
   sign grids alone were inconclusive. An early overflowing numerical
   trial was discarded. No exclusion or witness at full degree 81.
 reproduction:
@@ -17,19 +18,21 @@ reproduction:
   environment: Python 3.12 with assertions enabled. Lean 4.19.0 for check-lean.sh.
   artifacts:
     - path: research/parallax/math031/Bound.lean
-      sha256: dd1ee4b1a5a5853a6e6ccfa7f998b3b6f0beb3a8dcd6867360359316d03b88a8
+      sha256: 52677c1c78087f2246a57889eb0b2d20202828ba6c694248f403acd30579b4a9
     - path: research/parallax/math031/audit.py
-      sha256: bb27f2aab28c2eff0e05aef921fe76615bd2156800c69bf1e1dc3df9b1b531a5
+      sha256: 9bcafc7193b589d2691280cb90c10ab91f096feb2553bea533fbd5ce4f7a0aa9
     - path: research/parallax/math031/challenge.json
       sha256: f80aac5c380b2f2df8830b6c103c9255653cf4cbc8133e1e4fa499ed6e3e8020
     - path: research/parallax/math031/check-lean.sh
-      sha256: 3db6e2fa219c00c53e380474b98ca4eb5070bd06c01e57d3ddb2cd4c75d853d1
+      sha256: fd420c8b5d533df630302d70280c3e6e41f59d00971c9a710c70937dfbb9513f
     - path: research/parallax/math031/emit.py
-      sha256: 9707e5fe4e09f0842ac88d3ce8033918cea71de47024a358a46a456395652994
+      sha256: 012ea8032e809a73398d530d43e57cd6508cd547f7ba869b0b8813e0c427eaa8
     - path: research/parallax/math031/lift.json
       sha256: 61c3e17f3f31f1a7f1ba94012c967000471015e1b46c67e82d6403b6bea5541f
     - path: research/parallax/math031/pairs.json
       sha256: 233027f56c2a8912878b08b423614097b64acefb3867ab6725528950d26167fe
+    - path: research/parallax/math031/transfer.json
+      sha256: ec34031c224c7995e39a1439a0d593226e0c5f2be5485a3298e3ffee3b4fb15f
 deviations_from_prereg: []
 provenance:
   author: codex-gpt-6
@@ -39,6 +42,6 @@ provenance:
   limitation_origin: unknown
   notes: >-
     Same-author analysis. The paired rules and control were selected
-    during the search. The final challenge is adaptive. Reduction and
+    during the search. Both challenges are adaptive. Reduction and
     interpolation are written arguments with kernel-checked arithmetic
     and separate Python checks. No external review.

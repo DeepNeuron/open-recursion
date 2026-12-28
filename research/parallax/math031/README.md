@@ -28,7 +28,9 @@ passes every [MATH-030](../math030/README.md) measurement and all
 24 new measurements with the exact wave projection. Its net magnitude
 at count 13 is just 0.00454176261931. Measuring two profiles from
 different groups together gives **1.053933** against a limit of one.
-No adjustment to lower sign orders can fix that violation.
+No adjustment to lower sign orders can fix that violation. A second
+pairing rules out every redistribution that keeps the same net
+signal across those four profiles.
 
 The example fails the physical box. The unrestricted minimum for the
 fixed 441-block wave remains **81–89**. The general Song–Yue

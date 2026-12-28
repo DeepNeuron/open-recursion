@@ -21,8 +21,11 @@ for i, data in enumerate(rules):
     print(f'def row{i} : Rule := {row(data)}')
 print('def pairs : List Rule := ['+', '.join(f'row{i}' for i in range(len(rules)))+']')
 print('def challenge : Rule := '+row(read('challenge')))
+print('def transfer : Rule := '+row(read('transfer')))
 print('def liftData : List (List Nat × Nat) := [')
 print(',\n'.join(f'({list(map(int, a))},{int(v)})' for a, v in read('lift'))+']')
+
+
 def single(a):
     counts = [40*x for x in a]
     counts[a.index(max(a))] += 1

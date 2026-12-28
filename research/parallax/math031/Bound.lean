@@ -83,6 +83,21 @@ theorem failure :
     49002 * unit < 10^6 * selected challenge.1 ∧
     1053 * 46495 < (1000:Nat) * 49002 := by decide +kernel
 
+/-- No signed redistribution of the fixed total among these four profiles
+    can respect both absolute bounds. Integer values use units of 10^-14. -/
+theorem transferBound :
+    valid81 transfer = true ∧ transfer.1 = [[2,5,2,2],[2,6,1,2]] ∧
+    passes transfer = true ∧
+    10^9 * budgetCost challenge < 46494842 * scale ∧
+    10^9 * budgetCost transfer < 44113204 * scale ∧
+    selected challenge.1 + selected transfer.1 = 9065093308976 ∧
+    (46494842 + 44113204 + 42887)*10^5 < (9065093308976:Nat) := by decide +kernel
+
+theorem redistribute (x y d : Int) (hd : 0 < d)
+    (total : x + y = -9065093308976 * d)
+    (hx : x.natAbs ≤ 4649484200000 * d.natAbs)
+    (hy : y.natAbs ≤ 4411320400000 * d.natAbs) : False := by omega
+
 /-- Order r has coefficient L_r / choose(441,r), L_r scaled by 10^9 here. -/
 def coeff : List (Nat × Int) :=
   [(3,-168881816116),(5,860820848089),(7,-1789384853045),
@@ -105,4 +120,6 @@ end Extra
 #print axioms Extra.separate
 #print axioms Extra.mixed
 #print axioms Extra.failure
+#print axioms Extra.transferBound
+#print axioms Extra.redistribute
 #print axioms Extra.logical

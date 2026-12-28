@@ -149,11 +149,16 @@ def run():
     amount = sum(v[tuple(a)] for a in challenge[0])
     cap = joint.rule(challenge)
     assert amount > Q(49002, 10**6) and cap < Q(46495, 10**6)
+    second = read('transfer')
+    spare = joint.rule(second) - sum(v[tuple(a)] for a in second[0])
+    assert not set(map(tuple, challenge[0])).intersection(map(tuple, second[0]))
+    assert spare > 0 and amount-cap-spare > Q(42887, 10**9)
     assert sum(levels[r] for r in levels if r < 11) > 500
     for label, value in [('required', need), ('K=15', separate), ('K=14,15', sum(costs)),
                          ('logical peak', peak), ('common phase bound', common),
                          ('old rows', prior), ('new rows', max(ratios)),
-                         ('K=13 control', left), ('challenge', amount/cap)]:
+                         ('K=13 control', left), ('challenge', amount/cap),
+                         ('four-profile deficit', amount-cap-spare)]:
         print(f'{label} {float(value):.12g}')
 
 

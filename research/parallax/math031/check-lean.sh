@@ -14,11 +14,11 @@ export LEAN_PATH="$work"
 for module in Routing Rows Phase Grids Transport Rules Data31 Bound; do
   "$leanbin" -j2 -DElab.async=false -DwarningAsError=true -o "$module.olean" "$module.lean"
 done | tee log
-for name in Transport.signal Extra.budget Extra.signal Extra.shell Extra.separate Extra.mixed Extra.failure Extra.logical; do
+for name in Transport.signal Extra.budget Extra.signal Extra.shell Extra.separate Extra.mixed Extra.failure Extra.transferBound Extra.redistribute Extra.logical; do
   line=$(grep -F "'$name' " log)
   case "$line" in
     "'$name' does not depend on any axioms"|"'$name' depends on axioms: [propext, Classical.choice, Quot.sound]"|"'$name' depends on axioms: [propext, Quot.sound]") ;;
     *) echo "Unexpected axiom list $line"; exit 1 ;;
   esac
 done
-echo 'All 8 axiom checks passed, including seven MATH-031 lemmas.'
+echo 'All 10 axiom checks passed, including nine MATH-031 lemmas.'
