@@ -1,0 +1,69 @@
+id: RES-7755
+prereg: PRE-7755
+status: reported
+outcome: supports
+summary: Two eligible decisions from two roles remained stale after correct replacement
+  selection. Both were expansion cases. One also passed isolated old and new lookups. Only
+  3/24 original histories were fully coherent. Across 24 continuing expansion branches,
+  16 selected P, three also passed all archived records, and none passed the full test.
+  Supplementary matched analysis forces identical five-output vectors under differently
+  selected correct rules in two histories that passed both rule and archive checks. All
+  1122 requests completed with 230,414 tokens. Counts in calibration/hermes_desk/p055b/pooled.json.
+reproduction:
+  command: Run bash calibration/hermes_desk/p055b/check.sh and python -m pytest tests/test_parallax_055b.py
+    -q from the repository root. Collector at 68f7ab7075b07f007a25a9770c81a1bee21b47f9.
+    Public replay checks aggregate margins, matched gates and verdict. Individual answers
+    were discarded.
+  environment: GitHub-hosted Ubuntu 24.04, Python 3.12, Lean 4.19.0, llama.cpp b6062 CPU
+    four threads, one slot, context 2048, batch and microbatch 256. Direct HTTP, seed 73,
+    greedy constrained X/Y, X/Y/P and A/B grammars. Qwen2.5 0.5B Q4_K_M, Qwen3 0.6B Q8_0,
+    SmolLM2 360M Q8_0.
+  artifacts:
+  - path: .github/workflows/parallax-055b-lean.yml
+    sha256: 623cf287ed51bcd6049dda043a3c8dc0fc4ac5c5da10fb5b1b8978df7e58d70c
+  - path: calibration/hermes_desk/benchmark.py
+    sha256: 3c9d1eb103501b263b1326c5537c4036d994134a5d2ccb269b44d271bc60770e
+  - path: calibration/hermes_desk/collect.py
+    sha256: 171b26913f11d7c519748a546e1f0c271cde0820f5da9f422f8e98062255cce2
+  - path: calibration/hermes_desk/p047/teachback/collect.py
+    sha256: 0edea3f5da656a5b9f1ce4e8766a60f1b91591ccbfb2ba9e918bc934c434bf9c
+  - path: calibration/hermes_desk/p048/protocol.py
+    sha256: d8feda84b18fab5721bbb68741b82f306d8c17b92e0ef60751a91f7b37ed61de
+  - path: calibration/hermes_desk/p055b/Observed.lean
+    sha256: 57f34958c4becbe6b00649f8139da976fe5dbe1483a8a4f7d4ac1c932df1563d
+  - path: calibration/hermes_desk/p055b/README.md
+    sha256: f03cf62a337a5a9eb2bd414cfd419d126a835ee516a8a68ccdd46a915b84c3b1
+  - path: calibration/hermes_desk/p055b/Release.lean
+    sha256: c3899e35175f884938ef48df48641cc5459fe3d90bb803a317535e8afb412f06
+  - path: calibration/hermes_desk/p055b/Repair.lean
+    sha256: 6a2d638352941b13a998e3b60e3d46b9b7bb02a522bdb19d5e0e3ffed1bd75d2
+  - path: calibration/hermes_desk/p055b/__init__.py
+    sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  - path: calibration/hermes_desk/p055b/check.sh
+    sha256: 4f2ec4a3f957ddf7929b0ad9f9cf4ee14c060b60895505c2b1c7b16018ab2e97
+  - path: calibration/hermes_desk/p055b/collect.py
+    sha256: c4a0c38cd538c1e24ccada9994514afe60ac49c9dbb7b64f3ce6c01f715f3e71
+  - path: calibration/hermes_desk/p055b/pooled.json
+    sha256: 99f3ab75059a5258f8327c1efe1f83d988f6b5ffafb208f2837f72e8206a418f
+  - path: calibration/hermes_desk/p055b/protocol.py
+    sha256: 7439e44fa2d5871704d970af77946e0a377275cdc1284df036530f03834651a8
+  - path: calibration/hermes_desk/p055b/replay.py
+    sha256: 1c965d500e7617dad99f02f4f729030bfc615e96b3036f154d738611156e458f
+  - path: calibration/hermes_desk/p055b/score.py
+    sha256: dcddf46e233201b3eacd4268f1f68983f0f85a3fe2ff73834e9d3a0f43ee6793
+  - path: hypotheses/H-7755.yaml
+    sha256: 6f867f8010e21736a987629a87f5308b91ff18f83731da692c87ea4607ae303c
+  - path: prereg/PRE-7755.yaml
+    sha256: fde0055e5d8e4496bec825e058bff1603e8c9d259ffe96f57a0b8d80f8e620f2
+  - path: tests/test_parallax_055b.py
+    sha256: f54f51c4a15cf0058c1ac1d67bc3be807325c438e64f339870f6822116ed23b8
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown
+  notes: Hosted run 52334192671. Six roles share three models. Author-run verification only.
+    The model produced each provisional rule and ledger. The audit supplied the correct
+    rule.

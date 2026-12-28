@@ -126,3 +126,62 @@ def test_reject(mode):
 def test_private_audit(mode):
     d = s.release(panel(mode))
     assert len(s.counts(d))==242
+
+
+@pytest.mark.parametrize("mode,result",[
+    ("perfect","refutes"),("bad_start","inconclusive"),("stale","supports"),
+    ("mimic","refutes"),("flunk","supports"),("reject","inconclusive")])
+def test_decision(mode,result):
+    from calibration.hermes_desk.p055b import replay
+    d,_ = s.score(panel(mode))
+    assert replay.outcome(d)==result
+    assert f".{result} " in list(replay.claims(d))[-1]
+
+
+def test_text_cannot_drive_primary():
+    from calibration.hermes_desk.p055b import replay
+    perfect,stale = panel(),panel("stale")
+    d,_ = s.score(y if x[0].arm>=3 else x for x,y in zip(perfect,stale,strict=True))
+    assert d["arms"][4]["stale"]==48 and replay.outcome(d)=="refutes"
+    assert d["pairs"][1][2]["left_only"]==24
+
+
+def test_schema():
+    from calibration.hermes_desk.p055b import replay
+    d,_ = s.score(panel())
+    for mut in (dict(calls=1121),dict(tokens=True),dict(arms=d["arms"][:-1]),
+                dict(start=dict(d["start"],lookup_p=-1)),dict(pairs=[]),
+                dict(start=dict(d["start"],extra=1))):
+        with pytest.raises(ValueError):
+            list(replay.claims({**d,**mut}))
+
+
+@pytest.mark.skipif(not shutil.which("lean"),reason="Lean workflow")
+def test_lean_rejects_inconsistent_margins(tmp_path):
+    from copy import deepcopy
+    import subprocess
+    from calibration.hermes_desk.p055b import replay
+
+    parts = [(s.HERE/f).read_text() for f in ("Repair.lean","Release.lean")]
+    base,_ = s.score(panel("stale"))
+    for i in range(6):
+        d = deepcopy(base)
+        if i==0:
+            d["arms"][1]["stale"]-=1
+        elif i==1:
+            d["arms"][2]["eligible"]-=1
+        elif i==2:
+            d["start"]["any_eligible"]=0
+        elif i==3:
+            d["pairs"][2][0]["both"]-=1
+        elif i==4:
+            d["arms"][0]["full"]-=1
+        else:
+            d["arms"][1]["anchor_damage"]=25
+        parts.append(f"namespace Mutation{i}")
+        parts.extend(list(replay.claims(d))[:4])
+        parts.append("example : consistent initial branches contrasts = false := by decide")
+        parts.append(f"end Mutation{i}")
+    path = tmp_path/"Mutations.lean"
+    path.write_text("\n".join(parts))
+    subprocess.run(["lean","-j1","-DwarningAsError=true",str(path)],check=True,timeout=180)
