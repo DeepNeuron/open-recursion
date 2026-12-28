@@ -1,0 +1,70 @@
+id: RES-6131
+prereg: PRE-6131
+status: reported
+outcome: supports
+summary: >-
+  All 36 selected inequality uses were recovered from typed LeanDuet
+  evidence. All 54 local comparisons matched with six maps each. PARALLAX
+  on unordered supports and exhaustive permutation checks identified both
+  presentation pairs (72 and 12 maps) and separated all four cross pairs.
+  The two bipartite certificates each have three simultaneous tight
+  assignments and the two prism certificates each have one. The full
+  fifteen-constraint problem and the sharp bound agree. Native argument
+  recovery was not performed. All four native assertion graphs remained
+  unresolved and erasing rule names and object values gave one input shape.
+  The distinction is at certificate level. No native detection, general
+  theorem about abstraction or independent reproduction is claimed.
+reproduction:
+  command: >-
+    From the root run bash research/parallax/orbit129/semantic/check.sh
+    and python -m research.parallax.orbit129.semantic.replay.
+    To repeat extraction run python -B research/parallax/orbit129/semantic/extract.py
+    /path/to/leanduet out and python -m research.parallax.orbit129.semantic.replay out.
+    Run python -m research.parallax.orbit129.semantic.stress for the supplemental census.
+  environment: >-
+    Linux x86-64, Python 3.12.16, Lean 4.19.0. LeanDuet
+    66ce066d101c3fde3da75b25260639c7a5f426b9 with native benchmark extraction
+    and proof-ports-v1. No Mathlib, model provider or private evidence.
+  artifacts:
+    - path: hypotheses/H-6131.yaml
+      sha256: 5c4164b4669f79c6bbd038ea6e10744ed8aa31f34a7ee5300f181cc6c584d3ea
+    - path: prereg/PRE-6131.yaml
+      sha256: 3aaa6fcc89baf8b3544b2b47f78a90e1c4e117a2e363cd6bb5b3888090effeb2
+    - path: research/parallax/orbit129/comparison/compare.py
+      sha256: f985a8df26823e667785ffa914134f39cffd145c76a9c9138e65394b2dc9c7d1
+    - path: research/parallax/orbit129/semantic/Audit.lean
+      sha256: d7e3cbeacaea5c305adc9d44b8fff76bcc0d78a5313812a2fa28db4df2db2dee
+    - path: research/parallax/orbit129/semantic/Bounds.lean
+      sha256: 4b5d67feed9b0a6ee558d8b55a5072b0dbe375b6f756186e7c6ec36090eadebf
+    - path: research/parallax/orbit129/semantic/README.md
+      sha256: c1f2bcdf6abad9372b2a89ca4e029f96d00dc89a829da11bf7f0b0a67852d753
+    - path: research/parallax/orbit129/semantic/Support.svg
+      sha256: dbf72e7ffaef35d8b772775ab8c13f7e7304bd7f455fd3f3cd292f3290da9930
+    - path: research/parallax/orbit129/semantic/Tight.lean
+      sha256: ba7b01419f4cd8798b8c463f124823d530f4c44859db9db50f1bd83bf3992059
+    - path: research/parallax/orbit129/semantic/check.sh
+      sha256: c87e1651e387baaaf4650b2afc367db8e435c782af8d3a76fb38a48d451ff040
+    - path: research/parallax/orbit129/semantic/compare_support.py
+      sha256: 16cf8072b6a7d7f178693608001388a977a40468bec1bffa0bbf5f9eac4ab559
+    - path: research/parallax/orbit129/semantic/extract.py
+      sha256: eba0d5dbe0e450a6aebb91bc1d499f6b0dc71e9fe59c9d3d6a2daa32f00eea86
+    - path: research/parallax/orbit129/semantic/observations.json
+      sha256: 63bad6fb58775a814cc792f8ef558f0643931d03461073aa8d8b93b8eb520898
+    - path: research/parallax/orbit129/semantic/replay.py
+      sha256: 32b3d0e9a2f31332e85f564b6bac99a3c51aab895423d16da4779a5190f51fc7
+    - path: research/parallax/orbit129/semantic/stress.py
+      sha256: a659154d7bc56454ec863e2cb950d6489ca97ffd11fe40f007748e7d86d0fa58
+    - path: tests/test_orbit_semantic.py
+      sha256: ba42d4de97c55ce32f0d9abc39ae1208a0b56e4946a1b072fda9273806dc12ab
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-28"
+  limitation_origin: unknown
+  notes: >-
+    Author-run, two byte-identical captures. Supplemental graph census
+    grouped all 70 distinct supports from 80 triples into two classes.
+    Ten supports admit three tight assignments and sixty admit one.
+    Only the four registered proofs were measured with LeanDuet.
