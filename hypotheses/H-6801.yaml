@@ -1,0 +1,22 @@
+id: H-6801
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  PARALLAX Governance Value of Knowledge. On paired natural-number
+  outcomes, strict Pareto improvement in every plausible world agrees
+  with strict preference for every positive integer linear weighting
+  in every world, with an explicit nonempty evidence requirement.
+  Intersecting independently authorized disclosure prefixes over
+  plausible capability effects gives a greatest feasible tier that
+  cannot rise as possibilities expand or exposure worsens, yet can
+  retain a positive review tier when public sharing is blocked.
+falsification_criteria:
+  - A counterexample to either mathematical claim, a complete oracle mismatch, or no positive restricted-review witness on the specified panel refutes this prediction.
+  - A tool failure without completed evidence is inconclusive.
+prereg: [PRE-6801]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-28"
+  limitation_origin: unknown
