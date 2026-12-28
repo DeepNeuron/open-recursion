@@ -1,0 +1,26 @@
+id: PRE-3530
+hypothesis: H-3530
+risk_class: routine
+risk_class_rationale: Exact interpolation on finite Boolean cubes.
+design: >-
+  Derive the allowed population dependence of the order-eleven
+  coefficients. Try to bound their uniform sum using simultaneous
+  evaluation rules at multiple populations, accounting for both
+  same-block and distinct-block flag pairs. Compare with MATH-029.
+metrics:
+  - Certified magnitude bound on the uniform order-eleven signal and resulting physical interval.
+  - Restrictions on the compensating coefficients if full exclusion fails.
+analysis_plan: >-
+  Attempt both feasibility and separation in projected spaces.
+  Check activation, cancellation, unused flag costs and order-thirteen
+  leakage. Use adversarial controls and an independent arithmetic
+  route. Require an exact certificate for a claimed exclusion.
+stop_conditions:
+  - A feasible projection alone is insufficient for a physical witness. No exclusion from solver failure.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown
+  notes: Same-author follow-up. Flag budgets and population interpolation preceded registration.
