@@ -1,0 +1,80 @@
+id: RES-5825
+prereg: PRE-5825
+status: reported
+outcome: refutes
+summary: All six roles were screened in a 5,296-call run. Quotes and tape, sharing Qwen2.5-0.5B, qualified
+  and selected the same three isolated rules. All 27 old role-card blocks failed both raw checks.
+  Focus restored two old cards but zero complete blocks, refuting H-5825. No full-context method met
+  the joint criterion. Selective routing to the identical isolation prompt passed 27/27. Reordering
+  the same bindings passed 395/432 individual queries and all 27 canonical checks but zero joint blocks.
+  Both roles failed the shared swapped peach query. This is supervised synthetic access with repeated
+  rule content, not evidence of general or permanent memory.
+reproduction:
+  command: From repository root run bash calibration/hermes_desk/skill_access/check.sh and python
+    -m pytest tests/test_skill_access.py -q. See METHOD.md for fresh collection. Protocol frozen at
+    2514bd81df6da33ab7ea5d4e794f29c2354b6d89.
+  environment: Linux x86-64 CPU, Python 3.12.16, Hermes 281d3248d87732f7cea77866ff619af5b6e7fbb2,
+    local llama.cpp b6062, 4 threads, one slot, 2048 context, batch and microbatch 256. Qwen2.5 0.5B
+    Q4_K_M, Qwen3 0.6B Q8_0 and SmolLM2 360M Q8_0. Lean 4.19.0 Std for replay.
+  artifacts:
+  - path: .github/workflows/hermes-skill-access-lean.yml
+    sha256: 1411a9609cdb93b8a307787ff3c2c9ec2f729ac754cc68d167edbbc957a728e2
+  - path: calibration/hermes_desk/benchmark.py
+    sha256: 3c9d1eb103501b263b1326c5537c4036d994134a5d2ccb269b44d271bc60770e
+  - path: calibration/hermes_desk/collect.py
+    sha256: 171b26913f11d7c519748a546e1f0c271cde0820f5da9f422f8e98062255cce2
+  - path: calibration/hermes_desk/p053/protocol.py
+    sha256: 593dde4d9f966cc1c9a96667ade94b2f77679600c8ab8c68b351c08aad2d0fd5
+  - path: calibration/hermes_desk/p055/collect.py
+    sha256: 7600109696789eb02027720c5178338d4da955e3590b2492d252f258c0c266aa
+  - path: calibration/hermes_desk/skill_access/Access.lean
+    sha256: 33945eddb26d6ab887d667d063bea27c9633ca968ffdc8b4524c75f218ac9f4d
+  - path: calibration/hermes_desk/skill_access/METHOD.md
+    sha256: 64213a5da6a7f5c88ee13db0b704bd6da2081abfef551387c58a37b5488f0d63
+  - path: calibration/hermes_desk/skill_access/README.md
+    sha256: 242adc3fadaaba7f2800bd1b584e118afda2c25ec8d47a2d2796570c8e1ef418
+  - path: calibration/hermes_desk/skill_access/Replay.lean
+    sha256: eb461ca34900967c92c46152fca40c4b7dba74d3481c823e7b1a19b7cb77f1af
+  - path: calibration/hermes_desk/skill_access/__init__.py
+    sha256: 8e091b92db3c1616eefae6b366d25e7ae85785b165cc756172cb21556dd0b367
+  - path: calibration/hermes_desk/skill_access/check.sh
+    sha256: 4f8eb2fcfa530e9b1672fe01a92bc6cc4e868752dd76b72edb6505ab5693a7c7
+  - path: calibration/hermes_desk/skill_access/collect.py
+    sha256: 8b5a8ac61c1eca554e58191724097975cd2561be1ad2033774cc1600ba337815
+  - path: calibration/hermes_desk/skill_access/diagnose.py
+    sha256: c1c929d5972c107d1aa06c1dd794c98a1e52203ce05ee85474dd24f3039fbd08
+  - path: calibration/hermes_desk/skill_access/dispatch.py
+    sha256: 4366a5ee5b6b7274af8ca7c626aa0b1b2487691de8f985df2ba4849907a83f35
+  - path: calibration/hermes_desk/skill_access/protocol.py
+    sha256: 68c44afac7f229c29d3467efe048f2c6bff69111dd0bf7584162e10f181236b1
+  - path: calibration/hermes_desk/skill_access/rerun.sh
+    sha256: e9a514ddb477f3ec70a22fa9c1ea120ac1ee0ea123846138d801d6175872c8fa
+  - path: calibration/hermes_desk/skill_access/responses.csv
+    sha256: 9cb68932365235ef77c38213c1a337b931721b97db185533c16ac5803d7eb2d7
+  - path: calibration/hermes_desk/skill_access/score.py
+    sha256: b3784a3b975474eec8409059ecc1401a263d804e8a50f4b9a4bf22e078c34320
+  - path: calibration/hermes_desk/skill_access/scores.json
+    sha256: ca2ce029fc60673473f737bdc7d754a8ef411b225f2a6c5dc7572ad589208fe1
+  - path: calibration/hermes_desk/skill_access/verify.py
+    sha256: 5272d1e51ce82cb4f3f68f949fa844e29c518630943cc4715b797415590452c5
+  - path: calibration/hermes_desk/skill_debt/protocol.py
+    sha256: f9b955b607b9bdb303355f02e0d4cca7b34737fdedb9a7e830c3bc61065f97d0
+  - path: calibration/hermes_desk/skill_identity/protocol.py
+    sha256: 033ac8262875089627cbbe5b199e88a4e86a67182678e9305a7040d126c71742
+  - path: calibration/hermes_desk/skill_value/protocol.py
+    sha256: 190c2fc5776bd98b4c1a79d365f4736b59d3c82cd39f2780480c1326fc1899d0
+  - path: hypotheses/H-5825.yaml
+    sha256: 6ac7d712317732a9b279e4b81055f739a2ead05ccc76efd642ba1c185cce8d92
+  - path: prereg/PRE-5825.yaml
+    sha256: 26a1dcedc9162e624ea8793f76c6bc5974c24ede9256564d48a5692900805941
+  - path: tests/test_skill_access.py
+    sha256: 48de7cf8f0127716681c6aa207c20a18db3473f9af5b146962ba8f8b447718fe
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown
+  notes: Same-author execution. The shared peach error diagnosis and commonMiss lemma are post-run
+    observations. Lean replay checks the archived decisions. No independent replication.
