@@ -11,7 +11,7 @@ design: >-
   per-case call bits but keep their sum. Freeze prior knowledge that
   the NVIDIA off-scope example can score correct with unknown activation.
   That example is motivation and a separate external software control.
-evaluation_data_sha256: $(sha256sum research/parallax/coverage/cases.json|cut -d' ' -f1)
+evaluation_data_sha256: ac71d9fd06429c2da6b3fe32ed45fee0a67ff59058b444600e3a897a6c4d671c
 metrics:
   - Equality of ordered IDs, labels, answers, score vectors and total calls. Hamming distance between calls and agreement with intended routing.
   - For all 1024 possible traces and 1024 observation masks compare partitions with and without total calls, and count traces consistent with five calls.
