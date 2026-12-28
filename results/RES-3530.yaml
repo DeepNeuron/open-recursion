@@ -1,0 +1,59 @@
+id: RES-3530
+prereg: PRE-3530
+status: reported
+outcome: supports
+summary: >-
+  Proposed physical interval 81 through 89 for the fixed wave.
+  A 269-row certificate over 246 populations accounts for all
+  allowed unused-flag shapes at orders 11 and 13. Its cost is
+  0.508943318 rounded, with total residual below 1e-18. Together
+  with the earlier light-profile bound this gives less than
+  0.510 against a required signal above 0.524. The correlation
+  ceiling 9.253 also forces RMS projection error above 0.000770.
+  Separate and common-sum screens were inconclusive. One trial
+  with misordered variables was discarded. A full-signal refit
+  cost about 0.5534 and did not exclude the target. Merging types
+  into two sign sums and using the previous light-profile bound
+  sufficed. No general Song–Yue conclusion follows.
+reproduction:
+  command: python3 research/parallax/math030/audit.py
+  environment: Python 3.12 with assertions enabled. Lean 4.19.0 for check-lean.sh.
+  artifacts:
+    - path: research/parallax/math030/audit.py
+      sha256: 8b85ceaea8f8678a851188f49cf70402cd344530405c5d6ff23a9d9d4810b047
+    - path: research/parallax/math030/Bound.lean
+      sha256: 65d47959be823d119371858b211a9fc059494b394291043b6fce8f6cc5745cd3
+    - path: research/parallax/math030/Replay.lean
+      sha256: fb85ce100f0fb476403ccc385f0880cf458bf450b82aaf2dfbfc5ede9804c9b3
+    - path: research/parallax/math030/check-lean.sh
+      sha256: 1b5504c3ccece8d3dc9b04058a809b5803e6efc5d7614160f68807ea76c10d8f
+    - path: research/parallax/math030/rules/00.jsonl
+      sha256: f0b1371d524c530de1d0ef88f4c4942b9ac11016ed38aef63d28c88a65cb587f
+    - path: research/parallax/math030/rules/01.jsonl
+      sha256: b067524c3477217e12aa5d3241360a444919848f0ecf9164619295f7b41f5dc1
+    - path: research/parallax/math030/rules/02.jsonl
+      sha256: e4ca311e771593c23d7a35b14eab9ccfc87ecb07dcd47fdbb43b76563dfab51d
+    - path: research/parallax/math030/rules/03.jsonl
+      sha256: 84048207f5ef98a37cb46af37fad51811fbc9a0ff44f3178c9c2f5aca1a37184
+    - path: research/parallax/math030/rules/04.jsonl
+      sha256: c87019d929a7e8a53bca74bdf24ba42ad75265c359eedf2992b2ced55fc14ece
+    - path: research/parallax/math030/rules/05.jsonl
+      sha256: c8ef6eaea1eed0af201e918bf611ec26779e2a3955f212460aca45dcce57c3f9
+    - path: research/parallax/math030/rules/06.jsonl
+      sha256: 292f104993dddce028bdfe009b2f21a5bffef2d32fc1b8ba5876915e8c32f65e
+    - path: research/parallax/math030/rules/07.jsonl
+      sha256: 3f9f8c5baf0a7f6b400001ac7aef5869c0400e9ef7ad854c43bf35a40f69786a
+    - path: research/parallax/math030/rules/08.jsonl
+      sha256: cbb1ac6ac8f86731dbcf9a6321bf5f23fc17f931419ee68db259eb2f8455584e
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown
+  notes: >-
+    Same-author investigation with independent arithmetic routes.
+    The robustness estimate and specific two-group rules are exploratory.
+    Kernel lemmas and executable Lean replay. The analytic reduction
+    is written mathematics. No external review.
