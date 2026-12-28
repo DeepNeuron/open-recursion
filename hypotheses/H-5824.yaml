@@ -1,0 +1,17 @@
+id: H-5824
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  In Hermes III at least one qualified role has a lookup card perfect at
+  both baselines and after one learned addition, imperfect after three,
+  perfect at all three neutral checkpoints and perfect after removal.
+falsification_criteria:
+  - If there is any demonstrated baseline card among qualified roles and no such witness, the finite claim is refuted.
+  - No qualifying role or no demonstrated cards makes the experiment inconclusive. An incomplete run cannot decide the claim.
+prereg: [PRE-5824]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown
