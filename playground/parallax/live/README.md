@@ -520,6 +520,55 @@ updater itself is unchanged. Compare after every operation because a later
 update can hide a disagreement. These are local skill outcomes, with no
 claims about live crash recovery, artifacts, concurrency or task status.
 
+### Can a retry use a checkpoint verified before a competing commit?
+
+**Only if the expected state still matches at the write.** For one skill
+in one authoritative SQLite row, the [fixture](retry_atomic.py) compares
+and applies a local transition in one conditional UPDATE. It checks the
+task ID, task lifetime, revision and serialized split. Every successful
+write advances the revision, even if a zero-cost retry leaves the state
+unchanged. The checker reports success only after commit. A mismatch
+returns false without changing the row. Storage errors propagate separately.
+
+```sh
+python -m playground.parallax.live.check_retry --atomic
+python -m pytest tests/test_retry_atomic.py -q
+```
+
+**Why the comparison holds.** The fixture assumes one serial order of
+writes, a separate connection per worker, a new lifetime identifier on
+task recreation and no rollback or reuse of committed versions. If a
+competing write commits first, the old version cannot match. If the retry
+commits first, its predecessor was the exact snapshot used to compute the
+transition. The next writer may already have changed it by the time the
+caller receives a response. This guarantee concerns the instant of the
+local transition.
+
+The checker enumerates all 90 orders of two retries and one new application,
+each with a read followed by a conditional write. It compares every decision
+and both outcome slots to a separate list of committed applications. There
+are 150 commits and 120 conflicts among 270 attempted writes. Six schedules
+have no conflicts. These counts describe the specified schedules only.
+
+The [controls](../../../tests/test_retry_atomic.py) also race two connections,
+force an intervening commit just before the SQL statement, and hold a reader
+lock across a failed commit. A deliberately unconditional write loses an
+application while preserving the search count. Additional cases cover
+task recreation, a return to identical bytes, revision exhaustion and
+SQLite's optional change-count result row.
+
+**Limits on retrying.** A conflict requires a new decision about the intended
+application. Blindly reading the latest revision can attach the original
+retry to a different application. Resubmitting against a new revision after
+a lost response can count the same work twice. Reverting the authoritative
+row and its version together also reopens an old comparison.
+
+Only the local outcome is updated here. In a second SQLite database, two
+simulated searches can both commit before the local comparison accepts just
+one result. The local conflict cannot undo the other search. An external
+effect needs its own enforcement at use, and repeated delivery needs a
+stable operation identity. This fixture sends no requests to an A2A server.
+
 ### Which checkpoint belongs to this retry?
 
 Run the [local comparison](retry_lineage.py) with Python alone.

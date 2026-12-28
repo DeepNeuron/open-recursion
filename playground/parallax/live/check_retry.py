@@ -89,6 +89,7 @@ def check_controls():
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--atomic", action="store_true", help="Race local SQLite retry writes")
     mode.add_argument("--scope", action="store_true", help="Compare local retry-scope pairs only")
     mode.add_argument("--restarts", action="store_true", help="Check repeated local restores")
     mode.add_argument("--lineage", action="store_true", help="Check task and checkpoint identity")
@@ -123,6 +124,13 @@ if __name__ == "__main__":
             from retry_scope import check_scope
 
         check_scope()
+    elif args.atomic:
+        if __package__:
+            from .retry_atomic import check_atomic
+        else:
+            from retry_atomic import check_atomic
+
+        check_atomic()
     else:
         if args.vectors is not None:
             check(args.vectors)
