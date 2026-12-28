@@ -1,0 +1,48 @@
+id: PRE-5826
+hypothesis: H-5826
+risk_class: routine
+risk_class_rationale: >-
+  Fixed synthetic inference and offline summaries. All possible lookup
+  rows are specified in advance. No training, autonomous edits, persistent
+  state, external actions or changes to runtime authority.
+evaluation_data_sha256: 166a4e106ae5884ca1ea8c11986658585ba877e8c8c849c7957c9f4782e33d9f
+design: >-
+  All six roles from PRE-5825 with the same three frozen GGUFs, decoder
+  and pinned Hermes registry. No competency filter because lack of
+  discrimination is a possible source of non-transfer. Twelve new topics,
+  each with two disjoint two-key tables. Four histories cross target
+  first or second with bare lines or complete skill bodies. The final
+  lookup map and question within each probe are invariant across histories.
+  Each trace has four fresh calls, both target keys under opposite
+  assignments, assignment-major order. Repeat is an interleaved duplicate.
+  Carry is a fresh call with only a canonical target line populated by
+  the two direct answers for that assignment. Reset uses the true
+  canonical target line with no prior transcript. Carry can transmit
+  errors through an explicit record. Reset is a history-blind control.
+  No parameter changes, private states or training histories are observed.
+metrics:
+  - Four-class reconstruction for each stage. Primary features are four XOR differences along the two key and two assignment edges. Secondary features are the four replies, Yes count, and one-hot anonymous square type (constant, one minority, parallel split, checkerboard). No prompt bytes, identifiers, correctness, lengths, timings or hashes as features.
+  - Within a weight predict from the other role. Across weights predict from both source roles to both target roles in all six directed pairs. Hold out all topics sharing the target topic index modulo three. Use within-stage squared distance to each source history mean. Split tied credit equally in twelfths. Report direction scores, ties, best possible decoding from distinct observed edge traces conditional on role and topic, and constant-answer frequency.
+  - Count order-only and formatting-only disagreements between matched histories at the bit and four-reply trace levels by stage and role. Compare order changes with raw repeat noise. Count order changes despite equal direct accuracy, and distinguish carry disagreements at identical versus changed carried records. Report request linkage, repeated-digest conflicts, tokens and task accuracy.
+analysis_plan: >-
+  Primary outcome uses direct and reset cross-architecture edge decoding.
+  Require both other sources averaged to beat one quarter and reset
+  strictly on every target. Other methods, pooled scores and carry do
+  not rescue a failed target. Descriptive finite panel, no independent
+  trial assumption or inference about weight updates, biological injury,
+  training data or exact prompts. Architecture here denotes the runtime
+  architecture tags qwen2, qwen3 and llama, with model and quantization
+  confounded. All are decoder transformers.
+stop_conditions:
+  - Require 4608 calls with no retries on outcomes, no missing or invalid labels, within 5400 seconds excluding setup. Abort for transport, registry, digest or integrity errors.
+  - Independently implement in Lean the edge decoder including every split, ties, primary verdict and order versus repeat counts. Resolve code errors against the plan. Unresolved disagreement is failed execution.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown
+  notes: >-
+    Motivated by an exploratory retrospective analysis of RES-5825
+    with shared keys across roles. New calls only. The four-way label
+    space differs from the earlier eight-way analysis.
