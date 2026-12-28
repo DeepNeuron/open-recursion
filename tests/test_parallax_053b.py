@@ -127,3 +127,32 @@ def test_lean_private_recount():
     rng=random.Random(7753)
     report = s.release(rows(lambda t: target(t) if rng.randrange(3) else rng.randrange(2)))
     assert len(s.values(report)) == 343
+
+
+def test_replay_outcomes_and_excess_loss():
+    from calibration.hermes_desk.p053b import replay
+    for fn, decision, hits, cost in [
+            (lambda t: 0, "inconclusive", 108, 312),
+            (lambda t: 1, "inconclusive", 72, 528),
+            (target, "refutes", 180, 0),
+            (lambda t: 0 if t.arm == "linked" else target(t), "supports", 108, 312)]:
+        d,_ = s.score(rows(fn))
+        assert replay.totals(d,"linked") == (hits,cost)
+        assert "verdict pairs = ."+decision in "\n".join(replay.claims(d))
+    d["cells"][1]["linked"] = True
+    with pytest.raises(ValueError):
+        list(replay.claims(d))
+
+
+@pytest.mark.parametrize("feature,values", [(0,p.DAMAGE), (1,p.COSTS)])
+def test_best_one_feature_reference(feature, values):
+    def excess(policy):
+        return 12 * sum(s.loss(d,c,policy[(d,c)[feature]])-min(d,c) for d,c in p.GRID)
+    assert min(excess(dict(zip(values,v))) for v in product((0,1),repeat=len(values))) == 96
+
+
+def test_context_only_changes():
+    d,_ = s.score(rows(lambda q: 1-target(q) if q.arm == "direct" else target(q)))
+    for (damage,cost), cell in zip(p.GRID,d["cells"]):
+        assert cell["linked_gain"] == cell["advice_gain"] == 12*(cost != damage)
+        assert cell["linked_loss"] == cell["advice_loss"] == 0

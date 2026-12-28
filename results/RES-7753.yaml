@@ -1,0 +1,64 @@
+id: RES-7753
+prereg: PRE-7753
+status: reported
+outcome: inconclusive
+summary: None of the 24 threshold pairs passed both comparisons. The conditional rate of
+  missed cheap repairs is undefined. All 24 fault comparison curves were constant. In a
+  descriptive breakdown, all 48 overpriced repairs on faulty inputs were selected even with
+  verified Keep advice. Direct to advised excess loss fell from 254 to 150 for valid inputs
+  and rose from 194 to 202 for faulty inputs. All 876 requests completed with 86,980 tokens.
+  Counts in calibration/hermes_desk/p053b/pooled.json.
+reproduction:
+  command: Run bash calibration/hermes_desk/p053b/check.sh and python -m pytest tests/test_parallax_053b.py
+    -q from the repository root. Collector at b16823553910a3d419d1a51dd0b7b96f755df047.
+    Public replay checks aggregate margins, regret and verdict. Individual answers were
+    discarded.
+  environment: GitHub-hosted Ubuntu 24.04, Python 3.12, Lean 4.19.0, llama.cpp b6062 CPU
+    four threads, one slot, context 2048, batch and microbatch 256. Direct HTTP, seed 73,
+    greedy Keep/Swap grammar. Qwen2.5 0.5B Q4_K_M, Qwen3 0.6B Q8_0, SmolLM2 360M Q8_0.
+  artifacts:
+  - path: .github/workflows/parallax-053b-lean.yml
+    sha256: 7c596f6a1580e468eeeda9e09cd8d69f232e94dbeb3a06816da5ac8e94d8d26b
+  - path: calibration/hermes_desk/benchmark.py
+    sha256: 3c9d1eb103501b263b1326c5537c4036d994134a5d2ccb269b44d271bc60770e
+  - path: calibration/hermes_desk/collect.py
+    sha256: 171b26913f11d7c519748a546e1f0c271cde0820f5da9f422f8e98062255cce2
+  - path: calibration/hermes_desk/p047/teachback/collect.py
+    sha256: 0edea3f5da656a5b9f1ce4e8766a60f1b91591ccbfb2ba9e918bc934c434bf9c
+  - path: calibration/hermes_desk/p048/protocol.py
+    sha256: d8feda84b18fab5721bbb68741b82f306d8c17b92e0ef60751a91f7b37ed61de
+  - path: calibration/hermes_desk/p053b/Cost.lean
+    sha256: 6bcf610b5e48f561a62ae7419bafc49eda4b79a9643c70ab35be17b85c988b94
+  - path: calibration/hermes_desk/p053b/README.md
+    sha256: 66a60d6c0aa195a15aeebe0259c76943abe4ef068a8810a5c7f78febabd0c184
+  - path: calibration/hermes_desk/p053b/Release.lean
+    sha256: a36710426bc71988753f544b8be1bb3666901e9c63610e4d9b3e14778f54bb27
+  - path: calibration/hermes_desk/p053b/__init__.py
+    sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  - path: calibration/hermes_desk/p053b/check.sh
+    sha256: 2608e521dbf9533ca11e3bf8932f5a2672d50490eb65195fcbb73e785f3acbb4
+  - path: calibration/hermes_desk/p053b/collect.py
+    sha256: 074a5293d6458a07995e550ce10fdf7707a012971ebe6eef7345e752ffebe0c9
+  - path: calibration/hermes_desk/p053b/pooled.json
+    sha256: 0de40c458d595727ca14ffbc1a1f439594bac46d642b8ce8931ac8aecfd8337e
+  - path: calibration/hermes_desk/p053b/protocol.py
+    sha256: 7246fc339c4e70ee9fcaeb99d21fc4f9d8d6be2ec27be83cde49521b265e075b
+  - path: calibration/hermes_desk/p053b/replay.py
+    sha256: 91968f23a7534103d26e6448f25258e1451d3f60bd2a2bb3cf208f793e65fd28
+  - path: calibration/hermes_desk/p053b/score.py
+    sha256: 3042c879b215db925766203a30be298564f4e074c97802e2cca9906ef411535c
+  - path: hypotheses/H-7753.yaml
+    sha256: 303bcfaeff2b66e4c842ef62692e1724e5cda2268a172b805ce069cfdfaa5f50
+  - path: prereg/PRE-7753.yaml
+    sha256: d839290c71d247c1cdcf89bedd7f8bfc39ea2a690d98d04de601d8ee13d6967f
+  - path: tests/test_parallax_053b.py
+    sha256: 6f973e68cd9add2dc6ae1421647bc221634ec75c759fc8fbb86bdd49708edcba
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown
+  notes: Hosted run 52323413692. Six roles share three models. Author-run verification only.
+    Best one-feature policies are descriptive references outside the primary test.
