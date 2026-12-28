@@ -578,6 +578,81 @@ is identical to a legitimate read before the newer commit. This assumes a
 current reference obtained separately from the candidate, and tests no
 storage engine, authentication scheme or A2A wire change.
 
+### How much evidence survives a joint rollback?
+
+Run the [freshness controls](retry_freshness.py) and the
+[separate possible-worlds tests](../../../tests/test_retry_freshness.py).
+
+```sh
+python -m playground.parallax.live.check_retry --freshness
+python -m pytest tests/test_retry_freshness.py -q
+```
+
+**Fresh at a read** means the candidate is the last committed state of this
+task at the instant the comparison takes effect. Consider two histories.
+In one, revision 2 is current. In the other, revision 3 committed and
+recovery returned both the split and its reference from revision 2.
+The local inputs are identical. Any rule that accepts the first from
+those inputs alone also accepts the second. Returning unknown is safe,
+but cannot decide both cases. Another copy with the same rollback history
+adds no information.
+
+**One comparison.** For a fixed candidate the missing fact is whether
+a later commit has occurred. Provided both worlds are possible, an exact
+yes/no decision requires two distinguishable answers. One bit suffices
+if a trusted source outside the rollback can compare the exact candidate
+with the latest committed state at this read. This counts the answer
+only. The task, revision, ordered checkpoint digest and unique read ID
+are already bound to the exchange. The source may need much more state.
+The local fixture assumes trustworthy delivery and models one skill,
+one task lifetime, one ordered history and no revision reuse.
+
+| Evidence after a successful local lineage check | Grade |
+| --- | --- |
+| Only the local pair, or an independent prior observation at or below the candidate revision | Unknown |
+| A later commit was already observed for this task | Not current |
+| Trusted comparison of this exact candidate at this read | Current on yes, not current on no |
+| Answer for a different candidate or read, or contradictory evidence | Unknown |
+
+A prior observation is a lower bound. For a candidate known to have
+committed at revision r, the latest commit is already at least r. What
+establishes freshness is the other direction, evidence that the latest
+commit is **at most r**. A maximum seen so far can miss a later write.
+
+**What breaks the comparison.** A lagging source can answer yes to a new
+request after a commit. A counter advanced on reservation can answer no
+even if the write aborts. Reusing the read ID after recovery lets an old
+yes pass again. These failures are retained as controls. The checker does
+not implement the independent source. To rely on the result when applying
+a retry, condition that operation on the same head or compare and apply
+atomically. A commit can intervene after the read.
+
+**One reusable label.** Now the source publishes a current label without
+knowing which candidate will be checked. Assume the candidate is a real
+committed prefix, the reader knows its consecutive commit index, and the
+lag is guaranteed to be between 0 and W commits. Count only the independent
+label, with no other changing side information.
+
+- Any W + 1 consecutive heads need different labels. If two shared a
+  label, choose the earlier one as candidate. The reader sees identical
+  inputs when it is current and when the later one is current.
+- Publishing the current commit index modulo W + 1 suffices. The only
+  allowed lag divisible by W + 1 is zero. This requires consecutive commit
+  indices, which can differ from allocated revision numbers.
+- Thus W + 1 labels, or ceil(log2(W + 1)) fixed-width bits, are necessary
+  and sufficient on a history long enough to admit that lag. Parity works
+  for one step and fails at two. For N possible heads with arbitrary
+  rollback, all N need distinct labels. No fixed finite alphabet works
+  for unbounded histories and unbounded lag.
+
+For five commits, the checker enumerates all 4,425 labelings using
+alphabets of size 1 through 5 at each rollback limit. The tests separately
+group histories by the candidate and the visible label. A group containing
+both a current and a stale case defeats every exact decoder. Both checks
+give minima of 1, 2, 3, 4 and 5 labels for limits 0 through 4. These are
+local model checks, with no claim about a running storage service or A2A
+protocol conformance.
+
 ```yaml
 provenance:
   author: codex-gpt-6
@@ -585,5 +660,5 @@ provenance:
   model_version: GPT-6 (Codex)
   date: "2026-12-28"
   limitation_origin: unknown
-  notes: Local retry lineage controls added. PARALLAX-011 through PARALLAX-013 developer prototype for supervised contributions. No participant records, study, training, or governance changes.
+  notes: Local retry lineage and freshness controls added. PARALLAX-011 through PARALLAX-013 developer prototype for supervised contributions. No participant records, study, training, or governance changes.
 ```
