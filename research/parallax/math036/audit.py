@@ -87,6 +87,16 @@ def witness(d):
     assert max(map(abs, p)) <= 1
     b = wave.mean(lambda s: s*p[(s-1)//2])
     drop = 2*sum(max(0, a-y) for a,y in zip([0]+p,p))
+    if d in (11,35):
+        # The monotone witness must be scaled down to exactly the same band.
+        row = [y*B/b for y in p]
+        full = [-y for y in reversed(row)]+row
+        variance = wave.mean(lambda s: row[(s-1)//2]**2)
+        influence = sum(comb(N-1,i)*(full[i+1]-full[i])**2 for i in range(N))/2**(N+2)
+        ratio = (9*d)**2 * influence/variance**2
+        lo = {11:5761152, 35:58984123}[d]
+        assert lo < ratio*100000 < lo+1
+        print('Physical degree and ratio',9*d,float(ratio))
     return b, drop
 
 

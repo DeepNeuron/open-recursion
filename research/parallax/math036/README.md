@@ -89,6 +89,41 @@ coefficient is nonzero. External randomness independent of the inputs
 cannot improve the expectation since one can fix the random tape.
 This bound does not apply to a network with hidden storage or feedback.
 
+### Direct Song–Yue test
+
+For a nonconstant bounded output use [the previous normalization](../math025/PROOF.md),
+$R=D^2M/V^2$ with variance $V$ and maximum physical influence $M$.
+Each selected decoded block has maximum internal influence $1/2$.
+Conditioning on the other blocks multiplies the logical influence by
+this factor.
+
+**Linear memory.** For $Y=c+\sum w_i X_i$ with arbitrary real weights,
+the box implies $\sum |w_i|\le1$. Put $m=\max |w_i|$. Then
+$V=\sum w_i^2\le m$, $M=m^2/2$ and $D=9$. Thus $R\ge81/2$.
+Equal averaging attains this for every length. The variance loss
+exactly offsets the small influences in this ratio.
+
+**One-bit memory.** A deterministic fold on $k$ essential fresh signs
+has exact logical degree $k$. A truth table using both inputs has
+nonzero mixed contrast. Multiplication of the previous register by
+the fresh sign therefore extends its full-support coefficient.
+A unary or constant gate copies, negates or resets the support.
+This is induction starting at a constant and includes parity gates.
+Hence $D=9k$. By summing squared Walsh coefficients, total logical
+influence counts each nonconstant term at least once. It is at least
+$V$ and at most $2kM$. Since $V\le1$, this gives $R\ge81k/2$.
+This assertion concerns the deterministic terminal bit, before any
+averaging over random tapes.
+
+For the two equal-alignment sign-only witnesses constructed below,
+the ratios are **57.61152–57.61153** at degree 99 and
+**589.84123–589.84124** at degree 315. These are examples, not
+extrema of the ratio. Python sums the squared outputs over all layers
+and uses the binomial mean of the squared adjacent difference divided
+by eight for $M$ (440 other signs). [Ratio.lean](Ratio.lean) checks
+the mixed contrast and the inequalities after clearing denominators.
+The real-weight argument and the Fourier identities are written proofs.
+
 ## 2. What a strong response needs
 
 Now use the [fixed wave](../math026/PROOF.md) and allow any unit-bounded

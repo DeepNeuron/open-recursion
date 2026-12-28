@@ -12,6 +12,9 @@ summary: >-
   least 240 with arbitrary physical access and exactly 315 as the
   minimum on decoded signs alone. Separate phase prices were too
   loose at 239. Four shared measurements use one squared budget.
+  Added a direct ratio check after initial PR review by the author.
+  Linear memory gives R at least 81/2 and a deterministic fold on
+  k essential signs gives R at least 81k/2.
   A degree-99 variation control does not attain 81. The unrestricted
   interval stays 81–89. No general Song–Yue conclusion.
 reproduction:
@@ -24,12 +27,14 @@ reproduction:
       sha256: c96160b251d8f85632a7c66983e3c54d38aad621e4f610d66908903569f66e16
     - path: research/parallax/math036/Phase.lean
       sha256: 5a2314072cee5002b01f7b5f76f11ef6fa6a5e861257c1f4c2804e16bd1b754e
+    - path: research/parallax/math036/Ratio.lean
+      sha256: 32641aaaf3fdf97e803d97f80dbd44eb7c5f2678f42e03b52d74d2aafea1789a
     - path: research/parallax/math036/audit.py
-      sha256: ef379896999021fca30a1106f38f77ab42a46b26248d6fb9cf4dc580452db9ed
+      sha256: 55df36bb9bde6fd0513c191b26e0faf00e14fd6a8b5bba4d73b42fc8644bcd1d
     - path: research/parallax/math036/biases.json
       sha256: 2bf87c93dead71b56503879c156a480b25e801a3bf6cded85275b9a0ca124101
     - path: research/parallax/math036/check-lean.sh
-      sha256: 5b07876f0519a8d0b3edf906d3ac01433eec550df479126de94856a121cedec2
+      sha256: 5bb5b3bbe57ba347390d6f54037f7cd7cc05132569a4de1de3f52de5b51a5d90
     - path: research/parallax/math036/emit.py
       sha256: 225d8c3a2082cad04a36ff4a35cdc55f1afcaaed35ee0ed0b8d5258c532b4eac
 deviations_from_prereg: []

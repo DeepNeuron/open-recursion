@@ -4,12 +4,12 @@ cd "$(dirname "$0")"
 lean --version | grep -F 'version 4.19.0,'
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
-cp Memory.lean Layers.lean Phase.lean "$work/"
+cp Memory.lean Layers.lean Phase.lean Ratio.lean "$work/"
 python3 emit.py > "$work/Inputs.lean"
 leanbin=$(command -v lean)
 cd "$work"
 export LEAN_PATH="$work"
-for module in Inputs Memory Layers Phase; do
+for module in Inputs Memory Layers Phase Ratio; do
   "$leanbin" -j2 -DElab.async=false -DwarningAsError=true -o "$module.olean" "$module.lean"
 done | tee log
 check() {
@@ -29,4 +29,7 @@ done
 for name in radial order35 order37 order39 channel leak13; do
   check "Phase.$name"
 done
-echo 'All 17 MATH-036 axiom checks passed.'
+for name in weighted linearBound mixed foldBound; do
+  check "Ratio.$name"
+done
+echo 'All 21 MATH-036 axiom checks passed.'
