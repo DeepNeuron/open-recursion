@@ -139,3 +139,33 @@ def test_synthetic_collection_and_lean(monkeypatch, tmp_path):
     collect.collect(None, None, tmp_path)
     assert json.loads((tmp_path/"aggregate.json").read_text()) == expected
     assert set(expected) == {"calls", "tokens", "roles", "blocks", "confusion"}
+
+
+def test_exhaustive_crossed_response_space():
+    from itertools import product
+
+    for k in p.POSITIONS:
+        for bits in product((True, False), repeat=4):
+            for loc in product(range(5), repeat=4):
+                gold = [0, k, k, 0, 4]
+                result = s.summarize(gold, [*bits, False], [*loc, 4])
+                cell = dict(zip(s.FIELDS, result, strict=True))
+                expected = bits == (True, False, False, True)
+                assert cell["audit_four"] == expected
+                assert cell["joint_four"] == (expected and loc == (0, k, k, 0))
+                assert (cell["accepted_clean"] + cell["rejected_bad"] + cell["inverted"]
+                        == 2 + cell["paired"])
+                if cell["joint_four"]:
+                    assert cell["changed_rules"] == 2
+
+
+def test_public_schema():
+    from calibration.hermes_desk.p050b.replay import claims
+
+    data, _ = s.score(fixture())
+    assert list(claims(data))[-1].endswith("true := by decide")
+    with pytest.raises(ValueError):
+        list(claims(dict(data, rows=[])))
+    data["blocks"][0]["joint_bad"] = False
+    with pytest.raises(ValueError):
+        list(claims(data))
