@@ -1,0 +1,54 @@
+id: RES-4218
+prereg: PRE-4218
+status: reported
+outcome: supports
+summary: >-
+  Of the 218 matched pairs, 212 stall on both sides under the review
+  rule and 19 under naked plus hidden singles. Six correct twins solve
+  under the original rule. Cell search and exact cover agree on all
+  1,218 counts. Exploratory unit matching leaves seven joint stalls,
+  intersection deductions leave six and a single level of pivot
+  branching plus propagation exposes all remaining contradictions.
+  Reversed candidate count scores 133/218 with half-ties after inspection.
+  These finite controls do not establish deep search or neural performance.
+reproduction:
+  command: cd research/nano-recursion/v1.2 && python audit.py && python challenge.py && bash check.sh
+  environment: Python 3.12.16, Lean 4.19.0 with leanc, Linux x86_64. Optional source regeneration used NumPy 2.3.5.
+  artifacts:
+    - path: research/nano-recursion/v1.2/Proof.lean
+      sha256: 52cbd87c31221c9340f969b15f0f7d80bdfb7ca54debf6948451da23763164a9
+    - path: research/nano-recursion/v1.2/README.md
+      sha256: e73a234e512c544d53253522ce15a285d6b6f685eeb0262d35ad2ee8e8dd9aa2
+    - path: research/nano-recursion/v1.2/Run.lean
+      sha256: 66498c95dbe76b5544cd885c2cb8d6ebff907df21627172a469cf01f72010556
+    - path: research/nano-recursion/v1.2/Singles.lean
+      sha256: 22dd62906720f4f5bdf79ff5801e89139799164800c602b19139c22c3ed9b231
+    - path: research/nano-recursion/v1.2/audit.py
+      sha256: 402babab7e84514bce8991e10946cfd1be2eeecf1b05bf08c73a42ad8797f413
+    - path: research/nano-recursion/v1.2/challenge.py
+      sha256: b4b20538e55e15689d9aa1c6e493a1079dfd51e889e7915e830cbbd7540205eb
+    - path: research/nano-recursion/v1.2/check.sh
+      sha256: fc4c152ae5b77c5cfbc17332feb1fa291da3a768506219045d882baf01fb181b
+    - path: research/nano-recursion/v1.2/pairs.txt
+      sha256: 0892f50c4ff42458bbc7fd991137ac6a1d6b1aa544d8b3bd26fe6f9a79ca9e06
+    - path: research/nano-recursion/v1.2/pivots.json
+      sha256: 6de7b406a2a8381fd0d2995467539160b88079c8a39471461c29218b4f69ff9d
+    - path: research/nano-recursion/v1.2/rebuild.py
+      sha256: 8a0202e90a8451ef392f6b2140a445170cb9d1e932dbe7eb42efc0e53ef1c492
+    - path: research/nano-recursion/v1.2/sources.txt
+      sha256: 7dc4cb51c7fc1f4abd89f06594c6f4255f79f30aee65ea8614b2c5b410b8e4ff
+    - path: research/nano-recursion/v1.2/strata.json
+      sha256: 85cb30844e020ff07d180316adf45ecb49bf80b6e23178e8ea588dce9b5e581c
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-28"
+  limitation_origin: unknown
+  notes: >-
+    Derived from Ryan Bethencourt's PR 276 generator. Same-author checks
+    using different implementations. The 218 were known before registration.
+    The stronger matching, intersections, pivot search and shallow cues
+    are exploratory. Kernel proofs cover general soundness and the paired
+    implication. Lean execution covers all twins and both singles counts.

@@ -1,0 +1,30 @@
+id: PRE-4218
+hypothesis: H-4218
+risk_class: routine
+risk_class_rationale: Offline finite puzzle checks. No training, external actions or model changes.
+design: >-
+  Use sudoku_data.py from PR 276 at 596811dbe93ca02f82bba359dcec89304d65b416,
+  seeds 6202 and 7302. Reconstruct all 500 hard sources. Filter only on
+  the corrupted board stalling under the review rule (duplicate, empty
+  domain, missing digit support and synchronous naked singles). Insert
+  the solution digit at the identical position for its twin. Keep all
+  218 pairs regardless of subsequent shortcuts.
+metrics:
+  - Counts of both-stall pairs under the review rule and with hidden singles added.
+  - Exact completion counts capped at two for sources and both members.
+  - Exploratory stronger local rules, shallow paired clues and mutation controls.
+analysis_plan: >-
+  Use separate exact-cover and cell-search implementations. For the
+  primary endpoint require both boards to remain incomplete with no
+  contradiction or forced cell or unit digit. Test for label shortcuts
+  and audit source membership. Check the mathematical implication from
+  uniqueness in Lean and state the executable verification boundary.
+stop_conditions:
+  - Stop on a source mismatch, invalid pair or solver disagreement. No resampling.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-28"
+  limitation_origin: unknown
+  notes: The review already identified 218 survivors. Twin and stronger-rule results unknown at registration.
