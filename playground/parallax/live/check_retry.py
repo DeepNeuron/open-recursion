@@ -89,6 +89,7 @@ def check_controls():
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--coordination", action="store_true", help="Check a two-store retry")
     mode.add_argument("--atomic", action="store_true", help="Race local SQLite retry writes")
     mode.add_argument("--scope", action="store_true", help="Compare local retry-scope pairs only")
     mode.add_argument("--restarts", action="store_true", help="Check repeated local restores")
@@ -131,6 +132,13 @@ if __name__ == "__main__":
             from retry_atomic import check_atomic
 
         check_atomic()
+    elif args.coordination:
+        if __package__:
+            from .retry_coordination import check_coordination
+        else:
+            from retry_coordination import check_coordination
+
+        check_coordination()
     else:
         if args.vectors is not None:
             check(args.vectors)

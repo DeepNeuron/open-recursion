@@ -569,6 +569,11 @@ one result. The local conflict cannot undo the other search. An external
 effect needs its own enforcement at use, and repeated delivery needs a
 stable operation identity. This fixture sends no requests to an A2A server.
 
+The [two-store follow-up](retry_coordination.md) tests what happens when
+the receiver can commit an effect and its receipt together while the
+authorizer holds the checked state. Run it with
+`python -m playground.parallax.live.check_retry --coordination`.
+
 ### Which checkpoint belongs to this retry?
 
 Run the [local comparison](retry_lineage.py) with Python alone.
