@@ -1,0 +1,72 @@
+id: RES-5822
+prereg: PRE-5822
+status: reported
+outcome: supports
+summary: All 1632 synthetic calls completed, 142,232 model-reported tokens. The six desk roles using
+  three fixed models extracted 53/96 entries correctly, with 9/48 perfect rules. With those rules,
+  97/192 decisions were correct, versus 96/192 absent. 42 gains and 41 losses give +1/192. The supplied
+  correct rule yielded 99/192 and the stale one 93/192. The result applies to forced inclusion of
+  example-derived rules on this lookup panel. No autonomous skill creation, natural routing, generalization
+  to new marks or independent replication was tested.
+reproduction:
+  command: From repository root run bash calibration/hermes_desk/skill_value/check.sh and python -m
+    pytest tests/test_skill_value.py -q. See METHOD.md for fresh collection. Protocol frozen at 04e36669c3410c09b60615c4f7077f2d15b8b7ea.
+  environment: Linux x86-64 CPU, Python 3.12.16, Hermes 281d3248d87732f7cea77866ff619af5b6e7fbb2,
+    local llama.cpp b6062, 4 threads, one slot, 2048 context, batch and microbatch 256. Qwen2.5 0.5B
+    Q4_K_M, Qwen3 0.6B Q8_0 and SmolLM2 360M Q8_0. Lean 4.19.0 Std for replay.
+  artifacts:
+  - path: .github/workflows/hermes-skill-value-lean.yml
+    sha256: 777f4c9f5a9411c1807b37bc5ec5ddfb10bc7bb9ff44f9d3a988d3c2f6e8c98e
+  - path: calibration/hermes_desk/benchmark.py
+    sha256: 3c9d1eb103501b263b1326c5537c4036d994134a5d2ccb269b44d271bc60770e
+  - path: calibration/hermes_desk/collect.py
+    sha256: 171b26913f11d7c519748a546e1f0c271cde0820f5da9f422f8e98062255cce2
+  - path: calibration/hermes_desk/p053/protocol.py
+    sha256: 593dde4d9f966cc1c9a96667ade94b2f77679600c8ab8c68b351c08aad2d0fd5
+  - path: calibration/hermes_desk/p055/collect.py
+    sha256: 7600109696789eb02027720c5178338d4da955e3590b2492d252f258c0c266aa
+  - path: calibration/hermes_desk/skill_value/METHOD.md
+    sha256: 55623930219201191b902abadf8e8f23781fa61b40a4df8e10f5ae1a33a128de
+  - path: calibration/hermes_desk/skill_value/README.md
+    sha256: a9ad165b1752dae357ffdc3f83baff0fb04efbc793aba79c59b7f5c6e8d85d9d
+  - path: calibration/hermes_desk/skill_value/Replay.lean
+    sha256: 9276195d491ede16ac952fbe7ab896fa2b4361ae68344fd7eb476955c37621b1
+  - path: calibration/hermes_desk/skill_value/SkillValue.lean
+    sha256: ed25a91e7e360763be685f78ac13f0ff400721aab4ca0e35d764c09e913b1d57
+  - path: calibration/hermes_desk/skill_value/__init__.py
+    sha256: 9657746730c12346488c72b726259f750d80a48f9cb528d3f58c10f81aba3f7f
+  - path: calibration/hermes_desk/skill_value/check.sh
+    sha256: 2473ec622fb9a043d9b062620ebc561e0cf4bfbe2b25c9920b6e985f73e50e8e
+  - path: calibration/hermes_desk/skill_value/collect.py
+    sha256: a4bb97fea6d38ab205ed5df19b0f9c8e58a8d697132676a461dd840807924057
+  - path: calibration/hermes_desk/skill_value/delivery/hermes_skill_delivery.jsonl
+    sha256: b2546c21e68ad9b7b54bc24a97616afd1d33190929fff40a06ca3b9185ad5525
+  - path: calibration/hermes_desk/skill_value/delivery/hermes_skill_delivery.py
+    sha256: 3f0bc59e897cf21024f46f05c55a8e34cbb14ef54af10ae5c2ce97c2f64d5422
+  - path: calibration/hermes_desk/skill_value/dispatch.py
+    sha256: b3f11cf431c9a27c8e42ac7a4239dd6920e86cfc22297bc655e57dd21a108bba
+  - path: calibration/hermes_desk/skill_value/protocol.py
+    sha256: 190c2fc5776bd98b4c1a79d365f4736b59d3c82cd39f2780480c1326fc1899d0
+  - path: calibration/hermes_desk/skill_value/rerun.sh
+    sha256: 53b07113f0e183b86413c1066639ff4c3d9c5909973fe45db5eb6af486109fbb
+  - path: calibration/hermes_desk/skill_value/responses.csv
+    sha256: 62812e220495cf2e44c1b6b17be81f42d2bf40d897f446beb576e068ca780aa4
+  - path: calibration/hermes_desk/skill_value/score.py
+    sha256: d1d3e16e5d2f3d22294bbab0ca0b85210199eecf25e86b6c25b40b990c14d251
+  - path: calibration/hermes_desk/skill_value/scores.json
+    sha256: b951b4b624efe97b7fa894529e749c5c4e4a9877baa510c5921fb8e177d2bab6
+  - path: hypotheses/H-5822.yaml
+    sha256: 2f9de853d771b1c2d0538bd79370a673e36eb985f46caa1bf45e42d1352544bb
+  - path: prereg/PRE-5822.yaml
+    sha256: 25ee0e60a993a838cf80d1b621c02c0447450c5ef887c1e1f547e26c987ef74f
+  - path: tests/test_skill_value.py
+    sha256: 7578f8386f0d2b63c5758ed2fd0db863fc917e883f5b3aba4c92593ca9c073b8
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown
+  notes: Same-author report. The identical-body comparison between learned and fixed skills was added
+    as an exploratory diagnostic during collection. It does not affect the verdict.

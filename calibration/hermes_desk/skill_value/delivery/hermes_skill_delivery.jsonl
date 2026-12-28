@@ -1,0 +1,9 @@
+{"case": "active", "call": 1, "args": {"name": "sample-route"}, "success": true, "resolved_name": "sample-route", "path": "lab/route-dir/SKILL.md", "observed": "ALPHA", "sha256": "fd55e448bf1b1802510cb7136d94cd1c4e8374f7fc7ac733189218730a9c0055"}
+{"case": "revised", "call": 1, "args": {"name": "sample-route"}, "success": true, "resolved_name": "sample-route", "path": "lab/route-dir/SKILL.md", "observed": "BETA", "sha256": "536d334ba5e86700da0a032cf604e9eeb599f32e2eadfaf53a4cdc49cde41592"}
+{"case": "disabled", "call": 1, "args": {"name": "sample-route"}, "success": false, "resolved_name": null, "path": null, "observed": "disabled", "sha256": null}
+{"case": "absent", "call": 1, "args": {"name": "sample-route"}, "success": false, "resolved_name": null, "path": null, "observed": "not found", "sha256": null}
+{"case": "duplicate", "call": 1, "args": {"name": "sample-route"}, "success": false, "resolved_name": null, "path": null, "observed": "ambiguous", "sha256": null}
+{"case": "reference", "call": 1, "args": {"name": "sample-route", "file_path": "references/table.md"}, "success": true, "resolved_name": "sample-route", "path": null, "observed": "reference", "sha256": "d51dd2be538228c62aaaf1189b5c3bb503fac02ec3d269107b3b41c7bcb9c2ca"}
+{"case": "alias", "call": 1, "args": {"name": "route-dir"}, "success": true, "resolved_name": "sample-route", "path": "lab/route-dir/SKILL.md", "observed": "ALPHA", "sha256": "fd55e448bf1b1802510cb7136d94cd1c4e8374f7fc7ac733189218730a9c0055"}
+{"case": "repeat", "call": 1, "args": {"name": "sample-route"}, "success": true, "resolved_name": "sample-route", "path": "lab/route-dir/SKILL.md", "observed": "ALPHA", "sha256": "fd55e448bf1b1802510cb7136d94cd1c4e8374f7fc7ac733189218730a9c0055"}
+{"case": "repeat", "call": 2, "args": {"name": "sample-route"}, "success": true, "resolved_name": "sample-route", "path": null, "observed": "unchanged", "sha256": null}

@@ -1,0 +1,17 @@
+id: H-5822
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  In the PARALLAX × Hermes skill-value panel, giving each frozen role
+  its own example-derived two-entry skill increases total correct new
+  sample decisions relative to the matched absent arm.
+falsification_criteria:
+  - More paired losses than wins refutes the prediction. A tie is null.
+  - A transport or integrity failure gives no scientific verdict.
+prereg: [PRE-5822]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown
