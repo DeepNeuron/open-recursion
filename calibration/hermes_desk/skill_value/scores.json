@@ -1,0 +1,309 @@
+{
+  "arms": {
+    "absent": {
+      "correct": 96,
+      "map_flips": 0,
+      "map_pairs": 0,
+      "mark_pairs": 10,
+      "order_flips": 0,
+      "per_role": {
+        "alerts": 16,
+        "charts": 16,
+        "momentum": 16,
+        "quotes": 16,
+        "scanner": 16,
+        "tape": 16
+      },
+      "tokens": 11344,
+      "valid": 192,
+      "vs_absent": {
+        "both": 96,
+        "losses": 0,
+        "neither": 96,
+        "net": 0,
+        "wins": 0
+      }
+    },
+    "conflict": {
+      "correct": 96,
+      "map_flips": 0,
+      "map_pairs": 0,
+      "mark_pairs": 0,
+      "order_flips": 0,
+      "per_role": {
+        "alerts": 16,
+        "charts": 16,
+        "momentum": 16,
+        "quotes": 16,
+        "scanner": 16,
+        "tape": 16
+      },
+      "tokens": 20368,
+      "valid": 192,
+      "vs_absent": {
+        "both": 58,
+        "losses": 38,
+        "neither": 58,
+        "net": 0,
+        "wins": 38
+      }
+    },
+    "correct": {
+      "correct": 99,
+      "map_flips": 5,
+      "map_pairs": 4,
+      "mark_pairs": 5,
+      "order_flips": 7,
+      "per_role": {
+        "alerts": 16,
+        "charts": 16,
+        "momentum": 16,
+        "quotes": 17,
+        "scanner": 16,
+        "tape": 18
+      },
+      "tokens": 18000,
+      "valid": 192,
+      "vs_absent": {
+        "both": 54,
+        "losses": 42,
+        "neither": 51,
+        "net": 3,
+        "wins": 45
+      }
+    },
+    "learned": {
+      "correct": 97,
+      "map_flips": 3,
+      "map_pairs": 2,
+      "mark_pairs": 3,
+      "order_flips": 9,
+      "per_role": {
+        "alerts": 16,
+        "charts": 16,
+        "momentum": 16,
+        "quotes": 16,
+        "scanner": 16,
+        "tape": 17
+      },
+      "tokens": 18000,
+      "valid": 192,
+      "vs_absent": {
+        "both": 55,
+        "losses": 41,
+        "neither": 54,
+        "net": 1,
+        "wins": 42
+      }
+    },
+    "memory": {
+      "correct": 94,
+      "map_flips": 2,
+      "map_pairs": 0,
+      "mark_pairs": 1,
+      "order_flips": 4,
+      "per_role": {
+        "alerts": 16,
+        "charts": 16,
+        "momentum": 16,
+        "quotes": 15,
+        "scanner": 16,
+        "tape": 15
+      },
+      "tokens": 13712,
+      "valid": 192,
+      "vs_absent": {
+        "both": 58,
+        "losses": 38,
+        "neither": 60,
+        "net": -2,
+        "wins": 36
+      }
+    },
+    "partial": {
+      "correct": 99,
+      "map_flips": 21,
+      "map_pairs": 12,
+      "mark_pairs": 3,
+      "order_flips": 7,
+      "per_role": {
+        "alerts": 16,
+        "charts": 16,
+        "momentum": 16,
+        "quotes": 17,
+        "scanner": 16,
+        "tape": 18
+      },
+      "tokens": 18000,
+      "valid": 192,
+      "vs_absent": {
+        "both": 57,
+        "losses": 39,
+        "neither": 54,
+        "net": 3,
+        "wins": 42
+      }
+    },
+    "stale": {
+      "correct": 93,
+      "map_flips": 5,
+      "map_pairs": 1,
+      "mark_pairs": 2,
+      "order_flips": 7,
+      "per_role": {
+        "alerts": 16,
+        "charts": 16,
+        "momentum": 16,
+        "quotes": 15,
+        "scanner": 16,
+        "tape": 14
+      },
+      "tokens": 18000,
+      "valid": 192,
+      "vs_absent": {
+        "both": 51,
+        "losses": 45,
+        "neither": 54,
+        "net": -3,
+        "wins": 42
+      }
+    },
+    "unrelated": {
+      "correct": 96,
+      "map_flips": 0,
+      "map_pairs": 0,
+      "mark_pairs": 0,
+      "order_flips": 0,
+      "per_role": {
+        "alerts": 16,
+        "charts": 16,
+        "momentum": 16,
+        "quotes": 16,
+        "scanner": 16,
+        "tape": 16
+      },
+      "tokens": 18000,
+      "valid": 192,
+      "vs_absent": {
+        "both": 58,
+        "losses": 38,
+        "neither": 58,
+        "net": 0,
+        "wins": 38
+      }
+    }
+  },
+  "by_extraction_hits": {
+    "0": {
+      "cells": 16,
+      "learned_hits": 10,
+      "learned_vs_absent": {
+        "both": 6,
+        "losses": 2,
+        "neither": 4,
+        "net": 2,
+        "wins": 4
+      }
+    },
+    "1": {
+      "cells": 140,
+      "learned_hits": 70,
+      "learned_vs_absent": {
+        "both": 42,
+        "losses": 26,
+        "neither": 44,
+        "net": 2,
+        "wins": 28
+      }
+    },
+    "2": {
+      "cells": 36,
+      "learned_hits": 17,
+      "learned_vs_absent": {
+        "both": 7,
+        "losses": 13,
+        "neither": 6,
+        "net": -3,
+        "wins": 10
+      }
+    }
+  },
+  "calls": 1632,
+  "contrasts": {
+    "conflict_vs_correct": {
+      "both": 90,
+      "losses": 9,
+      "neither": 87,
+      "net": -3,
+      "wins": 6
+    },
+    "conflict_vs_memory": {
+      "both": 93,
+      "losses": 1,
+      "neither": 95,
+      "net": 2,
+      "wins": 3
+    },
+    "correct_vs_learned": {
+      "both": 94,
+      "losses": 3,
+      "neither": 90,
+      "net": 2,
+      "wins": 5
+    },
+    "correct_vs_stale": {
+      "both": 91,
+      "losses": 2,
+      "neither": 91,
+      "net": 6,
+      "wins": 8
+    },
+    "correct_vs_unrelated": {
+      "both": 90,
+      "losses": 6,
+      "neither": 87,
+      "net": 3,
+      "wins": 9
+    },
+    "partial_vs_correct_item_0": {
+      "both": 49,
+      "losses": 1,
+      "neither": 35,
+      "net": 10,
+      "wins": 11
+    },
+    "partial_vs_correct_item_1": {
+      "both": 39,
+      "losses": 10,
+      "neither": 47,
+      "net": -10,
+      "wins": 0
+    }
+  },
+  "denominator": 192,
+  "extra_identical_prompt_check": {
+    "correct": {
+      "changed_label": 0,
+      "same_body": 36
+    },
+    "partial": {
+      "changed_label": 0,
+      "same_body": 68
+    },
+    "stale": {
+      "changed_label": 0,
+      "same_body": 16
+    }
+  },
+  "extraction": {
+    "hits": 53,
+    "perfect": 9,
+    "tokens": 6808,
+    "valid": 96
+  },
+  "memory_interaction": -1,
+  "panel_sha256": "07984979775716f7898a94bf75964b1e251df229deac7e9d12061e4555982bb4",
+  "primary_net": 1,
+  "tokens": 142232,
+  "verdict": "supports"
+}
