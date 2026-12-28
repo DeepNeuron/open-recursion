@@ -1,0 +1,32 @@
+{
+  "costs": {
+    "exact_adaptive": {
+      "2": 1488,
+      "3": 192,
+      "X": 2416
+    },
+    "exact_fixed": {
+      "2": 912,
+      "3": 768,
+      "X": 2416
+    },
+    "tier_adaptive": {
+      "1": 1352,
+      "2": 1056,
+      "X": 1688
+    },
+    "tier_fixed": {
+      "1": 1352,
+      "2": 864,
+      "3": 192,
+      "X": 1688
+    }
+  },
+  "strict_gaps": {
+    "adaptive_exact": 576,
+    "adaptive_tier": 192,
+    "tier_adaptive": 1008,
+    "tier_fixed": 1200,
+    "tier_only": 728
+  }
+}

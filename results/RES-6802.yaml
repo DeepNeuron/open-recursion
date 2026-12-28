@@ -1,0 +1,65 @@
+id: RES-6802
+prereg: PRE-6802
+outcome: supports
+status: reported
+summary: >-
+  Lean verified the zero-error support criterion, the separating-bit
+  equivalence, the conflict-pair criterion and the condition for a
+  particular positive tier. A missing separator cannot be repaired by
+  adaptive repetitions of the same deterministic menu. Lean and Python
+  agreed on every row across 4,096 ordered test triples. The registered
+  triple (3,1,4) cost 3 fixed and 2 adaptive for exact recovery and 1
+  for the threshold by either strategy. Exact recovery was impossible
+  for 2,416 triples and the threshold for 1,688. The 728 remaining
+  threshold-only cases distinguish the decisions. Among finite costs
+  adaptation strictly saved questions on 576 exact and 192 threshold
+  menus. Switching targets strictly saved questions on 1,200 fixed and
+  1,008 adaptive menus with both costs finite. Repeated tests and equal
+  marginal supports can hide conflicting ceilings. One branch may
+  distinguish while another remains ambiguous. Additional exploratory
+  decoder enumeration agreed with disjointness in all 9 binary and 225
+  four-symbol support pairs (2 and 50 solvable respectively). No real
+  separating observation, release authority or safety claim follows.
+reproduction:
+  command: >-
+    From the repository root run bash research/parallax/diffusion_evidence/check.sh
+    and python -m pytest tests/test_diffusion_evidence.py -q.
+  environment: >-
+    Linux x86-64, Python 3.12.16, Lean 4.19.0 with Std and the governance
+    value module from PR 343 at d46f7683e0a493deff71f3d8e8eb9e2afbdbfcb4.
+  artifacts:
+    - path: hypotheses/H-6802.yaml
+      sha256: 97d897e07079a07b9ee90494e831cdc920f5467bf1ccec93287188ce8c8e786f
+    - path: prereg/PRE-6802.yaml
+      sha256: 91450063cb0464e82274b5743e93c9e42df0979d5dae1d8ab4f0c2a2badf6002
+    - path: research/parallax/diffusion_evidence/Evidence.lean
+      sha256: 5615c83c06a45f880f6764f4e2d1145481582a46d9c5211b4d4826a52151c884
+    - path: research/parallax/diffusion_evidence/Panel.lean
+      sha256: 02983897753cf6466501c43f69cc48a8dc35996c553ce6694fb6143470f1502e
+    - path: research/parallax/diffusion_evidence/README.md
+      sha256: 0de9f9bcd3332c5c060c39f0d66e8e7d68bc4611b040990f6fa1abf516b4352f
+    - path: research/parallax/diffusion_evidence/Replay.lean
+      sha256: 3f28a543b6151448d4dc9f5bc1dda0742a1857fb43b6630e0a2fa7f43fd1ba33
+    - path: research/parallax/diffusion_evidence/check.sh
+      sha256: 708a83f53fccc80d81c446dab99845f858a41b1b3c2cfdb03ff67850ae8b86b8
+    - path: research/parallax/diffusion_evidence/counts.json
+      sha256: 5c7c5e9508f4373ab0b6104c586687551c6a5a4f193f7b4be440840e14795eba
+    - path: research/parallax/diffusion_evidence/lean-toolchain
+      sha256: 55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea
+    - path: research/parallax/diffusion_evidence/oracle.py
+      sha256: 7c9258107a725de04f1338e5d028736c1720bd5aa77bc357d5b17188b42baf67
+    - path: tests/test_diffusion_evidence.py
+      sha256: 7162707d59a115f5ebfcf34a23d9928711fb83e058163d6fd116cab301c30f7b
+    - path: research/parallax/governance_value/Governance.lean
+      sha256: ec4c3534bad35f124b6cf442d47947ad2c76222e19ce65d5145ce46093b9ada3
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-28"
+  limitation_origin: unknown
+  notes: >-
+    Author-run same-model evidence pending independent reproduction.
+    Alternative algorithms share one author. No live experiment, training,
+    operational permission, policy adoption or disclosure of test subjects.

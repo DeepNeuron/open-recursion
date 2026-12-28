@@ -1,0 +1,36 @@
+id: PRE-6802
+hypothesis: H-6802
+risk_class: routine
+risk_class_rationale: >-
+  Synthetic finite ordinal models and pure Lean proofs only. No model
+  training, live evaluations, disclosure tooling or operational changes.
+design: >-
+  Fix one initial record and four worlds with singleton ceilings
+  0, 1, 2, 3 from the governance value prefix rule under cap 3
+  and limit 1. Enumerate all 4096 ordered triples of Boolean tests
+  on these worlds, repetitions allowed. Index a test by the four
+  bits of an integer 0..15, least significant bit for world 0.
+  For each triple compute the minimum fixed subset size and minimum
+  worst-case adaptive depth with unit costs, for exact recovery and
+  separately for deciding ceiling at least 2. Include impossible menus.
+  Compare Lean using conflicting pairs and bounded tree search against
+  Python using transcript grouping and recursive partition costs.
+  Separately prove the general observation-support criterion in Lean
+  and challenge it with ambiguous and correlated evidence.
+metrics:
+  - Exact row agreement on all four minima, counts by cost including impossible, and numbers of strict improvements.
+  - For masks 3,1,4 predict exact fixed 3, adaptive 2 and threshold fixed and adaptive 1.
+analysis_plan: >-
+  Require row equality throughout and both strict gaps on the named
+  triple. An unavailable solution counts separately from all finite
+  costs. Distinguish realized evidence for a lower bound from uniform
+  identification. Challenge constant or redundant tests, overlapping
+  possible outcomes and correlation. No inference of empirical safety.
+stop_conditions:
+  - Freeze the grid, order, costs, policy and targets before execution. Preserve failures and discrepancies without dropping rows.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-28"
+  limitation_origin: unknown

@@ -1,0 +1,21 @@
+id: H-6802
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  PARALLAX. Zero-error recovery of a policy ceiling from an augmented
+  observation is possible exactly when conflicting worlds have disjoint
+  possible observations. For two initially indistinguishable worlds with
+  unequal ceilings, a single separating Boolean answer suffices and a
+  constant cannot suffice. For larger panels, minimum fixed and adaptive
+  query counts can differ, and deciding one tier can cost less than
+  recovering the exact ceiling.
+falsification_criteria:
+  - A counterexample under the stated assumptions, a grid mismatch, or failure of the registered strict gaps refutes the corresponding prediction.
+  - Incomplete evidence or execution failure is inconclusive.
+prereg: [PRE-6802]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-28"
+  limitation_origin: unknown
