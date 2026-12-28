@@ -1,0 +1,122 @@
+{
+  "cases": {
+    "oak": {
+      "uses": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "firstIncoming": 0,
+      "cut": "closed",
+      "retained": 2,
+      "escaping": 0,
+      "assertion": "unresolved",
+      "report": 0,
+      "shape": 0,
+      "sortedReport": 0
+    },
+    "fir": {
+      "uses": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "firstIncoming": 0,
+      "cut": "closed",
+      "retained": 2,
+      "escaping": 0,
+      "assertion": "unresolved",
+      "report": 0,
+      "shape": 0,
+      "sortedReport": 0
+    },
+    "ash": {
+      "uses": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "firstIncoming": 0,
+      "cut": "closed",
+      "retained": 2,
+      "escaping": 0,
+      "assertion": "unresolved",
+      "report": 0,
+      "shape": 0,
+      "sortedReport": 0
+    },
+    "elm": {
+      "uses": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "firstIncoming": 1,
+      "cut": "closed",
+      "retained": 2,
+      "escaping": 0,
+      "assertion": "unresolved",
+      "report": 1,
+      "shape": 0,
+      "sortedReport": 0
+    },
+    "yew": {
+      "uses": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "firstIncoming": 1,
+      "cut": "closed",
+      "retained": 2,
+      "escaping": 0,
+      "assertion": "unresolved",
+      "report": 1,
+      "shape": 0,
+      "sortedReport": 0
+    },
+    "pine": {
+      "uses": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "firstIncoming": 1,
+      "cut": "closed",
+      "retained": 2,
+      "escaping": 0,
+      "assertion": "unresolved",
+      "report": 1,
+      "shape": 0,
+      "sortedReport": 0
+    },
+    "escape": {
+      "uses": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "firstIncoming": 0,
+      "cut": "escape",
+      "retained": 1,
+      "escaping": 1,
+      "assertion": "unresolved",
+      "report": 2,
+      "shape": 1,
+      "sortedReport": 1
+    }
+  },
+  "sha256": {
+    "raw0.json": "fa96ff2f40c7a5e920e0c0107d85884ba497c1c209ecceaacc1ec904d0379e45",
+    "ports0.json": "242875f682d09463055e689a5d3face0e7b95957676aa3f07c3d0b7e43feb5f4",
+    "raw1.json": "e64358b4415afdc269da5750cfb50a4f1a99dca48bb576163e40bebe1b97090a",
+    "ports1.json": "55ae9a9f421e087cd25af3bccf55995b6971071daefaf8d03af9d9872454d2c5"
+  }
+}
