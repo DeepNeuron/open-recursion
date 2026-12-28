@@ -1,0 +1,85 @@
+{
+  "cases": {
+    "triangle": {
+      "sources": [
+        2,
+        0,
+        1
+      ],
+      "failed340": [
+        [
+          0,
+          1,
+          2
+        ]
+      ],
+      "assertion": "unresolved"
+    },
+    "reverseRing": {
+      "sources": [
+        1,
+        2,
+        0
+      ],
+      "failed340": [
+        [
+          0,
+          1,
+          2
+        ]
+      ],
+      "assertion": "unresolved"
+    },
+    "broken": {
+      "sources": [
+        0,
+        0,
+        1
+      ],
+      "failed340": [],
+      "assertion": "unresolved"
+    },
+    "shortcut": {
+      "sources": [
+        1,
+        0,
+        1
+      ],
+      "failed340": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          2
+        ]
+      ],
+      "assertion": "unresolved"
+    },
+    "square": {
+      "sources": [
+        3,
+        0,
+        1,
+        2
+      ],
+      "failed340": [
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "assertion": "unresolved"
+    }
+  },
+  "sha256": {
+    "raw0.json": "9e1aded40ee1912382d86c17f790b0ac9c40bc50edfda71cdf1c9448b6fd763e",
+    "ports0.json": "d93c881acefe3a58aea1ff4137bfeba1db64754852802e2627eddeeb503ae979",
+    "raw1.json": "caf661faa98d26ba5d5117b73c9359479182a4f1b1d2d8ce18444b51b0466184",
+    "ports1.json": "be2641fa968e8fcb05dc305883bad65ea473ed524a493624fa3005277a271127"
+  }
+}
