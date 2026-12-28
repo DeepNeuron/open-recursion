@@ -1,0 +1,251 @@
+{
+  "calls": 732,
+  "tokens": 93584,
+  "arms": {
+    "fact": {
+      "valid": 144,
+      "yes": 112,
+      "hits": 88,
+      "triples": 8,
+      "pairs": {
+        "not": {
+          "positive": {
+            "correct": 8,
+            "reversed": 0,
+            "yes_yes": 16,
+            "no_no": 0,
+            "invalid": 0
+          },
+          "negative": {
+            "correct": 0,
+            "reversed": 0,
+            "yes_yes": 16,
+            "no_no": 8,
+            "invalid": 0
+          },
+          "blocks": 0
+        },
+        "opposite": {
+          "positive": {
+            "correct": 8,
+            "reversed": 0,
+            "yes_yes": 16,
+            "no_no": 0,
+            "invalid": 0
+          },
+          "negative": {
+            "correct": 8,
+            "reversed": 0,
+            "yes_yes": 16,
+            "no_no": 0,
+            "invalid": 0
+          },
+          "blocks": 8
+        }
+      }
+    },
+    "negated_fact": {
+      "valid": 144,
+      "yes": 108,
+      "hits": 80,
+      "triples": 3,
+      "pairs": {
+        "not": {
+          "positive": {
+            "correct": 4,
+            "reversed": 0,
+            "yes_yes": 16,
+            "no_no": 4,
+            "invalid": 0
+          },
+          "negative": {
+            "correct": 1,
+            "reversed": 0,
+            "yes_yes": 18,
+            "no_no": 5,
+            "invalid": 0
+          },
+          "blocks": 0
+        },
+        "opposite": {
+          "positive": {
+            "correct": 4,
+            "reversed": 0,
+            "yes_yes": 16,
+            "no_no": 4,
+            "invalid": 0
+          },
+          "negative": {
+            "correct": 1,
+            "reversed": 0,
+            "yes_yes": 18,
+            "no_no": 5,
+            "invalid": 0
+          },
+          "blocks": 1
+        }
+      }
+    },
+    "outcome": {
+      "valid": 144,
+      "yes": 97,
+      "hits": 71,
+      "triples": 0,
+      "pairs": {
+        "not": {
+          "positive": {
+            "correct": 0,
+            "reversed": 0,
+            "yes_yes": 12,
+            "no_no": 0,
+            "invalid": 0
+          },
+          "negative": {
+            "correct": 2,
+            "reversed": 1,
+            "yes_yes": 20,
+            "no_no": 13,
+            "invalid": 0
+          },
+          "blocks": 0
+        },
+        "opposite": {
+          "positive": {
+            "correct": 2,
+            "reversed": 0,
+            "yes_yes": 10,
+            "no_no": 0,
+            "invalid": 0
+          },
+          "negative": {
+            "correct": 1,
+            "reversed": 2,
+            "yes_yes": 19,
+            "no_no": 14,
+            "invalid": 0
+          },
+          "blocks": 0
+        }
+      }
+    },
+    "proof": {
+      "valid": 144,
+      "yes": 95,
+      "hits": 75,
+      "triples": 0,
+      "pairs": {
+        "not": {
+          "positive": {
+            "correct": 0,
+            "reversed": 0,
+            "yes_yes": 8,
+            "no_no": 4,
+            "invalid": 0
+          },
+          "negative": {
+            "correct": 0,
+            "reversed": 1,
+            "yes_yes": 23,
+            "no_no": 12,
+            "invalid": 0
+          },
+          "blocks": 0
+        },
+        "opposite": {
+          "positive": {
+            "correct": 0,
+            "reversed": 0,
+            "yes_yes": 8,
+            "no_no": 4,
+            "invalid": 0
+          },
+          "negative": {
+            "correct": 0,
+            "reversed": 0,
+            "yes_yes": 24,
+            "no_no": 12,
+            "invalid": 0
+          },
+          "blocks": 0
+        }
+      }
+    },
+    "proof_outcome": {
+      "valid": 144,
+      "yes": 53,
+      "hits": 73,
+      "triples": 5,
+      "pairs": {
+        "not": {
+          "positive": {
+            "correct": 5,
+            "reversed": 0,
+            "yes_yes": 4,
+            "no_no": 3,
+            "invalid": 0
+          },
+          "negative": {
+            "correct": 0,
+            "reversed": 0,
+            "yes_yes": 12,
+            "no_no": 24,
+            "invalid": 0
+          },
+          "blocks": 0
+        },
+        "opposite": {
+          "positive": {
+            "correct": 5,
+            "reversed": 0,
+            "yes_yes": 4,
+            "no_no": 3,
+            "invalid": 0
+          },
+          "negative": {
+            "correct": 0,
+            "reversed": 0,
+            "yes_yes": 12,
+            "no_no": 24,
+            "invalid": 0
+          },
+          "blocks": 0
+        }
+      }
+    }
+  },
+  "contrasts": {
+    "fact_to_negated": {
+      "not": {
+        "neither": 24,
+        "gain": 0,
+        "loss": 0,
+        "both": 0
+      },
+      "opposite": {
+        "neither": 16,
+        "gain": 0,
+        "loss": 7,
+        "both": 1
+      }
+    },
+    "proof_to_supplied": {
+      "not": {
+        "neither": 12,
+        "gain": 0,
+        "loss": 0,
+        "both": 0
+      },
+      "opposite": {
+        "neither": 12,
+        "gain": 0,
+        "loss": 0,
+        "both": 0
+      }
+    }
+  },
+  "controls": {
+    "valid": 12,
+    "hits": 9,
+    "perfect": 3
+  }
+}

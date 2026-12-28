@@ -90,3 +90,50 @@ def test_private_rescoring():
     rng = random.Random(5754)
     for f in (p.gold,lambda c: rng.randrange(3),lambda c: p.gold(c) if c.arm == 4 else 1):
         assert len(score.vector(score.release(rows(f)))) == 149
+
+
+def test_public_replay():
+    from calibration.hermes_desk.p054 import replay
+    rng = random.Random(123)
+    for size in [2,3]:
+        for _ in range(32):
+            d,_ = score.pool(rows(lambda c: rng.randrange(size)))
+            assert len(list(replay.claims(d))) == 22
+    for f in [p.gold,lambda c: 1,lambda c: 2]:
+        d,_ = score.pool(rows(f))
+        list(replay.claims(d))
+
+
+def test_inconsistent_margins():
+    import copy
+    from calibration.hermes_desk.p054 import replay
+    d,_ = score.pool(rows(p.gold))
+    for k,v in [("valid",143),("triples",47),("yes",0),("hits",143)]:
+        bad = copy.deepcopy(d)
+        bad["arms"]["fact"][k] = v
+        with pytest.raises(ValueError):
+            list(replay.claims(bad))
+    bad = copy.deepcopy(d)
+    bad["contrasts"]["proof_to_supplied"]["not"].update(both=11,gain=1)
+    with pytest.raises(ValueError):
+        list(replay.claims(bad))
+    d["arms"]["fact"]["pairs"]["opposite"]["positive"].update(correct=23,no_no=1)
+    with pytest.raises(ValueError):
+        list(replay.claims(d))
+
+
+def test_released_counts():
+    import json
+    from calibration.hermes_desk.p054 import replay
+    d = json.loads((score.HERE/"pooled.json").read_text())
+    list(replay.claims(d))
+    assert score.verdict(d) == "inconclusive"
+    assert d["controls"] == {"valid":12, "hits":9, "perfect":3}
+    assert all(a["valid"] == 144 for a in d["arms"].values())
+    assert d["contrasts"]["proof_to_supplied"]["not"]["neither"] == 12
+    assert d["contrasts"]["fact_to_negated"]["opposite"] == {
+        "neither":16,"gain":0,"loss":7,"both":1}
+    assert d["arms"]["fact"]["pairs"]["not"]["blocks"] == 0
+    a = d["arms"]["proof_outcome"]
+    assert a["triples"] == a["pairs"]["not"]["positive"]["correct"] == 5
+    assert a["pairs"]["not"]["negative"]["correct"] == 0
