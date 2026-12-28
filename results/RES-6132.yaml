@@ -1,0 +1,84 @@
+id: RES-6132
+prereg: PRE-6132
+status: reported
+outcome: supports
+summary: >-
+  LeanDuet retained the twelve registered matrices. All eighteen two-edge
+  comparisons admitted 96 additive chart families each. Global set
+  matches existed for all six pairs. Every circuit had four solutions.
+  The plain set keys agreed throughout. PARALLAX on the addition relation
+  identified both presentations of each group and separated all four cross
+  pairs. Direct enumeration gave 2 cyclic and 6 Klein table automorphisms,
+  8 and 96 global additive charts respectively, and zero of either across
+  groups. Native argument recovery was not performed and all four assertion
+  graphs remained unresolved. The comparison concerns existential witnesses.
+  A separate post-registration pair has identical solution triples and
+  six table isomorphisms but zero global additive charts. The solution
+  comparator alone misses this obstruction.
+reproduction:
+  command: >-
+    From the root run bash research/parallax/orbit129/structure/check.sh
+    and python -m research.parallax.orbit129.structure.replay.
+    For fresh extraction run python -B -m research.parallax.orbit129.structure.extract
+    /path/to/leanduet out then python -m research.parallax.orbit129.structure.replay out.
+    Run python -m pytest tests/test_orbit_structure.py -q.
+  environment: >-
+    Python 3.12.16, Lean 4.19.0, Linux x86-64, LeanDuet
+    66ce066d101c3fde3da75b25260639c7a5f426b9 proof-ports-v1.
+    No provider, model inference or Mathlib.
+  artifacts:
+    - path: hypotheses/H-6132.yaml
+      sha256: 6937d8feddf7bc70bb2d3be13dc9d0ef8719e918530d242cd3bc4619738963bc
+    - path: prereg/PRE-6132.yaml
+      sha256: 9a5b7b63b5ddd00e412996d1651f00d89062305a0446ecacc50e9784edfa29d9
+    - path: research/parallax/orbit129/comparison/compare.py
+      sha256: f985a8df26823e667785ffa914134f39cffd145c76a9c9138e65394b2dc9c7d1
+    - path: research/parallax/orbit129/semantic/extract.py
+      sha256: eba0d5dbe0e450a6aebb91bc1d499f6b0dc71e9fe59c9d3d6a2daa32f00eea86
+    - path: research/parallax/orbit129/semantic/replay.py
+      sha256: 32b3d0e9a2f31332e85f564b6bac99a3c51aab895423d16da4779a5190f51fc7
+    - path: research/parallax/orbit129/semantic/compare_support.py
+      sha256: 16cf8072b6a7d7f178693608001388a977a40468bec1bffa0bbf5f9eac4ab559
+    - path: research/parallax/orbit129/structure/Audit.lean
+      sha256: 8fe6bbf7943c9294363f48c366c38b62bf267886599d42c48df998b7cb00c12f
+    - path: research/parallax/orbit129/structure/Charts.lean
+      sha256: 15cc0871900183f5270f332c098ffd9218a39be148fb98098a9603d9b91072d1
+    - path: research/parallax/orbit129/structure/Extra.lean
+      sha256: ee32f5cb44ed9295eb7447b1b0072f1a6b91e579b7cfc0374f41aeec06fb80a8
+    - path: research/parallax/orbit129/structure/Limit.lean
+      sha256: fddcde1bd2c4490c21527c5ea736df638f0cd5bb999fe666d1fc3fc9968eadfd
+    - path: research/parallax/orbit129/structure/Obstruction.lean
+      sha256: fdba6639a6d34275a6a095910bd7755b8cd38acaf019e219c2f35399d6b755c1
+    - path: research/parallax/orbit129/structure/Panel.lean
+      sha256: 9d40b24b4e73368de4573a0581b9b5eda94ad9be43d7bf0c6bea388887ca45bc
+    - path: research/parallax/orbit129/structure/README.md
+      sha256: 20e6077988baa47031822d654e5130c0580e307a73cc67cf1f619253f174792d
+    - path: research/parallax/orbit129/structure/Tables.svg
+      sha256: bdf85bc1deb8abf83def8c1812d7e74bf39bda0f1a9c43dfed691e4dfd76e641
+    - path: research/parallax/orbit129/structure/charts.py
+      sha256: fa07d043cded20f2af66d747beb0a1a417fe09c35cb53b4261f1cd82d4f3dec1
+    - path: research/parallax/orbit129/structure/check.sh
+      sha256: 968976c34e98071bd43b3afff2fec8399e10a6c44e7afb555bc71744253c8fd2
+    - path: research/parallax/orbit129/structure/extract.py
+      sha256: 80ff7d352cd4cb70d974356f0bb240393dfcd3f49e852f07efb4fd22972133ad
+    - path: research/parallax/orbit129/structure/observations.json
+      sha256: a9e6d21d576168eb3125e3a9d60e0c91270debaaf8028e4fba37cbc8f952cd2e
+    - path: research/parallax/orbit129/structure/replay.py
+      sha256: f681cb86504321210618026229fd607dfc3669579be4537472bf073c60c86ccf
+    - path: research/parallax/orbit129/structure/supplement.json
+      sha256: 574c3e776722ee3875effec5e561eadb167cc6de490301e4bbe0c27af8cf1af1
+    - path: tests/test_orbit_structure.py
+      sha256: 3786acf59a8a31d4400c56a28160fa2e7a74dd58ea6628d2702265847ee6f83d
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-28"
+  limitation_origin: unknown
+  notes: >-
+    Author-run, pending independent reproduction. The additional pair
+    was extracted separately. An initial missing Lake target prevented
+    building Extra. Declaring it fixed the setup without changing either
+    proof. Repeated captures of both batches agreed byte for byte.
+    The Lean proofs do not certify the extraction or Python comparison.
