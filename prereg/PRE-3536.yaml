@@ -1,0 +1,32 @@
+id: PRE-3536
+hypothesis: H-3536
+risk_class: routine
+risk_class_rationale: Finite Boolean analysis and idealized relay protocols.
+design: >-
+  Use the MATH-035 local chain as a delay line. Compare independent
+  inputs, copying, bounded averaging and nonlinear readouts. Charge the
+  degree of the reduced terminal function on original inputs. Separate
+  the register assumptions from the physical box and wave assumptions.
+  Seek lower bounds via symmetrized decoded layers and constraints on
+  successive differences. Test whether allowing sign reversals matters.
+metrics:
+  - Physical Walsh degree, aligned response and memory or time used.
+  - Downward changes under increasing decoded inputs and necessary degree for monotonicity.
+analysis_plan: >-
+  Check the relay on finite assignments. Test degree budgets on the
+  441-block wave with the aligned moment from MATH-026. Search for
+  interpolation or linear programming certificates and recheck chosen
+  inequalities using exact arithmetic in Lean and Python. Include
+  controls that distinguish aggregation from retention or cancellation.
+stop_conditions:
+  - Report checked constructions or bounds, failed extensions and limits on interpretation.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-28"
+  limitation_origin: unknown
+  notes: >-
+    Running sums, small register restrictions and monotone layer
+    differences motivated the design. Constants and additional
+    degree or memory thresholds are exploratory.

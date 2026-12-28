@@ -1,0 +1,17 @@
+id: H-3536
+class: scientific-hypothesis
+statement: >-
+  Relays can retain independent inputs at bounded Fourier degree.
+  Monotone accumulation at the current physical degree budget cannot
+  reproduce the aligned response of the fixed 441-block wave.
+status: preregistered
+stated_by: codex-gpt-6
+falsification_criteria:
+  - Exhibit a unit-bounded degree-81 physical readout with the target alignment and coordinatewise monotone decoded response.
+prereg: [PRE-3536]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-28"
+  limitation_origin: unknown
