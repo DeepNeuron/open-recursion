@@ -1,0 +1,67 @@
+name: parallax-054-inference
+
+on:
+  pull_request:
+    types: [opened]
+    paths:
+      - '.github/workflows/parallax-054-inference.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  collect:
+    if: github.run_attempt == 1 && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'parallax/054-semantics-of-negation'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Prepare the local inference environment
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 4 -o llama.zip https://github.com/ggml-org/llama.cpp/releases/download/b6062/llama-b6062-bin-ubuntu-x64.zip
+          echo "60b45c227a66f21a8d073512f0f9b2462fd96c5588fe2a9ec1b7316e68afbe0e  llama.zip" | sha256sum -c -
+          unzip -q llama.zip -d llama
+          test -n "$(find llama -name llama-server -type f -print -quit)"
+          mkdir weights
+          curl -fsSL --retry 3 -o weights/qwen.gguf 'https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/9217f5db79a29953eb74d5343926648285ec7e67/qwen2.5-0.5b-instruct-q4_k_m.gguf'
+          curl -fsSL --retry 3 -o weights/qwen3.gguf 'https://huggingface.co/Qwen/Qwen3-0.6B-GGUF/resolve/23749fefcc72300e3a2ad315e1317431b06b590a/Qwen3-0.6B-Q8_0.gguf'
+          curl -fsSL --retry 3 -o weights/smol.gguf 'https://huggingface.co/HuggingFaceTB/SmolLM2-360M-Instruct-GGUF/resolve/593b5a2e04c8f3e4ee880263f93e0bd2901ad47f/smollm2-360m-instruct-q8_0.gguf'
+      - name: Install Lean 4.19.0
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 3 -o lean.tar.zst https://github.com/leanprover/lean4/releases/download/v4.19.0/lean-4.19.0-linux.tar.zst
+          echo "6fe3ce97a58f44e2b3567d455b994eacec5bfe9ae7774f2a573444480ba813fe  lean.tar.zst" | sha256sum --check
+          tar --zstd -xf lean.tar.zst
+          echo "$RUNNER_TEMP/lean-4.19.0-linux/bin" >> "$GITHUB_PATH"
+      - name: Check Lean rescoring on scripted controls before inference
+        run: |
+          python -m pip install -q -r tools/requirements.txt
+          python -m pytest tests/test_parallax_054.py -q
+      - name: Run the frozen synthetic panel
+        run: |
+          set -euo pipefail
+          export SERVER=$(find "$RUNNER_TEMP/llama" -name llama-server -type f -print -quit)
+          chmod +x "$SERVER"
+          export LD_LIBRARY_PATH="$(dirname "$SERVER")"
+          wrapper="$RUNNER_TEMP/launch"
+          printf '%s\n' '#!/bin/sh' 'exec "$SERVER" "$@" -c 2048 -b 256 -ub 256' > "$wrapper"
+          chmod +x "$wrapper"
+          umask 077
+          tmp=$(mktemp -d)
+          trap 'rm -rf "$tmp"' EXIT
+          export TMPDIR="$tmp"
+          timeout 1800 python -m calibration.hermes_desk.p054.collect "$wrapper" "$RUNNER_TEMP/weights" "$tmp" >/dev/null 2>&1 || {
+            if test -f "$tmp/failure.json"; then jq -c '{stage,category,completed}' "$tmp/failure.json"; fi
+            echo "Panel incomplete or private verification failed. No release."
+            exit 1
+          }
+          jq -ce 'select(.calls == 732 and (.arms | length == 5))' "$tmp/aggregate.json" | sed 's/^/NEGATION_POOL /'
