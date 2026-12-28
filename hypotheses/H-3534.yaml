@@ -1,0 +1,17 @@
+id: H-3534
+class: scientific-hypothesis
+statement: >-
+  For the fixed degree-81 wave, matching signs across repeated Penrose
+  supertiles forces a positive quantitative cost in the coefficients
+  coupling distant copies, even with unrestricted local corrections.
+status: preregistered
+stated_by: codex-gpt-6
+falsification_criteria:
+  - A bounded realization with the prescribed projection below the claimed transport cost refutes that bound.
+prereg: [PRE-3534]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-28"
+  limitation_origin: unknown
