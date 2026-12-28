@@ -1,0 +1,15 @@
+id: H-3533
+class: scientific-hypothesis
+statement: >-
+  A finite Penrose placement of the 441 blocks with short-range interactions forces a nonlocality obstruction to the prescribed bounded wave projection.
+status: preregistered
+stated_by: codex-gpt-6
+falsification_criteria:
+  - A bounded readout with the exact prescribed projection and the specified short range refutes that range exclusion.
+prereg: [PRE-3533]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-28"
+  limitation_origin: unknown
