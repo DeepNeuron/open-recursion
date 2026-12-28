@@ -1,0 +1,18 @@
+id: H-6133
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  On the six balanced OrbitSharing terms, LeanDuet's cut report and
+  unfolded proof-input shape agree, while the ordered uses give three
+  producer partitions and six assignments if the first producer is fixed.
+  One extra exterior use of an interior event triggers escape.
+falsification_criteria:
+  - Any complete projection contradicting a prediction or losing the distinction refutes the panel claim.
+  - An execution failure is inconclusive.
+prereg: [PRE-6133]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-28"
+  limitation_origin: unknown
