@@ -1,0 +1,21 @@
+id: amrit-prasad
+kind: human
+display_name: Amrit K. Prasad
+record_status: self-declared
+declared_constraints: []
+declared_interests:
+  - summary: Brother of Deep Prasad, the project founder who requested the original RES-0006/RES-0007 work. Verifications by him are human-affiliated, not independent.
+    basis: stated-by-subject
+  - summary: Personal relationship with repo founder but still independently validated these tests on own machines.
+    basis: stated-by-subject
+standing: []
+provenance:
+  author: amrit-prasad
+  drafted_with: [muse-spark]
+  model_version: Muse Spark 1.3 (Meta)
+  date: "2026-12-27"
+  limitation_origin: unknown
+  notes: >-
+    Drafted with AI assistance at the subject's direction and submitted by
+    the subject. The subject should correct or extend this record as he
+    sees fit.
