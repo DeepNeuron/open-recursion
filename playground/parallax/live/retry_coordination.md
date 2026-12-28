@@ -63,6 +63,32 @@ not cover an independent physical action outside the receiver transaction,
 abandoned reservations, or a requirement that revocation always take effect
 immediately. There is no shared clock or automatic expiry.
 
+## What does a receipt actually establish?
+
+A transaction can commit successfully when a statement silently skips
+its work. The following faults are deliberately injected into the local
+fixture. For a two-unit operation starting at zero, the unchecked outcomes
+are observable even if the dispatcher always uses the same operation ID.
+
+| Fault | Unchecked result |
+| --- | --- |
+| Skip the meter update | A receipt allows settlement at zero units. |
+| Skip the receipt insert | Two deliveries add four units. Settlement stays pending. |
+| Rewrite the meter after the receipt insert | Both statements can report one affected row while the amount is wrong. |
+
+The revised fixture reads back the participating rows **inside each
+write transaction**, after the last write. Reservation requires the exact
+pending intent and unchanged head. Delivery requires one meter, the exact
+increment from its prior value and the matching receipt. Settlement
+requires the completed intent and the expected successor head. A failed
+check rolls back that transaction. After the fault is removed, retry the
+same ID. If settlement failed, the receiver still has the original receipt.
+
+These checks cost local reads and require no extra exchange between stores.
+They cover the specified write faults. They cannot establish that a
+preexisting receipt was truthful, repair a later rollback, or check an
+effect that happened outside the receiver transaction.
+
 ## Reproduce
 
 ```sh
@@ -89,5 +115,5 @@ provenance:
   model_version: GPT-6 (Codex)
   date: "2026-12-28"
   limitation_origin: unknown
-  notes: Local engineering controls for two independent SQLite stores.
+  notes: Local SQLite controls for two independent stores and their commit checks.
 ```
