@@ -11,6 +11,10 @@ provenance:
 
 # PARALLAX-MATH-035 — Phason Dynamics and Adaptive Quasiperiodicity
 
+**Eight local updates can relay a degree-four flag across at least
+23 edge steps at degree four.** The construction uses a directed chain
+of nine disjoint hexagons and synchronous updates.
+
 **A local flip can switch a distant product at no extra maximum degree.**
 Four independent switches select among 16 nine-sign products at physical
 degree 81. Independent outside controls in the same construction cost
@@ -111,6 +115,57 @@ Both examples have zero order-one projection. Even the gated example has
 $|q_{11}|\le1/1024$, since each flag state selects at most one unit
 character. MATH-031 needs more than 0.524060. Cheap switching alone
 falls far short.
+
+## Sending a bit by local flips
+
+We also found a relay after the initial switch experiment. It uses
+**no distant product gate**. Take these nine hexagons in order.
+
+$$
+351,186,123,41,58,92,76,153,303.
+$$
+
+Successive hexagons have a fixed tile edge from a rim vertex of the
+first to a rim vertex of the second. [The eight pairs](audit.py) begin
+with $(318,254)$. Neither end of any bridge is a moving center.
+The edge survives all pool flips since the only replaced edges are
+spokes. The centers 351 and 303 stay at least **23 edge steps** apart
+in all four endpoint configurations.
+
+Use two states per hexagon, original and flipped. One synchronous round
+reads the old states, then each follower flips exactly when its state
+differs from its predecessor's. The source holds its state. The upstream
+bit can be read at the nearer end of the bridge by testing whether that
+rim vertex has an inward spoke. This test changes truth value at every
+flip, with its polarity fixed by the original tile. Each update therefore
+needs only its own hexagon, a designated incoming bridge and the
+upstream spoke incidence. A round is a local hexagon update, not a
+single edge traversal. This assumes a clock, a preselected direction and
+the ability to command each local flip. No energy or spontaneous ordering
+claim follows.
+
+Index the chain from zero and write $s_i(t)$ for the orientation sign.
+Induction gives $s_i(t)=s_{\\max(0,i-t)}(0)$. At round seven the sink
+still copies site one. At round eight it copies the source for every
+initialization. Initialize the source with $F_{351}$ and the eight
+followers with arbitrary constants. Every state throughout the run
+is a constant or that same degree-four parity. In particular the
+sink has **exact degree four** after eight rounds. Even the flip
+indicators then depend on at most that one bit. With independent inputs
+on the followers the state formula still holds, but the mismatch tests
+can cost more.
+
+Alternatively load $X_{351}$ at the source. The sink receives it at
+degree nine. Multiplication there by $X_{303}$ realizes a distant
+pair at degree 18, exactly the degree of the direct product on disjoint
+blocks. Copying pays in rounds. Combining independent signs still pays
+in degree. One such pair has no order-one projection.
+
+Lean checks the rim addresses and separation and proves the shift
+identity for arbitrary time. Python checks the bridges against actual
+tile sides and the test suite simulates every one of the 512 initial
+orientations using spoke incidence. The interpretation as a synchronous
+physical rule and the degree deductions above are written arguments.
 
 ## A bound that follows the changing graph
 

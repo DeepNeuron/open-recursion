@@ -96,3 +96,22 @@ def test_invalid_rule():
     xs[1] = xs[0]
     with pytest.raises(AssertionError):
         a.verify_rule(lo, n, xs)
+
+
+def test_flip_relay():
+    # Recover the upstream state from spoke incidence at the bridge.
+    pts, stars = a.patch()
+    a.relay(pts, stars)
+    for initial in product([0, 1], repeat=9):
+        state = list(initial)
+        for t in range(9):
+            assert state == [initial[max(0, j-t)] for j in range(9)]
+            nxt = state.copy()
+            for j, (i, (x, _)) in enumerate(zip(a.PATH, a.LINKS)):
+                present = x in stars[i][1+state[j]]
+                signal = int(present != (x in stars[i][1]))
+                if signal != state[j+1]:
+                    nxt[j+1] ^= 1
+            state = nxt
+    with pytest.raises(AssertionError):
+        a.relay(pts, stars, a.LINKS[::-1])

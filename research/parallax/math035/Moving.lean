@@ -44,6 +44,40 @@ def valid (wideMode : Bool) (r : Nat) (e : Nat × Nat) :=
   i < j && j < 441 &&
     (candidates wideMode i).all fun p => (candidates wideMode j).all fun q => r ≤ dist p q
 
+-- Each pair joins fixed rim vertices of successive hexagons.
+def path : List Nat := [351,186,123,41,58,92,76,153,303]
+def links : List (Nat × Nat) :=
+  [(318,254),(138,103),(103,65),(40,66),(67,82),(106,93),(99,145),(205,265)]
+
+theorem bridge :
+    path.length = 9 ∧ path.eraseDups.length = 9 ∧ path.head? = some 351 ∧
+    path.getLast? = some 303 ∧ path.all pool.contains = true ∧ links.length = 8 ∧
+    (((path.zip path.tail).zip links).all fun ((i,j),(x,y)) =>
+      (rim i).contains x && (rim j).contains y && dist (pt x) (pt y) == 1) = true ∧
+    valid false 23 (303,351) = true := by decide +kernel
+
+-- Index zero is clamped. All other cells copy their previous upstream neighbor.
+def tick (s : Nat → Bool) : Nat → Bool
+  | 0 => s 0
+  | i+1 => s i
+
+def evolve (s : Nat → Bool) : Nat → Nat → Bool
+  | 0 => s
+  | t+1 => tick (evolve s t)
+
+theorem transport (s : Nat → Bool) (t i : Nat) :
+    evolve s t i = s (i-t) := by
+  induction t generalizing i with
+  | zero => rfl
+  | succ t ih =>
+    cases i with
+    | zero => simp only [evolve, tick, ih, Nat.zero_sub]
+    | succ i => simp only [evolve, tick, ih, Nat.succ_sub_succ_eq_sub]
+
+theorem delivery (s : Nat → Bool) :
+    evolve s 8 8 = s 0 ∧ evolve s 7 8 = s 1 := by
+  exact ⟨transport s 8 8, transport s 7 8⟩
+
 def disjointBits : Nat → List Nat → Bool
   | _, [] => true
   | mask, x::xs =>
@@ -100,6 +134,9 @@ theorem wide10 : matching true 23 (wide[10]?.getD []) = true := by decide +kerne
 
 end Moving
 #print axioms Moving.centers
+#print axioms Moving.bridge
+#print axioms Moving.transport
+#print axioms Moving.delivery
 #print axioms Moving.range24
 #print axioms Moving.range23
 #print axioms Moving.unrestrictedPool

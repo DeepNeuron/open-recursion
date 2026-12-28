@@ -23,7 +23,7 @@ check() {
 for name in commonSlope meanBound tangent countBounds probes treeFlag select switchCost budget; do
   check "Adaptive.$name"
 done
-for name in centers range24 range23 unrestrictedPool far{0..3} near{0..15} wide{0..10}; do
+for name in centers bridge transport delivery range24 range23 unrestrictedPool far{0..3} near{0..15} wide{0..10}; do
   check "Moving.$name"
 done
-echo 'All 44 MATH-035 axiom checks passed.'
+echo 'All 47 MATH-035 axiom checks passed.'

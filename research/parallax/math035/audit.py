@@ -111,6 +111,25 @@ def check_rows(states, rows, r):
     return len(seen)
 
 
+PATH = (351, 186, 123, 41, 58, 92, 76, 153, 303)
+LINKS = ((318, 254), (138, 103), (103, 65), (40, 66), (67, 82), (106, 93),
+         (99, 145), (205, 265))
+
+
+def relay(pts, stars, links=LINKS):
+    assert len(set(PATH)) == len(PATH) == len(links)+1 == 9
+    assert set(PATH) <= set(POOL)
+    assert distance(positions(pts, stars, POOL), PATH[0], PATH[-1]) >= 23
+    # Verify each bridge is an actual tile side in the patch.
+    ids = {p: i for i, p in enumerate(pts)}
+    edges = {frozenset((ids[p], ids[q])) for t in geo.patch()[1]
+             for p, q in zip(t, t[1:]+t[:1])}
+    for i, j, (x, y) in zip(PATH, PATH[1:], links):
+        for h, v in [(i, x), (j, y)]:
+            assert (v in stars[h][1]) != (v in stars[h][2])
+        assert frozenset((x, y)) in edges and geo.distance(pts[x], pts[y]) == 1
+
+
 def geometry():
     pts, stars = patch()
     assert len(stars) == 189 and len(POOL) == 41
@@ -119,6 +138,7 @@ def geometry():
         _, ns, rim = stars[i]
         occupied.update([i, *ns, *rim])
     assert len(occupied) == 7*len(POOL)
+    relay(pts, stars)
     assert 440 not in occupied
     for i, j, k in ROUTE:
         assert i in POOL and j in stars[i][1] and k in stars[i][2]
