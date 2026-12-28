@@ -1,0 +1,38 @@
+id: PRE-0051
+hypothesis: H-0047
+risk_class: routine
+risk_class_rationale: >-
+  Bounded synthetic 9x9 Sudoku training on local Apple Silicon hardware with
+  deterministic exact constraint verification.
+design: >-
+  Cross-domain transfer experiment (local ID PRE-NANO-005, runs 9-10 of 10
+  cumulative runs across v1+v1.1): train 2.50M Looped modded-nanogpt (d_model=256,
+  n_heads=8, n_prelude=1, n_core=1, n_coda=1, bounded RMSNorm fixed-point
+  Recall-Injection, fp_contraction_weight=0.05) vs 21.24M Flat modded-nanogpt
+  (d_model=384, n_heads=8, n_layers=12), both with identical Sudoku row/col/box
+  21-peer attention masks and Muon (hidden 2D, lr=0.02, momentum=0.95, 5-step
+  Newton-Schulz, wd=0.01) + AdamW (embeddings/heads, lr=1.5e-3, wd=0.01) for
+  2000 steps (batch_size=64, seed=42) strictly on 24,000 solvable unique-solution
+  9x9 Sudokus (32-44 clues, 0 impossible puzzles). Evaluate on disjoint unseen
+  splits: ID (500, 32-42 clues), OOD-Hard (500, 22-28 clues), Mixed (500, 60% ID
+  + 40% OOD-Hard), and Hidden-Contradiction Impossible (500, 0 local clue
+  conflicts, 0 global solutions verified by exact MRV solver).
+metrics:
+  - Exact valid-board accuracy, clue preservation, blank-cell accuracy, and mean constraint violations across K in [4, 8, 12, 16, 24, 32, 48, 64].
+  - Interactive bs=1 adaptive early-exit wall-clock speedup vs fixed K=48 and exact-board accuracy retention (dh in [0.12, 0.08, 0.04], n=200 mixed).
+  - Zero-shot hidden-contradiction AUROC (entropy, late_dp, low_conf, combined primary) and 80/20 selective error reduction at 25% abstention on both ID+Impossible and OOD-Hard+Impossible mixes.
+analysis_plan: >-
+  Verify all generated splits and every predicted solved board with the exact
+  bitmask MRV Sudoku solver and row/col/box/clue constraint checker. Report all
+  three gates transparently including partial/failing gates (Gate 2 speedup bar
+  and OOD-Hard+Impossible abstention) and preserve the full 10/10 cumulative
+  run denominator.
+stop_conditions:
+  - Stop on NaN/divergence; preserve full 10/10 cumulative denominator and all open limitations.
+provenance:
+  author: ryan-bethencourt
+  requested_by: ryan-bethencourt
+  model_version: Antigravity (Gemini)
+  date: "2026-12-27"
+  limitation_origin: declared-constraint
+  notes: Mirrors local record PRE-NANO-005 (runs 9-10 of 10 cumulative runs across v1+v1.1).

@@ -1,0 +1,50 @@
+id: RES-0050
+prereg: PRE-0051
+status: reported
+outcome: inconclusive
+summary: >-
+  Cross-domain transfer to Hard 9x9 Sudoku (local RES-NANO-005, 2/2 runs
+  completed, seed=42, Apple M5 Max MLX; 2.50M Looped [2,495,241 params, 8.51x
+  smaller, 123.44s] vs 21.24M Flat [21,240,981 params, 202.92s], both using
+  identical 21-peer row/col/box attention masks, trained 2000 steps strictly on
+  solvable 32-44 clue Sudokus with 0 impossible puzzles): Gate 1 PASSED — on
+  unseen OOD-Hard puzzles (22-28 clues), 2.50M Looped reached 31.8% exact valid
+  boards at K=48 vs Flat 2.0% (+29.8 pp, 15.9x higher accuracy), scaling K=4:
+  0.0% -> K=8: 0.6% -> K=12: 10.0% -> K=16: 20.4% -> K=24: 27.2% -> K=32: 30.2%
+  -> K=48: 31.8% (K=64: 31.6%); on ID (32-42 clues), Looped hit 97.0% vs Flat
+  79.4% (+17.6 pp, K=64: 96.8%); on Mixed, Looped hit 70.2% (K=64: 70.4%) vs
+  Flat 48.4%. Gate 2 PARTIAL/FAIL (<2.0x bar) — interactive bs=1 latent
+  early-exit achieved 1.41x speedup at 98.56% retention (dh=0.08, mean K=23.18)
+  and 1.68x at 93.53% retention (dh=0.12, mean K=19.77). Gate 3 PASSED on
+  ID+Hidden-Contradiction — domain-agnostic uncertainty (entropy + late_dp +
+  min_conf) hit AUROC 0.9537 (vs Flat 0.8739) and cut 80/20 selective error
+  15.01x (22.4% -> 1.49% at 25% abstain, vs Flat 2.34x). Honest open limit:
+  OOD-Hard+Impossible AUROC was 0.5904 (1.13x err cut, vs Flat 0.3926 / 1.01x).
+  Recorded as inconclusive on the full 3-gate bundle because Gate 2 fell short
+  of 2.0x and OOD-Hard+Impossible abstention remains weak; single seed
+  (seed=42); cumulative 10/10 runs across v1+v1.1 preserved.
+reproduction:
+  command: python research/nano-recursion/v1.1/run_pre_nano_005.py --steps 2000 --batch-size 64 --seed 42
+  environment: Apple M5 Max (48 GB unified memory), macOS, Python 3.12, MLX 0.32.5, NumPy.
+  artifacts:
+    - path: research/nano-recursion/v1.1/pre_nano_005_sudoku_results.json
+      sha256: 31e01c667e44fee3e584114ae7c9d178de514d66da16e6ee6da45f966625fede
+    - path: research/nano-recursion/v1.1/run_pre_nano_005.py
+      sha256: d6a0c41af79454b3c7e0ba0e6f80c1e15919ec8b69db6f692e33724c451f5a4a
+    - path: research/nano-recursion/v1.1/sudoku_data.py
+      sha256: b0ffdaf5b7d288acad4c649de8187306693d0d92fad7555382881f0e7b721dda
+    - path: research/nano-recursion/v1.1/sudoku_recursion.py
+      sha256: 95b2ae9cf656483ad47b7230f7a2c62c94a8b31db94abba899c9caced22776c1
+    - path: research/nano-recursion/v1.1/nano_recursion.py
+      sha256: a63049c35d7c957d3176efaa9aa394a1bd6eabcac0ee75260da4fea9f4cd56b5
+deviations_from_prereg: []
+provenance:
+  author: ryan-bethencourt
+  requested_by: ryan-bethencourt
+  model_version: Antigravity (Gemini)
+  date: "2026-12-27"
+  limitation_origin: declared-constraint
+  notes: >-
+    Runs 9-10 of 10 cumulative runs across v1 (PR #270) + v1.1 (this PR);
+    single seed (seed=42); multi-seed replication and adaptive halting tuning
+    remain open work.
