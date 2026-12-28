@@ -1,0 +1,37 @@
+id: PRE-6134
+hypothesis: H-6134
+risk_class: routine
+risk_class_rationale: Offline synthetic proofs, projections and finite graph enumeration without training or agency.
+evaluation_data_sha256: e8cd74ca887ead8eb288984e2efb4c74bc69d81c4d1e4caa123d320a6a909aff
+design: >-
+  Compile Panel.lean in research/parallax/orbit129/multioutput before
+  registration. Then extract on Lean 4.19.0 with Liangebra/leanduet
+  9557610c428bfeb0db3030be4f7979d5b3cf86f6 in three batches (oak ash elm),
+  (fir yew bay), (birch twice chain). For the first six take the whole
+  proof body except conjunction introduction. Expose both applications
+  through the ordered conjunction roles. Compare complete crossing inputs
+  and outputs including proof evidence, consumer and position, sorted by
+  consumer ID and position to avoid the traversal effect from PRE-6133.
+  Compare per-output ordered trees with first-visit producer classes reset
+  between outputs, then jointly using the same classes across both.
+  Interface slots are fixed. The Round 2 wrapper cases are already known
+  and used only for retrospective checks.
+metrics:
+  - Distinct crossing signatures, pairs of local signatures and joint signatures on six. Compare with explicit permutations of the three wrapper sources and PARALLAX on the ordered graph.
+  - Check simultaneous renaming (birch vs fir), output merging (twice vs oak) and re-entry (chain with and without bridge inside).
+  - For all forward-edge DAGs with one to five ordered vertices and every nonempty region compare exterior return paths with cycles in the single-node quotient after dropping internal edges.
+analysis_plan: >-
+  Require one boundary, one local pair, six joint signatures. Require all
+  three comparisons to group only birch with fir among seven two-output
+  examples, distinguish twice from oak by output aliasing, and detect a
+  cycle for the two endpoints of chain alone but none when including
+  bridge. Require zero census disagreements. Prove the abstract criteria
+  separately. A successful graph check is not a verdict on proof identity.
+stop_conditions:
+  - Keep every case. No input substitutions, retrospective changes to the boundary signature or treatment of missing ports as inequality.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-28"
+  limitation_origin: unknown
