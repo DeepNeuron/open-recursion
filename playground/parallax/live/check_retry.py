@@ -91,9 +91,17 @@ if __name__ == "__main__":
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--scope", action="store_true", help="Compare local retry-scope pairs only")
     mode.add_argument("--restarts", action="store_true", help="Check repeated local restores")
+    mode.add_argument("--lineage", action="store_true", help="Check task and checkpoint identity")
     mode.add_argument("vectors", type=Path, nargs="?", help="Optional upstream retry.json")
     args = parser.parse_args()
-    if args.restarts:
+    if args.lineage:
+        if __package__:
+            from .retry_lineage import check_lineage
+        else:
+            from retry_lineage import check_lineage
+
+        check_lineage()
+    elif args.restarts:
         if __package__:
             from .retry_restart import check_restarts
         else:
