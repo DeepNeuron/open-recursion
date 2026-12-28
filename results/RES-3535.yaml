@@ -1,0 +1,47 @@
+id: RES-3535
+prereg: PRE-3535
+status: reported
+outcome: supports
+summary: >-
+  A synchronous chain of nine hexagons relays a degree-four flag
+  across at least 23 steps in eight rounds at unchanged degree.
+  Four internal switches select 16 distant products at physical degree
+  81. Four independent outside flags in the same construction give
+  degree 97. Neither realizes the prescribed projection. Conditional on
+  the flags, every hypothetical solution needs average sign graph
+  chromatic number above 350.75. In a pool of 41 independent flips,
+  the mean interaction count beyond 23 steps exceeds 11. With any
+  simultaneous vertex-disjoint selection from 189 initial centers
+  the count beyond 22 steps exceeds 142.25. A frozen distance check
+  can fail after a flip. Sequential overlapping moves remain outside
+  these distance bounds. The fixed-wave degree interval remains 81–89.
+reproduction:
+  command: python3 research/parallax/math035/audit.py
+  environment: Python 3.12 with assertions enabled and Lean 4.19.0 for check-lean.sh.
+  artifacts:
+    - path: research/parallax/math035/Adaptive.lean
+      sha256: 05450a32587099d4cd487324aa06cf417cec3789aacfdf8396531632de5c13e2
+    - path: research/parallax/math035/Moving.lean
+      sha256: 091a2a8d853c4b53b2941ae536c0a6a0f3ced0c3ec356dc27701cc1c793e69b6
+    - path: research/parallax/math035/audit.py
+      sha256: 1ac1b33fd721768e07f4d0d49cd4a25afd90b59593103a67ad4b4e6abfb75046
+    - path: research/parallax/math035/check-lean.sh
+      sha256: b8e3121eef469266e402221a07a3fe39df9ecfd6122ea7bf2eeff994bb57b3b5
+    - path: research/parallax/math035/emit.py
+      sha256: efd1af55b8f960688de13703d8f358a14c490c88b8a8f6591b154ae3b344364c
+    - path: research/parallax/math035/nodes.json
+      sha256: 9cdfeedabca20c04b90f02ad19089186b8825fc5b5f1276ceb21aadbbea55339
+    - path: research/parallax/math035/pairs.json
+      sha256: 3062df41d08ecc1b065427eb1581496cd48937f03695c91cc5389c6b03ef1131
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-28"
+  limitation_origin: unknown
+  notes: >-
+    Exploratory constants, matching search and fixed sign probe
+    extension. Added a directed relay after the first switch experiment.
+    Same-author proofs and separate arithmetic checks.
+    No external verification claimed.

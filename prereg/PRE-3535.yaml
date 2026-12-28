@@ -1,0 +1,31 @@
+id: PRE-3535
+hypothesis: H-3535
+risk_class: routine
+risk_class_rationale: Finite rhombus tilings and Boolean harmonic analysis.
+design: >-
+  Compare a fixed geometry with flag-dependent local flips on a
+  finite Penrose sample. Track the Fourier cost of the switch in
+  the composed readout. Examine overlap, disjoint controls and
+  whether state-dependent supports evade the static obstruction.
+metrics:
+  - Exact physical degrees before and after selection.
+  - Necessary sign graph complexity, range or frequency of long interactions.
+analysis_plan: >-
+  Check actual three-rhombus moves with fixed boundary. Test whether
+  identification can follow the geometry on different flag slices.
+  Control signed high-order terms under averaging. Compare adaptive
+  and fixed assignments. Use exact arithmetic in Python and Lean
+  for the finite certificates, with separate controls for invalid
+  generalizations and the limits of the wave conclusion.
+stop_conditions:
+  - Require a checked finite construction or rigorous bound. Report any inconclusive search as such.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-28"
+  limitation_origin: unknown
+  notes: >-
+    Slice-specific colorings with a shared thirteenth-order multiplier
+    and the distinction between overlapping and external flags preceded
+    registration. Specific searches and constants are exploratory.
