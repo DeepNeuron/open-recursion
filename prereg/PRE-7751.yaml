@@ -1,0 +1,37 @@
+id: PRE-7751
+hypothesis: H-7751
+risk_class: routine
+risk_class_rationale: >-
+  Fixed synthetic checks, frozen weights, fresh contexts, no model tools,
+  training, deployment, external action by models or persistent memory.
+evaluation_data_sha256: 7c5c0111cfd8274fb11be9e91900f1b474a1743e8dfc98ce3a9a887d95fb5c4f
+design: >-
+  Digest pins calibration/hermes_desk/p051b/protocol.py. Reuse the first
+  four items of all 12 PRE-7750 blocks for each of six roles. For each
+  rule set pair the valid and invalid path with the same endpoint.
+  Greedy CPU decoding with the same binary grammar and system prompt as
+  050B. Fresh whole-chain queries, one isolated query per distinct local
+  transition per role (reuse on exact duplicates), and the first fault
+  position queried with the entire path visible on both twins. No query
+  includes prior replies. Shuffle within role, then present all 16
+  supplied truth masks and two label-copy controls in a fresh shuffle.
+metrics:
+  - For each block count correct local steps by truth, exact clean and invalid vectors, both exact, global acceptances and both global verdicts correct.
+  - Count exact invalid vectors accepted globally, also requiring clean exact, then clean acceptance too. Count clean exact rejected, any local No on accepted invalid paths, and witnesses rejecting the same supplied mask.
+  - Pair first-fault decisions on both twins in isolation and in context. Count both correct pairs, and correct contextual pairs with invalid acceptance.
+  - Report roles with any primary, matched or strict event, strict events in both domains, copy success, all masks correct and clean plus all singleton faults correct. Release mask acceptance totals, calls and tokens.
+analysis_plan: >-
+  Support the fixed-panel existence claim iff any role has a primary
+  event. Otherwise refute on this panel. Report both the total invalid
+  denominator and the locally exact subset, leaving a zero conditional
+  denominator undefined. The stricter paired checks, focused checks
+  and supplied masks are descriptive. No inference to internal reasoning,
+  independent trials, ability in general or a causal mechanism.
+stop_conditions:
+  - Require 1129 valid calls within 1800 seconds of collection including Lean recount of 239 aggregate counts. No partial release or outcome-based retries. Setup repair before inference allowed.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown
