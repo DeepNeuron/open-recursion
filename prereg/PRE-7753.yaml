@@ -1,0 +1,36 @@
+id: PRE-7753
+hypothesis: H-7753
+risk_class: routine
+risk_class_rationale: >-
+  Frozen six-role CPU panel with synthetic points only, simulated edits,
+  no training, tools, autonomous action or persistent memory.
+evaluation_data_sha256: 7246fc339c4e70ee9fcaeb99d21fc4f9d8d6be2ec27be83cde49521b265e075b
+design: >-
+  Digest pins calibration/hermes_desk/p053b/protocol.py. Cross verified
+  Keep losses 0 (valid), 4 and 8 (faulty) with Swap prices 0,2,4,6,8,10.
+  Give diagnosis, deterministic total losses and the objective. Swap
+  guarantees a valid replacement. Reverse the printed rows within each
+  case. Use the 052B models, greedy Keep/Swap grammar, seed 73. Ask for
+  the minimum-loss action, a fresh action and a fresh action with correct
+  advice, then replay the actual comparison as the previous answer and
+  request an action. Shuffle within role and phase. End with label copies.
+metrics:
+  - For each grid cell and arm report Swap counts, order changes and derive excess loss. Compare the linked reply to the comparison. Count strict gains and losses against direct action for linked and advised actions.
+  - For each damage threshold compare d-2 with d+2 in the same order and role. Count paired comparison success, paired action success by arm, cheap omissions and costly commissions after correct comparisons, joint passes, copy-controlled omissions, advice changing or preserving missed repairs, and passes under both orders.
+  - Apply the same paired checks at price 6 with damage 8 versus 4 as a separate control. Report constant, rising and fully optimal price curves, role coverage, perfect panels, copies, calls and tokens.
+analysis_plan: >-
+  Primary unit is role by positive damage by printed order, 24 pairs.
+  Support if both comparisons correct and linked action Keep on the
+  cheaper member at least once. Refute with positive eligibility but no
+  such case. Otherwise inconclusive. Ties permit either action and have
+  zero regret. Exclude ties from strict accuracy. Fixed-price control is
+  descriptive and shares observations. No claims of internal awareness,
+  human behavior, lasting change or causal effects of context.
+stop_conditions:
+  - Require 876 valid calls within 1800 seconds including private Lean recount of 343 counts. No partial release or outcome-based retries. Setup repairs allowed before inference.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-28"
+  limitation_origin: unknown
