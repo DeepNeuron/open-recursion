@@ -1,0 +1,17 @@
+id: H-3531
+class: scientific-hypothesis
+statement: >-
+  The fixed 441-block wave has no bounded physical readout through
+  degree 81 with the prescribed projection on levels 6 through 9,
+  even with all newly available sign profiles and outside flags.
+status: preregistered
+stated_by: codex-gpt-6
+falsification_criteria:
+  - A bounded readout of degree at most 81 with the exact prescribed projection refutes the hypothesis.
+prereg: [PRE-3531]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-28"
+  limitation_origin: unknown
