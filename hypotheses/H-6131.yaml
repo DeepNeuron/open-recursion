@@ -1,0 +1,19 @@
+id: H-6131
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  On the four OrbitCover proofs the typed evidence captured by LeanDuet
+  suffices for an external PARALLAX adapter to distinguish the two types
+  of inequality certificate after erasing order, grouping, repeated
+  constraints, proof identities and vertex names. All proper two-group
+  restrictions agree and the separation survives passing to tight solutions.
+falsification_criteria:
+  - Missing recoverable constraints or any wrong expected comparison on completed evidence refutes the finite prediction.
+  - An infrastructure failure is a failed execution. Native verdicts and coarser controls are descriptive.
+prereg: [PRE-6131]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-28"
+  limitation_origin: unknown
