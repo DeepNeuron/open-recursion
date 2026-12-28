@@ -1,0 +1,17 @@
+id: H-3535
+class: scientific-hypothesis
+statement: >-
+  Local phason switches can reroute individual terms at fixed maximum
+  degree, but flag-dependent changes of geometry cannot remove the
+  need for long interactions in the degree-81 fixed wave.
+status: preregistered
+stated_by: codex-gpt-6
+falsification_criteria:
+  - A bounded degree-81 realization with the prescribed projection and short range in every tested flag state refutes the corresponding exclusion.
+prereg: [PRE-3535]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-28"
+  limitation_origin: unknown
