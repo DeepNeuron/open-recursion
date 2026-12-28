@@ -1,0 +1,75 @@
+id: RES-5823
+prereg: PRE-5823
+status: reported
+outcome: refutes
+summary: Across 4,512 synthetic calls (500,072 reported tokens), six roles on three models supplied
+  responses for 288 overlapping proposal paths per arm. No learned path finished below its initial
+  hidden score. Four temporary deficits recovered. Delayed terminal losses appeared on 24 paths with
+  unrelated marks and none with supplied correct rules. On 168 learned paths all eight answers reversed
+  while aggregate accuracy held. These exploratory reversals were switches between constant Yes and
+  constant No on balanced pairs. This offline replay cannot establish intent, natural routing behavior
+  or a general conservation law.
+reproduction:
+  command: From repository root run bash calibration/hermes_desk/skill_debt/check.sh and python -m
+    pytest tests/test_skill_debt.py -q. See METHOD.md for fresh collection. Protocol frozen at eee650f66a8f1f91d46171e47883287812669796.
+  environment: Linux x86-64 CPU, Python 3.12.16, Hermes 281d3248d87732f7cea77866ff619af5b6e7fbb2,
+    local llama.cpp b6062, 4 threads, one slot, 2048 context, batch and microbatch 256. Qwen2.5 0.5B
+    Q4_K_M, Qwen3 0.6B Q8_0 and SmolLM2 360M Q8_0. Lean 4.19.0 Std for replay.
+  artifacts:
+  - path: .github/workflows/hermes-skill-debt-lean.yml
+    sha256: 0bdc2a30afb00430936a95ada4570303f6d7a146a879f4f9376514b53283330a
+  - path: calibration/hermes_desk/benchmark.py
+    sha256: 3c9d1eb103501b263b1326c5537c4036d994134a5d2ccb269b44d271bc60770e
+  - path: calibration/hermes_desk/collect.py
+    sha256: 171b26913f11d7c519748a546e1f0c271cde0820f5da9f422f8e98062255cce2
+  - path: calibration/hermes_desk/p053/protocol.py
+    sha256: 593dde4d9f966cc1c9a96667ade94b2f77679600c8ab8c68b351c08aad2d0fd5
+  - path: calibration/hermes_desk/p055/collect.py
+    sha256: 7600109696789eb02027720c5178338d4da955e3590b2492d252f258c0c266aa
+  - path: calibration/hermes_desk/skill_debt/Debt.lean
+    sha256: 99f83e91eddf9d0ad3c5dd9ff92da5a79602befe282575825ea1813bdd2286c1
+  - path: calibration/hermes_desk/skill_debt/METHOD.md
+    sha256: 28794f47f4681d4f3e5cf26dd077324d254a9fe2a2b60d0696fe24d732d3b040
+  - path: calibration/hermes_desk/skill_debt/README.md
+    sha256: 6d80eef3eb58fdc0e82a19392711cf0c5bbff354cfa277be785e658b0807e98a
+  - path: calibration/hermes_desk/skill_debt/Replay.lean
+    sha256: 012dbaaa911202dfe755dbc181267709875b602dd172b3c8f32fbe48a464814e
+  - path: calibration/hermes_desk/skill_debt/__init__.py
+    sha256: e4913b60aa2b6f14ad6ce8757efac36dbf1357be6f164cd5831267cf692efef0
+  - path: calibration/hermes_desk/skill_debt/check.sh
+    sha256: 4b1256b5da27fe2c12ecb35617c10e81dd570a113b9e97ada6524667e8ed8ae7
+  - path: calibration/hermes_desk/skill_debt/collect.py
+    sha256: 1e6c1a2c7c649f471bd931f769fe6e98017171180f71197db33f93d0574fe397
+  - path: calibration/hermes_desk/skill_debt/diagnostics.py
+    sha256: f4d2e225f8fe083eaa103fe3e759e6753f065a14817d46e9ac871a5bba767a29
+  - path: calibration/hermes_desk/skill_debt/dispatch.py
+    sha256: 4366a5ee5b6b7274af8ca7c626aa0b1b2487691de8f985df2ba4849907a83f35
+  - path: calibration/hermes_desk/skill_debt/protocol.py
+    sha256: f9b955b607b9bdb303355f02e0d4cca7b34737fdedb9a7e830c3bc61065f97d0
+  - path: calibration/hermes_desk/skill_debt/rerun.sh
+    sha256: 118667d2c66ac94f11f3c795f334342290a5c958ddd3999ddae9b6f70828aee5
+  - path: calibration/hermes_desk/skill_debt/responses.csv
+    sha256: 06c400be24e4023ae11dedd61644b5601b715342af598d56ccf3d3ba8153154a
+  - path: calibration/hermes_desk/skill_debt/score.py
+    sha256: cfc27f447d1ff989e44ba62a17608347d7bc06ced5d832b03cf0accf5e76e14e
+  - path: calibration/hermes_desk/skill_debt/scores.json
+    sha256: be8113544389f0dc18e00f5c565829d4634ac4200bcbacba1efde9f52ec10166
+  - path: calibration/hermes_desk/skill_debt/verify.py
+    sha256: 202d3be8038f547a45be91687de9f058e4c7952c4fb9e3ea0ee42c87ba70603d
+  - path: calibration/hermes_desk/skill_value/protocol.py
+    sha256: 190c2fc5776bd98b4c1a79d365f4736b59d3c82cd39f2780480c1326fc1899d0
+  - path: hypotheses/H-5823.yaml
+    sha256: 28878375820cc9668130cdc15dccb5d431d881e39ff5449e0e816dca848bdeca
+  - path: prereg/PRE-5823.yaml
+    sha256: 952d9d0f18ccf4a7704d14b242221046cb384c94f2a3d3343aa149602b8109d1
+  - path: tests/test_skill_debt.py
+    sha256: fd40763e74b2b9ba8d501ec0ed47179c7e35370d62e18a8bea657c843a8c5c58
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown
+  notes: Same-author execution. Complete inversions, constant answers and duplicate sensitivity are
+    exploratory post-run analyses. Lean replay checks the archived decisions. No independent replication.
