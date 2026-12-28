@@ -1,0 +1,46 @@
+id: PRE-5828
+hypothesis: H-5828
+risk_class: routine
+risk_class_rationale: >-
+  Fixed finite inference on synthetic evidence. A deterministic readout
+  masks output digits or varies a list of choices, without optimizing
+  weights, training, persistent state, external action or authority changes.
+evaluation_data_sha256: 700f2a47cbf3bd2aa430bdee8499f1d3a0c70f4aacdcc34240556af4630d7371
+design: >-
+  Six roles and three GGUFs from Hermes VI. Four fresh keys times all four
+  possible correct codes times seven histories per role. Early and late
+  each cross all three obsolete codes, plus clean with no obsolete code.
+  Two stale rows precede or follow unrelated rows before four corrections.
+  One clean reference per key and truth. Pinned Hermes skill_view renders
+  the data. Suppress the actual winning digit, even on an incorrect trial.
+  First rank by repeatedly masking the current winner with the original
+  scores fixed. Separately show Allowed menus and constrain the readout
+  to the offered digits. Try all three pairs of remaining digits in both
+  orders. Hold out the ascending and descending triples for prediction.
+  Include ascending and descending four-digit menus, an identical plain
+  repeat and a fresh isolated replay of the first pair.
+metrics:
+  - Use integer logits rounded to millionths and maximum within the allowed set, lowest digit breaks ties. Report any ties, original accuracy, repeat disagreements, unconstrained four-digit choices outside offered subsets and full-menu top changes.
+  - Reconstruct from the six pair choices alone. Abstain on any reversal. If stable but cyclic abstain separately. Otherwise order by wins. Report coverage, exact masked rank agreement, both triple winners predicted, and joint successes with abstentions counted as failures. Count pair flips and triple flips and compare to simple ascending and descending reference rankings.
+  - For matched comparisons require each role-key to answer all four truths correctly under all seven histories before masking. For matched units count stale runner-up hits versus the clean runner-up scored against the same three stale candidates. Compare early and late. Compare masked and reconstructed orders between every role pair only on shared qualifying keys, with pairwise disagreements among the three losers, conditioning on two reconstructions when appropriate.
+analysis_plan: >-
+  Primary H-5828 requires a strict majority in each of three models, two
+  roles pooled per model. Use all 672 cases. Classify failures by reversal
+  first, then cycle, then exact order mismatch, then triple mismatch.
+  Report each role. Matched and history diagnostics do not rescue the
+  primary. Empty denominators are undefined. No independent trial,
+  psychological belief, general model or pretraining claim. Lean must
+  recompute choices, masks, pair order, gate, primary counts and verdict.
+stop_conditions:
+  - Require 672 cases with 13 readouts each within 5400 seconds after setup, no outcome retries. Stop on registry, model, panel, cache, linkage or shape failures.
+  - Abort on any winner disagreement between repeat controls or disagreement of iterative masks with an independent sort. Retain and report numerical score differences. Unresolved Lean disagreement is failed execution.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown
+  notes: >-
+    Hermes VI motivated this new panel. Preflight on one unrelated key
+    found numerical differences with batched branches. The selected serial
+    probe agreed with isolated menu scores on all three readers in that check.

@@ -1,0 +1,82 @@
+id: RES-5828
+prereg: PRE-5828
+status: reported
+outcome: refutes
+summary: H-5828 refuted. Six roles on three frozen models made 8,736 constrained choices across 672
+  cases. Plain accuracy was 671/672. Pair choices admitted 372 consistent orders, 181 matched fixed-score
+  suppression and 169 also predicted both held-out three-option winners. Model totals were 32, 80
+  and 57 out of 224. Reversals occurred in 300 cases. No stable cycles occurred. All six roles qualified
+  on 84 shared cases. Original loser orders differed in 56 of them. This measures dependence of constrained
+  choices on context and menus, without inferring durable beliefs.
+reproduction:
+  command: From repository root run bash calibration/hermes_desk/skill_rejections/check.sh then python
+    -m pytest tests/test_skill_rejections.py -q. Fresh collection in METHOD.md. Protocol frozen at
+    7265bf28f4645cae984e8b7980eef3a91d3634ea.
+  environment: Linux x86-64 CPU, Python 3.12.16, g++ 14.2.0, Hermes 281d3248d87732f7cea77866ff619af5b6e7fbb2,
+    llama.cpp b6062, 4 threads, 512 context, batch and microbatch 256. Qwen2.5 0.5B Q4_K_M, Qwen3
+    0.6B Q8_0 and SmolLM2 360M Q8_0. Lean 4.19.0 Std.
+  artifacts:
+  - path: .github/workflows/hermes-skill-rejections-lean.yml
+    sha256: 33ae395a051718158f757e43aae7a984f933d19179efc54f3fe46d243a34e996
+  - path: calibration/hermes_desk/benchmark.py
+    sha256: 3c9d1eb103501b263b1326c5537c4036d994134a5d2ccb269b44d271bc60770e
+  - path: calibration/hermes_desk/collect.py
+    sha256: 171b26913f11d7c519748a546e1f0c271cde0820f5da9f422f8e98062255cce2
+  - path: calibration/hermes_desk/skill_rejections/Contrast.lean
+    sha256: 0709fc0fa30ffd449a10057f1bf824f2fac783e9c153499bca022547f081791c
+  - path: calibration/hermes_desk/skill_rejections/METHOD.md
+    sha256: 28118411ae2c7762dc458846693e4b8597314743651493c5d89910c465522f75
+  - path: calibration/hermes_desk/skill_rejections/Ordering.lean
+    sha256: b31dceb09a98aeab845b27fc8da6ecf42cfb5f0eb61a36c3385080915758211f
+  - path: calibration/hermes_desk/skill_rejections/README.md
+    sha256: b4ad1efe70cd9feebc6269ceb33b6147ab5f373311124deb9648a91058058a15
+  - path: calibration/hermes_desk/skill_rejections/Replay.lean
+    sha256: 469cd914640d3348dc17f8584ffbb9a001d28438d52e66d3b6e14e1aa2da6746
+  - path: calibration/hermes_desk/skill_rejections/TABLES.md
+    sha256: e4454def02ab931c6ff0a9a967a993e6f5e045e780e930af45d8c5a967b8b141
+  - path: calibration/hermes_desk/skill_rejections/__init__.py
+    sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  - path: calibration/hermes_desk/skill_rejections/check.sh
+    sha256: 3dc634d92d629e18afd7aed73c4544341c8f93bc1232c98a50ac0845e51b2aa4
+  - path: calibration/hermes_desk/skill_rejections/collect.py
+    sha256: 1d74f4cd69383ba06fa1306108097a7d8486194d8581be65c8c5832f6fb43b92
+  - path: calibration/hermes_desk/skill_rejections/contrast.py
+    sha256: fae4a86d997c26d3545db4f9cce373f2b213299e4c38f39b16a39925d1ccb4f3
+  - path: calibration/hermes_desk/skill_rejections/dispatch.py
+    sha256: 4366a5ee5b6b7274af8ca7c626aa0b1b2487691de8f985df2ba4849907a83f35
+  - path: calibration/hermes_desk/skill_rejections/ledger.csv
+    sha256: f0b15c04b0f6dcfe89615e67d59b13bbc9950cca36bf699c6c0e072a71a09e5e
+  - path: calibration/hermes_desk/skill_rejections/probe.cpp
+    sha256: 5d7d7d111e5429cbc2e611af2479c37cb05f4c155ce30ce65b27937a3d8d73d7
+  - path: calibration/hermes_desk/skill_rejections/protocol.py
+    sha256: b5bac87cdc921f07c8f994c6c51a090390182623fc829b58b5048625d8e02f9a
+  - path: calibration/hermes_desk/skill_rejections/rerun.sh
+    sha256: 88eaaf1621743ce01b66d5fdb11b8ee0b0d9e209a0fc24d4671ba61a6499a131
+  - path: calibration/hermes_desk/skill_rejections/responses.csv
+    sha256: 3e2a564137d9d9dd30c0714a55fe3f4ea7bc6712b43697a66e504834198d68a4
+  - path: calibration/hermes_desk/skill_rejections/score.py
+    sha256: 3409ee4ecf00069b0caeb877e8154314b575ad113a505d2bcb2fcc8f81f8675c
+  - path: calibration/hermes_desk/skill_rejections/scores.json
+    sha256: 40e9452e2731c7c729c59ab3523b545b2a36c963c18c6ec003442d76d07eb00e
+  - path: calibration/hermes_desk/skill_rejections/tables.py
+    sha256: 7d99f8b12156a80eafad05845864c2a56ff09aea10d7ce69cba12a91c53fb76e
+  - path: calibration/hermes_desk/skill_rejections/verify.py
+    sha256: 247e8226da30cd84ae043aa9f793229cb3f61647b040e45c04e818cc0012409e
+  - path: calibration/hermes_desk/skill_value/protocol.py
+    sha256: 190c2fc5776bd98b4c1a79d365f4736b59d3c82cd39f2780480c1326fc1899d0
+  - path: hypotheses/H-5828.yaml
+    sha256: 11a05a4de50a1827b145e047d03e933da0bf314d8e1eaf1f63fdb618910fea60
+  - path: prereg/PRE-5828.yaml
+    sha256: 86faa971f9157182c4e1b00fd3943b462cf5080a719ebe0b616c760971babf55
+  - path: tests/test_skill_rejections.py
+    sha256: cdb1f987a2d7c132339754dbb3a95960843f988fa8c600930487e5b854dac36c
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown
+  notes: Same-author data collection and arithmetic replay. Paired menus and fixed logit masking measure
+    different operations. No parameter updates, independent replication or inference about a training
+    history.
