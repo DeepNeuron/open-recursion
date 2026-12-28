@@ -125,3 +125,46 @@ def test_private_recount():
     rng=random.Random(7754)
     d = s.release(rows(lambda t:target(t) if rng.randrange(3) else rng.randrange(2)))
     assert len(s.values(d)) == 581
+
+
+@pytest.mark.parametrize("totals,expected",[
+    ((0,0,0),False), ((0,24,48),True), ((0,0,24),True),
+    ((0,48,24),False), ((48,24,0),False),
+])
+def test_public_decision(totals,expected):
+    from calibration.hermes_desk.p054b import replay
+
+    def answer(t):
+        if t.cell < 0 or t.index < 2 or t.cell >= 6:
+            return target(t)
+        depth = totals[t.cell%3]//24
+        return target(t) ^ (p.ARMS.index(t.arm) < depth)
+
+    d,_ = s.score(rows(answer))
+    assert tuple(replay.series(d)) == totals
+    assert replay.supported(d) == expected
+    assert replay.series(d,13) == [0,0,0]
+
+
+def test_zero_net_change_can_hide_opposite_switches():
+    from calibration.hermes_desk.p054b import replay
+
+    def answer(t):
+        if t.cell < 0 or t.index < 2:
+            return target(t)
+        return target(t) ^ ((t.cell%3 == 2) == (t.index == 2))
+
+    d,_ = s.score(rows(answer))
+    assert replay.series(d) == [24,24,24]
+    assert d["matched"][1]["higher"] == d["matched"][1]["lower"] == 6
+
+
+def test_release_schema():
+    from calibration.hermes_desk.p054b import replay
+
+    d,_ = s.score(rows())
+    assert list(replay.claims(d))
+    for key,value in [("calls",1259),("tokens",True),("prices",d["prices"][:-1]),
+                      ("roles",dict(d["roles"],copy=-1)),("roles",dict(d["roles"],extra=1))]:
+        with pytest.raises(ValueError):
+            list(replay.claims(dict(d,**{key:value})))
