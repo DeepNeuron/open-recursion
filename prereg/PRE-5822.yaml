@@ -1,0 +1,43 @@
+id: PRE-5822
+hypothesis: H-5822
+risk_class: routine
+risk_class_rationale: >-
+  Frozen local classifiers, synthetic sample marks and a precomputed
+  library of immutable instructions. No training, persistent changes,
+  agent tools or deployment. Hermes reads test data in a temporary home.
+evaluation_data_sha256: 07984979775716f7898a94bf75964b1e251df229deac7e9d12061e4555982bb4
+design: >-
+  Six existing desk roles share three frozen models from PRE-5755.
+  Each reads both labeled examples for each of four mark pairs under
+  both opposite conventions and separately records each entry (96 calls).
+  In fresh contexts ask about a new sample under each convention and mark
+  in both line orders. All 192 cells receive eight arms in seeded order.
+  Absent, correct, unrelated, stale (both entries reversed), partial
+  (second entry wrong), correct with contrary old memory, own extracted
+  skill and contrary memory alone. Use the exact SKILL.md returns for
+  all 74 possible bodies from Hermes 281d3248. Content mismatch aborts
+  setup. Protocol.digest binds the full panel including every possible
+  learned branch and the oracle. No model chooses whether to call a tool.
+  Greedy Yes/No grammar, seed 73, cap 16, PRE-5753 parser. Unparseable
+  and length-limited labels miss and become Unknown in extracted rules.
+metrics:
+  - Per arm count valid, correct, gains and losses against absence, perfect two-mark pairs and opposite-convention pairs, order flips, and tokens.
+  - Primary net gain divided by 192 for learned versus absent. Also report role totals, extraction accuracy and complete rules, and outcomes by extraction accuracy.
+  - Compare correct to stale, unrelated and learned, conflict to correct and memory, and partial to correct on each mark separately. Report correct minus absent versus conflict minus memory.
+analysis_plan: >-
+  Pool all assigned cases, paired by role, family, version, item and order.
+  Positive primary net supports H-5822, negative refutes and zero is null.
+  All other comparisons descriptive. Mirrored conventions duplicate the
+  absent and unrelated prompts and order duplicates absence. Report changes
+  on these identical prompts. No iid inference. The contrast concerns this
+  finite assignment of quoted rules. The hidden rule is not identifiable
+  from an absent prompt. No claims of autonomous learning or population lift.
+stop_conditions:
+  - Require exactly 1632 responses in the frozen order within 3600 seconds after setup, correct content hashes and complete counts. On collection or integrity failure record failed execution, no partial estimates or outcome-driven retries.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown
+  notes: Delivery controls predate this plan. They used separate fixtures and no inference.
