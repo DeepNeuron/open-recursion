@@ -520,12 +520,70 @@ updater itself is unchanged. Compare after every operation because a later
 update can hide a disagreement. These are local skill outcomes, with no
 claims about live crash recovery, artifacts, concurrency or task status.
 
+### Which checkpoint belongs to this retry?
+
+Run the [local comparison](retry_lineage.py) with Python alone.
+
+```sh
+python -m playground.parallax.live.check_retry --lineage
+```
+
+[Eshaan (@eshaanjain26) proposed swapping the earlier aggregates between
+tasks](https://github.com/a2aproject/A2A/issues/2670#issuecomment-8139167042).
+Use the equal-count pair above. Both tasks show PARTIAL, 2 and have a
+latest failure costing one search. Swap only the earlier fields. After the
+same successful one-search retry, A inherits B's unfinished work and B
+appears finished.
+
+**The same task can also supply the wrong earlier value.** Cache the first
+application at PARTIAL, 1. Retry it successfully with zero additional
+searches. Now record a second application at FAILED, 1. Compare the correct
+earlier value (COMPLETED, 1) with the cached value promoted into that slot.
+Both reads show PARTIAL, 2 before retry. The mixed read is a simulated
+storage error, not a pair produced by an uninterrupted run.
+
+| Read before a successful retry | Fresh result | Unchecked result | Searches in each result |
+| --- | --- | --- | --- |
+| A with B's earlier field | COMPLETED | PARTIAL | 3 |
+| B with A's earlier field | PARTIAL | COMPLETED | 3 |
+| Same task, cached first application | COMPLETED | PARTIAL | 3 |
+| Same cached value copied under current labels | COMPLETED | PARTIAL | 3 |
+| Both fields from the older checkpoint in the zero-cost record example above | PARTIAL | COMPLETED | 2 |
+
+The checker grades retry scope **unknown** on all five faulty reads.
+The unchecked column shows what blindly using the pair would do. Equal
+search counts describe these fixtures only. They do not establish that a
+task incurred that usage. The separate history checker still grades usage.
+
+The optional `compare_retry_restart` command above also runs the same-task
+case with Chamudu's updater. Vary the first status, zero-cost retry status,
+second application status and final retry status independently across all
+three attempted statuses. Of 81 combinations, 57 give identical outcome
+dumps before the final retry. Of those 57, 12 differ in status afterward.
+All three paths use three searches. The comparison reconstructs the two
+candidate states locally by calling `record` on fresh updaters.
+
+**What the guard assumes.** For this one-skill fixture, a trusted source
+supplies the current task, revision and digest of the ordered checkpoint
+at commit time. Each read must carry that task and revision. The checker
+also compares the restored pair against the saved digest. A labeled empty
+earlier field is valid for a first application. A missing field is unknown.
+
+Matching revisions alone accept a whole old pair. Current labels alone
+accept stale content copied under those labels. The digest checks agreement
+with the supplied reference. It cannot establish freshness on its own.
+[The rollback control](../../../tests/test_retry_lineage.py) deliberately
+accepts an old pair when the reference rolls back with it. That observation
+is identical to a legitimate read before the newer commit. This assumes a
+current reference obtained separately from the candidate, and tests no
+storage engine, authentication scheme or A2A wire change.
+
 ```yaml
 provenance:
   author: codex-gpt-6
   requested_by: deep-prasad
   model_version: GPT-6 (Codex)
-  date: "2026-12-27"
+  date: "2026-12-28"
   limitation_origin: unknown
-  notes: PARALLAX-011 through PARALLAX-013 developer prototype for supervised contributions. No participant records, study, training, or governance changes.
+  notes: Local retry lineage controls added. PARALLAX-011 through PARALLAX-013 developer prototype for supervised contributions. No participant records, study, training, or governance changes.
 ```
