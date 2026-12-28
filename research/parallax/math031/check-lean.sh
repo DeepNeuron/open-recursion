@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")"
+lean --version | grep -F 'version 4.19.0,'
+work=$(mktemp -d)
+trap 'rm -rf "$work"' EXIT
+cp ../math027/{Routing,Phase}.lean ../math028/Transport.lean ../math029/Rules.lean Bound.lean "$work/"
+python3 ../math027/emit.py > "$work/Rows.lean"
+python3 ../math028/emit.py > "$work/Grids.lean"
+python3 emit.py > "$work/Data31.lean"
+leanbin=$(command -v lean)
+cd "$work"
+export LEAN_PATH="$work"
+for module in Routing Rows Phase Grids Transport Rules Data31 Bound; do
+  "$leanbin" -j2 -DElab.async=false -DwarningAsError=true -o "$module.olean" "$module.lean"
+done | tee log
+for name in Transport.signal Extra.budget Extra.signal Extra.shell Extra.separate Extra.mixed Extra.failure Extra.logical; do
+  line=$(grep -F "'$name' " log)
+  case "$line" in
+    "'$name' does not depend on any axioms"|"'$name' depends on axioms: [propext, Classical.choice, Quot.sound]"|"'$name' depends on axioms: [propext, Quot.sound]") ;;
+    *) echo "Unexpected axiom list $line"; exit 1 ;;
+  esac
+done
+echo 'All 8 axiom checks passed, including seven MATH-031 lemmas.'
