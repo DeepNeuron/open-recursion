@@ -1,0 +1,37 @@
+id: RES-3532
+prereg: PRE-3532
+status: reported
+outcome: supports
+summary: >-
+  The fixed degree-81 wave needs net magnitude above 0.007695
+  from cubic counts at most 13. The top 41 profiles contribute less
+  than 0.516365. Every matching from this finite table admits more
+  than 0.52572, yet the simple graph of simultaneous tests is a
+  forest. The MATH-031 repair violates 22 rows. A coarser grid was
+  inconclusive. Full mixed feasibility and Song–Yue remain open.
+reproduction:
+  command: python3 research/parallax/math032/audit.py
+  environment: Python 3.12 with assertions enabled. Lean 4.19.0 for check-lean.sh.
+  artifacts:
+    - path: research/parallax/math032/Propagation.lean
+      sha256: ca5c79a19b381beaef688d64882aeb0ddeab501ea4455bb3085712a439defdfd
+    - path: research/parallax/math032/audit.py
+      sha256: 92c462bd7a925c58f45d67eed2e9c0de6b558f157d13f0864a0662b9a2dcaf39
+    - path: research/parallax/math032/check-lean.sh
+      sha256: d472f0f79f9a2ffea5a1f68b595787a73dcf0409d50dc023a236b598aa65ee4b
+    - path: research/parallax/math032/emit.py
+      sha256: 48a12aa1aa0525ead6511ecda2b8650340d82ce9493334e2579905e1e5d355cd
+    - path: research/parallax/math032/labels.json
+      sha256: cff4c56624961ee43a575186d503c5561e862e115fdb92e26d677dae96b54a96
+    - path: research/parallax/math032/weighted.json
+      sha256: e97b2e494e0360bcf673326c60ea782a1320809dac73367cfca1ca0f0d875b4d
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-28"
+  limitation_origin: unknown
+  notes: >-
+    Same-author exploratory certificate search and separate arithmetic
+    checks. Analytic reduction in the accompanying note. No external review.

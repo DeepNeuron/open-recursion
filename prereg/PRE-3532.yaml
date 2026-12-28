@@ -1,0 +1,19 @@
+id: PRE-3532
+hypothesis: H-3532
+risk_class: routine
+risk_class_rationale: Finite mathematics on graph and Boolean function constraints.
+design: >-
+  Compare separate profiles and the MATH-031 partition with simultaneous constraints on a graph of overlapping tests. Probe the five-profile repair from PR 309.
+metrics:
+  - Certified net signal bounds, compatibility of the mixed control and implications for the physical interval.
+analysis_plan: >-
+  Enumerate profiles and neighboring transfers, explore both compatible assignments and separating weights, then certify selected inequalities with exact arithmetic and Lean. Test for propagation beyond one repair and distinguish measured incompatibility from physical exclusion.
+stop_conditions:
+  - Require an exact argument for a claimed bound. An incomplete search is inconclusive.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-28"
+  limitation_origin: unknown
+  notes: The initial pair and repair come from MATH-031. No claim of optimality for the selected measurements.
