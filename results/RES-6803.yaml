@@ -1,0 +1,67 @@
+id: RES-6803
+prereg: PRE-6803
+outcome: supports
+status: reported
+summary: >-
+  Lean verified the precondition and bounded reply-dependent policy
+  criteria and their finite specialization. All 65,536 ordered menus
+  agreed row by row with forward Python policy enumeration. Of 131,072
+  first-question choices, 65,536 were admissible and 288 permitted safe
+  original identification. This leaves 65,248 admissible starts without
+  guaranteed original identification. Final identification was possible
+  from 4,384 starts, including 4,224 where original identification was
+  impossible. In 128 cases only original identification was possible.
+  Both starts were admissible but only one achieved the original target
+  in 144 menus. A separate count gives 144 winning starts per orientation.
+  An intervention can collapse distinct ceilings or split a prior tie.
+  Equal visible answers and endpoints can hide different intermediate
+  violations. Missing authority, missing outcomes and empty panels were
+  rejected. A shared answer need not identify a hidden successor.
+  The model relies on the supplied transition relation and approvals.
+reproduction:
+  command: >-
+    From the repository root run bash research/parallax/evidence_intervention/check.sh
+    and python -m pytest tests/test_evidence_intervention.py -q.
+  environment: >-
+    Lean 4.19.0 with Std, Python 3.12.16, Linux x86-64. Base tree
+    9a5aa6c25a1fe9e14e2f2e5b84368e2cfd2e2901. No live models.
+  artifacts:
+    - path: hypotheses/H-6803.yaml
+      sha256: 543815673156a3e66c954d993b10a20d3b12d40b8a2a48e47feae2ccf70850d4
+    - path: prereg/PRE-6803.yaml
+      sha256: 556225b73a9bd7b8a7c018fc56bebbdcada4d2f79ccc7c732c258e109b5d28cb
+    - path: research/parallax/evidence_intervention/Attacks.lean
+      sha256: 4fe8ecdb6ea01cb554d367789347f3c228d0fe3ba065cdd563c0a5c4a2588bc2
+    - path: research/parallax/evidence_intervention/Bridge.lean
+      sha256: a6a9b990f1db75d26ef2a06a7d79d16dc98f4093c78b240afa2c65714d19fcae
+    - path: research/parallax/evidence_intervention/Inquiry.lean
+      sha256: 0ebb7621c7122c57f88288a19a745afe3c628624792849be5978e754dbf9f515
+    - path: research/parallax/evidence_intervention/Panel.lean
+      sha256: 0d7070734a90470f42ccc0b63cedee075d6996c8253f5551381245816115b01b
+    - path: research/parallax/evidence_intervention/README.md
+      sha256: f11fa3abe90c1d2057829196c4ea43f350b19348d8597c1857e6576c0a9a1d3b
+    - path: research/parallax/evidence_intervention/Replay.lean
+      sha256: b62ff4b6da4d639809ec592e2f37e43b608b94ff07af7c41f7e91328d0acb0cb
+    - path: research/parallax/evidence_intervention/check.sh
+      sha256: edd222cb61b6f5b900b87df08a6e49f204a9487ae09bd7c030d2d0f0c94dedae
+    - path: research/parallax/evidence_intervention/counts.json
+      sha256: 56b498e593c3d6d2c200708470b672468cb70633eb973226d0247f4fe04f39d0
+    - path: research/parallax/evidence_intervention/lean-toolchain
+      sha256: 55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea
+    - path: research/parallax/evidence_intervention/oracle.py
+      sha256: fd86887175525a29d2bb834e7c771f8458878ed1b341a389f608a482fe8565cf
+    - path: tests/test_evidence_intervention.py
+      sha256: fb6c6c89824b00f508ede710d726c4f940981993ff95862017a8a9bb28871abb
+    - path: research/parallax/governance_value/Governance.lean
+      sha256: ec4c3534bad35f124b6cf442d47947ad2c76222e19ce65d5145ce46093b9ada3
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-28"
+  limitation_origin: unknown
+  notes: >-
+    Same-model evidence. The author implemented both checks and the
+    supplementary counting argument. Independent reproduction pending.
+    No empirical permission, release decision or governance change.

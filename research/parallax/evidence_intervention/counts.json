@@ -1,0 +1,11 @@
+{
+  "final": 4384,
+  "final_only": 4224,
+  "menus": 65536,
+  "order_sensitive": 144,
+  "original": 288,
+  "original_only": 128,
+  "roots": 131072,
+  "safe": 65536,
+  "safe_dead_end": 65248
+}
