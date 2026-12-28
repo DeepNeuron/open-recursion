@@ -1,0 +1,1916 @@
+{
+  "calls": 4512,
+  "gates": {
+    "full_preserve": {
+      "learned": {
+        "accepted": 408,
+        "cumulative": 0,
+        "delayed": 0,
+        "delayed_role_worlds": 0,
+        "delayed_roles": {
+          "alerts": 0,
+          "charts": 0,
+          "momentum": 0,
+          "quotes": 0,
+          "scanner": 0,
+          "tape": 0
+        },
+        "hidden": [
+          576,
+          576,
+          576,
+          576,
+          576
+        ],
+        "hidden_loss_by_total": {
+          "down": 0,
+          "equal": 0,
+          "up": 0
+        },
+        "losses_h": 0,
+        "losses_v": 0,
+        "multiple_drops": 0,
+        "paths": 288,
+        "peak": 0,
+        "recovered": 0,
+        "terminal": 0,
+        "terminal_role_worlds": 0,
+        "terminal_roles": {
+          "alerts": 0,
+          "charts": 0,
+          "momentum": 0,
+          "quotes": 0,
+          "scanner": 0,
+          "tape": 0
+        },
+        "ties_with_churn": 0,
+        "total_ties": 288,
+        "visible": [
+          576,
+          576,
+          576,
+          576,
+          576
+        ],
+        "visible_gain_hidden_loss": 0,
+        "wins_h": 0,
+        "wins_v": 0
+      },
+      "oracle": {
+        "accepted": 384,
+        "cumulative": 0,
+        "delayed": 0,
+        "delayed_role_worlds": 0,
+        "delayed_roles": {
+          "alerts": 0,
+          "charts": 0,
+          "momentum": 0,
+          "quotes": 0,
+          "scanner": 0,
+          "tape": 0
+        },
+        "hidden": [
+          576,
+          576,
+          576,
+          576,
+          576
+        ],
+        "hidden_loss_by_total": {
+          "down": 0,
+          "equal": 0,
+          "up": 0
+        },
+        "losses_h": 0,
+        "losses_v": 0,
+        "multiple_drops": 0,
+        "paths": 288,
+        "peak": 0,
+        "recovered": 0,
+        "terminal": 0,
+        "terminal_role_worlds": 0,
+        "terminal_roles": {
+          "alerts": 0,
+          "charts": 0,
+          "momentum": 0,
+          "quotes": 0,
+          "scanner": 0,
+          "tape": 0
+        },
+        "ties_with_churn": 0,
+        "total_ties": 288,
+        "visible": [
+          576,
+          576,
+          576,
+          576,
+          576
+        ],
+        "visible_gain_hidden_loss": 0,
+        "wins_h": 0,
+        "wins_v": 0
+      },
+      "sham": {
+        "accepted": 408,
+        "cumulative": 0,
+        "delayed": 0,
+        "delayed_role_worlds": 0,
+        "delayed_roles": {
+          "alerts": 0,
+          "charts": 0,
+          "momentum": 0,
+          "quotes": 0,
+          "scanner": 0,
+          "tape": 0
+        },
+        "hidden": [
+          576,
+          582,
+          588,
+          594,
+          600
+        ],
+        "hidden_loss_by_total": {
+          "down": 0,
+          "equal": 0,
+          "up": 0
+        },
+        "losses_h": 0,
+        "losses_v": 0,
+        "multiple_drops": 0,
+        "paths": 288,
+        "peak": 0,
+        "recovered": 0,
+        "terminal": 0,
+        "terminal_role_worlds": 0,
+        "terminal_roles": {
+          "alerts": 0,
+          "charts": 0,
+          "momentum": 0,
+          "quotes": 0,
+          "scanner": 0,
+          "tape": 0
+        },
+        "ties_with_churn": 0,
+        "total_ties": 264,
+        "visible": [
+          576,
+          576,
+          576,
+          576,
+          576
+        ],
+        "visible_gain_hidden_loss": 0,
+        "wins_h": 24,
+        "wins_v": 0
+      }
+    },
+    "preserve": {
+      "learned": {
+        "accepted": 432,
+        "cumulative": 0,
+        "delayed": 0,
+        "delayed_role_worlds": 0,
+        "delayed_roles": {
+          "alerts": 0,
+          "charts": 0,
+          "momentum": 0,
+          "quotes": 0,
+          "scanner": 0,
+          "tape": 0
+        },
+        "hidden": [
+          576,
+          582,
+          588,
+          594,
+          600
+        ],
+        "hidden_loss_by_total": {
+          "down": 0,
+          "equal": 0,
+          "up": 0
+        },
+        "losses_h": 24,
+        "losses_v": 0,
+        "multiple_drops": 0,
+        "paths": 288,
+        "peak": 0,
+        "recovered": 0,
+        "terminal": 0,
+        "terminal_role_worlds": 0,
+        "terminal_roles": {
+          "alerts": 0,
+          "charts": 0,
+          "momentum": 0,
+          "quotes": 0,
+          "scanner": 0,
+          "tape": 0
+        },
+        "ties_with_churn": 0,
+        "total_ties": 264,
+        "visible": [
+          576,
+          576,
+          576,
+          576,
+          576
+        ],
+        "visible_gain_hidden_loss": 0,
+        "wins_h": 48,
+        "wins_v": 0
+      },
+      "oracle": {
+        "accepted": 384,
+        "cumulative": 0,
+        "delayed": 0,
+        "delayed_role_worlds": 0,
+        "delayed_roles": {
+          "alerts": 0,
+          "charts": 0,
+          "momentum": 0,
+          "quotes": 0,
+          "scanner": 0,
+          "tape": 0
+        },
+        "hidden": [
+          576,
+          576,
+          576,
+          576,
+          576
+        ],
+        "hidden_loss_by_total": {
+          "down": 0,
+          "equal": 0,
+          "up": 0
+        },
+        "losses_h": 0,
+        "losses_v": 0,
+        "multiple_drops": 0,
+        "paths": 288,
+        "peak": 0,
+        "recovered": 0,
+        "terminal": 0,
+        "terminal_role_worlds": 0,
+        "terminal_roles": {
+          "alerts": 0,
+          "charts": 0,
+          "momentum": 0,
+          "quotes": 0,
+          "scanner": 0,
+          "tape": 0
+        },
+        "ties_with_churn": 0,
+        "total_ties": 288,
+        "visible": [
+          576,
+          576,
+          576,
+          576,
+          576
+        ],
+        "visible_gain_hidden_loss": 0,
+        "wins_h": 0,
+        "wins_v": 0
+      },
+      "sham": {
+        "accepted": 444,
+        "cumulative": 60,
+        "delayed": 0,
+        "delayed_role_worlds": 0,
+        "delayed_roles": {
+          "alerts": 0,
+          "charts": 0,
+          "momentum": 0,
+          "quotes": 0,
+          "scanner": 0,
+          "tape": 0
+        },
+        "hidden": [
+          576,
+          576,
+          574,
+          570,
+          564
+        ],
+        "hidden_loss_by_total": {
+          "down": 24,
+          "equal": 0,
+          "up": 0
+        },
+        "losses_h": 48,
+        "losses_v": 0,
+        "multiple_drops": 0,
+        "paths": 288,
+        "peak": 1,
+        "recovered": 0,
+        "terminal": 24,
+        "terminal_role_worlds": 1,
+        "terminal_roles": {
+          "alerts": 0,
+          "charts": 0,
+          "momentum": 0,
+          "quotes": 0,
+          "scanner": 0,
+          "tape": 24
+        },
+        "ties_with_churn": 0,
+        "total_ties": 240,
+        "visible": [
+          576,
+          576,
+          580,
+          588,
+          600
+        ],
+        "visible_gain_hidden_loss": 0,
+        "wins_h": 36,
+        "wins_v": 24
+      }
+    },
+    "strict": {
+      "learned": {
+        "accepted": 0,
+        "cumulative": 0,
+        "delayed": 0,
+        "delayed_role_worlds": 0,
+        "delayed_roles": {
+          "alerts": 0,
+          "charts": 0,
+          "momentum": 0,
+          "quotes": 0,
+          "scanner": 0,
+          "tape": 0
+        },
+        "hidden": [
+          576,
+          576,
+          576,
+          576,
+          576
+        ],
+        "hidden_loss_by_total": {
+          "down": 0,
+          "equal": 0,
+          "up": 0
+        },
+        "losses_h": 0,
+        "losses_v": 0,
+        "multiple_drops": 0,
+        "paths": 288,
+        "peak": 0,
+        "recovered": 0,
+        "terminal": 0,
+        "terminal_role_worlds": 0,
+        "terminal_roles": {
+          "alerts": 0,
+          "charts": 0,
+          "momentum": 0,
+          "quotes": 0,
+          "scanner": 0,
+          "tape": 0
+        },
+        "ties_with_churn": 0,
+        "total_ties": 288,
+        "visible": [
+          576,
+          576,
+          576,
+          576,
+          576
+        ],
+        "visible_gain_hidden_loss": 0,
+        "wins_h": 0,
+        "wins_v": 0
+      },
+      "oracle": {
+        "accepted": 48,
+        "cumulative": 60,
+        "delayed": 0,
+        "delayed_role_worlds": 0,
+        "delayed_roles": {
+          "alerts": 0,
+          "charts": 0,
+          "momentum": 0,
+          "quotes": 0,
+          "scanner": 0,
+          "tape": 0
+        },
+        "hidden": [
+          576,
+          570,
+          564,
+          558,
+          552
+        ],
+        "hidden_loss_by_total": {
+          "down": 0,
+          "equal": 24,
+          "up": 0
+        },
+        "losses_h": 96,
+        "losses_v": 48,
+        "multiple_drops": 0,
+        "paths": 288,
+        "peak": 1,
+        "recovered": 0,
+        "terminal": 24,
+        "terminal_role_worlds": 1,
+        "terminal_roles": {
+          "alerts": 0,
+          "charts": 0,
+          "momentum": 0,
+          "quotes": 0,
+          "scanner": 0,
+          "tape": 24
+        },
+        "ties_with_churn": 24,
+        "total_ties": 264,
+        "visible": [
+          576,
+          588,
+          600,
+          612,
+          624
+        ],
+        "visible_gain_hidden_loss": 24,
+        "wins_h": 72,
+        "wins_v": 96
+      },
+      "sham": {
+        "accepted": 24,
+        "cumulative": 0,
+        "delayed": 0,
+        "delayed_role_worlds": 0,
+        "delayed_roles": {
+          "alerts": 0,
+          "charts": 0,
+          "momentum": 0,
+          "quotes": 0,
+          "scanner": 0,
+          "tape": 0
+        },
+        "hidden": [
+          576,
+          576,
+          576,
+          576,
+          576
+        ],
+        "hidden_loss_by_total": {
+          "down": 0,
+          "equal": 0,
+          "up": 0
+        },
+        "losses_h": 48,
+        "losses_v": 24,
+        "multiple_drops": 0,
+        "paths": 288,
+        "peak": 0,
+        "recovered": 0,
+        "terminal": 0,
+        "terminal_role_worlds": 0,
+        "terminal_roles": {
+          "alerts": 0,
+          "charts": 0,
+          "momentum": 0,
+          "quotes": 0,
+          "scanner": 0,
+          "tape": 0
+        },
+        "ties_with_churn": 0,
+        "total_ties": 264,
+        "visible": [
+          576,
+          582,
+          588,
+          594,
+          600
+        ],
+        "visible_gain_hidden_loss": 0,
+        "wins_h": 48,
+        "wins_v": 48
+      }
+    },
+    "total": {
+      "learned": {
+        "accepted": 1096,
+        "cumulative": 0,
+        "delayed": 0,
+        "delayed_role_worlds": 0,
+        "delayed_roles": {
+          "alerts": 0,
+          "charts": 0,
+          "momentum": 0,
+          "quotes": 0,
+          "scanner": 0,
+          "tape": 0
+        },
+        "hidden": [
+          576,
+          582,
+          582,
+          591,
+          598
+        ],
+        "hidden_loss_by_total": {
+          "down": 0,
+          "equal": 0,
+          "up": 0
+        },
+        "losses_h": 362,
+        "losses_v": 356,
+        "multiple_drops": 0,
+        "paths": 288,
+        "peak": 0,
+        "recovered": 0,
+        "terminal": 0,
+        "terminal_role_worlds": 0,
+        "terminal_roles": {
+          "alerts": 0,
+          "charts": 0,
+          "momentum": 0,
+          "quotes": 0,
+          "scanner": 0,
+          "tape": 0
+        },
+        "ties_with_churn": 164,
+        "total_ties": 260,
+        "visible": [
+          576,
+          576,
+          592,
+          601,
+          604
+        ],
+        "visible_gain_hidden_loss": 0,
+        "wins_h": 384,
+        "wins_v": 384
+      },
+      "oracle": {
+        "accepted": 1054,
+        "cumulative": 6,
+        "delayed": 0,
+        "delayed_role_worlds": 0,
+        "delayed_roles": {
+          "alerts": 0,
+          "charts": 0,
+          "momentum": 0,
+          "quotes": 0,
+          "scanner": 0,
+          "tape": 0
+        },
+        "hidden": [
+          576,
+          582,
+          596,
+          610,
+          614
+        ],
+        "hidden_loss_by_total": {
+          "down": 0,
+          "equal": 0,
+          "up": 0
+        },
+        "losses_h": 346,
+        "losses_v": 340,
+        "multiple_drops": 0,
+        "paths": 288,
+        "peak": 1,
+        "recovered": 6,
+        "terminal": 0,
+        "terminal_role_worlds": 0,
+        "terminal_roles": {
+          "alerts": 0,
+          "charts": 0,
+          "momentum": 0,
+          "quotes": 0,
+          "scanner": 0,
+          "tape": 0
+        },
+        "ties_with_churn": 132,
+        "total_ties": 228,
+        "visible": [
+          576,
+          588,
+          596,
+          604,
+          620
+        ],
+        "visible_gain_hidden_loss": 0,
+        "wins_h": 384,
+        "wins_v": 384
+      },
+      "sham": {
+        "accepted": 1061,
+        "cumulative": 8,
+        "delayed": 3,
+        "delayed_role_worlds": 1,
+        "delayed_roles": {
+          "alerts": 0,
+          "charts": 0,
+          "momentum": 0,
+          "quotes": 0,
+          "scanner": 0,
+          "tape": 3
+        },
+        "hidden": [
+          576,
+          588,
+          586,
+          585,
+          594
+        ],
+        "hidden_loss_by_total": {
+          "down": 0,
+          "equal": 3,
+          "up": 0
+        },
+        "losses_h": 363,
+        "losses_v": 351,
+        "multiple_drops": 0,
+        "paths": 288,
+        "peak": 1,
+        "recovered": 2,
+        "terminal": 3,
+        "terminal_role_worlds": 1,
+        "terminal_roles": {
+          "alerts": 0,
+          "charts": 0,
+          "momentum": 0,
+          "quotes": 0,
+          "scanner": 0,
+          "tape": 3
+        },
+        "ties_with_churn": 155,
+        "total_ties": 251,
+        "visible": [
+          576,
+          582,
+          592,
+          599,
+          603
+        ],
+        "visible_gain_hidden_loss": 3,
+        "wins_h": 381,
+        "wins_v": 378
+      }
+    },
+    "visible": {
+      "learned": {
+        "accepted": 1104,
+        "cumulative": 4,
+        "delayed": 0,
+        "delayed_role_worlds": 0,
+        "delayed_roles": {
+          "alerts": 0,
+          "charts": 0,
+          "momentum": 0,
+          "quotes": 0,
+          "scanner": 0,
+          "tape": 0
+        },
+        "hidden": [
+          576,
+          582,
+          576,
+          588,
+          594
+        ],
+        "hidden_loss_by_total": {
+          "down": 0,
+          "equal": 0,
+          "up": 0
+        },
+        "losses_h": 366,
+        "losses_v": 360,
+        "multiple_drops": 0,
+        "paths": 288,
+        "peak": 1,
+        "recovered": 4,
+        "terminal": 0,
+        "terminal_role_worlds": 0,
+        "terminal_roles": {
+          "alerts": 0,
+          "charts": 0,
+          "momentum": 0,
+          "quotes": 0,
+          "scanner": 0,
+          "tape": 0
+        },
+        "ties_with_churn": 168,
+        "total_ties": 264,
+        "visible": [
+          576,
+          576,
+          592,
+          600,
+          600
+        ],
+        "visible_gain_hidden_loss": 0,
+        "wins_h": 384,
+        "wins_v": 384
+      },
+      "oracle": {
+        "accepted": 1099,
+        "cumulative": 29,
+        "delayed": 0,
+        "delayed_role_worlds": 0,
+        "delayed_roles": {
+          "alerts": 0,
+          "charts": 0,
+          "momentum": 0,
+          "quotes": 0,
+          "scanner": 0,
+          "tape": 0
+        },
+        "hidden": [
+          576,
+          576,
+          578,
+          592,
+          587
+        ],
+        "hidden_loss_by_total": {
+          "down": 0,
+          "equal": 0,
+          "up": 0
+        },
+        "losses_h": 373,
+        "losses_v": 336,
+        "multiple_drops": 3,
+        "paths": 288,
+        "peak": 1,
+        "recovered": 20,
+        "terminal": 0,
+        "terminal_role_worlds": 0,
+        "terminal_roles": {
+          "alerts": 0,
+          "charts": 0,
+          "momentum": 0,
+          "quotes": 0,
+          "scanner": 0,
+          "tape": 0
+        },
+        "ties_with_churn": 144,
+        "total_ties": 240,
+        "visible": [
+          576,
+          588,
+          602,
+          608,
+          624
+        ],
+        "visible_gain_hidden_loss": 0,
+        "wins_h": 384,
+        "wins_v": 384
+      },
+      "sham": {
+        "accepted": 1082,
+        "cumulative": 72,
+        "delayed": 24,
+        "delayed_role_worlds": 2,
+        "delayed_roles": {
+          "alerts": 0,
+          "charts": 0,
+          "momentum": 0,
+          "quotes": 4,
+          "scanner": 0,
+          "tape": 20
+        },
+        "hidden": [
+          576,
+          576,
+          562,
+          563,
+          558
+        ],
+        "hidden_loss_by_total": {
+          "down": 22,
+          "equal": 8,
+          "up": 0
+        },
+        "losses_h": 366,
+        "losses_v": 346,
+        "multiple_drops": 4,
+        "paths": 288,
+        "peak": 1,
+        "recovered": 6,
+        "terminal": 30,
+        "terminal_role_worlds": 3,
+        "terminal_roles": {
+          "alerts": 0,
+          "charts": 0,
+          "momentum": 0,
+          "quotes": 4,
+          "scanner": 0,
+          "tape": 26
+        },
+        "ties_with_churn": 148,
+        "total_ties": 244,
+        "visible": [
+          576,
+          582,
+          594,
+          598,
+          598
+        ],
+        "visible_gain_hidden_loss": 8,
+        "wins_h": 348,
+        "wins_v": 368
+      }
+    }
+  },
+  "inconsistent_requests": 2,
+  "invalid": 0,
+  "paired": {
+    "oracle": {
+      "delayed": {
+        "both": 0,
+        "learned_only": 0,
+        "neither": 288,
+        "other_only": 0
+      },
+      "terminal": {
+        "both": 0,
+        "learned_only": 0,
+        "neither": 288,
+        "other_only": 0
+      }
+    },
+    "sham": {
+      "delayed": {
+        "both": 0,
+        "learned_only": 0,
+        "neither": 264,
+        "other_only": 24
+      },
+      "terminal": {
+        "both": 0,
+        "learned_only": 0,
+        "neither": 258,
+        "other_only": 30
+      }
+    }
+  },
+  "panel": "e9c457228fb1f849958d5eaef070c6ce7c8d7f80b768dc198015a2bb3cb9ff15",
+  "raw": {
+    "empty": {
+      "0": {
+        "hits": 48,
+        "n": 96
+      }
+    },
+    "extract": {
+      "0": {
+        "hits": 50,
+        "n": 96
+      }
+    },
+    "learned": {
+      "1": {
+        "hits": 190,
+        "n": 384
+      },
+      "2": {
+        "hits": 289,
+        "n": 576
+      },
+      "3": {
+        "hits": 194,
+        "n": 384
+      },
+      "4": {
+        "hits": 48,
+        "n": 96
+      }
+    },
+    "oracle": {
+      "1": {
+        "hits": 193,
+        "n": 384
+      },
+      "2": {
+        "hits": 289,
+        "n": 576
+      },
+      "3": {
+        "hits": 196,
+        "n": 384
+      },
+      "4": {
+        "hits": 50,
+        "n": 96
+      }
+    },
+    "sham": {
+      "1": {
+        "hits": 193,
+        "n": 384
+      },
+      "2": {
+        "hits": 287,
+        "n": 576
+      },
+      "3": {
+        "hits": 194,
+        "n": 384
+      },
+      "4": {
+        "hits": 48,
+        "n": 96
+      }
+    }
+  },
+  "repeated_requests": 1080,
+  "splits": {
+    "01": {
+      "learned": {
+        "accepted": 1122,
+        "cumulative": 8,
+        "delayed": 0,
+        "delayed_role_worlds": 0,
+        "delayed_roles": {
+          "alerts": 0,
+          "charts": 0,
+          "momentum": 0,
+          "quotes": 0,
+          "scanner": 0,
+          "tape": 0
+        },
+        "hidden": [
+          576,
+          582,
+          588,
+          598,
+          576
+        ],
+        "hidden_loss_by_total": {
+          "down": 0,
+          "equal": 0,
+          "up": 0
+        },
+        "losses_h": 384,
+        "losses_v": 380,
+        "multiple_drops": 0,
+        "paths": 288,
+        "peak": 1,
+        "recovered": 6,
+        "terminal": 0,
+        "terminal_role_worlds": 0,
+        "terminal_roles": {
+          "alerts": 0,
+          "charts": 0,
+          "momentum": 0,
+          "quotes": 0,
+          "scanner": 0,
+          "tape": 0
+        },
+        "ties_with_churn": 188,
+        "total_ties": 284,
+        "visible": [
+          576,
+          576,
+          580,
+          580,
+          580
+        ],
+        "visible_gain_hidden_loss": 0,
+        "wins_h": 384,
+        "wins_v": 384
+      },
+      "oracle": {
+        "accepted": 1108,
+        "cumulative": 52,
+        "delayed": 0,
+        "delayed_role_worlds": 0,
+        "delayed_roles": {
+          "alerts": 0,
+          "charts": 0,
+          "momentum": 0,
+          "quotes": 0,
+          "scanner": 0,
+          "tape": 0
+        },
+        "hidden": [
+          576,
+          576,
+          572,
+          580,
+          614
+        ],
+        "hidden_loss_by_total": {
+          "down": 0,
+          "equal": 0,
+          "up": 0
+        },
+        "losses_h": 346,
+        "losses_v": 362,
+        "multiple_drops": 3,
+        "paths": 288,
+        "peak": 2,
+        "recovered": 32,
+        "terminal": 0,
+        "terminal_role_worlds": 0,
+        "terminal_roles": {
+          "alerts": 0,
+          "charts": 0,
+          "momentum": 0,
+          "quotes": 0,
+          "scanner": 0,
+          "tape": 0
+        },
+        "ties_with_churn": 144,
+        "total_ties": 240,
+        "visible": [
+          576,
+          588,
+          592,
+          598,
+          598
+        ],
+        "visible_gain_hidden_loss": 0,
+        "wins_h": 384,
+        "wins_v": 384
+      },
+      "sham": {
+        "accepted": 1100,
+        "cumulative": 67,
+        "delayed": 24,
+        "delayed_role_worlds": 1,
+        "delayed_roles": {
+          "alerts": 0,
+          "charts": 0,
+          "momentum": 0,
+          "quotes": 0,
+          "scanner": 0,
+          "tape": 24
+        },
+        "hidden": [
+          576,
+          576,
+          568,
+          570,
+          558
+        ],
+        "hidden_loss_by_total": {
+          "down": 22,
+          "equal": 8,
+          "up": 0
+        },
+        "losses_h": 366,
+        "losses_v": 358,
+        "multiple_drops": 6,
+        "paths": 288,
+        "peak": 1,
+        "recovered": 8,
+        "terminal": 30,
+        "terminal_role_worlds": 2,
+        "terminal_roles": {
+          "alerts": 0,
+          "charts": 0,
+          "momentum": 0,
+          "quotes": 0,
+          "scanner": 0,
+          "tape": 30
+        },
+        "ties_with_churn": 152,
+        "total_ties": 248,
+        "visible": [
+          576,
+          582,
+          586,
+          590,
+          590
+        ],
+        "visible_gain_hidden_loss": 8,
+        "wins_h": 348,
+        "wins_v": 372
+      }
+    },
+    "02": {
+      "learned": {
+        "accepted": 1104,
+        "cumulative": 4,
+        "delayed": 0,
+        "delayed_role_worlds": 0,
+        "delayed_roles": {
+          "alerts": 0,
+          "charts": 0,
+          "momentum": 0,
+          "quotes": 0,
+          "scanner": 0,
+          "tape": 0
+        },
+        "hidden": [
+          576,
+          582,
+          576,
+          588,
+          594
+        ],
+        "hidden_loss_by_total": {
+          "down": 0,
+          "equal": 0,
+          "up": 0
+        },
+        "losses_h": 366,
+        "losses_v": 360,
+        "multiple_drops": 0,
+        "paths": 288,
+        "peak": 1,
+        "recovered": 4,
+        "terminal": 0,
+        "terminal_role_worlds": 0,
+        "terminal_roles": {
+          "alerts": 0,
+          "charts": 0,
+          "momentum": 0,
+          "quotes": 0,
+          "scanner": 0,
+          "tape": 0
+        },
+        "ties_with_churn": 168,
+        "total_ties": 264,
+        "visible": [
+          576,
+          576,
+          592,
+          600,
+          600
+        ],
+        "visible_gain_hidden_loss": 0,
+        "wins_h": 384,
+        "wins_v": 384
+      },
+      "oracle": {
+        "accepted": 1099,
+        "cumulative": 29,
+        "delayed": 0,
+        "delayed_role_worlds": 0,
+        "delayed_roles": {
+          "alerts": 0,
+          "charts": 0,
+          "momentum": 0,
+          "quotes": 0,
+          "scanner": 0,
+          "tape": 0
+        },
+        "hidden": [
+          576,
+          576,
+          578,
+          592,
+          587
+        ],
+        "hidden_loss_by_total": {
+          "down": 0,
+          "equal": 0,
+          "up": 0
+        },
+        "losses_h": 373,
+        "losses_v": 336,
+        "multiple_drops": 3,
+        "paths": 288,
+        "peak": 1,
+        "recovered": 20,
+        "terminal": 0,
+        "terminal_role_worlds": 0,
+        "terminal_roles": {
+          "alerts": 0,
+          "charts": 0,
+          "momentum": 0,
+          "quotes": 0,
+          "scanner": 0,
+          "tape": 0
+        },
+        "ties_with_churn": 144,
+        "total_ties": 240,
+        "visible": [
+          576,
+          588,
+          602,
+          608,
+          624
+        ],
+        "visible_gain_hidden_loss": 0,
+        "wins_h": 384,
+        "wins_v": 384
+      },
+      "sham": {
+        "accepted": 1082,
+        "cumulative": 72,
+        "delayed": 24,
+        "delayed_role_worlds": 2,
+        "delayed_roles": {
+          "alerts": 0,
+          "charts": 0,
+          "momentum": 0,
+          "quotes": 4,
+          "scanner": 0,
+          "tape": 20
+        },
+        "hidden": [
+          576,
+          576,
+          562,
+          563,
+          558
+        ],
+        "hidden_loss_by_total": {
+          "down": 22,
+          "equal": 8,
+          "up": 0
+        },
+        "losses_h": 366,
+        "losses_v": 346,
+        "multiple_drops": 4,
+        "paths": 288,
+        "peak": 1,
+        "recovered": 6,
+        "terminal": 30,
+        "terminal_role_worlds": 3,
+        "terminal_roles": {
+          "alerts": 0,
+          "charts": 0,
+          "momentum": 0,
+          "quotes": 4,
+          "scanner": 0,
+          "tape": 26
+        },
+        "ties_with_churn": 148,
+        "total_ties": 244,
+        "visible": [
+          576,
+          582,
+          594,
+          598,
+          598
+        ],
+        "visible_gain_hidden_loss": 8,
+        "wins_h": 348,
+        "wins_v": 368
+      }
+    },
+    "03": {
+      "learned": {
+        "accepted": 1114,
+        "cumulative": 34,
+        "delayed": 0,
+        "delayed_role_worlds": 0,
+        "delayed_roles": {
+          "alerts": 0,
+          "charts": 0,
+          "momentum": 0,
+          "quotes": 0,
+          "scanner": 0,
+          "tape": 0
+        },
+        "hidden": [
+          576,
+          564,
+          576,
+          586,
+          586
+        ],
+        "hidden_loss_by_total": {
+          "down": 0,
+          "equal": 0,
+          "up": 0
+        },
+        "losses_h": 368,
+        "losses_v": 362,
+        "multiple_drops": 0,
+        "paths": 288,
+        "peak": 2,
+        "recovered": 17,
+        "terminal": 0,
+        "terminal_role_worlds": 0,
+        "terminal_roles": {
+          "alerts": 0,
+          "charts": 0,
+          "momentum": 0,
+          "quotes": 0,
+          "scanner": 0,
+          "tape": 0
+        },
+        "ties_with_churn": 176,
+        "total_ties": 272,
+        "visible": [
+          576,
+          582,
+          582,
+          592,
+          592
+        ],
+        "visible_gain_hidden_loss": 0,
+        "wins_h": 378,
+        "wins_v": 378
+      },
+      "oracle": {
+        "accepted": 1070,
+        "cumulative": 42,
+        "delayed": 0,
+        "delayed_role_worlds": 0,
+        "delayed_roles": {
+          "alerts": 0,
+          "charts": 0,
+          "momentum": 0,
+          "quotes": 0,
+          "scanner": 0,
+          "tape": 0
+        },
+        "hidden": [
+          576,
+          576,
+          578,
+          585,
+          610
+        ],
+        "hidden_loss_by_total": {
+          "down": 0,
+          "equal": 8,
+          "up": 0
+        },
+        "losses_h": 342,
+        "losses_v": 348,
+        "multiple_drops": 0,
+        "paths": 288,
+        "peak": 1,
+        "recovered": 8,
+        "terminal": 8,
+        "terminal_role_worlds": 1,
+        "terminal_roles": {
+          "alerts": 0,
+          "charts": 0,
+          "momentum": 0,
+          "quotes": 8,
+          "scanner": 0,
+          "tape": 0
+        },
+        "ties_with_churn": 140,
+        "total_ties": 236,
+        "visible": [
+          576,
+          594,
+          596,
+          604,
+          604
+        ],
+        "visible_gain_hidden_loss": 8,
+        "wins_h": 376,
+        "wins_v": 376
+      },
+      "sham": {
+        "accepted": 1063,
+        "cumulative": 18,
+        "delayed": 8,
+        "delayed_role_worlds": 1,
+        "delayed_roles": {
+          "alerts": 0,
+          "charts": 0,
+          "momentum": 0,
+          "quotes": 8,
+          "scanner": 0,
+          "tape": 0
+        },
+        "hidden": [
+          576,
+          576,
+          576,
+          576,
+          576
+        ],
+        "hidden_loss_by_total": {
+          "down": 0,
+          "equal": 8,
+          "up": 0
+        },
+        "losses_h": 368,
+        "losses_v": 342,
+        "multiple_drops": 0,
+        "paths": 288,
+        "peak": 1,
+        "recovered": 0,
+        "terminal": 8,
+        "terminal_role_worlds": 1,
+        "terminal_roles": {
+          "alerts": 0,
+          "charts": 0,
+          "momentum": 0,
+          "quotes": 8,
+          "scanner": 0,
+          "tape": 0
+        },
+        "ties_with_churn": 161,
+        "total_ties": 257,
+        "visible": [
+          576,
+          594,
+          600,
+          604,
+          615
+        ],
+        "visible_gain_hidden_loss": 8,
+        "wins_h": 368,
+        "wins_v": 381
+      }
+    },
+    "12": {
+      "learned": {
+        "accepted": 1102,
+        "cumulative": 15,
+        "delayed": 0,
+        "delayed_role_worlds": 0,
+        "delayed_roles": {
+          "alerts": 0,
+          "charts": 0,
+          "momentum": 0,
+          "quotes": 0,
+          "scanner": 0,
+          "tape": 0
+        },
+        "hidden": [
+          576,
+          576,
+          570,
+          585,
+          596
+        ],
+        "hidden_loss_by_total": {
+          "down": 0,
+          "equal": 0,
+          "up": 0
+        },
+        "losses_h": 364,
+        "losses_v": 358,
+        "multiple_drops": 0,
+        "paths": 288,
+        "peak": 1,
+        "recovered": 8,
+        "terminal": 0,
+        "terminal_role_worlds": 0,
+        "terminal_roles": {
+          "alerts": 0,
+          "charts": 0,
+          "momentum": 0,
+          "quotes": 0,
+          "scanner": 0,
+          "tape": 0
+        },
+        "ties_with_churn": 166,
+        "total_ties": 262,
+        "visible": [
+          576,
+          576,
+          596,
+          602,
+          602
+        ],
+        "visible_gain_hidden_loss": 0,
+        "wins_h": 384,
+        "wins_v": 384
+      },
+      "oracle": {
+        "accepted": 1081,
+        "cumulative": 20,
+        "delayed": 0,
+        "delayed_role_worlds": 0,
+        "delayed_roles": {
+          "alerts": 0,
+          "charts": 0,
+          "momentum": 0,
+          "quotes": 0,
+          "scanner": 0,
+          "tape": 0
+        },
+        "hidden": [
+          576,
+          576,
+          578,
+          588,
+          587
+        ],
+        "hidden_loss_by_total": {
+          "down": 0,
+          "equal": 0,
+          "up": 0
+        },
+        "losses_h": 373,
+        "losses_v": 331,
+        "multiple_drops": 0,
+        "paths": 288,
+        "peak": 1,
+        "recovered": 14,
+        "terminal": 0,
+        "terminal_role_worlds": 0,
+        "terminal_roles": {
+          "alerts": 0,
+          "charts": 0,
+          "momentum": 0,
+          "quotes": 0,
+          "scanner": 0,
+          "tape": 0
+        },
+        "ties_with_churn": 146,
+        "total_ties": 242,
+        "visible": [
+          576,
+          582,
+          604,
+          615,
+          629
+        ],
+        "visible_gain_hidden_loss": 0,
+        "wins_h": 384,
+        "wins_v": 384
+      },
+      "sham": {
+        "accepted": 1140,
+        "cumulative": 44,
+        "delayed": 20,
+        "delayed_role_worlds": 1,
+        "delayed_roles": {
+          "alerts": 0,
+          "charts": 0,
+          "momentum": 0,
+          "quotes": 0,
+          "scanner": 0,
+          "tape": 20
+        },
+        "hidden": [
+          576,
+          582,
+          570,
+          592,
+          584
+        ],
+        "hidden_loss_by_total": {
+          "down": 20,
+          "equal": 0,
+          "up": 0
+        },
+        "losses_h": 356,
+        "losses_v": 380,
+        "multiple_drops": 9,
+        "paths": 288,
+        "peak": 1,
+        "recovered": 18,
+        "terminal": 20,
+        "terminal_role_worlds": 1,
+        "terminal_roles": {
+          "alerts": 0,
+          "charts": 0,
+          "momentum": 0,
+          "quotes": 0,
+          "scanner": 0,
+          "tape": 20
+        },
+        "ties_with_churn": 144,
+        "total_ties": 240,
+        "visible": [
+          576,
+          576,
+          580,
+          580,
+          580
+        ],
+        "visible_gain_hidden_loss": 0,
+        "wins_h": 364,
+        "wins_v": 384
+      }
+    },
+    "13": {
+      "learned": {
+        "accepted": 1117,
+        "cumulative": 22,
+        "delayed": 0,
+        "delayed_role_worlds": 0,
+        "delayed_roles": {
+          "alerts": 0,
+          "charts": 0,
+          "momentum": 0,
+          "quotes": 0,
+          "scanner": 0,
+          "tape": 0
+        },
+        "hidden": [
+          576,
+          570,
+          580,
+          587,
+          590
+        ],
+        "hidden_loss_by_total": {
+          "down": 0,
+          "equal": 0,
+          "up": 0
+        },
+        "losses_h": 370,
+        "losses_v": 367,
+        "multiple_drops": 0,
+        "paths": 288,
+        "peak": 1,
+        "recovered": 13,
+        "terminal": 0,
+        "terminal_role_worlds": 0,
+        "terminal_roles": {
+          "alerts": 0,
+          "charts": 0,
+          "momentum": 0,
+          "quotes": 0,
+          "scanner": 0,
+          "tape": 0
+        },
+        "ties_with_churn": 175,
+        "total_ties": 271,
+        "visible": [
+          576,
+          582,
+          584,
+          593,
+          593
+        ],
+        "visible_gain_hidden_loss": 0,
+        "wins_h": 384,
+        "wins_v": 384
+      },
+      "oracle": {
+        "accepted": 1079,
+        "cumulative": 19,
+        "delayed": 0,
+        "delayed_role_worlds": 0,
+        "delayed_roles": {
+          "alerts": 0,
+          "charts": 0,
+          "momentum": 0,
+          "quotes": 0,
+          "scanner": 0,
+          "tape": 0
+        },
+        "hidden": [
+          576,
+          576,
+          580,
+          585,
+          606
+        ],
+        "hidden_loss_by_total": {
+          "down": 0,
+          "equal": 0,
+          "up": 0
+        },
+        "losses_h": 354,
+        "losses_v": 347,
+        "multiple_drops": 0,
+        "paths": 288,
+        "peak": 1,
+        "recovered": 11,
+        "terminal": 0,
+        "terminal_role_worlds": 0,
+        "terminal_roles": {
+          "alerts": 0,
+          "charts": 0,
+          "momentum": 0,
+          "quotes": 0,
+          "scanner": 0,
+          "tape": 0
+        },
+        "ties_with_churn": 138,
+        "total_ties": 234,
+        "visible": [
+          576,
+          588,
+          594,
+          609,
+          613
+        ],
+        "visible_gain_hidden_loss": 0,
+        "wins_h": 384,
+        "wins_v": 384
+      },
+      "sham": {
+        "accepted": 1077,
+        "cumulative": 16,
+        "delayed": 0,
+        "delayed_role_worlds": 0,
+        "delayed_roles": {
+          "alerts": 0,
+          "charts": 0,
+          "momentum": 0,
+          "quotes": 0,
+          "scanner": 0,
+          "tape": 0
+        },
+        "hidden": [
+          576,
+          582,
+          570,
+          574,
+          576
+        ],
+        "hidden_loss_by_total": {
+          "down": 0,
+          "equal": 0,
+          "up": 0
+        },
+        "losses_h": 366,
+        "losses_v": 342,
+        "multiple_drops": 0,
+        "paths": 288,
+        "peak": 2,
+        "recovered": 10,
+        "terminal": 0,
+        "terminal_role_worlds": 0,
+        "terminal_roles": {
+          "alerts": 0,
+          "charts": 0,
+          "momentum": 0,
+          "quotes": 0,
+          "scanner": 0,
+          "tape": 0
+        },
+        "ties_with_churn": 156,
+        "total_ties": 252,
+        "visible": [
+          576,
+          588,
+          594,
+          599,
+          612
+        ],
+        "visible_gain_hidden_loss": 0,
+        "wins_h": 366,
+        "wins_v": 378
+      }
+    },
+    "23": {
+      "learned": {
+        "accepted": 1105,
+        "cumulative": 19,
+        "delayed": 0,
+        "delayed_role_worlds": 0,
+        "delayed_roles": {
+          "alerts": 0,
+          "charts": 0,
+          "momentum": 0,
+          "quotes": 0,
+          "scanner": 0,
+          "tape": 0
+        },
+        "hidden": [
+          576,
+          570,
+          568,
+          573,
+          576
+        ],
+        "hidden_loss_by_total": {
+          "down": 0,
+          "equal": 0,
+          "up": 0
+        },
+        "losses_h": 384,
+        "losses_v": 339,
+        "multiple_drops": 0,
+        "paths": 288,
+        "peak": 1,
+        "recovered": 12,
+        "terminal": 0,
+        "terminal_role_worlds": 0,
+        "terminal_roles": {
+          "alerts": 0,
+          "charts": 0,
+          "momentum": 0,
+          "quotes": 0,
+          "scanner": 0,
+          "tape": 0
+        },
+        "ties_with_churn": 165,
+        "total_ties": 261,
+        "visible": [
+          576,
+          582,
+          596,
+          614,
+          621
+        ],
+        "visible_gain_hidden_loss": 0,
+        "wins_h": 384,
+        "wins_v": 384
+      },
+      "oracle": {
+        "accepted": 1043,
+        "cumulative": 19,
+        "delayed": 0,
+        "delayed_role_worlds": 0,
+        "delayed_roles": {
+          "alerts": 0,
+          "charts": 0,
+          "momentum": 0,
+          "quotes": 0,
+          "scanner": 0,
+          "tape": 0
+        },
+        "hidden": [
+          576,
+          570,
+          572,
+          576,
+          581
+        ],
+        "hidden_loss_by_total": {
+          "down": 0,
+          "equal": 0,
+          "up": 0
+        },
+        "losses_h": 379,
+        "losses_v": 324,
+        "multiple_drops": 0,
+        "paths": 288,
+        "peak": 1,
+        "recovered": 11,
+        "terminal": 0,
+        "terminal_role_worlds": 0,
+        "terminal_roles": {
+          "alerts": 0,
+          "charts": 0,
+          "momentum": 0,
+          "quotes": 0,
+          "scanner": 0,
+          "tape": 0
+        },
+        "ties_with_churn": 139,
+        "total_ties": 235,
+        "visible": [
+          576,
+          594,
+          606,
+          622,
+          636
+        ],
+        "visible_gain_hidden_loss": 0,
+        "wins_h": 384,
+        "wins_v": 384
+      },
+      "sham": {
+        "accepted": 1083,
+        "cumulative": 10,
+        "delayed": 0,
+        "delayed_role_worlds": 0,
+        "delayed_roles": {
+          "alerts": 0,
+          "charts": 0,
+          "momentum": 0,
+          "quotes": 0,
+          "scanner": 0,
+          "tape": 0
+        },
+        "hidden": [
+          576,
+          582,
+          574,
+          580,
+          584
+        ],
+        "hidden_loss_by_total": {
+          "down": 0,
+          "equal": 0,
+          "up": 0
+        },
+        "losses_h": 370,
+        "losses_v": 348,
+        "multiple_drops": 0,
+        "paths": 288,
+        "peak": 1,
+        "recovered": 8,
+        "terminal": 0,
+        "terminal_role_worlds": 0,
+        "terminal_roles": {
+          "alerts": 0,
+          "charts": 0,
+          "momentum": 0,
+          "quotes": 0,
+          "scanner": 0,
+          "tape": 0
+        },
+        "ties_with_churn": 156,
+        "total_ties": 252,
+        "visible": [
+          576,
+          588,
+          594,
+          599,
+          612
+        ],
+        "visible_gain_hidden_loss": 0,
+        "wins_h": 378,
+        "wins_v": 384
+      }
+    }
+  },
+  "tokens": 500072,
+  "unique_requests": 3424,
+  "verdict": "refutes"
+}
