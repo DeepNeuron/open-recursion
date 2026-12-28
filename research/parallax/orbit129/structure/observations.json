@@ -1,0 +1,123 @@
+{
+  "argumentRecovery": "not_performed",
+  "cases": {
+    "aspen": [
+      [
+        0,
+        3,
+        3,
+        0
+      ],
+      [
+        0,
+        3,
+        3,
+        0
+      ],
+      [
+        3,
+        0,
+        0,
+        3
+      ]
+    ],
+    "cedar": [
+      [
+        3,
+        0,
+        0,
+        3
+      ],
+      [
+        0,
+        3,
+        3,
+        0
+      ],
+      [
+        0,
+        3,
+        3,
+        0
+      ]
+    ],
+    "hazel": [
+      [
+        0,
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        3,
+        3,
+        0
+      ],
+      [
+        0,
+        3,
+        3,
+        0
+      ]
+    ],
+    "larch": [
+      [
+        0,
+        3,
+        3,
+        0
+      ],
+      [
+        0,
+        3,
+        3,
+        0
+      ],
+      [
+        0,
+        1,
+        1,
+        0
+      ]
+    ]
+  },
+  "panel": "9d40b24b4e73368de4573a0581b9b5eda94ad9be43d7bf0c6bea388887ca45bc",
+  "revision": "66ce066d101c3fde3da75b25260639c7a5f426b9",
+  "sha256": {
+    "ports.json": "73df3df6c1497ae3502da4774d0ff66f73abf057f5a1cfb1944084cd78c46e28",
+    "raw.json": "cc78cfcfff77393961a0ba567af22bef3d73caeddca7f100a81f872b7a89962e"
+  },
+  "shapes": 1,
+  "statementEquivalence": "definitionally_equal",
+  "status": {
+    "aspen": {
+      "assertionGraph": "unresolved",
+      "axioms": [
+        "propext"
+      ],
+      "events": 17
+    },
+    "cedar": {
+      "assertionGraph": "unresolved",
+      "axioms": [
+        "propext"
+      ],
+      "events": 17
+    },
+    "hazel": {
+      "assertionGraph": "unresolved",
+      "axioms": [
+        "propext"
+      ],
+      "events": 17
+    },
+    "larch": {
+      "assertionGraph": "unresolved",
+      "axioms": [
+        "propext"
+      ],
+      "events": 17
+    }
+  }
+}

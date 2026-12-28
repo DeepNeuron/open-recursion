@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="476" viewBox="0 0 960 476" role="img" aria-labelledby="title desc">
+  <title id="title">Four solutions on both sides. What happens when we double each one?</title>
+  <desc id="desc">Each table gives sums of root values modulo four. The highlighted diagonals show that only two cyclic elements double to zero, while every element of the Klein group does.</desc>
+  <rect width="960" height="476" rx="14" fill="#f4f7fa"/>
+  <g font-family="DejaVu Sans, sans-serif" fill="#142c42" text-anchor="middle">
+  <text x="480" y="39" font-size="23" font-weight="bold">Four solutions each. Which ones double to zero?</text>
+  <text x="480" y="68" font-size="16">Each cell adds its row and column modulo four. Read the highlighted diagonal.</text>
+  <path d="M480 94V447" stroke="#b2c1ce"/>
+  <text x="240" y="121" font-size="19" font-weight="bold" fill="#195b91">Swap  ·  cyclic group</text>
+  <text x="92" y="166" font-size="17" font-weight="bold">+</text>
+  <text x="166" y="166" font-size="17" font-weight="bold">(0,0)</text>
+  <text x="240" y="166" font-size="17" font-weight="bold">(1,1)</text>
+  <text x="314" y="166" font-size="17" font-weight="bold">(2,2)</text>
+  <text x="388" y="166" font-size="17" font-weight="bold">(3,3)</text>
+  <text x="92" y="211" font-size="17" font-weight="bold">(0,0)</text>
+  <rect x="131" y="181" width="70" height="48" rx="6" fill="#195b91"/>
+  <text x="166" y="211" font-size="17" fill="white">(0,0)</text>
+  <rect x="205" y="181" width="70" height="48" rx="6" fill="white"/>
+  <text x="240" y="211" font-size="17" fill="#304960">(1,1)</text>
+  <rect x="279" y="181" width="70" height="48" rx="6" fill="white"/>
+  <text x="314" y="211" font-size="17" fill="#304960">(2,2)</text>
+  <rect x="353" y="181" width="70" height="48" rx="6" fill="white"/>
+  <text x="388" y="211" font-size="17" fill="#304960">(3,3)</text>
+  <text x="92" y="264" font-size="17" font-weight="bold">(1,1)</text>
+  <rect x="131" y="234" width="70" height="48" rx="6" fill="white"/>
+  <text x="166" y="264" font-size="17" fill="#304960">(1,1)</text>
+  <rect x="205" y="234" width="70" height="48" rx="6" fill="#195b91"/>
+  <text x="240" y="264" font-size="17" fill="white">(2,2)</text>
+  <rect x="279" y="234" width="70" height="48" rx="6" fill="white"/>
+  <text x="314" y="264" font-size="17" fill="#304960">(3,3)</text>
+  <rect x="353" y="234" width="70" height="48" rx="6" fill="white"/>
+  <text x="388" y="264" font-size="17" fill="#304960">(0,0)</text>
+  <text x="92" y="317" font-size="17" font-weight="bold">(2,2)</text>
+  <rect x="131" y="287" width="70" height="48" rx="6" fill="white"/>
+  <text x="166" y="317" font-size="17" fill="#304960">(2,2)</text>
+  <rect x="205" y="287" width="70" height="48" rx="6" fill="white"/>
+  <text x="240" y="317" font-size="17" fill="#304960">(3,3)</text>
+  <rect x="279" y="287" width="70" height="48" rx="6" fill="#195b91"/>
+  <text x="314" y="317" font-size="17" fill="white">(0,0)</text>
+  <rect x="353" y="287" width="70" height="48" rx="6" fill="white"/>
+  <text x="388" y="317" font-size="17" fill="#304960">(1,1)</text>
+  <text x="92" y="370" font-size="17" font-weight="bold">(3,3)</text>
+  <rect x="131" y="340" width="70" height="48" rx="6" fill="white"/>
+  <text x="166" y="370" font-size="17" fill="#304960">(3,3)</text>
+  <rect x="205" y="340" width="70" height="48" rx="6" fill="white"/>
+  <text x="240" y="370" font-size="17" fill="#304960">(0,0)</text>
+  <rect x="279" y="340" width="70" height="48" rx="6" fill="white"/>
+  <text x="314" y="370" font-size="17" fill="#304960">(1,1)</text>
+  <rect x="353" y="340" width="70" height="48" rx="6" fill="#195b91"/>
+  <text x="388" y="370" font-size="17" fill="white">(2,2)</text>
+  <text x="240" y="431" font-size="19" fill="#195b91" font-weight="bold">2 of 4 double to (0,0)</text>
+  <text x="720" y="121" font-size="19" font-weight="bold" fill="#00675c">Negation  ·  Klein four-group</text>
+  <text x="572" y="166" font-size="17" font-weight="bold">+</text>
+  <text x="646" y="166" font-size="17" font-weight="bold">(0,0)</text>
+  <text x="720" y="166" font-size="17" font-weight="bold">(0,2)</text>
+  <text x="794" y="166" font-size="17" font-weight="bold">(2,0)</text>
+  <text x="868" y="166" font-size="17" font-weight="bold">(2,2)</text>
+  <text x="572" y="211" font-size="17" font-weight="bold">(0,0)</text>
+  <rect x="611" y="181" width="70" height="48" rx="6" fill="#00675c"/>
+  <text x="646" y="211" font-size="17" fill="white">(0,0)</text>
+  <rect x="685" y="181" width="70" height="48" rx="6" fill="white"/>
+  <text x="720" y="211" font-size="17" fill="#304960">(0,2)</text>
+  <rect x="759" y="181" width="70" height="48" rx="6" fill="white"/>
+  <text x="794" y="211" font-size="17" fill="#304960">(2,0)</text>
+  <rect x="833" y="181" width="70" height="48" rx="6" fill="white"/>
+  <text x="868" y="211" font-size="17" fill="#304960">(2,2)</text>
+  <text x="572" y="264" font-size="17" font-weight="bold">(0,2)</text>
+  <rect x="611" y="234" width="70" height="48" rx="6" fill="white"/>
+  <text x="646" y="264" font-size="17" fill="#304960">(0,2)</text>
+  <rect x="685" y="234" width="70" height="48" rx="6" fill="#00675c"/>
+  <text x="720" y="264" font-size="17" fill="white">(0,0)</text>
+  <rect x="759" y="234" width="70" height="48" rx="6" fill="white"/>
+  <text x="794" y="264" font-size="17" fill="#304960">(2,2)</text>
+  <rect x="833" y="234" width="70" height="48" rx="6" fill="white"/>
+  <text x="868" y="264" font-size="17" fill="#304960">(2,0)</text>
+  <text x="572" y="317" font-size="17" font-weight="bold">(2,0)</text>
+  <rect x="611" y="287" width="70" height="48" rx="6" fill="white"/>
+  <text x="646" y="317" font-size="17" fill="#304960">(2,0)</text>
+  <rect x="685" y="287" width="70" height="48" rx="6" fill="white"/>
+  <text x="720" y="317" font-size="17" fill="#304960">(2,2)</text>
+  <rect x="759" y="287" width="70" height="48" rx="6" fill="#00675c"/>
+  <text x="794" y="317" font-size="17" fill="white">(0,0)</text>
+  <rect x="833" y="287" width="70" height="48" rx="6" fill="white"/>
+  <text x="868" y="317" font-size="17" fill="#304960">(0,2)</text>
+  <text x="572" y="370" font-size="17" font-weight="bold">(2,2)</text>
+  <rect x="611" y="340" width="70" height="48" rx="6" fill="white"/>
+  <text x="646" y="370" font-size="17" fill="#304960">(2,2)</text>
+  <rect x="685" y="340" width="70" height="48" rx="6" fill="white"/>
+  <text x="720" y="370" font-size="17" fill="#304960">(2,0)</text>
+  <rect x="759" y="340" width="70" height="48" rx="6" fill="white"/>
+  <text x="794" y="370" font-size="17" fill="#304960">(0,2)</text>
+  <rect x="833" y="340" width="70" height="48" rx="6" fill="#00675c"/>
+  <text x="868" y="370" font-size="17" fill="white">(0,0)</text>
+  <text x="720" y="431" font-size="19" fill="#00675c" font-weight="bold">4 of 4 double to (0,0)</text>
+  </g>
+</svg>

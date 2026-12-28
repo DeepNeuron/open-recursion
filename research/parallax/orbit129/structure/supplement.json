@@ -1,0 +1,69 @@
+{
+  "argumentRecovery": "not_performed",
+  "cases": {
+    "elm": [
+      [
+        1,
+        2,
+        2,
+        1
+      ],
+      [
+        1,
+        2,
+        2,
+        1
+      ],
+      [
+        1,
+        2,
+        2,
+        1
+      ]
+    ],
+    "juniper": [
+      [
+        3,
+        0,
+        0,
+        3
+      ],
+      [
+        3,
+        0,
+        0,
+        3
+      ],
+      [
+        3,
+        0,
+        0,
+        3
+      ]
+    ]
+  },
+  "panel": "ee32f5cb44ed9295eb7447b1b0072f1a6b91e579b7cfc0374f41aeec06fb80a8",
+  "revision": "66ce066d101c3fde3da75b25260639c7a5f426b9",
+  "sha256": {
+    "ports.json": "0ec5f3f5917ef3f0568b4082b869d973feddfb99300793d1557033ecd2595c49",
+    "raw.json": "825d7e36f5eed2a17b0ab76f9f3a05cff198c5a272ba421a84ed4dd3179a5c62"
+  },
+  "shapes": 1,
+  "statementEquivalence": "definitionally_equal",
+  "status": {
+    "elm": {
+      "assertionGraph": "unresolved",
+      "axioms": [
+        "propext"
+      ],
+      "events": 17
+    },
+    "juniper": {
+      "assertionGraph": "unresolved",
+      "axioms": [
+        "propext"
+      ],
+      "events": 17
+    }
+  }
+}
