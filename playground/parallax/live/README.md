@@ -555,6 +555,14 @@ The unchecked column shows what blindly using the pair would do. Equal
 search counts describe these fixtures only. They do not establish that a
 task incurred that usage. The separate history checker still grades usage.
 
+The optional `compare_retry_restart` command above also runs the same-task
+case with Chamudu's updater. Vary the first status, zero-cost retry status,
+second application status and final retry status independently across all
+three attempted statuses. Of 81 combinations, 57 give identical outcome
+dumps before the final retry. Of those 57, 12 differ in status afterward.
+All three paths use three searches. The comparison reconstructs the two
+candidate states locally by calling `record` on fresh updaters.
+
 **What the guard assumes.** For this one-skill fixture, a trusted source
 supplies the current task, revision and digest of the ordered checkpoint
 at commit time. Each read must carry that task and revision. The checker

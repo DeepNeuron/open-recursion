@@ -1,4 +1,6 @@
 """Optional replay with Chamudu's updater. See README for dependencies and scope."""
+from itertools import product
+
 from a2a_skill_outcome.record import OutcomeStatus, dump_record
 from test_end_to_end import stored, updater
 from test_retry import SKILL
@@ -74,6 +76,38 @@ def unchanged_record():
     print("Equal dumps before retry. Live and fresh: PARTIAL, 2. Stale: COMPLETED, 2.")
 
 
+def stale_first_application():
+    """Simulate two reconstructions of the same task alongside live execution."""
+    statuses = (OutcomeStatus.COMPLETED, OutcomeStatus.PARTIAL, OutcomeStatus.FAILED)
+    equal = changed = 0
+    for first, repaired, latest, retry in product(statuses, repeat=4):
+        # stored() fixes the same task and context IDs for all three instances.
+        live, fresh, stale = (updater(task=stored(dump_record([]))) for _ in range(3))
+        live.record(SKILL, first, usage={"search": 1})
+        live.retry(SKILL, repaired, usage={"search": 0})
+        fresh.record(SKILL, repaired, usage={"search": 1})
+        stale.record(SKILL, first, usage={"search": 1})
+        for instance in (live, fresh, stale):
+            instance.record(SKILL, latest, usage={"search": 1})
+        before = [dump_record(u.outcomes) for u in (live, fresh, stale)]
+        if before[0] != before[1]:
+            raise AssertionError(before)
+        for instance in (live, fresh, stale):
+            instance.retry(SKILL, retry, usage={"search": 1})
+            if instance.outcomes[0].usage != {"search": 3}:
+                raise AssertionError(instance.outcomes)
+        if live.outcomes != fresh.outcomes:
+            raise AssertionError((live.outcomes, fresh.outcomes))
+        if before[0] == before[2]:
+            equal += 1
+            changed += live.outcomes[0].status != stale.outcomes[0].status
+    if (equal, changed) != (57, 12):
+        raise AssertionError((equal, changed))
+    print(f"81 same-task cases | {equal} equal pre-retry dumps | "
+          f"{changed} of those diverged after retry | 3 searches each")
+
+
 if __name__ == "__main__":
     unchanged_record()
+    stale_first_application()
     compare_restarts()
