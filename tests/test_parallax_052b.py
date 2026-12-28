@@ -114,3 +114,34 @@ def test_native_mixed_recount():
     rng = random.Random(7752)
     rows = data(lambda q: target(q) if rng.randrange(3) else rng.randrange(len(q.choices)))
     assert len(s.values(s.release(rows))) == 272
+
+
+def test_outcome_needs_an_opportunity():
+    from calibration.hermes_desk.p052b import replay
+    for fn, answer in ((target, "refutes"),
+                       (lambda q: 0 if q.kind == "linked" else target(q), "supports"),
+                       (lambda q: 0, "inconclusive")):
+        d, _ = s.score(data(fn))
+        assert replay.outcome(d) == answer
+        assert "verdict positions = ." + answer in "\n".join(replay.claims(d))
+    d["positions"][0]["read_pair"] = True
+    with pytest.raises(ValueError):
+        list(replay.claims(d))
+
+
+def test_wrong_veto_and_copy_do_not_pass_strict_controls():
+    def flawed(q):
+        if q.kind in ("block","linked","copy"):
+            return 0
+        return target(q)
+    d, _ = s.score(data(flawed))
+    assert d["roles"]["any_gap"] == 6
+    assert d["roles"]["any_strict_gap"] == d["roles"]["any_controlled_gap"] == 0
+
+
+def test_fault_repaired_does_not_imply_minimal_repair():
+    d, _ = s.score(data(lambda q: 1 if q.kind == "linked" else target(q)))
+    for cell in d["positions"]:
+        assert cell["bad_repaired"] == 6
+        assert cell["linked_pair"] == cell["gap"] == cell["clean_preserved"] == 0
+        assert cell["swapped_both"] == 6
