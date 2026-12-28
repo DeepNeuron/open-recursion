@@ -1,0 +1,772 @@
+{
+  "all": {
+    "correct": 671,
+    "covered": 372,
+    "cycle": 0,
+    "down_exact": 164,
+    "down_joint": 102,
+    "down_predicts": 183,
+    "exact": 181,
+    "full_changes": 191,
+    "full_flip": 69,
+    "joint": 169,
+    "n": 672,
+    "pair_drift": 0,
+    "pair_flips": 347,
+    "pairs_outside": 3409,
+    "plain_any_tie": 0,
+    "plain_drift": 0,
+    "predicted": 327,
+    "rank": 191,
+    "reversal": 300,
+    "runner_predicts": 354,
+    "tied": 0,
+    "triple": 12,
+    "triple_flip": 108,
+    "triples_outside": 1135,
+    "up_exact": 156,
+    "up_joint": 95,
+    "up_predicts": 237
+  },
+  "eligible": [
+    [
+      0,
+      "J"
+    ],
+    [
+      0,
+      "K"
+    ],
+    [
+      0,
+      "L"
+    ],
+    [
+      0,
+      "M"
+    ],
+    [
+      1,
+      "J"
+    ],
+    [
+      1,
+      "K"
+    ],
+    [
+      1,
+      "L"
+    ],
+    [
+      1,
+      "M"
+    ],
+    [
+      2,
+      "J"
+    ],
+    [
+      2,
+      "K"
+    ],
+    [
+      2,
+      "M"
+    ],
+    [
+      3,
+      "J"
+    ],
+    [
+      3,
+      "K"
+    ],
+    [
+      3,
+      "L"
+    ],
+    [
+      3,
+      "M"
+    ],
+    [
+      4,
+      "J"
+    ],
+    [
+      4,
+      "K"
+    ],
+    [
+      4,
+      "L"
+    ],
+    [
+      4,
+      "M"
+    ],
+    [
+      5,
+      "J"
+    ],
+    [
+      5,
+      "K"
+    ],
+    [
+      5,
+      "L"
+    ],
+    [
+      5,
+      "M"
+    ]
+  ],
+  "history_lengths": {
+    "0": 40,
+    "1": 40,
+    "2": 42,
+    "3": 40,
+    "4": 40,
+    "5": 42
+  },
+  "matched": {
+    "correct": 644,
+    "covered": 351,
+    "cycle": 0,
+    "down_exact": 158,
+    "down_joint": 100,
+    "down_predicts": 177,
+    "exact": 174,
+    "full_changes": 172,
+    "full_flip": 66,
+    "joint": 162,
+    "n": 644,
+    "pair_drift": 0,
+    "pair_flips": 340,
+    "pairs_outside": 3301,
+    "plain_any_tie": 0,
+    "plain_drift": 0,
+    "predicted": 307,
+    "rank": 177,
+    "reversal": 293,
+    "runner_predicts": 343,
+    "tied": 0,
+    "triple": 12,
+    "triple_flip": 106,
+    "triples_outside": 1101,
+    "up_exact": 146,
+    "up_joint": 90,
+    "up_predicts": 224
+  },
+  "models": {
+    "qwen": {
+      "correct": 224,
+      "covered": 95,
+      "cycle": 0,
+      "down_exact": 61,
+      "down_joint": 49,
+      "down_predicts": 84,
+      "exact": 34,
+      "full_changes": 32,
+      "full_flip": 19,
+      "joint": 32,
+      "n": 224,
+      "pair_drift": 0,
+      "pair_flips": 134,
+      "pairs_outside": 1275,
+      "plain_any_tie": 0,
+      "plain_drift": 0,
+      "predicted": 85,
+      "rank": 61,
+      "reversal": 129,
+      "runner_predicts": 134,
+      "tied": 0,
+      "triple": 2,
+      "triple_flip": 11,
+      "triples_outside": 432,
+      "up_exact": 47,
+      "up_joint": 24,
+      "up_predicts": 69
+    },
+    "qwen3": {
+      "correct": 224,
+      "covered": 127,
+      "cycle": 0,
+      "down_exact": 64,
+      "down_joint": 42,
+      "down_predicts": 64,
+      "exact": 87,
+      "full_changes": 39,
+      "full_flip": 9,
+      "joint": 80,
+      "n": 224,
+      "pair_drift": 0,
+      "pair_flips": 131,
+      "pairs_outside": 1289,
+      "plain_any_tie": 0,
+      "plain_drift": 0,
+      "predicted": 118,
+      "rank": 40,
+      "reversal": 97,
+      "runner_predicts": 135,
+      "tied": 0,
+      "triple": 7,
+      "triple_flip": 47,
+      "triples_outside": 418,
+      "up_exact": 31,
+      "up_joint": 28,
+      "up_predicts": 71
+    },
+    "smol": {
+      "correct": 223,
+      "covered": 150,
+      "cycle": 0,
+      "down_exact": 39,
+      "down_joint": 11,
+      "down_predicts": 35,
+      "exact": 60,
+      "full_changes": 120,
+      "full_flip": 41,
+      "joint": 57,
+      "n": 224,
+      "pair_drift": 0,
+      "pair_flips": 82,
+      "pairs_outside": 845,
+      "plain_any_tie": 0,
+      "plain_drift": 0,
+      "predicted": 124,
+      "rank": 90,
+      "reversal": 74,
+      "runner_predicts": 85,
+      "tied": 0,
+      "triple": 3,
+      "triple_flip": 50,
+      "triples_outside": 285,
+      "up_exact": 78,
+      "up_joint": 43,
+      "up_predicts": 97
+    }
+  },
+  "pairs": {
+    "charts / alerts": {
+      "covered": 42,
+      "keys": [
+        "J",
+        "K",
+        "L",
+        "M"
+      ],
+      "mask": [
+        50,
+        50,
+        11,
+        1
+      ],
+      "n": 112,
+      "reconstructed": [
+        33,
+        7,
+        1,
+        1
+      ]
+    },
+    "charts / momentum": {
+      "covered": 37,
+      "keys": [
+        "J",
+        "K",
+        "M"
+      ],
+      "mask": [
+        35,
+        41,
+        8,
+        0
+      ],
+      "n": 84,
+      "reconstructed": [
+        26,
+        9,
+        1,
+        1
+      ]
+    },
+    "charts / scanner": {
+      "covered": 54,
+      "keys": [
+        "J",
+        "K",
+        "L",
+        "M"
+      ],
+      "mask": [
+        105,
+        7,
+        0,
+        0
+      ],
+      "n": 112,
+      "reconstructed": [
+        54,
+        0,
+        0,
+        0
+      ]
+    },
+    "charts / tape": {
+      "covered": 30,
+      "keys": [
+        "J",
+        "K",
+        "L",
+        "M"
+      ],
+      "mask": [
+        76,
+        35,
+        1,
+        0
+      ],
+      "n": 112,
+      "reconstructed": [
+        17,
+        11,
+        2,
+        0
+      ]
+    },
+    "momentum / alerts": {
+      "covered": 46,
+      "keys": [
+        "J",
+        "K",
+        "M"
+      ],
+      "mask": [
+        79,
+        4,
+        1,
+        0
+      ],
+      "n": 84,
+      "reconstructed": [
+        43,
+        3,
+        0,
+        0
+      ]
+    },
+    "momentum / scanner": {
+      "covered": 36,
+      "keys": [
+        "J",
+        "K",
+        "M"
+      ],
+      "mask": [
+        39,
+        38,
+        7,
+        0
+      ],
+      "n": 84,
+      "reconstructed": [
+        27,
+        7,
+        1,
+        1
+      ]
+    },
+    "momentum / tape": {
+      "covered": 25,
+      "keys": [
+        "J",
+        "K",
+        "M"
+      ],
+      "mask": [
+        45,
+        32,
+        7,
+        0
+      ],
+      "n": 84,
+      "reconstructed": [
+        7,
+        14,
+        2,
+        2
+      ]
+    },
+    "quotes / alerts": {
+      "covered": 26,
+      "keys": [
+        "J",
+        "K",
+        "L",
+        "M"
+      ],
+      "mask": [
+        71,
+        31,
+        9,
+        1
+      ],
+      "n": 112,
+      "reconstructed": [
+        8,
+        12,
+        4,
+        2
+      ]
+    },
+    "quotes / charts": {
+      "covered": 35,
+      "keys": [
+        "J",
+        "K",
+        "L",
+        "M"
+      ],
+      "mask": [
+        75,
+        37,
+        0,
+        0
+      ],
+      "n": 112,
+      "reconstructed": [
+        21,
+        12,
+        2,
+        0
+      ]
+    },
+    "quotes / momentum": {
+      "covered": 30,
+      "keys": [
+        "J",
+        "K",
+        "M"
+      ],
+      "mask": [
+        50,
+        27,
+        7,
+        0
+      ],
+      "n": 84,
+      "reconstructed": [
+        10,
+        15,
+        3,
+        2
+      ]
+    },
+    "quotes / scanner": {
+      "covered": 29,
+      "keys": [
+        "J",
+        "K",
+        "L",
+        "M"
+      ],
+      "mask": [
+        80,
+        32,
+        0,
+        0
+      ],
+      "n": 112,
+      "reconstructed": [
+        17,
+        11,
+        1,
+        0
+      ]
+    },
+    "quotes / tape": {
+      "covered": 39,
+      "keys": [
+        "J",
+        "K",
+        "L",
+        "M"
+      ],
+      "mask": [
+        102,
+        10,
+        0,
+        0
+      ],
+      "n": 112,
+      "reconstructed": [
+        39,
+        0,
+        0,
+        0
+      ]
+    },
+    "scanner / alerts": {
+      "covered": 39,
+      "keys": [
+        "J",
+        "K",
+        "L",
+        "M"
+      ],
+      "mask": [
+        54,
+        47,
+        10,
+        1
+      ],
+      "n": 112,
+      "reconstructed": [
+        31,
+        5,
+        2,
+        1
+      ]
+    },
+    "tape / alerts": {
+      "covered": 21,
+      "keys": [
+        "J",
+        "K",
+        "L",
+        "M"
+      ],
+      "mask": [
+        65,
+        37,
+        9,
+        1
+      ],
+      "n": 112,
+      "reconstructed": [
+        5,
+        11,
+        3,
+        2
+      ]
+    },
+    "tape / scanner": {
+      "covered": 25,
+      "keys": [
+        "J",
+        "K",
+        "L",
+        "M"
+      ],
+      "mask": [
+        81,
+        30,
+        1,
+        0
+      ],
+      "n": 112,
+      "reconstructed": [
+        12,
+        12,
+        1,
+        0
+      ]
+    }
+  },
+  "panel": "700f2a47cbf3bd2aa430bdee8499f1d3a0c70f4aacdcc34240556af4630d7371",
+  "roles": {
+    "alerts": {
+      "correct": 112,
+      "covered": 69,
+      "cycle": 0,
+      "down_exact": 18,
+      "down_joint": 5,
+      "down_predicts": 15,
+      "exact": 29,
+      "full_changes": 54,
+      "full_flip": 28,
+      "joint": 26,
+      "n": 112,
+      "pair_drift": 0,
+      "pair_flips": 48,
+      "pairs_outside": 419,
+      "plain_any_tie": 0,
+      "plain_drift": 0,
+      "predicted": 55,
+      "rank": 40,
+      "reversal": 43,
+      "runner_predicts": 40,
+      "tied": 0,
+      "triple": 3,
+      "triple_flip": 33,
+      "triples_outside": 143,
+      "up_exact": 38,
+      "up_joint": 20,
+      "up_predicts": 46
+    },
+    "charts": {
+      "correct": 112,
+      "covered": 65,
+      "cycle": 0,
+      "down_exact": 32,
+      "down_joint": 21,
+      "down_predicts": 32,
+      "exact": 48,
+      "full_changes": 21,
+      "full_flip": 3,
+      "joint": 43,
+      "n": 112,
+      "pair_drift": 0,
+      "pair_flips": 64,
+      "pairs_outside": 640,
+      "plain_any_tie": 0,
+      "plain_drift": 0,
+      "predicted": 60,
+      "rank": 17,
+      "reversal": 47,
+      "runner_predicts": 72,
+      "tied": 0,
+      "triple": 5,
+      "triple_flip": 22,
+      "triples_outside": 210,
+      "up_exact": 15,
+      "up_joint": 14,
+      "up_predicts": 35
+    },
+    "momentum": {
+      "correct": 111,
+      "covered": 81,
+      "cycle": 0,
+      "down_exact": 21,
+      "down_joint": 6,
+      "down_predicts": 20,
+      "exact": 31,
+      "full_changes": 66,
+      "full_flip": 13,
+      "joint": 31,
+      "n": 112,
+      "pair_drift": 0,
+      "pair_flips": 34,
+      "pairs_outside": 426,
+      "plain_any_tie": 0,
+      "plain_drift": 0,
+      "predicted": 69,
+      "rank": 50,
+      "reversal": 31,
+      "runner_predicts": 45,
+      "tied": 0,
+      "triple": 0,
+      "triple_flip": 17,
+      "triples_outside": 142,
+      "up_exact": 40,
+      "up_joint": 23,
+      "up_predicts": 51
+    },
+    "quotes": {
+      "correct": 112,
+      "covered": 52,
+      "cycle": 0,
+      "down_exact": 30,
+      "down_joint": 22,
+      "down_predicts": 39,
+      "exact": 18,
+      "full_changes": 15,
+      "full_flip": 9,
+      "joint": 18,
+      "n": 112,
+      "pair_drift": 0,
+      "pair_flips": 62,
+      "pairs_outside": 637,
+      "plain_any_tie": 0,
+      "plain_drift": 0,
+      "predicted": 50,
+      "rank": 34,
+      "reversal": 60,
+      "runner_predicts": 66,
+      "tied": 0,
+      "triple": 0,
+      "triple_flip": 3,
+      "triples_outside": 218,
+      "up_exact": 25,
+      "up_joint": 12,
+      "up_predicts": 35
+    },
+    "scanner": {
+      "correct": 112,
+      "covered": 62,
+      "cycle": 0,
+      "down_exact": 32,
+      "down_joint": 21,
+      "down_predicts": 32,
+      "exact": 39,
+      "full_changes": 18,
+      "full_flip": 6,
+      "joint": 37,
+      "n": 112,
+      "pair_drift": 0,
+      "pair_flips": 67,
+      "pairs_outside": 649,
+      "plain_any_tie": 0,
+      "plain_drift": 0,
+      "predicted": 58,
+      "rank": 23,
+      "reversal": 50,
+      "runner_predicts": 63,
+      "tied": 0,
+      "triple": 2,
+      "triple_flip": 25,
+      "triples_outside": 208,
+      "up_exact": 16,
+      "up_joint": 14,
+      "up_predicts": 36
+    },
+    "tape": {
+      "correct": 112,
+      "covered": 43,
+      "cycle": 0,
+      "down_exact": 31,
+      "down_joint": 27,
+      "down_predicts": 45,
+      "exact": 16,
+      "full_changes": 17,
+      "full_flip": 10,
+      "joint": 14,
+      "n": 112,
+      "pair_drift": 0,
+      "pair_flips": 72,
+      "pairs_outside": 638,
+      "plain_any_tie": 0,
+      "plain_drift": 0,
+      "predicted": 35,
+      "rank": 27,
+      "reversal": 69,
+      "runner_predicts": 68,
+      "tied": 0,
+      "triple": 2,
+      "triple_flip": 8,
+      "triples_outside": 214,
+      "up_exact": 22,
+      "up_joint": 12,
+      "up_predicts": 34
+    }
+  },
+  "stale": {
+    "early": {
+      "clean": 92,
+      "n": 276,
+      "recovered": 129,
+      "recovered_old": 111,
+      "runner": 156
+    },
+    "late": {
+      "clean": 92,
+      "n": 276,
+      "recovered": 168,
+      "recovered_old": 161,
+      "runner": 135
+    }
+  },
+  "verdict": "refutes"
+}
