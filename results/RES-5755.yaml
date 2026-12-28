@@ -1,0 +1,69 @@
+id: RES-5755
+prereg: PRE-5755
+status: reported
+outcome: refutes
+summary: 6 of 24 role-object combinations passed the plain literal table. 0 of 24 solved all
+  four invented tables at that depth. 0 passed both requirements. 2028 valid replies from 2028
+  requests using 152,648 tokens.
+reproduction:
+  command: Run bash calibration/hermes_desk/p055/check.sh and python -m pytest tests/test_parallax_055.py
+    -q from the repository root. Collection workflow at b6e9965f671da9d3893d2765c245a74fd9fb8cc9.
+    Public replay checks aggregate constraints. Individual predictions were discarded.
+  environment: GitHub Actions Ubuntu 24.04, Python 3.12, Lean 4.19.0 with Std. CPU llama.cpp
+    b6062, four threads, one slot, context 2048, batch and microbatch 256. Temperature 0, seed
+    73, Yes/No grammar, 16-token cap. Qwen2.5 0.5B Q4_K_M, Qwen3 0.6B Q8_0 and SmolLM2 360M
+    Q8_0.
+  artifacts:
+  - path: .github/workflows/parallax-055-lean.yml
+    sha256: 09b4c80b21a1467dae762fca904a233b15ac940d70aa298c03a1431316b6a0c6
+  - path: calibration/hermes_desk/benchmark.py
+    sha256: 3c9d1eb103501b263b1326c5537c4036d994134a5d2ccb269b44d271bc60770e
+  - path: calibration/hermes_desk/collect.py
+    sha256: 171b26913f11d7c519748a546e1f0c271cde0820f5da9f422f8e98062255cce2
+  - path: calibration/hermes_desk/p053/ImageCalc.lean
+    sha256: 29a7705d6c617f491d541fa71c632652ae9109c69e3a85f4c429a3e1e65c2c90
+  - path: calibration/hermes_desk/p053/protocol.py
+    sha256: 593dde4d9f966cc1c9a96667ade94b2f77679600c8ab8c68b351c08aad2d0fd5
+  - path: calibration/hermes_desk/p053/sources.py
+    sha256: 23cd76b8a1e3fb6877a6a2912e39de58261892825b114ef0e4e971ade7ff85fe
+  - path: calibration/hermes_desk/p055/Constant.lean
+    sha256: ba841131a862df0ebb1007ddffa676f386c474d4235cbebed0d972fac31aa299
+  - path: calibration/hermes_desk/p055/Lexical.lean
+    sha256: 6335549b0ec58ce5db1632c3935be17d11abd6c855aeda4edd4716dbb7294598
+  - path: calibration/hermes_desk/p055/README.md
+    sha256: 9dd7e34224f101b57b9977bb7543002c58550635ad3a5dd8d811bbcedb731394
+  - path: calibration/hermes_desk/p055/Release.lean
+    sha256: 89270c300de0acbad1776cc03d89c6fa7a1908b62873ba36de30438a8dbbce18
+  - path: calibration/hermes_desk/p055/__init__.py
+    sha256: c083a33c85a953b392bfbe20cff2b869280582a1174e7cc842a0407ebd81cd3c
+  - path: calibration/hermes_desk/p055/check.sh
+    sha256: 5c666abc3b8b07acbfdd5a30b566bb950000b4615f6325866bf5af394474b22c
+  - path: calibration/hermes_desk/p055/collect.py
+    sha256: 7600109696789eb02027720c5178338d4da955e3590b2492d252f258c0c266aa
+  - path: calibration/hermes_desk/p055/pooled.json
+    sha256: d07439c2cbb8b8194f0327f0b7dfbd175d17ee8504ab6d1d0cf27e7bfa14a853
+  - path: calibration/hermes_desk/p055/protocol.py
+    sha256: 46aa6f6bca4f15b0549de798ad7f101c8b8195d18d78bf500f0d5dd11138088b
+  - path: calibration/hermes_desk/p055/replay.py
+    sha256: 6a63bc2a997bc4a8829b24eb9f26bc6246e0e0d613dea1f0cbca098d48a1a301
+  - path: calibration/hermes_desk/p055/score.py
+    sha256: 7a1e44caef5fdb998fbd68c14e161d084feb5a3249e723d19398a14b719e8aac
+  - path: hypotheses/H-5755.yaml
+    sha256: 08663900adabbd2083888d6bc9fd7e46653b441f283769fcfa59853d3cb1a5fe
+  - path: prereg/PRE-5755.yaml
+    sha256: ca274b8f39b872aacd218248810d2874ade506c5ce4b77f98b86db6f5719837a
+  - path: research/parallax/orbit129/Named.lean
+    sha256: bfe40c403ab1360ff519bd57a7602d51f8295f93e1fa372d2f43c77be77b5a8f
+  - path: research/parallax/orbit129/readings/Pair.lean
+    sha256: 036e4d4894e02fbe37098507c3a17dfe3e4a500f188dbdaa48812d8819155dec
+  - path: tests/test_parallax_055.py
+    sha256: 5f456baaeffe906ad66bb1aa5c17cafbdfa9daa0dfeb4ec033cc945dcbc0e591
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-27'
+  limitation_origin: unknown
+  notes: Author-run synthetic measurement. Hosted run 52235010875. No independent reproduction
+    or human data.
