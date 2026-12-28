@@ -1,0 +1,60 @@
+id: RES-6801
+prereg: PRE-6801
+status: reported
+outcome: supports
+summary: >-
+  Author-run, same-model evidence. Lean 4.19.0 checked the strict paired
+  Pareto equivalence for all positive integer weights, greatest feasible
+  disclosure prefix, caution under worse exposure or added possibilities,
+  and exact condition for retaining sealed review. Lean and a separate
+  Python algorithm agreed on every row. Among 6,561 outcome pairs,
+  1,215 strictly dominated and 5,346 did not. The 8,748 exposure cases
+  yielded 5,346 holds, 1,638 sealed, 970 restricted and 794 public
+  ceilings. These are designed cases. An omitted adverse world can flip
+  the result. Identical marginal outcomes can hide a losing matched
+  world. A tie blocks strict certification. Empty evidence or no
+  authority blocks positive tiers. A favorable last stage cannot bypass
+  an earlier failure. Individual clearances can fail for the joint
+  package. Equal weights can mask an adverse coordinate and the finite
+  weight panel is insufficient outside the grid. Additional proofs
+  characterize agreement under ordinal preferences, the exact ceiling
+  update and the limit for rules using indistinguishable observations.
+  No empirical capability or governance effects were estimated.
+reproduction:
+  command: >-
+    From the repository root run bash research/parallax/governance_value/check.sh
+    and python -m pytest tests/test_governance_value.py -q.
+  environment: >-
+    Linux x86-64, Python 3.12.16, Lean 4.19.0 with Std. No model runs or Mathlib.
+  artifacts:
+    - path: hypotheses/H-6801.yaml
+      sha256: 23f5b91613af2ae9625865a339e5e9703a6638c9f6eec643805e191f104710f0
+    - path: prereg/PRE-6801.yaml
+      sha256: 74d90ac15f573394cbbb4267d886289f90cc8c53f18d0bca9cc4057a9d24c237
+    - path: research/parallax/governance_value/Governance.lean
+      sha256: ec4c3534bad35f124b6cf442d47947ad2c76222e19ce65d5145ce46093b9ada3
+    - path: research/parallax/governance_value/README.md
+      sha256: bacf575badc434a845dab8511a66a55926d6353a14f4f3daf7136f6c958772d1
+    - path: research/parallax/governance_value/Replay.lean
+      sha256: 286114dd939dd128c4163e7eedf3d10cf6f0fb9915eacfb6bcb7c866838c619f
+    - path: research/parallax/governance_value/check.sh
+      sha256: b87734e5186be386264976db3c0dcbdf0eb578f5fbeb10f3bee1ac81e606b082
+    - path: research/parallax/governance_value/counts.json
+      sha256: a9bf36f08599e81fb031201940298c8fce88cd7ce8b5a854baeb2628cacae963
+    - path: research/parallax/governance_value/lean-toolchain
+      sha256: 55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea
+    - path: research/parallax/governance_value/oracle.py
+      sha256: fb74e529b2cc6b537fcea49491157460a8e5b86c1e1cdbce886c6d6e4c06aa31
+    - path: tests/test_governance_value.py
+      sha256: f26f9c0e0290062fe2e2391a6926113d55d708b9ec17245f15528f969b10956f
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-28"
+  limitation_origin: unknown
+  notes: >-
+    Synthetic mathematical report. Both algorithms and proofs share an author.
+    Additional checks are exploratory. No independent reproduction, human
+    review, release decision or change to operational authority.
