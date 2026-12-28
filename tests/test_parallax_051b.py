@@ -120,3 +120,28 @@ def test_lean_recounts_mixed_panel():
     rng = random.Random(51)
     data = rows(lambda q: gold[q] if rng.randrange(4) else rng.choice([False, True]))
     assert len(s.values(s.release(data))) == 239
+
+
+def test_reference_reuses_identical_answers():
+    from fractions import Fraction
+    from calibration.hermes_desk.p051b import reference
+    h = reference.histogram()
+    assert h == {(5, 7, 8): 125, (5, 6, 7): 12, (5, 5, 6): 5, (4, 6, 7): 2}
+    assert reference.expectation(h) == (Fraction(73, 16), Fraction(173, 128), Fraction(173, 256))
+    # Exhaust all assignments on each padded event space, including duplicate requests.
+    for ks in h:
+        for k in ks:
+            assert sum(all(bits[:k]) for bits in itertools.product([False, True], repeat=10)) == 2**(10-k)
+
+
+def test_public_schema():
+    from calibration.hermes_desk.p051b import replay
+    data, _ = s.score(rows(oracle().__getitem__))
+    assert "supported cells = false" in "\n".join(replay.claims(data))
+    data["blocks"][0]["witness"] = True
+    with pytest.raises(ValueError):
+        list(replay.claims(data))
+    data["blocks"][0]["witness"] = 0
+    data["mask_yes"].pop()
+    with pytest.raises(ValueError):
+        list(replay.claims(data))
