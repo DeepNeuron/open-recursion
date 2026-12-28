@@ -1,0 +1,62 @@
+id: RES-5757
+prereg: PRE-5757
+status: reported
+outcome: refutes
+summary: The canonical menu produced eight fully opposite pairs and three equal score vectors among
+  15 pairs. Their intersection was empty. Four seats always called and two never called, all scoring
+  5/10 on routing agreement. None of the six matched all others on answer score. No witness appeared
+  on the other menus. Zero of 60 decisions retained the same action across all menus. Reversals changed
+  55 answers and 40 correctness bits. Post hoc, inventory case g separated direct from called correctness
+  for every seat. Lean proves the resulting obstruction and a nine-bit near miss on this outcome
+  table. Among 15,360 recombined complementary assignments 1,341 tie in total and none tie case by
+  case. This result is conditional on the bounded interface and three shared checkpoints.
+reproduction:
+  command: From the root run bash research/parallax/wild/check.sh. For fresh inference follow research/parallax/wild/README.md.
+  environment: Linux x86-64, AMD EPYC 9V74, Python 3.12.16, llama.cpp b6062 CPU, four threads, pinned
+    GGUFs, Lean 4.19.0 Std.
+  artifacts:
+  - path: .github/workflows/parallax-057-lean.yml
+    sha256: d6d903f0eabffe13105671e1c318de1c2afbbdbd1dc4347c2a01b97865aca3b4
+  - path: hypotheses/H-5757.yaml
+    sha256: 4e6c1e3ebb0c04487413bde4e9e903dd61ce23eebd3f7e31f471a3869ece7091
+  - path: prereg/PRE-5757.yaml
+    sha256: 4ff1f1b43ec811f1d28cdf73087cec8b85ff8e10384157ff371dd702fdac2ce2
+  - path: research/parallax/wild/Bounds.lean
+    sha256: 40763d29b7a7995d73cecfcc6c8fcbb122c727531b092eba83035dbcca8e1394
+  - path: research/parallax/wild/README.md
+    sha256: 109e7263e4543e9c7018ed7588d1b7b1b895359cd9642d555ed1781b2f2b56df
+  - path: research/parallax/wild/Replay.lean
+    sha256: 0275ad08270da3c25fed5eba9cd135937d4d55cbadb2890404ed7f7b09394d76
+  - path: research/parallax/wild/bounds.py
+    sha256: c922efd2206f82afae48351dfd3270e0dfb32ed27e77b73f36d5dea3c8262c3f
+  - path: research/parallax/wild/bounds.txt
+    sha256: 2467e0274e332b4b21af14b192d9da1e69d4390204cef61e1bf6adfcd02418bb
+  - path: research/parallax/wild/check.sh
+    sha256: f7d42aadef92c5f974cbaebc5c14dec0eea04ad3391912b49609ef7d05a12e09
+  - path: research/parallax/wild/collect.py
+    sha256: 8e7add935781b3d100ffb1e42af7691d7a2f19e7409cd201f46ed59812f7a37b
+  - path: research/parallax/wild/digits.cpp
+    sha256: 2d04ceca6717eb86d62e28bf6f8124eac8cb34223597a652be88ed433ae13357
+  - path: research/parallax/wild/panel.csv
+    sha256: b18ee5e24e37f53e4ed3f4c69a2913e7a2dfae65791ba37da72de27fd68ada76
+  - path: research/parallax/wild/rerun.sh
+    sha256: 47d39d193fb843e520387e5b4bc014407130b2375a575cb5645e2ae252948196
+  - path: research/parallax/wild/results.json
+    sha256: daa935f6650eeb6309c3edcca679cef63c2c7ad5f0ac26a6ccc748cbb337a6b6
+  - path: research/parallax/wild/score.py
+    sha256: 1a616e91873d9a3814cecf31732e71cce6ddcd06427955f28c76359e6d4a00f4
+  - path: tests/test_parallax_057.py
+    sha256: d07abcaaba31ce7ed3b48f3f2ae8bf5d76c1e64342335442177fd539e2fbeefe
+  - path: research/parallax/coverage/cases.json
+    sha256: ac71d9fd06429c2da6b3fe32ed45fee0a67ff59058b444600e3a897a6c4d671c
+  - path: calibration/hermes_desk/benchmark.py
+    sha256: 3c9d1eb103501b263b1326c5537c4036d994134a5d2ccb269b44d271bc60770e
+  - path: calibration/hermes_desk/collect.py
+    sha256: 171b26913f11d7c519748a546e1f0c271cde0820f5da9f422f8e98062255cce2
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown

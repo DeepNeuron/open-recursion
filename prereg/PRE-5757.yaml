@@ -1,0 +1,37 @@
+id: PRE-5757
+hypothesis: H-5757
+risk_class: routine
+risk_class_rationale: Frozen local inference on synthetic sums. The only action is a local arithmetic function. No training, persistent model state or external agent action.
+design: >-
+  Freeze research/parallax/wild/{collect.py,digits.cpp} before inference.
+  Use the ordered cases.json from 056 and six Hermes desk seats from
+  benchmark.py sharing three pinned GGUFs from collect.WEIGHTS. For each
+  seat and task, ask four reset raw completion probes to choose between
+  calling a sum skill and computing directly. Menu 0 lists 1 call then
+  2 direct. Cross code and order as (call digit, first digit) = 11,12,21,22.
+  Execute each chosen action and separately force the opposite of menu 0
+  (arm 4). Record actual calls. Prompt the same model afresh with the
+  task and any returned result, withholding the action menu and grading key.
+  Decode two decimal digits greedily, re-encoding after the first.
+  Compare digit logits rounded to millionths, ties to smaller digit.
+evaluation_data_sha256: ac71d9fd06429c2da6b3fe32ed45fee0a67ff59058b444600e3a897a6c4d671c
+metrics:
+  - For each seat and menu, ordered answers, exact integer score bits, call bits, total calls and routing agreement with the task labels. Check all-six equality.
+  - All 15 within-menu pairs. Compare score totals, score vectors, answers, call totals and Hamming distances. Count case-level correct ties with opposite calls.
+  - Across menus check stable calls, fixed digit and fixed position per seat-task, and whether the same pair still qualifies. Compare canonical against forced opposite for answer and correctness changes.
+analysis_plan: >-
+  Support iff a canonical pair matches all ten score bits with distance
+  ten on observed calls. Include constant routers and imperfect scores but
+  flag them. Separately count strict 056 witnesses (both perfect and equal
+  call totals), aggregate-only ties and all-menu persistence. Report all
+  pairs, including within-checkpoint ones. Independently reconstruct the
+  panel in Lean and challenge the scorer with malformed traces, synthetic
+  witnesses and near misses. Treat seats as dependent, no population tests.
+stop_conditions:
+  - Exactly one complete run of 240 free choices and 60 forced interventions. No prompt tuning or selection. Report incomplete data or instrument failure as failed execution.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown

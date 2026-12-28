@@ -1,0 +1,17 @@
+id: H-5757
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  PARALLAX-057. On the canonical action menu, at least one of the 15
+  pairs of frozen desk seats scores identically case by case on all
+  ten PARALLAX-056 tasks with the same authored coverage and opposite
+  actual sum-skill invocation on every case.
+falsification_criteria:
+  - No such pair in the complete canonical panel. An aggregate tie or a witness on a different menu cannot rescue this prediction.
+prereg: [PRE-5757]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown
