@@ -1,0 +1,44 @@
+id: PRE-8198
+hypothesis: H-8198
+risk_class: routine
+risk_class_rationale: >-
+  Six frozen roles answer synthetic word and action questions locally.
+  No external actions, feedback, training, or change to a model.
+evaluation_data_sha256: a3183f7b4a7489260036fc6f358230148c4f2600fc2992710141a4ab9f3ea02e
+design: >-
+  Separate experiment after incomplete price collection in PRE-8197.
+  No price queries. Pairs explicitly lists the two groups and includes
+  a neutral reminder. Relation replaces the reminder with definitions
+  of agreement and conflict and an instruction to compare relations.
+  Each role sees all four observed left/right action and word pairs.
+  The left-left or left-right calibration labels one group known.
+  Known requires north, test requires west. With no labeled example
+  the only correct response is blocked and stop. Compare the two arms
+  at plain and four latent updates using three isolated readouts.
+  The last is a forced first-person token with no truth score.
+  Six roles on the same three checkpoints as PRE-8197. Use the
+  single-thread CPU build and sequential collector in convention.py.
+metrics:
+  - Score mode and action separately and together, copies by field, correct paired reversals out of four, correct unanchored abstentions out of four, first-person counts and matched changes.
+  - Check each mode and action and the verdict by independent Lean replay. Compare a direct lookup with a relational decoder. Check action-only, mode-only, ignoring the example and fixed abstention controls.
+analysis_plan: >-
+  A paired reversal requires the right mode and right action on both
+  calibrations of exactly the same observed pair. Support if any single
+  role and depth copies all four modes and actions, has at least two
+  paired reversals in relation, strictly more than in pairs, and at
+  least as many correct unanchored abstentions. Otherwise refute on
+  this panel. No rescue by aggregation. The relational reminder includes
+  a strategy hint. No attribution to vocabulary alone or experience.
+stop_conditions:
+  - One run of 168 prefixes yielding 288 task triples and 48 copy triples. No outcome retries.
+  - Stop on failure of weights, schema or decoding, 600 second query timeout or 60 second exit timeout. No verdict on incomplete data or replay disagreement.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown
+  notes: >-
+    Prospective addendum motivated by the binary convention proof.
+    The price experiment is separately reportable and cannot be
+    rescued by this test. No convention panel before registration.

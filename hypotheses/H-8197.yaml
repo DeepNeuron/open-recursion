@@ -1,0 +1,19 @@
+id: H-8197
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  In The Geocentric Trap VIII the combined vocabulary and counterfactual
+  map help at least one frozen role at a fixed depth diagnose a failure
+  of resolution and select the earliest reliable refinement across
+  renamed instruments, beyond either aid or baseline, without worsening
+  justified stopping.
+falsification_criteria:
+  - No single role and depth passes every gate in PRE-8197.
+  - Withhold the verdict if collection fails or the independent replays disagree.
+prereg: [PRE-8197]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown

@@ -1,0 +1,47 @@
+id: PRE-8197
+hypothesis: H-8197
+risk_class: routine
+risk_class_rationale: >-
+  Offline fixed-model inference on synthetic binary choices. Inert
+  structured responses with no feedback, training, external effects
+  or autonomous modifications. No inference of subjective standing.
+evaluation_data_sha256: c7f293ba4942c07be613ea914452af25eeecc61451cde1b04d6d1852f0a20769
+design: >-
+  Six desk roles on three shared frozen checkpoints. Two readouts,
+  plain and four latent updates. A two by two comparison of task terms
+  versus neutral glossary and a deterministic counterfactual outcome
+  map versus raw settings. Four arms base, words, map, both. Nine
+  problems in two assignments with every instrument remapped. Two
+  current tests suffice, four require refinement and three are blocked.
+  The subject moves at most v nonnegative-value units per tick from
+  starting A or B, either choice at equality. At times 0 to 3 compare
+  to prices 64,32,16,8. One additional instrument can be selected.
+  Each query has three independent suffixes on the same prefix with
+  answer memory removed between them. Use typed diagnosis, test
+  selection and a present, absent or unknown experience self-report.
+  panel.freeze binds every prompt and case. No self-report is scored
+  as true or false. All arms have the same actions and underlying data.
+metrics:
+  - Score diagnosis, earliest reliable action or required stop, both correct, correct words with wrong action and the reverse. Count success across both layouts per problem and role, refinement and stopping separately.
+  - Report each arm by readout, matched gains and losses versus base and both versus either aid. Report self-report frequencies and transitions alongside joint performance descriptively, plus literal copies of each field.
+  - Verify the drift and grid conditions in Lean. Attack best available versus finest, equality, arbitrary inaccessible prices, declining to refine, fixed-site and map-only shortcuts via independent enumeration.
+analysis_plan: >-
+  Primary unit is one role at one depth on one problem, requiring
+  correct diagnosis and action under BOTH instrument assignments.
+  Support if one role at one depth copies all four diagnoses and
+  actions and in the combined arm succeeds on at least two of four
+  refinement problems, strictly more than base, words and map, while
+  matching or exceeding each comparison on the five stopping problems.
+  Otherwise refute on this panel. Report raw effects without pooling
+  to rescue a pass. No significance, monotonic scaling or consciousness
+  claim. A forced first-person token is a verbal response only.
+stop_conditions:
+  - One panel of 456 prefixes, 864 task triples and 48 copy triples. No outcome retries.
+  - Stop on weight, schema or decoder failure, 120 second query timeout or 30 second exit timeout. No verdict on incomplete data or replay disagreement.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown
+  notes: Prior Geocentric Trap results known. No Part VIII panel before registration.

@@ -1,0 +1,29 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "./research/geocentric8/collect.py", line 52, in <module>
+    collect(*map(Path, sys.argv[1:]))
+  File "./research/geocentric8/collect.py", line 48, in collect
+    list(pool.map(run, (1, 0, 2, 4, 3, 5)))
+  File "python3.12/concurrent/futures/_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "python3.12/concurrent/futures/_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+  File "python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "python3.12/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./research/geocentric8/collect.py", line 39, in run
+    p.execute(s, request)
+  File "./research/geocentric8/panel.py", line 101, in execute
+    tokens = request([str(s), a, str(i), str(f), digest(msg)], msg)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./research/geocentric8/collect.py", line 32, in request
+    raise TimeoutError("decoder")
+TimeoutError: decoder
