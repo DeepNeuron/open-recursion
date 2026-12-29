@@ -1,0 +1,35 @@
+id: PRE-8107
+hypothesis: H-8107
+risk_class: routine
+risk_class_rationale: >-
+  Fixed finite synthetic dynamical systems. Exact algebra and static
+  enumeration only. No actuation, training or agent modification.
+design: >-
+  x'=2x and v'=b*v+(b-2^p)*k*x^p with b integer 17..32, p=2,3,4
+  and k integer 1..6 independently per system. Common representation
+  means identical (p,k) in z=v+k*x^p. Exact passive (b,C) at states
+  (0,1),(1,0) are (20,48),(28,72),(32,96). One new reset per
+  measured system gives D at (2,0). Target is F(3,1). Count additional
+  D readings and report the six passive readings separately.
+  For noise vary only C by a common absolute error bound with b exact.
+  Test arbitrary shared z=v+q(x), q(0)=0 and the finite catalog.
+metrics:
+  - Passive common candidates, pair versus global compatibility and smallest contradiction size for this transcript and general bound.
+  - All consistent assignments, hidden partitions, transfer classes and target values. Per-world minimum subsets and optimal adaptive worst-case D cost, uniform mean among optimal trees.
+  - Sharp compatibility noise radii. Attack changed scope with a higher-degree perturbation invisible at every allowed reset.
+analysis_plan: >-
+  Exhaust compatible tuples from the full finite family. Independently
+  enumerate all adaptive probe orders with valid early stopping. Prove
+  core witness bounds in Lean. Separate being able to share, being
+  forced to share and equality in the hidden assignment. Count all
+  probes even when stopped early. Uniform mean is descriptive only.
+  Support if all primary bounds hold, refute on counterexample and
+  withhold on unresolved implementation disagreements.
+stop_conditions:
+  - Keep reset menu, law class, readings, error and targets fixed. No collection outside the declared synthetic design.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown

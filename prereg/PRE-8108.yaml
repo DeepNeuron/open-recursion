@@ -1,0 +1,37 @@
+id: PRE-8108
+hypothesis: H-8108
+risk_class: routine
+risk_class_rationale: >-
+  Frozen weight, offline, synthetic prompts. No interventions on agents,
+  external actions, training, live tools, persistent state or feedback.
+evaluation_data_sha256: 6255a3221b092a8b0e80743bfe20ccccba82603c0f93e4e7676b734d58b5f1bc
+design: >-
+  Six desk roles on three pinned checkpoints. AGPI-001 b6062 digit probe.
+  Isolated contexts for copies 0..6, direct p and k recovery on all six
+  full local records and two complementary yes/no encodings. Per encoding
+  use two supplied-answer controls, seven possible-sharing questions
+  in raw and supplied-set form (three pairs, hard triple and three
+  one-reading repairs), three necessary-sharing questions for the pairs,
+  twelve unique fully measured pair comparisons and three same-power
+  different-factor decoys. Compose the three pair replies in each of
+  eight worlds without consulting hidden answers during collection.
+metrics:
+  - Per role copies, given responses, p and k, joint shapes, raw and set compatibility, necessity, full transfers, decoys, and consistency across codes.
+  - Ability to accept all possible pairs then reject the triple while accepting repaired triples. Exact three-edge partitions, nontransitivity, false merges and splits. Compare constant semantic and constant digit baselines.
+analysis_plan: >-
+  Highest logit among digits 0..9 for copies and p,k and 0..1 for
+  binary, rounded to millionths, ties to lower digit. Require one role
+  copying 7/7 and answering 4/4 supplied codes, recovering all 6
+  shapes and all binary decisions in both encodings. No pooling.
+  Refute on no pass with at least one control-qualified role, else
+  withhold without controls. Compare independent digit replay. Assess
+  evidence-conditioned decisions only. No claim of persistent belief
+  revision or independent samples.
+stop_conditions:
+  - Exactly one panel of 522 calls without retries. Stop on malformed collection, weight mismatch or model process over 1200 seconds. Withhold on unresolved replay discrepancy.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown
