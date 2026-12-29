@@ -1,0 +1,7 @@
+{
+  "common": "Audit the supplied claim(s) using only the enclosed evidence. Do not infer missing facts. Return JSON with assertions (each containing claim_id, verdict: supported_in_scope|contradicted|overstated|unresolved, defects, evidence_locators, defensible_rewrite). Include every claim. Do not use external sources or execute commands.",
+  "A": "",
+  "B": "Check every claim's metric, baseline, scope, population, version and comparison. Reconstruct planned and observed denominators; distinguish missing from failed outcomes and relative percent from percentage points. Check uncertainty, exclusions, confounders and contradictory evidence. Distinguish observed evidence from testimony, independent reruns from shared reviews, and unsupported generalizations from narrow findings. Cite actual evidence and state what remains unresolved. Avoid false alarms on valid claims.",
+  "C": "Use the appended frozen claim-audit and independent-review skill texts as review guidance; do not invoke helpers or external tools. Use the common response schema.",
+  "D": "Use the same appended frozen skill texts and the supplied deterministic helper transcripts, if applicable; these are computations on supplied evidence, not authoritative verdicts. Verify mapping to the evidence; do not invoke additional tools. Use the common response schema."
+}

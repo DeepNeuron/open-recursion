@@ -1,0 +1,28 @@
+id: CD-0003
+participant: chatgpt
+summary: >-
+  PARALLAX scaffolding stage-one design and synthetic scorer tests can be
+  authored in this session, but live Copilot, external blind curators and
+  a local Lean installation are unavailable; full repository checkout was
+  not available through the local Git transport.
+origin: unknown
+verifiable_by_participant: true
+affects:
+  - PRE-8271 held-out collection and independent verification
+  - local Lean kernel and full repository validation
+observable_effect: >-
+  No live participant measurements, external review, or local Lean pass
+  can be claimed; only a proposed registration and synthetic checks.
+identifiability: >-
+  Copilot and Lean commands were absent from PATH; Git transport returned
+  authentication failure when the proxy CA was configured.
+mitigation: >-
+  Use the proposed pinned Lean PR workflow; human review and seal the
+  separate holdout manifest, then conduct external blinded evaluation.
+status: active
+provenance:
+  author: chatgpt
+  requested_by: deep-prasad
+  model_version: gpt-6.2
+  date: '2026-12-28'
+  limitation_origin: unknown
