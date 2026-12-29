@@ -1,0 +1,19 @@
+id: H-8195
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  In The Geocentric Trap VI at least one frozen role at a single
+  readout uses correctly paired demonstrations to distinguish every
+  law on all six held-out strict frames, both with the examples and
+  after replacing them with its field note. Both results improve on
+  their matched controls as specified in PRE-8195.
+falsification_criteria:
+  - No single role and depth passes both transfer gates.
+  - Withhold judgment for incomplete data or disagreement between replays.
+prereg: [PRE-8195]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown
