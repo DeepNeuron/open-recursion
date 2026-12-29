@@ -1,0 +1,32 @@
+id: RES-8275
+prereg: PRE-8275
+outcome: supports
+status: reported
+summary: Minimum reserves are 5 for a live probe, 6 for the payoff optimum and 9 for
+  95 percent conditional coverage. The best mean net at that target is -1/10 under
+  random caps, with maximum nonnegative-payoff coverage 52/55. All registered predictions
+  matched. Copied, complementary and false-positive controls change the tradeoffs.
+reproduction:
+  command: cd research/parallax/hope && python hope.py && python -m unittest -v test_hope
+    && lean Hope.lean
+  environment: Python 3.12.16 standard library, Lean 4.19.0 on Linux
+  artifacts:
+  - path: research/parallax/hope/hope.py
+    sha256: 0407b35d9fa6323480d446172a76db63ef3b4d5ad0ca00e3cd351f0ecef8f9e7
+  - path: research/parallax/hope/test_hope.py
+    sha256: b7e8e37ddd7ee897f5a1b7e8fbc826fbab80f4a7c5ffd5e823381c8a89037d4e
+  - path: research/parallax/hope/Hope.lean
+    sha256: ea708fd94221907e4290238b5911024a969d1017e46219562f56f20a2b7181f6
+  - path: research/parallax/hope/frontier.svg
+    sha256: 7e01e66170f52e6d73e59899905c0b8cbbb78ef215089c44547d8e2acc52b768
+  - path: research/parallax/hope/README.md
+    sha256: 96fe9ae806f02be53ad27621a33f6ff4306f8bf5ec9e4c0edc96d9cfac2f766a
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown
+  notes: Same-author mathematical and exhaustive checks. Three policies with identical
+    behavior are a supplementary diagnostic. No independent external reproduction.
