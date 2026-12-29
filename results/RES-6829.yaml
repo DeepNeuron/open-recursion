@@ -1,0 +1,82 @@
+id: RES-6829
+prereg: PRE-6829
+outcome: supports
+status: reported
+summary: >-
+  All 512 function rows agreed. Given two anchors, identity,
+  cyclic shifts and all simultaneous permutations left 128, 2 and 1
+  candidate functions respectively. For both truth conditions unrestricted
+  survivors had error histogram [1,7,21,35,35,21,7,1] at zero through
+  seven withheld errors. Cyclic survivors had one each with zero and
+  three errors. The unique fully invariant rule had zero errors for
+  inequality and three errors for directed succession. Thus a unique
+  rule from a misspecified invariance constraint failed transfer.
+  Neither condition was used in selection. Symmetries were supplied.
+reproduction:
+  command: >-
+    From the repository root run bash research/parallax/concept/check.sh
+    then python -m pytest tests/test_parallax_concept.py -q and
+    python research/parallax/concept/mutations.py.
+  environment: >-
+    Lean 4.19.0 Std and Python 3.12.16 on Linux x86_64. Synthetic inputs.
+  artifacts:
+    - path: .github/workflows/parallax-concept.yml
+      sha256: 002918c57e4eeecab34d301cc180e75127f0fdbc8b3ad2d1369ec742930475fc
+    - path: hypotheses/H-6809.yaml
+      sha256: ea144f2b20bf79de95275471040f5eef9c71a15d7c79d9f99c3b7441dc0bebfa
+    - path: hypotheses/H-6829.yaml
+      sha256: 494f16a86ec02b44e6f78b6fe0dacb4906e20ea8799bef5c99432eb54865fe87
+    - path: prereg/PRE-6809.yaml
+      sha256: 08e6449d1162087c6a46f215ff69dbc21a626feea9c71d9624b820fa5dafc41c
+    - path: prereg/PRE-6829.yaml
+      sha256: 9640ae7c601cf79d66229e7ac03e3ce8032398328870b7ab83f916ad35beccee
+    - path: research/parallax/concept/Axioms.lean
+      sha256: d45b1517fcf5faca5cbd8f3f42853039f242cf2849f5f4a437b22cdce42be075
+    - path: research/parallax/concept/Concept.lean
+      sha256: 9e70be7f5692dbb84dafb627318e04bd18c1270b796caf15126e967341cc3910
+    - path: research/parallax/concept/Matched.lean
+      sha256: 5084502605599c027f4c65dee22e1e351643c9c09b0e0170f9e4a664a47eb253
+    - path: research/parallax/concept/Path.lean
+      sha256: 87089c4d19da56c2f3324ebc3166a3e7aa71af6636c99925026ba3a8e689a9b1
+    - path: research/parallax/concept/README.md
+      sha256: feca01357e1d4bfbb5c3029b10065499a28c818c207a94d5cc08832be4434390
+    - path: research/parallax/concept/Replay.lean
+      sha256: f6a631494f4c50013f38aaca07a0c23eca614f00d6e63ebea1bb170e682fb6ae
+    - path: research/parallax/concept/Transfer.lean
+      sha256: f3facf2dabfe81b65fbafc3d7a5f50c29a9b09f5ceab72ff0a26e64e21af1366
+    - path: research/parallax/concept/TransferReplay.lean
+      sha256: 499ae1df7de76786fc7167d142aa8df387babddd20b764343af39248bd02a559
+    - path: research/parallax/concept/audit.py
+      sha256: df84127a7eba5dcba432bcdf14a5348fde3bb7f912d3e2d55c009ad340f9c29d
+    - path: research/parallax/concept/check.sh
+      sha256: b745040ebd9d2a8f42d875e25803d85a0d649c0ad1d1f17445d91b44c66362e7
+    - path: research/parallax/concept/counts.json
+      sha256: 23069c3f376a66680f3594131fb9288c973b4f65c96fb3a196c2f4bf081b55b5
+    - path: research/parallax/concept/lean-toolchain
+      sha256: 55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea
+    - path: research/parallax/concept/mutations.py
+      sha256: 3bcf7e1ba4ce515cec435688bb36e72613518095a45ee0368042746d43c012fd
+    - path: research/parallax/concept/oracle.py
+      sha256: 4c6f2d7474cffb41f9b4c883251e9c4e158b25a44f065cdbfc9239fdd0de8448
+    - path: research/parallax/concept/path.json
+      sha256: 7f159c8888b7546ccda450a324af5b7bdd484a8b071899a4d1e02c298224cda4
+    - path: research/parallax/concept/transfer.json
+      sha256: 6d6ed2aa3de8e971ed78866d1f483e0b40826c3862f24e78bdf5a70b54eba868
+    - path: research/parallax/concept/transfer.py
+      sha256: 57525f16c010bb8bc9a2dfb32665506a459b35e228f0fe8b8b238f150fea028e
+    - path: tests/test_parallax_concept.py
+      sha256: a73bf33467f5047a4148d2fa7ddc945958bee2dcf0f5591ff8aaa938931083ce
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-28"
+  limitation_origin: unknown
+  notes: >-
+    Same-model evidence pending independent reproduction. CLEAR v1.0
+    supplied earlier discussion only. The supplement was registered
+    separately after the primary experiment. Initial Lean elaboration
+    issues were corrected without changing objectives or cases.
+    Supplementary mutant checks ran eight variants and rejected each.
+    Changed row counts were 16807, 9648, 14492, 15295, 228, 2, 1, 512.
