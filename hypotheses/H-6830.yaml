@@ -1,0 +1,20 @@
+id: H-6830
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  PARALLAX X. Given exact reset experiments on a hidden deterministic
+  binary machine with at most three states, a finite investigator can
+  recover a coarsest predictive partition without receiving the target
+  partition. Its structure can be forced before the output law is known.
+  Perfect task transfer can coexist with structural loss of a protected
+  objection. Without the state bound, finite success need not transfer.
+falsification_criteria:
+  - Any in-class prediction or partition error or failure of a claimed witness refutes that part.
+  - Incomplete replay leaves the corresponding comparison inconclusive.
+prereg: [PRE-6830]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-29"
+  limitation_origin: unknown
