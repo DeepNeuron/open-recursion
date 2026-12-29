@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="960" height="420" role="img" aria-labelledby="title desc">
+<title id="title">Payoff peaks at two probes. The frontier crosses zero before 95 percent recovery.</title>
+<desc id="desc">Under independent half-sensitive probes and a twenty percent prior, points at caps four and five bound every mixture at 95 percent conditional recovery. The best mean net is minus 0.1.</desc>
+<rect width="960" height="420" fill="#f8f7f2"/>
+<g font-family="Arial,sans-serif" font-size="14" fill="#162f37">
+<g font-size="20" font-weight="bold">
+<text x="28" y="37">A   ·   How long should search last?</text>
+<text x="513" y="37">B   ·   The cost of a 95% target</text>
+</g>
+<text x="28" y="64">Expected net payoff by maximum probes</text>
+<text x="513" y="64">Best attainable payoff near the coverage target</text>
+<path d="M480 22V386" stroke="#cad4cd"/>
+<!-- y = 207 - 90 V. -->
+<path d="M68 117H449M68 297H449" stroke="#cad4cd"/>
+<path d="M68 90V336M68 207H449" fill="none" stroke="#60747b"/>
+<g text-anchor="end"><text x="57" y="122">+1</text><text x="57" y="212">0</text><text x="57" y="302">−1</text></g>
+<path d="M78 207L138 117L198 108L258 139.5L318 191.25L378 253.125L438 320.0625" fill="none" stroke="#11695e" stroke-width="3"/>
+<g fill="#11695e">
+<circle cx="78" cy="207" r="5"/><circle cx="138" cy="117" r="5"/><circle cx="198" cy="108" r="7"/><circle cx="258" cy="139.5" r="5"/><circle cx="318" cy="191.25" r="5"/>
+</g>
+<g fill="#aa4727"><circle cx="378" cy="253.125" r="5"/><circle cx="438" cy="320.0625" r="5"/></g>
+<text x="212" y="103" fill="#11695e" font-weight="bold">+1.10</text>
+<text x="369" y="276" text-anchor="end" fill="#aa4727">−0.5125</text>
+<!-- x = 565 + 75*(Q% - 93), y = 177 - 270 V. -->
+<path d="M715 89H921V336H715Z" fill="#f6e1d4"/>
+<path d="M565 89V336M565 177H921" fill="none" stroke="#60747b"/>
+<path d="M715 89V336" stroke="#aa4727" stroke-dasharray="4 4"/>
+<g text-anchor="end"><text x="553" y="115">+0.25</text><text x="553" y="182">0</text><text x="553" y="249">−0.25</text><text x="553" y="317">−0.50</text></g>
+<path d="M565 111.12L621.25 129.75L855.625 315.375" fill="none" stroke="#11695e" stroke-width="3"/>
+<g fill="#11695e"><circle cx="621.25" cy="129.75" r="5"/><circle cx="680.91" cy="177" r="6"/><circle cx="855.625" cy="315.375" r="5"/></g>
+<circle cx="715" cy="204" r="6" fill="#aa4727"/>
+<text x="620" y="110" text-anchor="middle">4 probes</text>
+<text x="870" y="309">5</text>
+<text x="670" y="200" text-anchor="end">94.55%</text>
+<text x="732" y="205" font-weight="bold" fill="#aa4727">95% at −0.10</text>
+<text x="737" y="122">Target met</text>
+<g text-anchor="middle">
+<text x="78" y="357">0</text><text x="138" y="357">1</text><text x="198" y="357">2</text><text x="258" y="357">3</text><text x="318" y="357">4</text><text x="378" y="357">5</text><text x="438" y="357">6</text>
+<text x="565" y="357">93</text><text x="640" y="357">94</text><text x="715" y="357">95</text><text x="790" y="357">96</text><text x="865" y="357">97</text>
+<text x="253" y="392">Probe cap · stop immediately on success</text>
+<text x="722" y="392">Recovery among real opportunities (%)</text>
+</g></g></svg>

@@ -1,0 +1,41 @@
+id: PRE-8275
+hypothesis: H-8275
+risk_class: routine
+risk_class_rationale: Offline finite decision examples with exact arithmetic. No agent deployment or empirical subjects.
+design: >-
+  One persistent hidden opportunity is real with prior 1/5. If real,
+  each fresh probe independently certifies it with probability 1/2.
+  If absent, all probes miss. Stop on the first certificate and exercise
+  for gross 24 at cost 4. A probe costs 1. No borrowing, replenishment,
+  salvage bonus or discount. No exercise without certification. Unspent
+  units retained. Stop after any miss or before starting. Count all
+  original cases in expected payoff relative to immediate abandonment.
+metrics:
+  - Minimum peak reserve, recovery probability conditional on a real opportunity, unconditional success and expected net payoff.
+  - Miss posterior and next-probe value, best mixed payoff at conditional recovery at least 19/20, and largest recovery with nonnegative payoff.
+analysis_plan: >-
+  Predictions derived before executable replay. Expect minimum reserve 5
+  for one live attempt, 6 for the unrestricted payoff optimum of two
+  attempts and 9 for 95 percent conditional coverage. Predict V=11/10
+  at two and -41/80 at five. For any finite random cap predict
+  V <= 104/5 - 22 Q where Q is conditional recovery. Expect optimal
+  V=-1/10 at Q=19/20 by mixing caps four and five and Q=52/55 at break-even.
+  Check by separate world-string enumeration, posterior recursion and
+  enumeration of all pairs of caps 0 through 12 at both constraints.
+  Compare priors 0..100 percent by 1 point, capacities 0..12 probes
+  and independent sensitivities 1/4, 1/2, 3/4, 1. Enumerate all
+  deterministic stop policies on the miss path through eight probes at
+  the main parameters. Check exact integer reserve cutoffs for conditional
+  targets 1/2, 3/4, 19/20 and 1. Attack with copied and complementary
+  probes at identical marginal sensitivity, a 5 percent independent false
+  alarm rate when absent under first-positive exercise, and the absence
+  of an exercise budget. Verify core integer statements in Lean.
+stop_conditions:
+  - Retain discrepancies, report failed controls and withhold affected claims pending explanation.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown
+  notes: Analytical predictions known. Same-author checks only.
