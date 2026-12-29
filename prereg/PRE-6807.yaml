@@ -1,0 +1,38 @@
+id: PRE-6807
+hypothesis: H-6807
+risk_class: routine
+risk_class_rationale: >-
+  Offline decision theory, synthetic ordinal menus and Lean proofs.
+  No live evaluator, personal records or change in operational authority.
+design: >-
+  Hold the focal action visible, keep at least one world, and preserve
+  all displayed facts. For every ordered pair of three-action menus
+  (five codes per action, blocked or one of four binary loss vectors),
+  cross all three candidates, all three nonempty world masks and all
+  four rival masks. Compare direct PARALLAX VI permission, local Pareto
+  survival and coordinatewise optimality against the blocker test.
+  A blocked focal action rejects in its world regardless of alternatives.
+  Separately enumerate all 512 incidence matrices on three optional
+  worlds and three optional rivals, plus a fixed neutral anchor world.
+  For each of 16 pairs of upper bounds on omitted rows and columns,
+  compare brute-force deletion with the residual-neighbor criterion.
+  Compare the minimum total number of omissions against maximum
+  disjoint blocker count for the optional matrices only.
+metrics:
+  - Exact row disagreements and counts of apparent passes with full rejection per standard, split by omission type.
+  - Counts of matrices permitting joint success where each unilateral budget fails, budget-level counts and minimum-total mismatches.
+analysis_plan: >-
+  Prove the cover reduction and exact feasibility with separate budgets
+  in Lean. Test truthful cherry-picking, a hidden corner missed by both
+  single-axis restorations, joint effects of separately harmless deletions,
+  unremovable permissions, and observationally identical displays with
+  different complete verdicts. Give a positive defense via independently
+  supported coverage. State which conclusions require a bounded reference.
+stop_conditions:
+  - Retain negative results and all registered cases. No real-world clearance, live experiments or operational intervention.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-28"
+  limitation_origin: unknown
