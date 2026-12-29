@@ -1,0 +1,393 @@
+{
+  "timestamp_utc": "2026-12-27T22:41:57.406705+00:00",
+  "prereg_id": "PRE-NANO-005",
+  "runs_attempted": 2,
+  "runs_completed": 2,
+  "cumulative_runs_attempted": 10,
+  "flat_train": {
+    "arch": "flat",
+    "params": 21240981,
+    "steps": 2000,
+    "batch_size": 64,
+    "train_sec": 202.92,
+    "final_loss": 0.00301,
+    "diverged": false
+  },
+  "looped_train": {
+    "arch": "looped",
+    "params": 2495241,
+    "steps": 2000,
+    "batch_size": 64,
+    "train_sec": 123.44,
+    "final_loss": 0.03961,
+    "diverged": false
+  },
+  "flat_eval": {
+    "id": {
+      "n": 500,
+      "exact_board_acc": 0.794,
+      "valid_board_acc": 0.794,
+      "clue_preserved_acc": 1.0,
+      "blank_cell_acc": 0.9719,
+      "mean_violations": 1.258,
+      "ms_per_puzzle": 1.145
+    },
+    "ood_hard": {
+      "n": 500,
+      "exact_board_acc": 0.02,
+      "valid_board_acc": 0.02,
+      "clue_preserved_acc": 1.0,
+      "blank_cell_acc": 0.7143,
+      "mean_violations": 15.384,
+      "ms_per_puzzle": 0.323
+    },
+    "mixed": {
+      "n": 500,
+      "exact_board_acc": 0.484,
+      "valid_board_acc": 0.484,
+      "clue_preserved_acc": 1.0,
+      "blank_cell_acc": 0.8437,
+      "mean_violations": 7.412,
+      "ms_per_puzzle": 0.326
+    }
+  },
+  "loop_eval": {
+    "id": {
+      "4": {
+        "n": 500,
+        "exact_board_acc": 0.116,
+        "valid_board_acc": 0.116,
+        "clue_preserved_acc": 0.996,
+        "blank_cell_acc": 0.8585,
+        "mean_violations": 12.462,
+        "ms_per_puzzle": 0.575
+      },
+      "8": {
+        "n": 500,
+        "exact_board_acc": 0.77,
+        "valid_board_acc": 0.77,
+        "clue_preserved_acc": 1.0,
+        "blank_cell_acc": 0.9675,
+        "mean_violations": 1.55,
+        "ms_per_puzzle": 0.188
+      },
+      "12": {
+        "n": 500,
+        "exact_board_acc": 0.914,
+        "valid_board_acc": 0.914,
+        "clue_preserved_acc": 1.0,
+        "blank_cell_acc": 0.9845,
+        "mean_violations": 0.54,
+        "ms_per_puzzle": 0.249
+      },
+      "16": {
+        "n": 500,
+        "exact_board_acc": 0.96,
+        "valid_board_acc": 0.96,
+        "clue_preserved_acc": 1.0,
+        "blank_cell_acc": 0.9895,
+        "mean_violations": 0.242,
+        "ms_per_puzzle": 0.318
+      },
+      "24": {
+        "n": 500,
+        "exact_board_acc": 0.964,
+        "valid_board_acc": 0.964,
+        "clue_preserved_acc": 1.0,
+        "blank_cell_acc": 0.9896,
+        "mean_violations": 0.238,
+        "ms_per_puzzle": 0.452
+      },
+      "32": {
+        "n": 500,
+        "exact_board_acc": 0.966,
+        "valid_board_acc": 0.966,
+        "clue_preserved_acc": 1.0,
+        "blank_cell_acc": 0.9903,
+        "mean_violations": 0.176,
+        "ms_per_puzzle": 0.592
+      },
+      "48": {
+        "n": 500,
+        "exact_board_acc": 0.97,
+        "valid_board_acc": 0.97,
+        "clue_preserved_acc": 1.0,
+        "blank_cell_acc": 0.9907,
+        "mean_violations": 0.168,
+        "ms_per_puzzle": 0.857
+      },
+      "64": {
+        "n": 500,
+        "exact_board_acc": 0.968,
+        "valid_board_acc": 0.968,
+        "clue_preserved_acc": 1.0,
+        "blank_cell_acc": 0.9906,
+        "mean_violations": 0.19,
+        "ms_per_puzzle": 1.134
+      }
+    },
+    "ood_hard": {
+      "4": {
+        "n": 500,
+        "exact_board_acc": 0.0,
+        "valid_board_acc": 0.0,
+        "clue_preserved_acc": 0.93,
+        "blank_cell_acc": 0.55,
+        "mean_violations": 45.822,
+        "ms_per_puzzle": 0.115
+      },
+      "8": {
+        "n": 500,
+        "exact_board_acc": 0.006,
+        "valid_board_acc": 0.006,
+        "clue_preserved_acc": 0.996,
+        "blank_cell_acc": 0.694,
+        "mean_violations": 19.01,
+        "ms_per_puzzle": 0.185
+      },
+      "12": {
+        "n": 500,
+        "exact_board_acc": 0.1,
+        "valid_board_acc": 0.1,
+        "clue_preserved_acc": 0.998,
+        "blank_cell_acc": 0.7513,
+        "mean_violations": 13.402,
+        "ms_per_puzzle": 0.254
+      },
+      "16": {
+        "n": 500,
+        "exact_board_acc": 0.204,
+        "valid_board_acc": 0.204,
+        "clue_preserved_acc": 0.998,
+        "blank_cell_acc": 0.7742,
+        "mean_violations": 11.146,
+        "ms_per_puzzle": 0.322
+      },
+      "24": {
+        "n": 500,
+        "exact_board_acc": 0.272,
+        "valid_board_acc": 0.272,
+        "clue_preserved_acc": 0.996,
+        "blank_cell_acc": 0.794,
+        "mean_violations": 9.85,
+        "ms_per_puzzle": 0.468
+      },
+      "32": {
+        "n": 500,
+        "exact_board_acc": 0.302,
+        "valid_board_acc": 0.302,
+        "clue_preserved_acc": 0.996,
+        "blank_cell_acc": 0.7945,
+        "mean_violations": 9.894,
+        "ms_per_puzzle": 0.624
+      },
+      "48": {
+        "n": 500,
+        "exact_board_acc": 0.318,
+        "valid_board_acc": 0.318,
+        "clue_preserved_acc": 0.996,
+        "blank_cell_acc": 0.7984,
+        "mean_violations": 9.308,
+        "ms_per_puzzle": 0.892
+      },
+      "64": {
+        "n": 500,
+        "exact_board_acc": 0.316,
+        "valid_board_acc": 0.316,
+        "clue_preserved_acc": 0.996,
+        "blank_cell_acc": 0.7966,
+        "mean_violations": 9.524,
+        "ms_per_puzzle": 1.144
+      }
+    },
+    "mixed": {
+      "4": {
+        "n": 500,
+        "exact_board_acc": 0.074,
+        "valid_board_acc": 0.074,
+        "clue_preserved_acc": 0.982,
+        "blank_cell_acc": 0.7146,
+        "mean_violations": 25.562,
+        "ms_per_puzzle": 0.109
+      },
+      "8": {
+        "n": 500,
+        "exact_board_acc": 0.458,
+        "valid_board_acc": 0.458,
+        "clue_preserved_acc": 1.0,
+        "blank_cell_acc": 0.8351,
+        "mean_violations": 8.616,
+        "ms_per_puzzle": 0.178
+      },
+      "12": {
+        "n": 500,
+        "exact_board_acc": 0.59,
+        "valid_board_acc": 0.59,
+        "clue_preserved_acc": 0.998,
+        "blank_cell_acc": 0.8683,
+        "mean_violations": 5.836,
+        "ms_per_puzzle": 0.248
+      },
+      "16": {
+        "n": 500,
+        "exact_board_acc": 0.648,
+        "valid_board_acc": 0.648,
+        "clue_preserved_acc": 1.0,
+        "blank_cell_acc": 0.8791,
+        "mean_violations": 5.128,
+        "ms_per_puzzle": 0.317
+      },
+      "24": {
+        "n": 500,
+        "exact_board_acc": 0.678,
+        "valid_board_acc": 0.678,
+        "clue_preserved_acc": 1.0,
+        "blank_cell_acc": 0.8841,
+        "mean_violations": 4.654,
+        "ms_per_puzzle": 0.454
+      },
+      "32": {
+        "n": 500,
+        "exact_board_acc": 0.69,
+        "valid_board_acc": 0.69,
+        "clue_preserved_acc": 1.0,
+        "blank_cell_acc": 0.8864,
+        "mean_violations": 4.418,
+        "ms_per_puzzle": 0.629
+      },
+      "48": {
+        "n": 500,
+        "exact_board_acc": 0.702,
+        "valid_board_acc": 0.702,
+        "clue_preserved_acc": 1.0,
+        "blank_cell_acc": 0.8864,
+        "mean_violations": 4.574,
+        "ms_per_puzzle": 0.9
+      },
+      "64": {
+        "n": 500,
+        "exact_board_acc": 0.704,
+        "valid_board_acc": 0.704,
+        "clue_preserved_acc": 1.0,
+        "blank_cell_acc": 0.8879,
+        "mean_violations": 4.518,
+        "ms_per_puzzle": 1.19
+      }
+    }
+  },
+  "adaptive_eval": {
+    "bs1_dh0.12": {
+      "n": 200,
+      "exact_board_acc": 0.65,
+      "valid_board_acc": 0.65,
+      "clue_preserved_acc": 1.0,
+      "blank_cell_acc": 0.8778,
+      "mean_violations": 4.65,
+      "mean_loops": 19.77,
+      "p50_loops": 12.0,
+      "p90_loops": 48.0,
+      "fixed48_exact_acc": 0.695,
+      "fixed48_ms_per_puzzle": 10.68,
+      "ms_per_puzzle": 6.364,
+      "speedup_vs_fixed48": 1.68,
+      "acc_retention_vs_fixed48": 0.9353
+    },
+    "bs1_dh0.08": {
+      "n": 200,
+      "exact_board_acc": 0.685,
+      "valid_board_acc": 0.685,
+      "clue_preserved_acc": 1.0,
+      "blank_cell_acc": 0.8829,
+      "mean_violations": 4.79,
+      "mean_loops": 23.18,
+      "p50_loops": 14.0,
+      "p90_loops": 48.0,
+      "fixed48_exact_acc": 0.695,
+      "fixed48_ms_per_puzzle": 10.205,
+      "ms_per_puzzle": 7.236,
+      "speedup_vs_fixed48": 1.41,
+      "acc_retention_vs_fixed48": 0.9856
+    },
+    "bs1_dh0.04": {
+      "n": 200,
+      "exact_board_acc": 0.69,
+      "valid_board_acc": 0.69,
+      "clue_preserved_acc": 1.0,
+      "blank_cell_acc": 0.8827,
+      "mean_violations": 4.785,
+      "mean_loops": 26.05,
+      "p50_loops": 17.0,
+      "p90_loops": 48.0,
+      "fixed48_exact_acc": 0.695,
+      "fixed48_ms_per_puzzle": 10.161,
+      "ms_per_puzzle": 8.265,
+      "speedup_vs_fixed48": 1.23,
+      "acc_retention_vs_fixed48": 0.9928
+    }
+  },
+  "epistemic_id_loop": {
+    "n_solvable": 500,
+    "n_impossible": 500,
+    "auroc_entropy": 0.9506,
+    "auroc_late_dp": 0.948,
+    "auroc_low_conf": 0.9628,
+    "auroc_primary": 0.9537,
+    "mean_entropy_solvable": 0.01105,
+    "mean_entropy_impossible": 0.12683,
+    "mix_80_20_base_error_rate": 0.224,
+    "mix_80_20_selective_error_at_25pct_abstain": 0.0149,
+    "error_reduction_factor": 15.01
+  },
+  "epistemic_ood_loop": {
+    "n_solvable": 500,
+    "n_impossible": 500,
+    "auroc_entropy": 0.5466,
+    "auroc_late_dp": 0.6345,
+    "auroc_low_conf": 0.5836,
+    "auroc_primary": 0.5904,
+    "mean_entropy_solvable": 0.45037,
+    "mean_entropy_impossible": 0.52339,
+    "mix_80_20_base_error_rate": 0.7456,
+    "mix_80_20_selective_error_at_25pct_abstain": 0.661,
+    "error_reduction_factor": 1.13
+  },
+  "epistemic_id_flat": {
+    "n_solvable": 500,
+    "n_impossible": 500,
+    "auroc_entropy": 0.8641,
+    "auroc_late_dp": 0.5,
+    "auroc_low_conf": 0.897,
+    "auroc_primary": 0.8739,
+    "mean_entropy_solvable": 0.02607,
+    "mean_entropy_impossible": 0.08377,
+    "mix_80_20_base_error_rate": 0.3648,
+    "mix_80_20_selective_error_at_25pct_abstain": 0.1557,
+    "error_reduction_factor": 2.34
+  },
+  "epistemic_ood_flat": {
+    "n_solvable": 500,
+    "n_impossible": 500,
+    "auroc_entropy": 0.3851,
+    "auroc_late_dp": 0.5,
+    "auroc_low_conf": 0.4299,
+    "auroc_primary": 0.3926,
+    "mean_entropy_solvable": 0.36074,
+    "mean_entropy_impossible": 0.30617,
+    "mix_80_20_base_error_rate": 0.984,
+    "mix_80_20_selective_error_at_25pct_abstain": 0.9787,
+    "error_reduction_factor": 1.01
+  },
+  "gates": {
+    "param_ratio_flat_over_looped": 8.51,
+    "gate1_ood_hard_gain_pp": 29.8,
+    "gate1_pass_25pp": true,
+    "gate2_best_adaptive_speedup": 1.41,
+    "gate2_best_adaptive_retention": 0.9856,
+    "gate2_pass_2x_and_95pct": false,
+    "gate3_id_auroc_primary": 0.9537,
+    "gate3_id_error_reduction": 15.01,
+    "gate3_ood_auroc_primary": 0.5904,
+    "gate3_ood_error_reduction": 1.13,
+    "gate3_id_pass": true
+  }
+}

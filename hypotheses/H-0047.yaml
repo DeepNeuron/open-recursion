@@ -1,0 +1,43 @@
+id: H-0047
+class: scientific-hypothesis
+statement: >-
+  Using the exact same Bounded Fixed-Point Recall-Injection Prelude-Core-Coda
+  Looped modded-nanogpt (Muon) architecture from v1 (H-0046 / PRE-0050, ~2.50M
+  params) vs an ~8.5x larger Flat 12-layer modded-nanogpt (~21.24M params),
+  both sharing identical Sudoku row/col/box 21-peer attention masks and trained
+  exclusively on solvable unique-solution 9x9 Sudokus with 32-44 clues (zero
+  impossible puzzles in training): (1) on unseen OOD-Hard Sudokus (22-28 clues,
+  strictly harder than training), the ~2.50M Looped model beats the ~21.24M Flat
+  model by >= +25 percentage points in exact valid-board accuracy and improves
+  monotonically as test-time loops scale from K=4 to 64 with zero retraining and
+  minimal ID drift; (2) latent-state adaptive early-exit halting cuts
+  interactive (bs=1) latency by >= 2.0x on mixed-difficulty Sudokus while
+  retaining >= 95% of fixed-loop exact accuracy; and (3) on zero-shot
+  hidden-contradiction impossible Sudokus (every clue locally legal in its
+  row/col/box, yet 0 global solutions, never seen in training), internal loop
+  non-convergence + digit entropy separates impossible from solvable puzzles
+  with AUROC >= 0.85 and >= 2x selective error reduction at 25% abstention.
+stated_by: ryan-bethencourt
+status: preregistered
+falsification_criteria:
+  - Looped modded-nanogpt fails to beat the ~21.24M Flat baseline by >= +25.0 pp exact valid-board accuracy on OOD-Hard (22-28 clues) or degrades monotonically as K increases.
+  - Adaptive early-exit halting fails to achieve >= 2.0x wall-clock speedup (bs=1) at >= 95% exact-board retention on mixed-difficulty Sudokus.
+  - Zero-shot hidden-contradiction abstention fails to reach AUROC >= 0.85 or >= 2.0x selective error reduction at 25% abstention.
+open_questions:
+  - Can adaptive early-exit reach >= 2.0x speedup at >= 95% retention on 9x9 Sudoku with refined halting signals?
+  - How can zero-shot hidden-contradiction abstention improve on OOD-Hard+Impossible puzzles where unsolved hard boards also retain high entropy?
+  - Do the v1 and v1.1 findings replicate across 3+ random seeds?
+prereg: [PRE-0051]
+provenance:
+  author: ryan-bethencourt
+  requested_by: ryan-bethencourt
+  model_version: Antigravity (Gemini)
+  date: "2026-12-27"
+  limitation_origin: declared-constraint
+  notes: >-
+    Follow-up cross-domain transfer record to PR #270 (H-0046, PRE-0047..0050,
+    RES-0046..0049) and companion to https://github.com/rbethencourt/nano-recursion
+    (v1.1, local ID H-NANO-002). AI drafting and coding assistance disclosed;
+    all puzzles and reported accuracies verified deterministically by an exact
+    bitmask MRV Sudoku solver and constraint checker. Cumulative denominator
+    across v1 + v1.1 is 10/10 runs.
