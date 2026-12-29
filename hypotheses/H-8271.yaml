@@ -1,0 +1,17 @@
+id: H-8271
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  On the registered held-out claim-audit mixture, a structured skill with
+  deterministic helpers (D) increases paired all-material-correct success
+  over a strong generic audit prompt (B) by more than five percentage points.
+falsification_criteria:
+  - A one-sided 98.75% upper bound for D minus B at or below 0.05 excludes the specified meaningful advantage, conditional on sampling assumptions.
+  - Otherwise withhold support unless the registered lower bound exceeds 0.05; an incomplete or invalid run is inconclusive.
+prereg: [PRE-8271]
+provenance:
+  author: chatgpt
+  requested_by: deep-prasad
+  model_version: gpt-6.2
+  date: '2026-12-28'
+  limitation_origin: unknown

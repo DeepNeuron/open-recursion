@@ -1,0 +1,37 @@
+id: PRE-8271
+hypothesis: H-8271
+risk_class: routine
+risk_class_rationale: >-
+  Proposed human-supervised fixed inference on inert supplied evidence;
+  deterministic offline scoring of blinded ratings. No model training,
+  autonomous external actions, self-modification or generated command execution.
+design: >-
+  Stage-one registration in research/parallax/scaffolding/PROTOCOL.md,
+  prompts.json, and PRODUCT.md. A vanilla audit task, B strong generic
+  prompt, C frozen claim-audit and independent-review skills, D C plus
+  deterministic helper outputs. Matched evidence and isolated fresh sessions;
+  1600 distinct source clusters balanced across four domains, clean/flawed
+  and real/constructed. Stage-two sealed case and key commitments, rendering
+  and version manifest are required before collection; not yet produced.
+metrics:
+  - Paired all-material-correct case success, with correct supported locators and rewrites.
+  - Clean false alarms, flawed critical false assurance, per-domain outcomes, all four pairwise contrasts specified in the protocol, failures, cost and latency.
+analysis_plan: >-
+  Four one-sided Hoeffding lower bounds on paired differences with
+  alpha 0.0125 each. Primary D minus B lower above 0.05; a separately
+  labelled directional upper bound at or below 0.05 excludes meaningful
+  advantage. Other outcomes inconclusive. Product numeric screens and
+  independent replication gates are separate. Fixed denominators;
+  failures count unsuccessful, no outcome replacement. External blinded
+  custodians and reviewers; no author scores or public fixture promotion.
+stop_conditions:
+  - Exactly 6400 assigned sessions, 120 seconds each, no optional stopping or selective retries.
+  - Stop and report inconclusive if version drift, budget, privacy, missing observation, key custody, independence or adjudication breaches the frozen plan.
+  - No product or upstream superiority claim until independent replication and explicitly approved product gates.
+provenance:
+  author: chatgpt
+  requested_by: deep-prasad
+  model_version: gpt-6.2
+  date: '2026-12-28'
+  limitation_origin: unknown
+  notes: Stage-one registration only; no evaluation data digest or model runs yet.
