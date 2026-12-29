@@ -1,0 +1,301 @@
+{
+  "blind": {
+    "0": {
+      "act": "0",
+      "count": 1,
+      "diagnose": "4"
+    },
+    "1": {
+      "act": "-1/4",
+      "count": 8,
+      "diagnose": "9/2"
+    },
+    "2": {
+      "act": "-4/7",
+      "count": 28,
+      "diagnose": "27/7"
+    },
+    "3": {
+      "act": "0",
+      "count": 56,
+      "diagnose": "5"
+    },
+    "4": {
+      "act": "-3/7",
+      "count": 35,
+      "diagnose": "29/7"
+    }
+  },
+  "comparisons": 14336,
+  "exact": {
+    "0": {
+      "cross": {
+        "act": "-3/7",
+        "diagnose": "29/7",
+        "vs_uniform": "0"
+      },
+      "null": {
+        "act": "-3/7",
+        "diagnose": "29/7",
+        "vs_uniform": "0"
+      },
+      "recovered": 8,
+      "within": {
+        "act": "-3/7",
+        "diagnose": "29/7",
+        "vs_uniform": "0"
+      }
+    },
+    "7": {
+      "cross": {
+        "act": "-1007/1680",
+        "diagnose": "3193/840",
+        "vs_uniform": "-41/160"
+      },
+      "null": {
+        "act": "-3/7",
+        "diagnose": "29/7",
+        "vs_uniform": "0"
+      },
+      "recovered": 79,
+      "within": {
+        "act": "167/280",
+        "diagnose": "867/140",
+        "vs_uniform": "123/80"
+      }
+    },
+    "14": {
+      "cross": {
+        "act": "-593/840",
+        "diagnose": "1507/420",
+        "vs_uniform": "-233/560"
+      },
+      "null": {
+        "act": "-3/7",
+        "diagnose": "29/7",
+        "vs_uniform": "0"
+      },
+      "recovered": 126,
+      "within": {
+        "act": "173/140",
+        "diagnose": "523/70",
+        "vs_uniform": "699/280"
+      }
+    },
+    "28": {
+      "cross": {
+        "act": "-477/560",
+        "diagnose": "923/280",
+        "vs_uniform": "-711/1120"
+      },
+      "null": {
+        "act": "-3/7",
+        "diagnose": "29/7",
+        "vs_uniform": "0"
+      },
+      "recovered": 202,
+      "within": {
+        "act": "591/280",
+        "diagnose": "1291/140",
+        "vs_uniform": "2133/560"
+      }
+    }
+  },
+  "instruments": {
+    "act": 151,
+    "diagnose": 129
+  },
+  "realized": {
+    "hindsight": {
+      "act": {
+        "net": "5",
+        "vs_none": "5",
+        "vs_uniform": "38/7"
+      },
+      "all": {
+        "net": "269/28",
+        "vs_none": "1087/140",
+        "vs_uniform": "7771/980"
+      },
+      "diagnose": {
+        "net": "15",
+        "vs_none": "11",
+        "vs_uniform": "76/7"
+      }
+    },
+    "latent": {
+      "act": {
+        "net": "189/151",
+        "vs_none": "189/151",
+        "vs_uniform": "1776/1057"
+      },
+      "all": {
+        "net": "152/35",
+        "vs_none": "5/2",
+        "vs_uniform": "653/245"
+      },
+      "diagnose": {
+        "net": "1027/129",
+        "vs_none": "511/129",
+        "vs_uniform": "3448/903"
+      }
+    },
+    "none": {
+      "act": {
+        "net": "0",
+        "vs_none": "0",
+        "vs_uniform": "3/7"
+      },
+      "all": {
+        "net": "129/70",
+        "vs_none": "0",
+        "vs_uniform": "81/490"
+      },
+      "diagnose": {
+        "net": "4",
+        "vs_none": "0",
+        "vs_uniform": "-1/7"
+      }
+    },
+    "past0": {
+      "act": {
+        "net": "-67/151",
+        "vs_none": "-67/151",
+        "vs_uniform": "-16/1057"
+      },
+      "all": {
+        "net": "9/5",
+        "vs_none": "-3/70",
+        "vs_uniform": "6/49"
+      },
+      "diagnose": {
+        "net": "571/129",
+        "vs_none": "55/129",
+        "vs_uniform": "256/903"
+      }
+    },
+    "past14": {
+      "act": {
+        "net": "53/151",
+        "vs_none": "53/151",
+        "vs_uniform": "824/1057"
+      },
+      "all": {
+        "net": "22/7",
+        "vs_none": "13/10",
+        "vs_uniform": "359/245"
+      },
+      "diagnose": {
+        "net": "827/129",
+        "vs_none": "311/129",
+        "vs_uniform": "2048/903"
+      }
+    },
+    "past28": {
+      "act": {
+        "net": "157/151",
+        "vs_none": "157/151",
+        "vs_uniform": "1552/1057"
+      },
+      "all": {
+        "net": "18/5",
+        "vs_none": "123/70",
+        "vs_uniform": "471/245"
+      },
+      "diagnose": {
+        "net": "851/129",
+        "vs_none": "335/129",
+        "vs_uniform": "2216/903"
+      }
+    },
+    "past7": {
+      "act": {
+        "net": "-23/151",
+        "vs_none": "-23/151",
+        "vs_uniform": "292/1057"
+      },
+      "all": {
+        "net": "153/70",
+        "vs_none": "12/35",
+        "vs_uniform": "249/490"
+      },
+      "diagnose": {
+        "net": "635/129",
+        "vs_none": "119/129",
+        "vs_uniform": "704/903"
+      }
+    },
+    "transpose": {
+      "act": {
+        "net": "-35/151",
+        "vs_none": "-35/151",
+        "vs_uniform": "208/1057"
+      },
+      "all": {
+        "net": "73/35",
+        "vs_none": "17/70",
+        "vs_uniform": "20/49"
+      },
+      "diagnose": {
+        "net": "619/129",
+        "vs_none": "103/129",
+        "vs_uniform": "592/903"
+      }
+    },
+    "uniform": {
+      "act": {
+        "net": "-3/7",
+        "vs_none": "-3/7",
+        "vs_uniform": "0"
+      },
+      "all": {
+        "net": "411/245",
+        "vs_none": "-81/490",
+        "vs_uniform": "0"
+      },
+      "diagnose": {
+        "net": "29/7",
+        "vs_none": "1/7",
+        "vs_uniform": "0"
+      }
+    }
+  },
+  "valence": {
+    "counts": {
+      "gate": 6,
+      "outside": 42,
+      "signed": 16,
+      "signed_inside": 2,
+      "signed_outside": 14,
+      "total": 48
+    },
+    "live_witnesses": [
+      {
+        "hidden": 0,
+        "loop_end": 1,
+        "observed": "avoid",
+        "response": 1,
+        "value": -2
+      },
+      {
+        "hidden": 0,
+        "loop_end": 1,
+        "observed": "unresolved",
+        "response": 1,
+        "value": 0
+      },
+      {
+        "hidden": 0,
+        "loop_end": 1,
+        "observed": "approach",
+        "response": 1,
+        "value": 2
+      }
+    ]
+  },
+  "verdicts": {
+    "neutral_witness": true,
+    "transfer": true
+  },
+  "within": 165
+}

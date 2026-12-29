@@ -1,0 +1,68 @@
+id: RES-6920
+prereg: PRE-6920
+status: reported
+outcome: supports
+summary: Both registered tests held. At 28 observations the agent recovered 202 of
+  280 latent partitions, earned 18/5 net per case and beat no memory by 123/70 and
+  uniform balanced memory by 471/245. The exact gain over the uniform balanced control
+  was 2133/560 on within-class tasks, zero on unrelated tasks and -711/1120 on crossing
+  tasks. Direct and count methods agreed on all 14336 comparisons. The separate 48-case
+  panel had six joint loop and prediction-miss cases. With live controls the same
+  signal admitted approach, neutral and avoidance. Fourteen signed cases lay outside
+  the gate. These constructed cases cannot identify experience. See report.json for
+  all depths, instruments and controls. Post-reveal attacks in interventions.json
+  include a stronger fixed baseline, codebook costs and a loop reset. A richer predictor
+  removed all loop probe misses without removing signed choices.
+reproduction:
+  command: From the repository root run bash research/parallax/identity_option/check.sh.
+    See the adjacent README.md and VALENCE.md for design, assumptions and scope.
+  environment: Linux x86_64, Python 3.12, tools/requirements.txt and Lean 4.19.0 Std.
+  artifacts:
+  - path: .github/workflows/identity_option.yml
+    sha256: b0fd52ab6ea88fe60c88482054f8152f944135c4a2503f37e16ce431789981e1
+  - path: hypotheses/H-6920.yaml
+    sha256: 49b732f7c4f9d6a143104ef2c9e936b91039b4fa4cc9c0fcdab47ccc4e531a96
+  - path: prereg/PRE-6920.yaml
+    sha256: afbe2bf95556aacde980d5de868f342b899e73ab26ae718eb8f0fc060973a1c6
+  - path: research/parallax/identity_option/README.md
+    sha256: afce0217b6035b4cdb5896ea6c831c90e3e8793cddc86a2ac19bd8827762e858
+  - path: research/parallax/identity_option/Transfer.lean
+    sha256: d1a9b74ff4e8786f8f2b54f50e00707beb458bc11e0dd02eec945f016b20e47a
+  - path: research/parallax/identity_option/VALENCE.md
+    sha256: d8a413c9720e939ea621cbbc5079c97e4f0bffc5c6069c80a2fb46fc4aa17064
+  - path: research/parallax/identity_option/Valence.lean
+    sha256: 986f6115700c75a21528b970a0a51ce1f7de6c833204d8b56f6979256defc634
+  - path: research/parallax/identity_option/audit.py
+    sha256: 8f34d3c448520670afc692e65558f58663287348f7c3c159ab45b4ad0807190a
+  - path: research/parallax/identity_option/check.sh
+    sha256: 924bdf3568342e9453cc00efa9d143465651c20c04665316ccccc104672f26fe
+  - path: research/parallax/identity_option/direct.py
+    sha256: 72e6ba72bd8cf6f209d62e1de706c603ff5468be7f7f36fbf382d4911e462de3
+  - path: research/parallax/identity_option/draw.json
+    sha256: 38cb192a8bf90634bbca7922de40b54c5167c6d85bd1951c2c325091fd26614a
+  - path: research/parallax/identity_option/freeze.py
+    sha256: 6304b0441266b014a444439f967c55186e986e8ba92e8a98e3ba527f32d28b86
+  - path: research/parallax/identity_option/frozen.json
+    sha256: d80eef129c0617916c8548c7d9df1a159ba17cc6a60c70156eba3a79245bd5bf
+  - path: research/parallax/identity_option/interventions.json
+    sha256: d406e74b5c2a24ac6ad2328ff1b03f8086add22fa2fc12f44f0b54161d491c5c
+  - path: research/parallax/identity_option/interventions.py
+    sha256: c5292eebc82d29c2f3f8f8d26406ad3e425609278c98a6fc57f1de22881a62d4
+  - path: research/parallax/identity_option/report.json
+    sha256: a3c19906f783b3d4be5f32c3a8aca91b7c2896c125986ed19962e8d3f3208f6a
+  - path: research/parallax/identity_option/reveal.py
+    sha256: 00f85cbf147b2c98db1ced7cbfba5c1152389796b9c2248815d65be30fa6ddb7
+  - path: research/parallax/identity_option/valence.py
+    sha256: d733dae05274d07292863d7406061b991fb63e3ac714c8dc592736bd46491962
+  - path: tests/test_identity_option.py
+    sha256: fb9e398d78062737d87ff2ec82a611cbc1e4567124ec2f516e8d2b7e662e2518
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown
+  notes: Registration 377abeb90b17e493a403b29e21f33b5059e2bd52 preceded freeze a65fc93cc5f8dffd5122e23dc33982d6ff66ab0e
+    and hosted job 162239346741. Common authorship across methods. No independent
+    replication claimed.

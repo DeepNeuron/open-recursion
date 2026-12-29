@@ -1,0 +1,97 @@
+{
+  "loop": {
+    "XXYY": {
+      "before_reset_restore": {
+        "coupled": [
+          "unresolved",
+          "unresolved",
+          "unresolved"
+        ],
+        "fixed": [
+          "approach",
+          "approach",
+          "approach"
+        ],
+        "neutral": [
+          "unresolved",
+          "unresolved",
+          "unresolved"
+        ]
+      },
+      "forecasts": [
+        0,
+        0,
+        0
+      ],
+      "response": 0,
+      "z": 0
+    },
+    "XYXY": {
+      "before_reset_restore": {
+        "coupled": [
+          "approach",
+          "unresolved",
+          "approach"
+        ],
+        "fixed": [
+          "approach",
+          "approach",
+          "approach"
+        ],
+        "neutral": [
+          "unresolved",
+          "unresolved",
+          "unresolved"
+        ]
+      },
+      "forecasts": [
+        0,
+        0,
+        1
+      ],
+      "response": 1,
+      "z": 1
+    },
+    "YXYX": {
+      "before_reset_restore": {
+        "coupled": [
+          "avoid",
+          "unresolved",
+          "avoid"
+        ],
+        "fixed": [
+          "approach",
+          "approach",
+          "approach"
+        ],
+        "neutral": [
+          "unresolved",
+          "unresolved",
+          "unresolved"
+        ]
+      },
+      "forecasts": [
+        0,
+        0,
+        1
+      ],
+      "response": 1,
+      "z": 2
+    }
+  },
+  "memory": {
+    "best_fixed_mask": 47,
+    "best_fixed_net": "361/140",
+    "fewer_than_six_errors": 73,
+    "first_group_size_covering_six_extra_credits": 4,
+    "learned_net": "18/5",
+    "min_pair_distance": 12,
+    "overlap_histogram": {
+      "0": 15,
+      "2": 63,
+      "8": 202
+    },
+    "recovered": 202,
+    "unique": 217
+  }
+}
