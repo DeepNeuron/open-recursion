@@ -1,0 +1,39 @@
+id: PRE-6984
+hypothesis: H-6984
+risk_class: routine
+risk_class_rationale: >-
+  Static Boolean tables, finite path search and proofs. No live system,
+  self-modification, model updates, training or external actions.
+design: >-
+  Express each bit relative to the initial report, so zero means unchanged.
+  For lengths one through five enumerate each nonempty subset of strings
+  beginning with one as the complete set of coherent worlds compatible
+  with the first observation. An immediate answer must accept that bit.
+  Require every previously right coordinate to remain right in each world.
+  Compare intersection of changes with direct enumeration of answers.
+  Separately start ABCDZ at 00000 with checks A=B, C=D and Z indicating
+  A differs from C. Observe A=1 then C. Score both possible truths.
+  After identification search from zero to each truth with one through
+  five edits per step. Compare strict Hamming improvement with and without
+  preservation at each step, and unrestricted walks with and without
+  preservation of initially correct bits.
+metrics:
+  - Count families, unique coherent safe answers and families requiring a violation by length. Check shared corrections and exact accuracy gains in every world.
+  - Minimize maximum simultaneous failed checks along each path. Report the two observation branches and a strictly improving shortcut that loses a fact.
+analysis_plan: >-
+  Compare the least-member criterion to coordinate checks on all answers.
+  Cross-check counts by counting supersets of a proposed least member.
+  Compare threshold reachability with a separate minimax path implementation.
+  Require the predicted barriers and the two-stage safe correction to hold.
+  Attack the scope with waiting, full simultaneous replacement, one false
+  observation, an omitted world, and a matched violation count with harmful
+  changes. Distinguish accuracy from consistency throughout.
+stop_conditions:
+  - Finish every family and path condition or mark incomplete. Retain failures, ties, nulls and assumption-breaking controls. No statistical inference.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-29'
+  limitation_origin: unknown
+  notes: The switch construction and predicted contrasts were worked out by hand before registration.

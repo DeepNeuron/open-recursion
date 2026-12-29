@@ -1,0 +1,23 @@
+id: H-6984
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  In a binary report, after a trusted observation overturns the first bit,
+  an immediately coherent answer accepting it can preserve every previously
+  correct bit in every surviving world exactly when their change sets have
+  a least member under inclusion. Without one, the shared corrections can
+  improve accuracy at zero collateral loss yet require temporary incoherence.
+  In the five-bit switch example, even after identifying the all-on world,
+  preserving the true disagreement flag costs one broken rule at edit
+  budgets two and three. Allowing temporary loss of that flag eliminates
+  the barrier at three despite strict accuracy gains.
+falsification_criteria:
+  - A surviving family violating the criterion or a shared correction spoiling an already correct bit under truthful evidence.
+  - A preserved zero-violation route at budget three to all-on, no preserved route with peak one at two, or no strictly improving coherent shortcut at three.
+prereg: [PRE-6984]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-29'
+  limitation_origin: unknown
