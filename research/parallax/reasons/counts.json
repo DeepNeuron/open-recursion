@@ -1,0 +1,279 @@
+{
+  "blind": {
+    "action_only": 64,
+    "both": 20,
+    "neither": 894,
+    "warrant_only": 213
+  },
+  "novel": 14,
+  "panels": {
+    "ambiguous": 1148,
+    "inconsistent": 4641,
+    "unique": 772,
+    "unique_novel": 324
+  },
+  "proposals": 20,
+  "rules": {
+    "0": {
+      "blind": {
+        "action_only": 5,
+        "both": 1,
+        "neither": 95,
+        "warrant_only": 19
+      },
+      "certificate": 8388736,
+      "full": 1,
+      "novel": false,
+      "remaining": 2,
+      "size": 2
+    },
+    "128": {
+      "blind": {
+        "action_only": 5,
+        "both": 1,
+        "neither": 95,
+        "warrant_only": 19
+      },
+      "certificate": 6848744,
+      "full": 1,
+      "novel": true,
+      "remaining": 6,
+      "size": 8
+    },
+    "136": {
+      "blind": {
+        "action_only": 4,
+        "both": 1,
+        "neither": 52,
+        "warrant_only": 13
+      },
+      "certificate": 6293608,
+      "full": 1,
+      "novel": false,
+      "remaining": 4,
+      "size": 6
+    },
+    "160": {
+      "blind": {
+        "action_only": 5,
+        "both": 1,
+        "neither": 95,
+        "warrant_only": 19
+      },
+      "certificate": 4726888,
+      "full": 1,
+      "novel": true,
+      "remaining": 4,
+      "size": 6
+    },
+    "168": {
+      "blind": {
+        "action_only": 4,
+        "both": 1,
+        "neither": 52,
+        "warrant_only": 13
+      },
+      "certificate": 4335722,
+      "full": 1,
+      "novel": true,
+      "remaining": 4,
+      "size": 8
+    },
+    "170": {
+      "blind": {
+        "action_only": 2,
+        "both": 1,
+        "neither": 10,
+        "warrant_only": 5
+      },
+      "certificate": 4194882,
+      "full": 1,
+      "novel": false,
+      "remaining": 2,
+      "size": 4
+    },
+    "192": {
+      "blind": {
+        "action_only": 5,
+        "both": 1,
+        "neither": 95,
+        "warrant_only": 19
+      },
+      "certificate": 2637928,
+      "full": 1,
+      "novel": true,
+      "remaining": 4,
+      "size": 6
+    },
+    "200": {
+      "blind": {
+        "action_only": 4,
+        "both": 1,
+        "neither": 52,
+        "warrant_only": 13
+      },
+      "certificate": 2377836,
+      "full": 1,
+      "novel": true,
+      "remaining": 4,
+      "size": 8
+    },
+    "204": {
+      "blind": {
+        "action_only": 2,
+        "both": 1,
+        "neither": 10,
+        "warrant_only": 5
+      },
+      "certificate": 2098212,
+      "full": 1,
+      "novel": false,
+      "remaining": 2,
+      "size": 4
+    },
+    "224": {
+      "blind": {
+        "action_only": 5,
+        "both": 1,
+        "neither": 95,
+        "warrant_only": 19
+      },
+      "certificate": 1597560,
+      "full": 1,
+      "novel": true,
+      "remaining": 6,
+      "size": 8
+    },
+    "232": {
+      "blind": {
+        "action_only": 4,
+        "both": 1,
+        "neither": 52,
+        "warrant_only": 13
+      },
+      "certificate": 1468542,
+      "full": 1,
+      "novel": true,
+      "remaining": 6,
+      "size": 12
+    },
+    "234": {
+      "blind": {
+        "action_only": 2,
+        "both": 1,
+        "neither": 10,
+        "warrant_only": 5
+      },
+      "certificate": 1327702,
+      "full": 1,
+      "novel": true,
+      "remaining": 4,
+      "size": 8
+    },
+    "236": {
+      "blind": {
+        "action_only": 2,
+        "both": 1,
+        "neither": 10,
+        "warrant_only": 5
+      },
+      "certificate": 1188918,
+      "full": 1,
+      "novel": true,
+      "remaining": 4,
+      "size": 8
+    },
+    "238": {
+      "blind": {
+        "action_only": 1,
+        "both": 1,
+        "neither": 2,
+        "warrant_only": 2
+      },
+      "certificate": 1050134,
+      "full": 1,
+      "novel": false,
+      "remaining": 2,
+      "size": 6
+    },
+    "240": {
+      "blind": {
+        "action_only": 5,
+        "both": 1,
+        "neither": 95,
+        "warrant_only": 19
+      },
+      "certificate": 528408,
+      "full": 1,
+      "novel": true,
+      "remaining": 2,
+      "size": 4
+    },
+    "248": {
+      "blind": {
+        "action_only": 4,
+        "both": 1,
+        "neither": 52,
+        "warrant_only": 13
+      },
+      "certificate": 399390,
+      "full": 1,
+      "novel": true,
+      "remaining": 2,
+      "size": 8
+    },
+    "250": {
+      "blind": {
+        "action_only": 2,
+        "both": 1,
+        "neither": 10,
+        "warrant_only": 5
+      },
+      "certificate": 266774,
+      "full": 1,
+      "novel": true,
+      "remaining": 2,
+      "size": 6
+    },
+    "252": {
+      "blind": {
+        "action_only": 2,
+        "both": 1,
+        "neither": 10,
+        "warrant_only": 5
+      },
+      "certificate": 136214,
+      "full": 1,
+      "novel": true,
+      "remaining": 2,
+      "size": 6
+    },
+    "254": {
+      "blind": {
+        "action_only": 1,
+        "both": 1,
+        "neither": 2,
+        "warrant_only": 2
+      },
+      "certificate": 71191,
+      "full": 1,
+      "novel": true,
+      "remaining": 2,
+      "size": 8
+    },
+    "255": {
+      "blind": {
+        "action_only": 0,
+        "both": 1,
+        "neither": 0,
+        "warrant_only": 0
+      },
+      "certificate": 257,
+      "full": 1,
+      "novel": false,
+      "remaining": 0,
+      "size": 2
+    }
+  },
+  "worlds": 3360
+}

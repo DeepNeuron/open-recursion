@@ -1,0 +1,34 @@
+[
+  {
+    "extra": 6,
+    "minimum": 12,
+    "monotone": true,
+    "ordered": true,
+    "passing_original_12": 1,
+    "passing_visible": 70
+  },
+  {
+    "extra": 9,
+    "minimum": 18,
+    "monotone": true,
+    "ordered": false,
+    "passing_original_12": 81,
+    "passing_visible": 125
+  },
+  {
+    "extra": 8,
+    "minimum": 16,
+    "monotone": false,
+    "ordered": true,
+    "passing_original_12": 36,
+    "passing_visible": 1296
+  },
+  {
+    "extra": 12,
+    "minimum": 24,
+    "monotone": false,
+    "ordered": false,
+    "passing_original_12": 4096,
+    "passing_visible": 4096
+  }
+]

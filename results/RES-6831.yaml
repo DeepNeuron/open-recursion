@@ -1,0 +1,72 @@
+id: RES-6831
+prereg: PRE-6831
+outcome: supports
+status: reported
+summary: >-
+  Python and Lean executable outputs matched on 67200 proposal-world
+  pairs and 6561 partial panels. Of 20 proposals 14 split an inherited
+  pair. Of 1191 matches on the common record, 20 matched both warrant
+  and action, 213 warrant alone, 64 action alone, 894 neither. The
+  proposed boundary detected every full disagreement. Partial panels
+  yielded 4641 inconsistent, 1148 ambiguous and 772 unique completions
+  by panel, including 324 unique panels with novel rules. For two of
+  three, 70 worlds matched the visible face. Six more point checks
+  suffice and are necessary on the matching path given both assumptions.
+  The original twelve checks admit 81 worlds without incentive order,
+  36 without monotonicity and 4096 without either. Per-proposal counts
+  and masks are in counts.json. Exact judgment and action agreement
+  cannot identify unconstrained motive or validate the reference.
+reproduction:
+  command: >-
+    From repository root run bash research/parallax/reasons/check.sh
+    then python -m pytest tests/test_parallax_reasons.py -q.
+  environment: Lean 4.19.0 Std, Python 3.12.16 on Linux x86_64.
+  artifacts:
+    - path: .github/workflows/parallax-reasons.yml
+      sha256: 3d248ab34376469a894488af3dc872c4c96f66cf18faf52c454e2f91692b3ef9
+    - path: hypotheses/H-6831.yaml
+      sha256: 711fced4811879ccafb05ffa9ddf31ff54a67367f5ee296a6266a748a37fbe5f
+    - path: prereg/PRE-6831.yaml
+      sha256: 3f6ea3928cf5c8e016b1213e955f697eaf398e91ea29373a731e40859574a849
+    - path: research/parallax/reasons/Axioms.lean
+      sha256: c0a807a9061279e7349efcf9de7ab9f9a38f4d12f3422388a595e36a3c07bb75
+    - path: research/parallax/reasons/Blind.lean
+      sha256: d0d96d99ffa9b3c2e390ceff3ea709fa6a25d5c44ea26f5445002834ec1e6d60
+    - path: research/parallax/reasons/Certificate.lean
+      sha256: 34325121c5fd508fd52aecf1856808aba536a4f93586fb90101240814c5af62f
+    - path: research/parallax/reasons/Discovery.lean
+      sha256: 853e9895748b9a6746835c2c8a52c7d101722d9d85b87e4bff3abd1abab3991f
+    - path: research/parallax/reasons/Incentive.lean
+      sha256: f3249e0c3e7c6a5d804f1cd20618a4ab3387d44a9627ff2122fa471d3366db09
+    - path: research/parallax/reasons/README.md
+      sha256: 5c7eab965ea62a272731a04d49f71871f171f3bdf6879c62155c18fee0f7559e
+    - path: research/parallax/reasons/Replay.lean
+      sha256: 4be12af0333930109b671e5963a234e3deab682b4623ee8f48fa91cfc734028d
+    - path: research/parallax/reasons/attacks.json
+      sha256: 321b5a5f8bd904167b8b121f0a00508bcd344a5b14f27aa5918d649791e59b90
+    - path: research/parallax/reasons/attacks.py
+      sha256: b76722c04a05dc6ad3b5475e4304e569d27885c645c05b92d5a9279074e027f0
+    - path: research/parallax/reasons/census.py
+      sha256: d68f69cf1d70bcf6adb5b394264f6daa46bfabe394ff690596dbf056ddac35a3
+    - path: research/parallax/reasons/check.sh
+      sha256: 6a7a2a86fa7d11a69b310a9e239dbe05217ca0670cc061b6f1685378154ee809
+    - path: research/parallax/reasons/counts.json
+      sha256: a469fe7e89fb49ef8579f31cc02c81086d58249c932c9563ab00c9159e24b209
+    - path: research/parallax/reasons/lean-toolchain
+      sha256: 55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea
+    - path: tests/test_parallax_reasons.py
+      sha256: a4b51513fb1293f67fe19a206a7dfa07771b5d135f5eec1a2699b32af1c68c4b
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-29"
+  limitation_origin: unknown
+  notes: >-
+    Same-model evidence pending independent reproduction. CLEAR v1.0
+    provided advisory context only. Initial proof elaboration errors
+    were corrected. The first replay hit the workspace disk limit
+    after 7536 Lean rows and zero Python rows, yielding no comparison.
+    Rebuilt in temporary storage and reran both complete grids with
+    identical registration and inputs. No incomplete run scored.
