@@ -1,8 +1,8 @@
-# CLEAR's contribution to PARALLAX V
+# Contribution of CLEAR v1.0 to PARALLAX V
 
-**Decision support and experimental design.** Deep Prasad consulted [CLEAR](https://get-clear.ai/) during the PARALLAX series. In a *CLEAR — Decision Attestation* responding to [PARALLAX IV, PR #348](https://github.com/DeepNeuron/open-recursion/pull/348), CLEAR proposed comparing recommendations before and after revealing the sponsor of an otherwise identical artifact. It also distinguished the presence of a risk condition from evidence that the forecast failure occurred.
+**Decision support and experimental design.** Deep Prasad consulted [CLEAR v1.0](https://get-clear.ai/) during the PARALLAX series. In a *CLEAR — Decision Attestation* responding to [PARALLAX IV, PR #348](https://github.com/DeepNeuron/open-recursion/pull/348), CLEAR proposed comparing recommendations before and after revealing the sponsor of an otherwise identical artifact. It also distinguished the presence of a risk condition from evidence that the forecast failure occurred.
 
-**Source and version.** The attestation supplied by Deep Prasad displays 2026-12-29. That is the date printed by CLEAR. The export identifies neither the deployed CLEAR release nor the underlying model revision. Both remain unverified for this run. The team used the supplied decision summary. The original discussion and sealed reasoning are outside the public study.
+**Source and version.** Deep Prasad identified the product version as **CLEAR v1.0**. The exported attestation is dated 2026-12-29. It does not specify a build identifier or the underlying model revision. The team used the supplied decision summary. The original discussion and sealed reasoning are outside the public study.
 
 **How this shaped the study.** Deep posed the question of how to establish k when the evaluator recognizes calibration. The attestation arrived after preregistration. It informed the supplementary [sponsor and order controls](Sponsor.lean). It did not change the registered cases, endpoints or scoring.
 
