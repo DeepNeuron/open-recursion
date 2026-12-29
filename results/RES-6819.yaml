@@ -1,0 +1,60 @@
+id: RES-6819
+prereg: PRE-6819
+status: reported
+outcome: supports
+summary: >-
+  For a finite menu, a bounded payment implements success exactly
+  when a success can beat every failure by more than the tolerance
+  using the cap, and already beats failures with identical evidence.
+  Of 58320 menu rows, 30618 were implementable. Of 5760 bridge rows,
+  2928 lacked capacity. Among the remaining 2832, final count could
+  not guarantee prompt transfer in 2304, including 576 zero-rent ties.
+  Prompt transfer cost strictly more in 1728. No replay differences.
+  Two well-timed counts suffice under irreversibility and constant
+  throughput. One can fail. This last corollary is additional theory
+  after registration. No empirical frequencies or real allocations.
+reproduction:
+  command: >-
+    bash research/parallax/price_of_freedom/check.sh &&
+    python -m pytest tests/test_price_of_freedom.py -q
+  environment: >-
+    Linux x86-64, Lean 4.19.0 Std and Python 3.12.16.
+    Registration commit c75ecf75c2da1e46ea5810317bbfc51004fe533d.
+  artifacts:
+    - path: .github/workflows/parallax-price-of-freedom.yml
+      sha256: a9c79eb95b2d36f6be469fc83344f8067e25a33c4ce5d34a2c7f0f5edd7f5bba
+    - path: hypotheses/H-6819.yaml
+      sha256: 04032b6388bf7eb96d739b3ecaac1af0d5b6f18b3cee28679ba71e8b2fea64a3
+    - path: prereg/PRE-6819.yaml
+      sha256: f80ac2809729a1529ff91888e5f8cfbc4dd30eccedc7bd3c8f180588ac30383b
+    - path: research/parallax/benevolent_monopoly/Bridge.lean
+      sha256: 25f887b357e778a7d6c80e64dd4f0dbbba10d608c10b16fb01ad6e108061867e
+    - path: research/parallax/price_of_freedom/Checkpoints.lean
+      sha256: 6b7e6bd8b16c232d21f0c1570500b948670f68f8328113455008fb425905314a
+    - path: research/parallax/price_of_freedom/Price.lean
+      sha256: fb580d4539331ed47e2d21903958c377db56eb1209067e06e3bc0b5499434df2
+    - path: research/parallax/price_of_freedom/README.md
+      sha256: 003da3ff28d58df80d3915e5014034264b9273a826659479cb3252ab628004cc
+    - path: research/parallax/price_of_freedom/Replay.lean
+      sha256: bc9d1ee9d052f0f7987ab12c203cf221d6947ca110e4f30be78e9e7edc07a608
+    - path: research/parallax/price_of_freedom/check.sh
+      sha256: dfabce0c690e51226360bf108ca0f11a162bbd39deb6e5153d4246f640c3324e
+    - path: research/parallax/price_of_freedom/counts.json
+      sha256: cde3abd5c1688a6c2c706bb8f8fb5b3b5273f8b050bc6d982f8e4a366f9daf79
+    - path: research/parallax/price_of_freedom/incentives.py
+      sha256: 53f6f43ab1ad030b4a32530555e5df6848af0519ab6aef11967a4f4bf8f8cc63
+    - path: research/parallax/price_of_freedom/lean-toolchain
+      sha256: 55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea
+    - path: tests/test_price_of_freedom.py
+      sha256: 0c16a06e55e743b376401aa93cebe1facfa78fd3337ac490ce09dd7033e815cd
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-28"
+  limitation_origin: unknown
+  notes: >-
+    One author for the proofs and both implementations. Independent
+    reproduction pending. Checkpoints.lean is a separate mathematical
+    corollary with no changes to registered tests or metrics.
