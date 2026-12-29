@@ -1,0 +1,263 @@
+{
+  "timestamp_utc": "2026-12-29T00:58:04.881781+00:00",
+  "prereg_id": "PRE-NANO-020d",
+  "flat_params": 21290610,
+  "rec_train": {
+    "arch": "dim_invariant_recursive_mpc",
+    "params": 2503194,
+    "steps": 1600,
+    "train_sec": 44.15,
+    "final_loss": 0.10954
+  },
+  "param_ratio": 8.51,
+  "flat_eval": {
+    "id": {
+      "safe_landing_rate": 0.95,
+      "safe_count": 380,
+      "total": 400,
+      "flameout_rate": 0.0,
+      "mean_pad_err_x": 0.066,
+      "mean_touchdown_speed": 0.057
+    },
+    "ood_med": {
+      "safe_landing_rate": 0.0025,
+      "safe_count": 1,
+      "total": 400,
+      "flameout_rate": 0.07,
+      "mean_pad_err_x": 1.083,
+      "mean_touchdown_speed": 0.459
+    },
+    "ood_hard": {
+      "safe_landing_rate": 0.0075,
+      "safe_count": 3,
+      "total": 400,
+      "flameout_rate": 0.16,
+      "mean_pad_err_x": 2.513,
+      "mean_touchdown_speed": 0.603
+    }
+  },
+  "rec_eval": {
+    "id": {
+      "1": {
+        "safe_landing_rate": 0.2375,
+        "safe_count": 95,
+        "total": 400,
+        "mean_pad_err_x": 0.761,
+        "mean_touchdown_speed": 0.714
+      },
+      "2": {
+        "safe_landing_rate": 0.8225,
+        "safe_count": 329,
+        "total": 400,
+        "mean_pad_err_x": 0.163,
+        "mean_touchdown_speed": 0.26
+      },
+      "4": {
+        "safe_landing_rate": 0.9975,
+        "safe_count": 399,
+        "total": 400,
+        "mean_pad_err_x": 0.013,
+        "mean_touchdown_speed": 0.021
+      },
+      "8": {
+        "safe_landing_rate": 1.0,
+        "safe_count": 400,
+        "total": 400,
+        "mean_pad_err_x": 0.007,
+        "mean_touchdown_speed": 0.014
+      },
+      "12": {
+        "safe_landing_rate": 1.0,
+        "safe_count": 400,
+        "total": 400,
+        "mean_pad_err_x": 0.006,
+        "mean_touchdown_speed": 0.015
+      },
+      "16": {
+        "safe_landing_rate": 1.0,
+        "safe_count": 400,
+        "total": 400,
+        "mean_pad_err_x": 0.006,
+        "mean_touchdown_speed": 0.015
+      },
+      "24": {
+        "safe_landing_rate": 1.0,
+        "safe_count": 400,
+        "total": 400,
+        "mean_pad_err_x": 0.006,
+        "mean_touchdown_speed": 0.015
+      }
+    },
+    "ood_med": {
+      "1": {
+        "safe_landing_rate": 0.2475,
+        "safe_count": 99,
+        "total": 400,
+        "mean_pad_err_x": 0.493,
+        "mean_touchdown_speed": 0.832
+      },
+      "2": {
+        "safe_landing_rate": 0.875,
+        "safe_count": 350,
+        "total": 400,
+        "mean_pad_err_x": 0.069,
+        "mean_touchdown_speed": 0.196
+      },
+      "4": {
+        "safe_landing_rate": 0.985,
+        "safe_count": 394,
+        "total": 400,
+        "mean_pad_err_x": 0.023,
+        "mean_touchdown_speed": 0.029
+      },
+      "8": {
+        "safe_landing_rate": 0.98,
+        "safe_count": 392,
+        "total": 400,
+        "mean_pad_err_x": 0.007,
+        "mean_touchdown_speed": 0.009
+      },
+      "12": {
+        "safe_landing_rate": 0.9875,
+        "safe_count": 395,
+        "total": 400,
+        "mean_pad_err_x": 0.005,
+        "mean_touchdown_speed": 0.009
+      },
+      "16": {
+        "safe_landing_rate": 0.9875,
+        "safe_count": 395,
+        "total": 400,
+        "mean_pad_err_x": 0.005,
+        "mean_touchdown_speed": 0.009
+      },
+      "24": {
+        "safe_landing_rate": 0.99,
+        "safe_count": 396,
+        "total": 400,
+        "mean_pad_err_x": 0.005,
+        "mean_touchdown_speed": 0.009
+      }
+    },
+    "ood_hard": {
+      "1": {
+        "safe_landing_rate": 0.1475,
+        "safe_count": 59,
+        "total": 400,
+        "mean_pad_err_x": 0.28,
+        "mean_touchdown_speed": 0.486
+      },
+      "2": {
+        "safe_landing_rate": 0.94,
+        "safe_count": 376,
+        "total": 400,
+        "mean_pad_err_x": 0.081,
+        "mean_touchdown_speed": 0.126
+      },
+      "4": {
+        "safe_landing_rate": 0.93,
+        "safe_count": 372,
+        "total": 400,
+        "mean_pad_err_x": 0.043,
+        "mean_touchdown_speed": 0.036
+      },
+      "8": {
+        "safe_landing_rate": 0.8975,
+        "safe_count": 359,
+        "total": 400,
+        "mean_pad_err_x": 0.011,
+        "mean_touchdown_speed": 0.012
+      },
+      "12": {
+        "safe_landing_rate": 0.8925,
+        "safe_count": 357,
+        "total": 400,
+        "mean_pad_err_x": 0.01,
+        "mean_touchdown_speed": 0.012
+      },
+      "16": {
+        "safe_landing_rate": 0.8825,
+        "safe_count": 353,
+        "total": 400,
+        "mean_pad_err_x": 0.01,
+        "mean_touchdown_speed": 0.011
+      },
+      "24": {
+        "safe_landing_rate": 0.8975,
+        "safe_count": 359,
+        "total": 400,
+        "mean_pad_err_x": 0.01,
+        "mean_touchdown_speed": 0.011
+      }
+    }
+  },
+  "physical_parallax": {
+    "id": {
+      "solvable_safe_rate": 0.7475,
+      "impossible_safe_rate": 0.0,
+      "du_last_only": {
+        "auroc": 0.7153,
+        "pair_win": 0.7875
+      },
+      "dh_last_only": {
+        "auroc": 0.7487,
+        "pair_win": 0.83
+      },
+      "terminal_miss_only": {
+        "auroc": 0.9999,
+        "pair_win": 1.0
+      },
+      "abort_score": {
+        "auroc": 1.0,
+        "pair_win": 1.0
+      }
+    },
+    "ood_med": {
+      "solvable_safe_rate": 0.9825,
+      "impossible_safe_rate": 0.0,
+      "du_last_only": {
+        "auroc": 0.5259,
+        "pair_win": 0.5175
+      },
+      "dh_last_only": {
+        "auroc": 0.5327,
+        "pair_win": 0.565
+      },
+      "terminal_miss_only": {
+        "auroc": 1.0,
+        "pair_win": 1.0
+      },
+      "abort_score": {
+        "auroc": 1.0,
+        "pair_win": 1.0
+      }
+    },
+    "ood_hard": {
+      "solvable_safe_rate": 0.8875,
+      "impossible_safe_rate": 0.0,
+      "du_last_only": {
+        "auroc": 0.5371,
+        "pair_win": 0.5525
+      },
+      "dh_last_only": {
+        "auroc": 0.6029,
+        "pair_win": 0.6475
+      },
+      "terminal_miss_only": {
+        "auroc": 1.0,
+        "pair_win": 1.0
+      },
+      "abort_score": {
+        "auroc": 1.0,
+        "pair_win": 1.0
+      }
+    }
+  },
+  "gates": {
+    "gain_ood_med_pp": 98.75,
+    "gain_ood_hard_pp": 93.25,
+    "gate1_ood_landing_breakthrough": true,
+    "gate2_monotonic_test_time_loop_scaling": false,
+    "gate3_exact_physical_parallax": true
+  }
+}

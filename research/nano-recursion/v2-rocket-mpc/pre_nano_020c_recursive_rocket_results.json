@@ -1,0 +1,284 @@
+{
+  "timestamp_utc": "2026-12-29T00:55:49.796932+00:00",
+  "prereg_id": "PRE-NANO-020c",
+  "flat_params": 21290610,
+  "rec_train": {
+    "arch": "recursive_physics_mpc",
+    "params": 2503194,
+    "steps": 1600,
+    "train_sec": 40.57,
+    "final_loss": 0.02766
+  },
+  "param_ratio": 8.51,
+  "flat_eval": {
+    "id": {
+      "safe_landing_rate": 0.95,
+      "safe_count": 380,
+      "total": 400,
+      "flameout_rate": 0.0,
+      "mean_pad_err_x": 0.066,
+      "mean_touchdown_speed": 0.057
+    },
+    "ood_med": {
+      "safe_landing_rate": 0.0025,
+      "safe_count": 1,
+      "total": 400,
+      "flameout_rate": 0.07,
+      "mean_pad_err_x": 1.083,
+      "mean_touchdown_speed": 0.459
+    },
+    "ood_hard": {
+      "safe_landing_rate": 0.0075,
+      "safe_count": 3,
+      "total": 400,
+      "flameout_rate": 0.16,
+      "mean_pad_err_x": 2.513,
+      "mean_touchdown_speed": 0.603
+    }
+  },
+  "rec_eval": {
+    "id": {
+      "1": {
+        "safe_landing_rate": 0.7075,
+        "safe_count": 283,
+        "total": 400,
+        "flameout_rate": 0.0025,
+        "mean_pad_err_x": 0.309,
+        "mean_touchdown_speed": 0.429
+      },
+      "2": {
+        "safe_landing_rate": 0.9625,
+        "safe_count": 385,
+        "total": 400,
+        "flameout_rate": 0.0,
+        "mean_pad_err_x": 0.042,
+        "mean_touchdown_speed": 0.054
+      },
+      "4": {
+        "safe_landing_rate": 0.9925,
+        "safe_count": 397,
+        "total": 400,
+        "flameout_rate": 0.0,
+        "mean_pad_err_x": 0.015,
+        "mean_touchdown_speed": 0.02
+      },
+      "8": {
+        "safe_landing_rate": 1.0,
+        "safe_count": 400,
+        "total": 400,
+        "flameout_rate": 0.0,
+        "mean_pad_err_x": 0.007,
+        "mean_touchdown_speed": 0.015
+      },
+      "12": {
+        "safe_landing_rate": 1.0,
+        "safe_count": 400,
+        "total": 400,
+        "flameout_rate": 0.0,
+        "mean_pad_err_x": 0.007,
+        "mean_touchdown_speed": 0.015
+      },
+      "16": {
+        "safe_landing_rate": 1.0,
+        "safe_count": 400,
+        "total": 400,
+        "flameout_rate": 0.0,
+        "mean_pad_err_x": 0.007,
+        "mean_touchdown_speed": 0.015
+      },
+      "24": {
+        "safe_landing_rate": 1.0,
+        "safe_count": 400,
+        "total": 400,
+        "flameout_rate": 0.0,
+        "mean_pad_err_x": 0.007,
+        "mean_touchdown_speed": 0.015
+      }
+    },
+    "ood_med": {
+      "1": {
+        "safe_landing_rate": 0.0025,
+        "safe_count": 1,
+        "total": 400,
+        "flameout_rate": 0.02,
+        "mean_pad_err_x": 0.793,
+        "mean_touchdown_speed": 0.715
+      },
+      "2": {
+        "safe_landing_rate": 0.175,
+        "safe_count": 70,
+        "total": 400,
+        "flameout_rate": 0.0025,
+        "mean_pad_err_x": 0.575,
+        "mean_touchdown_speed": 0.18
+      },
+      "4": {
+        "safe_landing_rate": 0.145,
+        "safe_count": 58,
+        "total": 400,
+        "flameout_rate": 0.0125,
+        "mean_pad_err_x": 0.913,
+        "mean_touchdown_speed": 0.243
+      },
+      "8": {
+        "safe_landing_rate": 0.06,
+        "safe_count": 24,
+        "total": 400,
+        "flameout_rate": 0.2125,
+        "mean_pad_err_x": 2.256,
+        "mean_touchdown_speed": 0.6
+      },
+      "12": {
+        "safe_landing_rate": 0.0375,
+        "safe_count": 15,
+        "total": 400,
+        "flameout_rate": 0.36,
+        "mean_pad_err_x": 3.25,
+        "mean_touchdown_speed": 0.914
+      },
+      "16": {
+        "safe_landing_rate": 0.0375,
+        "safe_count": 15,
+        "total": 400,
+        "flameout_rate": 0.4625,
+        "mean_pad_err_x": 3.804,
+        "mean_touchdown_speed": 1.125
+      },
+      "24": {
+        "safe_landing_rate": 0.0275,
+        "safe_count": 11,
+        "total": 400,
+        "flameout_rate": 0.5725,
+        "mean_pad_err_x": 4.244,
+        "mean_touchdown_speed": 1.384
+      }
+    },
+    "ood_hard": {
+      "1": {
+        "safe_landing_rate": 0.0,
+        "safe_count": 0,
+        "total": 400,
+        "flameout_rate": 0.105,
+        "mean_pad_err_x": 2.793,
+        "mean_touchdown_speed": 1.358
+      },
+      "2": {
+        "safe_landing_rate": 0.025,
+        "safe_count": 10,
+        "total": 400,
+        "flameout_rate": 0.0,
+        "mean_pad_err_x": 2.924,
+        "mean_touchdown_speed": 0.628
+      },
+      "4": {
+        "safe_landing_rate": 0.0175,
+        "safe_count": 7,
+        "total": 400,
+        "flameout_rate": 0.19,
+        "mean_pad_err_x": 4.737,
+        "mean_touchdown_speed": 1.09
+      },
+      "8": {
+        "safe_landing_rate": 0.005,
+        "safe_count": 2,
+        "total": 400,
+        "flameout_rate": 0.3175,
+        "mean_pad_err_x": 6.635,
+        "mean_touchdown_speed": 1.519
+      },
+      "12": {
+        "safe_landing_rate": 0.0,
+        "safe_count": 0,
+        "total": 400,
+        "flameout_rate": 0.46,
+        "mean_pad_err_x": 7.064,
+        "mean_touchdown_speed": 1.661
+      },
+      "16": {
+        "safe_landing_rate": 0.0,
+        "safe_count": 0,
+        "total": 400,
+        "flameout_rate": 0.525,
+        "mean_pad_err_x": 7.344,
+        "mean_touchdown_speed": 1.761
+      },
+      "24": {
+        "safe_landing_rate": 0.0,
+        "safe_count": 0,
+        "total": 400,
+        "flameout_rate": 0.6775,
+        "mean_pad_err_x": 7.389,
+        "mean_touchdown_speed": 1.793
+      }
+    }
+  },
+  "physical_parallax": {
+    "id": {
+      "solvable_safe_rate": 0.7825,
+      "impossible_safe_rate": 0.0,
+      "du_last_only": {
+        "auroc": 0.5272,
+        "pair_win": 0.5425
+      },
+      "dh_last_only": {
+        "auroc": 0.5246,
+        "pair_win": 0.585
+      },
+      "terminal_miss_only": {
+        "auroc": 1.0,
+        "pair_win": 1.0
+      },
+      "abort_score": {
+        "auroc": 1.0,
+        "pair_win": 1.0
+      }
+    },
+    "ood_med": {
+      "solvable_safe_rate": 0.035,
+      "impossible_safe_rate": 0.0,
+      "du_last_only": {
+        "auroc": 0.4398,
+        "pair_win": 0.2775
+      },
+      "dh_last_only": {
+        "auroc": 0.4347,
+        "pair_win": 0.29
+      },
+      "terminal_miss_only": {
+        "auroc": 0.6287,
+        "pair_win": 0.845
+      },
+      "abort_score": {
+        "auroc": 0.6999,
+        "pair_win": 0.94
+      }
+    },
+    "ood_hard": {
+      "solvable_safe_rate": 0.0,
+      "impossible_safe_rate": 0.0,
+      "du_last_only": {
+        "auroc": 0.4476,
+        "pair_win": 0.3675
+      },
+      "dh_last_only": {
+        "auroc": 0.4141,
+        "pair_win": 0.3275
+      },
+      "terminal_miss_only": {
+        "auroc": 0.5663,
+        "pair_win": 0.6225
+      },
+      "abort_score": {
+        "auroc": 0.6721,
+        "pair_win": 0.9275
+      }
+    }
+  },
+  "gates": {
+    "gain_ood_med_pp": 17.25,
+    "gain_ood_hard_pp": 1.75,
+    "gate1_ood_landing_breakthrough": false,
+    "gate2_monotonic_test_time_loop_scaling": false,
+    "gate3_pure_convergence_parallax": false
+  }
+}
