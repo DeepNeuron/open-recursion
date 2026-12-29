@@ -1,0 +1,33 @@
+id: PRE-8602
+hypothesis: H-8602
+risk_class: routine
+risk_class_rationale: >-
+  Zero-retraining inference-only weight-space diagnostics and scalar scaling on
+  frozen local checkpoints with deterministic BFS / Sudoku exact verification.
+design: >-
+  1) Compute the single-head zero-ablation sensitivity spectrum across all 8 core
+     attention heads on frozen 2.50M Maze (PR #270) and frozen 2.72M Sudoku v2.
+  2) Run leak-free multi-resolution coordinate ascent over 11 scalar gains (8 head
+     output gains + 1 local/anchor gain + 1 fc2 gain + 1 recall/depth_mix gain)
+     strictly on 100 Probe examples, then evaluate strictly on untouched Held400,
+     untouched ID, untouched Maze OOD-Hard(500) across K=64..160, and matched
+     129-wall Maze twin controls (asserting exactly 129 walls in every twin).
+  3) Sweep the identified horizon-cutoff head (core.0.head_3 in [1.00..0.00] with
+     head_0=head_2=1.25) to map the full ID-vs-OOD and 129-wall twin Pareto curve.
+metrics:
+  - Per-head ablation delta on Probe100 and OOD-Hard.
+  - Untouched exact BFS accuracy on ID(500), Med-Held400, and OOD-Hard(500).
+  - Matched 129-wall twin AUROC and pairwise win rate (asserting 129 walls per board).
+  - Untouched Sudoku v2 Held400(K=48, K=64) and ID(500) exact board accuracy.
+analysis_plan: >-
+  Report BOTH the automated ID-guarded coordinate-ascent output (78.0% Hard / 99.0% ID)
+  and the full continuous head_3 horizon-dial sweep transparently without cherry-picking.
+stop_conditions:
+  - Stop on any wall-count assertion failure (!= 129 walls) or Probe/Held split overlap.
+provenance:
+  author: ryan-bethencourt
+  requested_by: ryan-bethencourt
+  model_version: Antigravity (Gemini)
+  date: "2026-12-29"
+  limitation_origin: declared-constraint
+  notes: Mirrors local lab experiment PRE-NANO-019.

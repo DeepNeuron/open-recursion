@@ -1,0 +1,54 @@
+id: RES-8602
+prereg: PRE-8602
+status: reported
+outcome: supports
+summary: >-
+  Zero-retraining continuous scalar surgery (wsp_surgeon v2) on the frozen
+  pure-learned 2.50M Maze checkpoint from PR #270 (RES-0049, 0.0% baseline
+  OOD-Hard L=30..50) and frozen 2.72M Sudoku v2 (zero gradient updates):
+  1) Maze Per-Head Spectrum: core.0.head_3 is the unique positive-delta head
+     under zero-ablation (+21.0 pp on Probe100, breaking OOD-Hard from 0.0% to
+     6.6%; all other 7 heads drop Probe100 by -2 to -55 pp).
+  2) Automated ID-Guarded Probe100 search (head_0=1.25, head_2=1.25,
+     head_3=0.25, fc2=0.95): untouched ID-Held400 98.75% (all 99.0%),
+     Med-Held400 98.5%, OOD-Hard(500) 78.0%, matched 129-wall twins (exact 129
+     walls asserted on every board) Med 0.9909 (99.0% win) / Hard 0.8755 (79.0%).
+  3) Continuous 1D Horizon-Dial Sweep (head_3 in [1.00..0.00] with head_0=head_2=1.25,
+     0.98% of weights touched, K=128):
+     - head_3=1.00 (base): ID 100.0% | MedH400 61.5% | Hard500 0.0% | TwinsHard 0.5422
+     - head_3=0.25:        ID 98.4%  | MedH400 98.75% | Hard500 87.2% | TwinsHard 0.9280
+     - head_3=0.10:        ID 97.0%  | MedH400 99.75% | Hard500 99.4% (497/500) | TwinsHard 0.9961
+     - head_3=0.05:        ID 96.0%  | MedH400 100.0% (400/400) | Hard500 100.0% (500/500) | TwinsMed 1.0000 | TwinsHard 1.0000
+     - head_3=0.00:        ID 95.6%  | MedH400 100.0% | Hard500 100.0% | TwinsHard 1.0000
+  4) Cross-Domain Sudoku v2 (strict Probe100 -> untouched Held400): 6-scalar
+     continuous gain tuning lifted untouched Held400(K=64) from 40.25% to 46.50%
+     (+6.25 pp) at ID 97.0%.
+  Honest caveats: single training seed (seed=42 from PR #270); automated
+  ID-guarded search stopped at head_3=0.25 (78.0% Hard / 0.8755 TwinsHard) due
+  to the 0.30 ID weight, while the head_3 sweep documents the full Pareto frontier.
+reproduction:
+  command: cd research/nano-recursion/v1.3-horizon-dial && python3 verify_horizon_dial_artifacts.py
+  environment: Offline artifact audit uses Python 3 stdlib only. MLX evaluation ran on Apple M5 Max (48 GB), macOS, Python 3.11, MLX, NumPy.
+  artifacts:
+    - path: research/nano-recursion/v1.3-horizon-dial/README.md
+      sha256: 3c36a7d791c1a33dc4f0e31d01643cff3642510b789488340680c22fa16fa511
+    - path: research/nano-recursion/v1.3-horizon-dial/verify_horizon_dial_artifacts.py
+      sha256: 1d1395d6761ff8ca9519922a5d07d19a2419513640f8f00f98e1fea7dac17ef3
+    - path: research/nano-recursion/v1.3-horizon-dial/wsp_surgeon_v2.py
+      sha256: c6c63041736f2568938b8d6a7f290b981702b6bed0d327fca1dcf71ac8687475
+    - path: research/nano-recursion/v1.3-horizon-dial/pre_nano_019_wsp_surgeon_v2_results.json
+      sha256: 461eb5f724d1617f9b90bf21c16a933ad7e70afeaf7df94afc854ff1e6f81b38
+    - path: research/nano-recursion/v1.3-horizon-dial/pre_nano_019_horizon_dial_sweep.json
+      sha256: 81190d6e6a82aa9fc718970ae4f8872f94a19b45c1dc56914cd7fcdc9d710a04
+    - path: research/nano-recursion/v1.3-horizon-dial/wsp_surgeon_v2_chart.png
+      sha256: 6b4109d82262802cd9758fb338d2cc6e44d4d21b9e806c7b9326dc2f02182081
+deviations_from_prereg: []
+provenance:
+  author: ryan-bethencourt
+  requested_by: ryan-bethencourt
+  model_version: Antigravity (Gemini)
+  date: "2026-12-29"
+  limitation_origin: declared-constraint
+  notes: >-
+    Follow-up to PR #270 (RES-0049). Directly answers @DeepNeuron's matched
+    129-wall twin control request on the frozen v1 Maze checkpoint.

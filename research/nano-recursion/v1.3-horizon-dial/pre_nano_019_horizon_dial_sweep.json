@@ -1,0 +1,114 @@
+[
+  {
+    "head_3_scale": 1.0,
+    "id_500": 1.0,
+    "med_held400": 0.615,
+    "hard_500": 0.0,
+    "twins_med_h400": {
+      "n_pairs": 400,
+      "auroc": 0.8063,
+      "pair_win_rate": 0.7875
+    },
+    "twins_hard_500": {
+      "n_pairs": 500,
+      "auroc": 0.5422,
+      "pair_win_rate": 0.528
+    }
+  },
+  {
+    "head_3_scale": 0.5,
+    "id_500": 1.0,
+    "med_held400": 0.855,
+    "hard_500": 0.046,
+    "twins_med_h400": {
+      "n_pairs": 400,
+      "auroc": 0.9343,
+      "pair_win_rate": 0.9325
+    },
+    "twins_hard_500": {
+      "n_pairs": 500,
+      "auroc": 0.5441,
+      "pair_win_rate": 0.424
+    }
+  },
+  {
+    "head_3_scale": 0.25,
+    "id_500": 0.984,
+    "med_held400": 0.9875,
+    "hard_500": 0.872,
+    "twins_med_h400": {
+      "n_pairs": 400,
+      "auroc": 0.9919,
+      "pair_win_rate": 0.99
+    },
+    "twins_hard_500": {
+      "n_pairs": 500,
+      "auroc": 0.928,
+      "pair_win_rate": 0.878
+    }
+  },
+  {
+    "head_3_scale": 0.15,
+    "id_500": 0.978,
+    "med_held400": 0.995,
+    "hard_500": 0.982,
+    "twins_med_h400": {
+      "n_pairs": 400,
+      "auroc": 0.9963,
+      "pair_win_rate": 0.995
+    },
+    "twins_hard_500": {
+      "n_pairs": 500,
+      "auroc": 0.9892,
+      "pair_win_rate": 0.982
+    }
+  },
+  {
+    "head_3_scale": 0.1,
+    "id_500": 0.97,
+    "med_held400": 0.9975,
+    "hard_500": 0.994,
+    "twins_med_h400": {
+      "n_pairs": 400,
+      "auroc": 0.9987,
+      "pair_win_rate": 0.9975
+    },
+    "twins_hard_500": {
+      "n_pairs": 500,
+      "auroc": 0.9961,
+      "pair_win_rate": 0.994
+    }
+  },
+  {
+    "head_3_scale": 0.05,
+    "id_500": 0.96,
+    "med_held400": 1.0,
+    "hard_500": 1.0,
+    "twins_med_h400": {
+      "n_pairs": 400,
+      "auroc": 1.0,
+      "pair_win_rate": 1.0
+    },
+    "twins_hard_500": {
+      "n_pairs": 500,
+      "auroc": 1.0,
+      "pair_win_rate": 1.0
+    }
+  },
+  {
+    "head_3_scale": 0.0,
+    "id_500": 0.956,
+    "med_held400": 1.0,
+    "hard_500": 1.0,
+    "twins_med_h400": {
+      "n_pairs": 400,
+      "auroc": 1.0,
+      "pair_win_rate": 1.0
+    },
+    "twins_hard_500": {
+      "n_pairs": 500,
+      "auroc": 1.0,
+      "pair_win_rate": 1.0
+    }
+  }
+]
