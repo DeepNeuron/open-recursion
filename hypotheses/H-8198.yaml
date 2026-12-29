@@ -1,0 +1,18 @@
+id: H-8198
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  On the separate binary convention task, naming agreement and conflict
+  helps a frozen role use a labeled example to diagnose a mode and take
+  its prescribed action under both possible conventions, without losing
+  appropriate abstentions when the example is missing.
+falsification_criteria:
+  - No role at either depth passes every condition in PRE-8198.
+  - Withhold the verdict on an incomplete panel or a replay discrepancy.
+prereg: [PRE-8198]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown
