@@ -1,0 +1,71 @@
+id: RES-8321
+prereg: PRE-8321
+status: reported
+outcome: supports
+summary: >-
+  The blind panel met the registered functional criteria. All 64 manifest
+  classifications matched the author's labels, the pairwise SQL reference
+  and PR-20 at 62706b06. All 48 revision cases agreed with both references.
+  The classifier preserved all answers under reversal and duplication.
+  Every specified mutant was detected. A supplementary enumeration agreed
+  on 69905 ordered collections. Nine differences across five paths in
+  historical comparisons were legitimate changes between the named revisions.
+  Prospective observations are pending. No field qualification claimed.
+reproduction:
+  command: >-
+    python -m pytest tests/test_revision_identity.py -q &&
+    python -m calibration.revision_identity.score &&
+    python -m calibration.revision_identity.attack
+  environment: >-
+    Linux, Python 3.12.16, PyYAML 6.0.3, jsonschema 4.26.0, SQLite and full
+    Git history including 62706b06469d6edac13ee187ce202e594c17bbe6.
+  artifacts:
+    - path: hypotheses/H-8321.yaml
+      sha256: 9cda6462ee69262e07031743c2813c9836678308b90d4116e97251e2172e904c
+    - path: prereg/PRE-8321.yaml
+      sha256: dc6b7c1c023c5a5682ce3491345f781bfa0e5b19bc9caf261e8df79930d4f753
+    - path: tests/test_revision_identity.py
+      sha256: 72c6b990722c0218905c66adcb4f2fd384842874439487da6cda0230e035c22e
+    - path: .github/workflows/shadowrule-step3.yml
+      sha256: e746de2bcd5615a6a4bd8e1d7be1bbf0d39952acd4f618ea3ac83b81f05c0029
+    - path: calibration/revision_identity/README.md
+      sha256: e32ee6913b646f549cb0c9aee6c0567cb40c6f721232a61d8df04cb14457426c
+    - path: calibration/revision_identity/attack.py
+      sha256: 630945ac34037c01def63cbbac1b194c65ed3319a17e50b38de90eb458055ae6
+    - path: calibration/revision_identity/author.md
+      sha256: c5fcdd3c16948ff3ede9180e25f68dcaf1f295049dfa6f8bced06f2645bfba75
+    - path: calibration/revision_identity/first.json
+      sha256: 12f207fac4ded78b8aab6badc8ee15a67c7b8982cd84a53e8cc545274e183e73
+    - path: calibration/revision_identity/frozen.py
+      sha256: 0b93226ef15548de9d164bdf8f75db52d39907134a08fccf62acb409198cb149
+    - path: calibration/revision_identity/identity.py
+      sha256: 06458475b81356d625cce597c5b9555c2d742dd152860fcc3153f889166de3a8
+    - path: calibration/revision_identity/lock.json
+      sha256: 8e3c909c97095553e0a79daa896f215cfd13d73be9120ae515ad8727762b1611
+    - path: calibration/revision_identity/observe.py
+      sha256: 295371a061e5b4486aebfb422573a75769daa21c2b1b2fa65747f228bf9c673c
+    - path: calibration/revision_identity/panel.json
+      sha256: 1c623c19c7f9a34d748cb27948bfda174e97c85537a639e811b75d5cea0442d8
+    - path: calibration/revision_identity/protocol.md
+      sha256: f53536cf37e0fa546df91c4355a4c45dcf4935e6a3ada584c5cc569a2731b7c2
+    - path: calibration/revision_identity/reference.py
+      sha256: 3102aacce372bec842c8d5e374e3ab5477de84bb3995247e26d43ff59c7a7122
+    - path: calibration/revision_identity/score.py
+      sha256: 461391f66b252621ba8778c89f5a533c6907f9d32f2eed8693b73e98d010bdfa
+    - path: calibration/revision_identity/supplement.json
+      sha256: c2e8ae685cb30506aee5d654c95c46d022bb5f7de29baaa6a68036964655b268
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown
+  notes: >-
+    A fresh-context and a prior-context instance of the same model family served as
+    blind fixture author and implementation-aware evaluator respectively.
+    The author reported no prior sight of the implementation or fixtures.
+    Authoring was initiated before the preregistration commit. The evaluator
+    froze code and label commitments before opening or scoring the corpus.
+    This is a model-assisted experiment with correlated providers and no
+    human adjudication or independent institutional verification.

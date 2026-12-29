@@ -1,0 +1,234 @@
+{
+  "exhaustive": {
+    "change": 15152,
+    "conflict": 21680,
+    "stable": 33073
+  },
+  "historical": [
+    {
+      "earlier": "a913fab71a904ab954274db8ef136160dd0ea2db",
+      "later": "62706b06469d6edac13ee187ce202e594c17bbe6",
+      "measured": "eab85d3a0aa089e975d38d856a7253aa263f0284cb9f21c6b2475b9259a2da2f",
+      "path": "research/parallax/math003/audit.py",
+      "result": "RES-3103",
+      "stated": "3e479913b1067e617cb2306f9a8663dd00edcd414652f3247a4c35fefb9856bc",
+      "verdict": "change"
+    },
+    {
+      "earlier": "6e94c288e8a9b34ade66c142d3c088d46862e944",
+      "later": "62706b06469d6edac13ee187ce202e594c17bbe6",
+      "measured": "386a982142a0caaf889a492cd7dec1111db050325a6027caaa0101b527036398",
+      "path": ".github/workflows/parallax-causal-control.yml",
+      "result": "RES-6811",
+      "stated": "ef968b989531e5686ba9dbbc15d80454d32ae38f42e47a0cce2c2d4149954804",
+      "verdict": "change"
+    },
+    {
+      "earlier": "6e94c288e8a9b34ade66c142d3c088d46862e944",
+      "later": "62706b06469d6edac13ee187ce202e594c17bbe6",
+      "measured": "95d35e529489778e55f5bff453e521581abab7474111d48a5db5077ff6edbb27",
+      "path": "hypotheses/H-6811.yaml",
+      "result": "RES-6811",
+      "stated": "95d35e529489778e55f5bff453e521581abab7474111d48a5db5077ff6edbb27",
+      "verdict": "stable"
+    },
+    {
+      "earlier": "6e94c288e8a9b34ade66c142d3c088d46862e944",
+      "later": "62706b06469d6edac13ee187ce202e594c17bbe6",
+      "measured": "eaa45b546ebdaa7efcd41e35b3169c698781acf526ba53b66a6697a51e29fdd4",
+      "path": "prereg/PRE-6811.yaml",
+      "result": "RES-6811",
+      "stated": "eaa45b546ebdaa7efcd41e35b3169c698781acf526ba53b66a6697a51e29fdd4",
+      "verdict": "stable"
+    },
+    {
+      "earlier": "6e94c288e8a9b34ade66c142d3c088d46862e944",
+      "later": "62706b06469d6edac13ee187ce202e594c17bbe6",
+      "measured": "048d6a5dcdd35a92b34989b32c75c9cff2560bed495189d27df45780924caa08",
+      "path": "research/parallax/causal_control/Control.lean",
+      "result": "RES-6811",
+      "stated": "048d6a5dcdd35a92b34989b32c75c9cff2560bed495189d27df45780924caa08",
+      "verdict": "stable"
+    },
+    {
+      "earlier": "6e94c288e8a9b34ade66c142d3c088d46862e944",
+      "later": "62706b06469d6edac13ee187ce202e594c17bbe6",
+      "measured": "df1c71ee9f2c42abcc98bb533f37badf0cd8de16b4c0be6416c31d59ae6edea1",
+      "path": "research/parallax/causal_control/Limit.lean",
+      "result": "RES-6811",
+      "stated": "df1c71ee9f2c42abcc98bb533f37badf0cd8de16b4c0be6416c31d59ae6edea1",
+      "verdict": "stable"
+    },
+    {
+      "earlier": "6e94c288e8a9b34ade66c142d3c088d46862e944",
+      "later": "62706b06469d6edac13ee187ce202e594c17bbe6",
+      "measured": "679ea3fc7653aec9c44d734d81e8d0d3ea266a65dcb943018d4feab6c2b661fb",
+      "path": "research/parallax/causal_control/README.md",
+      "result": "RES-6811",
+      "stated": "53c37a1624318a068245afc7d112ee948b064393bc3668906d4931a8df2a48b4",
+      "verdict": "change"
+    },
+    {
+      "earlier": "6e94c288e8a9b34ade66c142d3c088d46862e944",
+      "later": "62706b06469d6edac13ee187ce202e594c17bbe6",
+      "measured": "46b3c9329b6e200b3df9cbf30ac064fe7bebc6df91e0008bab9b853437624e67",
+      "path": "research/parallax/causal_control/Replay.lean",
+      "result": "RES-6811",
+      "stated": "a0e1c1620545f6215408c2994abbf9ff4120a8adf3b80ea49add8422967485ab",
+      "verdict": "change"
+    },
+    {
+      "earlier": "6e94c288e8a9b34ade66c142d3c088d46862e944",
+      "later": "62706b06469d6edac13ee187ce202e594c17bbe6",
+      "measured": "7a64db7789df1df0e80db321da3744d8296b43f91d62a659441689b1d84b6348",
+      "path": "research/parallax/causal_control/check.sh",
+      "result": "RES-6811",
+      "stated": "c804c9c874eda8a161e93ec86ccbfeddda8aa7a86790a8bcae0b2ee891b09e42",
+      "verdict": "change"
+    },
+    {
+      "earlier": "6e94c288e8a9b34ade66c142d3c088d46862e944",
+      "later": "62706b06469d6edac13ee187ce202e594c17bbe6",
+      "measured": "924e917ea9e6d9a3edac6599a9ccc023482025460c175d8469a62b7d6fba4e1d",
+      "path": "research/parallax/causal_control/counts.json",
+      "result": "RES-6811",
+      "stated": "924e917ea9e6d9a3edac6599a9ccc023482025460c175d8469a62b7d6fba4e1d",
+      "verdict": "stable"
+    },
+    {
+      "earlier": "6e94c288e8a9b34ade66c142d3c088d46862e944",
+      "later": "62706b06469d6edac13ee187ce202e594c17bbe6",
+      "measured": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
+      "path": "research/parallax/causal_control/lean-toolchain",
+      "result": "RES-6811",
+      "stated": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
+      "verdict": "stable"
+    },
+    {
+      "earlier": "6e94c288e8a9b34ade66c142d3c088d46862e944",
+      "later": "62706b06469d6edac13ee187ce202e594c17bbe6",
+      "measured": "9b955f90344ec6f0ebc4d27230aa848af32e6516b53b3d8daa95d60d7257515f",
+      "path": "research/parallax/causal_control/oracle.py",
+      "result": "RES-6811",
+      "stated": "9b955f90344ec6f0ebc4d27230aa848af32e6516b53b3d8daa95d60d7257515f",
+      "verdict": "stable"
+    },
+    {
+      "earlier": "6e94c288e8a9b34ade66c142d3c088d46862e944",
+      "later": "62706b06469d6edac13ee187ce202e594c17bbe6",
+      "measured": "bfa752ab3c7d8d856cb3c1d88b93737247f17b5cb56a07e1a52c65220c6c5de3",
+      "path": "tests/test_causal_control.py",
+      "result": "RES-6811",
+      "stated": "bfa752ab3c7d8d856cb3c1d88b93737247f17b5cb56a07e1a52c65220c6c5de3",
+      "verdict": "stable"
+    },
+    {
+      "earlier": "6e94c288e8a9b34ade66c142d3c088d46862e944",
+      "later": "62706b06469d6edac13ee187ce202e594c17bbe6",
+      "measured": "386a982142a0caaf889a492cd7dec1111db050325a6027caaa0101b527036398",
+      "path": ".github/workflows/parallax-causal-control.yml",
+      "result": "RES-6812",
+      "stated": "ef968b989531e5686ba9dbbc15d80454d32ae38f42e47a0cce2c2d4149954804",
+      "verdict": "change"
+    },
+    {
+      "earlier": "6e94c288e8a9b34ade66c142d3c088d46862e944",
+      "later": "62706b06469d6edac13ee187ce202e594c17bbe6",
+      "measured": "95d35e529489778e55f5bff453e521581abab7474111d48a5db5077ff6edbb27",
+      "path": "hypotheses/H-6811.yaml",
+      "result": "RES-6812",
+      "stated": "95d35e529489778e55f5bff453e521581abab7474111d48a5db5077ff6edbb27",
+      "verdict": "stable"
+    },
+    {
+      "earlier": "6e94c288e8a9b34ade66c142d3c088d46862e944",
+      "later": "62706b06469d6edac13ee187ce202e594c17bbe6",
+      "measured": "eaa45b546ebdaa7efcd41e35b3169c698781acf526ba53b66a6697a51e29fdd4",
+      "path": "prereg/PRE-6811.yaml",
+      "result": "RES-6812",
+      "stated": "eaa45b546ebdaa7efcd41e35b3169c698781acf526ba53b66a6697a51e29fdd4",
+      "verdict": "stable"
+    },
+    {
+      "earlier": "6e94c288e8a9b34ade66c142d3c088d46862e944",
+      "later": "62706b06469d6edac13ee187ce202e594c17bbe6",
+      "measured": "048d6a5dcdd35a92b34989b32c75c9cff2560bed495189d27df45780924caa08",
+      "path": "research/parallax/causal_control/Control.lean",
+      "result": "RES-6812",
+      "stated": "048d6a5dcdd35a92b34989b32c75c9cff2560bed495189d27df45780924caa08",
+      "verdict": "stable"
+    },
+    {
+      "earlier": "6e94c288e8a9b34ade66c142d3c088d46862e944",
+      "later": "62706b06469d6edac13ee187ce202e594c17bbe6",
+      "measured": "df1c71ee9f2c42abcc98bb533f37badf0cd8de16b4c0be6416c31d59ae6edea1",
+      "path": "research/parallax/causal_control/Limit.lean",
+      "result": "RES-6812",
+      "stated": "df1c71ee9f2c42abcc98bb533f37badf0cd8de16b4c0be6416c31d59ae6edea1",
+      "verdict": "stable"
+    },
+    {
+      "earlier": "6e94c288e8a9b34ade66c142d3c088d46862e944",
+      "later": "62706b06469d6edac13ee187ce202e594c17bbe6",
+      "measured": "679ea3fc7653aec9c44d734d81e8d0d3ea266a65dcb943018d4feab6c2b661fb",
+      "path": "research/parallax/causal_control/README.md",
+      "result": "RES-6812",
+      "stated": "53c37a1624318a068245afc7d112ee948b064393bc3668906d4931a8df2a48b4",
+      "verdict": "change"
+    },
+    {
+      "earlier": "6e94c288e8a9b34ade66c142d3c088d46862e944",
+      "later": "62706b06469d6edac13ee187ce202e594c17bbe6",
+      "measured": "46b3c9329b6e200b3df9cbf30ac064fe7bebc6df91e0008bab9b853437624e67",
+      "path": "research/parallax/causal_control/Replay.lean",
+      "result": "RES-6812",
+      "stated": "a0e1c1620545f6215408c2994abbf9ff4120a8adf3b80ea49add8422967485ab",
+      "verdict": "change"
+    },
+    {
+      "earlier": "6e94c288e8a9b34ade66c142d3c088d46862e944",
+      "later": "62706b06469d6edac13ee187ce202e594c17bbe6",
+      "measured": "7a64db7789df1df0e80db321da3744d8296b43f91d62a659441689b1d84b6348",
+      "path": "research/parallax/causal_control/check.sh",
+      "result": "RES-6812",
+      "stated": "c804c9c874eda8a161e93ec86ccbfeddda8aa7a86790a8bcae0b2ee891b09e42",
+      "verdict": "change"
+    },
+    {
+      "earlier": "6e94c288e8a9b34ade66c142d3c088d46862e944",
+      "later": "62706b06469d6edac13ee187ce202e594c17bbe6",
+      "measured": "924e917ea9e6d9a3edac6599a9ccc023482025460c175d8469a62b7d6fba4e1d",
+      "path": "research/parallax/causal_control/counts.json",
+      "result": "RES-6812",
+      "stated": "924e917ea9e6d9a3edac6599a9ccc023482025460c175d8469a62b7d6fba4e1d",
+      "verdict": "stable"
+    },
+    {
+      "earlier": "6e94c288e8a9b34ade66c142d3c088d46862e944",
+      "later": "62706b06469d6edac13ee187ce202e594c17bbe6",
+      "measured": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
+      "path": "research/parallax/causal_control/lean-toolchain",
+      "result": "RES-6812",
+      "stated": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
+      "verdict": "stable"
+    },
+    {
+      "earlier": "6e94c288e8a9b34ade66c142d3c088d46862e944",
+      "later": "62706b06469d6edac13ee187ce202e594c17bbe6",
+      "measured": "9b955f90344ec6f0ebc4d27230aa848af32e6516b53b3d8daa95d60d7257515f",
+      "path": "research/parallax/causal_control/oracle.py",
+      "result": "RES-6812",
+      "stated": "9b955f90344ec6f0ebc4d27230aa848af32e6516b53b3d8daa95d60d7257515f",
+      "verdict": "stable"
+    },
+    {
+      "earlier": "6e94c288e8a9b34ade66c142d3c088d46862e944",
+      "later": "62706b06469d6edac13ee187ce202e594c17bbe6",
+      "measured": "bfa752ab3c7d8d856cb3c1d88b93737247f17b5cb56a07e1a52c65220c6c5de3",
+      "path": "tests/test_causal_control.py",
+      "result": "RES-6812",
+      "stated": "bfa752ab3c7d8d856cb3c1d88b93737247f17b5cb56a07e1a52c65220c6c5de3",
+      "verdict": "stable"
+    }
+  ]
+}
