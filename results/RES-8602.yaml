@@ -31,7 +31,7 @@ reproduction:
   environment: Offline artifact audit uses Python 3 stdlib only. MLX evaluation ran on Apple M5 Max (48 GB), macOS, Python 3.11, MLX, NumPy.
   artifacts:
     - path: research/nano-recursion/v1.3-horizon-dial/README.md
-      sha256: 3c36a7d791c1a33dc4f0e31d01643cff3642510b789488340680c22fa16fa511
+      sha256: 6b7eafddc15efa2b8b2dbdeb2391e8fd08f33f4e9be19215467ffc11e7baea90
     - path: research/nano-recursion/v1.3-horizon-dial/verify_horizon_dial_artifacts.py
       sha256: 1d1395d6761ff8ca9519922a5d07d19a2419513640f8f00f98e1fea7dac17ef3
     - path: research/nano-recursion/v1.3-horizon-dial/wsp_surgeon_v2.py
