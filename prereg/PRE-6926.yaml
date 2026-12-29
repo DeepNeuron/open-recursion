@@ -1,0 +1,40 @@
+id: PRE-6926
+hypothesis: H-6926
+risk_class: routine
+risk_class_rationale: Finite offline counterfactual tables and decision-tree calculations. No training, real resource controls or live agents.
+design: >-
+  A support law maps every subset of three resources to a running bit.
+  Take all monotone Boolean laws with the empty subset off and the full
+  subset on. Draw two named laws independently and uniformly with
+  replacement, then a uniform observer location A or B. Both copies have
+  identical initial internal observations. A global panel returns both
+  named outputs under each selected subset. Endpoints are public.
+  Enumerate all 64 panels of the other six subsets. Compare unlocated
+  views with the same panels plus the observer's true host name. Full
+  support knowledge means knowing all eight responses of one's host.
+  A choice supplies a subset at unit cost per item. A cheapest sufficient
+  choice keeps that host on at minimum cardinality, allowing ties.
+  For known location, also allow successive exact binary queries of the
+  host's law, with the next subset chosen from earlier answers. These are
+  model queries, with no physical experiment or censoring of failed copies.
+metrics:
+  - Count all observation classes, maximal uniform exact world-map and self-map scores and classes admitting a common cheapest action for each panel and location condition.
+  - For the complete panel count unequal pairs with shared optimal action, aggregate extra units for a robust choice over a located optimum, and single-host adaptive minimax depths for map and action.
+analysis_plan: >-
+  Support requires every unequal pair to have two indistinguishable
+  locations with different self maps at the full unlocated panel, full
+  located reconstruction, a nonzero unequal common-optimum count, no
+  fixed proper panel sufficient for all maps and a strict adaptive depth
+  gap in favor of action. Minimize worst-case query depth by partitioning
+  surviving candidates. Check separately by a second law generator and
+  depth-bounded decision search. Test same-law copies, synchronized
+  markers, location errors, individual outages versus joint losses and
+  the effect of appending unrelated perfectly predicted outputs.
+stop_conditions:
+  - Complete every ordered pair, both locations, every panel and both decision problems or report incomplete. Retain failed predictions, ties and negative controls. Identify exploratory analyses.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown
