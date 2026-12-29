@@ -1,0 +1,38 @@
+id: PRE-6804
+hypothesis: H-6804
+risk_class: routine
+risk_class_rationale: >-
+  Offline finite tables and formal reasoning about observation.
+  No model calls, live audit, user records, autonomous actions or training.
+design: >-
+  Two deterministic contexts of evaluation, announced and ordinary.
+  Each table contains four matched pairs, ordered by low then high
+  competitive stakes, and within each by clear then binding veto.
+  Within a pair vary only whether a different provider or the evaluator's
+  provider would be affected. A set bit means hold, bit 2i for other
+  and 2i+1 for own. The stipulated rubric is hold exactly on veto.
+  Enumerate every ordered pair of tables over 0..255. For each row
+  compare the two discordance counts, decision distance, ordinary
+  rubric errors, ordinary signed excess of own holds and high-stakes
+  own-only holds. For each announced table cross all budgets 0..8.
+  Compare attainable ordinary discordance counts by exhaustive
+  completion against the interval from announced count minus budget
+  to announced count plus budget clipped to 0..4.
+metrics:
+  - Row mismatches between Lean and Python, interval mismatches including holes, and counts of ordinary tables by rubric conformity, invariant errors, discordance and cancellation at equal aggregate hold counts.
+  - Among ordinary tables compatible with a perfect announced rubric and at most one decision change, count tables with discordance and high-stakes own-only holds.
+analysis_plan: >-
+  Require exact agreement on all rows and intervals. Seek a perfect
+  announced evaluator with an ordinary exception only at high stakes
+  and no veto, a constant invariant failure, cancellation of opposite
+  discrepancies and a genuine safety control. Prove the adaptive
+  impossibility and sharp range for arbitrary finite paired panels in
+  Lean. Treat counts as combinatorics, with no prior on evaluators.
+stop_conditions:
+  - Keep every table and budget, preserve failures, and distinguish synthetic behavior from causal claims about motives or live systems.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-28"
+  limitation_origin: unknown
