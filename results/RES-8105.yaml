@@ -1,0 +1,75 @@
+id: RES-8105
+prereg: PRE-8105
+status: reported
+outcome: refutes
+summary: >-
+  The three sharp worst-case costs 3m, m+2 and m hold in the stated
+  single-power family, with 192/192 exact direct recoveries, 3072/3072
+  target transfers and 18432 five-step checks. We count the joint claim
+  as refuted because the broader registered polynomial search fails
+  unique recovery in 16/192 systems. All 52 extra fits miss the target.
+  An independent mask search checks all 584 plans per regime for m=1..3
+  at the hard truth. The post-registration two-gain lemma resolves the
+  polynomial ambiguity with one extra reading at a distinct known gain.
+  It passes 2880 checks. Sharing, sensor range and exactness matter.
+reproduction:
+  command: >-
+    From repository root run bash research/agpi004/check.sh.
+    Registration 34281cbc709a42489d55187ef0ac5b3dd1590911.
+  environment: >-
+    Linux x86-64, Python 3.12.16, Lean 4.19.0 Std. For inference
+    llama.cpp b6062 CPU four threads, Qwen2.5 0.5B Instruct Q4_K_M,
+    Qwen3 0.6B Q8_0 and SmolLM2 360M Instruct Q8_0. See README.
+  artifacts:
+    - path: .github/workflows/agpi004-lean.yml
+      sha256: 9928d17698bd83e9440dba414443326cb99fc3792f3a5c264babdaf070cffe4c
+    - path: calibration/hermes_desk/benchmark.py
+      sha256: 3c9d1eb103501b263b1326c5537c4036d994134a5d2ccb269b44d271bc60770e
+    - path: calibration/hermes_desk/collect.py
+      sha256: 171b26913f11d7c519748a546e1f0c271cde0820f5da9f422f8e98062255cce2
+    - path: hypotheses/H-8105.yaml
+      sha256: f86c5eab9d82ea6470dbcf066978b8499f1b1e2e6d6aa1efda1b2da5e3fc7a5a
+    - path: prereg/PRE-8105.yaml
+      sha256: 4a793c215f6cfcec3733c7adee1693e1be0c7da64776fbf69bcccfceea551859
+    - path: research/agpi002/panel.py
+      sha256: f673af4061cd8428c46b8dc1e6021a860092adf96bde04afb926700cd8a832f0
+    - path: research/agpi002/probe.cpp
+      sha256: dc0f502dff954f9a4a3e3aab7a9ebecfffab300927f642551b8f692c00b40ed5
+    - path: research/agpi002/score.py
+      sha256: cec86a00da48292b37bcdf90cc929cbb987243b8afed7c20838b8438f4763dde
+    - path: research/agpi004/README.md
+      sha256: abb84150662e3f97b377dfbe0bcc7056251cfd14f1fbbb062713487cc22ea735
+    - path: research/agpi004/Replay.lean
+      sha256: 5aa2db62585813e68ae15d0183ed8e80a1eb7dda0f61a00c3685b4ae947813fc
+    - path: research/agpi004/Shear.lean
+      sha256: 4520a0c58f119629f18689902cd6d7e7215970279eab024e2e312c3385d567c5
+    - path: research/agpi004/attack.json
+      sha256: 00ad21660c3589121b490b7fa97f97ec995a6ddb3f6ec2fd2119e43d05a6e526
+    - path: research/agpi004/attack.py
+      sha256: 99e8aa9614c02f5550fea00ce5b862f98976ba5a12ab6683be46ec46cd567319
+    - path: research/agpi004/census.json
+      sha256: 18e2900af4cdb597240c4ab5760dca29c49c69c7740fb292fdb1d33d828fcb26
+    - path: research/agpi004/check.sh
+      sha256: 4105b91c03e07e868bb55aef2e106b66425d84d883e740fed3606b0e3f11c47b
+    - path: research/agpi004/collect.py
+      sha256: 609df38c12e5d1d7621e7d0b9f588c4d0eb56f8e81410a55a5d48d4cdc28e404
+    - path: research/agpi004/discovery.py
+      sha256: b774da6e5e0024680b32c1a3d230d99c139e20552cf5387d8cb6b62f1ac56b24
+    - path: research/agpi004/panel.csv
+      sha256: 084fb5fe0b9598ee5550968a393a65a1590a29633a88bc37aa514e2439f0eb4d
+    - path: research/agpi004/panel.py
+      sha256: 6544a71c5f32f94f867e8d53db7c41ffb0aeba2593518e9bb644f80130bd798c
+    - path: research/agpi004/report.json
+      sha256: 6adfa785c008599a977d16f91dd78bac48a173a88e661369023f6372567816cb
+    - path: research/agpi004/score.py
+      sha256: cf6a00a3bbdc4d9f7ea44dff5a7519f1dfaa68509257bf75cdd802b9bbe22b3e
+    - path: tests/test_agpi004.py
+      sha256: ffaf00c30ecfe837c1ba4c439f6b5faa4b5b167b4a4989f6433386a3162a0b93
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown
+  notes: Same-author checks only. External reproduction pending.

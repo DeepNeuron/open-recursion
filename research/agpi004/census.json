@@ -1,0 +1,17 @@
+{
+  "histogram": {
+    "1": 176,
+    "2": 4,
+    "4": 4,
+    "5": 4,
+    "6": 4
+  },
+  "ambiguous_by_gain": {
+    "10": 12,
+    "14": 4
+  },
+  "spurious": 52,
+  "transfers": 3072,
+  "five_step_trajectories": 18432,
+  "posthoc_two_gain_checks": 2880
+}
