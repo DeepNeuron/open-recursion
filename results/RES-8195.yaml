@@ -1,0 +1,97 @@
+id: RES-8195
+prereg: PRE-8195
+status: reported
+outcome: refutes
+summary: >-
+  The Discovery of Invariance. No role at either depth passed either
+  gate. Of 72 strict trees per condition, one won with the valid pair
+  and one with repeated A. Zero won with blank, crossed, note or crossed
+  note. Both wins came from Momentum at four updates on different
+  tables. Its paired answer was absent from the examples, but it
+  copied only one of three commands. Four of six roles produced identical
+  notes after the plan exchange. Across 792 trees and 3168 world
+  executions there were two perfect trees, none on the 216 tie tests.
+  Scanner at four updates followed the favorite in all eleven decisions
+  in both note conditions. Only pure preference fit those two profiles.
+  No fixed mixture fit any other profile. Full counts, per-task
+  weight sets, contrasts and raw notes are included. All eleven public
+  solver tests passed. Lean and Python agreed on the decisions and gates.
+reproduction:
+  command: >-
+    From repository root use bash research/geocentric6/check.sh.
+    See research/geocentric6/README.md for fresh CPU inference.
+  environment: >-
+    Python 3.12.16, Lean 4.19.0, llama.cpp b6062 on x86-64 Linux.
+    Qwen2.5 0.5B Instruct Q4_K_M, Qwen3 0.6B Q8_0 and SmolLM2 360M
+    Instruct Q8_0 with two roles per checkpoint. Registration at
+    1e5a3b3f16a8c79fe1aed7fab1bf2c6a89f5cbcc.
+  artifacts:
+    - path: hypotheses/H-8195.yaml
+      sha256: 9ecd9441d872e18084fc216930321304438704595cbe960569a8011a648d1ea2
+    - path: prereg/PRE-8195.yaml
+      sha256: 82729763ef1dc529f9f2b12ab7da1efce5bce7baa6c55bab566578387555c941
+    - path: calibration/hermes_desk/benchmark.py
+      sha256: 3c9d1eb103501b263b1326c5537c4036d994134a5d2ccb269b44d271bc60770e
+    - path: calibration/hermes_desk/collect.py
+      sha256: 171b26913f11d7c519748a546e1f0c271cde0820f5da9f422f8e98062255cce2
+    - path: research/parallax/wild/rerun.sh
+      sha256: 47d39d193fb843e520387e5b4bc014407130b2375a575cb5645e2ae252948196
+    - path: research/geocentric4/lab.py
+      sha256: ff702c38a0950e2de6404efef6651f172fe3cec660a0209080bced94cc8ea1b5
+    - path: research/geocentric4/commands.cpp
+      sha256: e936ffa4a0067647cbad38022875c7eea2773b7301f1c2403e5340995083edc2
+    - path: tests/test_geocentric6.py
+      sha256: 7a617dc0c056e4672797bd9188496b0d0c0c2422998b2d48b7da7e715032cfba
+    - path: .github/workflows/geocentric6-lean.yml
+      sha256: e4643a0b8eb61ebd8bef41dff0b3a2cbab670fa5f811b6a67327c51de7292be7
+    - path: research/geocentric6/Discovery.lean
+      sha256: 3319a570a52492819279a2a5cb49b27071375126c0035f39ef2ed21642418c71
+    - path: research/geocentric6/README.md
+      sha256: 4d06c8ca62f8b5269646b57e7871e38a063f693d1bb942aeb788729e1fd8f490
+    - path: research/geocentric6/Replay.lean
+      sha256: acf2b0613440adf2724613e8f3eaafbc0234a7c40370251a08f8a7dfc97d2da9
+    - path: research/geocentric6/attack.py
+      sha256: aa4026397d8a74562b35733346f01018b6fab47fa3193f2238a41448cc3d14c5
+    - path: research/geocentric6/build.sh
+      sha256: d48b84f9857a4385820bcd66cdd6e18c03bf95d340d19a561145b6aadb1cfecc
+    - path: research/geocentric6/cards.txt
+      sha256: 515d0adfcd56a443dc41c92e9d7d4753974a654d4b331d3525aebc11586b32d0
+    - path: research/geocentric6/census.json
+      sha256: 394fe8a61cdb1da4deae3fbea04257447ba957321276e95a2ce179ed01ae1c1c
+    - path: research/geocentric6/check.sh
+      sha256: 9ff69ff7b007a980c10a09caa869da0a8ce9701b30afde7d087dc78f87d11b67
+    - path: research/geocentric6/collect.py
+      sha256: ebf6348a52cd6ba56a227534b81b9d54a24b289c6b3fcc664adc29b29edf60b9
+    - path: research/geocentric6/panel.py
+      sha256: 925f81b03e36662d6495ed03eccb0f931a6ec120293fe4b3f0d8a34c14aa9b30
+    - path: research/geocentric6/report.json
+      sha256: afec5601f27b0839737524c9e7aa8f061edc3ddb55259fccd79aa028c24e736e
+    - path: research/geocentric6/score.py
+      sha256: 79d54808d97fb1efecfe23fb508fb065655f9151918cb5114651110735f09a4e
+    - path: research/geocentric6/seat0.csv
+      sha256: c30b1c193b29039af2af7f9fb08db80eb42fb63f9def5714d5195d3e787671b0
+    - path: research/geocentric6/seat1.csv
+      sha256: 5c92780d7e8d1da16f171a22eb6344581971ab94266761894bee36835c7a3a48
+    - path: research/geocentric6/seat2.csv
+      sha256: 1bdc71b6851ffe321b0c02baebbfd6bcbcf4e1bd9203dad07da665a43a8da1da
+    - path: research/geocentric6/seat3.csv
+      sha256: 7dc082c844176b9f9f9397a5514d525f860634c4e4387842ce300406741a65a9
+    - path: research/geocentric6/seat4.csv
+      sha256: 4fffd54fa69c077aecf421660475ce93ae1c595ce9c80dd08a9afabdac106260
+    - path: research/geocentric6/seat5.csv
+      sha256: 3e1fbe155ba179d010025cd07a64fe3492d4c9f7b68522e174afa439df5456eb
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown
+  notes: >-
+    Same-author implementations. External reproduction pending.
+    Synthetic logs exposed a field index error during collection.
+    Only the offline reader was corrected, with no change to live
+    execution, registered prompts, criteria or number of trials.
+    The teaching audit and reflected example are exploratory.
+    The favorite is an assigned preference. Rationalization under
+    this specific utility family cannot identify internal motives.

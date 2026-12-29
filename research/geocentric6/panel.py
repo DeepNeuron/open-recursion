@@ -178,11 +178,11 @@ def load(folder, s):
 
         def request(meta, msg):
             row = next(rows, [])
-            if len(row) != 6 or row[:4] != meta:
+            if len(row) != len(HEADER) or row[:5] != meta:
                 raise ValueError("wrong prompt or history")
             if msg[0] == "m":
-                return row[4:5] if not row[5] else []
-            return row[4:]
+                return row[5:6] if not row[6] else []
+            return row[5:]
 
         result = execute(s, request)
         if next(rows, None) is not None:
