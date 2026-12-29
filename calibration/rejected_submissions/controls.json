@@ -1,0 +1,90 @@
+{
+  "attribution": {
+    "candidate": 1,
+    "ruled-out": 1,
+    "unresolved": 254
+  },
+  "bounds_checked": 285,
+  "completions": 8099,
+  "counterfactuals": [
+    {
+      "merge_without_rule": false,
+      "observed": {
+        "identical_on_main": false,
+        "record_failure": true
+      },
+      "prevented": 0
+    },
+    {
+      "merge_without_rule": true,
+      "observed": {
+        "identical_on_main": false,
+        "record_failure": true
+      },
+      "prevented": 1
+    }
+  ],
+  "intervention": [
+    {
+      "flips": false,
+      "off": [],
+      "on": [],
+      "other_error": false,
+      "pair": "same"
+    },
+    {
+      "flips": false,
+      "off": [
+        "REF"
+      ],
+      "on": [
+        "REF"
+      ],
+      "other_error": true,
+      "pair": "same"
+    },
+    {
+      "flips": true,
+      "off": [],
+      "on": [
+        "ARTIFACT"
+      ],
+      "other_error": false,
+      "pair": "different"
+    },
+    {
+      "flips": false,
+      "off": [
+        "REF"
+      ],
+      "on": [
+        "REF",
+        "ARTIFACT"
+      ],
+      "other_error": true,
+      "pair": "different"
+    },
+    {
+      "flips": false,
+      "off": [
+        "SCHEMA"
+      ],
+      "on": [
+        "SCHEMA"
+      ],
+      "other_error": false,
+      "pair": "invalid"
+    },
+    {
+      "flips": false,
+      "off": [
+        "SCHEMA"
+      ],
+      "on": [
+        "SCHEMA"
+      ],
+      "other_error": true,
+      "pair": "invalid"
+    }
+  ]
+}

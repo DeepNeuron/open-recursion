@@ -1,0 +1,17 @@
+id: H-8322
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  At least one observed submission fails the record-validation step with
+  a corroborated new within-result digest conflict and the exact conflicting
+  bytes do not appear under that path on main by the study cutoff.
+falsification_criteria:
+  - With complete evidence on at least 30 distinct failed PR heads, no qualifying event contradicts this bounded existential claim.
+  - Otherwise withhold a negative finding. Neither outcome establishes that CI caused non-merge.
+prereg: [PRE-8322]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown

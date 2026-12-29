@@ -1,0 +1,30 @@
+name: shadowrule-step4
+on:
+  pull_request:
+    paths:
+      - 'calibration/rejected_submissions/**'
+      - 'hypotheses/H-8322.yaml'
+      - 'prereg/PRE-8322.yaml'
+      - 'results/RES-8322.yaml'
+      - 'tests/test_rejected_submissions.py'
+      - '.github/workflows/shadowrule-step4.yml'
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r tools/requirements.txt
+      - run: python -m pytest -q tests/test_rejected_submissions.py
+      - run: python -m calibration.rejected_submissions.pilot
+      - run: python -m calibration.rejected_submissions.challenge
+      - run: python tools/verify_artifacts.py results/RES-8322.yaml --artifact-root .
