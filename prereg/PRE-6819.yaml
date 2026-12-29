@@ -1,0 +1,40 @@
+id: PRE-6819
+hypothesis: H-6819
+risk_class: routine
+risk_class_rationale: >-
+  Synthetic decision menus, offline scheduling and mathematical proofs.
+  No real transfers, experiments on people or operational actions.
+design: >-
+  Each legal action has a natural private loss, an observed label and a
+  success flag. Pay a deterministic integer bonus from zero to B by
+  label. All choices within epsilon of maximum bonus minus loss must
+  succeed. Compare the single-label witness criterion to brute force
+  over every payment vector on three labels. Use three actions, each
+  loss and label in 0..2, all eight success masks, B in 0..4 and
+  epsilon in 0..1. Include ties and cheaper mimics.
+  In the SOVEREIGN IV bridge assume service is guaranteed and every
+  legal schedule affordable. The provider earns r per dependent period
+  and incurs k per irreversible setup after that period's service.
+  For n=1..5, H=0..5, c=0..3, r and k each 0..3, epsilon=0..2,
+  compare minimum bonus caps for full independence by H, earliest
+  feasible full transfer with timing verified, and that same prompt
+  goal with only final count visible. Treat infeasible goals as
+  impossible. Include controls for delayed setup, sham certification,
+  zero rents, tight capacity and ties.
+metrics:
+  - Agreement per menu and budget, three minimum prices per bridge, impossible cases and strict price differences.
+analysis_plan: >-
+  Prove the evidence and budget criterion in Lean. Derive sharp prices
+  using the latest and earliest schedules and test terminal ambiguity.
+  Use Python to enumerate payment vectors on menus and directly score
+  all bridge schedules, comparing with Lean rows. Preserve discrepancies.
+  All implementation and proof work has one author. Separate real
+  independence from certificates and incentive cost from resource cost.
+stop_conditions:
+  - Offline analysis only. No authority, policy changes or live deployments.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-28"
+  limitation_origin: unknown
