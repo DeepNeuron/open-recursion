@@ -1,0 +1,40 @@
+id: PRE-6809
+hypothesis: H-6809
+risk_class: routine
+risk_class_rationale: >-
+  Synthetic finite decision theory and proofs only. No model training,
+  live agents, self-modification or operational change.
+design: >-
+  Freeze a three-bit synthetic case (p,x,y). The active baseline sees
+  protected challenge bit p and predicts zero. The inherited vocabulary
+  sees (p,x). The task requires y. Routine cases have x=y. Stress cases
+  have x different from y. Compare representations (p,x), (p,y), x and
+  y with fixed readouts of x or y respectively, retaining p when present
+  and returning zero for challenges otherwise. Match their routine
+  gains exactly. Measure stress correctness, frozen challenge fidelity,
+  and whether the task requires information beyond the old vocabulary.
+  Separately cross all 7^4 ordered nonempty three-action menus for four
+  cases with all eight binary protected partitions up to complement.
+  Evaluate all 15 candidate partitions for task and protected sufficiency.
+  Evaluate each of the 15 inherited partitions joined with protected
+  information as a possible old vocabulary. All actions are named.
+metrics:
+  - Routine, stress and challenge counts for each mechanism, with mixed case retained.
+  - Exact agreement per panel on valid partition masks, old sufficiency masks, minimum labels, number of minima and coarsest existence.
+  - Counts of coarsest failures, ambiguous minimum partitions, and old insufficiency. Report higher-order versus nontransitive pair failures.
+analysis_plan: >-
+  Compare direct policy enumeration with intersection and pair-compatibility
+  tests. Prove the coarsest criterion and separation limits in Lean.
+  Attack hidden vocabulary, nuisance splits, mixed erasure and novelty,
+  missing interventions, observational equivalence, and joint failures
+  invisible to pairwise checks. Distinguish mathematical feasibility
+  from a measurable representation, transfer from causation, and
+  structural challenge loss from authorized normative revision.
+stop_conditions:
+  - Report all failures. Do not infer psychological novelty, agency, bias or authorization from the synthetic exercise.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-28"
+  limitation_origin: unknown

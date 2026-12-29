@@ -1,0 +1,44 @@
+{
+  "arms": [
+    [
+      2,
+      2,
+      8
+    ],
+    [
+      4,
+      0,
+      8
+    ],
+    [
+      4,
+      4,
+      8
+    ],
+    [
+      4,
+      0,
+      4
+    ],
+    [
+      4,
+      4,
+      4
+    ]
+  ],
+  "kinds": {
+    "coarsest": 15176,
+    "joint_conflict": 228,
+    "nontransitive": 3804
+  },
+  "minimum_labels": {
+    "1": 721,
+    "2": 10387,
+    "3": 7500,
+    "4": 600
+  },
+  "multiple_minima": 3960,
+  "old_insufficient": 60864,
+  "panels": 19208,
+  "unique_minimum_without_coarsest": 72
+}

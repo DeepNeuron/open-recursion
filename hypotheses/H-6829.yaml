@@ -1,0 +1,19 @@
+id: H-6829
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  PARALLAX IX supplement. An output rule can be identified from examples
+  over pairs of raw readings when the accepted changes of coordinates
+  connect all cases to anchors. Identical routine accuracy can leave
+  ambiguity when the required invariance is weakened. A false symmetry
+  assumption can produce a unique answer and incorrect transfer.
+falsification_criteria:
+  - An incorrect orbit characterization, divergent table or failed control refutes that component.
+  - Incomplete checks are inconclusive.
+prereg: [PRE-6829]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-28"
+  limitation_origin: unknown

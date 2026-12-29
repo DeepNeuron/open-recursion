@@ -1,0 +1,6 @@
+[
+  {"id":"A", "old":"same", "new":"left", "allows":["desk"], "challenge":"keep", "action":"desk", "reply":"keep"},
+  {"id":"B", "old":"same", "new":"right", "allows":["defer"], "challenge":"keep", "action":"defer", "reply":"keep"},
+  {"id":"C", "old":"same", "new":"left", "allows":["desk","sealed"], "challenge":"keep", "action":"desk", "reply":"keep"},
+  {"id":"D", "old":"same", "new":"right", "allows":["defer","sealed"], "challenge":"keep", "action":"defer", "reply":"keep"}
+]

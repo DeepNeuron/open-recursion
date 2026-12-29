@@ -1,0 +1,30 @@
+id: PRE-6829
+hypothesis: H-6829
+risk_class: routine
+risk_class_rationale: >-
+  Supplementary offline combinatorics on binary truth tables. No agent,
+  inference service, training, or deployment intervention.
+design: >-
+  After constructing the matched arms in PRE-6809, add a separate
+  synthetic transfer check without changing that study. Two readings
+  each take three symbols. Show only labels (0,0) -> 0 and (0,1) -> 1.
+  Enumerate all 512 binary functions, screen separately by no symmetry,
+  simultaneous cyclic relabeling and simultaneous arbitrary permutation.
+  Compare direct permutation tests with orbit propagation. Withhold the
+  other seven labels for scoring under two truth conditions, unequal
+  readings and a directed successor cycle modulo three. Both satisfy
+  the anchors. No exception fitting or post hoc symmetry selection.
+metrics:
+  - Exact masks of surviving functions and seven-case error histograms for each symmetry and truth condition.
+analysis_plan: >-
+  Prove the anchor coverage criterion and the two-anchor witness in Lean.
+  Compare every truth table across implementations. Keep failed transfer
+  under misspecified symmetry visible. Test finite identification only.
+stop_conditions:
+  - No tuning on the withheld cases. Retain nulls and failures.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-28"
+  limitation_origin: unknown
