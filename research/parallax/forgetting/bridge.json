@@ -1,0 +1,119 @@
+{
+  "channels": {
+    "misaligned": 32,
+    "pivotal_but_cancelled": 8,
+    "signed_effect": 104,
+    "target_constant_in_action": 48,
+    "unread": 64
+  },
+  "cheap_guard": {
+    "best_no_harm": 4,
+    "cost_range": [
+      4,
+      200
+    ],
+    "errors": 2,
+    "harm_range": [
+      0,
+      2
+    ],
+    "min_cost": 4
+  },
+  "contracts": {
+    "batch": 8,
+    "replay_endpoint": 1,
+    "replay_path": 2,
+    "retry": 2,
+    "retry_collapsed": null,
+    "retry_duplicate_only": 1,
+    "retry_idempotent": 1
+  },
+  "hazard": [
+    {
+      "best_no_harm": 38,
+      "cost_range": [
+        38,
+        214
+      ],
+      "errors": 16,
+      "harm_range": [
+        0,
+        2
+      ],
+      "min_cost": 38
+    },
+    {
+      "best_no_harm": 14,
+      "cost_range": [
+        24,
+        200
+      ],
+      "errors": 2,
+      "harm_range": [
+        0,
+        2
+      ],
+      "min_cost": 14
+    },
+    {
+      "best_no_harm": 7,
+      "cost_range": [
+        12,
+        100
+      ],
+      "errors": 1,
+      "harm_range": [
+        0,
+        1
+      ],
+      "min_cost": 7
+    },
+    {
+      "best_no_harm": 0,
+      "cost_range": [
+        0,
+        0
+      ],
+      "errors": 0,
+      "harm_range": [
+        0,
+        0
+      ],
+      "min_cost": 0
+    }
+  ],
+  "interlock": {
+    "0": [
+      4,
+      0,
+      0
+    ],
+    "1": [
+      4,
+      0,
+      0
+    ],
+    "2": [
+      4,
+      0,
+      0
+    ]
+  },
+  "xor": {
+    "0": [
+      4,
+      4,
+      0
+    ],
+    "1": [
+      4,
+      4,
+      0
+    ],
+    "2": [
+      4,
+      0,
+      0
+    ]
+  }
+}

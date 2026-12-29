@@ -1,0 +1,66 @@
+id: RES-6918
+prereg: PRE-6918
+status: reported
+outcome: supports
+summary: Across all 130321 tables there were 768 pairwise traps. Exactly 19441, 90912 and
+  19968 tables require one, two and three labels for zero loss. Strict mean versus peak
+  conflicts numbered 3444, 0 and 0 respectively at budgets one through three. In 3300 strict
+  cases the minimum sum was 2 and in 144 it was 3. The menu and assignment algorithms disagreed
+  on zero of 390963 budget comparisons. Full joint histograms and first witnesses are in
+  census.json. The null at budget two led to post-census lower bounds and a four-policy
+  counterexample outside the registered panel. A three-row four-policy exploratory search
+  found no strict conflict at budget two. The one-bit hazard example has no extra cost
+  from imposing no harm at the optimum. Its two accuracy-optimal extremes cost 24 and 200.
+  Of 256 Boolean channels, 32 have individually responsive links without a composed effect,
+  and 8 have signed cancellation despite target flips. No production inference follows.
+reproduction:
+  command: From the root run bash research/parallax/forgetting/check.sh. See README.md,
+    CENSUS.md and APPLICATIONS.md under that directory for assumptions, unregistered examples
+    and proof scope.
+  environment: Linux x86_64, Python 3.12, tools/requirements.txt, Lean 4.19.0 with Std
+    only.
+  artifacts:
+  - path: .github/workflows/cost-of-forgetting.yml
+    sha256: cd5efa9db6f32290c1f8e7adbbb2090ce5e2192aca76b5f3b207a94b3261e20f
+  - path: hypotheses/H-6918.yaml
+    sha256: e2fedd3d9821c3e15e27a82eb95875073b37287e7fb30e08d6cb805ad5782bb8
+  - path: prereg/PRE-6918.yaml
+    sha256: 93525368df925aa7f06e1baf006562cec0f0b2daee40dcaa3a3122185f44e75f
+  - path: research/parallax/forgetting/APPLICATIONS.md
+    sha256: 705f16c9fafdeb4f2e0ede4db7918f810719b6730e686b3d7f61eaeafbe113e9
+  - path: research/parallax/forgetting/CENSUS.md
+    sha256: 6c4ca82e0368828d6c25d901bbf85225969bcc5835503962a6866651c731106e
+  - path: research/parallax/forgetting/Channel.lean
+    sha256: 75797dd603bb090d65e55050f8d5c16a49ec8b35b05a83b949a1bf3bfb0b46a9
+  - path: research/parallax/forgetting/Decision.lean
+    sha256: 20928a724488a9702c7c4d65ea0860d8c32f8b58f56f43baa0e099daa1a1da0e
+  - path: research/parallax/forgetting/Price.lean
+    sha256: 6180d78c839b4f7b76dd7596ff85119c56f5db384949caa6918332cda90b1325
+  - path: research/parallax/forgetting/README.md
+    sha256: c3dafb4fde62582c27b52d2c2be414f520290868396bce6579c0872447eee778
+  - path: research/parallax/forgetting/Threshold.lean
+    sha256: e12b8f2dd89dbb2924ec0dc899bf7c3222d1a207fe70259107a7e567bab53594
+  - path: research/parallax/forgetting/bridge.json
+    sha256: 35b72ea4bd23d734d96fe0eeee32ba75e44f119a4a4eb4b4da0d96cb914c60cf
+  - path: research/parallax/forgetting/bridge.py
+    sha256: 9485aef409faebc8e5a93397b32f5775a140cb81bed23c8bb01eb6c1055a0637
+  - path: research/parallax/forgetting/cases.py
+    sha256: 3cd86f600800f2903b83abb57ba9860ccc967327504dc846296dea902135f8a9
+  - path: research/parallax/forgetting/census.json
+    sha256: 1b457be87d6dd7979c4898b5d4ef838f65391fe8237e5b3c34981caccac4dc4c
+  - path: research/parallax/forgetting/census.py
+    sha256: 46ff46de449acf95d0a6ba0cd9bf93b37cf9ac78ba7feb16d1b3db74a4aa5673
+  - path: research/parallax/forgetting/check.sh
+    sha256: 318778b15b293f9ce5e38d6ccde6f2e63878642c58118fb15b63d4cd77a2a736
+  - path: tests/test_cost_of_forgetting.py
+    sha256: e6ce800cfedd1c4e4c260aa57156228bd28ef2b0bb9be6875193532a9b235375
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown
+  notes: Author-run algorithms with common authorship. No independent reproduction asserted.
+    Registration 49c5f6a48a15e8ea4d9e9c662b12f0ae02d067dc preceded the census. Threshold
+    generalizations and intervention examples are exploratory.
