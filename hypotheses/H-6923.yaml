@@ -1,0 +1,20 @@
+id: H-6923
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  In the balanced six-site commitment model, equal access to both
+  decisions permits unanimity in either direction without net preservation
+  bias. Silencing erasures shifts choices toward preservation in the
+  full cohort, with a reflected effect when preservers are silenced.
+  A changing weight driven by past majorities permits strict reversals
+  at fixed baseline and current peer while retaining ensemble symmetry.
+falsification_criteria:
+  - Refute for any specified graph without both equal-access extremes, with asymmetric equal-access or majority histograms, or without the strict predicted shifts and reflection.
+  - Refute the reversal claim if no two reachable majority histories reverse a strict decision with the same baseline and current peer.
+prereg: [PRE-6923]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown

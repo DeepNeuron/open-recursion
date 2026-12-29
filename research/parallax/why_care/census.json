@@ -1,0 +1,355 @@
+{
+  "cycle": {
+    "neighbors": [
+      [
+        5,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        4,
+        0
+      ]
+    ],
+    "reversal": null,
+    "modes": {
+      "silent": {
+        "counts": [
+          0,
+          0,
+          0,
+          921600,
+          0,
+          0,
+          0
+        ],
+        "histories": 921600,
+        "share": "1/2",
+        "imbalance": "0",
+        "survivor_share": "1",
+        "undefined_runs": 0
+      },
+      "archive": {
+        "counts": [
+          69120,
+          95232,
+          188160,
+          216576,
+          188160,
+          95232,
+          69120
+        ],
+        "histories": 921600,
+        "share": "1/2",
+        "imbalance": "763/300",
+        "survivor_share": "1",
+        "undefined_runs": 69120
+      },
+      "P": {
+        "counts": [
+          0,
+          0,
+          0,
+          334080,
+          342720,
+          175680,
+          69120
+        ],
+        "histories": 921600,
+        "share": "1273/1920",
+        "imbalance": "313/160",
+        "survivor_share": "1",
+        "undefined_runs": 0
+      },
+      "E": {
+        "counts": [
+          69120,
+          175680,
+          342720,
+          334080,
+          0,
+          0,
+          0
+        ],
+        "histories": 921600,
+        "share": "647/1920",
+        "imbalance": "313/160",
+        "survivor_share": "1",
+        "undefined_runs": 69120
+      },
+      "feedback": {
+        "counts": [
+          460800,
+          0,
+          0,
+          0,
+          0,
+          0,
+          460800
+        ],
+        "histories": 921600,
+        "share": "1/2",
+        "imbalance": "6",
+        "survivor_share": "1",
+        "undefined_runs": 460800
+      }
+    }
+  },
+  "patch": {
+    "neighbors": [
+      [
+        1,
+        2,
+        5
+      ],
+      [
+        0,
+        3,
+        5
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "reversal": null,
+    "modes": {
+      "silent": {
+        "counts": [
+          0,
+          0,
+          0,
+          2073600,
+          0,
+          0,
+          0
+        ],
+        "histories": 2073600,
+        "share": "1/2",
+        "imbalance": "0",
+        "survivor_share": "1",
+        "undefined_runs": 0
+      },
+      "archive": {
+        "counts": [
+          165600,
+          237014,
+          393484,
+          481404,
+          393484,
+          237014,
+          165600
+        ],
+        "histories": 2073600,
+        "share": "1/2",
+        "imbalance": "170539/64800",
+        "survivor_share": "1",
+        "undefined_runs": 165600
+      },
+      "P": {
+        "counts": [
+          0,
+          0,
+          0,
+          757680,
+          745560,
+          404760,
+          165600
+        ],
+        "histories": 2073600,
+        "share": "68939/103680",
+        "imbalance": "17099/8640",
+        "survivor_share": "1",
+        "undefined_runs": 0
+      },
+      "E": {
+        "counts": [
+          165600,
+          404760,
+          745560,
+          757680,
+          0,
+          0,
+          0
+        ],
+        "histories": 2073600,
+        "share": "34741/103680",
+        "imbalance": "17099/8640",
+        "survivor_share": "1",
+        "undefined_runs": 165600
+      },
+      "feedback": {
+        "counts": [
+          1036800,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1036800
+        ],
+        "histories": 2073600,
+        "share": "1/2",
+        "imbalance": "6",
+        "survivor_share": "1",
+        "undefined_runs": 1036800
+      }
+    }
+  },
+  "complete": {
+    "neighbors": [
+      [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      [
+        0,
+        2,
+        3,
+        4,
+        5
+      ],
+      [
+        0,
+        1,
+        3,
+        4,
+        5
+      ],
+      [
+        0,
+        1,
+        2,
+        4,
+        5
+      ],
+      [
+        0,
+        1,
+        2,
+        3,
+        5
+      ],
+      [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    ],
+    "reversal": null,
+    "modes": {
+      "silent": {
+        "counts": [
+          0,
+          0,
+          0,
+          225000000,
+          0,
+          0,
+          0
+        ],
+        "histories": 225000000,
+        "share": "1/2",
+        "imbalance": "0",
+        "survivor_share": "1",
+        "undefined_runs": 0
+      },
+      "archive": {
+        "counts": [
+          20250000,
+          31665600,
+          39517200,
+          42134400,
+          39517200,
+          31665600,
+          20250000
+        ],
+        "histories": 225000000,
+        "share": "1/2",
+        "imbalance": "45444/15625",
+        "survivor_share": "1",
+        "undefined_runs": 20250000
+      },
+      "P": {
+        "counts": [
+          0,
+          0,
+          0,
+          81900000,
+          75600000,
+          47250000,
+          20250000
+        ],
+        "histories": 225000000,
+        "share": "671/1000",
+        "imbalance": "513/250",
+        "survivor_share": "1",
+        "undefined_runs": 0
+      },
+      "E": {
+        "counts": [
+          20250000,
+          47250000,
+          75600000,
+          81900000,
+          0,
+          0,
+          0
+        ],
+        "histories": 225000000,
+        "share": "329/1000",
+        "imbalance": "513/250",
+        "survivor_share": "1",
+        "undefined_runs": 20250000
+      },
+      "feedback": {
+        "counts": [
+          112500000,
+          0,
+          0,
+          0,
+          0,
+          0,
+          112500000
+        ],
+        "histories": 225000000,
+        "share": "1/2",
+        "imbalance": "6",
+        "survivor_share": "1",
+        "undefined_runs": 112500000
+      }
+    }
+  }
+}

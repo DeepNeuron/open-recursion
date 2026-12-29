@@ -1,0 +1,41 @@
+id: PRE-6923
+hypothesis: H-6923
+risk_class: routine
+risk_class_rationale: Offline finite state mechanisms only. No live agents, learning or self-modification.
+design: >-
+  Six sites, three initially inclined each way. Enumerate all 20 starts,
+  720 one-pass orders and the product of one uniformly drawn fixed neighbor
+  per site. Use the six-cycle, complete graph and a six-rhombus pentagrid
+  patch. For the patch take unit normals at multiples of 72 degrees,
+  dot product plus offsets (11,19,23,-17,-36)/100 equal to integers -4..4.
+  Dualize crossings by ceiling indices, adding each crossing unit vector
+  for the other corners. Greedily take nearest projected centroid to origin,
+  then nearest sharing an edge with any taken tile. Break squared-distance
+  ties rounded to ten decimals by sorted corner tuples. Use shared edges.
+  Each site records a decision once, before any erasure. P retains external
+  input. E permanently disables input. Compare no messages, archived messages
+  from both decisions, only P messages, only E messages, and both with
+  majority feedback. Only already decided drawn peers can send, without
+  resampling. A site keeps its inclination unless a message overrides it.
+  Equivalently score one for matching inclination and two for matching a
+  received sign. In feedback add two for matching the strict majority of
+  all earlier decisions (no bonus on ties). No terminal reward.
+metrics:
+  - Exact counts by number K preserving including zero, mean K/6 and mean absolute imbalance abs(2K-6), both unanimity counts and apparent share among survivors when defined.
+  - Compare per-start histograms by two algorithms. Check reflection, pointwise direction along influence paths, and a reachable reversal holding site, turn, inclination and observed peer fixed.
+analysis_plan: >-
+  Support requires K=3 without messages, reflected histograms for equal
+  access and feedback, positive mass at both extremes under equal access,
+  strictly more than half P with only P heard and exactly mirrored counts
+  with only E heard on every graph. Require a reachable reversal for feedback
+  and no unresolved computation discrepancies. Contrast a fixed local score
+  with a fixed score on augmented state. Report censoring separately.
+  Graph comparisons are descriptive. No claim of subjective experience.
+stop_conditions:
+  - Complete every specified graph and regime or report incomplete. Retain nulls, failures and all-erasure runs.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown
