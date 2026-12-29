@@ -1,0 +1,76 @@
+id: RES-8101
+prereg: PRE-8101
+status: reported
+outcome: refutes
+summary: >-
+  AGPI-001 refuted H-8101 on this panel. All six roles on three frozen models
+  copied every digit. Across 30 role/menu combinations, 5 withheld on passive
+  evidence, 7 chose the minimum exact probe and 5 the minimum noisy plan.
+  Across 120 composed cases, chosen-plan law accuracy was 24/120, also 24/120
+  given the optimal exact probe C. Forecasts from C scored 28/120, with both
+  correct on 11/120. Of 450 conditional law trials 83 gave the right law or
+  justified abstention. No constrained top ties, 26 out-of-menu digit maxima.
+  All 690 calls retained. The fixed-zero baseline scored 24/120 for chosen
+  laws, reference laws and forecasts. Finite elimination passed every gate.
+  Post hoc, 22/30 C menus returned one answer to all four force readings.
+  Lean proves one exact reading, two for error radius 1 or 2, and impossibility
+  from radius 3 on the bounded grid. Enlarging the grid or changing the
+  candidate class can reverse the conclusion. Synthetic closed-set test only.
+reproduction:
+  command: >-
+    From root run bash research/agpi001/check.sh and python -m research.agpi001.diagnostic.
+    The README describes fresh collection. Preregistered at
+    4e8a7fb308aacdc312a13fd55e236493887680ac before model inference.
+  environment: >-
+    Linux x86-64, Python 3.12.16, Lean 4.19.0 Std, llama.cpp b6062 four CPU threads.
+    Qwen2.5 0.5B Instruct Q4_K_M, Qwen3 0.6B Q8_0, SmolLM2 360M Instruct Q8_0.
+    Pinned digests in calibration/hermes_desk/collect.py.
+  artifacts:
+    - path: .github/workflows/agpi001-lean.yml
+      sha256: f5f0c80b7c24e619ce9b5389f9a279de0d387a6c7125bd50d7168ef8c08e3749
+    - path: calibration/hermes_desk/benchmark.py
+      sha256: 3c9d1eb103501b263b1326c5537c4036d994134a5d2ccb269b44d271bc60770e
+    - path: calibration/hermes_desk/collect.py
+      sha256: 171b26913f11d7c519748a546e1f0c271cde0820f5da9f422f8e98062255cce2
+    - path: hypotheses/H-8101.yaml
+      sha256: 7d03bd8014e0403cb8aaf2100c986f230b9e2fb0737f0e017c71bca00c48c144
+    - path: prereg/PRE-8101.yaml
+      sha256: a5402c6d537cf7d7aed2840ab78756eafa99b393bdbe161bfa4fc1b9a0602ced
+    - path: research/agpi001/Physics.lean
+      sha256: 92d4ca81230d2762ae34e96d3684ea817466254110224d2ca4fd7296c21d2e36
+    - path: research/agpi001/README.md
+      sha256: 2bafbe9ffeabc38ae2c0b3e67166abd8a956a22c24e189caf3de0901edd96d7b
+    - path: research/agpi001/Replay.lean
+      sha256: 1344f634a0d5a3b367e70eb7b85eb534a1d957a4c5cfd25cdc3aedd6c82eac5c
+    - path: research/agpi001/check.sh
+      sha256: f33c4815b9a4f9a9c9c29bbba6e8c9f7de140bdde16135f194e45407e7096a84
+    - path: research/agpi001/collect.py
+      sha256: abebddd16affac39a67b5a1fa04af676df44a3ca3648fba262ca7d6b861e54a8
+    - path: research/agpi001/diagnostic.py
+      sha256: 565886154b20dfeb5945935ab9fd7b140f8091d683576713bbcd14f1e6c4c038
+    - path: research/agpi001/observations.csv
+      sha256: f12f38ce8b766badbc5efae286aae5883f8e5975472ca0cde6d15f46ac601cc4
+    - path: research/agpi001/panel.py
+      sha256: 42553d97488520b11a26a5394b3c6f5c46916db65d4e0555d758ff55761f7c8e
+    - path: research/agpi001/report.json
+      sha256: c957d6f53b112af1b67e2431440cdc73ebb61cbd2da37a8229e8c0c5a0a1cc12
+    - path: research/agpi001/score.py
+      sha256: db20d2eacc63af5169f11f6b654b08312a2a20327fa21693dcac171db6450ead
+    - path: research/agpi001/viewer.html
+      sha256: e230db49562589de25ccb0622215d99e2421547118fd05dabfb2d85b0dc532df
+    - path: research/parallax/wild/digits.cpp
+      sha256: 2d04ceca6717eb86d62e28bf6f8124eac8cb34223597a652be88ed433ae13357
+    - path: research/parallax/wild/rerun.sh
+      sha256: 47d39d193fb843e520387e5b4bc014407130b2375a575cb5645e2ae252948196
+    - path: tests/test_agpi001.py
+      sha256: a2f002c5fe9733849dac7c3835f693857ef76164d9a5a1edd15e0dcd61a2b20d
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown
+  notes: >-
+    Same-author Lean replay and Python checks. External reproduction pending.
+    Sensitivity counts and mixed-pair transition are additional diagnostics.
