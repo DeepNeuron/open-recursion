@@ -1,0 +1,17 @@
+id: H-3528
+class: scientific-hypothesis
+statement: >-
+  Keeping all four cubic-branch counts permits a bounded physical
+  readout of degree below 89 with the h=21 wave projection on levels
+  6 through 9 and pointwise ABAB reversal.
+status: preregistered
+stated_by: codex-gpt-6
+falsification_criteria:
+  - A physical lower bound of 89 refutes the proposal. A failed restricted search is inconclusive.
+prereg: [PRE-3528]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown

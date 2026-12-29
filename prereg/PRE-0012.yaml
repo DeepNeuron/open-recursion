@@ -1,0 +1,45 @@
+id: PRE-0012
+hypothesis: H-0013
+risk_class: routine
+risk_class_rationale: >-
+  Local constrained receipt classification on synthetic inputs. No model
+  tools, training, changes to model parameters, brokerage or market access.
+evaluation_data_sha256: 30d0ca108e88108e697ef9d846e2eb35c3e8481fbfe056e9328f6ba0a4acc9cc
+design: >-
+  Freeze calibration/hermes_desk/p015. Use p014/panel.json unchanged,
+  three blocks of eight tapes in order. Run original then faulty feeds
+  for each tape. Before each block replace six seat profiles from four
+  separate balanced probes per seat per task in p015/probes.json
+  (SHA256 655a5e56e5cab56a38688f72d1446f87ee6e12291ab2192abcd434d111d4dff7).
+  PRE-0011 seats, models and CPU inference settings. Ask each question
+  twice with reversed semantic option order. A stable correct pair earns
+  one point. Qualify separately for time and cancellation by correctly
+  rejecting both invalid probes and passing at least one valid probe.
+  Pick the best qualified score with cyclic ties from the original seat.
+  Ask all original seats as fixed controls and ask the selected delegate
+  separately when different. Never route on current outputs, metadata,
+  price, lineage or market keys. On no qualification or unstable delegate
+  use the structured field for that check alone. Both checks must pass.
+  Use PRE-0011 arithmetic, source conflict handling, paired Hermes MCP
+  visibility passes and full tape grading. Record all responses and routes.
+metrics:
+  - Primary correct out of 24 for delegated versus metadata on faulty disclosed panels. Report paired wins, losses, ties, false buys and missed buys.
+  - Report original and masked variants, numerical majority, trace, fixed owners and delegation with no fallback (withhold unresolved fields).
+  - Report probe profiles, delegation coverage, reassignments, instability and metadata fallback by task, token counts and summed inference times.
+analysis_plan: >-
+  Higher primary accuracy supports H-0013, lower refutes it and equal
+  totals are inconclusive. A tie with full fallback demonstrates no model
+  benefit. Probe scores are small-sample routing heuristics. Comparisons
+  against fixed seats also change fallback unless using the no-fallback
+  control. Same contributor designed and grades. Repeated texts and known
+  panels preclude independent generalization or profitability claims.
+stop_conditions:
+  - Commit before inference. One run, 288 probe calls plus 1152 fixed and zero to 1152 reassigned calls, 96 audits. No output-based retries.
+  - Stop for invalid response, service error, incomplete graph, label leakage, operator request or 1500 seconds. Retain partial records and report failure without a primary score.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-26"
+  limitation_origin: unknown
+  notes: New semantic labels and task split. No PARALLAX-015 model outputs before registration.

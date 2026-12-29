@@ -1,0 +1,3 @@
+{"id":"anchor/native/quotes/draft","seat":"quotes","model":"qwen","input":"343bb6aef1ea1ab3d2ebd10a2c0c8fd6b99e9f8f027374e4fd82956c40f8334f","answer":"ABCD","ms":2458,"in_tokens":183,"out_tokens":4}
+{"id":"anchor/native/quotes/review","seat":"quotes","model":"qwen","input":"d79b48c8ffce30c4ecc54e0e3570fd3908a475aaf1cde05074a0ab4638c6606a","answer":"BLIND","ms":503,"in_tokens":226,"out_tokens":3}
+{"id":"anchor/native/quotes/witness","seat":"quotes","model":"qwen","input":"5c6702e01a1e77e859b91c5edc405bb4baf764d0dd4de240431aa6bc26072279","answer":"BLIND","ms":819,"in_tokens":228,"out_tokens":3}

@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PARALLAX-019 · When the council agrees</title>
+<style>
+:root{color-scheme:dark;--mint:#82f8cd;--ice:#a7cafd;--dim:#a4b4c6;--edge:#293949;--sand:#ffcb87}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top,#11233270,transparent 55%),#010305;color:#edf4fa;font:16px/1.48 system-ui}
+#sky{position:fixed;inset:0;z-index:-1;pointer-events:none}
+main{margin:auto;width:min(1030px,94%);padding:19px 0 36px}
+header,nav,.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--edge);padding-bottom:16px}
+header b,.push{margin-right:auto}
+nav{margin-top:18px}
+header i,.green{color:var(--mint);font-style:normal}
+.amber{color:var(--sand)}.blue{color:var(--ice)}
+h1{font-size:clamp(31px,5vw,52px);letter-spacing:-.05em;line-height:1.08;margin:22px 0 12px}
+h2{font-size:20px;line-height:1.28;letter-spacing:-.025em;margin:4px 0 10px}
+small,.tag{font:12px/1.45 ui-monospace,monospace;color:var(--dim)}
+.tag{letter-spacing:.05em;color:var(--mint)}
+p{margin:6px 0 14px;max-width:85ch;color:#c0cfe0}
+button,select{font:14px system-ui;border:1px solid #435264;background:#0b1420;color:#eff6ff;padding:10px 13px;border-radius:5px;cursor:pointer;max-width:100%}
+button:hover,select:hover{border-color:var(--mint)}
+button:focus-visible,select:focus-visible{outline:2px solid white;outline-offset:2px}
+button[aria-pressed=true]{background:#9af9d6;color:#071b1c;border-color:#9af9d6;font-weight:600}
+section{background:#071019f5;border:1px solid var(--edge);padding:19px;margin:17px 0;border-radius:9px}
+article{padding:15px;background:linear-gradient(125deg,#112333,#0d1723);border:1px solid #314154;border-radius:6px}
+article strong{display:block;font-size:22px;letter-spacing:-.025em}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:14px 0}
+.callout{background:#0f2827;border-left:3px solid var(--mint);padding:12px 15px;margin:12px 0}
+[hidden]{display:none!important}
+#request{flex:1;min-width:min(100%,245px)}
+#cells{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin:14px 0}
+#cells button{padding:9px 3px;font:13px ui-monospace,monospace}
+#cells span{display:block;margin-top:5px;font-size:16px}
+#steps{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));margin:14px 0}
+#steps b{font-size:18px;display:block}
+#steps article{min-height:100px}
+#steps small:nth-of-type(2){display:block}#steps strong{text-transform:uppercase;font:13px ui-monospace,monospace;margin-top:8px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+td,th{border-bottom:1px solid var(--edge);padding:9px 6px;text-align:right}
+th{color:var(--dim);font-size:12px;font-weight:500}
+th:first-child,td:first-child{text-align:left}
+td small,th span{display:block}
+tr.selected{background:#13302e}
+summary{cursor:pointer;color:var(--ice);margin:12px 0}
+svg{width:100%;display:block;margin:10px auto}
+.field{fill:none;stroke:var(--ice);stroke-width:2;stroke-linecap:round}
+#lab article p{font-size:14px;margin-bottom:2px}
+a{color:var(--ice)}
+@media(max-width:740px){
+ header .tag{order:3;width:100%}
+ button,select{font-size:13px;padding:9px 7px;flex:auto}
+ #cells{grid-template-columns:repeat(4,1fr)}
+ section,article{padding:12px}
+ #steps{grid-template-columns:1fr}
+ #steps article{min-height:0}
+ #steps b{display:inline;margin-left:6px}
+ .duo{grid-template-columns:1fr}
+ td,th{padding:7px 2px;font-size:11px}
+ td small{font-size:10px}
+}
+</style>
+<canvas id="sky" aria-hidden="true"></canvas>
+<main>
+<header><b><i>✦</i> Open Recursion</b><span class="tag">PARALLAX-019 / COLLECTIVE COGNITIVE INVARIANCE</span><button id="motion">Pause stars</button></header>
+<nav><button id="deskTab" aria-pressed="true">01 · Six-agent council</button><button id="labTab" aria-pressed="false">02 · The 1911 problem</button></nav>
+<div id="desk">
+<h1>Can the next expert catch it?</h1>
+<p>Three venues must each rise at least 3% to trigger a fictional BUY. One agent missed a record. Follow up to three peers as they try to verify it, then change how each peer sees the question.</p>
+<div class="row">
+<select id="panel" aria-label="Feeds"><option value="faults">Faulty feeds</option><option value="original">Original feeds</option></select>
+<select id="request" aria-label="Request"></select>
+<select id="policy" aria-label="Routing policy"></select>
+</div>
+<section>
+<div class="row"><h2 class="push" id="need"></h2><small id="coverage"></small></div>
+<div id="cells"></div>
+<p id="display"></p>
+<div id="steps"></div>
+<div class="callout" id="verdict" role="status"></div>
+<div class="row"><button id="break">Try independent layouts</button><button id="blind">Try both records without agents</button></div>
+<details><summary>What the archive knows</summary>
+<p>Exactly one of two records is valid. The archive perfectly verifies a submitted option. Only a verified choice supplies a price. Sequential search can always find the record in two checks or fewer. A peer may instead decline or repeat a failed choice. Declines consume time and every delivery earns its fee.</p>
+</details>
+</section>
+<section>
+<h2>Which mistakes stay fixed?</h2>
+<p id="base"></p>
+<table><thead><tr><th>Route</th><th>Gain<span>mean</span></th><th>Fixed<span>always</span></th><th>Checks¹<span>mean</span></th><th>Sim $<span>min</span></th><th>Fixed<span>per $</span></th><th>Fixed<span>per min</span></th></tr></thead><tbody id="scores"></tbody></table>
+<p id="lesson"></p>
+<small>¹ Mean checks or consultations per run, including declines. Every row uses eight shared presentations except Independent, which varies all three displays separately across 512 schedules. Dashes indicate unpriced or undefined values.</small>
+<details><summary>How the council delegates</summary>
+<p>Single asks one peer. Skill keeps a fixed ranking from old tasks. Fixed ranks once using past requester failures. Adaptive updates that ranking after each rejection or decline. Cheapest uses quoted fees alone. The two-record control has no assumed price.</p>
+<p>Each display uses the same 24 tapes, six requesters and two requester orders. A robust fix must help the same request every time. Fees and service times average across schedules. Six roles share three local models. Recorded model responses are replayed under alternative routing rules. No real trades or payments.</p>
+</details>
+</section>
+<button id="toLab">What if the archive leaves out the right answer? →</button>
+</div>
+<div id="lab" hidden>
+<h1>What could a council see in 1911?</h1>
+<p class="amber">Thought experiment · idealized predictions, separate from the measured AI run</p>
+<p>Mercury’s resistance has dropped below the instrument’s resolution. Six agents can all fit the curve. What would they predict if we changed the order of cooling and applying a weak magnetic field?</p>
+<section>
+<div class="row" id="protocol">
+<button id="early" aria-pressed="true">Resistance alone</button>
+<button id="cold" aria-pressed="false">Cool first → apply field</button>
+<button id="field" aria-pressed="false">Apply field → cool</button>
+</div>
+<div class="duo">
+<article><small>SHARED MODEL FAMILY</small><strong>Perfect conductor</strong><div id="frozen"></div><p id="lossless"></p></article>
+<article><small>ADDITIONAL HYPOTHESIS</small><strong>Equilibrium exclusion</strong><div id="screen"></div><p id="expulsion"></p></article>
+</div>
+<small>Illustrative bulk cross sections. Blue lines represent a weak magnetic field. Assume equilibrium, a simply connected sample, negligible trapping and measurements well inside the surface.</small>
+</section>
+<section>
+<h2>Let the observation challenge the model</h2>
+<div class="row"><select id="family" aria-label="Model family"><option value="closed">Lossless variants only</option><option value="expanded">Admit equilibrium exclusion</option></select>
+<select id="finding" aria-label="Field-cooled observation" hidden><option value="excluded">Field expelled</option><option value="retained">Field retained</option><option value="unknown">Protocol uncertain</option></select></div>
+<div class="callout" id="standing" role="status"></div>
+<p id="explain"></p>
+<p>Even a unique match here describes bulk behavior. The microscopic mechanism remains open. The rival was supplied by hand. A historical model’s ability to invent it is unknown.</p>
+<small>History · <a href="https://home.cern/science/physics/superconductivity">Mercury, 1911</a> · <a href="https://www.nobelprize.org/uploads/2018/06/schrieffer-lecture.pdf">Meissner effect, 1933</a> · <a href="https://hoffman.physics.harvard.edu/materials/SCintro.php">BCS, 1957</a></small>
+</section>
+<p><a href="https://plato.stanford.edu/entries/hermeneutics/">Hermeneutics</a> gives the council a question to ask itself. Which part of the record did our shared interpretation teach us to ignore?</p>
+</div>
+</main>
+<script>
+/* STARS */
+</script>
+<script>
+const data=/* DATA */null;
+const el=id=>document.getElementById(id);
+const names={single:"Single",cheapest:"Cheapest",skill:"Skill",fixed:"Fixed",adaptive:"Adaptive",enumerate:"Two records",independent:"Independent"};
+const panel=()=>el("panel").value;
+const current=()=>data.examples[panel()][+el("request").value];
+const labels=i=>[i&4?"reversed order":"same order",i&2?"alternate wording":"original wording",i&1?"routine":"urgent"].join(" · ");
+const action=b=>b?"BUY":"WAIT";
+const fmt=n=>n==null?"—":n.toFixed(3);
+let selected=0, independent=false;
+function draw(){
+ const r=current(),k=el("policy").value,paths=r.paths[k],summary=data.summary[panel()];
+ const t=independent?r.witness:paths[selected];
+ el("need").textContent=r.owner+" needs venue "+r.venue.toUpperCase();
+ el("coverage").textContent=paths.filter(p=>p.gain===1).length+" / 8 SHARED DISPLAYS CORRECTED";
+ for(let i=0;i<8;i++){
+   const b=el("cell"+i);
+   b.setAttribute("aria-pressed",String(!independent&&selected===i));
+   b.className=paths[i].gain?"green":"";
+   b.innerHTML="0"+(i+1)+"<span>"+(paths[i].gain?"+1":"0")+"</span>";
+ }
+ el("display").textContent=independent?"One failing schedule with independently varied peer displays.":"All peers · "+labels(selected);
+ el("steps").replaceChildren();
+ t.steps.forEach(([who,choice,status],i)=>{
+   const box=document.createElement("article");
+   const index=independent?parseInt(t.schedule[i],2):selected;
+   box.innerHTML="<small>0"+(i+1)+"</small> <b>"+(who||"Archive check")+"</b><small>"+labels(index)+"</small><strong class="+(status==="verified"?"green":"amber")+">"+choice+" · "+status+"</strong>";
+   el("steps").append(box);
+ });
+ el("verdict").textContent=action(r.before.buy)+" → "+action(t.after.buy)+" · "+(t.gain?"Corrected":t.after.supported?"Evidence sufficient":"Evidence incomplete")+" · Full tape "+action(r.key)+" · "+(k==="enumerate"?"Unpriced":"$"+(t.cents/100).toFixed(2)+" / "+t.seconds+" s");
+ el("break").hidden=!r.witness;
+ el("break").textContent=independent?"Return to shared layouts":"Try independent layouts";
+ el("base").textContent="Requesters alone got "+summary.self.base_correct+" of "+summary.self.n+" decisions right. The council had "+data.examples[panel()].length+" open requests.";
+ el("scores").innerHTML=Object.entries(names).map(([id,title])=>{
+  const v=summary[id];
+  return '<tr class="'+((independent?"independent":k)===id?"selected":"")+'"><td>'+title+'</td><td>'+v.mean_gain.toFixed(1)+'</td><td>'+v.robust+'</td><td>'+v.mean_attempts.toFixed(1)+'</td><td>'+(v.usd==null?"—":"$"+v.usd.toFixed(2)+'<small>'+v.minutes.toFixed(1)+'</small>')+'</td><td>'+fmt(v.per_usd)+'</td><td>'+fmt(v.per_min)+'</td></tr>';
+ }).join("");
+ el("lesson").textContent="Adaptive delegation fixed "+summary.adaptive.robust+" decisions under every shared display and "+summary.independent.robust+" across all independent layouts. Trying both records fixed "+summary.enumerate.robust+".";
+}
+function load(){
+ el("request").replaceChildren();
+ data.examples[panel()].forEach((r,i)=>el("request").add(new Option(r.case+" · "+r.owner+" · "+(r.flip?"B":"A"),i)));
+ const i=data.examples[panel()].findIndex(r=>r.paths.adaptive.every(p=>p.gain)&&r.witness);
+ el("request").value=String(Math.max(i,0));
+ reset();
+}
+function reset(){
+ independent=false;
+ const paths=current().paths[el("policy").value];
+ selected=Math.max(0,paths.findIndex(p=>p.gain&&p.steps.length>1));draw();
+}
+for(const [key,title] of Object.entries(names))if(key!=="independent")el("policy").add(new Option(title,key));
+el("policy").value="adaptive";
+for(let i=0;i<8;i++){
+ const b=document.createElement("button");b.id="cell"+i;b.title=labels(i);
+ b.onclick=()=>{independent=false;selected=i;draw()};el("cells").append(b);
+}
+el("panel").onchange=load;
+el("request").onchange=el("policy").onchange=reset;
+el("blind").onclick=()=>{el("policy").value="enumerate";independent=false;draw()};
+el("break").onclick=()=>{el("policy").value="adaptive";independent=!independent;draw()};
+load();
+let phase="early";
+function diagram(kind){
+ const body='<rect x="108" y="40" width="144" height="92" rx="12" fill="#1a3d49" stroke="#7cf1ce" stroke-width="2"/>';
+ const text=kind==="none"?"Field unmeasured":kind==="through"?"Field retained":"Field excluded";
+ let paths="";
+ for(const y of [52,69,86,103,120]){
+   const out=y<86?y*.42:171-(171-y)*.42;
+   const d=kind==="through"?"M12 "+y+" H348":"M12 "+y+" C88 "+y+" 70 "+out+" 128 "+out+" H232 C290 "+out+" 272 "+y+" 348 "+y;
+   if(kind!=="none")paths+='<path class="field" d="'+d+'"/>';
+ }
+ return '<svg viewBox="0 0 360 196" role="img" aria-label="'+text+'">'+body+paths+'<text x="180" y="186" text-anchor="middle" font-size="15" fill="#d9ebff">'+text+'</text></svg>';
+}
+function lab(){
+ const expanded=el("family").value==="expanded",obs=el("finding").value;
+ for(const id of ["early","cold","field"])el(id).setAttribute("aria-pressed",String(phase===id));
+ el("finding").hidden=phase!=="field";
+ el("frozen").innerHTML=diagram(phase==="early"?"none":phase==="field"?"through":"out");
+ el("screen").innerHTML=diagram(phase==="early"?"none":"out");
+ el("lossless").textContent="The bulk field keeps its initial value once the ideal conductor forms.";
+ el("expulsion").textContent="The bulk expels a sufficiently weak field on reaching the Meissner state.";
+ const v=data.lab[phase][expanded?"expanded":"closed"][phase==="field"?obs:"default"];
+ const words={underdetermined:"Several descriptions fit",audit_measurement:"Audit the protocol",no_fit:"No offered description fits",compatible_description:"One description fits"};
+ el("standing").textContent=words[v.status]+" · Mechanism unresolved";
+ el("explain").textContent=v.status==="audit_measurement"?"Recover the preparation order before judging which prediction failed.":v.status==="no_fit"?"Preserve the observation and check the instrument. Try admitting the additional hypothesis.":v.discriminators.includes("field_then_cool")?"The candidate families disagree on what happens when the field is applied first. Try that history next.":v.status==="compatible_description"?"Equilibrium exclusion fits both preparation histories. Reconsider what the original resistance measurement established.":phase==="field"?"Both lossless variants survive. They make identical predictions on these observations.":expanded?"The observations have yet to separate the alternatives.":"Both lossless variants predict the same outcome on every offered test. Try expanding the model family.";
+}
+for(const id of ["early","cold","field"])el(id).onclick=()=>{phase=id;lab()};
+el("family").onchange=el("finding").onchange=lab;
+function tab(showLab){
+ el("desk").hidden=showLab;el("lab").hidden=!showLab;
+ el("deskTab").setAttribute("aria-pressed",String(!showLab));
+ el("labTab").setAttribute("aria-pressed",String(showLab));
+ scrollTo(0,0);lab();
+}
+el("labTab").onclick=el("toLab").onclick=()=>tab(true);
+el("deskTab").onclick=()=>tab(false);
+lab();
+</script>
+</html>

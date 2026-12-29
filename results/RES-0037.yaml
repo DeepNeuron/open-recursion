@@ -1,0 +1,49 @@
+id: RES-0037
+prereg: PRE-0038
+status: reported
+outcome: supports
+summary: >-
+  Shape counts from successful repairs raised expected complete repairs
+  from 13.9524 to 28.0287 of 36, with strict gains in each held-out
+  layout family. All final proposals gave 14.7711. Inversion with frozen
+  preferences gave 14.0787. Transporting preferences restored all
+  probabilities exactly. These expectations come from the same synthetic
+  task and three shared models' prior logs. The translation was supplied.
+reproduction:
+  command: >-
+    node calibration/hermes_desk/p037/benchmark.cjs for exact results and
+    bash calibration/hermes_desk/p037/check.sh for the Lean check.
+  environment: >-
+    Linux, Node.js 20 or newer, Lean 4.19.0 with Std. No inference.
+    See calibration/hermes_desk/p037/README.md for the verification scope.
+  artifacts:
+    - path: .github/workflows/parallax-037-lean.yml
+      sha256: 1c669254d7cfd0469ef54537c03998c71bf78c8648748ad2445ee8cf4c341e29
+    - path: calibration/hermes_desk/p034/Discovery.lean
+      sha256: 4267e39ee2f62b47c7d5a4306706ea493b2998d0433ecb2c4ff04ac8110abd7c
+    - path: calibration/hermes_desk/p034/calls.jsonl
+      sha256: b8e25cbb7c03678274ff54342493bcf794c9572be65518bc4618b3e563b65e42
+    - path: calibration/hermes_desk/p036/calls.jsonl
+      sha256: 5a64b61fcca896ffc8b83f0dae17371e6aa9e1295eddd753d0262a85be176fe0
+    - path: calibration/hermes_desk/p037/README.md
+      sha256: 3772255dea962e61d83af6594121211e36eaf3cb26f21d197abdc615eaa952d7
+    - path: calibration/hermes_desk/p037/Search.lean
+      sha256: 5ec148eb418c8476c1d44eea4f26594d4abdb8bffa03725828ad62ca7a46d57e
+    - path: calibration/hermes_desk/p037/benchmark.cjs
+      sha256: 2d813ede571c2725a8058a354d3d0c8b9386baa7a359182a102598ae682e4f51
+    - path: calibration/hermes_desk/p037/check.sh
+      sha256: 78c961f226657fb58bcf81d9f51d7c6f1e21a06f8ed7f46548658ad6a726d5ad
+    - path: hypotheses/H-0037.yaml
+      sha256: 2c429f3258ed210e66917b784c9e74fd253bb7035476c3d1bd79cea635ad7f4a
+    - path: prereg/PRE-0038.yaml
+      sha256: b4c6b8401bfe9603fa46b36e926af94ae70c2781fc79bee4613f1b125e7b2ae0
+    - path: tests/test_parallax_037.py
+      sha256: 714258497645f6c7a43f69ea60abe0f1dee6f0f76950860241f934cdc06bc706
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown
+  notes: Design recorded privately before scoring and published after the run. No independent reproduction yet.

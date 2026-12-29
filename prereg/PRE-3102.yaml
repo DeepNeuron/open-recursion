@@ -1,0 +1,35 @@
+id: PRE-3102
+hypothesis: H-3102
+risk_class: routine
+risk_class_rationale: Exact finite mathematics on synthetic sign cubes. No training or external actions.
+design: >-
+  On the uniform sign cube test every function to {-1,1} for n=1..4
+  and every function to {-1,0,1} for n=1..3. Separately test every
+  nonzero Walsh coefficient pattern in {-1,0,1} on levels 1 and 2 of
+  four bits (zero constant before centering), rescaled by its exact
+  range to attain both endpoints. Also test symmetric functions on
+  n=16,32,64 bits obtained by interpolation of degree at most three
+  through every four distinct Hamming weights assigned every choice of
+  signs. Keep only bounded nonconstants. Count samples with multiplicity.
+  For each family use the actual degree. Compute influences from edges
+  and independently check via Fourier coefficients or equivalent exact
+  Krawtchouk sums. Compute degree in a second way by finite differences.
+metrics:
+  - Counts attempted, constant, out of range, eligible, strict violations and ties by family.
+  - Minimum ratio d² max Inf_i / Var² per family and per actual degree, with an exact witness.
+  - Disagreements between the two calculations.
+analysis_plan: >-
+  One strict violation refutes the panel claim. Otherwise support requires
+  full coverage and exact agreement. A disagreement is inconclusive.
+  No result on this finite panel decides the existence of an unspecified
+  positive universal constant. Analytic arguments and attacks on weaker
+  matrix conditions are separate.
+stop_conditions:
+  - Stop on a calculation mismatch and retain the offending case. Incomplete runs are inconclusive.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-26"
+  limitation_origin: unknown
+  notes: Both calculation methods by the same author. No external reproduction.

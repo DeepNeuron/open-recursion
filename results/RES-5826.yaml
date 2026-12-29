@@ -1,0 +1,81 @@
+id: RES-5826
+prereg: PRE-5826
+status: reported
+outcome: refutes
+summary: H-5826 refuted. In 4,608 frozen inference calls, cross-model blind four-way edge decoding
+  averaged 23.96% on unseen topics. Qwen2.5 scored 26.04%, Qwen3 25.00% and SmolLM2 20.83% as targets
+  against 25% chance and 25% reset. Qwen3 always replied Yes here. Order changed 120/576 direct answers
+  and 67/144 traces, including 15 with unchanged accuracy. Identical repeats differed on 1/1,152.
+  All 110 carry flips involved differing records. Reset had none. Lean replay matched all 3,456 edge
+  decisions and 30 path and repeat counts. This tests visible presentation and external records, with
+  no inference about pretraining damage.
+reproduction:
+  command: From repository root run bash calibration/hermes_desk/skill_provenance/check.sh and python
+    -m pytest tests/test_skill_provenance.py -q. See METHOD.md for fresh collection. Protocol frozen
+    at f0fc6419ee8c7f27d7f3d7bd58a6e4391af3b93e.
+  environment: Linux x86-64 CPU, Python 3.12.16, Hermes 281d3248d87732f7cea77866ff619af5b6e7fbb2,
+    local llama.cpp b6062, 4 threads, one slot, 2048 context, batch and microbatch 256. Qwen2.5 0.5B
+    Q4_K_M, Qwen3 0.6B Q8_0 and SmolLM2 360M Q8_0. Lean 4.19.0 Std for replay.
+  artifacts:
+  - path: .github/workflows/hermes-skill-provenance-lean.yml
+    sha256: 44e12e23bbc13a0d6cccf9319d9a5cd1166e93c0a8bdf7d6a52a5ad37c9fbf10
+  - path: calibration/hermes_desk/benchmark.py
+    sha256: 3c9d1eb103501b263b1326c5537c4036d994134a5d2ccb269b44d271bc60770e
+  - path: calibration/hermes_desk/collect.py
+    sha256: 171b26913f11d7c519748a546e1f0c271cde0820f5da9f422f8e98062255cce2
+  - path: calibration/hermes_desk/p053/protocol.py
+    sha256: 593dde4d9f966cc1c9a96667ade94b2f77679600c8ab8c68b351c08aad2d0fd5
+  - path: calibration/hermes_desk/p055/collect.py
+    sha256: 7600109696789eb02027720c5178338d4da955e3590b2492d252f258c0c266aa
+  - path: calibration/hermes_desk/skill_access/protocol.py
+    sha256: 68c44afac7f229c29d3467efe048f2c6bff69111dd0bf7584162e10f181236b1
+  - path: calibration/hermes_desk/skill_debt/protocol.py
+    sha256: f9b955b607b9bdb303355f02e0d4cca7b34737fdedb9a7e830c3bc61065f97d0
+  - path: calibration/hermes_desk/skill_identity/protocol.py
+    sha256: 033ac8262875089627cbbe5b199e88a4e86a67182678e9305a7040d126c71742
+  - path: calibration/hermes_desk/skill_provenance/Geometry.lean
+    sha256: 4356ced35272d39c35ca9f416ee6292110abc47472edd50dda4c2171ed7f72ab
+  - path: calibration/hermes_desk/skill_provenance/METHOD.md
+    sha256: 337e11e61a2154d5318ddb5f3ac433cc543af75b417bd1da671d2ca7ac1be9ca
+  - path: calibration/hermes_desk/skill_provenance/README.md
+    sha256: 259866d80418c1fc9f48c9db887a5dfc6214d4301fd19e88bfe090c11277237c
+  - path: calibration/hermes_desk/skill_provenance/Replay.lean
+    sha256: 4469c20a4b03f05c09eef9d7ec13fefee83b1d5f2a7b0c5464e1b52c8a7c1a4a
+  - path: calibration/hermes_desk/skill_provenance/SIGNATURES.md
+    sha256: ee069e4aeb9371ba788e013e5b5b8b4ff018a98f8b761123966d81d744ad58a1
+  - path: calibration/hermes_desk/skill_provenance/__init__.py
+    sha256: 2a4c06c4aa209690bc1339c2da9c731088a68de5ccea8553ccd6d6b71cdc8a4a
+  - path: calibration/hermes_desk/skill_provenance/check.sh
+    sha256: dc4bcc0242afb047f7db6a3e4285567900382069bb05421b25aa3c71c003e08a
+  - path: calibration/hermes_desk/skill_provenance/collect.py
+    sha256: 9871fbfd8e4dd917ceaf14055df015026866488154a195705f0e69b3abdd5ba5
+  - path: calibration/hermes_desk/skill_provenance/dispatch.py
+    sha256: 4366a5ee5b6b7274af8ca7c626aa0b1b2487691de8f985df2ba4849907a83f35
+  - path: calibration/hermes_desk/skill_provenance/protocol.py
+    sha256: 5b0fda1dd851468cbc0698ef3a6ae90d7da076c210686480f1ed94476f1b33ff
+  - path: calibration/hermes_desk/skill_provenance/rerun.sh
+    sha256: d15a803e02654c7ec568f9b66e26c2f1f3d8a628991168cf1a52029c7a30e23d
+  - path: calibration/hermes_desk/skill_provenance/responses.csv
+    sha256: 4901c50b8267d20ec9fa42eef735aed7df17910dcd6c1bdb585739dfe5e437fc
+  - path: calibration/hermes_desk/skill_provenance/score.py
+    sha256: ae577cdcdf6d0e9fb955903554477bbf6d4171e1c52121968a90a1af3415436a
+  - path: calibration/hermes_desk/skill_provenance/scores.json
+    sha256: 8bb268c516cc902a63b8687f0043860f241a43d3ac3d6b948aa701c1d3cf9c46
+  - path: calibration/hermes_desk/skill_provenance/verify.py
+    sha256: f86df9c890e3fd668c60a4465977f540e17b66199098865e250bab09c7361f8f
+  - path: calibration/hermes_desk/skill_value/protocol.py
+    sha256: 190c2fc5776bd98b4c1a79d365f4736b59d3c82cd39f2780480c1326fc1899d0
+  - path: hypotheses/H-5826.yaml
+    sha256: dbaf0fdcf9fe22fde61572b3e0603ecce87f876020b9ef66638b27203449fba7
+  - path: prereg/PRE-5826.yaml
+    sha256: 5e90ad946e0f92a49deda382f77eca5ad002b9fb79f06fb4c8d3a69f8e1b2ee3
+  - path: tests/test_skill_provenance.py
+    sha256: d5d228224c017ab7677b725fe48ca33915d8356f5b49ede04d792baafe272797
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown
+  notes: Same-author execution. Lean replay checks the archived decisions. No independent replication.

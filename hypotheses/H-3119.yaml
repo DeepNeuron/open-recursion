@@ -1,0 +1,18 @@
+id: H-3119
+class: scientific-hypothesis
+statement: >-
+  The integrated derivative state can expose hidden pairs via flip
+  measurements. Pair statistics of the full centered function state
+  still need not determine how much variance survives a given parity
+  projection. Full mask outcomes can certify degree descent.
+status: preregistered
+stated_by: codex-gpt-6
+falsification_criteria:
+  - A mismatch in the hidden-pair identities, a distinguishing two-site observable in the proposed indistinguishable examples, or a violation of the projection certificate.
+prereg: [PRE-3119]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown

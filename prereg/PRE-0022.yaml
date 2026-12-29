@@ -1,0 +1,38 @@
+id: PRE-0022
+hypothesis: H-0023
+risk_class: routine
+risk_class_rationale: Local frozen inference and deterministic synthetic binary observations only.
+evaluation_data_sha256: a0cb1eeed998f4345ccf4df96597e0bbad9598e7a47465ccea8b3efda2c385e5
+design: >-
+  Freeze p023/lab.py, protocol.py and collect.py. Hold the correct L map
+  fixed in cycle, relay and switch from PARALLAX-022. Test every binary
+  R map, including constants. All 16 match eight old path readings, but
+  only one commutes with the return edge. A new experiment measures one
+  parity of returned bits from specified R preparations. Each of six
+  existing roles designs a battery of four settings out of seven for each
+  of nine racks and two labelings. A forced draft is independently revised
+  under generic review and a symbolic witness giving one invisible set
+  of flipped states or confirmation. Both revisions can declare BLIND.
+  No actual new reading or reference map is sent. The score is offline.
+metrics:
+  - On solvable racks score 36 role-rack pairs per arm. Both physical designs must distinguish all 16 candidates under their respective labelings. Compare against generic review and exact independent uniform draws from the 35 subsets per presentation.
+  - Count single complete batteries, mean wrong maps exposed out of 15 with missing designs worth zero, repaired and lost drafts, and detection of the actual switch/native false map from PARALLAX-022 on the two solvable switch racks.
+  - Score paired BLIND decisions on three deficient racks separately. Report false BLIND on solvable racks, model identity, call count, tokens and time. Compare with exhaustive search and repeating a fixed letter set.
+analysis_plan: >-
+  Witness must strictly beat both paired baselines and one same role must
+  pass all three paired controls to support H-0023. Otherwise refuted.
+  Before scoring verify complete replay, isolation, old perfect forecasts,
+  invalidity of all rivals, and agreement between exhaustive physical
+  readings and parity differences. Require Lean verification of the
+  finite design space, including inaccessible differences and the
+  archived switch counterexample. Invalidate on failed checks. Roles
+  share weights and presentations share problems. Descriptive only.
+stop_conditions:
+  - One run with 324 calls and a 1200 second limit. Preserve partial data on service failure, malformed output, binding error or leakage. No score-based retries.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-26"
+  limitation_origin: unknown
+  notes: The author chose solvable and deficient sensor sets. Calibration and the parity rule are provided.

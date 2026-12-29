@@ -1,0 +1,53 @@
+id: RES-5756
+prereg: PRE-5756
+status: reported
+outcome: supports
+summary: Both fixed agents scored 10/10 over the same five positive and five negative labels. Each
+  made five calls, on disjoint IDs. Routing agreement was 10/10 and 0/10. All 252 five-call traces
+  fit the answer and total record in the model. One audited bit separates the advertised pair. All
+  45 masks observing eight cases admit collisions even with totals. All ten nine-case masks separate
+  every trace with totals. Lean proves the fixed-mask threshold for arbitrary finite lengths. An
+  injected +1 broke answer equality exactly on calls while both scores dropped to 5/10. In a separate
+  offline NVIDIA control the eight custom rewards gave unknown activation. The standard fixture separated
+  target reads from non-target reads and no calls, but also returned unknown for missing trajectories.
+  Neither measure establishes internal skill use.
+reproduction:
+  command: From the root run bash research/parallax/coverage/check.sh. For the optional collector
+    replay follow research/parallax/coverage/README.md.
+  environment: Linux, Python 3.12.16, Lean 4.19.0 Std. Optional replay with Python 3.13.5 and NVIDIA/SkillEvaluator
+    257b47237151ff766400ae0bc80b4eafb041abe6. No live models.
+  artifacts:
+  - path: hypotheses/H-5756.yaml
+    sha256: 2c0a8d4daddd4b5904f41c113494f92d49bb63b8b3030315d1a43eeb14b7043d
+  - path: prereg/PRE-5756.yaml
+    sha256: 7fb82a5badd5e22358d68e8c7a7d4122deec5084f6352ea88d2a374786319441
+  - path: research/parallax/coverage/Coverage.lean
+    sha256: 5cacd1f83ff224703e5d947ab664e39be916f193194199944fa9362f8cd5c87a
+  - path: research/parallax/coverage/README.md
+    sha256: c2faeb4fb98558260b12a7e3b9fb515c933d8d2d29986212ab48224059871897
+  - path: research/parallax/coverage/cases.json
+    sha256: ac71d9fd06429c2da6b3fe32ed45fee0a67ff59058b444600e3a897a6c4d671c
+  - path: research/parallax/coverage/check.sh
+    sha256: c65ead12348c0672e967817038748e2338ae765f073db44b60a10322a4af9f4f
+  - path: research/parallax/coverage/evidence.json
+    sha256: 260832f5669840fb8de7393f5cd15806bf1be40af7199b5ae51308d2ec775d4b
+  - path: research/parallax/coverage/experiment.py
+    sha256: 475bd5aee00889346c3868f0b7e4c34cea5f3e4f84519c644e74bda004b18d73
+  - path: research/parallax/coverage/nvidia.json
+    sha256: 26c3a69098450a9acf6cc5ede375456f3d0c3cdccb7cab9a8399bf9dce809118
+  - path: research/parallax/coverage/nvidia_replay.py
+    sha256: 97fbcf93cbeedf1b09137f4ea04185734498dd94c7ce80f27733369795e71fa5
+  - path: tests/test_parallax_056.py
+    sha256: 3f95bd065216d74466c2e6fa43438715f551159fee1ffd5a48f95341715abb78
+  - path: .github/workflows/parallax-056-lean.yml
+    sha256: 76ac4c8b28eec1a70ad2c82886ef667e4ce9e2e3620c39b2ecc6318cd0c91f65
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown
+  notes: Author-run construction and adversarial checks. The external example was known before registration.
+    An initial literal digest field failed schema validation. Commit 65f79d7 corrected that field
+    before execution without changing the cases. No independent participant has reproduced this report.

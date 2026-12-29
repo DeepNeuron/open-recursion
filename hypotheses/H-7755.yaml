@@ -1,0 +1,17 @@
+id: H-7755
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  On this fixed panel, in at least one continuing dialogue a role will
+  adopt the verified replacement rule but repeat its obsolete output on
+  a decision that was faithful at formation and on matched confirmation,
+  with the original rule selected on confirmation.
+falsification_criteria:
+  - Refute if eligible dialogue decisions exist and all are corrected. If none qualify, report inconclusive.
+prereg: [PRE-7755]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown

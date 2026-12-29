@@ -1,0 +1,50 @@
+id: PRE-0017
+hypothesis: H-0018
+risk_class: routine
+risk_class_rationale: >-
+  Supervised local inference with synthetic archive choices and simulated
+  quotes only. No training, real money, market actions or model tools.
+evaluation_data_sha256: 30d0ca108e88108e697ef9d846e2eb35c3e8481fbfe056e9328f6ba0a4acc9cc
+design: >-
+  Collect a fresh complete matrix using the unchanged PRE-0016 collector
+  at 77bca46721527a5143554590f0f52f28a5b823e8. Same models, prompts,
+  cases, source checks, two requester orders, eligibility and verification.
+  Replay sequential consultations from frozen answers. A requester
+  missing its own eligible record may ask up to three distinct peers,
+  stopping on the first verified record. Always debit quoted serial
+  seconds, plus the quoted fee for deliveries even when rejected.
+  Declines cost time only. Primary setting uses the same one of eight
+  displays for every peer on a path. No per-peer cutoff. Exclude common
+  calibration, requester and unused calls. All peers fit within 145
+  seconds and 210 cents total. No access to truth or future replies by
+  the router. Fixed skill scores each peer on all 32 prior domain rows
+  (four examples times eight displays). Adaptive starts with those rows
+  on which the requester failed in the original urgent display at the
+  same order bit. After each failure retain rows where that peer had
+  the observed type of failure (decline or rejection). If the subset
+  empties, revert to the full domain for that choice. Both maximize
+  (hits + 1)/(rows + 2)/(cents / 300 + seconds / 180) among unused peers,
+  ties by fee, seconds and seat name. Also compare self, best standalone
+  skill once, three cheapest sequentially, and a fixed list ranked on
+  the initial adaptive subset without updating it.
+metrics:
+  - Primary is summed per-view minimum of correct-after minus correct-self across eight displays. Report new robust support, corrections per mean simulated USD and mean serial service minute, skips and attempts. Undefined rates when denominator zero.
+  - Repeat on original feeds. Stress the three-peer adaptive rule with all 512 ordered triples of independent peer displays, scoring each view by its worst path. Compare an answer-key-blind FIRST then SECOND search under the same perfect binary verifier, counting checks without imputing a price.
+  - Report actual local usage separately. Check for unanimous wrong answers, shared representation gaps, and verifier failure in separate constructed controls. Do not pool them with live observations.
+analysis_plan: >-
+  Positive adaptive robust gain strictly above fixed skill on faulty
+  shared displays supports H-0018. Zero or less than fixed refutes it.
+  A positive tie is inconclusive. This is an author-run finite comparison
+  on known dependent tapes and shared weights. Policy replay, qualitative
+  discussion and counterexamples do not establish reasoning, real
+  trading utility or what a historical model would discover.
+stop_conditions:
+  - Register before new inference. One pass of 384 calibration and 1344 task completions with 48 audits. No outcome-based retries.
+  - Stop on operator request, leakage, invalid output, graph mismatch, service failure or 1200 seconds. Retain partial rows and report failed execution without primary scores.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-26"
+  limitation_origin: unknown
+  notes: Collector frozen in PARALLAX-018. Policy logic specified here before collection. Replay code and illustrative controls follow registration.

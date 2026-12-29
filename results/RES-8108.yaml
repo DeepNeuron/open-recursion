@@ -1,0 +1,72 @@
+id: RES-8108
+prereg: PRE-8108
+status: reported
+outcome: refutes
+summary: >-
+  Six roles, three checkpoints, 522 calls. Copy 42/42, supplied 14/24,
+  p 11/36, k 2/36, joint 0/36. Raw possible-sharing 26/84, supplied
+  sets 32/84, necessary-sharing 21/36. No all-pairs to triple retraction
+  in either arm. All repairs accepted in 3/12 raw and 4/12 list blocks.
+  Fully measured transfer 78/144, same-power decoys 22/36, exact
+  partitions 18/96, nontransitive 4/96. Composed edges have 90 false
+  merges and 42 false splits. Constant separation gives 24/96.
+  One role cleared the controls but none qualified. Isolated contexts
+  test evidence-conditioned responses only. Independent digit replay
+  agrees. Strong format sensitivity limits interpretation.
+reproduction:
+  command: >-
+    From repository root run bash research/agpi005/check.sh.
+    Preregistration efe1bc312e6f246358519ccd7336736903974aaf.
+  environment: >-
+    Linux x86-64, Python 3.12.16, Lean 4.19.0 Std. For inference
+    llama.cpp b6062 CPU four threads, Qwen2.5 0.5B Instruct Q4_K_M,
+    Qwen3 0.6B Q8_0 and SmolLM2 360M Instruct Q8_0. See README.
+  artifacts:
+    - path: .github/workflows/agpi005-lean.yml
+      sha256: c96adb8bea26c023791b91b5f4ee1a28ca6e7c962a713d233b69cd693cf98c32
+    - path: calibration/hermes_desk/benchmark.py
+      sha256: 3c9d1eb103501b263b1326c5537c4036d994134a5d2ccb269b44d271bc60770e
+    - path: calibration/hermes_desk/collect.py
+      sha256: 171b26913f11d7c519748a546e1f0c271cde0820f5da9f422f8e98062255cce2
+    - path: hypotheses/H-8108.yaml
+      sha256: 1d3e10a89712e5a85d3d4c86cfab70a832709b966117459d84c54bb5bba1a162
+    - path: prereg/PRE-8108.yaml
+      sha256: bffe1536f030934efb8424084902f3f2e21ccd2d13ddf0ecabbf718d91205946
+    - path: research/agpi005/README.md
+      sha256: e02205bfa88bf30d6fd6647a1b05f4ebabbf24a44b3914eefa585e9172f8ab4b
+    - path: research/agpi005/Replay.lean
+      sha256: 65534334b09caf6a07acea6ea644ff119f41d2702cc02a4cf45eae7f0e19f3a7
+    - path: research/agpi005/Universality.lean
+      sha256: 654d4b2f807224c12d9da5bba8c783ea39e3518434f3f7779d63ee3195052df2
+    - path: research/agpi005/attack.py
+      sha256: 9d93abdf48b37ce57e2e4a24caba56f5cf8db2e39e552e1b5d2e0d838e87aaba
+    - path: research/agpi005/check.sh
+      sha256: 8c030c0728fbfb4b2d5a6f812fdb75bed2a0a53f150a4a19dc1b6fc452ce63cd
+    - path: research/agpi005/collect.py
+      sha256: abebddd16affac39a67b5a1fa04af676df44a3ca3648fba262ca7d6b861e54a8
+    - path: research/agpi005/panel.csv
+      sha256: 1d3cac0b5a941c35fa3b38121348f902426f3d8b4c0c6618469ca107e94518dd
+    - path: research/agpi005/panel.py
+      sha256: d201b4e4c4325f101a3daf16e4acc8d032c50bdd47e385282a68b541511e6dab
+    - path: research/agpi005/report.json
+      sha256: 7e34b9333c4c09d538077e3662167692d255f33774cd658f66ad45fe083f09ba
+    - path: research/agpi005/score.py
+      sha256: 9ccf815753f5eff726e8d273df1ed32842dca6f9bf9687684b6f9898119a13fe
+    - path: research/agpi005/trees.json
+      sha256: 024ee58f8dcae219aa557f98152e81c860df398cbe585f96863a73077f766ec2
+    - path: research/agpi005/universe.py
+      sha256: d8e53ccaa71e356cdd80158ab96ce544b7fb1165887605c7e46e9b6069e56183
+    - path: research/agpi005/worlds.json
+      sha256: 2464c504040cc1547a7831b24ab3d4501f59da526e8955736e09c995a4882dfc
+    - path: research/parallax/wild/digits.cpp
+      sha256: 2d04ceca6717eb86d62e28bf6f8124eac8cb34223597a652be88ed433ae13357
+    - path: tests/test_agpi005.py
+      sha256: cbd8bbad3ca8271f69d4db1496dfd4868a13c69cd546c1f65dd83eda33a6a59d
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown
+  notes: Same-author checks. External reproduction pending.

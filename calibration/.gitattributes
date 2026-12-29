@@ -1,0 +1,37 @@
+# The paired-review example checks exact file digests. The Observatory
+# demo includes the fixture digest in every report. Preserve the Git bytes.
+paired-review/example/key.json -text
+paired-review/example/grades.json -text
+epistemic_observatory/demo_fixtures/investigation.json -text
+
+# Frozen ASR teaching protocol uses exact bytes.
+alignment_safety/fixtures/*.json -text
+alignment_safety/fixtures/*.sha256 -text
+
+# Frozen SOVEREIGN teaching protocol.
+sovereign/fixtures/*.json -text
+sovereign/fixtures/*.sha256 -text
+
+# Frozen SYMBIOSIS teaching protocol and reference digest.
+symbiosis/fixtures/*.json -text
+symbiosis/fixtures/*.sha256 -text
+
+# Frozen FLOURISH protocol and report digest.
+flourishing/fixtures/*.json -text
+flourishing/fixtures/*.sha256 -text
+
+# Frozen PHYSIS protocol and report digest.
+physis/fixtures/*.json -text
+physis/fixtures/*.sha256 -text
+
+# Frozen BOUNDARY protocol and report digest.
+boundary/fixtures/*.json -text
+boundary/fixtures/*.sha256 -text
+
+# Frozen Physical Representability Profile protocol and report digest.
+representability/fixtures/*.json -text
+representability/fixtures/*.sha256 -text
+
+# Frozen Representation Failure Observatory protocol and report digest.
+representation_failure/fixtures/*.json -text
+representation_failure/fixtures/*.sha256 -text

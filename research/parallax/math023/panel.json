@@ -1,0 +1,48 @@
+{
+  "tables": 65536,
+  "nonconstant": 65534,
+  "asymmetric": 61440,
+  "positive_loop": 65280,
+  "projection_error_units_256": {
+    "0": 4094,
+    "32": 16384,
+    "64": 24576,
+    "96": 16384,
+    "128": 4096
+  },
+  "cases": [
+    {
+      "cut": 0,
+      "L": 2,
+      "tight": 2,
+      "tight_asymmetric": 0,
+      "uncharged_fails": 274,
+      "uncharged_fails_asymmetric": 192,
+      "fully_localized": 2,
+      "uncharged_ties": 0,
+      "switch_budget_ties": 65534
+    },
+    {
+      "cut": 0,
+      "L": 4,
+      "tight": 2,
+      "tight_asymmetric": 0,
+      "uncharged_fails": 3466,
+      "uncharged_fails_asymmetric": 2960,
+      "fully_localized": 2,
+      "uncharged_ties": 1568,
+      "switch_budget_ties": 1150
+    },
+    {
+      "cut": 1,
+      "L": 2,
+      "tight": 14,
+      "tight_asymmetric": 0,
+      "uncharged_fails": 2494,
+      "uncharged_fails_asymmetric": 1888,
+      "fully_localized": 14,
+      "uncharged_ties": 816,
+      "switch_budget_ties": 24574
+    }
+  ]
+}

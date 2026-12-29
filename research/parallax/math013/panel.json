@@ -1,0 +1,98 @@
+{
+  "deep": [
+    {
+      "alternating": "1/3",
+      "depth": 4,
+      "m": 3,
+      "soft": "6895/10616832"
+    },
+    {
+      "alternating": "1/5",
+      "depth": 6,
+      "m": 5,
+      "soft": "4653581/21233664000"
+    },
+    {
+      "alternating": "1/7",
+      "depth": 8,
+      "m": 7,
+      "soft": "1055621011/9710862336000"
+    },
+    {
+      "alternating": "1/9",
+      "depth": 10,
+      "m": 9,
+      "soft": "3258613835117/50341110349824000"
+    },
+    {
+      "alternating": "1/11",
+      "depth": 12,
+      "m": 11,
+      "soft": "2299473669481193/53603214300492595200"
+    }
+  ],
+  "discrepancies": 0,
+  "grid": {
+    "equalities": {
+      "abs": {
+        "area_equal": 934,
+        "hit_equal": 25308,
+        "outside_equal": 25308
+      },
+      "raw": {
+        "area_equal": 6558,
+        "hit_equal": 52464,
+        "outside_equal": 52464
+      },
+      "soft": {
+        "area_equal": 30,
+        "hit_equal": 14340,
+        "outside_equal": 14340
+      }
+    },
+    "sets_per_gate": 52464,
+    "tables": 6558
+  },
+  "pairs": [
+    {
+      "adaptive": "1",
+      "m": 1,
+      "replay": "1/2"
+    },
+    {
+      "adaptive": "1",
+      "m": 2,
+      "replay": "1/4"
+    },
+    {
+      "adaptive": "1",
+      "m": 3,
+      "replay": "1/6"
+    },
+    {
+      "adaptive": "1",
+      "m": 4,
+      "replay": "1/8"
+    },
+    {
+      "adaptive": "1",
+      "m": 5,
+      "replay": "1/10"
+    },
+    {
+      "adaptive": "1",
+      "m": 6,
+      "replay": "1/12"
+    },
+    {
+      "adaptive": "1",
+      "m": 7,
+      "replay": "1/14"
+    },
+    {
+      "adaptive": "1",
+      "m": 8,
+      "replay": "1/16"
+    }
+  ]
+}

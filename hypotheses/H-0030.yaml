@@ -1,0 +1,17 @@
+id: H-0030
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  Sharing peer programs and separate practice failure counts yields more
+  complete discoveries of canonical, symmetry-aware diagnostic strategies
+  on held-out instruments than opening proposals, private feedback or
+  sharing pass totals alone.
+falsification_criteria:
+  - A tie or loss to any comparator on the primary count refutes this hypothesis on the fixed panel.
+prereg: [PRE-0031]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown

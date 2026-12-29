@@ -1,0 +1,96 @@
+{
+  "tables": 65536,
+  "qualifying": 36,
+  "groups": [
+    {
+      "role_degree": 2,
+      "degree": 2,
+      "max_inf_units_4096": 4096,
+      "invariant_pair": true,
+      "count": 4
+    },
+    {
+      "role_degree": 2,
+      "degree": 3,
+      "max_inf_units_4096": 2048,
+      "invariant_pair": false,
+      "count": 4
+    },
+    {
+      "role_degree": 2,
+      "degree": 4,
+      "max_inf_units_4096": 2048,
+      "invariant_pair": false,
+      "count": 4
+    },
+    {
+      "role_degree": 2,
+      "degree": 4,
+      "max_inf_units_4096": 2048,
+      "invariant_pair": true,
+      "count": 4
+    },
+    {
+      "role_degree": 3,
+      "degree": 4,
+      "max_inf_units_4096": 3072,
+      "invariant_pair": false,
+      "count": 16
+    },
+    {
+      "role_degree": 3,
+      "degree": 4,
+      "max_inf_units_4096": 4096,
+      "invariant_pair": true,
+      "count": 4
+    }
+  ],
+  "best_ratio_units_4096": 18432,
+  "cubic_walsh_units_64": {
+    "3": 32,
+    "12": 32,
+    "21": 16,
+    "22": -16,
+    "25": 16,
+    "26": -16,
+    "37": -16,
+    "38": -16,
+    "41": 16,
+    "42": 16
+  },
+  "partitions": 203,
+  "violations_eighth": 3,
+  "violations_quarter": 0,
+  "by_external": [
+    {
+      "external": 0,
+      "total": 41,
+      "max_units_256": 64
+    },
+    {
+      "external": 1,
+      "total": 66,
+      "max_units_256": 16
+    },
+    {
+      "external": 2,
+      "total": 60,
+      "max_units_256": 64
+    },
+    {
+      "external": 3,
+      "total": 20,
+      "max_units_256": 16
+    },
+    {
+      "external": 4,
+      "total": 15,
+      "max_units_256": 32
+    },
+    {
+      "external": 6,
+      "total": 1,
+      "max_units_256": 40
+    }
+  ]
+}

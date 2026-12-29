@@ -1,0 +1,62 @@
+id: RES-5748
+prereg: PRE-5748
+status: reported
+outcome: refutes
+summary: The six roles solved 0/48 complete blocks. The counterfactual distinguished
+  the twins in one stratum (0/24) and the separate test distinguished them in the other
+  (0/24). This refutes H-5748 on this panel. After recoding, 0/96 triples agreed across
+  representations and 0/96 were correct in all three. Exact triples out of 96 were 12
+  for circuits, 12 for water and 14 for archives. The run used 288 calls and 45184 tokens.
+  All 29 margins are in calibration/hermes_desk/p048b/pooled.json.
+reproduction:
+  command: Run bash calibration/hermes_desk/p048b/check.sh and python -m pytest tests/test_parallax_048b.py
+    -q. The one-time collection workflow is pinned at 255e3383da72c6bd5559ce7e5fe4a8b9b52fea2c.
+    Public checks cover the design and margins. The original predictions cannot be reconstructed.
+  environment: GitHub Actions ubuntu-24.04, Python 3.12, direct loopback llama.cpp b6062,
+    CPU four threads, one slot, context 2048, batch and microbatch 256. Greedy grammar
+    with seed 73. Qwen2.5 0.5B Q4_K_M, Qwen3 0.6B Q8_0 and SmolLM2 360M Q8_0. Lean 4.19.0
+    with Std.
+  artifacts:
+  - path: .github/workflows/parallax-048b-lean.yml
+    sha256: f985ca8aac84ddafb0584fb51e0a97b9eb60ff1d152a46a8eb3c350bfcce0840
+  - path: calibration/hermes_desk/benchmark.py
+    sha256: 3c9d1eb103501b263b1326c5537c4036d994134a5d2ccb269b44d271bc60770e
+  - path: calibration/hermes_desk/collect.py
+    sha256: 171b26913f11d7c519748a546e1f0c271cde0820f5da9f422f8e98062255cce2
+  - path: calibration/hermes_desk/p047/teachback/collect.py
+    sha256: 0edea3f5da656a5b9f1ce4e8766a60f1b91591ccbfb2ba9e918bc934c434bf9c
+  - path: calibration/hermes_desk/p048b/Published.lean
+    sha256: 767455347f2df4838bb9f6c88d8e5aab7fb2d3e72a9b65abbab636ef3585ff03
+  - path: calibration/hermes_desk/p048b/README.md
+    sha256: b8ba5a38a98d54ffd06d0d7f6bcaef0b1f486a2f680c0e1f1553285ec762eb82
+  - path: calibration/hermes_desk/p048b/Transfer.lean
+    sha256: 96d3dad8ef9f7db3bd55ee372eddb1603fd5afd30bfec282831accc6387bfa77
+  - path: calibration/hermes_desk/p048b/__init__.py
+    sha256: e0b94c0600323f5d0b3324609c77dba563393e010093c246b302e2200433a670
+  - path: calibration/hermes_desk/p048b/check.sh
+    sha256: 3941d75a9a5572bebc8cd6fa7da1bd560533139fc326b895c689270e653db479
+  - path: calibration/hermes_desk/p048b/collect.py
+    sha256: 78037ee89096ff4c86d5ce9c0b2ea687f7a3ca89fc6fbec911e9fafcfb075765
+  - path: calibration/hermes_desk/p048b/pooled.json
+    sha256: 62a2534af2229a48a0441e0aed606f620de016a9c1459742d53e62c5f8aafe60
+  - path: calibration/hermes_desk/p048b/protocol.py
+    sha256: e945a35fd4d0fb26f9124faf81b860f9e0cb8d5f1368179c7936163ba8e21f61
+  - path: calibration/hermes_desk/p048b/published.py
+    sha256: c0412af1d0432c220c6de4903423fe6501566b24791ca47c67093f4d988b7351
+  - path: calibration/hermes_desk/p048b/score.py
+    sha256: b13ee9248966a72f2df098a1be09fc0453adcb270d6640ca73a388ec55deed24
+  - path: hypotheses/H-5748.yaml
+    sha256: e13335b1294473ac080a65428851978b4a2cfac4b3f7f1b439aa26c335edb916
+  - path: prereg/PRE-5748.yaml
+    sha256: 2401b4ec860f54fe7ad441f548e0cc5ab86b65a2bebd58e867376860f6748a25
+  - path: tests/test_parallax_048b.py
+    sha256: 0462ae3cf4da07e3838b7add08335ecf5cfb706e2a42c2e38b9c872d3cad660d
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-27'
+  limitation_origin: unknown
+  notes: Hosted run 52203780593. Scripted synthetic panel. No independent reproduction,
+    human ratings or model updates.

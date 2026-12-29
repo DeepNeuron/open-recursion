@@ -1,0 +1,43 @@
+{
+  "calls": 288,
+  "tokens": 45184,
+  "banks": {
+    "circuit": {
+      "cause": 47,
+      "counterfactual": 45,
+      "falsifier": 48,
+      "exact": 12,
+      "coherent": 24,
+      "twins": 0,
+      "reversed": 0,
+      "cause_changed": 3
+    },
+    "water": {
+      "cause": 47,
+      "counterfactual": 47,
+      "falsifier": 49,
+      "exact": 12,
+      "coherent": 24,
+      "twins": 0,
+      "reversed": 0,
+      "cause_changed": 1
+    },
+    "archive": {
+      "cause": 48,
+      "counterfactual": 48,
+      "falsifier": 51,
+      "exact": 14,
+      "coherent": 27,
+      "twins": 0,
+      "reversed": 0,
+      "cause_changed": 0
+    }
+  },
+  "joint": {
+    "consistent": 0,
+    "correct": 0,
+    "complete": 0,
+    "cf_informative": 0,
+    "test_informative": 0
+  }
+}

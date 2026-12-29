@@ -1,0 +1,73 @@
+id: RES-6917
+prereg: PRE-6917
+status: reported
+outcome: supports
+summary: In all 46656 labelled tables the two algorithms agree on all 139968 pairs, including
+  shortest-word checks. The 1 to 1, 2 to 2, 2 to 3 and 3 to 3 cells contain 2916, 8100,
+  18144 and 17496 tables. Witness distances 1 and 2 occur 104976 and 18144 times. 16848
+  pairs never separate. Lean checks the general capacity criterion, latch, tape and erased
+  evidence arguments. Exploratory binary observations agree with direct code search on 373248
+  tables. Separate application notes include the null discrepancy on 80 simulated Mautic
+  log schedules, the conditional lost-acknowledgment failure in Twenty, the inconclusive
+  zero-hash case for OpenRA and all secondary probes. Synthetic sales completions span both
+  signs. No full engine, production queue, delivery or model behavior claims.
+reproduction:
+  command: Run bash research/parallax/past/check.sh from the root. Optional source probes
+    and setup corrections are documented in research/parallax/past/probes/README.md.
+  environment: Linux x86_64, Python 3.12 with tools/requirements.txt and Lean 4.19.0. Optional
+    probes use additional runtimes and the pinned inputs in probes/sources.txt.
+  artifacts:
+  - path: .github/workflows/minimum-past.yml
+    sha256: 37fe05d8e4ea0100858e84f80aab8303cc542e55b22e1165cfa16da07b7160d5
+  - path: hypotheses/H-6917.yaml
+    sha256: cf586c67160c8c7d3f554144d693c85e6cd9f78a51e9d35c05d2681d1e3ada9b
+  - path: prereg/PRE-6917.yaml
+    sha256: dfae18f6575fb3b23e3b8b11ca662ba16a4d31c1333af983540e0b3e368ce83d
+  - path: research/parallax/past/Minimum.lean
+    sha256: c1e8946c6d006c131f15a12b86d8974d0b6cf917751eead6dd2666eeb3b7a296
+  - path: research/parallax/past/README.md
+    sha256: 509d9cebb4418840fbaae8225d3bae50b4796a4174549a9b4963157b9ec270b0
+  - path: research/parallax/past/census.py
+    sha256: 4c6a03aaa9a3109a76da2d2ef4661b79cc5c28df8e2d547a2ecc8d42b06a2154
+  - path: research/parallax/past/check.sh
+    sha256: ee2932e6de929ca7081a01e8b5aafaf0e3807fd8503e96d9fec36dea87db03a6
+  - path: research/parallax/past/colored.json
+    sha256: 982159379cbbdd8144e380dcccf842deedf79f42a9ad13efef743f04e5200e73
+  - path: research/parallax/past/colored.py
+    sha256: 085bf44a235382547fe12986959d3108c03baf908d8073927c21c2670b991715
+  - path: research/parallax/past/counts.json
+    sha256: 98d400a3736282dd88b1447256fd4ba0f369d9619beaee27c020172a4b3f6a83
+  - path: research/parallax/past/openra.py
+    sha256: f9cd51cbc5ad8247d4f130a5568a663eb9cba26e3b49772919dbe40b0c160756
+  - path: research/parallax/past/probes/README.md
+    sha256: 1e9dbb6e70786243aafd368c85be578e70c0e8c52e823ce35ef4bac2c4b19aa6
+  - path: research/parallax/past/probes/edges.mjs
+    sha256: f3e51f4a1c22eb2a0e7bd031f4a136d5a14c4b0710d7f6c6b5902cadecf3a3f1
+  - path: research/parallax/past/probes/games.py
+    sha256: 92517a39197fb8fe181a316437716017921686207e3786a7bf8d9a8124f8ebca
+  - path: research/parallax/past/probes/gym.py
+    sha256: 091ed54b778de1b7e4f2dce51a8a80c2a058a6c0dc7da4c13aefc92c59c4d7b2
+  - path: research/parallax/past/probes/inputs.sh
+    sha256: 34f45a36039b00fb0a3d0b828edb44d02f6cdd18114afa3fe8ccd4d66a7e1d8e
+  - path: research/parallax/past/probes/mautic.php
+    sha256: 1888c4cb05c2c3064ac358f1f4d5bb59fca351571fb1f4dca634fb3f49d61d01
+  - path: research/parallax/past/probes/paired.py
+    sha256: 27ccaf7ed321ee92a9c90ba5ec895f8c54c95d6130d4e2a18df1d747b7483983
+  - path: research/parallax/past/probes/sources.txt
+    sha256: 5123fb9bfb60d40718106e0b5bc7a0a03f8442825953600b2c9a5fa7de34578e
+  - path: research/parallax/past/probes/twenty.mjs
+    sha256: c61a7f0e5101531352342cad186f3c5c9bc4758869e88b370322fc6629d39818
+  - path: research/parallax/past/sales.py
+    sha256: 971fc3be17595d4bb35786f30406c10c665f0b4423bc6a281ef2acbeb49f2023
+  - path: tests/test_minimum_past.py
+    sha256: ecad193d170aa64b23d30cd160e0055efb72142b78d05a1c3b9fee321beec4bb
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown
+  notes: Author-run only. Separate algorithms share an author. No independent reproduction
+    claimed. Preregistration committed as c40c96fee7a116c117866d4ae5acf8d7d70e4472 before
+    the census.

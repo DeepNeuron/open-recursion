@@ -1,0 +1,18 @@
+id: H-0017
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  On the faulty panel, routing by invariant prior rescues produces at
+  least one decision correction that survives all eight peer displays,
+  and improves robust corrections per simulated dollar and minute over
+  ordinary complementarity.
+falsification_criteria:
+  - Zero robust corrections refute the existence component, including zero coverage. If both rates are strictly lower, the efficiency prediction fails. Split, tied or undefined rates with positive robust gain are inconclusive.
+prereg: [PRE-0016]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-26"
+  limitation_origin: unknown
+  notes: Finite follow-up to position dependence in RES-0012.

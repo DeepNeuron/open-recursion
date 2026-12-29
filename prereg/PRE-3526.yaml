@@ -1,0 +1,30 @@
+id: PRE-3526
+hypothesis: H-3526
+risk_class: routine
+risk_class_rationale: Finite uniform sign models and polynomial inequalities.
+design: >-
+  Preserve the entire physical degree 6 through 9 projection of
+  the h=21 wave. Split each logical triple using the quadratic
+  versus cubic branch of its first tree. Use the two signed sums
+  and the count of quadratic branches. Search odd polynomials
+  of weighted degree at most 98, starting with dependence affine
+  in the signed quadratic sum at fixed total sign sum and count.
+  As a control remove dependence on the count. Also attack the
+  naive removal of the most expensive logical order-11 component.
+metrics:
+  - Moment in each channel, certified degree or upper bound, maximum absolute output, reversal and blindness. Check sign agreement separately.
+analysis_plan: >-
+  Use numerical searches only for discovery. Require exact moment
+  checks and a full-domain bound for a witness. Check the projection
+  in physical coordinates, including terms from repeated indices.
+  Report unsuccessful attacks and distinguish a restricted search
+  failure from a lower bound. Explore improvements of the 70 floor.
+stop_conditions:
+  - Investigate any broken witness constraint before claiming a bypass. No conclusion from solver status alone.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown
+  notes: Same-author work. The channel split, angular bias and affine search ideas preceded registration.

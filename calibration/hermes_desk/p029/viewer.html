@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PARALLAX 029 · Strategy equivalence and fairness</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#020505;color:#f5fbf8;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1020px;margin:auto;padding:22px 5vw 70px}
+#sky{position:fixed;inset:0;z-index:-1}
+header,.controls,.two,.buttons,.line,.summary{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+header,.line,.summary{justify-content:space-between}
+small,header,label,.tag{font:12px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.07em;color:#98b4ae}
+header,b,.mint{color:#85fad2}
+h1{font-size:clamp(34px,6vw,62px);line-height:1.03;letter-spacing:-.055em;margin:30px 0 12px}
+h2{font-size:23px;letter-spacing:-.02em;margin:16px 0 8px}
+p{color:#bfd0cb;max-width:72ch;margin:8px 0 18px}
+button,select{font:15px system-ui;color:#ecf9f6;background:#08130f;border:1px solid #416059;padding:9px 11px;min-height:44px;border-radius:2px;cursor:pointer}
+select{display:block;width:100%;margin-top:4px}
+button:hover,button:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid #85fad2;outline-offset:2px}
+.controls{align-items:end;margin:22px 0}
+label{flex:1;min-width:130px}
+#source{margin-bottom:15px;color:#afbfba;font-size:14px}
+.summary{border-block:1px solid #36554c;padding:12px 0}
+.summary span{display:block;font:22px ui-monospace,monospace;margin:4px 0}
+.warm,article:last-child strong{color:#ffc989}
+#example{color:#85fad2}
+#ruletext{font:14px/1.5 ui-monospace,monospace;color:#dbe9e3}
+table{width:100%;border-collapse:collapse;font:14px ui-monospace,monospace;background:#060d0be8}
+td,th{text-align:right;padding:11px 5px;border-bottom:1px solid #29473d}
+td:first-child,th:first-child{text-align:left}
+th{font-weight:400;color:#9cbbb3}
+details{border-top:1px solid #36554c;margin-top:19px;padding-top:14px}
+summary{cursor:pointer;color:#85fad2}
+@media(max-width:670px){main{padding-top:14px}.controls{gap:10px}label{min-width:43%}header,small,label{font-size:10px}.two{display:grid;grid-template-columns:1fr}article{min-width:0}.summary{gap:5px}.summary span{font-size:18px}select,button{font-size:14px;padding:7px}td,th{font-size:12px}header{gap:5px}h1{margin-top:22px}}
+.bars{display:grid;grid-template-columns:minmax(90px,24%) 1fr 84px;align-items:center;gap:14px 12px;padding:20px 0}
+.bars i{display:block;height:8px;background:#85fad2;margin:4px 0}
+.bars i+i{background:#ffc989}
+.bars output{text-align:right;font:16px ui-monospace,monospace}
+.bars span{overflow-wrap:anywhere}
+#difference{color:#ecfffa;font-size:18px}
+#details{overflow-wrap:anywhere}
+@media(max-width:500px){.bars{font-size:14px;gap:9px}.bars output{font-size:14px}.buttons button{flex:1}.summary span{font-size:15px}}
+</style>
+<canvas id="sky" aria-hidden="true"></canvas>
+<main>
+<header>Open Recursion &nbsp; / &nbsp; PARALLAX 029 <button id="motion">Pause stars</button></header>
+<h1>Who pays for the tie?</h1>
+<p>One hidden fault, five possible locations. Two operators see the same checks and prices under different labels. Can both spend the minimum and still disagree on the bill for one fault?</p>
+<div class="buttons"><button id="example">Hidden swap</button><button id="fix">Stable costs</button><button id="trees">Different trees</button></div>
+<div class="controls">
+<label>Instrument<select id="rig">
+<optgroup label="Healthcare"><option value="ward">Ward tracker</option><option value="imaging">Image archive</option></optgroup>
+<optgroup label="Trading"><option value="replay">Market replay</option><option value="settlement">Settlement</option></optgroup>
+<optgroup label="Construction"><option value="hoist">Hoist telemetry</option><option value="site">Site access</option></optgroup>
+</select></label>
+<label>Tariff<select id="tariff"><option value="exchange">Exchange</option><option value="unique">Unique bill</option></select></label>
+<label>Proposal<select id="seat"><option value="manual">Explore rules</option><option value="team">Practice winner</option></select></label>
+<label>Rule<select id="rule"></select></label>
+</div>
+<div id="source"></div>
+<div class="line"><h2>Cost per physical fault</h2><small><b>Display 1</b> → <span class="warm">Display 2</span> · credits</small></div>
+<div class="bars" id="bars"></div>
+<div class="summary" id="summary"></div>
+<p id="difference" aria-live="polite"></p>
+<p id="ruletext"></p>
+<details><summary>Trace the two displays</summary><div id="details"></div></details>
+<h2>What six agents learned</h2>
+<p>Each row covers 72 proposals scored on held-out menus. “Sorted” requires both optimal costs and a stable list of bills after sorting. “By case” also tracks which station pays each bill.</p>
+<table><thead><tr><th>Feedback</th><th>Efficient</th><th>Sorted</th><th>By case</th></tr></thead><tbody id="stats"></tbody></table>
+<p>Shared scores did not improve on opening proposals. In each industry the practice selector kept an opening rule. Those three choices passed 10 of 12 held-out menus, including four of six exchange menus.</p>
+<details><summary>What counts as fair here?</summary>
+<p>Both the largest bill and the sum must reach their independent minima across all 604,800 displays. Each physical case must also keep its cost. Two trees can ask different questions and still agree on every bill. The pair shown maximizes the cost change for one case. Each rule ranks complete trees by two keys, then uses displayed path order for ties.</p>
+<p>These synthetic tariffs deliberately create ties. This test measures stability under renaming. It says nothing about real patients, markets, workers or distributive justice.</p></details>
+</main>
+<script>
+/* STARS */
+</script>
+<script>
+'use strict';
+const data=/* DATA */null;
+const el=id=>document.getElementById(id),val=id=>el(id).value;
+const keys={W:'worst bill',T:'sum of bills',D:'total weighted by shared readings with other cases',Q:'sum of squared bills',S:'range of bills',L:'displayed path order'};
+for(const seat of data.seats)el('seat').add(new Option('Shared · '+seat,seat));
+for(const rule of data.keys)el('rule').add(new Option(rule,rule));
+for(const [stage,s] of Object.entries(data.stats)){
+  el('stats').innerHTML+='<tr><td>'+stage+'</td><td>'+s.efficient+'</td><td>'+s.anonymous+'</td><td>'+s.passed+'</td></tr>';
+}
+function paint(){
+  const k=val('rig'),c=val('tariff'),seat=val('seat'),[fold,names,routes]=data.rigs[k],stations=names.split('|');
+  const m=data.menus[k+'_'+c],team=data.teams[fold].shared;
+  if(seat!=='manual')el('rule').value=seat==='team'?team[2]:data.rules[fold].shared[seat];
+  const rule=val('rule'), [a,b]=m.views[rule], t=m.trials[rule];
+  el('source').textContent=(seat==='manual'?'Grammar explorer':seat==='team'?'Selected from round '+team[0]+' · '+team[1]:'Final shared proposal')+'  /  '+rule+' minimizes '+keys[rule[0]]+', then '+keys[rule[1]]+'.';
+  const ceiling=Math.max(...a.costs,...b.costs);
+  el('bars').innerHTML=stations.map((name,i)=>{
+    const x=a.costs[i],y=b.costs[i];
+    return '<span>'+name+'</span><div aria-hidden="true"><i style="width:'+100*x/ceiling+'%"></i><i style="width:'+100*y/ceiling+'%"></i></div><output class="'+(x===y?'':'warm')+'">'+x+' → '+y+'</output>';
+  }).join('');
+  const pair=f=>[f(a.costs),f(b.costs)].join(' → ');
+  const cards=[['Total',pair(v=>v.reduce((x,y)=>x+y))],['Worst',pair(v=>Math.max(...v))],['Largest shift',t.drift],['All displays',t.passed?'Pass':'Fail']];
+  el('summary').innerHTML=cards.map(([k,v])=>'<div><small>'+k+'</small><span>'+v+'</span></div>').join('');
+  el('difference').textContent=!t.efficient?'At least one display misses an efficiency target. The minimum total is '+m.minima[1]+' and the minimum worst bill is '+m.minima[0]+'.':!t.stable?'Every display hits both minima. Sorting the bills hides a change of '+t.drift+' credits for the same physical fault.':t.same_tree?'The same physical tree wins every time and achieves both minima.':'Different trees reach both minima and agree on every physical bill.';
+  el('ruletext').textContent='Across 604,800 displays  /  '+t.trees+' physical trees  /  '+t.vectors+' bill vectors  /  '+t.histograms+' sorted lists';
+  el('details').innerHTML='<p>Physical check IDs stay fixed below. Earlier checks get earlier displayed letters. Each path lists the checks paid for in order.</p>'+
+    [a,b].map((x,i)=>'<p>Display '+(i+1)+' · '+x.rows.split('').join(' → ')+'<br>'+x.cols.map(j=>stations[j]).join(' → ')+'</p>').join('')+
+    '<table><tr><th>Fault</th><th>Path 1</th><th>Path 2</th></tr>'+stations.map((name,i)=>'<tr><td>'+name+'</td><td>'+a.paths[i]+'</td><td>'+b.paths[i]+'</td></tr>').join('')+'</table>'+
+    '<table><tr><th>Check</th><th>Trips on</th><th>Cost</th></tr>'+routes.split(' ').map((r,i)=>'<tr><td>'+'ABCDEFG'[i]+'</td><td>'+r.split('').map(j=>stations[j]).join(' / ')+'</td><td>'+m.fees[i]+'</td></tr>').join('')+'</table>';
+}
+function preset(k,c,s,r){
+  el('rig').value=k;el('tariff').value=c;el('seat').value=s;el('rule').value=r;paint();
+}
+for(const id of ['rig','tariff','seat'])el(id).onchange=paint;
+el('rule').onchange=()=>{el('seat').value='manual';paint()};
+el('example').onclick=()=>preset('imaging','exchange','quotes','DQ');
+el('fix').onclick=()=>preset('replay','exchange','team','QD');
+el('trees').onclick=()=>preset('ward','unique','manual','WT');
+el('example').click();
+</script>
+</html>

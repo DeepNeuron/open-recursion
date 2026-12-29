@@ -1,0 +1,28 @@
+id: RES-3106
+prereg: PRE-3105
+status: reported
+outcome: supports
+summary: >-
+  Both field signs and 27 readout shears gave 54 exact fits. Every grouped
+  design had rank five, ABA raised it to six, and dephasing kept it at
+  five. All 26784 held-out endpoint checks passed. Ten amplifier cases
+  passed both arithmetic evaluators and all inequalities. Variance ranged
+  from about 0.07554 to 0.07670 and the least additive fraction was
+  about 0.99789. Negative theoretical results on conditional-derivative
+  and fractional sensitivity diagnostics are separate from this panel.
+reproduction:
+  command: python3 research/parallax/math005/audit.py
+  environment: CPython 3.12 on Linux x86_64, standard library. Compare stdout with panel.json.
+  artifacts:
+    - path: research/parallax/math005/audit.py
+      sha256: 94e2c672a4bc2aa33ad4933d686f5f8740727e628c299ae08fb038cc65808cd6
+    - path: research/parallax/math005/panel.json
+      sha256: 44b147a6b54891f7cbd5ae240c008c9598d6a466b5f3a2a17e6dfa24634aa2bd
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown
+  notes: Same-author prospective extension of prior exploration. No external reproduction.

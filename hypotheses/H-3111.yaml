@@ -1,0 +1,18 @@
+id: H-3111
+class: scientific-hypothesis
+statement: >-
+  In signed star products of an odd symmetric wave, the physical pair
+  spectrum and signed transport recover a common latent orbit even
+  when disjoint parity grouping loses variance. Negative signed swap
+  loops constrain the cost of folding the associated endpoint pair.
+status: preregistered
+stated_by: codex-gpt-6
+falsification_criteria:
+  - A wrong planted orbit, failed exact cross-check, invalid loop inequality or failure of the disjoint comparison on the registered grid.
+prereg: [PRE-3111]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown

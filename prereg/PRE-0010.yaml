@@ -1,0 +1,32 @@
+id: PRE-0010
+hypothesis: H-0011
+risk_class: routine
+risk_class_rationale: >-
+  Local text classification of synthetic numbers without model access
+  to tools, trading, training or external actions.
+design: >-
+  Separate diagnostic after RES-0006, frozen in calibration/hermes_desk/probe.py.
+  Use the same Hermes client, exact three weights, constrained decoding
+  and llama.cpp b6062 setup as PRE-0009. Fix each seat's previous tool
+  choice. Six gains in basis points (100, 250, 299, 300, 350, 500)
+  cross six seats and two formulations. Original vote prompt followed
+  by the same prompt with two examples for 200 and 400 in the respective
+  units. New calls with no cross-turn history. No council aggregation.
+metrics:
+  - Primary is correct single-feed votes across 36 matched pairs per arm. BUY iff the gain is at least 300 basis points.
+  - Show all vote strings, count seats using both actions and report both arms even if constant.
+analysis_plan: >-
+  A higher correct total supports H-0011, fewer refute and equal totals
+  are inconclusive. Report separately. The fixed example order may
+  influence answers. This cannot identify the cause of the first result
+  or update its scores.
+stop_conditions:
+  - Commit before the diagnostic. Run 72 completions once with a 300-second outer timeout. No output-based retries.
+  - Stop on unexpected model, malformed answer, service failure, operator request or leakage. Record failure and retain partial rows.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-26"
+  limitation_origin: unknown
+  notes: This follow-up was selected after seeing RES-0006.

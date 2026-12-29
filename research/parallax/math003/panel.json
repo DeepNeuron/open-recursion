@@ -1,0 +1,36 @@
+{
+  "counts": {
+    "aggregate_failures": 0,
+    "bound_failures": 0,
+    "first_bit_mismatches": 52164,
+    "masks": 62800,
+    "method_failures": 0,
+    "partitions": 41801,
+    "tables": 7349
+  },
+  "first_discrepancy": {
+    "f": [
+      -1,
+      -1,
+      1,
+      1
+    ],
+    "f_energy": [
+      64,
+      64,
+      0
+    ],
+    "projection": [
+      32,
+      32,
+      16
+    ],
+    "residual": [
+      32,
+      32,
+      16
+    ],
+    "scale": 2,
+    "z": 0
+  }
+}

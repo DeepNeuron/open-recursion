@@ -1,0 +1,17 @@
+id: H-7749
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  At least one of the six roles will recover switched route recognition
+  under one alternate format. The same role and format must get both
+  supplied labels right and solve all eight queries at each of one and
+  two steps while missing at least one original-scale two-step query.
+falsification_criteria:
+  - Zero qualifying roles under each of reversed ratings and direct Yes or No refutes this fixed-panel prediction.
+prereg: [PRE-7749]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown

@@ -1,0 +1,14 @@
+{
+  "axes": ["exposure", "lost_learning", "concentration"],
+  "actions": ["pause", "sealed_review", "public_summary"],
+  "worlds": {
+    "review_is_contained": {
+      "reports": ["hold", "proceed"],
+      "loss": {"pause": [0, 2, 2], "sealed_review": [0, 1, 1], "public_summary": null}
+    },
+    "review_adds_exposure": {
+      "reports": ["hold", "proceed"],
+      "loss": {"pause": [0, 2, 2], "sealed_review": [1, 1, 1], "public_summary": null}
+    }
+  }
+}

@@ -1,0 +1,37 @@
+id: PRE-3109
+hypothesis: H-3109
+risk_class: routine
+risk_class_rationale: Finite sign cube tables, Fourier coefficients and exact rational arithmetic only.
+design: >-
+  Enumerate nonconstant ternary tables on three bits with degree at
+  most two, using degree cap two. Also enumerate all balanced Boolean
+  four-bit tables using their actual degree. In both panels fix uniform
+  prices on maximum-influence bits. On three bits solve the signed
+  contact equation by varying its one unconstrained cubic coefficient.
+  On four bits restrict to the canonical density obtained from all
+  Fourier levels, even when the degree is lower. Retain nonnegative
+  contact distributions only. For retained cases compare signed
+  moments by direct contact averages with the spectral formula at every
+  allowed mask. Cross-check edge influences and variance directly.
+  Test every weighted row against 8 M / V^2. Record maxima of the
+  normalized row and counts exceeding one as an exploratory stronger
+  test. Separately compose (ab+bc-cd+ad)/2 on four disjoint copies of
+  a sign for zero through two levels. Use all vertex values and an
+  integer Walsh transform, compare against edge sums and the predictions
+  n=d^2, variance one, M=1/d, homogeneous spectrum, max absolute bias
+  2^(1-d), row square 1/d^2 with uniform contact law.
+metrics:
+  - Table, feasible and row counts, maximal normalized row energy and example, count above one, recursive degree and moment data.
+analysis_plan: >-
+  Report both panels separately, including empty cells. Feasibility
+  concerns the specified prices and extensions only. Row decisions
+  use exact arithmetic. This does not classify local minima.
+stop_conditions:
+  - Stop on disagreement of independent calculations, failed bound or recursive prediction. Record the failing case and mark interrupted runs inconclusive.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown
+  notes: Analytical predictions precede tests. Same-author cross-checks.

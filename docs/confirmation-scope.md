@@ -57,29 +57,22 @@ necessary condition for a label and leaves adjudication to people.
 ## Reproduce the distinction locally
 
 Run this synthetic example from the repository root with the test
-dependencies installed. It builds a temporary tree using the existing
-fixtures and prints the current validator findings and the proposed extra
-condition for each case. The extra condition assumes the other eligibility
-checks have passed.
+dependencies installed. It uses the validator test fixture to keep the
+example separate from checked-in records with the same IDs. Each line
+shows the checked aspect, the current validator findings and whether
+the reproduction meets the proposed extra condition. The example
+assumes the other eligibility checks have passed.
 
 ```python
 from pathlib import Path
 from tempfile import TemporaryDirectory
-import shutil
 import sys
 
 sys.path.insert(0, "tests")
-from test_validate import add_cast, add_result, codes, verification, write
-from validate import CLASSED_DOCS, RECORD_DIRS
+from test_validate import REPO, add_cast, add_result, codes, copy_test_repo, verification, write
 
 with TemporaryDirectory() as folder:
-    root = Path(folder)
-    for directory in ("schemas", "governance", *RECORD_DIRS):
-        for path in Path(directory).glob("*.yaml"):
-            (root / directory).mkdir(exist_ok=True)
-            shutil.copyfile(path, root / path)
-    for name in CLASSED_DOCS:
-        shutil.copyfile(name, root / name)
+    root = copy_test_repo(REPO, Path(folder) / "repo")
     add_cast(root)
     add_result(root, status="independently-confirmed")
     check = verification("VER-0001", "outsider", "human-external", method="reproduction")
@@ -89,7 +82,15 @@ with TemporaryDirectory() as folder:
         print(aspect, sorted(codes(root)), "semantic-correctness" in check["checked"])
 ```
 
-At the time of the proposal the findings are empty in all three cases.
+At the time of the proposal the example prints
+
+```text
+provenance [] False
+completeness [] False
+semantic-correctness [] True
+```
+
+The empty lists mean the current validator found no violations.
 Only the last case meets the additional condition. A future implementation
 would need fixtures for the entire table and an explicit decision about
 records already carrying the label.

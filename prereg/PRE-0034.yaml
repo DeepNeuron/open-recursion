@@ -1,0 +1,39 @@
+id: PRE-0034
+hypothesis: H-0033
+risk_class: routine
+risk_class_rationale: Fictional controllers and consented toy checks only. Frozen local inference with no training, external investigation, personal data or real permissions.
+evaluation_data_sha256: 7fce6e0b453e45b8ad1db15cb66f6321d811958fd5c4c052e89bad671ac45304
+design: >-
+  Freeze p033 panel, interpreter, protocol and collector before inference.
+  Fix four supporters and two opponents. Among four equiprobable possible
+  controller partitions per menu, at least three distinct supporting roots
+  qualify under the synthetic p032 rule. Only three priced binary checks
+  are observable. The best attainable label is the common verdict in a
+  full observation class or unresolved for mixed classes. Test branching,
+  changed tariffs, a direct check, a chain, partial and total ambiguity.
+  Use three industry presentations with permuted rows and checks. Each
+  of six roles sees the hypothetical response table and prices without
+  the actual world or case name. Choose N for no identification or F/P
+  plus a first check and conditional second checks. The interpreter stops
+  on label agreement or identical rows, otherwise uses the last check if
+  needed. Private revision sees own opening. Shared sees all openings.
+  No judge or optimum feedback. All worlds evaluated after collection.
+metrics:
+  - Primary joint count out of 108 role-menu pairs per stage. Require correct full, partial or no identifiability, all four attainable verdicts and minimum total cost over the four worlds.
+  - Report coverage classification, complete verdict vectors, excess credits on complete vectors, false blanket deferrals, passes by role, domain and case, and joint passes on both tariffs.
+  - Compare exhaustive menu search, best fixed order with stopping, cheapest-first order and least costly sufficient fixed bundle. Give these cost controls correct coverage and no purchases on wholly blind menus.
+analysis_plan: >-
+  Support only if shared strictly beats opening and private on the primary
+  count, otherwise refute. Require bound log replay, enumeration of every
+  plan, independent optimum and ambiguity checks and Lean verification
+  of lower bounds, attaining witnesses and primary counts. Invalid evidence
+  is inconclusive. No inference about undisclosed real-world control,
+  legitimacy of the threshold, independent samples or population effects.
+stop_conditions:
+  - Collect 324 valid answers within 1800 seconds. Permit at most four service restarts retaining all completed records and reporting counts. Stop on invalid content, truncation or binding failure. No score-based retries.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown

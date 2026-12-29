@@ -1,0 +1,126 @@
+{
+  "counts": {
+    "basis_checks": 7168,
+    "gaps": 24,
+    "improved": 104,
+    "longest": 2,
+    "optimal": 232,
+    "tables": 256
+  },
+  "envelope": "2197/6480",
+  "flat_bases": 20160,
+  "witnesses": {
+    "first_gain": {
+      "best": {
+        "basis": [
+          1,
+          3,
+          4
+        ],
+        "cost": 8,
+        "degree": 2,
+        "flip": 0,
+        "flip_cost": 2,
+        "groups": [
+          5,
+          2
+        ],
+        "mass": "25/48",
+        "score": "625/73728"
+      },
+      "path": [
+        {
+          "basis": [
+            1,
+            2,
+            4
+          ],
+          "cost": 9,
+          "degree": 3,
+          "flip": 0,
+          "flip_cost": 1,
+          "groups": [
+            3,
+            4
+          ],
+          "mass": "685/2592",
+          "score": "469225/241864704"
+        },
+        {
+          "basis": [
+            1,
+            3,
+            4
+          ],
+          "cost": 8,
+          "degree": 2,
+          "flip": 0,
+          "flip_cost": 2,
+          "groups": [
+            5,
+            2
+          ],
+          "mass": "25/48",
+          "score": "625/73728"
+        }
+      ],
+      "table": [
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        1,
+        1,
+        -1
+      ]
+    },
+    "first_gap": {
+      "best": {
+        "basis": [
+          1,
+          3,
+          5
+        ],
+        "cost": 18,
+        "degree": 3,
+        "flip": 0,
+        "flip_cost": 2,
+        "groups": [
+          1,
+          6
+        ],
+        "mass": "7201/10368",
+        "score": "51854401/7739670528"
+      },
+      "path": [
+        {
+          "basis": [
+            1,
+            2,
+            4
+          ],
+          "cost": 9,
+          "degree": 3,
+          "flip": 0,
+          "flip_cost": 1,
+          "groups": [
+            7
+          ],
+          "mass": "77/384",
+          "score": "5929/5308416"
+        }
+      ],
+      "table": [
+        -1,
+        -1,
+        -1,
+        1,
+        -1,
+        1,
+        1,
+        -1
+      ]
+    }
+  }
+}

@@ -1,0 +1,15 @@
+id: H-0038
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  On the balanced masked gate panel, two observations produce more fully
+  correct translations from the six Hermes roles than either zero or one.
+falsification_criteria:
+  - A tie or loss in exact correct translations to either control refutes the hypothesis.
+prereg: [PRE-0039]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown

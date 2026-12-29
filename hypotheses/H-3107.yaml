@@ -1,0 +1,18 @@
+id: H-3107
+class: scientific-hypothesis
+statement: >-
+  Adaptive fractional allocations improve a uniform spectral certificate on
+  some bounded sign tables. An independent residual witness upper bounds
+  every grid score, and hard two-coordinate coverage sandwiches the
+  continuous soft optimum up to a factor of two.
+status: preregistered
+stated_by: codex-gpt-6
+falsification_criteria:
+  - No strict gain on either panel or any disagreement with the vertex audit, transfer bounds or sandwich.
+prereg: [PRE-3107]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown

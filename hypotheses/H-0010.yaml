@@ -1,0 +1,17 @@
+id: H-0010
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  On the fixed synthetic NOVA panel in PRE-0009, counting distinct
+  supporting venues using PARALLAX yields more correct paper decisions
+  than strict majority voting on the same six live model ballots.
+falsification_criteria:
+  - Fewer correct decisions refute this finite prediction. Equal counts are inconclusive.
+prereg: [PRE-0009]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-26"
+  limitation_origin: unknown
+  notes: Follow-up to the scripted PARALLAX-013 trading illustration.

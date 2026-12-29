@@ -1,0 +1,36 @@
+id: PRE-3113
+hypothesis: H-3113
+risk_class: routine
+risk_class_rationale: Exact arithmetic on small finite cubes and explicit analytic examples.
+design: >-
+  On the previously studied grid of all nonconstant three-bit ternary
+  tables, recursively differentiate vertex interpolants with squared-radius
+  moments 1, 1/2, 1/3 supported at radii 0, 3/4, 1. Compare identity,
+  absolute value and signed soft threshold at 1/4 on child rows. Count
+  raw energy before each measurement. Check area, first hits and hits
+  after starting outside, for all eight controller sets, against separate
+  Walsh calculations. Check raw equality by depth and both hit identities.
+  This is a discrete experiment, not numerical integration through a
+  nonlinear gate. Separately test complete bipartite quadratics for odd
+  block sizes 3, 5, 7, 9, 11, using a radius-dependent alternating
+  contraction and a fixed signed soft threshold at V/(8d). Verify the
+  former saturates the tail bound and the latter reaches beyond degree.
+  Test disjoint pairs for 1 to 8 pairs with the mate of the first label
+  compared to a list chosen independently with the same distribution.
+metrics:
+  - Counts, raw and nonlinear equality cases, discrepancies, exact tail fractions and paired success probabilities.
+analysis_plan: >-
+  Require all capacity inequalities and the raw equalities, exact
+  saturation for the alternating gate, positive deep soft energy,
+  and adaptive probability one versus independent probability 1/(2m)
+  on m pairs. Cross-check formulas by vertex computations. No priority
+  or general influence conclusion follows from a finite pass.
+stop_conditions:
+  - Stop on the first mathematical discrepancy and retain the witness. Record implementation failures and mark unfinished panels inconclusive.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown
+  notes: Same-author calculations. New recursive checks on a known three-bit grid.

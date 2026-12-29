@@ -1,0 +1,19 @@
+id: H-3120
+class: scientific-hypothesis
+statement: >-
+  For prescribed parity compression, a constant-gap decision about
+  retained variance has worst-case exact response order proportional
+  to the square root of the degree budget. Low-order data can agree
+  even for balanced Boolean functions on opposite sides of the
+  MATH-019 sufficient test.
+status: preregistered
+stated_by: codex-gpt-6
+falsification_criteria:
+  - A counterexample to the stated filter error, moment matching, local trace argument or bounded-degree realization, or a discrepancy in the registered checks.
+prereg: [PRE-3120]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown

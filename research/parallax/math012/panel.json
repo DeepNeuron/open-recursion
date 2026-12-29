@@ -1,0 +1,13 @@
+{
+  "discrepancies": 0,
+  "integrated_cases": 52464,
+  "positive_quarter_ties": 14544,
+  "radial_cases": 104928,
+  "radii": [
+    0.5,
+    1
+  ],
+  "sets_per_table": 8,
+  "signed_only": 1848,
+  "tables": 6558
+}

@@ -1,0 +1,27 @@
+id: RES-0024
+prereg: PRE-0025
+status: reported
+outcome: failed-execution
+summary: >-
+  The first process stopped after 86/258 calls. Qwen completed both
+  assigned roles. The qwen3 server exited at warmup before any request.
+  The cause is unknown. No complete-panel conclusion from this process.
+  The exact prefix is retained in the first 86 lines of calls.jsonl.
+reproduction:
+  command: >-
+    timeout 1200 python -m calibration.hermes_desk.p026.collect
+    /path/to/wrapper /path/to/weights fresh.jsonl. Check the original
+    prefix with head -n 86 calibration/hermes_desk/p026/calls.jsonl | sha256sum
+    against 1b042f1923b938ae53fe5addc90c298d52c9f4b5432e1aaea6fc8ef995c091a3.
+  environment: Linux CPU, Hermes Agent 0.19.0, llama.cpp b6062, context 2048 and batch 256. Startup failure may not recur.
+  artifacts:
+    - path: calibration/hermes_desk/p026/collect.py
+      sha256: f37fa1cab9727657ad55557713fa38ace3af4f60390bda94887cbf1bb210c4ec
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-26"
+  limitation_origin: unknown
+  notes: No invalid or truncated response observed before the stop.

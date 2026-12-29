@@ -1,0 +1,183 @@
+{
+  "cases": 216,
+  "calls": 823,
+  "tokens": 138849,
+  "arms": {
+    "rows": {
+      "keep": {
+        "family": 3,
+        "exact": 3,
+        "both": 0,
+        "executed": 0,
+        "gained": 0,
+        "lost": 0,
+        "expanded": 0
+      },
+      "revise": {
+        "family": 3,
+        "exact": 3,
+        "both": 0,
+        "executed": 0,
+        "gained": 0,
+        "lost": 0,
+        "expanded": 0
+      },
+      "restructure": {
+        "family": 0,
+        "exact": 0,
+        "both": 0,
+        "executed": 0,
+        "gained": 0,
+        "lost": 0,
+        "expanded": 0
+      },
+      "expand": {
+        "family": 0,
+        "exact": 0,
+        "both": 0,
+        "executed": 0,
+        "gained": 0,
+        "lost": 0,
+        "expanded": 0
+      },
+      "ambiguous": {
+        "family": 20,
+        "exact": 20,
+        "both": 9,
+        "executed": 0,
+        "gained": 0,
+        "lost": 0,
+        "expanded": 0
+      },
+      "conflict": {
+        "family": 12,
+        "exact": 12,
+        "both": 6,
+        "executed": 0,
+        "gained": 0,
+        "lost": 0,
+        "expanded": 0
+      }
+    },
+    "signatures": {
+      "keep": {
+        "family": 6,
+        "exact": 6,
+        "both": 0,
+        "executed": 0,
+        "gained": 3,
+        "lost": 0,
+        "expanded": 0
+      },
+      "revise": {
+        "family": 4,
+        "exact": 4,
+        "both": 0,
+        "executed": 0,
+        "gained": 1,
+        "lost": 0,
+        "expanded": 0
+      },
+      "restructure": {
+        "family": 0,
+        "exact": 0,
+        "both": 0,
+        "executed": 0,
+        "gained": 0,
+        "lost": 0,
+        "expanded": 0
+      },
+      "expand": {
+        "family": 0,
+        "exact": 0,
+        "both": 0,
+        "executed": 0,
+        "gained": 0,
+        "lost": 0,
+        "expanded": 0
+      },
+      "ambiguous": {
+        "family": 14,
+        "exact": 14,
+        "both": 6,
+        "executed": 0,
+        "gained": 0,
+        "lost": 6,
+        "expanded": 0
+      },
+      "conflict": {
+        "family": 12,
+        "exact": 12,
+        "both": 6,
+        "executed": 0,
+        "gained": 0,
+        "lost": 0,
+        "expanded": 0
+      }
+    },
+    "errors": {
+      "keep": {
+        "family": 6,
+        "exact": 6,
+        "both": 0,
+        "executed": 0,
+        "gained": 3,
+        "lost": 0,
+        "expanded": 0
+      },
+      "revise": {
+        "family": 5,
+        "exact": 5,
+        "both": 0,
+        "executed": 0,
+        "gained": 2,
+        "lost": 0,
+        "expanded": 0
+      },
+      "restructure": {
+        "family": 0,
+        "exact": 0,
+        "both": 0,
+        "executed": 0,
+        "gained": 0,
+        "lost": 0,
+        "expanded": 0
+      },
+      "expand": {
+        "family": 0,
+        "exact": 0,
+        "both": 0,
+        "executed": 0,
+        "gained": 0,
+        "lost": 0,
+        "expanded": 0
+      },
+      "ambiguous": {
+        "family": 16,
+        "exact": 16,
+        "both": 7,
+        "executed": 0,
+        "gained": 0,
+        "lost": 4,
+        "expanded": 0
+      },
+      "conflict": {
+        "family": 12,
+        "exact": 12,
+        "both": 6,
+        "executed": 0,
+        "gained": 0,
+        "lost": 0,
+        "expanded": 0
+      }
+    }
+  },
+  "reference": {
+    "keep": 0,
+    "revise": 1,
+    "restructure": 1,
+    "expand": 0,
+    "ambiguous": 0,
+    "conflict": 0
+  }
+}

@@ -1,0 +1,58 @@
+id: RES-5752
+prereg: PRE-5752
+status: reported
+outcome: refutes
+summary: Moving the instruction from after to before produced 29 gains and 30 losses
+  among 268 jointly valid selection pairs out of 384. This refutes the registered placement
+  advantage on this panel. The total change of +5 combines -1 on jointly valid pairs
+  and +6 from changes in validity. The 960 calls used 69,372 tokens.
+reproduction:
+  command: Run bash calibration/hermes_desk/p052/check.sh and python -m pytest tests/test_parallax_052.py
+    -q. Frozen workflow at 68eaf198c967121333f11a56f3624b04c83321da. Individual predictions
+    were discarded.
+  environment: Ubuntu 24.04 on GitHub Actions. Python 3.12. CPU llama.cpp b6062 four
+    threads, one slot, context 2048, batch and microbatch 256. Temperature 0, seed 73,
+    16-token cap both modes. Qwen2.5 0.5B Q4_K_M, Qwen3 0.6B Q8_0 and SmolLM2 360M Q8_0.
+    Lean 4.19.0 with Std.
+  artifacts:
+  - path: .github/workflows/parallax-052-lean.yml
+    sha256: 95bf5013d670cbcb1291f8811a656e26aa727836996ad78cd43178d10b70b993
+  - path: calibration/hermes_desk/benchmark.py
+    sha256: 3c9d1eb103501b263b1326c5537c4036d994134a5d2ccb269b44d271bc60770e
+  - path: calibration/hermes_desk/collect.py
+    sha256: 171b26913f11d7c519748a546e1f0c271cde0820f5da9f422f8e98062255cce2
+  - path: calibration/hermes_desk/p052/Apparatus.lean
+    sha256: 03a1d926ab77be9c1ad389f63105b2f85216638596fea811d9c96d7204683a9e
+  - path: calibration/hermes_desk/p052/README.md
+    sha256: e4781e02130d7019b372356615acb476c0f74c08a07923263a3283181f39d44e
+  - path: calibration/hermes_desk/p052/Release.lean
+    sha256: 202e57fbe448efda5d1f39be328f14baa3f9648c045b55ea0f89a4efa46a308a
+  - path: calibration/hermes_desk/p052/__init__.py
+    sha256: 87a31767889f127894d1f9515d6758dd6eedf861f902e1f2f3e90643ca4e31aa
+  - path: calibration/hermes_desk/p052/check.sh
+    sha256: e610e69d11b6231dd7d8f04adafba1a708f7c241ee2d9abc5028f27c181cfd4b
+  - path: calibration/hermes_desk/p052/collect.py
+    sha256: df9a20f2a775ca4bf7e9387538d8e12352c13fb13d27dc2a400e47e0e7e757b2
+  - path: calibration/hermes_desk/p052/pooled.json
+    sha256: ec7485a28ad699dc8ca6248e95ccb6f9afe088687d0d91f02691cc7956c50e98
+  - path: calibration/hermes_desk/p052/protocol.py
+    sha256: bf070f9a6000a111e1bbbead4a96b90fa5fca846c92f0b7c6fe5f9d85a15e1d4
+  - path: calibration/hermes_desk/p052/replay.py
+    sha256: 260eb2fdce602b3d231a754af6c930235657dd49490ce9fb8b3b5f66cf1f2f87
+  - path: calibration/hermes_desk/p052/score.py
+    sha256: 0289978fe3d8e258b2ef8cc97724474fa2b8a3abb777e6a3b4929fd979ae660e
+  - path: hypotheses/H-5752.yaml
+    sha256: 81be9703638d8f4fd501a6267e4a967da6c897d11f2a617aa176ddfcb45ac9bb
+  - path: prereg/PRE-5752.yaml
+    sha256: a6e058c2f154e6be15ec0b9e0222ff072e7f9c99484dd0202d3949202e850cea
+  - path: tests/test_parallax_052.py
+    sha256: 2872adcfe6ce17b18ae99b2c85a2ebd299d98b304d004704dbcfc35495e955af
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-27'
+  limitation_origin: unknown
+  notes: Hosted run 52225015529. Author-run measurement without independent reproduction
+    or human data.

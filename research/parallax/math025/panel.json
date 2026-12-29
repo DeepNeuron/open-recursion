@@ -1,0 +1,209 @@
+{
+  "original": {
+    "degree": 189,
+    "peak": "1.000000000000",
+    "aligned": "9.269229326472",
+    "variance": "0.196849388653",
+    "tail": "0.002022603377",
+    "tail_share": "0.010274877614",
+    "max_influence": "0.000227785310",
+    "ratio": "209.981571287137",
+    "projection_match": true
+  },
+  "raw_clip": {
+    "degree": 3969,
+    "peak": "1.000000000000",
+    "aligned": "9.052900706065",
+    "variance": "0.186723389121",
+    "tail": "0.000884361471",
+    "tail_share": "0.004736211542",
+    "max_influence": "0.000215485216",
+    "ratio": "97360.374247823202",
+    "projection_match": false
+  },
+  "calibrated_clip": {
+    "degree": 3969,
+    "peak": "1.000000000000",
+    "aligned": "9.269229326472",
+    "variance": "0.195944385925",
+    "tail": "0.001117600649",
+    "tail_share": "0.005703662514",
+    "max_influence": "0.000226753450",
+    "ratio": "93035.876124437169",
+    "projection_match": true
+  },
+  "calibrated_slope": "0.021611773923",
+  "support": {
+    "first_unsafe": 49,
+    "violation_mass": "0.022163976782",
+    "lost_aligned": "0.216328620406",
+    "best_safe_layer": 23,
+    "extra_mass": "0.018207750187",
+    "support_infimum": "0.040371726969",
+    "odd_degree_11_support_floor": "0.633988461956"
+  },
+  "candidates": [
+    {
+      "logical_degree": 11,
+      "chebyshev": {
+        "degree": 99,
+        "peak": "0.965855823475",
+        "aligned": "9.269229326472",
+        "variance": "0.197265623424",
+        "tail": "0.002438838148",
+        "tail_share": "0.012363219227",
+        "max_influence": "0.000229205595",
+        "ratio": "57.728834044512",
+        "projection_match": true
+      },
+      "minimum": {
+        "degree": 99,
+        "peak": "1.000000000000",
+        "aligned": "9.269229326472",
+        "variance": "0.196841102852",
+        "tail": "0.002014317576",
+        "tail_share": "0.010233216270",
+        "max_influence": "0.000227755857",
+        "ratio": "57.611391369365",
+        "projection_match": true
+      },
+      "tail_improves": true,
+      "ratio_improves": true
+    },
+    {
+      "logical_degree": 13,
+      "chebyshev": {
+        "degree": 117,
+        "peak": "0.863103167188",
+        "aligned": "9.269229326472",
+        "variance": "0.199622480063",
+        "tail": "0.004795694787",
+        "tail_share": "0.024023821293",
+        "max_influence": "0.000237276844",
+        "ratio": "81.509491960974",
+        "projection_match": true
+      },
+      "minimum": {
+        "degree": 117,
+        "peak": "1.000000000000",
+        "aligned": "9.269229326472",
+        "variance": "0.196838007475",
+        "tail": "0.002011222199",
+        "tail_share": "0.010217651689",
+        "max_influence": "0.000227744671",
+        "ratio": "80.464075865564",
+        "projection_match": true
+      },
+      "tail_improves": true,
+      "ratio_improves": true
+    },
+    {
+      "logical_degree": 15,
+      "chebyshev": {
+        "degree": 135,
+        "peak": "0.797193141314",
+        "aligned": "9.269229326472",
+        "variance": "0.203397909065",
+        "tail": "0.008571123789",
+        "tail_share": "0.042139684859",
+        "max_influence": "0.000250282810",
+        "ratio": "110.256852788371",
+        "projection_match": true
+      },
+      "minimum": {
+        "degree": 135,
+        "peak": "1.000000000000",
+        "aligned": "9.269229326472",
+        "variance": "0.196810439405",
+        "tail": "0.001983654129",
+        "tail_share": "0.010079008691",
+        "max_influence": "0.000227645960",
+        "ratio": "107.110296589912",
+        "projection_match": true
+      },
+      "tail_improves": true,
+      "ratio_improves": true
+    },
+    {
+      "logical_degree": 17,
+      "chebyshev": {
+        "degree": 153,
+        "peak": "0.756486466500",
+        "aligned": "9.269229326472",
+        "variance": "0.209110299048",
+        "tail": "0.014283513772",
+        "tail_share": "0.068306122830",
+        "max_influence": "0.000270139175",
+        "ratio": "144.617078938135",
+        "projection_match": true
+      },
+      "minimum": {
+        "degree": 153,
+        "peak": "1.000000000000",
+        "aligned": "9.269229326472",
+        "variance": "0.196741004195",
+        "tail": "0.001914218919",
+        "tail_share": "0.009729638858",
+        "max_influence": "0.000227403753",
+        "ratio": "137.527871547237",
+        "projection_match": true
+      },
+      "tail_improves": true,
+      "ratio_improves": true
+    },
+    {
+      "logical_degree": 19,
+      "chebyshev": {
+        "degree": 171,
+        "peak": "0.734576379803",
+        "aligned": "9.269229326472",
+        "variance": "0.217405966189",
+        "tail": "0.022579180913",
+        "tail_share": "0.103857227604",
+        "max_influence": "0.000299348035",
+        "ratio": "185.193490069773",
+        "projection_match": true
+      },
+      "minimum": {
+        "degree": 171,
+        "peak": "1.000000000000",
+        "aligned": "9.269229326472",
+        "variance": "0.196647496993",
+        "tail": "0.001820711717",
+        "tail_share": "0.009258758668",
+        "max_influence": "0.000227100839",
+        "ratio": "171.725233044094",
+        "projection_match": true
+      },
+      "tail_improves": true,
+      "ratio_improves": true
+    },
+    {
+      "logical_degree": 21,
+      "chebyshev": {
+        "degree": 189,
+        "peak": "0.727872759929",
+        "aligned": "9.269229326472",
+        "variance": "0.229102970675",
+        "tail": "0.034276185399",
+        "tail_share": "0.149610392648",
+        "max_influence": "0.000341258160",
+        "ratio": "232.244378991328",
+        "projection_match": true
+      },
+      "minimum": {
+        "degree": 189,
+        "peak": "1.000000000000",
+        "aligned": "9.269229326472",
+        "variance": "0.196571356174",
+        "tail": "0.001744570898",
+        "tail_share": "0.008875000569",
+        "max_influence": "0.000226926911",
+        "ratio": "209.782444848016",
+        "projection_match": true
+      },
+      "tail_improves": true,
+      "ratio_improves": true
+    }
+  ]
+}

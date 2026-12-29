@@ -1,0 +1,19 @@
+id: H-3104
+class: scientific-hypothesis
+statement: >-
+  On the half-weight triangle panel, possibly incompatible local projections
+  obey the fractional energy, interference and influence bounds. Dropping
+  interference, localizing the sign to each bit, or removing the capacity
+  constraint can fail. In a separate synthetic transport example, temporal
+  alignment matters for work even at identical marginal current statistics.
+status: preregistered
+stated_by: codex-gpt-6
+falsification_criteria:
+  - A failed registered equality or inequality, or no witness for any required negative control.
+prereg: [PRE-3104]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown

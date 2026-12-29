@@ -1,0 +1,18 @@
+id: H-6132
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  On four designed OrbitLoop witnesses the typed evidence from LeanDuet
+  66ce066 permits an external PARALLAX comparison of solution addition.
+  Local additive charts and even global set charts exist for each pair.
+  Despite equal counts, the global addition tables fall into two classes.
+falsification_criteria:
+  - A missing required edge on completed evidence or any failed predicted count or pair decision refutes this panel prediction.
+  - Failure to execute is inconclusive. No native verdict is assumed.
+prereg: [PRE-6132]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-28"
+  limitation_origin: unknown

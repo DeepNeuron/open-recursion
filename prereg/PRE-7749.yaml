@@ -1,0 +1,34 @@
+id: PRE-7749
+hypothesis: H-7749
+risk_class: routine
+risk_class_rationale: >-
+  Frozen local inference on synthetic routes. No human records, external
+  agent tools, training, autonomous changes or operational decisions.
+evaluation_data_sha256: 78abc8a816e2f151b36498b37945760f5a131ca6cb63fd95ee98bfed4bc0c863
+design: >-
+  Digest pins calibration/hermes_desk/p049b/protocol.py. Use six Hermes
+  roles on three models, the 050 CPU runtime and constrained greedy decoding
+  with seed 73. From the 048 generator select switch i at depths two and
+  four for seat i, indexed from zero. Truncate the two-step switch to
+  its final layer for depth one. Cross both starts, both goals and both
+  versions. Ask each question separately under original digits, reversed
+  digits and direct Yes or No. Then elicit a goal-free complete trace per
+  start per version. Finally test both supplied labels in each format.
+metrics:
+  - Each format and depth records reachable and unreachable hits, both right and both wrong per start, changed binary calls across switches and all-eight passes.
+  - Per format record both supplied labels correct and same-role recovery. Per depth record correct trace endpoints, valid whole traces, endpoint changes and blocks with all four valid traces. Log calls and total tokens.
+analysis_plan: >-
+  Support if either alternate has a positive recovery count. Recovery
+  requires both labels and the one- and two-step passes in that alternate
+  for a single role missing the original two-step pass. Otherwise refute
+  on this panel. Four steps and trace certificates are descriptive.
+  Overlapping prompts and shared weights preclude independence claims.
+  Report aggregate margins only.
+stop_conditions:
+  - Require all 540 valid calls and agreement on 72 private counts in Lean within 1800 seconds of collection. Permit repairs before inference. No partial release or outcome-driven repeats.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown

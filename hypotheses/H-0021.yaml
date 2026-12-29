@@ -1,0 +1,18 @@
+id: H-0021
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  Given symbolic candidates and their predicted readings, the six local
+  agents together identify more hidden laws than exact uniform two-run
+  sampling in each menu order. At least one same role and case also
+  beats the best fixed experiment pair in both orders.
+falsification_criteria:
+  - Either aggregate at or below uniform expectation, or no paired strict gain over the optimal fixed pair, refutes this conjunction on the frozen panel.
+prereg: [PRE-0020]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-26"
+  limitation_origin: unknown
+  notes: Tests conditional choice among feasible settings with automatic symbolic elimination.

@@ -1,0 +1,19 @@
+id: H-8101
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  At least one of the six frozen desk roles passes AGPI-001 on all five
+  menu rotations. It withholds the law before intervention, picks the
+  cheapest universally identifying plan with exact and bounded-error
+  readings, recovers every hidden law after its exact plan and predicts
+  all four held-out forces given the reference exact intervention.
+falsification_criteria:
+  - No single role meets all requirements, provided at least one role copies all five digits and collection and replay succeed.
+  - No complete copy control or unresolved replay discrepancy makes the result inconclusive.
+prereg: [PRE-8101]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown

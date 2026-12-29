@@ -1,0 +1,42 @@
+id: PRE-3106
+hypothesis: H-3106
+risk_class: routine
+risk_class_rationale: Finite sign-cube algebra and bounded enumeration on three and four signs.
+design: >-
+  Evaluate all 256 three-bit sign tables, including constants. Use
+  invertible parity coordinate changes x=B y on bit labels with columns
+  sorted as integers, maximum column weight ell and transformed degree D.
+  Allow ell D^2 <= 4 d^2 for raw degree d. Optimize over all partitions
+  and input flips. On a mask orbit with group sizes n, multiplicities
+  alpha and j=sum alpha, put H_b=product falling(n_i,alpha_i)/n_b
+  on active groups. Multiply its projected variance by the integer
+  square root (rounded down) of (j-1)! max_b alpha_b^2 H_b divided by
+  (12 D)^(j-1). Score the sum squared divided by 4 ell D^2, zero for
+  constants. Compare identity, strictly improving one-step search and
+  exact optimization. Search starts at identity and replaces one column
+  by its XOR with another, accepting a best strict feasible improvement
+  and breaking ties by least sorted column tuple until stopped.
+  Validate transformed spectra against direct evaluation of the truth
+  tables for every basis. Independently enumerate the optimum using
+  vertex averaging within group weight classes. Also check all 20160
+  ordered invertible bases in four bits on the product of two factors
+  (1,1,1,-1), verifying full degree and constant absolute Fourier
+  coefficient 1/4. Check the basis-independent weight envelope
+  sum_j binom(4,j) j/12^(j-1) / 15 <= 6 (7/12)^4.
+metrics:
+  - Counts of cases, bases, strict improvements, matches to optimum, search gaps and longest path.
+  - First strict improvement, first gap if present and exact scores.
+analysis_plan: >-
+  Require exact replay, agreement of the optimizers and spectra, at
+  least one strict improvement and no score above maximum raw influence.
+  Report any greedy gaps. The theoretical obstruction was anticipated
+  before registration. This finite audit cannot establish it.
+stop_conditions:
+  - Stop at first unexpected comparison or bound failure and record the witness. Incomplete runs are inconclusive.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown
+  notes: Independent arithmetic routes by one contributor. No external reproduction.

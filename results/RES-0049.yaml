@@ -1,0 +1,45 @@
+id: RES-0049
+prereg: PRE-0050
+status: reported
+outcome: inconclusive
+summary: >-
+  Headline v1 1-hop core (local RES-NANO-004, 2/2 runs completed, seed=42;
+  2.50M Looped [2,498,561 params, 8.52x smaller] vs 21.28M Flat [21,277,069],
+  trained 236.9s on M5 Max strictly on L<=16 solvable mazes with 0 impossible
+  mazes): Gate 1 PASSED strongly — ID 100.0% at every K=16..64 (0% drift, vs
+  Flat 94.8%) and OOD-Med (L=18..28) 60.0% at K=64 vs Flat 6.0% (+54.0 pp,
+  10.0x higher exact accuracy), scaling monotonically K=4: 0.0% -> K=8: 0.2% ->
+  K=12: 20.0% -> K=16: 46.8% -> K=24: 54.8% -> K=32: 57.8% -> K=48: 59.2% ->
+  K=64: 60.0%. Gate 2 PASSED — interactive bs=1 adaptive halting achieved 2.30x
+  speedup (4.84 vs 11.13 ms, mean_K=13.3) at 97.9% retention (2.00x at 99.2%).
+  Zero-shot impossible-maze abstention passed overwhelmingly on ID+Impossible
+  (AUROC 0.9994; 80/20 error cut from 20.0% to 0.00% on 469 answered mazes at
+  25% abstain) while remaining partial on OOD-Med+Impossible (AUROC 0.7504,
+  1.43x reduction vs Flat 0.6646 / 1.02x). Gate 3 caveat: wall count alone
+  perfectly separates solvable mazes (128 walls) from impossible ones (129
+  walls), so this v1 benchmark cannot tell us whether the model uses that
+  shortcut or detects a disconnected path; matched 129-wall paired twin
+  controls are deferred to follow-up work. OOD-Hard (L=30..50) remained 0.0%
+  for both models. Recorded as inconclusive on the full 3-gate bundle because
+  OOD-Med+Impossible and OOD-Hard remain open limitations; full 8/8 denominator
+  and standalone repo published at https://github.com/rbethencourt/nano-recursion.
+reproduction:
+  command: python research/nano-recursion/v1/run_pre_nano_004.py --steps 1200 --batch-size 64 --seed 42
+  environment: Apple M5 Max (48 GB unified memory), macOS, Python 3.12, MLX 0.32.5, NumPy. Drop-in PyTorch parity script included at research/nano-recursion/v1/train_nanogpt_recursive.py.
+  artifacts:
+    - path: research/nano-recursion/v1/pre_nano_004_results.json
+      sha256: f97bf42b4b29bb0eda575afd69d5ff1b818b003edd9d502c66e4f748cb241c6c
+    - path: research/nano-recursion/v1/run_pre_nano_004.py
+      sha256: 61d1891bcc3364bcb76622d5e41c82f75b68ca25040bf81081561d0739bfa76e
+    - path: research/nano-recursion/v1/maze_data.py
+      sha256: 272fc67917d2e52fe107428a382428e031eda0dd6aeff10a1697487ede6388e7
+    - path: research/nano-recursion/v1/train_nanogpt_recursive.py
+      sha256: 1aa6b6b6675376d5a4b800e1cade3c2399f965c4071d23ed58bd12ccb860f4d7
+deviations_from_prereg: []
+provenance:
+  author: ryan-bethencourt
+  requested_by: ryan-bethencourt
+  model_version: Antigravity (Gemini)
+  date: "2026-12-27"
+  limitation_origin: declared-constraint
+  notes: Runs 7-8 of 8 cumulative runs; single seed (seed=42); multi-seed and Sudoku v1.1 planned next.

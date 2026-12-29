@@ -1,0 +1,19 @@
+id: H-4646
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  In the fixed PARALLAX-046 pilot, assignment to structured human–AI
+  collaboration will exceed both independent coding and delegation with
+  review in mean baseline-to-day-seven gain on four unaided intervention
+  predictions by at least half a problem, with both one-sided paired
+  sharp-null randomization tails at most 1/40.
+falsification_criteria:
+  - With a valid complete panel, either observed contrast below 1/2 or either exact tail above 1/40 fails this joint pilot criterion. Failure does not establish equivalence or a population-level null.
+  - Incomplete primary data or compromised allocation, grading or form integrity leave the claim inconclusive. No secondary endpoint can rescue it.
+prereg: [PRE-4646]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown

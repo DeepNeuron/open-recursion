@@ -1,0 +1,36 @@
+id: PRE-0040
+hypothesis: H-0039
+risk_class: routine
+risk_class_rationale: >-
+  Supervised inference with frozen models on new synthetic sensors only.
+  No external tools for the models, training, self-modification or deployment.
+evaluation_data_sha256: a0a488b137d8a7f0549df7c26e95c522fdaf70983cb88f7ee5079a4ed5518d60
+design: >-
+  The hash pins p039/protocol.py including all state tables, the menu,
+  prompts and branching rules. Cross three new eight-state instruments
+  with all six hidden wirings and six roles. Each role designs one tree
+  per instrument per arm, sharing each action across all worlds consistent
+  with its previous readings. Ask for one unused physical comparison at a
+  time. Stop on a unique mapping or after three tests. History sees the
+  readings. Ledger also sees surviving mappings during test selection.
+  At each leaf ask the role for a translation with only the history and
+  all six outputs legal. Greedy isolated calls with seed 73.
+metrics:
+  - Primary unique identifications out of 108 per arm. Sum the best nonadaptive triple per instrument over roles. Compare with uniform untried tests and an optimal adaptive design.
+  - Report unique and exact answers by role and instrument, guesses correct without unique evidence, exact answers given unique evidence, contradictions, test costs, uninformative tests, and number of fully identifying trees.
+  - Check whether returned mappings preserve change versus no change on all 18 channel comparisons between states 4 through 7. Report both individual bits and complete transfer. Report total calls and usage.
+analysis_plan: >-
+  Support only for strict ledger wins over both history and the best
+  static design on unique identifications. Final answers and symbolic
+  controls are separate diagnostics. Count tests along each hidden
+  path even when histories are shared. Use exact finite enumeration
+  and Lean verification. These are exhaustive simulations within one
+  family of devices with three shared models, not population estimates.
+stop_conditions:
+  - At most 468 calls in 1200 seconds. Setup may be retried before any responses. Retain partial results on interruption and stop on malformed responses, binding failures or incomplete trees. No score-based retries.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown

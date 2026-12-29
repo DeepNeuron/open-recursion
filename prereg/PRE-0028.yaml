@@ -1,0 +1,40 @@
+id: PRE-0028
+hypothesis: H-0027
+risk_class: routine
+risk_class_rationale: Fictional route checks on five stations, frozen local inference and finite arithmetic. No real operations, training or model changes.
+evaluation_data_sha256: 6e7a17b29bd60f3e30a3e7b65b797d16f88268c728cc565928d86d781e0ddd9e
+design: >-
+  Freeze p027 lab, protocol and collector. Hold out each industry in turn.
+  Practice on one instrument from each other industry at two tariffs each.
+  Each role proposes one XY rule per round. Common stratified opening X,
+  free Y. In rounds two and three allow all 45 rules, retaining one's own
+  accurate history. Show either no peers, all accurate earlier peer trials,
+  or all earlier peer trials with costs rotated among the other five seats
+  within that arm, round and fold. No same-round sharing. Freeze proposals
+  without selecting by transfer. Evaluate on two fresh instruments per
+  held-out industry, each with two seeded price sheets crossed with plain
+  or seeded permuted route letters and candidate columns. Seven binary
+  tests per instrument. Fixed interpreter minimizes twice the price plus
+  X times largest child size minus X plus Y times the maximum cheapest
+  follow-up cost across children. Alphabetical tie break. Singleton stops.
+metrics:
+  - Primary sum of worst-path credits over six roles and 24 test menus, comparing final shared with opening, final private and final scrambled. Compute subtotals by industry and by label view and show trajectories.
+  - Report practice totals, optimal counts, regret, paired root changes under repricing and relabeling in physical coordinates, and changes in cost under relabeling.
+  - Secondary team selection per fold and condition uses lowest summed practice cost among all proposals so far, ties by first round then seat. Compare cheapest-first, balanced-first then price, full grammar practice winner (lexical ties), and exact minimax.
+analysis_plan: >-
+  Support only if final shared is strictly cheaper than each primary
+  comparator overall, than final private in each of the three industry
+  subtotals and than final private in both label subtotals. Otherwise
+  refute. No inference beyond this panel. Require faithful replay,
+  exclusion of held-out feedback, distinct wiring up to permutation,
+  correct identification and Lean checks of the minima and the primary
+  trees and their costs. Report invalid evidence as inconclusive.
+stop_conditions:
+  - Collect 126 valid responses within 1800 seconds. Permit up to four service restarts retaining the entire prefix and logging interruption counts. Stop on invalid content, truncation or binding failure. Never replace a completed choice.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-26"
+  limitation_origin: unknown
+  notes: Synthetic workflows only. Transfer scores evaluate compiled strategies. No signal from the test instruments is returned to agents.

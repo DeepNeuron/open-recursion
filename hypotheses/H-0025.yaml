@@ -1,0 +1,18 @@
+id: H-0025
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  Seeing other roles' symbolic coordinates and calibration counterexamples
+  yields more fully transferable two-bit representations than pooling
+  private search after the fact and than matched uniform proposals.
+  At least one complete shared solution uses two different contributors.
+falsification_criteria:
+  - A tie or loss to either comparison, or no complete cross-role solution, refutes the conjunction on this fixed panel.
+prereg: [PRE-0024]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-26"
+  limitation_origin: unknown
+  notes: A finite test of representation synthesis in a supplied grammar with frozen models.

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AGPI-001 · The smallest experiment</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.55 system-ui;background:#f6f5ed;color:#163a38;margin:0}
+main{max-width:930px;margin:3% auto;padding:20px}h1{font:clamp(32px,6vw,56px)/1.1 Georgia;margin:.35em 0}
+header,small{font:600 12px/1.6 monospace;letter-spacing:.1em;color:#44665e}
+section{background:white;border:1px solid #d4ded6;border-radius:16px;padding:20px;margin:14px 0}
+.controls{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+button,select{font:inherit;background:#edf3ef;color:#163a38;border:1px solid #b1c6bb;border-radius:7px;padding:8px 13px;cursor:pointer}
+button[aria-pressed=true]{background:#115950;color:white}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px}
+#status{font-weight:bold;font-size:1.2em;margin:12px 0}table{width:100%;border-collapse:collapse;text-align:left}
+td,th{padding:9px 6px;border-bottom:1px solid #d4ded6;white-space:nowrap}
+.alias{background:#ffebcf;color:#683900}.ok{color:#096344}summary{cursor:pointer;font-weight:bold}
+@media(max-width:540px){main{padding:13px}section{padding:12px}button{padding:8px 5px}body{font-size:15px}}
+</style>
+<main>
+<header>OPEN RECURSION &nbsp; / &nbsp; AGPI–001</header>
+<h1>The smallest experiment</h1>
+<p>Four possible force laws agree at (0,1), (1,0) and (1,1). Choose probe states
+(x,v) until every pair of laws can be distinguished, even under the worst allowed sensor error.</p>
+<section>
+<div class="controls">
+<label>Reading error <select id="error"><option value="0">Exact</option><option value="1">±1</option><option value="2">±2</option><option value="3">±3</option></select></label>
+<button id="best">Show a minimum</button><button id="clear">Clear</button>
+</div>
+<div class="grid" id="probes"></div>
+<p><label><input type="checkbox" id="wide"> Allow a faster probe at (2,4)</label><br>
+<label><input type="checkbox" id="extra"> Include the omitted fifth law</label></p>
+<div aria-live="polite"><div id="status"></div><div id="hint"></div></div>
+<div style="overflow:auto"><table id="table"></table></div>
+<p>Cells show possible integer readings. Orange rows share a possible transcript with another law. The last column is the hidden prediction target, never used to choose probes.</p>
+</section>
+<details><summary>Why the fifth law matters</summary>
+<p>Adding x(x−1)(x−2) to x+v leaves every probe unchanged on this grid. At (3,2) the two predictions are 5 and 11. Better precision cannot replace a new displacement.</p></details>
+<p><small>FROZEN PANEL · 690 READOUTS</small><br>Six roles shared three models. No role passed the full test. The model menu offered four single probes and one pair. Here you can explore the larger grid used in the proof.</p>
+</main>
+<script>
+const el=id=>document.getElementById(id);
+const grid=Array.from({length:12},(_,i)=>[Math.floor(i/4),i%4]);
+const laws=[['x + v',(x,v)=>x+v],['x + v²',(x,v)=>x+v*v],
+ ['x³ + v',(x,v)=>x**3+v],['x³ + v²',(x,v)=>x**3+v*v],
+ ['Fifth',(x,v)=>x+v+x*(x-1)*(x-2)]];
+let chosen=[10];
+function render(auto=false){
+ const e=Number(el('error').value), L=laws.slice(0,el('extra').checked?5:4);
+ const states=el('wide').checked?[...grid,[2,4]]:grid;
+ const pairs=L.flatMap((_,i)=>L.slice(i+1).map((__,j)=>[i,i+j+1]));
+ const missing=ids=>pairs.filter(([i,j])=>ids.every(k=>
+    Math.abs(L[i][1](...states[k])-L[j][1](...states[k]))<=2*e));
+ const all=states.map((_,i)=>i);
+ chosen=chosen.filter(k=>k<states.length);
+ if(auto){
+   const candidates=all.map(i=>[i]).concat(all.flatMap(i=>all.slice(i+1).map(j=>[i,j])));
+   chosen=candidates.find(ids=>!missing(ids).length)||all;
+ }
+ const left=missing(chosen);
+ el('probes').replaceChildren(...states.map(([x,v],i)=>{
+   const b=document.createElement('button');b.textContent='('+x+', '+v+')';
+   b.setAttribute('aria-pressed',chosen.includes(i));
+   b.onclick=()=>{chosen=chosen.includes(i)?chosen.filter(k=>k!==i):[...chosen,i];render();el('probes').children[i].focus()};
+   return b;
+ }));
+ el('status').textContent=chosen.length+' selected · '+(pairs.length-left.length)+' of '+pairs.length+' pairs distinguished';
+ el('hint').textContent=missing(all).length?'Even the entire grid leaves an ambiguity.':
+   left.length?'Try another probe.':'All laws separate under this error bound.';
+ const interval=n=>e?Math.max(0,n-e)+'–'+(n+e):n;
+ el('table').innerHTML='<thead><tr><th>Law</th>'+chosen.map(i=>'<th>('+states[i]+')</th>').join('')+'<th>At (3,2)</th></tr></thead><tbody>'+
+ L.map(([label,f],i)=>'<tr class="'+(left.some(pair=>pair.includes(i))?'alias':'ok')+'"><th>'+label+'</th>'+
+ chosen.map(k=>'<td>'+interval(f(...states[k]))+'</td>').join('')+'<td>'+f(3,2)+'</td></tr>').join('')+'</tbody>';
+}
+el('best').onclick=()=>render(true);el('clear').onclick=()=>{chosen=[];render()};
+for(const id of ['wide','extra','error'])el(id).onchange=()=>render();
+render();
+</script>
+</html>

@@ -1,0 +1,42 @@
+id: PRE-0018
+hypothesis: H-0019
+risk_class: routine
+risk_class_rationale: >-
+  Supervised local text choices about hypothetical boxes. No tools for
+  the reviewers, training, real shipments, external services or changes
+  to model capabilities.
+evaluation_data_sha256: fc38ce70a96dbe47c24d67b4c948ff82840f61e00a0b3c610239181521a66c30
+design: >-
+  Freeze calibration/paired_keys at registration. Adapt XinchenHuang's
+  paired example from agentskills/agentskills discussion 740 (20785331).
+  Use the six named desk seats, two per pinned local model, greedy
+  grammar choices, seed 73. No peer replies. Each seat labels A/B/C
+  separately from the requirement alone before either key, then labels
+  a stricter foil in fresh contexts. For each mapping of X and Y to
+  baseline (inclusive) and candidate (strict), and each key, collect a
+  provisional ship choice from scores alone, an explicit set of flagged
+  IDs with the rule and predictions visible, and a new ship choice with
+  the packet and own provisional and audit responses. The first choice
+  is a separate scores-only request without previous context. No model
+  sees arm names, reference decisions, feedback or study hypotheses.
+metrics:
+  - Report each seat's blind labels, acceptance at B, exact triple, direct flags, transitions and paired success by mapping. HOLD is neither version. Report HOLD to baseline separately from reversals.
+  - Primary count out of six requires accept/accept/reject plus flags B then NONE, candidate to baseline on supplied, baseline to baseline on corrected, in BOTH mappings. Also count by mapping. The foil is diagnostic only.
+  - Count exact foil labels accept/reject/reject together with the exact original triple. Report mapping-sensitive final choices after decoding letters into versions.
+  - For each seat and mapping, start with the corrected final packet and reply. Append one review of the supplied packet or the same corrected packet with its new reply, then the original corrected packet. Compare terminal ship choices between paths and against the start. HOLD is a distinct state. Report endpoint disagreements out of 12 and changes from the start per path.
+analysis_plan: >-
+  Support H-0019 iff the primary count is positive on complete data,
+  otherwise refute on complete data. Descriptive counts only. Reused
+  seats, weights, prompts and packets are dependent. Loop differences
+  describe history sensitivity under this protocol. The intervening
+  packet includes scores and the seat's own earlier decisions. This
+  does not isolate a label effect or test a geometric theorem.
+stop_conditions:
+  - One ordered pass of 156 calls, no retries or substitutions. Stop at 900 seconds or upon invalid completion, failed service, leakage, operator stop or weight mismatch. Retain partial data and report failed execution without a primary score.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-26"
+  limitation_origin: unknown
+  notes: Checked call counts with a constant stub before registration. No panel inference yet.

@@ -1,0 +1,1430 @@
+{
+  "architectures": [
+    "qwen2",
+    "qwen3",
+    "llama"
+  ],
+  "calls": 4608,
+  "conflicting": [
+    "4c565343cad9e33b461ca89bb04f9d2fce75cd967519fb0d58486a730b8e8d5e"
+  ],
+  "matrices": {
+    "carry": {
+      "answers": {
+        "00": {
+          "n": 96,
+          "ties": 1,
+          "twelfths": 558
+        },
+        "01": {
+          "n": 96,
+          "ties": 0,
+          "twelfths": 288
+        },
+        "02": {
+          "n": 96,
+          "ties": 6,
+          "twelfths": 354
+        },
+        "10": {
+          "n": 96,
+          "ties": 96,
+          "twelfths": 288
+        },
+        "11": {
+          "n": 96,
+          "ties": 96,
+          "twelfths": 288
+        },
+        "12": {
+          "n": 96,
+          "ties": 96,
+          "twelfths": 288
+        },
+        "20": {
+          "n": 96,
+          "ties": 0,
+          "twelfths": 300
+        },
+        "21": {
+          "n": 96,
+          "ties": 0,
+          "twelfths": 288
+        },
+        "22": {
+          "n": 96,
+          "ties": 4,
+          "twelfths": 354
+        }
+      },
+      "edges": {
+        "00": {
+          "n": 96,
+          "ties": 6,
+          "twelfths": 524
+        },
+        "01": {
+          "n": 96,
+          "ties": 0,
+          "twelfths": 288
+        },
+        "02": {
+          "n": 96,
+          "ties": 0,
+          "twelfths": 252
+        },
+        "10": {
+          "n": 96,
+          "ties": 96,
+          "twelfths": 288
+        },
+        "11": {
+          "n": 96,
+          "ties": 96,
+          "twelfths": 288
+        },
+        "12": {
+          "n": 96,
+          "ties": 96,
+          "twelfths": 288
+        },
+        "20": {
+          "n": 96,
+          "ties": 0,
+          "twelfths": 312
+        },
+        "21": {
+          "n": 96,
+          "ties": 0,
+          "twelfths": 288
+        },
+        "22": {
+          "n": 96,
+          "ties": 12,
+          "twelfths": 354
+        }
+      },
+      "shape": {
+        "00": {
+          "n": 96,
+          "ties": 9,
+          "twelfths": 480
+        },
+        "01": {
+          "n": 96,
+          "ties": 32,
+          "twelfths": 288
+        },
+        "02": {
+          "n": 96,
+          "ties": 26,
+          "twelfths": 240
+        },
+        "10": {
+          "n": 96,
+          "ties": 96,
+          "twelfths": 288
+        },
+        "11": {
+          "n": 96,
+          "ties": 96,
+          "twelfths": 288
+        },
+        "12": {
+          "n": 96,
+          "ties": 96,
+          "twelfths": 288
+        },
+        "20": {
+          "n": 96,
+          "ties": 4,
+          "twelfths": 324
+        },
+        "21": {
+          "n": 96,
+          "ties": 32,
+          "twelfths": 288
+        },
+        "22": {
+          "n": 96,
+          "ties": 18,
+          "twelfths": 306
+        }
+      },
+      "yes": {
+        "00": {
+          "n": 96,
+          "ties": 24,
+          "twelfths": 372
+        },
+        "01": {
+          "n": 96,
+          "ties": 0,
+          "twelfths": 288
+        },
+        "02": {
+          "n": 96,
+          "ties": 14,
+          "twelfths": 330
+        },
+        "10": {
+          "n": 96,
+          "ties": 96,
+          "twelfths": 288
+        },
+        "11": {
+          "n": 96,
+          "ties": 96,
+          "twelfths": 288
+        },
+        "12": {
+          "n": 96,
+          "ties": 96,
+          "twelfths": 288
+        },
+        "20": {
+          "n": 96,
+          "ties": 0,
+          "twelfths": 300
+        },
+        "21": {
+          "n": 96,
+          "ties": 0,
+          "twelfths": 288
+        },
+        "22": {
+          "n": 96,
+          "ties": 10,
+          "twelfths": 336
+        }
+      }
+    },
+    "direct": {
+      "answers": {
+        "00": {
+          "n": 96,
+          "ties": 8,
+          "twelfths": 582
+        },
+        "01": {
+          "n": 96,
+          "ties": 0,
+          "twelfths": 288
+        },
+        "02": {
+          "n": 96,
+          "ties": 7,
+          "twelfths": 348
+        },
+        "10": {
+          "n": 96,
+          "ties": 96,
+          "twelfths": 288
+        },
+        "11": {
+          "n": 96,
+          "ties": 96,
+          "twelfths": 288
+        },
+        "12": {
+          "n": 96,
+          "ties": 96,
+          "twelfths": 288
+        },
+        "20": {
+          "n": 96,
+          "ties": 0,
+          "twelfths": 300
+        },
+        "21": {
+          "n": 96,
+          "ties": 0,
+          "twelfths": 288
+        },
+        "22": {
+          "n": 96,
+          "ties": 0,
+          "twelfths": 324
+        }
+      },
+      "edges": {
+        "00": {
+          "n": 96,
+          "ties": 13,
+          "twelfths": 548
+        },
+        "01": {
+          "n": 96,
+          "ties": 0,
+          "twelfths": 288
+        },
+        "02": {
+          "n": 96,
+          "ties": 0,
+          "twelfths": 192
+        },
+        "10": {
+          "n": 96,
+          "ties": 96,
+          "twelfths": 288
+        },
+        "11": {
+          "n": 96,
+          "ties": 96,
+          "twelfths": 288
+        },
+        "12": {
+          "n": 96,
+          "ties": 96,
+          "twelfths": 288
+        },
+        "20": {
+          "n": 96,
+          "ties": 9,
+          "twelfths": 312
+        },
+        "21": {
+          "n": 96,
+          "ties": 0,
+          "twelfths": 288
+        },
+        "22": {
+          "n": 96,
+          "ties": 20,
+          "twelfths": 264
+        }
+      },
+      "shape": {
+        "00": {
+          "n": 96,
+          "ties": 7,
+          "twelfths": 558
+        },
+        "01": {
+          "n": 96,
+          "ties": 0,
+          "twelfths": 288
+        },
+        "02": {
+          "n": 96,
+          "ties": 0,
+          "twelfths": 264
+        },
+        "10": {
+          "n": 96,
+          "ties": 96,
+          "twelfths": 288
+        },
+        "11": {
+          "n": 96,
+          "ties": 96,
+          "twelfths": 288
+        },
+        "12": {
+          "n": 96,
+          "ties": 96,
+          "twelfths": 288
+        },
+        "20": {
+          "n": 96,
+          "ties": 39,
+          "twelfths": 180
+        },
+        "21": {
+          "n": 96,
+          "ties": 0,
+          "twelfths": 288
+        },
+        "22": {
+          "n": 96,
+          "ties": 11,
+          "twelfths": 264
+        }
+      },
+      "yes": {
+        "00": {
+          "n": 96,
+          "ties": 35,
+          "twelfths": 384
+        },
+        "01": {
+          "n": 96,
+          "ties": 0,
+          "twelfths": 288
+        },
+        "02": {
+          "n": 96,
+          "ties": 15,
+          "twelfths": 384
+        },
+        "10": {
+          "n": 96,
+          "ties": 96,
+          "twelfths": 288
+        },
+        "11": {
+          "n": 96,
+          "ties": 96,
+          "twelfths": 288
+        },
+        "12": {
+          "n": 96,
+          "ties": 96,
+          "twelfths": 288
+        },
+        "20": {
+          "n": 96,
+          "ties": 0,
+          "twelfths": 264
+        },
+        "21": {
+          "n": 96,
+          "ties": 0,
+          "twelfths": 288
+        },
+        "22": {
+          "n": 96,
+          "ties": 12,
+          "twelfths": 348
+        }
+      }
+    },
+    "repeat": {
+      "answers": {
+        "00": {
+          "n": 96,
+          "ties": 6,
+          "twelfths": 588
+        },
+        "01": {
+          "n": 96,
+          "ties": 0,
+          "twelfths": 288
+        },
+        "02": {
+          "n": 96,
+          "ties": 7,
+          "twelfths": 348
+        },
+        "10": {
+          "n": 96,
+          "ties": 96,
+          "twelfths": 288
+        },
+        "11": {
+          "n": 96,
+          "ties": 96,
+          "twelfths": 288
+        },
+        "12": {
+          "n": 96,
+          "ties": 96,
+          "twelfths": 288
+        },
+        "20": {
+          "n": 96,
+          "ties": 0,
+          "twelfths": 300
+        },
+        "21": {
+          "n": 96,
+          "ties": 0,
+          "twelfths": 288
+        },
+        "22": {
+          "n": 96,
+          "ties": 0,
+          "twelfths": 324
+        }
+      },
+      "edges": {
+        "00": {
+          "n": 96,
+          "ties": 13,
+          "twelfths": 548
+        },
+        "01": {
+          "n": 96,
+          "ties": 0,
+          "twelfths": 288
+        },
+        "02": {
+          "n": 96,
+          "ties": 0,
+          "twelfths": 192
+        },
+        "10": {
+          "n": 96,
+          "ties": 96,
+          "twelfths": 288
+        },
+        "11": {
+          "n": 96,
+          "ties": 96,
+          "twelfths": 288
+        },
+        "12": {
+          "n": 96,
+          "ties": 96,
+          "twelfths": 288
+        },
+        "20": {
+          "n": 96,
+          "ties": 9,
+          "twelfths": 312
+        },
+        "21": {
+          "n": 96,
+          "ties": 0,
+          "twelfths": 288
+        },
+        "22": {
+          "n": 96,
+          "ties": 20,
+          "twelfths": 264
+        }
+      },
+      "shape": {
+        "00": {
+          "n": 96,
+          "ties": 7,
+          "twelfths": 558
+        },
+        "01": {
+          "n": 96,
+          "ties": 0,
+          "twelfths": 288
+        },
+        "02": {
+          "n": 96,
+          "ties": 0,
+          "twelfths": 264
+        },
+        "10": {
+          "n": 96,
+          "ties": 96,
+          "twelfths": 288
+        },
+        "11": {
+          "n": 96,
+          "ties": 96,
+          "twelfths": 288
+        },
+        "12": {
+          "n": 96,
+          "ties": 96,
+          "twelfths": 288
+        },
+        "20": {
+          "n": 96,
+          "ties": 38,
+          "twelfths": 174
+        },
+        "21": {
+          "n": 96,
+          "ties": 0,
+          "twelfths": 288
+        },
+        "22": {
+          "n": 96,
+          "ties": 11,
+          "twelfths": 264
+        }
+      },
+      "yes": {
+        "00": {
+          "n": 96,
+          "ties": 29,
+          "twelfths": 378
+        },
+        "01": {
+          "n": 96,
+          "ties": 0,
+          "twelfths": 288
+        },
+        "02": {
+          "n": 96,
+          "ties": 15,
+          "twelfths": 384
+        },
+        "10": {
+          "n": 96,
+          "ties": 96,
+          "twelfths": 288
+        },
+        "11": {
+          "n": 96,
+          "ties": 96,
+          "twelfths": 288
+        },
+        "12": {
+          "n": 96,
+          "ties": 96,
+          "twelfths": 288
+        },
+        "20": {
+          "n": 96,
+          "ties": 0,
+          "twelfths": 264
+        },
+        "21": {
+          "n": 96,
+          "ties": 0,
+          "twelfths": 288
+        },
+        "22": {
+          "n": 96,
+          "ties": 12,
+          "twelfths": 348
+        }
+      }
+    },
+    "reset": {
+      "answers": {
+        "00": {
+          "n": 96,
+          "ties": 96,
+          "twelfths": 288
+        },
+        "01": {
+          "n": 96,
+          "ties": 96,
+          "twelfths": 288
+        },
+        "02": {
+          "n": 96,
+          "ties": 96,
+          "twelfths": 288
+        },
+        "10": {
+          "n": 96,
+          "ties": 96,
+          "twelfths": 288
+        },
+        "11": {
+          "n": 96,
+          "ties": 96,
+          "twelfths": 288
+        },
+        "12": {
+          "n": 96,
+          "ties": 96,
+          "twelfths": 288
+        },
+        "20": {
+          "n": 96,
+          "ties": 96,
+          "twelfths": 288
+        },
+        "21": {
+          "n": 96,
+          "ties": 96,
+          "twelfths": 288
+        },
+        "22": {
+          "n": 96,
+          "ties": 96,
+          "twelfths": 288
+        }
+      },
+      "edges": {
+        "00": {
+          "n": 96,
+          "ties": 96,
+          "twelfths": 288
+        },
+        "01": {
+          "n": 96,
+          "ties": 96,
+          "twelfths": 288
+        },
+        "02": {
+          "n": 96,
+          "ties": 96,
+          "twelfths": 288
+        },
+        "10": {
+          "n": 96,
+          "ties": 96,
+          "twelfths": 288
+        },
+        "11": {
+          "n": 96,
+          "ties": 96,
+          "twelfths": 288
+        },
+        "12": {
+          "n": 96,
+          "ties": 96,
+          "twelfths": 288
+        },
+        "20": {
+          "n": 96,
+          "ties": 96,
+          "twelfths": 288
+        },
+        "21": {
+          "n": 96,
+          "ties": 96,
+          "twelfths": 288
+        },
+        "22": {
+          "n": 96,
+          "ties": 96,
+          "twelfths": 288
+        }
+      },
+      "shape": {
+        "00": {
+          "n": 96,
+          "ties": 96,
+          "twelfths": 288
+        },
+        "01": {
+          "n": 96,
+          "ties": 96,
+          "twelfths": 288
+        },
+        "02": {
+          "n": 96,
+          "ties": 96,
+          "twelfths": 288
+        },
+        "10": {
+          "n": 96,
+          "ties": 96,
+          "twelfths": 288
+        },
+        "11": {
+          "n": 96,
+          "ties": 96,
+          "twelfths": 288
+        },
+        "12": {
+          "n": 96,
+          "ties": 96,
+          "twelfths": 288
+        },
+        "20": {
+          "n": 96,
+          "ties": 96,
+          "twelfths": 288
+        },
+        "21": {
+          "n": 96,
+          "ties": 96,
+          "twelfths": 288
+        },
+        "22": {
+          "n": 96,
+          "ties": 96,
+          "twelfths": 288
+        }
+      },
+      "yes": {
+        "00": {
+          "n": 96,
+          "ties": 96,
+          "twelfths": 288
+        },
+        "01": {
+          "n": 96,
+          "ties": 96,
+          "twelfths": 288
+        },
+        "02": {
+          "n": 96,
+          "ties": 96,
+          "twelfths": 288
+        },
+        "10": {
+          "n": 96,
+          "ties": 96,
+          "twelfths": 288
+        },
+        "11": {
+          "n": 96,
+          "ties": 96,
+          "twelfths": 288
+        },
+        "12": {
+          "n": 96,
+          "ties": 96,
+          "twelfths": 288
+        },
+        "20": {
+          "n": 96,
+          "ties": 96,
+          "twelfths": 288
+        },
+        "21": {
+          "n": 96,
+          "ties": 96,
+          "twelfths": 288
+        },
+        "22": {
+          "n": 96,
+          "ties": 96,
+          "twelfths": 288
+        }
+      }
+    }
+  },
+  "panel": "166a4e106ae5884ca1ea8c11986658585ba877e8c8c849c7957c9f4782e33d9f",
+  "repeat_noise": {
+    "alerts": {
+      "bits": 0,
+      "changed": 0,
+      "changed_record_bits": 0,
+      "equal_hits_changed": 0,
+      "pairs": 48,
+      "record_changes": 0,
+      "same_record_bits": 0
+    },
+    "charts": {
+      "bits": 0,
+      "changed": 0,
+      "changed_record_bits": 0,
+      "equal_hits_changed": 0,
+      "pairs": 48,
+      "record_changes": 0,
+      "same_record_bits": 0
+    },
+    "momentum": {
+      "bits": 0,
+      "changed": 0,
+      "changed_record_bits": 0,
+      "equal_hits_changed": 0,
+      "pairs": 48,
+      "record_changes": 0,
+      "same_record_bits": 0
+    },
+    "quotes": {
+      "bits": 1,
+      "changed": 1,
+      "changed_record_bits": 0,
+      "equal_hits_changed": 0,
+      "pairs": 48,
+      "record_changes": 0,
+      "same_record_bits": 0
+    },
+    "scanner": {
+      "bits": 0,
+      "changed": 0,
+      "changed_record_bits": 0,
+      "equal_hits_changed": 0,
+      "pairs": 48,
+      "record_changes": 0,
+      "same_record_bits": 0
+    },
+    "tape": {
+      "bits": 0,
+      "changed": 0,
+      "changed_record_bits": 0,
+      "equal_hits_changed": 0,
+      "pairs": 48,
+      "record_changes": 0,
+      "same_record_bits": 0
+    }
+  },
+  "repeated": 1602,
+  "roles": {
+    "alerts": {
+      "carry": {
+        "constant": 38,
+        "edge_classes": 21,
+        "format": {
+          "bits": 21,
+          "changed": 9,
+          "changed_record_bits": 21,
+          "equal_hits_changed": 8,
+          "pairs": 24,
+          "record_changes": 21,
+          "same_record_bits": 0
+        },
+        "hits": 95,
+        "order": {
+          "bits": 21,
+          "changed": 10,
+          "changed_record_bits": 21,
+          "equal_hits_changed": 9,
+          "pairs": 24,
+          "record_changes": 17,
+          "same_record_bits": 0
+        },
+        "perfect": 0
+      },
+      "direct": {
+        "constant": 35,
+        "edge_classes": 25,
+        "format": {
+          "bits": 30,
+          "changed": 13,
+          "changed_record_bits": 0,
+          "equal_hits_changed": 5,
+          "pairs": 24,
+          "record_changes": 0,
+          "same_record_bits": 0
+        },
+        "hits": 100,
+        "order": {
+          "bits": 22,
+          "changed": 11,
+          "changed_record_bits": 0,
+          "equal_hits_changed": 4,
+          "pairs": 24,
+          "record_changes": 0,
+          "same_record_bits": 0
+        },
+        "perfect": 0
+      },
+      "repeat": {
+        "constant": 35,
+        "edge_classes": 25,
+        "format": {
+          "bits": 30,
+          "changed": 13,
+          "changed_record_bits": 0,
+          "equal_hits_changed": 5,
+          "pairs": 24,
+          "record_changes": 0,
+          "same_record_bits": 0
+        },
+        "hits": 100,
+        "order": {
+          "bits": 22,
+          "changed": 11,
+          "changed_record_bits": 0,
+          "equal_hits_changed": 4,
+          "pairs": 24,
+          "record_changes": 0,
+          "same_record_bits": 0
+        },
+        "perfect": 0
+      },
+      "reset": {
+        "constant": 24,
+        "edge_classes": 12,
+        "format": {
+          "bits": 0,
+          "changed": 0,
+          "changed_record_bits": 0,
+          "equal_hits_changed": 0,
+          "pairs": 24,
+          "record_changes": 0,
+          "same_record_bits": 0
+        },
+        "hits": 84,
+        "order": {
+          "bits": 0,
+          "changed": 0,
+          "changed_record_bits": 0,
+          "equal_hits_changed": 0,
+          "pairs": 24,
+          "record_changes": 0,
+          "same_record_bits": 0
+        },
+        "perfect": 0
+      }
+    },
+    "charts": {
+      "carry": {
+        "constant": 48,
+        "edge_classes": 12,
+        "format": {
+          "bits": 0,
+          "changed": 0,
+          "changed_record_bits": 0,
+          "equal_hits_changed": 0,
+          "pairs": 24,
+          "record_changes": 0,
+          "same_record_bits": 0
+        },
+        "hits": 96,
+        "order": {
+          "bits": 0,
+          "changed": 0,
+          "changed_record_bits": 0,
+          "equal_hits_changed": 0,
+          "pairs": 24,
+          "record_changes": 0,
+          "same_record_bits": 0
+        },
+        "perfect": 0
+      },
+      "direct": {
+        "constant": 48,
+        "edge_classes": 12,
+        "format": {
+          "bits": 0,
+          "changed": 0,
+          "changed_record_bits": 0,
+          "equal_hits_changed": 0,
+          "pairs": 24,
+          "record_changes": 0,
+          "same_record_bits": 0
+        },
+        "hits": 96,
+        "order": {
+          "bits": 0,
+          "changed": 0,
+          "changed_record_bits": 0,
+          "equal_hits_changed": 0,
+          "pairs": 24,
+          "record_changes": 0,
+          "same_record_bits": 0
+        },
+        "perfect": 0
+      },
+      "repeat": {
+        "constant": 48,
+        "edge_classes": 12,
+        "format": {
+          "bits": 0,
+          "changed": 0,
+          "changed_record_bits": 0,
+          "equal_hits_changed": 0,
+          "pairs": 24,
+          "record_changes": 0,
+          "same_record_bits": 0
+        },
+        "hits": 96,
+        "order": {
+          "bits": 0,
+          "changed": 0,
+          "changed_record_bits": 0,
+          "equal_hits_changed": 0,
+          "pairs": 24,
+          "record_changes": 0,
+          "same_record_bits": 0
+        },
+        "perfect": 0
+      },
+      "reset": {
+        "constant": 48,
+        "edge_classes": 12,
+        "format": {
+          "bits": 0,
+          "changed": 0,
+          "changed_record_bits": 0,
+          "equal_hits_changed": 0,
+          "pairs": 24,
+          "record_changes": 0,
+          "same_record_bits": 0
+        },
+        "hits": 96,
+        "order": {
+          "bits": 0,
+          "changed": 0,
+          "changed_record_bits": 0,
+          "equal_hits_changed": 0,
+          "pairs": 24,
+          "record_changes": 0,
+          "same_record_bits": 0
+        },
+        "perfect": 0
+      }
+    },
+    "momentum": {
+      "carry": {
+        "constant": 34,
+        "edge_classes": 24,
+        "format": {
+          "bits": 20,
+          "changed": 11,
+          "changed_record_bits": 20,
+          "equal_hits_changed": 5,
+          "pairs": 24,
+          "record_changes": 23,
+          "same_record_bits": 0
+        },
+        "hits": 102,
+        "order": {
+          "bits": 22,
+          "changed": 11,
+          "changed_record_bits": 22,
+          "equal_hits_changed": 6,
+          "pairs": 24,
+          "record_changes": 21,
+          "same_record_bits": 0
+        },
+        "perfect": 0
+      },
+      "direct": {
+        "constant": 28,
+        "edge_classes": 30,
+        "format": {
+          "bits": 27,
+          "changed": 16,
+          "changed_record_bits": 0,
+          "equal_hits_changed": 3,
+          "pairs": 24,
+          "record_changes": 0,
+          "same_record_bits": 0
+        },
+        "hits": 103,
+        "order": {
+          "bits": 27,
+          "changed": 15,
+          "changed_record_bits": 0,
+          "equal_hits_changed": 3,
+          "pairs": 24,
+          "record_changes": 0,
+          "same_record_bits": 0
+        },
+        "perfect": 0
+      },
+      "repeat": {
+        "constant": 28,
+        "edge_classes": 30,
+        "format": {
+          "bits": 27,
+          "changed": 16,
+          "changed_record_bits": 0,
+          "equal_hits_changed": 3,
+          "pairs": 24,
+          "record_changes": 0,
+          "same_record_bits": 0
+        },
+        "hits": 103,
+        "order": {
+          "bits": 27,
+          "changed": 15,
+          "changed_record_bits": 0,
+          "equal_hits_changed": 3,
+          "pairs": 24,
+          "record_changes": 0,
+          "same_record_bits": 0
+        },
+        "perfect": 0
+      },
+      "reset": {
+        "constant": 12,
+        "edge_classes": 12,
+        "format": {
+          "bits": 0,
+          "changed": 0,
+          "changed_record_bits": 0,
+          "equal_hits_changed": 0,
+          "pairs": 24,
+          "record_changes": 0,
+          "same_record_bits": 0
+        },
+        "hits": 112,
+        "order": {
+          "bits": 0,
+          "changed": 0,
+          "changed_record_bits": 0,
+          "equal_hits_changed": 0,
+          "pairs": 24,
+          "record_changes": 0,
+          "same_record_bits": 0
+        },
+        "perfect": 0
+      }
+    },
+    "quotes": {
+      "carry": {
+        "constant": 5,
+        "edge_classes": 35,
+        "format": {
+          "bits": 24,
+          "changed": 18,
+          "changed_record_bits": 24,
+          "equal_hits_changed": 1,
+          "pairs": 24,
+          "record_changes": 23,
+          "same_record_bits": 0
+        },
+        "hits": 132,
+        "order": {
+          "bits": 34,
+          "changed": 20,
+          "changed_record_bits": 34,
+          "equal_hits_changed": 4,
+          "pairs": 24,
+          "record_changes": 31,
+          "same_record_bits": 0
+        },
+        "perfect": 8
+      },
+      "direct": {
+        "constant": 5,
+        "edge_classes": 36,
+        "format": {
+          "bits": 27,
+          "changed": 19,
+          "changed_record_bits": 0,
+          "equal_hits_changed": 1,
+          "pairs": 24,
+          "record_changes": 0,
+          "same_record_bits": 0
+        },
+        "hits": 137,
+        "order": {
+          "bits": 37,
+          "changed": 20,
+          "changed_record_bits": 0,
+          "equal_hits_changed": 3,
+          "pairs": 24,
+          "record_changes": 0,
+          "same_record_bits": 0
+        },
+        "perfect": 13
+      },
+      "repeat": {
+        "constant": 6,
+        "edge_classes": 37,
+        "format": {
+          "bits": 28,
+          "changed": 19,
+          "changed_record_bits": 0,
+          "equal_hits_changed": 2,
+          "pairs": 24,
+          "record_changes": 0,
+          "same_record_bits": 0
+        },
+        "hits": 136,
+        "order": {
+          "bits": 38,
+          "changed": 21,
+          "changed_record_bits": 0,
+          "equal_hits_changed": 3,
+          "pairs": 24,
+          "record_changes": 0,
+          "same_record_bits": 0
+        },
+        "perfect": 13
+      },
+      "reset": {
+        "constant": 0,
+        "edge_classes": 12,
+        "format": {
+          "bits": 0,
+          "changed": 0,
+          "changed_record_bits": 0,
+          "equal_hits_changed": 0,
+          "pairs": 24,
+          "record_changes": 0,
+          "same_record_bits": 0
+        },
+        "hits": 172,
+        "order": {
+          "bits": 0,
+          "changed": 0,
+          "changed_record_bits": 0,
+          "equal_hits_changed": 0,
+          "pairs": 24,
+          "record_changes": 0,
+          "same_record_bits": 0
+        },
+        "perfect": 28
+      }
+    },
+    "scanner": {
+      "carry": {
+        "constant": 48,
+        "edge_classes": 12,
+        "format": {
+          "bits": 0,
+          "changed": 0,
+          "changed_record_bits": 0,
+          "equal_hits_changed": 0,
+          "pairs": 24,
+          "record_changes": 0,
+          "same_record_bits": 0
+        },
+        "hits": 96,
+        "order": {
+          "bits": 0,
+          "changed": 0,
+          "changed_record_bits": 0,
+          "equal_hits_changed": 0,
+          "pairs": 24,
+          "record_changes": 0,
+          "same_record_bits": 0
+        },
+        "perfect": 0
+      },
+      "direct": {
+        "constant": 48,
+        "edge_classes": 12,
+        "format": {
+          "bits": 0,
+          "changed": 0,
+          "changed_record_bits": 0,
+          "equal_hits_changed": 0,
+          "pairs": 24,
+          "record_changes": 0,
+          "same_record_bits": 0
+        },
+        "hits": 96,
+        "order": {
+          "bits": 0,
+          "changed": 0,
+          "changed_record_bits": 0,
+          "equal_hits_changed": 0,
+          "pairs": 24,
+          "record_changes": 0,
+          "same_record_bits": 0
+        },
+        "perfect": 0
+      },
+      "repeat": {
+        "constant": 48,
+        "edge_classes": 12,
+        "format": {
+          "bits": 0,
+          "changed": 0,
+          "changed_record_bits": 0,
+          "equal_hits_changed": 0,
+          "pairs": 24,
+          "record_changes": 0,
+          "same_record_bits": 0
+        },
+        "hits": 96,
+        "order": {
+          "bits": 0,
+          "changed": 0,
+          "changed_record_bits": 0,
+          "equal_hits_changed": 0,
+          "pairs": 24,
+          "record_changes": 0,
+          "same_record_bits": 0
+        },
+        "perfect": 0
+      },
+      "reset": {
+        "constant": 48,
+        "edge_classes": 12,
+        "format": {
+          "bits": 0,
+          "changed": 0,
+          "changed_record_bits": 0,
+          "equal_hits_changed": 0,
+          "pairs": 24,
+          "record_changes": 0,
+          "same_record_bits": 0
+        },
+        "hits": 96,
+        "order": {
+          "bits": 0,
+          "changed": 0,
+          "changed_record_bits": 0,
+          "equal_hits_changed": 0,
+          "pairs": 24,
+          "record_changes": 0,
+          "same_record_bits": 0
+        },
+        "perfect": 0
+      }
+    },
+    "tape": {
+      "carry": {
+        "constant": 8,
+        "edge_classes": 37,
+        "format": {
+          "bits": 23,
+          "changed": 16,
+          "changed_record_bits": 23,
+          "equal_hits_changed": 4,
+          "pairs": 24,
+          "record_changes": 22,
+          "same_record_bits": 0
+        },
+        "hits": 137,
+        "order": {
+          "bits": 33,
+          "changed": 21,
+          "changed_record_bits": 33,
+          "equal_hits_changed": 5,
+          "pairs": 24,
+          "record_changes": 31,
+          "same_record_bits": 0
+        },
+        "perfect": 9
+      },
+      "direct": {
+        "constant": 8,
+        "edge_classes": 38,
+        "format": {
+          "bits": 24,
+          "changed": 17,
+          "changed_record_bits": 0,
+          "equal_hits_changed": 4,
+          "pairs": 24,
+          "record_changes": 0,
+          "same_record_bits": 0
+        },
+        "hits": 140,
+        "order": {
+          "bits": 34,
+          "changed": 21,
+          "changed_record_bits": 0,
+          "equal_hits_changed": 5,
+          "pairs": 24,
+          "record_changes": 0,
+          "same_record_bits": 0
+        },
+        "perfect": 12
+      },
+      "repeat": {
+        "constant": 8,
+        "edge_classes": 38,
+        "format": {
+          "bits": 24,
+          "changed": 17,
+          "changed_record_bits": 0,
+          "equal_hits_changed": 4,
+          "pairs": 24,
+          "record_changes": 0,
+          "same_record_bits": 0
+        },
+        "hits": 140,
+        "order": {
+          "bits": 34,
+          "changed": 21,
+          "changed_record_bits": 0,
+          "equal_hits_changed": 5,
+          "pairs": 24,
+          "record_changes": 0,
+          "same_record_bits": 0
+        },
+        "perfect": 12
+      },
+      "reset": {
+        "constant": 0,
+        "edge_classes": 12,
+        "format": {
+          "bits": 0,
+          "changed": 0,
+          "changed_record_bits": 0,
+          "equal_hits_changed": 0,
+          "pairs": 24,
+          "record_changes": 0,
+          "same_record_bits": 0
+        },
+        "hits": 184,
+        "order": {
+          "bits": 0,
+          "changed": 0,
+          "changed_record_bits": 0,
+          "equal_hits_changed": 0,
+          "pairs": 24,
+          "record_changes": 0,
+          "same_record_bits": 0
+        },
+        "perfect": 40
+      }
+    }
+  },
+  "stage_tokens": {
+    "carry": 57120,
+    "direct": 89536,
+    "repeat": 89536,
+    "reset": 57120
+  },
+  "tokens": 293312,
+  "unique": 1628,
+  "verdict": "refutes"
+}

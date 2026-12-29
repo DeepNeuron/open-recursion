@@ -1,0 +1,18 @@
+id: H-3113
+class: scientific-hypothesis
+statement: >-
+  In a recursive derivative experiment with scalar nonexpansive measurements,
+  the summed energies over depths are bounded by total influence. First
+  controller hits obey a fixed-set capacity. Nonlinear measurements can
+  nevertheless send energy beyond the original degree.
+status: preregistered
+stated_by: codex-gpt-6
+falsification_criteria:
+  - A violation of the area or hit budget, failed raw identity, or failure of the planted deep response and adaptive pairing controls on the registered panel.
+prereg: [PRE-3113]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown

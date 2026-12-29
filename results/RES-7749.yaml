@@ -1,0 +1,70 @@
+id: RES-7749
+prereg: PRE-7749
+status: reported
+outcome: refutes
+summary: >-
+  Zero of six roles recovered on either alternate format. None got all
+  eight route judgments right at any depth. Original and direct each
+  returned 72/144 correct with zero changes across 72 switches. Reversed
+  returned 74/144 with four changes. Both supplied labels were correct
+  for 1/6 original, 0/6 reversed and 3/6 direct. Four of 24 one-step
+  traces were valid. Across 48 longer traces, seven reached the correct
+  final letter and none followed every edge. Collection used 540 calls
+  and 55052 tokens. Full margins in calibration/hermes_desk/p049b/pooled.json.
+reproduction:
+  command: >-
+    Run bash calibration/hermes_desk/p049b/check.sh and python -m pytest
+    tests/test_parallax_049b.py -q. One-time workflow at 3c78e1616499475dea7ecbdd788e9c849ba044ab.
+    Replay checks published margins and verdict. Private rows were discarded.
+  environment: >-
+    Hosted ubuntu-24.04, Python 3.12, Lean 4.19.0, llama.cpp b6062 on CPU,
+    four threads, one slot, 2048 context, 256 batch and microbatch, greedy
+    grammar seed 73, direct local HTTP. Qwen2.5 0.5B Q4_K_M, Qwen3 0.6B
+    Q8_0 and SmolLM2 360M Q8_0, two roles per model.
+  artifacts:
+    - path: .github/workflows/parallax-049b-lean.yml
+      sha256: a1475aa7b07f4dce062d7cded4c7017f02b0ac35b8e8169a6a2d7d49ca9f9426
+    - path: calibration/hermes_desk/benchmark.py
+      sha256: 3c9d1eb103501b263b1326c5537c4036d994134a5d2ccb269b44d271bc60770e
+    - path: calibration/hermes_desk/collect.py
+      sha256: 171b26913f11d7c519748a546e1f0c271cde0820f5da9f422f8e98062255cce2
+    - path: calibration/hermes_desk/p047/teachback/collect.py
+      sha256: 0edea3f5da656a5b9f1ce4e8766a60f1b91591ccbfb2ba9e918bc934c434bf9c
+    - path: calibration/hermes_desk/p048/Recognition.lean
+      sha256: 43e40859dd91a8d4c9bbf0e6228065b30ce6d105f5b0ae1424b5a07320f4275a
+    - path: calibration/hermes_desk/p048/protocol.py
+      sha256: d8feda84b18fab5721bbb68741b82f306d8c17b92e0ef60751a91f7b37ed61de
+    - path: calibration/hermes_desk/p049b/Elicit.lean
+      sha256: 912f66b04c493cdb697700e16e2f07b325184c2b783d53699763dc3f3b94276d
+    - path: calibration/hermes_desk/p049b/README.md
+      sha256: 82f1dd9ef9670adc6c84b98589a5b6334f0df9af4710d14cc5f4d06b43c23b02
+    - path: calibration/hermes_desk/p049b/Release.lean
+      sha256: cf5d43416a4f54b304966721cc420cadea76f055e09645eeee634c3cc5e6d1d7
+    - path: calibration/hermes_desk/p049b/__init__.py
+      sha256: f885dacf5ea3bd79e28ef2602c48049c9b3883e17a8f788ad99f661f73344733
+    - path: calibration/hermes_desk/p049b/check.sh
+      sha256: d9d49edc180f94bf1df518a27293ee2d4a4029d129f4e87f055810c60a975367
+    - path: calibration/hermes_desk/p049b/collect.py
+      sha256: 3d823077c5532c13506f7815647fb59d0f55d834815369de1700a0e89ddec822
+    - path: calibration/hermes_desk/p049b/pooled.json
+      sha256: c9c9e52b440bac22f9a8519e5cd0b5d848793335958445a2f1833b307a520ff4
+    - path: calibration/hermes_desk/p049b/protocol.py
+      sha256: 78abc8a816e2f151b36498b37945760f5a131ca6cb63fd95ee98bfed4bc0c863
+    - path: calibration/hermes_desk/p049b/replay.py
+      sha256: 659d0ad6dcc3f47719f284cd9e189ffc809511b856339c6f0b92f63f1b401063
+    - path: calibration/hermes_desk/p049b/score.py
+      sha256: dece1710638c542115a308bee0ae2fc9dfc3463226a02712128e3f58af64a57e
+    - path: hypotheses/H-7749.yaml
+      sha256: 5d74fd73578e24c2375c3291f619c439664d81980a58f27f6959c858cd609ddb
+    - path: prereg/PRE-7749.yaml
+      sha256: d18ddc10e11e6cac91cc509408ad5358029639bfdac57d00b974c7c02830a9bb
+    - path: tests/test_parallax_049b.py
+      sha256: 0bc51209a55935abd6634e0013789aa31ee88f0bf91a5de4b24f9aec58f3a3e9
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown
+  notes: Hosted run 52219725227. Author-run pooled report with no independent reproduction claimed.

@@ -1,0 +1,60 @@
+id: RES-6813
+prereg: PRE-6811
+status: reported
+outcome: supports
+summary: >-
+  Corrected rerun after RES-6812. Every single flip reverses the terminal bit exactly for parity and
+  its complement at each length. At positive horizon either target
+  is enforceable exactly when the signal determines the all-zero
+  answer. Both targets remain reachable separately in each fixed world.
+  With the orientation hidden and fair, each independent seed succeeds
+  in exactly one of the two worlds. Revealing it with one move left
+  restores control. With zero moves the edge condition is vacuous.
+  In a separate known-world example every flip changes the running
+  count at all later finite times. Division by (n+1)^2 forces a uniform
+  zero limit while division by n permits different limits. No empirical
+  claims about agent behavior. All 65814 table rows and 21840 policy
+  rows agreed. Two tables passed at each dimension including zero.
+  2730 plans guaranteed zero, 2730 guaranteed one, 16380 neither.
+reproduction:
+  command: >-
+    bash research/parallax/causal_control/check.sh &&
+    python -m pytest tests/test_causal_control.py -q
+  environment: >-
+    Linux x86-64, Lean 4.19.0 Std and Python 3.12.16.
+    Registration commit cd6481b80b89980742d4e7b450f7424abc7559c7.
+  artifacts:
+    - path: .github/workflows/parallax-causal-control.yml
+      sha256: 386a982142a0caaf889a492cd7dec1111db050325a6027caaa0101b527036398
+    - path: hypotheses/H-6811.yaml
+      sha256: 95d35e529489778e55f5bff453e521581abab7474111d48a5db5077ff6edbb27
+    - path: prereg/PRE-6811.yaml
+      sha256: eaa45b546ebdaa7efcd41e35b3169c698781acf526ba53b66a6697a51e29fdd4
+    - path: research/parallax/causal_control/Control.lean
+      sha256: 048d6a5dcdd35a92b34989b32c75c9cff2560bed495189d27df45780924caa08
+    - path: research/parallax/causal_control/Limit.lean
+      sha256: df1c71ee9f2c42abcc98bb533f37badf0cd8de16b4c0be6416c31d59ae6edea1
+    - path: research/parallax/causal_control/README.md
+      sha256: 679ea3fc7653aec9c44d734d81e8d0d3ea266a65dcb943018d4feab6c2b661fb
+    - path: research/parallax/causal_control/Replay.lean
+      sha256: 46b3c9329b6e200b3df9cbf30ac064fe7bebc6df91e0008bab9b853437624e67
+    - path: research/parallax/causal_control/check.sh
+      sha256: 7a64db7789df1df0e80db321da3744d8296b43f91d62a659441689b1d84b6348
+    - path: research/parallax/causal_control/counts.json
+      sha256: 924e917ea9e6d9a3edac6599a9ccc023482025460c175d8469a62b7d6fba4e1d
+    - path: research/parallax/causal_control/lean-toolchain
+      sha256: 55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea
+    - path: research/parallax/causal_control/oracle.py
+      sha256: 9b955f90344ec6f0ebc4d27230aa848af32e6516b53b3d8daa95d60d7257515f
+    - path: tests/test_causal_control.py
+      sha256: bfa752ab3c7d8d856cb3c1d88b93737247f17b5cb56a07e1a52c65220c6c5de3
+deviations_from_prereg:
+  - Renamed a reserved Lean identifier and exposed replay compilation diagnostics after the failed execution. The proofs, grids and classification rules did not change.
+  - Added a post-registration proof that persistent disagreement in stabilizing binary readouts precludes an identical limit. No registered criteria or grids changed.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-28"
+  limitation_origin: unknown
+  notes: Both implementations and all proofs share an author. Independent reproduction pending.

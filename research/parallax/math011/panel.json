@@ -1,0 +1,18 @@
+{
+  "stars": {
+    "plantings": 16,
+    "variance": "185/512",
+    "disjoint": "361/1110",
+    "latent": "1",
+    "partitions": 203,
+    "partitions_with_signs": 2430
+  },
+  "triangles": {
+    "tables": 6561,
+    "negative_loops": 26244,
+    "ties_four_steps": 36,
+    "ties_improved": 324,
+    "positive_ties_improved": 288,
+    "violations": 0
+  }
+}

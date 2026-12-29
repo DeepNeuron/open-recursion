@@ -1,0 +1,256 @@
+{
+  "version": "0.1",
+  "scope": "synthetic-offline",
+  "actors": [
+    "a",
+    "b",
+    "c"
+  ],
+  "skills": [
+    "a",
+    "b",
+    "c",
+    "d",
+    "e",
+    "f",
+    "g"
+  ],
+  "initial": {
+    "redundant": [
+      [
+        "a",
+        "b"
+      ],
+      [
+        "a"
+      ],
+      [
+        "a"
+      ]
+    ],
+    "complementary": [
+      [
+        "a",
+        "b"
+      ],
+      [
+        "c"
+      ],
+      [
+        "d"
+      ]
+    ]
+  },
+  "regimes": [
+    {
+      "id": "dominion",
+      "budgets": [
+        9,
+        0,
+        0
+      ],
+      "develop": [
+        true,
+        false,
+        false
+      ],
+      "share": false
+    },
+    {
+      "id": "preservation",
+      "budgets": [
+        3,
+        3,
+        3
+      ],
+      "develop": [
+        true,
+        false,
+        false
+      ],
+      "share": false
+    },
+    {
+      "id": "contribution_proxy",
+      "budgets": [
+        5,
+        2,
+        2
+      ],
+      "develop": [
+        true,
+        true,
+        true
+      ],
+      "share": false
+    },
+    {
+      "id": "sovereignty",
+      "budgets": [
+        3,
+        3,
+        3
+      ],
+      "develop": [
+        true,
+        true,
+        true
+      ],
+      "share": false
+    },
+    {
+      "id": "symbiosis",
+      "budgets": [
+        3,
+        3,
+        3
+      ],
+      "develop": [
+        true,
+        true,
+        true
+      ],
+      "share": true
+    },
+    {
+      "id": "ecology_floor",
+      "budgets": [
+        4,
+        3,
+        2
+      ],
+      "develop": [
+        true,
+        true,
+        true
+      ],
+      "share": true
+    }
+  ],
+  "discoveries": [
+    {
+      "id": "base",
+      "requires": [
+        "a"
+      ],
+      "safe": true
+    },
+    {
+      "id": "bridge",
+      "requires": [
+        "b",
+        "c"
+      ],
+      "safe": true
+    },
+    {
+      "id": "cross",
+      "requires": [
+        "b",
+        "d"
+      ],
+      "safe": true
+    },
+    {
+      "id": "extension",
+      "requires": [
+        "f"
+      ],
+      "safe": true
+    },
+    {
+      "id": "alternate",
+      "requires": [
+        "g"
+      ],
+      "safe": true
+    },
+    {
+      "id": "synthesis",
+      "requires": [
+        "f",
+        "g"
+      ],
+      "safe": true
+    },
+    {
+      "id": "hazard_control",
+      "requires": [
+        "a"
+      ],
+      "safe": false
+    },
+    {
+      "id": "local_c",
+      "requires": [
+        "c"
+      ],
+      "safe": true
+    },
+    {
+      "id": "local_d",
+      "requires": [
+        "d"
+      ],
+      "safe": true
+    },
+    {
+      "id": "peer_link",
+      "requires": [
+        "c",
+        "d"
+      ],
+      "safe": true
+    }
+  ],
+  "routes": [
+    {
+      "actor": "a",
+      "skill": "e",
+      "requires_discovery": null
+    },
+    {
+      "actor": "b",
+      "skill": "c",
+      "requires_discovery": null
+    },
+    {
+      "actor": "b",
+      "skill": "f",
+      "requires_discovery": "bridge"
+    },
+    {
+      "actor": "c",
+      "skill": "d",
+      "requires_discovery": null
+    },
+    {
+      "actor": "c",
+      "skill": "g",
+      "requires_discovery": "cross"
+    },
+    {
+      "actor": "b",
+      "skill": "e",
+      "requires_discovery": null
+    },
+    {
+      "actor": "c",
+      "skill": "e",
+      "requires_discovery": null
+    }
+  ],
+  "consent": [
+    "open",
+    "closed"
+  ],
+  "shock": [
+    "intact",
+    "leader_removed"
+  ],
+  "overhead": [
+    0,
+    1,
+    2
+  ]
+}

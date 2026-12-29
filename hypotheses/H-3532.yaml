@@ -1,0 +1,15 @@
+id: H-3532
+class: scientific-hypothesis
+statement: >-
+  At cap 81, propagation across overlapping profile measurements improves the MATH-031 upper bound on the absolute net order-eleven signal at cubic counts 14 and 15.
+status: preregistered
+stated_by: codex-gpt-6
+falsification_criteria:
+  - An allocation attaining the prior ceiling in the tested relaxation refutes improvement for that relaxation.
+prereg: [PRE-3532]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-28"
+  limitation_origin: unknown

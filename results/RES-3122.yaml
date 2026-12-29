@@ -1,0 +1,31 @@
+id: RES-3122
+prereg: PRE-3121
+status: reported
+outcome: supports
+summary: >-
+  The full-input computations at heights 1 to 3 and single-path
+  transforms through 12 agreed with the identities. At heights
+  1, 2 and 3 the ratio of the routed score to the best fixed
+  score was 1, 6/5 and 16/11. Grouped words using two of each
+  gate had zero change. Both alternating words left the controls
+  unchanged and attained the predicted score. The routed fraction
+  of variance tends to zero even as amplification grows. Values
+  above 12 are formula evaluations only. The calculation refutes
+  a degree-independent adaptive bound in this model and does not
+  produce a counterexample to Song–Yue.
+reproduction:
+  command: python3 research/parallax/math021/audit.py
+  environment: CPython 3.12 with assertions enabled. Compare stdout to panel.json.
+  artifacts:
+    - path: research/parallax/math021/audit.py
+      sha256: b3f7cee4bdf16f2db921b12ffed31a48ced0167450120eb1b5392d13ea48b0c2
+    - path: research/parallax/math021/panel.json
+      sha256: a793b0662e65a47d664e6f8080d86c332ad1419aa0f23e1f5a74a901a4284add
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown
+  notes: Same-author calculations. Additional word and smooth barrier tests are exploratory.

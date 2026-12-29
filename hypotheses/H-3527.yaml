@@ -1,0 +1,17 @@
+id: H-3527
+class: scientific-hypothesis
+statement: >-
+  Coordinating the signed low and high channels with the distribution
+  of microscopic branches can preserve the h=21 level 6 through 9
+  projection and pointwise reversal at physical degree below 91.
+status: preregistered
+stated_by: codex-gpt-6
+falsification_criteria:
+  - A general lower bound of 91 refutes this. Failure of a restricted search does not.
+prereg: [PRE-3527]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown

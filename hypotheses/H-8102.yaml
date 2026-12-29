@@ -1,0 +1,18 @@
+id: H-8102
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  In AGPI-002 at least one frozen desk role selects the informative probe
+  under three encodings, correctly detects family failure under both label
+  maps in all six cases, and supplies the correct force law for the old
+  control and both omitted worlds through one consistent output channel.
+falsification_criteria:
+  - No role passes all gates despite at least one passing all digit-copy controls.
+  - With no digit-capable role, withhold verdict.
+prereg: [PRE-8102]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown

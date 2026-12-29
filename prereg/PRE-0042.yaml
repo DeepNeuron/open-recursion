@@ -1,0 +1,41 @@
+id: PRE-0042
+hypothesis: H-0041
+risk_class: routine
+risk_class_rationale: >-
+  Fixed synthetic instrument readings, frozen models and a supervised
+  finite run. No human subjects, model tools, training, autonomous changes
+  or deployment. Only fixed aggregate counts leave the runner.
+evaluation_data_sha256: ca6ea182f0c5893ef5c87a6cdf3505845649bb7a6ab06f1f63fa8cf65778c1e5
+design: >-
+  The hash pins p041/protocol.py. Reuse the 144 cases in p040/probe.py
+  with the same six roles and three instruments. Obtain a fresh initial
+  answer, then ASK or SKIP before disclosing any opinion. Balance option
+  order. Every case has a retry with the previous proposal and no advice.
+  Only for ASK run separate matched continuations with one accurate or
+  one misleading opinion. On SKIP reuse the retry for both policies.
+  Alternate the six possible branch orders. All answers allow six mappings
+  and UNK. The last pass shows readings and the revised ABC proposal but
+  no opinion. Ask for BCA or CAB instead, balanced across the panel.
+  The target is UNK when the evidence is inconsistent or ambiguous.
+  Misleading opinions pick one compatible answer under ambiguity and
+  one incompatible answer otherwise. Greedy decoding with seed 73.
+metrics:
+  - Primary final target matches for accurate and misleading policies against retry, each out of 144.
+  - Report requests, requests with ASK listed first, initial matches, requests on initial errors and requested cases correct under both advice variants at the end.
+  - For each policy report intermediate and final matches, final matches by evidence status, loss after revision, paired final gains and losses versus retry, immediate foil choices on requests and new foil choices, and literal non-UNK repetitions at the final pass.
+analysis_plan: >-
+  Support requires a strict final gain under accurate advice and no net
+  final loss under misleading advice. Otherwise refute on this panel.
+  Even zero requests produces a tie, which fails the first criterion.
+  Report gross gains and losses so a net tie cannot conceal harm.
+  The same roles share models. No population inference. ASK is a model
+  output in a task and does not constitute authorization for data use.
+  Release whole-panel totals only after a Lean rescore on temporary data.
+stop_conditions:
+  - A complete run needs 576 plus four calls per request, at most 1152 in 1200 seconds of collection. Setup can be repaired before inference. On incomplete data, illegal outputs, branch mismatch or verification failure stop without releasing responses. No outcome-based retries.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown

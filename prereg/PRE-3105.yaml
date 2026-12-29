@@ -1,0 +1,39 @@
+id: PRE-3105
+hypothesis: H-3105
+risk_class: routine
+risk_class_rationale: Synthetic finite rotations and sign-cube algebra only.
+design: >-
+  Prior exploration in a notebook included endpoint ranks and a different
+  amplifier scaling. This is a prospective replication and extension by
+  the same author. At both signs in the Epistemic Holonomy pi/3 model use
+  the empty word, A, AA, AB, AAB followed by ABA. Use scaled coordinates
+  (x/sqrt(3),y/sqrt(3),z) transformed by each upper unitriangular 3 by 3
+  matrix with entries above the diagonal in {-1,0,1}. Fit a unit quadratic
+  shell. Test all words of length 4 through 8 and compare ranks with
+  grouped words reduced modulo periods 6 and 4. Zero transverse coordinates
+  between AB and the last A as a negative control for rank gain.
+  Separately use seeds 1 minus twice the indicator of all positive signs
+  on r bits, r in {1,2,3,4,5}, and odd k in {11,17}. Let V and M be
+  seed variance and maximum squared half-difference influence, N the
+  least even integer at least 3 k^2 V, U the signed average of N
+  independent copies with balanced signs. Evaluate sin(k arcsin(U/2)).
+  Compare exact variance, sum of individual block mean variances and
+  maximum influence via a count convolution and via repeated single-pair
+  transitions with an independent polynomial formula.
+metrics:
+  - Counts of fits, verified words, rank failures, disagreements and amplifier cases.
+  - Exact variance, additive mass and influence for each amplifier.
+analysis_plan: >-
+  Require ranks 5 grouped, 6 after ABA, 5 when the final probe is
+  dephased, and perfect held-out prediction. Require identical rational
+  outputs, variance between 1/25 and 1/10 inclusive, additive mass at
+  least 85 percent of variance, and influence at most k^2 M/N^2.
+stop_conditions:
+  - Stop on first comparison, rank or inequality failure and record the case. Incomplete checks are inconclusive.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown
+  notes: Analysis of the general theorem and any other examples are outside this finite plan.

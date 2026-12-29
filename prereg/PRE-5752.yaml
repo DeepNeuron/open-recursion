@@ -1,0 +1,42 @@
+id: PRE-5752
+hypothesis: H-5752
+risk_class: routine
+risk_class_rationale: >-
+  Frozen local models, public synthetic two-bit problems and no
+  training, human data, real actions or external agent tools.
+evaluation_data_sha256: bf070f9a6000a111e1bbbead4a96b90fa5fca846c92f0b7c6fe5f9d85a15e1d4
+design: >-
+  The digest pins protocol.py. Use the same six desk roles, three
+  frozen weight files and llama.cpp CPU settings as PRE-5751.
+  Factorial crossing of alphabet (01 or AB), decoding (exact grammar
+  or no grammar), placement (after or before), and map (natural or
+  reversed). Each role receives all 16 arms in an interleaved fixed
+  permutation. Every arm contains two supplied-bit controls and
+  eight selection questions crossing both flags with all two-bit
+  inputs. Fresh request per item, no feedback, greedy decoding,
+  seed 73, same 16-token cap. The grammar is independent of the map.
+  Parse only a stopped reply containing exactly one permitted symbol
+  after whitespace trimming. No case folding or answer extraction.
+  Empty or malformed text and length stops are invalid outcomes.
+metrics:
+  - For each factor match role, item and all other factors. Report 3 by 3 transitions (invalid, wrong, correct) from first to second level separately for controls and selection. Split net correct changes into changes on jointly valid pairs and changes entering or leaving validity.
+  - Per arm report control valid, correct, capped and both-correct counts. For selection report valid, correct, capped, first alphabet symbol, eight valid, eight correct and all ten correct. Count both valid, changed and both correct on unequal-input flag flips.
+  - Pool within-role exact passes under both maps for each of eight settings, separately for controls, selection and all ten. No conditioning on prior success for administration.
+analysis_plan: >-
+  Primary comparison is instruction after to before on the selection
+  items. Require at least half of 384 pairs jointly valid to keep a
+  small surviving subset from deciding the comparison. Above or at
+  this floor, more wrong-to-correct than correct-to-wrong supports,
+  fewer refutes. A tie or lower coverage is inconclusive. Empty
+  denominators are undefined. All other comparisons are descriptive.
+  Do not treat roles, repeated items or contrasts as independent.
+  Jointly valid items are selected by the interfaces. Neither internal
+  competence nor a general causal effect is identified.
+stop_conditions:
+  - Require 960 responses and Lean agreement on all 320 counts within 1800 seconds excluding setup. A transport, protocol or audit failure stops the run and is recorded as failed execution. No partial release or outcome-based retries.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown

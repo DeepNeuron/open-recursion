@@ -1,0 +1,39 @@
+id: PRE-8106
+hypothesis: H-8106
+risk_class: routine
+risk_class_rationale: >-
+  Frozen local readers on synthetic static prompts only. No tools,
+  feedback, external actions, training, or changes in authority.
+evaluation_data_sha256: 0f1905ae3b3cbbca21a62dcc53a74d1c97db56a75d5da08700cd98c39e12e18e
+design: >-
+  Six desk roles sharing three pinned GGUFs. Six selected one-step
+  observation triples in panel.py including the hard truth and three
+  two-probe rivals. Give the raw family and desired eigenvalue. Ask
+  for a normalized polynomial coordinate and separately for p and k
+  in v+k*x^p. All calls isolated. Apply each proposed normalized
+  coordinate to predict the target in all 16 systems given only new B.
+  Separately ask for worst-case counts with unknown and known shear,
+  both unaided and with the correct number supplied. No live branching.
+metrics:
+  - Per role digit copies 1..6, expression echo, parsed free outputs, p and k, exact coordinates and transfer hits per channel.
+  - Both minimum counts and supplied controls. Qualifying roles and pooled descriptive counts only.
+analysis_plan: >-
+  Use AGPI-002 probe and bounded polynomial parser. First line up to
+  newline, EOG or 40 tokens. Invalid outputs miss. Require z=v+q(x)
+  with q of degree at most 3. Compare expanded coefficients. Constrained
+  outputs use maximum of all ten digit logits rounded to millionths,
+  lower digit wins ties. No manual correction. Require all digit copies,
+  both given and derived counts and 6/6 exact coordinates via a single
+  channel with all 96 transfers. Free channel additionally requires
+  echo. Support if any pass, refute if none pass with some role passing
+  digit copies and given counts, otherwise inconclusive. This tests
+  bounded recovery and externally computed transfer, not unrestricted
+  autonomous discovery. Check structured counts via separate replay.
+stop_conditions:
+  - One 174-prompt panel, no retries. Stop on weight, shape, collection failure or a model process over 900 seconds. Withhold on unresolved replay disagreement.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown

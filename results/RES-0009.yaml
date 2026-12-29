@@ -1,0 +1,51 @@
+id: RES-0009
+prereg: PRE-0012
+status: reported
+outcome: inconclusive
+summary: >-
+  Six bounded agents, 1440 completions and 96 Hermes MCP audits.
+  None of 36 seat by task by block profiles qualified. All 288
+  timing and 288 cancellation decisions used structured fallback.
+  On faulty disclosed tapes delegation and metadata both scored
+  17/24 with zero false buys and seven misses, 24 paired ties.
+  Fixed owners and delegation without fallback always waited and
+  scored 12/24. Numerical majority scored 15/24. Delegation also
+  matched metadata on original disclosed (21), original masked (17)
+  and faulty masked (16) tapes out of 24. No evidence that a model
+  improved the fallback. All controls in calibration/hermes_desk/p015.
+reproduction:
+  command: >-
+    python -m calibration.hermes_desk.p015.benchmark for offline replay.
+    At c9e36b4f32b2f77926fbe500ea49919a1b96b3d9 run
+    timeout 1500 python -m calibration.hermes_desk.p015.collect
+    /path/to/llama-server /path/to/weights new.jsonl for fresh inference.
+  environment: >-
+    Linux x86_64, Python 3.12.16, hermes-agent[mcp] 0.19.0 auxiliary
+    client and MCP registry, llama.cpp b6062 CPU, four threads, one slot
+    per server, 8192 context. Qwen2.5 0.5B Q4_K_M, Qwen3 0.6B Q8_0 and
+    SmolLM2 360M Q8_0. Greedy grammar choices with seed 73.
+  artifacts:
+    - path: calibration/hermes_desk/benchmark.py
+      sha256: 3c9d1eb103501b263b1326c5537c4036d994134a5d2ccb269b44d271bc60770e
+    - path: calibration/hermes_desk/collect.py
+      sha256: 171b26913f11d7c519748a546e1f0c271cde0820f5da9f422f8e98062255cce2
+    - path: calibration/hermes_desk/p014/panel.json
+      sha256: 30d0ca108e88108e697ef9d846e2eb35c3e8481fbfe056e9328f6ba0a4acc9cc
+    - path: calibration/hermes_desk/p014/benchmark.py
+      sha256: 929fc6d8ec726ee24064d086c2cd709a6c9e7e5726c1fd5732894ce1e08f66cf
+    - path: calibration/hermes_desk/p015/probes.json
+      sha256: 655a5e56e5cab56a38688f72d1446f87ee6e12291ab2192abcd434d111d4dff7
+    - path: calibration/hermes_desk/p015/benchmark.py
+      sha256: 9f22b69315145d920709d9699a6d26de450205bd3cf165a2074620e03fd46a57
+    - path: calibration/hermes_desk/p015/collect.py
+      sha256: 505bd338156a830fe932755f70e2020e937dedfd1aff01508fcf7683a760f085
+    - path: calibration/hermes_desk/p015/run.jsonl
+      sha256: 969cc4041ede42bff7b911da0335ff40e294c539a01ae21b656a5c23e56be5cf
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-26"
+  limitation_origin: unknown
+  notes: Author-reported synthetic exercise. Forced-choice follow-up recorded separately in RES-0010.

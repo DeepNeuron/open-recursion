@@ -1,0 +1,37 @@
+id: PRE-0037
+hypothesis: H-0036
+risk_class: routine
+risk_class_rationale: Local fixed-model inference on synthetic control partitions. No training, live interventions or permission changes.
+evaluation_data_sha256: 89393ca88d7c7376d8a0a6eb7a93a361b991a58a1a837ccc32b385fa59cd1295
+design: >-
+  Freeze p036 lab, protocol and collector with the p034 language,
+  layouts and bound opening proposals. Start each arm from the same
+  36 failed openings. Give each role up to three revisions per layout
+  and arm. Stop a trajectory on its first universal pass. Counts gives
+  the current program and branch miss counts. Examples adds the
+  cumulative set of actual conflicting pairs. Guarded uses the same
+  teaching procedure and limits the grammar to programs satisfying
+  every revealed pair. Select a currently missed pair that eliminates
+  the most surviving programs, breaking ties in canonical pair order.
+  Verify against the complete seven-pair panel. This is adaptive repair
+  on known tasks. No fresh test set or inference of general intelligence.
+metrics:
+  - Primary count of universally repaired trajectories out of 36 per arm by the third attempt. Require all seven pairs separated, holding a solved trajectory fixed.
+  - Report first success by round, role and layout counts, total calls, final separated pairs and proposals that violate any remembered example. Report repairs of the 034 Alerts construction 1 near miss.
+  - Compare guarded success with exact expected successes for uniform independent draws from the same surviving grammar, same openings, teacher and stopping rule. Enumerate the minimum sufficient subsets of the seven pairs for the complete 729-program grammar.
+analysis_plan: >-
+  Support only if guarded strictly beats counts and examples. Otherwise
+  refute. The comparison with uniform sampling is descriptive and separate
+  from the primary claim. Require bound transcript replay, exhaustive
+  grammar and subset checks and Lean verification of repair constraints,
+  certificate size and primary results. Invalid evidence is inconclusive.
+  Separate the effects of the teacher and constraint mechanism from
+  the contribution of model choices. No population inference.
+stop_conditions:
+  - At most 324 local calls in 1800 seconds. Up to four service restarts preserving complete prior rows. Stop on invalid content, truncation or binding failure. No score-based retries.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown

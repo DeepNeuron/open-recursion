@@ -1,0 +1,56 @@
+id: RES-6129
+prereg: PRE-6129
+status: reported
+outcome: supports
+summary: >-
+  With the same theorem type, initial rewrite and two inference terms, both
+  rows of the original calc shared one partially overlapping minimal
+  observation. Neither row had separate contained evidence. Both named
+  blocks had distinct contained evidence, with zero shared-only rows.
+  The original ambiguity remains. Earlier attempts timed out at 180 seconds
+  or were stopped under heavy disk pressure without usable named output.
+  These failures supply no evidence about the inferences. A single-example
+  localization result cannot establish accuracy of natural-language readings.
+reproduction:
+  command: >-
+    bash research/parallax/orbit129/check.sh ../leanduet ../mathlib4
+    && python -m pytest tests/test_orbit129.py -q
+  environment: >-
+    Python 3.12, Lean 4.19.0, LeanDuet 66d9b124a2782fbec2bb90aff348d0b89037de15.
+    Local replay used a prepared Mathlib 4.19 cache without Git metadata.
+    Clean checkout recipe pins c44e0c8ee63ca166450922a373c7409c5d26b00b.
+    The local runner used a random-access paging hint for compiled library
+    files to reduce disk traffic. Both declarations used the same process.
+  artifacts:
+    - path: .github/workflows/orbit129-trace.yml
+      sha256: 2e10d45c8389e1c4ebc9954febb61cd0e6788dcb5c2a304d0f1be870e57e0b6c
+    - path: research/parallax/math006/Representation.lean
+      sha256: b40554471f2a1e0ed214ff8c3d09e9dfb7210e37fc787b5e5ec70fc27f1f3277
+    - path: research/parallax/orbit129/Audit.lean
+      sha256: 2ff8cd6448b0b14738196f0006c2cf269339d2acd122978d25e05c9ed3dec4e1
+    - path: research/parallax/orbit129/Named.lean
+      sha256: bfe40c403ab1360ff519bd57a7602d51f8295f93e1fa372d2f43c77be77b5a8f
+    - path: research/parallax/orbit129/README.md
+      sha256: ab92372ce0c1adb18b93db4f2eeefc6d2e244956fa1e373da66927575a3c0aa0
+    - path: research/parallax/orbit129/aggregate.json
+      sha256: cf2649e36858bdd6ceb67968c9219a8758933ca597ff9c4dd5d7da7854938a99
+    - path: research/parallax/orbit129/check.sh
+      sha256: 07e8b6ffc843143794e3789f79e058870e656ac17d04dbf9581acd4b6247a5aa
+    - path: research/parallax/orbit129/lean-toolchain
+      sha256: 55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea
+    - path: research/parallax/orbit129/measure.py
+      sha256: 4aeb22b18ceca3873c98892a2359be1937ecf31b10c0b3d2105a14f7f0c146be
+    - path: research/parallax/orbit129/replay.py
+      sha256: c82cd4e16448301d94050e1e634cf61f05b7d3c7c9e1e0e47d5c3bedc7d83d09
+    - path: tests/test_orbit129.py
+      sha256: c950ac2d26d3ec475b87bdee6ef50fa87779f581a96573b8c4dfb1d11d7fca0f
+deviations_from_prereg:
+  - The original ambiguity was known. The protocol was recorded during the retry before viewing named output. Treat this as exploratory.
+  - The local check combined declarations in one compilation unit to avoid repeated import costs. Negative controls use synthetic observations.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown
+  notes: Same-author report. No independent reproduction or review claimed.

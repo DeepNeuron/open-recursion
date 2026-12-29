@@ -1,0 +1,36 @@
+id: PRE-0013
+hypothesis: H-0014
+risk_class: routine
+risk_class_rationale: >-
+  Separate synthetic receipt diagnostic on loopback. No tools exposed
+  to models, no training, trading or external actions.
+evaluation_data_sha256: 30d0ca108e88108e697ef9d846e2eb35c3e8481fbfe056e9328f6ba0a4acc9cc
+design: >-
+  After PRE-0012 finishes successfully, run p015/forced.py once. Hold
+  PRE-0012 profiles fixed. Rank by correct stable probe pairs then fewer
+  unstable pairs then seat order per block and field. Assign all receipts
+  to that field leader regardless of qualification. No metadata fallback.
+  Acquire a fresh crossed matrix for all six reviewers, two tasks, four
+  note texts and two option orders using PRE-0012 settings. Reuse each
+  response pair for all identical prompts in both arms and all blocks.
+  Compare forced leaders with original owners using that same matrix.
+  A receipt needs two stable field passes. Use the same panel, arithmetic
+  and offline origin maps as PRE-0012. No new MCP calls.
+metrics:
+  - Correct decisions on the 24 faulty disclosed cases, paired wins, losses and ties. Show incorrect buys and misses.
+  - Report both visibility conditions with and without faults, leaders, calls, tokens and summed time.
+analysis_plan: >-
+  Higher primary correct count supports the diagnostic hypothesis, lower
+  refutes and equal counts are inconclusive. This uses prior probe results,
+  repeated texts and known cases. Report separately from PRE-0012 with
+  no change to its estimates. No claim of independent validation.
+stop_conditions:
+  - Commit before fresh matrix inference. Require complete PRE-0012. Make 96 completions once, no output-based retries.
+  - Stop on invalid input, leakage, service failure, operator request or 300 seconds. Retain partial output and report failure without a score.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-26"
+  limitation_origin: unknown
+  notes: Designed during PRE-0012 after inspecting the first calibration block, before collecting this separate matrix.

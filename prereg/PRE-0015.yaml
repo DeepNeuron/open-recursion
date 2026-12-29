@@ -1,0 +1,49 @@
+id: PRE-0015
+hypothesis: H-0016
+risk_class: routine
+risk_class_rationale: >-
+  Bounded local selection of fictional records, no model tools, training,
+  market access, real payments or external actions.
+evaluation_data_sha256: 30d0ca108e88108e697ef9d846e2eb35c3e8481fbfe056e9328f6ba0a4acc9cc
+design: >-
+  Freeze calibration/hermes_desk/p017 at registration. PRE-0014 local
+  Hermes setup, six seats and fees. Collect fresh urgent probe choices
+  for both displays of four examples per domain per seat. Keep success
+  bits aligned across peers. Run the PRE-0011 tapes faulty then original
+  with disclosed MCP origins. After metadata screening select the first
+  missing venue alphabetically only if unresolved and one more record
+  could certify BUY or WAIT. Collect all six replies in both record
+  orders for that venue. No prices or key in prompts. Treat each seat
+  and order in turn as the requester. First try its own answer. On a
+  decline or wrong record, allow one other seat to try the same venue.
+  Use the same frozen replies across all policies. Self stops. Cheapest
+  picks lowest fee. Skill ranks by (prior hits + 1)/(trials + 2) over
+  the eight matched domain trials divided by (fee/300 + seconds/180),
+  fee in cents. Complement uses the identical score restricted to
+  trials the requester missed or declined. Break ties by fee, seconds,
+  identifier. Declines consume time only. Pay full fee for any delivery.
+  Only a verified record adds evidence. Three qualifying origins BUY,
+  otherwise WAIT, supported at four negatives. Correctness key from
+  complete six-venue tape. No purchases on skipped cases.
+metrics:
+  - Primary is summed correct-after minus correct-self divided by summed added simulated USD and by serial minutes for each paid policy. No fee or time gives an undefined rate.
+  - Report improvements, harms, newly supported decisions, skips, fees, declines and time. All 24 tapes times six requesters times two orders per panel.
+  - Hold requester order, policy selection and task fixed and use the peer's reversed display reply. Show original panel too. Report position consistency, tokens and summed inference time separately.
+analysis_plan: >-
+  Both primary rates higher than skill support H-0016, both lower refute
+  it, otherwise inconclusive. Cheapest is a control. Reversing only peer
+  order diagnoses dependence on the shared layout. These are paired
+  replays on known tapes, not independent samples. No claims about
+  real prices, profits, transferable skill or causal effects outside
+  these frozen interventions. Own effort and calibration are common
+  and excluded from incremental cost.
+stop_conditions:
+  - Register before inference. One pass, 96 probes and 336 task completions on 28 eligible tapes across both panels, 48 audits. No retries based on answers.
+  - Stop on invalid output, leakage, graph mismatch, service failure, operator request or 900 seconds. Preserve partial rows and report failure without primary score.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-26"
+  limitation_origin: unknown
+  notes: Eligibility counts from the already public fixture. No new inference before registration.

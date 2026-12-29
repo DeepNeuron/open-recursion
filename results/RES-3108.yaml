@@ -1,0 +1,41 @@
+id: RES-3108
+prereg: PRE-3107
+status: reported
+outcome: supports
+summary: >-
+  All registered checks passed. On 254 nonconstant three-bit sign
+  tables (two constants skipped), both budgets improved 204 starts,
+  missed no grid optimum and took at most eight moves. The dual gap
+  closed 206 times at budget two and 158 times at scale. Hard greedy
+  missed eight. On 512 sampled four-bit tables there were no constants.
+  At budget two there were 500 gains, two misses, 115 closed gaps and
+  at most nine moves. At scale there were 497 gains, three misses,
+  44 closed gaps and at most nine moves. Hard greedy missed 32.
+  First witnesses are in panel.json. A separate exploratory enumeration
+  of all 65534 nonconstant four-bit sign tables found 352 and 672
+  strict-ascent misses, reduced to zero and 192 by plateau traversal.
+  At scale 18 of 4508 locally optimal spectrum-allocation pairs were
+  strict suboptimal traps. Neither budget had a suboptimal two-step
+  local optimum. These finite results cannot give a universal lower bound.
+reproduction:
+  command: python3 research/parallax/math007/audit.py
+  environment: CPython 3.12.16, Linux x86_64, standard library. Compare stdout with panel.json. Run attack.py separately for attack.json.
+  artifacts:
+    - path: research/parallax/math007/synthesis.py
+      sha256: 2aace94549ab4326fa304ee1380ef857999b3430b0713770882e4c7381023fb5
+    - path: research/parallax/math007/audit.py
+      sha256: 01382bfccd1c709b62b4f07edb81407dfe4adfd35242a2f2500b81c8821cd598
+    - path: research/parallax/math007/panel.json
+      sha256: aaeb65ba2c190c97f6ad308cdea8ac0b4afb295b6a57ba4125702092a633126c
+    - path: research/parallax/math007/attack.py
+      sha256: 77bea126c1744d8c7d3ab35417c1bd546554953e6202320c60d04c69c6fdfcf8
+    - path: research/parallax/math007/attack.json
+      sha256: 328199f3c4b2404c64044497e355594e7ae5258919dcff9fff157b6538a430be
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown
+  notes: Same-author arithmetic checks and separate exhaustive implementation. No external reproduction. The two-step test followed the plateau attack.

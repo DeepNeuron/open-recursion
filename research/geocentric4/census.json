@@ -1,0 +1,53 @@
+[
+  {
+    "fixed": 9,
+    "fixed_guesses": 3,
+    "fixed_identifications": 2,
+    "policies": 27,
+    "record_count_histogram": {
+      "2": 10,
+      "3": 16,
+      "4": 1
+    },
+    "swapped_identifications": 0,
+    "winner": [
+      0,
+      1,
+      2
+    ]
+  },
+  {
+    "fixed": 9,
+    "fixed_guesses": 3,
+    "fixed_identifications": 2,
+    "policies": 27,
+    "record_count_histogram": {
+      "2": 10,
+      "3": 16,
+      "4": 1
+    },
+    "swapped_identifications": 0,
+    "winner": [
+      1,
+      0,
+      2
+    ]
+  },
+  {
+    "fixed": 9,
+    "fixed_guesses": 3,
+    "fixed_identifications": 2,
+    "policies": 27,
+    "record_count_histogram": {
+      "2": 10,
+      "3": 16,
+      "4": 1
+    },
+    "swapped_identifications": 0,
+    "winner": [
+      2,
+      0,
+      1
+    ]
+  }
+]

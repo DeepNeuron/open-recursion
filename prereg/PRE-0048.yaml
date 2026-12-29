@@ -1,0 +1,30 @@
+id: PRE-0048
+hypothesis: H-0046
+risk_class: routine
+risk_class_rationale: >-
+  Bounded synthetic 15x15 2D maze training on local Apple Silicon hardware with
+  deterministic BFS evaluation.
+design: >-
+  Iteration 2 control (local ID PRE-NANO-002): add 3x3 depthwise local grid
+  convolution to every block, increase training to 1400 steps, replace overwrite
+  injection with additive input anchor (h = h + x_anchor, without per-loop
+  RMSNorm contraction), and switch adaptive halting to check latent-state delta
+  every 2 loops at interactive bs=1 while running Coda once at exit. Compare
+  3.22M Looped vs 21.28M Flat (seed 42).
+metrics:
+  - Exact BFS solved-maze accuracy across K in [4, 8, 12, 16, 24, 32, 48] on ID, OOD-Med, OOD-Hard, and Mixed.
+  - Interactive bs=1 adaptive speedup vs fixed K=32 and accuracy retention.
+  - Zero-shot 1-wall-blocked impossible-maze AUROC and 80/20 selective error reduction.
+analysis_plan: >-
+  Evaluate exact BFS metrics and test whether additive input anchoring maintains
+  fixed-point stability past K=24 and whether latent-state halting achieves >= 2x
+  interactive speedup.
+stop_conditions:
+  - Stop on NaN/divergence; record any deep-loop drift honestly as a negative/partial control.
+provenance:
+  author: ryan-bethencourt
+  requested_by: ryan-bethencourt
+  model_version: Antigravity (Gemini)
+  date: "2026-12-27"
+  limitation_origin: declared-constraint
+  notes: Mirrors local record PRE-NANO-002 (runs 3-4 of 8 cumulative runs).

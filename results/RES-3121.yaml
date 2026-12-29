@@ -1,0 +1,30 @@
+id: RES-3121
+prereg: PRE-3120
+status: reported
+outcome: supports
+summary: >-
+  Every tested order through 16 in the specified panel matched to
+  the planned degree, with the next derivative separating. The zero
+  and singleton atoms passed the 3/4 bounds. All seven filter grids
+  and 51480 four-sign projections passed. The toy spin states agreed
+  in 2951 reduced matrices, while leaking an address bit separated
+  them on sites 0, 1 and 24. This negative control cautions against
+  treating scalar moment equality as equality of quantum marginals.
+  Finite checks leave the general construction and rate to the written
+  argument and do not establish the Song–Yue conjecture.
+reproduction:
+  command: python3 research/parallax/math020/audit.py
+  environment: CPython 3.12 with assertions enabled. Compare standard output to panel.json.
+  artifacts:
+    - path: research/parallax/math020/audit.py
+      sha256: 5f0f3a89f7fbb810d74375deffc6034445ba8f64ff59d088e91e65711737a296
+    - path: research/parallax/math020/panel.json
+      sha256: 31ec7408102e5da08139b16c4cfa12db87066c3a372149491f57dadc06c4dd77
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown
+  notes: Same-author calculations. The added outer composition checks are exploratory.

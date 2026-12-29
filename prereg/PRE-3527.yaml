@@ -1,0 +1,29 @@
+id: PRE-3527
+hypothesis: H-3527
+risk_class: routine
+risk_class_rationale: Finite Boolean functions and polynomial bounds.
+design: >-
+  Attack both ends of the MATH-026B interval. Look for readouts using
+  the signed majority channels and adaptive dependence on branch counts,
+  allowing higher powers of the counts. Target cap 89 before lower caps.
+  Examine whether collective coordination across blocks can be reduced
+  to dependence on types by projecting and averaging. Challenge the
+  lower bound with thirteen signed blocks and extra unused flags.
+metrics:
+  - Physical degree, exact band projection, box, reversal, sign agreement and ratio for a witness.
+  - Scope and numerical margins of any new exclusions.
+analysis_plan: >-
+  Require exact arithmetic and full-domain checks for a construction.
+  Test the old degree-91 witness as a positive control and check a
+  failed shortcut. Distinguish solver failure from a certificate.
+  Try to isolate or bound contamination of the phase probe by higher
+  harmonics. Separate finite Lean calculations from analytic arguments.
+stop_conditions:
+  - Investigate any failed exact constraint before reporting a witness. No general conclusion from a restricted obstruction.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown
+  notes: Same-author follow-up. Projection, count and phase-probe ideas preceded registration.

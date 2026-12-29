@@ -1,0 +1,65 @@
+id: RES-0045
+prereg: PRE-0046
+status: reported
+outcome: refutes
+summary: >-
+  Raw records solved 15 of 108 mirrored pairs, with 2 of six classes
+  represented. Support requires more than 18 and all six classes.
+  Predicted strings solved 12 pairs and error counts solved 13.
+  Correct raw selection followed by exact agent execution occurred
+  on 0 of 144 unique cases. Supplying the reference rule yielded
+  2 exact forecasts. The run used 823 calls and 138849 tokens.
+  All pooled margins appear in calibration/hermes_desk/p045/pooled.json.
+reproduction:
+  command: >-
+    Run bash calibration/hermes_desk/p045/check.sh and
+    python -m pytest tests/test_parallax_045.py -q. Collection used
+    the workflow at cb672a999747506de9e4e33cdce13ec37f6a057e.
+    Public checks cover the answer key and margins. Private predictions
+    cannot be reconstructed.
+  environment: >-
+    GitHub Actions ubuntu-24.04 x86_64, Python 3.12, Hermes Agent 0.19.0,
+    llama.cpp b6062 CPU four threads one slot, context 2048, batch and
+    microbatch 256, greedy grammar with seed 73. Qwen2.5 0.5B Q4_K_M,
+    Qwen3 0.6B Q8_0 and SmolLM2 360M Q8_0. Lean 4.19.0 with Std.
+  artifacts:
+    - path: .github/workflows/parallax-045-lean.yml
+      sha256: 725611cfd1c7b3837dbe507893480deac8818bda8d1f98e6db499337b2f17ecb
+    - path: calibration/hermes_desk/benchmark.py
+      sha256: 3c9d1eb103501b263b1326c5537c4036d994134a5d2ccb269b44d271bc60770e
+    - path: calibration/hermes_desk/collect.py
+      sha256: 171b26913f11d7c519748a546e1f0c271cde0820f5da9f422f8e98062255cce2
+    - path: calibration/hermes_desk/p045/Published.lean
+      sha256: 38d79cabdea9928bf9f229cb0abd4c44b3aa4475c059f8999d1a7c87cfdfd58a
+    - path: calibration/hermes_desk/p045/README.md
+      sha256: b361c91c278e104d320aa8209ef77c2e274c7ce92acefd310e9677ac87129b43
+    - path: calibration/hermes_desk/p045/Rupture.lean
+      sha256: 15f9fde1fadc892c84b86c89fb431952e3b2b342ef4e094deee2a478773aaea8
+    - path: calibration/hermes_desk/p045/__init__.py
+      sha256: 9501a33247a5b43ea065364cfe09303ac78677243a8d93ae9c6414fb65ca75a1
+    - path: calibration/hermes_desk/p045/check.sh
+      sha256: 8e6f955514c0cc9a97827e3faa39d25c353d82f9a0ee85e0a733214e7896508b
+    - path: calibration/hermes_desk/p045/collect.py
+      sha256: e83a7e99eb5d80f0fbcaa852dfbcc042bb6fb3c898702bcad05ea87239938f82
+    - path: calibration/hermes_desk/p045/pooled.json
+      sha256: 54639e8f348ce71d53c4ca96a900509be7f92c8ab1ff8e3deddb7889990af3f7
+    - path: calibration/hermes_desk/p045/protocol.py
+      sha256: 3296756a5d4470ec74699c6b947327d0cf63b7735b3de3ffd3bfd5bb0d3e029b
+    - path: calibration/hermes_desk/p045/published.py
+      sha256: 969da77c020a15588e2935e2ea97b3fd2ded7d177c454806b05a8927c1b254d8
+    - path: calibration/hermes_desk/p045/score.py
+      sha256: 1527486d20909188ebd0cf32c63920d0ca980049e31732af2af76a27eba0af0b
+    - path: hypotheses/H-0045.yaml
+      sha256: b28c4dfe63773e1a064034346f2aea3fe21a979cd6eafa524d94a11a600e2714
+    - path: prereg/PRE-0046.yaml
+      sha256: 53ee2ef1f0ef4e07b78ae2ebc3a3c2ec87948effb105742208e9e2f663436aee
+    - path: tests/test_parallax_045.py
+      sha256: 0ae5d5ad8556e5d504b4df4ddd5cdd9889332502898c2fac1e21819fee07bea2
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown
+  notes: Hosted run 52177444069. No independent reproduction yet.

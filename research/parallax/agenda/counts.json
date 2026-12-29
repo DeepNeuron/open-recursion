@@ -1,0 +1,26 @@
+{
+  "budget_cases": 8192,
+  "changed_displays": 221001,
+  "false_passes": {
+    "optimal": {
+      "both": 132738,
+      "rival_only": 35469,
+      "world_only": 21996
+    },
+    "permitted": {
+      "both": 45000,
+      "rival_only": 0,
+      "world_only": 15000
+    },
+    "undominated": {
+      "both": 120522,
+      "rival_only": 30261,
+      "world_only": 23424
+    }
+  },
+  "feasible": 5552,
+  "matching_mismatches": 0,
+  "menu_displays": 562500,
+  "mixed_only_cases": 960,
+  "mixed_only_graphs": 462
+}

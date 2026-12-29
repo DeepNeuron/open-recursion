@@ -1,0 +1,63 @@
+id: RES-0013
+prereg: PRE-0016
+status: reported
+outcome: refutes
+summary: >-
+  H-0017 required a positive robust gain on faulty feeds. No peer
+  qualified on prior rescues, so invariant routing skipped all requests.
+  Rates for this rule are undefined. Each paid policy achieved zero
+  robust corrections per simulated dollar and minute. Skill corrected
+  24 to 42 decisions in each display but never the same one across all
+  eight. Among the 50 fixable faulty views, even the best peer chosen in
+  hindsight could supply at most five valid replies per view. Changing
+  order switched records in 129 of 155 comparisons with two deliveries.
+  See calibration/hermes_desk/p018/README.md for both panels and cutoffs.
+reproduction:
+  command: >-
+    python -m calibration.hermes_desk.p018.benchmark replays the saved run.
+    At bb3091523a5433ce404d469ad721ee1584569040 use timeout 1200
+    python -m calibration.hermes_desk.p018.collect /path/to/llama-server
+    /path/to/weights fresh.jsonl with the pinned parent setup.
+  environment: >-
+    Python 3.12.16 on Linux x86_64. Hermes Agent 0.19.0 auxiliary client
+    and MCP, llama.cpp b6062 CPU, four threads, one slot per server,
+    8192 context, greedy constrained choices with seed 73.
+    Qwen2.5 0.5B Q4_K_M, Qwen3 0.6B Q8_0 and SmolLM2 360M Q8_0.
+    384 live probes, 1344 live task answers and 48 provenance audits.
+  artifacts:
+    - path: calibration/hermes_desk/benchmark.py
+      sha256: 3c9d1eb103501b263b1326c5537c4036d994134a5d2ccb269b44d271bc60770e
+    - path: calibration/hermes_desk/collect.py
+      sha256: 171b26913f11d7c519748a546e1f0c271cde0820f5da9f422f8e98062255cce2
+    - path: calibration/hermes_desk/p014/panel.json
+      sha256: 30d0ca108e88108e697ef9d846e2eb35c3e8481fbfe056e9328f6ba0a4acc9cc
+    - path: calibration/hermes_desk/p014/benchmark.py
+      sha256: 929fc6d8ec726ee24064d086c2cd709a6c9e7e5726c1fd5732894ce1e08f66cf
+    - path: calibration/hermes_desk/p016/market.py
+      sha256: 9bf07bc7bb2d93338997748382d3552309f65bccdbdddbfe6dafcdf99af2e98b
+    - path: calibration/hermes_desk/p016/benchmark.py
+      sha256: f3a6b7a0b1fbafc76ad1c7405e001b0db6db98fcfdb819bf6d572e1dce2af75e
+    - path: calibration/hermes_desk/p017/benchmark.py
+      sha256: b38ebe5034a2a4e801345cc4dc0bbf58ed0867a85475011fe80463876ad741b8
+    - path: calibration/hermes_desk/p018/benchmark.py
+      sha256: e0908241408740d9dd925123105f73615172f0e848be2c81486e5984d406a018
+    - path: calibration/hermes_desk/p018/collect.py
+      sha256: e6fd527e4477c22238b64821df7400a27e4320b0e7dcd032c48a7b19fb3b9d40
+    - path: calibration/hermes_desk/p018/calls.jsonl
+      sha256: c94c9746a13658c5881fa135b893d08b8c6cbae1a5e8eeef4499c20cb1e0e935
+    - path: calibration/hermes_desk/p018/diagnostics.py
+      sha256: 6fc5e4e3ad2dc099d3cd7bfcd06db3a518bb6ede7d0dd1a2057e64536e14fee0
+    - path: calibration/hermes_desk/p018/view.py
+      sha256: dc6e4a9271180545e2a960ab98732e497feddcc72e5d646bf7a9e57eea7d6ab8
+    - path: calibration/hermes_desk/p018/viewer.html
+      sha256: 5b23758e1cfdff616888690159ccde27bf79ec2fb09cf5a7bf4da28ee03c470f
+    - path: playground/parallax/stars.js
+      sha256: 61074ca77e4142392355581cab7f46ceb8a77c390b783aabfdcc757429891f84
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-26"
+  limitation_origin: unknown
+  notes: Author-run experiment with synthetic tapes and simulated prices. Viewer and retrospective ceiling are descriptive additions.

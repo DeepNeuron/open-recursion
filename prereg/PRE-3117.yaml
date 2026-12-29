@@ -1,0 +1,38 @@
+id: PRE-3117
+hypothesis: H-3117
+risk_class: routine
+risk_class_rationale: Exact arithmetic on finite sign cubes.
+design: >-
+  Enumerate all nonzero ternary-valued functions on three signs, and
+  all nonzero zero-one tables on four signs. Compute actual degree,
+  support and relevant variables directly. Check the support lower
+  bound and the strict five-quarters implication of at most twice
+  the degree many relevant variables and minimum support. Test the
+  sharp four-sign linear sum separately. Check disjoint products
+  averaged over m copies with degree d and 2dm at most 12, d at
+  least 2. Compare vertex variance, maximum influence, derivative
+  support and Walsh profile to formulas. For each nonconstant Boolean
+  function on three signs try every choice of one block per row
+  containing its pivot. Verify the local projection energy identity
+  by conditional averaging and spectral sums. Use the largest
+  absolute derivative point per row as a rare set, with ties broken
+  by input order. Test the split bound by exact squaring against
+  actual projection peaks and compare their sum with the congestion
+  budget using 10 as an upper bound on pi squared.
+metrics:
+  - Table, support, block-system and product counts, equality cases and discrepancies.
+analysis_plan: >-
+  Require exact agreement. The linear sum should violate the doubled
+  relevance cap exactly at five quarters. The product controls should
+  have M/V equal to one over twice the number of copies and R growing
+  with degree independent of the number of copies. These are finite
+  controls for the arguments and cannot settle the conjecture.
+stop_conditions:
+  - Stop the panel at the first mathematical discrepancy and retain the witness. Report implementation failures or incomplete panels.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown
+  notes: Same-author independent calculations. Analytically chosen controls.

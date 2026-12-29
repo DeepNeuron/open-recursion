@@ -1,0 +1,25 @@
+id: PRE-3531
+hypothesis: H-3531
+risk_class: routine
+risk_class_rationale: Exact inequalities for finite Boolean functions.
+design: >-
+  Enumerate new signed profiles, flag shapes and changes to order
+  thirteen. Test the earlier obstruction and search for simultaneous
+  compatibility or separation, including the signal constraint.
+metrics:
+  - Certified bounds on attainable signal or error, and resulting physical interval.
+  - If undecided, necessary contributions of the new interactions or feasibility in specified relaxations.
+analysis_plan: >-
+  Use restricted measurement systems and examine both feasible
+  coefficients and separating functionals. Recheck any inherited
+  phase estimates at the new cap. Independently recompute arithmetic
+  and test adverse cases. Report failures and scope of Lean checks.
+stop_conditions:
+  - Require an exact argument to exclude a degree or claim a physical witness. Relaxations alone cannot establish existence.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-28"
+  limitation_origin: unknown
+  notes: The 21 new order-eleven profiles and failure of the old weights were observed in MATH-030 follow-up before registration.

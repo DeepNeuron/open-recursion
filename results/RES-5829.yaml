@@ -1,0 +1,77 @@
+id: RES-5829
+prereg: PRE-5829
+status: reported
+outcome: refutes
+summary: H-5829 refuted. No role in either group of three tracked validity across both codebooks
+  and tags. Six roles shared three weights. On 96 isolated local prompts all 48 repeated winners
+  agreed, with zero binary ties, zero digit maxima outside 0/1 and zero of 24 tag-only changes.
+  In the direct code four roles tracked validity and two always passed. In the inverted code four
+  always held and two always passed. Across 128 composed anchors per encoding, accuracy rose from
+  88 to 96 by always holding. On 192 truth-changing directed edits per code, direct gained 64 and
+  harmed zero against anchor-frozen outputs, inverted gained and harmed zero. On 576 stable-reference
+  edits per code direct helped 64 and hurt 64, inverted did neither. In the separate ideal control
+  all 384 single edits changed a vote but only 96 changed the decision. These are finite synthetic
+  archive decisions computed from reused responses. No biological experiment, independent reproduction
+  or blinded human score.
+reproduction:
+  command: From root run bash calibration/hermes_desk/causal_agency/check.sh and python -m pytest
+    tests/test_hermes_causal_agency.py tests/test_hermes_agency_blinding.py -q. See METHOD.md for
+    new collection. Public registration afea31845ab4b385036dcee83825c520a6c9dd95.
+  environment: Linux x86-64, Python 3.12.16, Lean 4.19.0 Std, Hermes 281d3248d87732f7cea77866ff619af5b6e7fbb2,
+    llama.cpp b6062 CPU four threads, Qwen2.5 0.5B Q4_K_M, Qwen3 0.6B and SmolLM2 360M Q8_0.
+  artifacts:
+  - path: .github/workflows/hermes-agency-lean.yml
+    sha256: 0f58f5c3f21649e7a0aa33d4202d912e2232021a103a17aa8bf93be92a690646
+  - path: calibration/hermes_desk/benchmark.py
+    sha256: 3c9d1eb103501b263b1326c5537c4036d994134a5d2ccb269b44d271bc60770e
+  - path: calibration/hermes_desk/causal_agency/Agency.lean
+    sha256: 9ef837dd7227d7feed12c194238428d59cc1d4448fc4d8362a5f8b9e37b87a9a
+  - path: calibration/hermes_desk/causal_agency/METHOD.md
+    sha256: ff401221c01b8a49d78fb7f983e129b4b2a6e839666e051f13dc42864b0eaaf6
+  - path: calibration/hermes_desk/causal_agency/README.md
+    sha256: 49c924a5146e5ec09d51a728e497bda4bfc8167b0a10d032d14438a0b49d1cd3
+  - path: calibration/hermes_desk/causal_agency/Replay.lean
+    sha256: 5f7ccdc65ef434bfeacf82c1b9dd1af47815973471bcb8d77f2c7fb4f9f5171e
+  - path: calibration/hermes_desk/causal_agency/__init__.py
+    sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  - path: calibration/hermes_desk/causal_agency/check.sh
+    sha256: bc9b4192fe04bc0e5a8afd960906db79f59743030017e79dcc4e7c86f92876a1
+  - path: calibration/hermes_desk/causal_agency/collect.py
+    sha256: 64abf2f3ffb81f68c46513a35441ebb4be604cf12c6ca4f734dd00d2880e4df4
+  - path: calibration/hermes_desk/causal_agency/dispatch.py
+    sha256: 95022a2fa8d99e30eaae9d3abd51cdbea1761cf9df684425a9dd75b25410d2ed
+  - path: calibration/hermes_desk/causal_agency/practice.py
+    sha256: 139044688be86be0c2cfd8fe924b6275e0e5016bdd3987ec96efb64d097752b4
+  - path: calibration/hermes_desk/causal_agency/protocol.py
+    sha256: cadb69b0f1e277489f28b93eece5820ee630ef8ad14740c2390ffd63d9a0fdae
+  - path: calibration/hermes_desk/causal_agency/receipts.csv
+    sha256: 040ce92e5a3498bb7c235bf10d1e0f2ed3ec29ebf18edee4140d970b07c25373
+  - path: calibration/hermes_desk/causal_agency/report.json
+    sha256: b6df49e7d887ecbd2d762f14fc91ec8fb0fca6b2d6854cee51efc991379248fe
+  - path: calibration/hermes_desk/causal_agency/score.py
+    sha256: e40032eb950e69cf89a6b1884630f10fa826c966523c0516b32c295037ff7418
+  - path: calibration/hermes_desk/causal_agency/verify.py
+    sha256: 22f324cd5d59c1402afce93843a391ab5ede076fa1ff07fae31e3b0a5f709d13
+  - path: calibration/hermes_desk/collect.py
+    sha256: 171b26913f11d7c519748a546e1f0c271cde0820f5da9f422f8e98062255cce2
+  - path: calibration/hermes_desk/skill_value/protocol.py
+    sha256: 190c2fc5776bd98b4c1a79d365f4736b59d3c82cd39f2780480c1326fc1899d0
+  - path: hypotheses/H-5829.yaml
+    sha256: a31bdb66650a9ea06fc5a8d9b5c64f31f85e39ab20d5be6d0a9ef6cae4780c68
+  - path: prereg/PRE-5829.yaml
+    sha256: 8c0c5990d80ddbabea0be2bf8db2e3435b6ffda0f74884f447a236004fbe9dd6
+  - path: research/parallax/wild/digits.cpp
+    sha256: 2d04ceca6717eb86d62e28bf6f8124eac8cb34223597a652be88ed433ae13357
+  - path: tests/test_hermes_agency_blinding.py
+    sha256: f9f0f0bca72468dfc7aa7a50e46f604ed3aa39740ae03de45fea4d132cc05edb
+  - path: tests/test_hermes_causal_agency.py
+    sha256: 6d0621da9e346f53c8881c2fd4005c18a9a27e5eb0c173fd5afe7de209dc8b69
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown
+  notes: Public calibration only. Control distances, complementary probes and blinded practice design
+    are additional descriptive analyses. Amrit Prasad has not evaluated this study.

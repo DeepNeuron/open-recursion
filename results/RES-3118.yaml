@@ -1,0 +1,29 @@
+id: RES-3118
+prereg: PRE-3117
+status: reported
+outcome: supports
+summary: >-
+  No discrepancies. The 6560 ternary and 65535 binary nonzero tables
+  included 98 and 129 minimum-support cases. The four-sign sum has
+  degree one, relevance four and support 10/16. It defeats the
+  non-strict version at the boundary. All eight disjoint products
+  matched. All 16256 block systems passed the projection and split
+  checks, with no positive equality in the tested split. The
+  disjoint family defeats incompatibility for M/V tending to zero
+  and has growing Song–Yue ratio. The general conjecture remains open here.
+reproduction:
+  command: python3 research/parallax/math017/audit.py
+  environment: CPython 3.12. Exact arithmetic. Compare stdout with panel.json.
+  artifacts:
+    - path: research/parallax/math017/audit.py
+      sha256: b7a7e83f0001eb57c6de3fa8ed550cafcd74c9782a6455a954e2745c3f2a92f4
+    - path: research/parallax/math017/panel.json
+      sha256: 857fe019503b655e5fcdc6cf07057be3980ac8a7989f76a0b7bbf8428b331bb4
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown
+  notes: Same-author checks via direct vertex and Walsh calculations. No independent external review.

@@ -1,0 +1,33 @@
+id: RES-0048
+prereg: PRE-0049
+status: reported
+outcome: inconclusive
+summary: >-
+  Bounded 2-hop 5x5 Recall-Injection (local RES-NANO-003, 2/2 runs completed,
+  seed=42; 3.29M Looped vs 21.28M Flat = 6.47x smaller): eliminated deep-loop
+  drift completely (100.0% ID exact accuracy at every K=4..64, 0.0% wall clips).
+  Gate 1 PASSED: OOD-Med reached 70.2% (K=64) vs Flat 25.0% (+45.2 pp, monotonic
+  K=4: 30.4% -> K=64: 70.2%). Gate 2 PASSED: adaptive bs=1 halting hit 3.63x
+  wall-clock speedup (3.67 vs 13.32 ms, mean_K=6.5) with 100.6% retention.
+  Gate 3 partial: zero-shot OOD+Impossible AUROC reached 0.8322 (empty
+  wavefront) vs Flat 0.6281, cutting 80/20 error 1.70x (44.2% -> 26.0%, just
+  below 2.0x gate). Gate 3 caveat: wall count alone perfectly separates
+  solvable mazes (128 walls) from impossible ones (129 walls), so this v1
+  benchmark cannot tell us whether the model uses that shortcut or detects a
+  disconnected path. OOD-Hard (L=30..50) remained 0.0% for both models.
+reproduction:
+  command: python research/nano-recursion/v1/run_pre_nano_003.py --steps 1200 --batch-size 64 --seed 42
+  environment: Apple M5 Max (48 GB unified memory), macOS, Python 3.12, MLX 0.32.5, NumPy.
+  artifacts:
+    - path: research/nano-recursion/v1/pre_nano_003_results.json
+      sha256: d11c4130911a54ebd230b53690ae3f45895e25774bd942989e9b13e4a4e86120
+    - path: research/nano-recursion/v1/run_pre_nano_003.py
+      sha256: 9b1fccc1c075dfef2012ca3d1063b22d442e7b58031f784b6ad67fd6ce6bffde
+deviations_from_prereg: []
+provenance:
+  author: ryan-bethencourt
+  requested_by: ryan-bethencourt
+  model_version: Antigravity (Gemini)
+  date: "2026-12-27"
+  limitation_origin: declared-constraint
+  notes: Runs 5-6 of 8 cumulative runs; Gates 1 & 2 passed, Gate 3 partial (1.70x < 2.0x).

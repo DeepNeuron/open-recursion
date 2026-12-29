@@ -1,0 +1,17 @@
+id: H-0031
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  Sharing separate practice failure counts and peer programs yields
+  more exact fractional advice and deferral records on unseen synthetic
+  instruments than opening proposals, private revision or sharing only
+  peer programs and pass counts.
+falsification_criteria:
+  - A tie or loss against any comparator on the fixed primary count refutes this conjunction.
+prereg: [PRE-0032]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown

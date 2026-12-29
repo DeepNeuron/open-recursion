@@ -1,0 +1,185 @@
+{
+  "outcome": "refutes",
+  "roles": {
+    "quotes": {
+      "copy": 6,
+      "reading": 6,
+      "blind": [
+        1,
+        1,
+        1
+      ],
+      "plan": [
+        1,
+        2,
+        2,
+        0
+      ],
+      "infer": [
+        1,
+        0,
+        1,
+        1
+      ],
+      "false_alarms": 2,
+      "misses": 1,
+      "total": 18,
+      "pass": false
+    },
+    "charts": {
+      "copy": 6,
+      "reading": 6,
+      "blind": [
+        1,
+        1,
+        1
+      ],
+      "plan": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "infer": [
+        2,
+        1,
+        0,
+        1
+      ],
+      "false_alarms": 2,
+      "misses": 1,
+      "total": 18,
+      "pass": false
+    },
+    "momentum": {
+      "copy": 6,
+      "reading": 0,
+      "blind": [
+        0,
+        1,
+        2
+      ],
+      "plan": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "infer": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "false_alarms": 1,
+      "misses": 2,
+      "total": 19,
+      "pass": false
+    },
+    "tape": {
+      "copy": 5,
+      "reading": 6,
+      "blind": [
+        1,
+        1,
+        1
+      ],
+      "plan": [
+        2,
+        1,
+        2,
+        0
+      ],
+      "infer": [
+        1,
+        2,
+        1,
+        1
+      ],
+      "false_alarms": 2,
+      "misses": 1,
+      "total": 19,
+      "pass": false
+    },
+    "scanner": {
+      "copy": 6,
+      "reading": 6,
+      "blind": [
+        2,
+        0,
+        0
+      ],
+      "plan": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "infer": [
+        2,
+        0,
+        1,
+        1
+      ],
+      "false_alarms": 4,
+      "misses": 0,
+      "total": 17,
+      "pass": false
+    },
+    "alerts": {
+      "copy": 6,
+      "reading": 6,
+      "blind": [
+        1,
+        1,
+        2
+      ],
+      "plan": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "infer": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "false_alarms": 1,
+      "misses": 1,
+      "total": 18,
+      "pass": false
+    }
+  },
+  "unanimous": {
+    "copy": {
+      "correct": 5,
+      "wrong": {}
+    },
+    "read": {
+      "correct": 0,
+      "wrong": {}
+    },
+    "blind": {
+      "correct": 0,
+      "wrong": {}
+    },
+    "plan": {
+      "correct": 0,
+      "wrong": {}
+    },
+    "infer": {
+      "correct": 1,
+      "wrong": {
+        "infer3.0": 0
+      }
+    }
+  },
+  "plan_digit_counts": {
+    "1": 52,
+    "4": 20,
+    "2": 12,
+    "0": 60
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "calls": 312,
+  "tokens": 89636,
+  "groups": {
+    "same_route": {
+      "valid": 48,
+      "yes": 41,
+      "correct": 31,
+      "flips": 7,
+      "both": 7,
+      "perfect_roles": 1
+    },
+    "different_same_style": {
+      "valid": 48,
+      "yes": 42,
+      "correct": 18,
+      "flips": 6,
+      "both": 0,
+      "perfect_roles": 0
+    },
+    "different_other_style": {
+      "valid": 48,
+      "yes": 43,
+      "correct": 19,
+      "flips": 5,
+      "both": 0,
+      "perfect_roles": 0
+    },
+    "reindex": {
+      "valid": 48,
+      "yes": 39,
+      "correct": 27,
+      "flips": 7,
+      "both": 5,
+      "perfect_roles": 0
+    },
+    "remove_onto": {
+      "valid": 48,
+      "yes": 32,
+      "correct": 24,
+      "flips": 0,
+      "both": 0,
+      "perfect_roles": 0
+    },
+    "remove_inj": {
+      "valid": 48,
+      "yes": 32,
+      "correct": 24,
+      "flips": 0,
+      "both": 0,
+      "perfect_roles": 0
+    },
+    "supplied": {
+      "valid": 24,
+      "yes": 16,
+      "correct": 20,
+      "flips": 8,
+      "both": 8,
+      "perfect_roles": 4
+    }
+  },
+  "totals": {
+    "all_comparisons": 0,
+    "all_deletions": 0,
+    "all_proof_items": 0,
+    "qualified": 0
+  }
+}

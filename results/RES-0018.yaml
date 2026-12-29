@@ -1,0 +1,61 @@
+id: RES-0018
+prereg: PRE-0021
+status: reported
+outcome: refutes
+summary: >-
+  H-0022 required strict paired improvement from symbolic feedback
+  with a paired hit in both families. Both revisions scored 0/36.
+  The forced drafts scored 1/36. Generic review retained 5 of 12
+  valid drafts on unique tasks and feedback retained 4. Neither
+  repaired a failed draft. Two drafts on switch/native predicted
+  all eight readings despite failing the first square. Lean verifies
+  this counterexample, all 20 finite classifications and general
+  composition transfer. Full tables in calibration/hermes_desk/p022/README.md.
+reproduction:
+  command: >-
+    python -m calibration.hermes_desk.p022.benchmark for replay and
+    python -m calibration.hermes_desk.p022.certificate --lean /path/to/lean
+    for formal verification. At 19ca819b5f1488a31148ef1d9a3dd2a15dffdc7c
+    run timeout 1200 python -m calibration.hermes_desk.p022.collect
+    /path/to/llama-server /path/to/weights fresh.jsonl with the parent
+    setup. Pass that file to the published benchmark.
+  environment: >-
+    Linux x86_64, Python 3.12, Hermes Agent 0.19.0 auxiliary client,
+    llama.cpp b6062 CPU, 4 threads and 1 slot per server, 8192 context,
+    greedy grammar, seed 73. Qwen2.5 0.5B Q4_K_M, Qwen3 0.6B Q8_0
+    and SmolLM2 360M Q8_0. Lean 4.19.0 commit 6caaee842e94 with Std.
+  artifacts:
+    - path: calibration/hermes_desk/benchmark.py
+      sha256: 3c9d1eb103501b263b1326c5537c4036d994134a5d2ccb269b44d271bc60770e
+    - path: calibration/hermes_desk/collect.py
+      sha256: 171b26913f11d7c519748a546e1f0c271cde0820f5da9f422f8e98062255cce2
+    - path: calibration/hermes_desk/p021/protocol.py
+      sha256: ae9a8f1426af42050378f3302f698a50ce82181efd047ee482308630fe73c984
+    - path: calibration/hermes_desk/p022/structures.py
+      sha256: 4dd82ae423bc360ff95eaa4e61cf623a346f98903726efcd37a3e7c0632dc0a3
+    - path: calibration/hermes_desk/p022/protocol.py
+      sha256: 0b81b239096dce92af9df4811dc8cdccabc5f8864860418c946077208aa7f060
+    - path: calibration/hermes_desk/p022/collect.py
+      sha256: 19b1e5c907ab0cb3d9b9fc234dd115003dfd6a81276b9c214fefc1df4b97632d
+    - path: calibration/hermes_desk/p022/calls.jsonl
+      sha256: 539b1f68f2ff810a4af900be04db9296ae1ba1b568961cd3a9161cd6c60bf25d
+    - path: calibration/hermes_desk/p022/benchmark.py
+      sha256: ed66412e023409f6be3f54448fe3f65261ae2002f4df24aa66c8f298ab669381
+    - path: calibration/hermes_desk/p022/certificate.py
+      sha256: 3a8ee0145e3e7fcd7a17baf5800fa5eb58b82f8d167571259f033c3ed84b56ef
+    - path: calibration/hermes_desk/p022/Structure.lean
+      sha256: 2f097eb1e21ba0f3cb79577e28a794c3622b75288ca3b04c8a39fbeae52825df
+    - path: calibration/hermes_desk/p022/view.py
+      sha256: d0e056d1dbf519d8489655670537771b5495abb2b972d6bf5d8e5e9482e79bbf
+    - path: calibration/hermes_desk/p022/viewer.html
+      sha256: 2d2bb037ff4c1d5b08b60aadde381a8de71ff7a82ddd9146672978896ff0ec6a
+    - path: playground/parallax/stars.js
+      sha256: 61074ca77e4142392355581cab7f46ceb8a77c390b783aabfdcc757429891f84
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-26"
+  limitation_origin: unknown
+  notes: Author-run synthetic data. Proof of the observed false positive and editable replay added after collection.

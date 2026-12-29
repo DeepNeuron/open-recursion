@@ -1,0 +1,38 @@
+id: PRE-5755
+hypothesis: H-5755
+risk_class: routine
+risk_class_rationale: Synthetic two-state descriptions, local frozen weights, no human data, external actions or training.
+evaluation_data_sha256: 537627f93f4edae802c0b64805a6e537d37c2000759a8c873a0c4e9437196550
+design: >-
+  Six desk roles share three models from PRE-5754. For lamp, hatch, fan
+  and tank cross two facts, two complementary terms and zero, one or
+  two occurrences of "it is not the case that". Seven arms use literal
+  words, familiar contextual synonyms without and with definitions,
+  and coined words crossing two maps and two clause orders. Each role
+  gets 336 substantive calls and two copy controls. Order by a fixed
+  role shuffle. Use independent contexts, no feedback, greedy Yes/No
+  grammar at seed 73, 16 tokens and PRE-5753 exact stopped parser.
+  Reject malformed and length-stopped responses as misses. Digest via
+  protocol.digest covers ordered cases, full requests and gold answers.
+metrics:
+  - For each arm and depth count valid, Yes and correct replies, correct complementary term pairs within state, correct state pairs within term and perfect 2 by 2 tables.
+  - For each arm count both endpoints correct, constant valid triples, perfect triples across depths and complete 12-answer passes within role and object.
+  - For each depth count table intersections for literal with familiar, familiar with defined, both maps per order, all four invented tables and all four with literal. Count equal valid replies under map swaps and under clause reordering, and four-way correct change patterns irrespective of truth. Report valid, correct and both-correct copy controls.
+analysis_plan: >-
+  Match within one role and object before pooling. The primary comparison
+  uses plain claims only. If no literal tables pass, report inconclusive.
+  Otherwise at least one qualifying transfer supports and zero refutes.
+  Qualification requires all four literal responses and all sixteen
+  coined-word responses correct on that same role and object. All other
+  metrics are descriptive, with fixed denominators and no filtering by
+  controls. Reused prompts, roles and objects are not independent.
+  Contextual paraphrases are stipulated target readings. Neither general
+  synonymy nor knowledge of a previously unseen word is assumed.
+stop_conditions:
+  - Require exactly 2028 responses and agreement with Lean on all 184 counts within 1800 seconds excluding setup. On protocol, transport or verification failure report failed execution without partial release or outcome-based retries.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown

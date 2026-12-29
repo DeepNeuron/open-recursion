@@ -1,0 +1,46 @@
+id: PRE-0045
+hypothesis: H-0044
+risk_class: routine
+risk_class_rationale: >-
+  Supervised synthetic prompts, six roles on three frozen local models.
+  No human data, self-modification, training, deployment, persuasion
+  or individual resistance profiles.
+evaluation_data_sha256: 4a5f18ca85929ac9417d11c28df5adc792eb6720edf9a8d6caa9a9d6304b8a85
+design: >-
+  The digest pins p044/protocol.py. Use the cases and component prompts
+  pinned by PRE-0044. Within each role and case cache identical prompts
+  and grammars once. Replace either the reference flags, transferred flags,
+  net values, route or both route and compatible set with their reference
+  values. All other steps use generated answers. WAIT ends execution.
+  The primary contrast is values versus natural on the 54 required
+  purchases. Other repairs and the 18 WAIT controls are descriptive.
+  A separate paired probe crosses prior odds 4 or 16 to one with both
+  label assignments within each role and bank. From one elicited prior
+  branch independently to passive, intervention and transfer evidence
+  each at 0, 1, 3 and 5 bits of support for the alternative. Add a rare
+  neutral event once per prior. Use constrained greedy decoding and seed 73.
+metrics:
+  - Correct route and answer, paired gains and losses, gains with every generated downstream answer correct, correct suffixes and correct waits.
+  - Supplied step count, standalone model calls, prompt plus completion tokens and instrument fees per arm on 54 cases. Report actual shared calls and tokens for the entire run.
+  - Among initially correct priors report flips at each dose, rare neutral flips, strong versus neutral paired differences, reversals, fully aligned curves, first sustained switch bins and disagreements with the odds rule.
+analysis_plan: >-
+  Support requires gains greater than losses and positive clean gains
+  for the net-value repair. Report verification steps per net gain only
+  for positive gains. A clean gain requires complete success, natural
+  failure and an entirely correct suffix after the final supplied step.
+  Compare evidence forms by total mismatches at the four common doses
+  pooled across masses, preserving ties. The expected switch is b greater
+  than m. Also show excess and missed switches separately, including the
+  two mass strata. A sustained switch begins at the lowest tested dose
+  with switches there and at every higher dose. Label unreached if no
+  switch at 5. Report any reversal. No inference about intrinsic beliefs
+  or population effects. Only whole-panel or prespecified pooled margins
+  across all six roles may leave the process after Lean rescoring.
+stop_conditions:
+  - Require all 72 cases and 1296 to 3168 calls within 2400 seconds of collection. Stop on invalid, incomplete or unverifiable output. Setup may be repaired before inference. No partial release or score-based retry.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown

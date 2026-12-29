@@ -1,0 +1,23 @@
+id: RES-5749
+prereg: PRE-5749
+status: reported
+outcome: failed-execution
+summary: Run 52207603763 stopped during format validation with AttributeError and
+  zero completed requests. The adapter referenced an absent ANSWERS attribute. No
+  response rows or scores were released. No scientific verdict.
+reproduction:
+  command: Inspect the first collection workflow at 11e1988b48362cba36de8ac9cd9488ea52c4f111
+    and its stage diagnostic. The failure occurs when validating the first returned
+    answer.
+  environment: Ubuntu 24.04, Python 3.12, llama.cpp b6062, CPU four threads, seed
+    73, Lean 4.19.0.
+  artifacts:
+  - path: calibration/hermes_desk/p049/protocol.py
+    sha256: a2964996e74e47d34d1168d1e4016e40b5712c8253bc0ad7ca04b4b64254d8fd
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-27'
+  limitation_origin: unknown

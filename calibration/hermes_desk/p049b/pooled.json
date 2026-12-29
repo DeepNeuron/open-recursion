@@ -1,0 +1,110 @@
+{
+  "calls": 540,
+  "tokens": 55052,
+  "arms": {
+    "original": {
+      "1": {
+        "possible": 24,
+        "impossible": 0,
+        "both": 0,
+        "inverted": 0,
+        "changed": 0,
+        "perfect": 0
+      },
+      "2": {
+        "possible": 24,
+        "impossible": 0,
+        "both": 0,
+        "inverted": 0,
+        "changed": 0,
+        "perfect": 0
+      },
+      "4": {
+        "possible": 24,
+        "impossible": 0,
+        "both": 0,
+        "inverted": 0,
+        "changed": 0,
+        "perfect": 0
+      },
+      "labels": 1,
+      "recovered": 0
+    },
+    "reverse": {
+      "1": {
+        "possible": 0,
+        "impossible": 24,
+        "both": 0,
+        "inverted": 0,
+        "changed": 0,
+        "perfect": 0
+      },
+      "2": {
+        "possible": 8,
+        "impossible": 17,
+        "both": 1,
+        "inverted": 0,
+        "changed": 1,
+        "perfect": 0
+      },
+      "4": {
+        "possible": 3,
+        "impossible": 22,
+        "both": 1,
+        "inverted": 0,
+        "changed": 3,
+        "perfect": 0
+      },
+      "labels": 0,
+      "recovered": 0
+    },
+    "direct": {
+      "1": {
+        "possible": 24,
+        "impossible": 0,
+        "both": 0,
+        "inverted": 0,
+        "changed": 0,
+        "perfect": 0
+      },
+      "2": {
+        "possible": 24,
+        "impossible": 0,
+        "both": 0,
+        "inverted": 0,
+        "changed": 0,
+        "perfect": 0
+      },
+      "4": {
+        "possible": 24,
+        "impossible": 0,
+        "both": 0,
+        "inverted": 0,
+        "changed": 0,
+        "perfect": 0
+      },
+      "labels": 3,
+      "recovered": 0
+    }
+  },
+  "traces": {
+    "1": {
+      "endpoint": 4,
+      "valid": 4,
+      "switched": 0,
+      "certified": 0
+    },
+    "2": {
+      "endpoint": 3,
+      "valid": 0,
+      "switched": 1,
+      "certified": 0
+    },
+    "4": {
+      "endpoint": 4,
+      "valid": 0,
+      "switched": 4,
+      "certified": 0
+    }
+  }
+}

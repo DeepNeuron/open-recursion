@@ -1,0 +1,18 @@
+id: H-0013
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  On PRE-0012's 24 faulty synthetic tapes with disclosed origins,
+  assigning time and cancellation checks by prior probe performance
+  with metadata fallback yields more correct decisions than using
+  structured metadata alone.
+falsification_criteria:
+  - A lower count refutes this finite prediction. Equal counts are inconclusive, including fallback-only ties.
+prereg: [PRE-0012]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-26"
+  limitation_origin: unknown
+  notes: The reference rule and prior performance on these tapes are known from RES-0008.

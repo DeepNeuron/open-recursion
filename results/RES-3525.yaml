@@ -1,0 +1,39 @@
+id: RES-3525
+prereg: PRE-3525
+status: reported
+outcome: supports
+summary: >-
+  At 441 decoded signs the five-contact replacement retains exactly
+  the physical degree 6 through 9 projection and pointwise ABAB
+  reversal. Physical degree falls from 189 to 99, the ratio from
+  209.981571 to 57.611391 and tail variance from 0.002022603 to
+  0.002014318. At all six registered logical caps the rational
+  minimum-tail certificates passed and decreased both tail and
+  ratio. All six rescaled reference waves increased tail mass and
+  the degree-21 reference also increased the ratio. Clipping lost
+  0.216329 in aligned projection on a violation event of probability
+  0.022164. Both clipping controls reached degree 3969. Calibrating
+  the slope recovered the projection but raised the ratio to
+  93035.876124. Full rows are in panel.json. The proposed analytic
+  lower bounds give 99 for decoded readouts and 70 for unrestricted
+  physical replacements. The unrestricted minimum is unknown.
+reproduction:
+  command: python3 research/parallax/math025/audit.py
+  environment: CPython 3.12 with assertions enabled. Compare stdout to panel.json.
+  artifacts:
+    - path: research/parallax/math025/audit.py
+      sha256: a978d0a30fe283668029dedc40be91f177fc77146715b3d2b6c9e798f275242c
+    - path: research/parallax/math025/panel.json
+      sha256: 3f701687862199e87fd39c25470ccadc252d41b4616c021aec3ba85975359243
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown
+  notes: >-
+    Same-author checks. The extra tests, support infimum, calibrated
+    clip optimality and asymptotic half-degree argument are exploratory.
+    This is a restricted construction and obstruction, with partial
+    Lean coverage. No general Song–Yue conclusion.

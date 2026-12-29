@@ -1,0 +1,19 @@
+id: H-0023
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  On the six solvable instrument racks, a single counterexample or
+  confirmation improves the number of complete designs under both labelings
+  compared with generic review and beats the exact uniform selection
+  expectation. At least one role also recognizes all three incomplete
+  racks under both labelings with feedback.
+falsification_criteria:
+  - No strict paired improvement over review or over uniform expectation, or no role passing all paired controls, refutes this conjunction on the frozen panel.
+prereg: [PRE-0022]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-26"
+  limitation_origin: unknown
+  notes: Finite experimental design within a supplied sensor family.

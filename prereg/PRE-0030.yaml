@@ -1,0 +1,38 @@
+id: PRE-0030
+hypothesis: H-0029
+risk_class: routine
+risk_class_rationale: Synthetic instrument costs and fixed local inference, no real decisions or weight updates.
+evaluation_data_sha256: 6bccbb5dacc8304daeda511585723adac1a7b5a946682c971b14b4294a6d9ea3
+design: >-
+  Freeze p029 lab, protocol and collector. For each of nine p027 layouts
+  choose tariffs with multiple jointly optimal trees. Require a single
+  bill vector for unique and a collision after sorting distinct vectors
+  for exchange. Exclude nonidentity station symmetries of priced routes.
+  Use first qualifying draws priced 1 plus digest of [p029, rig, tariff,
+  draw, check] modulo five, zero based. In each industry fold practice
+  on one layout from each other industry and test two unseen layouts,
+  both tariffs. Six roles choose two distinct lexicographic keys to rank
+  all informative trees. Rotate opening first keys by fold. Then allow
+  all 30 rules for two rounds. Give private own scores, shared all six
+  scores, anonymous all six scored by sorted bills instead of physical
+  bills, keeping instructions fixed. Completed practice rounds only.
+metrics:
+  - Primary passes out of 72 role-menu pairs per arm. Require both global minimum worst and minimum total over five cases on every display, and identical ordered bills after mapping back to physical identities. Exhaust 7! test priorities times 5! station orders.
+  - Report by round, industry, seat and tariff. Also count efficiency, bill stability, identical trees, efficient stable histograms, maximum individual cost drift. Compare all 30 rules including WT and label-first.
+  - Secondary team selector per fold over all proposals to date maximizes actual practice passes then efficiency, breaking ties by earliest round then seat. Compare with full grammar practice selector in grammar order.
+analysis_plan: >-
+  Support requires final shared strictly above opening, final private
+  and final anonymous on the primary. Otherwise refute. Verify replay,
+  exact coverage and correct diagnoses. Require Lean proofs of both
+  lower bounds with simultaneous attainment, checks of policy cost
+  witnesses and primary arithmetic. Invalid evidence is inconclusive.
+  Interpret operational fairness only as stability for the same
+  physical case under presentation changes. No population inference.
+stop_conditions:
+  - Collect 126 valid responses within 1800 seconds. Permit at most four service restarts retaining all completed calls and reporting counts. Stop on invalid content, truncation or binding failure. No score-based retries.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-26"
+  limitation_origin: unknown

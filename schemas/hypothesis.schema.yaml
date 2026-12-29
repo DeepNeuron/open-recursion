@@ -4,7 +4,7 @@ type: object
 additionalProperties: false
 required: [id, class, statement, status, falsification_criteria, provenance]
 properties:
-  id: {type: string, pattern: "^H-[0-9]{4}$"}
+  id: {$ref: "#/$defs/hypothesis_id"}
   class: {const: scientific-hypothesis}
   statement: {$ref: "#/$defs/text"}
   stated_by: {$ref: "#/$defs/slug"}
@@ -18,7 +18,7 @@ properties:
     items: {type: string}
   prereg:
     type: array
-    items: {type: string, pattern: "^PRE-[0-9]{4}$"}
+    items: {$ref: "#/$defs/prereg_id"}
   provenance: {$ref: "#/$defs/provenance"}
 allOf:
   - if:

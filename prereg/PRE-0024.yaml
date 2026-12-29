@@ -1,0 +1,37 @@
+id: PRE-0024
+hypothesis: H-0025
+risk_class: routine
+risk_class_rationale: Offline synthetic sensor calibration with fixed weights, prompts and bounded formula outputs.
+evaluation_data_sha256: 2fcaa62bf74bbb4eccea48a88541e95b455a641563eeb90f396347323392108b
+design: >-
+  Freeze p025/lab.py, protocol.py and collect.py before inference.
+  Eight six-channel families encode four modes. A ninth collapses two
+  modes per pair. Expose only phase zero, four readings per mode. Six
+  roles each propose one feature per round for four rounds. Round one
+  is common. Thereafter show either own proposals and calibration checks
+  or all roles' proposals and checks from prior rounds. Forbid own
+  repeated formulas. Pool in round then seat order in both arms. Accept
+  the first coordinate constant within modes and balanced across them,
+  then the first giving four distinct joint codes. Freeze that pair and
+  its calibration lookup. No refit or selection using phases 1, 2 or 3.
+metrics:
+  - Primary count out of eight families with all 48 readings correct on the three new instruments per family. A missing pair scores zero.
+  - Count fitted pairs, correct readings, complete instruments and complete families by round, distinct contributors to each pair, and the collapsed control. Report usage and frozen programs.
+  - Compute exact expected complete families for four independent uniform draws without replacement within each role's specialty, independently across roles, using the same order and fit. Also report raw pins only and all formulas in grammar order under the same fit.
+analysis_plan: >-
+  Support requires strictly more complete families for shared than
+  private and than the matched random expectation, and at least one
+  fully transferring shared pair from distinct roles. Otherwise refute.
+  Invalidate on replay, isolation or proof failure, or a fitted sealed
+  control. Require Lean to check the transfer criterion, the sealed
+  obstruction and finite outcomes of the live frozen programs. A
+  calibration alias is a possible outcome. No statistical generalization.
+stop_conditions:
+  - One run of 378 calls within 1200 seconds. Stop and preserve partial logs on service failure, truncation, invalid completion or binding error. No score-based retries.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-26"
+  limitation_origin: unknown
+  notes: We supply binary primitives and the lookup learner. Agents see neither the wiring nor the target coordinates or clock transformations.

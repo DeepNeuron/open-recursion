@@ -1,0 +1,38 @@
+id: PRE-0046
+hypothesis: H-0045
+risk_class: routine
+risk_class_rationale: >-
+  Synthetic reset records and constrained choices with three frozen local
+  models. No human records, deployment, self-modification or training.
+evaluation_data_sha256: 3296756a5d4470ec74699c6b947327d0cf63b7735b3de3ffd3bfd5bb0d3e029b
+design: >-
+  Digest pins p045/protocol.py. Six roles each see three synthetic banks
+  with six tasks and two orientations per task. Swap current and previous
+  A and B together and swap the incumbent. Select one of eight rules,
+  TIE for several exact matches or NONE for no exact match. Compare raw
+  records with a table of predictions and a table of mismatch counts.
+  All three choices are fixed before any follow-up. For each uniquely
+  solvable case ask for the eight unseen outputs for each selected
+  program and the reference program, reusing identical prompts within
+  that case. Fresh calls, constrained greedy decoding and seed 73.
+metrics:
+  - Exact decisions on both orientations of each pair by class and view.
+  - Family and exact hits, exact selections with all eight agent predictions correct, matched gains and losses against raw and expansion selections per class.
+  - Reference-rule execution success, total calls and pooled tokens.
+analysis_plan: >-
+  H-0045 concerns the raw view only. Support requires strictly more
+  mirrored hits than the best constant token (18 of 108), with nonzero
+  mirrored hits for keep, revise, restructure, expand, ambiguous and
+  conflict. Each unique exact rule must also agree on the full held-out
+  complement under the interpreter. Score agent execution separately.
+  Treat other views as assisted descriptive controls. No population
+  inference or claims of open-ended invention. Publish only fixed
+  aggregate counts after independent scoring in Lean.
+stop_conditions:
+  - Require 216 cases with 792 to 1224 calls in 2400 seconds of collection. Stop on invalid, incomplete or unverifiable output. Setup may be repaired before inference. No partial release or score-based retry.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown

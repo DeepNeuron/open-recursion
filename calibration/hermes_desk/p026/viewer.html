@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PARALLAX 026 · Active representation disambiguation</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#f0f4f3;background:#030606;font:16px/1.52 system-ui,sans-serif}
+#sky{position:fixed;inset:0;z-index:-1}
+main{max-width:1000px;margin:auto;padding:28px 5vw 60px}
+header,.controls,.stats,.actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+header{justify-content:space-between}
+small,header,dt,label{color:#99b6af;font:12px/1.5 ui-monospace,monospace;letter-spacing:.07em;text-transform:uppercase}
+header,b,#trace,output{color:#7dfbd2}
+h1{font-size:clamp(34px,6vw,64px);letter-spacing:-.055em;line-height:1.03;margin:48px 0 15px}
+p{max-width:65ch;color:#bfd0ca;margin:10px 0 22px}
+button,select{background:#0a1413;color:inherit;border:1px solid #416059;padding:10px 13px;font:inherit;cursor:pointer;border-radius:2px;min-height:44px}
+select{display:block;text-transform:capitalize;margin-top:5px;font:16px system-ui;color:white;width:100%}
+button:enabled:hover,button:focus-visible,select:focus-visible{outline:2px solid #7dfbd2}
+button:disabled{opacity:.45;cursor:default}
+.controls{align-items:end;margin:28px 0 18px}
+label{flex:1;min-width:125px}
+.stats{border-block:1px solid #28443b;padding:14px 0;gap:24px}
+dd{font:26px ui-monospace,monospace;margin:4px 0}
+section{display:grid;grid-template-columns:1.35fr 1fr;gap:24px;margin-top:26px}
+table{border-collapse:collapse;width:100%;background:#060e0de6;font:14px ui-monospace,monospace}
+td,th{text-align:center;border-bottom:1px solid #223732;padding:10px 3px}
+th{font-weight:400;color:#a4bbb4}
+td button{width:100%;padding:7px 2px;min-height:38px}
+tr.selected{background:#163d31}
+tr.selected button,#advance{background:#7dfbd2;color:#021810}
+aside{padding:20px;background:#091310e8;border-top:2px solid #7dfbd2}
+h2{margin:2px 0 8px;letter-spacing:-.03em;font-size:22px}
+#trace{font:14px/1.7 ui-monospace,monospace;margin:14px 0;overflow-wrap:anywhere}
+#status{min-height:48px}
+#advance{width:100%;margin:12px 0}
+details{margin-top:22px;border-top:1px solid #304a43;padding-top:14px}
+summary{cursor:pointer}
+@media(max-width:740px){section{grid-template-columns:1fr;gap:14px}.stats{justify-content:space-between;gap:8px}dt,header{font-size:10px}dd{font-size:22px}main{padding-top:16px}h1{margin-top:30px}.controls{gap:8px}table{font-size:13px}td,th{padding:5px 2px}}
+</style>
+<canvas id="sky" aria-hidden="true"></canvas>
+<main>
+<header>Open Recursion &nbsp; / &nbsp; PARALLAX 026 <button id="motion">Pause stars</button></header>
+<h1>What would you<br>measure next?</h1>
+<p>Every candidate fits the same 16 calibration readings. Each experiment costs credits and returns one bit. Identify the hidden candidate with the lowest possible cost in the worst case.</p>
+<div class="controls">
+<label>Instrument &amp; tariff<select id="task"></select></label>
+<label>Designer<select id="role"></select></label>
+<button id="reset">Restart</button>
+</div>
+<dl class="stats">
+<div><dt>Remaining</dt><dd id="count"></dd></div>
+<div><dt>Spent</dt><dd id="spent"></dd></div>
+<div><dt>Tree worst</dt><dd id="worst"></dd></div>
+<div><dt>Minimum</dt><dd id="best"></dd></div>
+</dl>
+<section>
+<div>
+<table aria-label="Experiments and predicted answers" id="grid"></table>
+<p id="pairs"></p>
+</div>
+<aside aria-live="polite">
+<small id="step"></small>
+<h2 id="choice"></h2>
+<div id="status"></div>
+<div id="answers" class="actions"></div>
+<button id="advance">Follow costliest answer</button>
+<div id="trace"></div>
+<div id="compare"></div>
+</aside>
+</section>
+<details>
+<summary>How to read the experiment</summary>
+<p>Columns are candidate decoders. Select a row in manual mode, then choose either possible answer to follow that branch. The table removes candidates inconsistent with the answer and hides uninformative probes. The program never chooses a hidden truth for you.</p>
+<p>Each row sets six binary pins and asks whether the decoded mode belongs to a specified set. A 1 means yes. R reads a pin, X and P compute parity, M takes the majority, and S selects between pins. A lookup learned in calibration maps the two bits to W, X, Y or Z.</p>
+<p>Tree worst is the maximum cost from the initial state across all possible answers. Minimum is the best such guarantee. Spending less on a lucky branch does not beat the guarantee. Switch between tariffs A and B to change prices while keeping the instrument fixed.</p>
+</details>
+<details><summary>All 14 scored tasks</summary><p>Each row sums worst-case prices. Shutter is a forced control and is excluded. The six roles share three frozen models.</p><table id="totals"></table></details>
+</main>
+<script>
+/* STARS */
+</script>
+<script>
+'use strict';
+const report=/* DATA */null;
+const el=id=>document.getElementById(id);
+const task=el('task'), role=el('role');
+for(const key of Object.keys(report.cases)) task.add(new Option(key.replace('_',' · ').toUpperCase(),key));
+task.value='dawn_b';
+const labels={manual:'Your choice',oracle:'Minimum cost',cheapest:'Cheapest first',balanced:'Most balanced'};
+for(const key of ['manual','oracle','cheapest','balanced',...Object.keys(report.regret)])
+  role.add(new Option(labels[key]||key,key));
+role.value='oracle';
+el('totals').innerHTML='<tr><th>Designer</th><th>Cost</th><th>Optimal / 14</th></tr>'+
+  Object.keys(report.optimal).map(k=>'<tr><td>'+(labels[k]||k)+'</td><td>'+report.totals[k]+'</td><td>'+report.optimal[k]+'</td></tr>').join('');
+let data,node,state,spent,historyList,selected;
+function reset(){
+  data=report.cases[task.value];
+  state=data.pairs.map((_,i)=>i);
+  node=data.trees[role.value];
+  selected=undefined;
+  spent=0;
+  historyList=[];
+  paint();
+}
+function answer(bit){
+  const [price,,,bits]=data.menu[selected];
+  state=state.filter(i=>Number(bits[i])===bit);
+  spent+=price;
+  historyList.push(selected+' → '+bit+' (+'+price+')');
+  if(node!==undefined)node=node[1+bit];
+  selected=undefined;
+  paint();
+}
+function paint(){
+  const manual=role.value==='manual',done=state.length===1;
+  if(!manual&&!done)selected=node[0];
+  el('count').textContent=state.length;
+  el('spent').textContent=spent;
+  el('worst').textContent=manual?'—':data.worst[role.value];
+  el('best').textContent=data.worst.oracle;
+  el('pairs').innerHTML=state.map(i=>'<b>H'+(i+1)+'</b> &nbsp;'+data.pairs[i].join(' + ')).join('<br>');
+  el('grid').innerHTML='<tr><th>Probe</th><th>Price</th>'+state.map(i=>'<th>H'+(i+1)+'</th>').join('')+'</tr>';
+  for(const [a,[price,,,bits]] of Object.entries(data.menu)){
+    if(new Set(state.map(i=>bits[i])).size<2)continue;
+    const row=el('grid').insertRow();
+    row.className=selected===a?'selected':'';
+    row.innerHTML='<td><button '+(manual?'':'disabled')+'>'+a+'</button></td><td>'+price+'</td>'+state.map(i=>'<td>'+bits[i]+'</td>').join('');
+    row.querySelector('button').onclick=()=>{selected=a;paint()};
+  }
+  el('grid').hidden=done;
+  el('step').textContent=done?'Identified':'Decision '+(historyList.length+1);
+  el('choice').textContent=done?'Candidate H'+(state[0]+1):selected?'Run probe '+selected:'Choose a probe';
+  el('answers').replaceChildren();
+  el('advance').hidden=manual||done;
+  el('trace').textContent=historyList.join('  /  ');
+  el('compare').textContent='Cheapest first guarantees '+data.worst.cheapest+' credits. The best fixed set costs '+data.batch+' ('+data.subset.join(' + ')+').';
+  if(done){el('status').textContent='This path cost '+spent+' credits.';return}
+  if(!selected){el('status').textContent='Select a letter in the table to design your own path.';return}
+  const [price,raw,mask]=data.menu[selected];
+  el('status').innerHTML='Set pins to <b>'+raw+'</b>. Is the mode in {' +mask.split('').join(', ')+'}? Spend '+price+' credits to observe the answer.';
+  for(const bit of [0,1]){
+    const btn=document.createElement('button');
+    btn.textContent='Observe '+bit;
+    btn.onclick=()=>answer(bit);
+    el('answers').append(btn);
+  }
+  el('advance').onclick=()=>{
+    const paths=data.paths[role.value];
+    const i=state.reduce((x,y)=>paths[x]>=paths[y]?x:y);
+    answer(Number(data.menu[selected][3][i]));
+  };
+}
+task.onchange=role.onchange=el('reset').onclick=reset;
+reset();
+</script>
+</html>

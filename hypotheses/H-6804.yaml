@@ -1,0 +1,20 @@
+id: H-6804
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  PARALLAX. An announced audit alone cannot distinguish a consistently
+  rule-following evaluator from one with a label-dependent exception in
+  ordinary use, even under adaptive questioning. For disjoint matched
+  binary pairs, an external bound on the number of changed decisions
+  gives a sharp interval for the ordinary count of discordant pairs.
+  Aggregate parity and a perfect announced score can hide discordance.
+falsification_criteria:
+  - A counterexample under the specified model, a mismatch on the complete grid, a gap inside a predicted interval or absence of either masking example refutes the corresponding claim.
+  - Incomplete evidence is inconclusive.
+prereg: [PRE-6804]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-28"
+  limitation_origin: unknown

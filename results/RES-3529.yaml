@@ -1,0 +1,49 @@
+id: RES-3529
+prereg: PRE-3529
+status: reported
+outcome: supports
+summary: >-
+  At degree 80, shared sign grids reduce the net bound for the
+  registered 39 profiles from 0.480815 to 0.383238 rounded.
+  At fixed populations two profiles can separately carry 0.040
+  with free lower coefficients. Their joint bound is below 0.069.
+  A second certificate bounds 73 profiles by 0.4727. For the
+  prescribed wave, the absolute conditional coefficient changes
+  summed over cubic counts 3 through 10 must exceed 0.010 in
+  order-eleven normalization. Degree 80 therefore requires dependence
+  on flags outside an eleven-sign support. No unrestricted exclusion
+  or witness at 80. The interval stays 80 through 89.
+reproduction:
+  command: python3 research/parallax/math029/audit.py
+  environment: Python 3.12 with assertions. Lean 4.19.0 for check-lean.sh.
+  artifacts:
+    - path: research/parallax/math029/audit.py
+      sha256: 304137acd36211be37c4921337ba1443d379ea9042f32145339ee4eff506873b
+    - path: research/parallax/math029/emit.py
+      sha256: dba532f88325974e8f30988c21695d95424f136b4c4b064b42063c8af893ba45
+    - path: research/parallax/math029/high.json
+      sha256: 1a243ddd33566cd14ef2e084aa4f29a04af27232ae0bbce50f65ccbb7adb43af
+    - path: research/parallax/math029/low.json
+      sha256: 9e326dd77587f3452d2bbfec9bd0f500a7c771b158bcd5b71edbc44e8971657a
+    - path: research/parallax/math029/outer.json
+      sha256: 095f448244187b37695f4e7a69f3b522089d88882b70e32b81502577f4d3e6d0
+    - path: research/parallax/math029/Certificates.lean
+      sha256: 7c6d59190e7251683a2c18a19b2322c49c8a11799a7e00325ef4e15353202d14
+    - path: research/parallax/math029/Light.lean
+      sha256: 4b7f5718a05ad4838a930c8f2540f0aa05f2b8afca80b53087cad008aa807d11
+    - path: research/parallax/math029/Rules.lean
+      sha256: 2a270e673df7b1b2e3c23fb57551186908c6faf59ac261733ef5e785579db963
+    - path: research/parallax/math029/check-lean.sh
+      sha256: 6d0f1f1a664572fe807a7d1db2409646b8e0653b878bb495874fd04389c40cb1
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown
+  notes: >-
+    Same-author proof and arithmetic checks. The wider profile
+    bound, bias extrapolation and outside-flag consequence are
+    exploratory. Coarser grids gave weaker bounds. The result does
+    not establish that any required changes can be jointly realized.

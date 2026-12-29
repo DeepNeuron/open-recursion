@@ -1,0 +1,35 @@
+id: H-0046
+class: scientific-hypothesis
+statement: >-
+  On 15x15 spanning-tree 2D maze shortest-path prediction trained exclusively on
+  solvable mazes of path length L <= 16 (zero impossible mazes in training), a
+  bounded fixed-point Prelude-Core-Coda Looped modded-nanogpt (~2.5M-3.3M params)
+  trained with the Muon optimizer outperforms a 6x-8.5x larger Flat modded-nanogpt
+  (21.28M params) by at least +25 percentage points on out-of-distribution longer
+  corridors (L in [18, 28]) with monotonic zero-shot test-time loop scaling
+  (K = 4 to 64), achieves at least 2.0x real wall-clock speedup with >= 95%
+  accuracy retention via latent-state adaptive early-exit halting, and separates
+  1-wall-blocked impossible mazes from solvable mazes zero-shot via internal
+  loop dynamics (AUROC >= 0.80 and >= 2x selective error reduction at 25% abstain).
+stated_by: ryan-bethencourt
+status: preregistered
+falsification_criteria:
+  - Looped modded-nanogpt fails to beat the 21.28M Flat baseline by >= +25 pp exact BFS maze accuracy on OOD-Med (L in [18, 28]) or degrades monotonically with K.
+  - Adaptive early-exit halting fails to achieve >= 2.0x wall-clock speedup at >= 95% accuracy retention on mixed-difficulty interactive (bs=1) mazes.
+  - Zero-shot epistemic abstention fails to reach AUROC >= 0.80 or >= 2x selective error reduction on 1-wall-blocked impossible mazes.
+open_questions:
+  - Does training on L <= 16 generalize to OOD-Hard (L in [30, 50]) without curriculum expansion?
+  - How does zero-shot abstention behave on OOD-Med+Impossible when unsolved OOD corridors also prune toward empty?
+  - Do the findings replicate across 3 random seeds and transfer to Hard 9x9 Sudoku (v1.1)?
+prereg: [PRE-0047, PRE-0048, PRE-0049, PRE-0050]
+provenance:
+  author: ryan-bethencourt
+  requested_by: ryan-bethencourt
+  model_version: Antigravity (Gemini)
+  date: "2026-12-27"
+  limitation_origin: declared-constraint
+  notes: >-
+    Bounded local Apple Silicon (M5 Max 48 GB) research track companion to
+    https://github.com/rbethencourt/nano-recursion (v1). AI drafting and coding
+    assistance disclosed; all runs executed and verified locally by deterministic
+    exact BFS checks. Full 8/8 run denominator preserved across PRE-0047..PRE-0050.

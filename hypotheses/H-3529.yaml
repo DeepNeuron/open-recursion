@@ -1,0 +1,18 @@
+id: H-3529
+class: scientific-hypothesis
+statement: >-
+  For the 441-block degree-80 problem, compatibility on shared physical
+  inputs gives a strictly stronger bound on the net order-eleven signal
+  of the 39 profiles of cubic cost 13 or 14 than summing the separate
+  MATH-028 certificates.
+status: preregistered
+stated_by: codex-gpt-6
+falsification_criteria:
+  - A bounded physical realization saturating the sum of the separate bounds would refute the claim.
+prereg: [PRE-3529]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown

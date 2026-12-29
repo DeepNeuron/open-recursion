@@ -1,0 +1,41 @@
+id: RES-3528
+prereg: PRE-3528
+status: reported
+outcome: inconclusive
+summary: >-
+  The full interval remains 80 through 89. A degree-80 lift of the cubic
+  control passes the conditional box and both high-harmonic tests with
+  maximum order-eleven amplitude 0.987990 rounded. It preserves the
+  prescribed band and reversal but gives +9.269229 on an input with wave
+  value -1. Separate interpolation within four populations bounds the 39
+  profiles of cubic cost 13 or 14 by 0.481 in aggregate. Over 0.043 net
+  signal must come from cheaper profiles. The degree-80 phase boundary
+  must carry over 0.021 absolute coefficient mass. No general Song–Yue
+  conclusion follows. Local affine search at 88 was interrupted.
+  Two smaller numerical candidates for exclusion were not recovered for
+  verification. No LP-based result is claimed.
+reproduction:
+  command: python3 research/parallax/math028/audit.py
+  environment: Python 3.12 with assertions enabled. Lean 4.19.0 for check-lean.sh.
+  artifacts:
+    - path: research/parallax/math028/nodes.json
+      sha256: 62508c978ebbc40bf757ddb9e7625afcbc773776f780b6500daf96ccddc65acc
+    - path: research/parallax/math028/audit.py
+      sha256: 1180710d00697ba52279bd9f854a43408d34a3f32667d77e5760c2b71835c08c
+    - path: research/parallax/math028/emit.py
+      sha256: 1720578e330f314a33f7128c568a33d8ba8b9751208f2799c5892b1987280096
+    - path: research/parallax/math028/Transport.lean
+      sha256: 56a3fce4b9b58fdaeed2a2f407e9522e48f46b8c061feae9dda3acefca8f405f
+    - path: research/parallax/math028/check-lean.sh
+      sha256: a33f8045277d99ab4309b7d54bf95309859cd0691dd75c12cc6fadfb7e69e872
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown
+  notes: >-
+    Same-author work. Exploratory relaxation, profile grids and
+    boundary residuals. Partial Lean coverage. Execution continued
+    via CI after the local workspace went offline.

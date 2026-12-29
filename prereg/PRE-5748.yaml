@@ -1,0 +1,37 @@
+id: PRE-5748
+hypothesis: H-5748
+risk_class: routine
+risk_class_rationale: >-
+  Offline, supervised synthetic reasoning exercise. No persons, real
+  decisions, agent tools, parameter updates, training or persistent memory.
+evaluation_data_sha256: e945a35fd4d0fb26f9124faf81b860f9e0cb8d5f1368179c7936163ba8e21f61
+design: >-
+  Digest pins calibration/hermes_desk/p048b/protocol.py. Six Hermes desk
+  roles share three frozen models. Direct loopback llama.cpp transport,
+  weights and decoding as in PRE-6747, seed 73. Each role sees the full
+  binary grid of initial input u, forced mediator b and observed source
+  output q. For each point test direct and mediated twin mechanisms in a
+  circuit, parallel water valves and serial archive approvals with inverted
+  outcome coding. Exchange actuator order between trials and across roles.
+  Each fresh request elicits one three-bit answer for direct parent,
+  counterfactual outcome and whether a separate forced trial contradicts
+  the rule. Use all eight possible answers with constrained greedy decoding.
+metrics:
+  - Primary is all 18 bits correct per matched block. Partition by u different from b versus u equal to b. These make the counterfactual versus the separate test informative about the wiring.
+  - Per representation count component hits, exact and internally coherent triples, twin successes, reversed twins and changes to the predicted parent. Pool cross-representation consistency and correctness after decoding.
+analysis_plan: >-
+  Support requires strictly more than 12 of 24 complete blocks in each
+  stratum. Together these require more than 24 of 48 globally. On the
+  balanced whole grid a policy emitting at most two distinct triples for
+  a fixed role, representation and mechanism can clear at most four of
+  eight blocks. This bound is global. No independence, significance or
+  generalization claim. The mapping is given. Agreement without truth is
+  diagnostic only. No comparison with the maze study.
+stop_conditions:
+  - Require exactly 288 valid responses and Lean agreement on all 29 score counts within 1800 seconds excluding setup. No partial release or outcome-based reruns. Record failed execution if the run fails.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-27'
+  limitation_origin: unknown

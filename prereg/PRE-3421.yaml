@@ -1,0 +1,35 @@
+id: PRE-3421
+hypothesis: H-3421
+risk_class: routine
+risk_class_rationale: Finite calculations on sign cubes and mathematical derivations.
+design: >-
+  On sine trees of heights 2 and 3 enumerate every input, every subtree
+  height t+1 from 2 to h, and each nonempty left prefix of the subtrees
+  at that scale. Compare AABB with ABAB applied in parallel, with A
+  the local root toggle and B its selected leaf flip. Check endpoint
+  scores against the product of the cosines of twice the leaf angles
+  on changed and unchanged data conditional on controls. For a separate
+  fixed-flip attack enumerate all 256 sign tables on three bits with
+  the two-round root-selected leaf flip, checking the marginal filter
+  and best fixed score by rational arithmetic. Also probe the uncharged
+  budget of two reads. For h=16,32,64,128,256 evaluate the analytic
+  bounds at t=2, floor(sqrt(h)), floor(h/2) with q=ceil((h+1)^2/t^2)
+  disjoint blocks whenever feasible.
+metrics:
+  - Response, variance, control closure, read and round counts, filter inequality, fixed-score losses and ties.
+analysis_plan: >-
+  Require exact agreement for discrete comparisons and absolute error
+  below 1e-10 for floating scores. Expect zero grouped response and
+  alternating score equal to (1 - changed product) times (1 + unchanged
+  product) divided by four, averaged over controls. Expect D <= 2J
+  <= 4 times the best fixed score at the charged budget. Report all
+  failures, infeasible rows and non-improvements. Large rows are bounds.
+stop_conditions:
+  - Stop on any discrepancy and investigate before continuing.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown
+  notes: The analytic approach and candidate constructions preceded registration. Same-author checks.

@@ -1,0 +1,41 @@
+id: RES-3107
+prereg: PRE-3106
+status: reported
+outcome: supports
+summary: >-
+  All 7168 basis comparisons across 256 three-bit sign tables agreed
+  with the vertex oracle. No certificate exceeded the measured influence.
+  Greedy search improved 104 inputs, matched 232 exact optima, missed
+  24, and took at most two accepted moves. All 20160 ordered bases
+  preserved the four-bit flat spectrum and its envelope was 2197/6480.
+  The written proof separately refutes universal weighted parity capture.
+  Exploratory reuse of the three-bit tables gave 248 matches with two
+  steps, 240 with compound moves, 256 with both. Eight starts were
+  isolated under simple feasible moves and only 248 could reach an
+  optimum even disregarding monotonicity. A four-bit exploratory search
+  stopped at the first miss on draw nine with seed 3106. Two compound
+  steps stayed at the identity with score 841174009/274877906944.
+  Three reached the optimum 1490433213889/400771988324352 at (1,3,6,10).
+  The witness and exact replay are in attack.py and the README.
+reproduction:
+  command: python3 research/parallax/math006/audit.py
+  environment: CPython 3.12.16 on Linux x86_64, standard library. Compare stdout with panel.json. Separately run extensions.py and attack.py.
+  artifacts:
+    - path: research/parallax/math006/synthesis.py
+      sha256: e87849056425cc96d05fb7d6ee0a9668a38b53d57dbe17832897385fecaebe11
+    - path: research/parallax/math006/audit.py
+      sha256: e4da6bc3b3927e5537e3381de40f7c8edebc510e5216d5d2551e2a0cbb9f5864
+    - path: research/parallax/math006/panel.json
+      sha256: 12c185b74227f5afdfb2b11c98313adba6ffe82907f9f796aa049afde95dcff6
+    - path: research/parallax/math006/extensions.py
+      sha256: 639b2bcbd86caf2f21e09e5462d720404f6d56b546edc6f8e9446bcc906019cb
+    - path: research/parallax/math006/attack.py
+      sha256: 5286d15411e0b42a1dea538b2af9ff8421c33848e87a257749c5eb89cda19801
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown
+  notes: Same-author implementation with a separate arithmetic oracle. No external reproduction. Follow-ups were exploratory.

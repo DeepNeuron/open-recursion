@@ -1,0 +1,17 @@
+id: H-0012
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  On PRE-0011's 24 faulty synthetic panels with disclosed lineage,
+  receipt judgments plus PARALLAX grouping and exact arithmetic give
+  more correct decisions than a strict majority of the six numerical signals.
+falsification_criteria:
+  - Fewer correct decisions refute this prediction. A tie is inconclusive.
+prereg: [PRE-0011]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-26"
+  limitation_origin: unknown
+  notes: Follow-up to RES-0006 and RES-0007. A separate test on the same market tapes.

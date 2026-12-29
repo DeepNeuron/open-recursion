@@ -1,0 +1,41 @@
+id: PRE-4747
+hypothesis: H-4747
+risk_class: routine
+risk_class_rationale: >-
+  Fixed offline model inference on synthetic scores. Reuse the public
+  PARALLAX-046 distinction through a scripted coaching step. No human
+  records, participant study, autonomous change, persistent memory service,
+  training, model updates, tools or deployment. Notes are experimental
+  inputs set by the host for the duration of the benchmark.
+evaluation_data_sha256: 2559f679c45b57cbcbdeb30895ed549fd5a8c9c573a003d8cf1a1c24b158320b
+design: >-
+  Digest pins calibration/hermes_desk/p047/protocol.py. Six Hermes roles
+  on three frozen models. Each proposes comparison anchors, receives
+  fixed feedback on its proposal and chooses again. Store only the choice
+  of two anchors rendered in a fixed template. Cold requests precede the
+  lesson. Repeat those prompts without a note after all other arms. In
+  between test neutral, pre-feedback, revised, correct and reversed notes
+  in seeded order per case. No transfer answer or practice exchange enters
+  another probe. Use the p045 model files and CPU runtime, constrained
+  greedy decoding, seed 73. Two banks, nine direction pairs, two values
+  of an irrelevant joint score per role. Test all 108 pairs per condition.
+metrics:
+  - Primary is both directions exactly correct under both nuisance values. Count paired gains and losses against reset per bank. Compare coached with self, neutral, cold, reference and swapped on pooled pairs.
+  - Report component and joint exact hits, response flips, repeat disagreements without notes, corrected and broken anchor proposals, calls and total tokens. Preserve fixed aggregate margins only.
+analysis_plan: >-
+  Support requires more coached pair hits than each of reset, self and
+  neutral overall, and more than reset within both banks. All other
+  comparisons are descriptive. A fixed answer solves 12 pairs. Examine
+  cold versus reset disagreements as a reproducibility diagnostic. Do
+  not interpret a reset difference as learning. Reference isolates
+  access to the correct rule, swapped reverses it. Prompt-identical arms
+  can share the same rule. No independence, human interaction effect,
+  durable update or population inference is claimed.
+stop_conditions:
+  - Require exactly 1524 requests and complete valid responses within 2400 seconds of collection. Setup can be repaired before inference. No partial release or outcome-based retries. Require agreement with Lean on private margins before release.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown

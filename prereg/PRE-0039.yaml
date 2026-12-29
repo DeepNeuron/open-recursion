@@ -1,0 +1,34 @@
+id: PRE-0039
+hypothesis: H-0038
+risk_class: routine
+risk_class_rationale: >-
+  Fixed local models, synthetic gate observations and a finite grammar.
+  No tools given to the roles, training, permissions or live interventions.
+evaluation_data_sha256: 4a578b44695bb89550273556acbed53ae623d7a61a3f68f9554599a435c0de39
+design: >-
+  The evaluation hash pins p038/protocol.py with the panel, prompt,
+  grammar and schedule. Cross all six relabelings with unchanged and
+  complemented inputs. Show split versus equal bits for no probes, the
+  first probe (00 versus 01), or both (also 01 versus 11). The prompt
+  names no gates or polarity. Offer all six bijections in fixed order,
+  never filtering by correctness. Six roles each answer 12 tasks at
+  each evidence level in isolated greedy calls with seed 73.
+metrics:
+  - Primary fully correct mappings per arm out of 72. Require all three gates to preserve equality on every unordered pair of different inputs.
+  - Report by role and polarity, violations of visible observations, correct held-out gate comparisons on the four unused pairs, paired successes on both polarities of each labeling, and distinct correct maps.
+  - Report plurality on 12 tasks per arm with ties resolved by the earliest supporting seat. Compare with blind uniform expectation and exact enumeration of all consistent maps.
+analysis_plan: >-
+  Require the two-probe count to strictly exceed each control.
+  Report absolute performance even on a win. Treat observations
+  as paired synthetic tasks with repeated prompt patterns and three
+  shared models. No population inference. Report collective and
+  symbolic results separately. Check all maps and minimal evidence
+  in Lean and replay the transcript with prompt bindings.
+stop_conditions:
+  - One panel of 216 calls with a 1200 second inference limit. Infrastructure setup can be retried before responses. Stop on incomplete output or invalid binding and retain partial evidence. No score-selected retries.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown

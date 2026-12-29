@@ -1,0 +1,34 @@
+id: RES-3101
+prereg: PRE-3101
+status: reported
+outcome: supports
+summary: >-
+  PARALLAX-MATH-001. The separate exhaustive oracle accepted all 30225
+  outputs (29725 four-cube cases and 500 seeded cases), with 161395
+  valid permutations in aggregate, 20788 nonunique solution sets and
+  a maximum walk length of 1449 edges. All three invalid controls were
+  rejected. No audited edge failed. These checks concern the panel only.
+  See research/parallax/math001/PROOF.md for the mathematical argument.
+reproduction:
+  command: python3 research/parallax/math001/challenge.py
+  environment: Linux x86_64, CPython 3.12, assertions enabled, standard library only.
+  artifacts:
+    - path: research/parallax/math001/butterfly.py
+      sha256: c1f5813888f6545adba982d28dc0f273ffa6876ce73468dc7cb16893d2506409
+    - path: research/parallax/math001/challenge.py
+      sha256: 6936c6bec9c751eb7646889f07d96b9510a069dbb7e7c5998a72e099dc0298b9
+deviations_from_prereg:
+  - >-
+    After local freeze we discovered upstream PR 225 had taken H-0028 and PRE-0029.
+    Renumbered the frozen records to H-3101 and PRE-3101 on rebase and
+    updated the challenge module docstring. No design or executable change.
+    The previous three-cube trial, Lean checks and extra regressions are
+    outside the prospective panel. Original exploratory development had
+    exposed a swap-mark bug corrected before this freeze.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-26"
+  limitation_origin: unknown
+  notes: Same author and model as implementation. No independent reproduction.

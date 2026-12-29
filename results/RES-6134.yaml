@@ -1,0 +1,81 @@
+id: RES-6134
+prereg: PRE-6134
+status: reported
+outcome: supports
+summary: >-
+  The six permutations gave one full sorted crossing signature, one
+  local pair and six joint signatures. A simultaneous relabelling
+  identified birch with fir. Reusing the first output in twice was
+  distinct from producing two equal results in oak. The three comparisons
+  agreed on 64 ordered pairs. Both outputs of chain could be exported
+  but the exterior path blocked an atomic schedule until the bridge
+  was included. Exterior reachability and independent cycle detection
+  agreed on all 32767 graph/region pairs, including 7434 cyclic quotients.
+  Two author-run captures of nine terms matched byte for byte. All
+  nine assertion graphs remained unresolved. Four existing Round 2
+  cases accepted both outputs, while shared and separate differed on
+  joint wrapper identity. A further four-vertex control admitted each
+  atomic contraction separately and ruled out the simultaneous pair.
+  A temporary swap in oak compiled and failed the separate wiring audit.
+reproduction:
+  command: >-
+    Run bash research/parallax/orbit129/multioutput/check.sh then
+    python -m research.parallax.orbit129.multioutput.replay and
+    python -m pytest tests/test_orbit_multioutput.py -q from the root.
+    For fresh extraction run python -B -m research.parallax.orbit129.multioutput.extract
+    /path/to/leanduet out then python -B -m research.parallax.orbit129.multioutput.replay
+    out /path/to/packet.
+  environment: >-
+    Linux x86-64, Python 3.12.16, Lean 4.19.0, Liangebra/leanduet
+    9557610c428bfeb0db3030be4f7979d5b3cf86f6. For fresh comparison use
+    the Round 2 ZIP linked in the study, SHA-256
+    4478f09a1f0cb5f62c645397e79d6e4e3469c883913791a17600caf6dd368c1d.
+  artifacts:
+    - path: hypotheses/H-6134.yaml
+      sha256: dee139b2ddf44f8393491abaa91f144d0c87d8779a0127dc0b3998c6a8bf88e0
+    - path: prereg/PRE-6134.yaml
+      sha256: f5784be9601f0dc0bf9f92e21eb589d781ed38f1eb601b63f800ffdd1a01a095
+    - path: research/parallax/orbit129/comparison/compare.py
+      sha256: f985a8df26823e667785ffa914134f39cffd145c76a9c9138e65394b2dc9c7d1
+    - path: research/parallax/orbit129/semantic/extract.py
+      sha256: eba0d5dbe0e450a6aebb91bc1d499f6b0dc71e9fe59c9d3d6a2daa32f00eea86
+    - path: research/parallax/orbit129/multioutput/Atomic.lean
+      sha256: 798a56a4d89bed6736bca0d22e35d375ca4b9ead55d3e9953cac1caf10e62974
+    - path: research/parallax/orbit129/multioutput/Audit.lean
+      sha256: faa6ed5ffc33221885bfdcc14d5caf9bcd941345832dde8ae0074e59cbbee557
+    - path: research/parallax/orbit129/multioutput/Identity.lean
+      sha256: 7489d2a967d63a3b5080e9db5d8bb8cdf0193aeff0e449e1bca251f549c0a0f7
+    - path: research/parallax/orbit129/multioutput/Matching.lean
+      sha256: a82e2f0a7c8d9dec8fdc8e37f24e815c8ab9a13bcb4319e9c2400999fc816b81
+    - path: research/parallax/orbit129/multioutput/Panel.lean
+      sha256: e8cd74ca887ead8eb288984e2efb4c74bc69d81c4d1e4caa123d320a6a909aff
+    - path: research/parallax/orbit129/multioutput/README.md
+      sha256: 7220d11bbfb6f5b40f6dc1f3932737a49648a77efeb2c382413235d03d43dbac
+    - path: research/parallax/orbit129/multioutput/Together.lean
+      sha256: a56b9f3523155fa489f25a58dd4c2d78d65452ae601f13bb3b3d8d4c280caa50
+    - path: research/parallax/orbit129/multioutput/check.sh
+      sha256: 746a3ba9ab817a586cf8bbda40146738d7ceabf481dcca3fd0a7e6f8322c7042
+    - path: research/parallax/orbit129/multioutput/cut.py
+      sha256: c3e2e4cec26948bf44c9f089f9b3207bff7ae867becc2c76f73baf4a3a083d19
+    - path: research/parallax/orbit129/multioutput/extract.py
+      sha256: 48e674e16155770c61a5058866ba6555b98820cd9642adb471a45603e0ccd7ce
+    - path: research/parallax/orbit129/multioutput/observations.json
+      sha256: 0712a8fbb2326b8150b78a55f5897dc546b9b303f3c3b198b41231cef9df5c4e
+    - path: research/parallax/orbit129/multioutput/replay.py
+      sha256: 30b22a8de7ab0d8b6c491fb68434c48f1efb4b5c4e472fe902b9808691c14689
+    - path: tests/test_orbit_multioutput.py
+      sha256: 751d856d50990875e72d04399ac48d77b6579c28fd34267d4bc6c9ddf9fce487
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-28"
+  limitation_origin: unknown
+  notes: >-
+    Author report pending independent reproduction. The initial compact
+    replay failed because the prior graph canonicalizer requires string
+    IDs. String conversion in the adapter fixed that error without changing
+    the captures or scoring. The batch counterexample and mutation checks
+    were additional controls. The graph criteria assume fixed aligned sites.
+    The Lean proofs do not certify the adapter or arbitrary typed rewriting.

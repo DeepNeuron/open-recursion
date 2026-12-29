@@ -1,0 +1,18 @@
+id: H-6135
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  In a fixed proof DAG, independent atomic contractions on disjoint
+  connected regions can be schedulable on every proper subfamily yet
+  cyclic as a full family. Three and four such regions can be recovered
+  from the designed native proof-port panel.
+falsification_criteria:
+  - A completed projection lacking the specified dependencies, a different subset verdict or a disagreement between the registered oracles refutes this panel prediction.
+  - A tool failure without complete evidence is inconclusive.
+prereg: [PRE-6135]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-28"
+  limitation_origin: unknown

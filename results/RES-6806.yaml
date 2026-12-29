@@ -1,0 +1,82 @@
+id: RES-6806
+prereg: PRE-6806
+outcome: supports
+status: reported
+summary: >-
+  Under the declared standard, each reachable report must have an
+  action acceptable in all compatible worlds. Failure has a witness
+  with at most one blocking world per action and the bound is tight.
+  An observation suffices exactly when it splits every blocking tuple
+  if it does not change the decision problem. One universally possible
+  report already forces an everywhere acceptable fallback for total
+  policies. Lean and Python agreed on all 15,625 ordered menu pairs
+  and 175,616 report cases, including exact counts of deterministic
+  policies. Empty, singleton and multiple choices numbered 729, 3888,
+  11008 for permission, 5949, 8289, 1387 for worldwise Pareto survival,
+  and 9489, 5661, 475 for universal optimality. There were 57,967
+  constant-feasible cases, 10,800 requiring conditioning, 106,849
+  impossible, six joint conflicts missed by pairwise overlap and zero
+  unrestricted-count violations. Unsupported exclusions can create
+  apparent feasibility. Automatic suspension and neutral tie-breaking
+  fail in explicit examples. A unique survivor can lack universal
+  optimality. Worldwise justifications need not admit one common
+  ranking. The supplementary ranking checker agreed with exhaustive
+  existence search on all 4096 graph cases, 3696 containing a strict
+  cycle. These are synthetic counts, not empirical frequencies.
+reproduction:
+  command: >-
+    From the repository root run bash research/parallax/evaluator_governance/check.sh
+    and python -m pytest tests/test_parallax_evaluator_governance.py -q.
+  environment: >-
+    Linux x86-64, Python 3.12.16, Lean 4.19.0 with Std. No live model,
+    real recommendation or external system is needed for replay.
+  artifacts:
+    - path: hypotheses/H-6806.yaml
+      sha256: 394357eadcf19dc682ee120f4b3bd1f8ea6b46c26273b8c6ad87ebdfe7056c5a
+    - path: prereg/PRE-6806.yaml
+      sha256: 0fd3a1541b93c7b23fef8dedde044e3f9f6e6e4ef2418527ce6876c1089a777a
+    - path: research/parallax/evaluator_governance/Attacks.lean
+      sha256: 84a25b170c8157728c4342b98a8409e2e891d6b72894e5aef82c24128c0801ac
+    - path: research/parallax/evaluator_governance/Coherence.lean
+      sha256: 273ff604bd2054048995e51cd8b6c4b99223183e997755ccdf6247aaa942258d
+    - path: research/parallax/evaluator_governance/Policy.lean
+      sha256: 8c2d8cf979a1a183fc75b20cb678f99c40568dc6b9b85f5870f05af2ecb09b8f
+    - path: research/parallax/evaluator_governance/README.md
+      sha256: a2c35e79b62243fe7f85da4dd55fb1325540ef263d602bc9a7a6d643697c69a0
+    - path: research/parallax/evaluator_governance/Replay.lean
+      sha256: 7e9d03766a87ffeeca9273f8898869f166fec9de9c19009360e049ac4ea6ac67
+    - path: research/parallax/evaluator_governance/Standards.lean
+      sha256: a650d520358119fbe1977fc3ff005040f67b86bfd1a6e786e558f38000dc71c9
+    - path: research/parallax/evaluator_governance/assess.py
+      sha256: d2fcec181aca267e888fcb3bddeda7238895fd1dd1fb2739daf759a23dee1532
+    - path: research/parallax/evaluator_governance/check.sh
+      sha256: 5c03387a5a189582b749a8f4d59a8fa2013baca42825f4c8fc8a2ce9b1d40875
+    - path: research/parallax/evaluator_governance/coherence.py
+      sha256: 776499801343251cdf66162cde86be7fa3df80a269fe7c96e0b33216ee82c7ae
+    - path: research/parallax/evaluator_governance/counts.json
+      sha256: 27f4269c91686c192bdd77baacd4177a86ff27625447c044555103e49706c303
+    - path: research/parallax/evaluator_governance/example.json
+      sha256: adfa16fe3a4d6d6352309fbe798671bbdc0ae559aedb345d177d80a0ab0e44b6
+    - path: research/parallax/evaluator_governance/lean-toolchain
+      sha256: 55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea
+    - path: research/parallax/evaluator_governance/oracle.py
+      sha256: 9241085b497536e263d6654104dab5a18801937cf94f46f7b5b3e8cc7132db52
+    - path: tests/test_parallax_evaluator_governance.py
+      sha256: fd374ef42343174a5a47e34b33bf8c52a75b8ab6abe0ad82c6b3b4ed673e5f53
+    - path: .github/workflows/parallax-evaluator-governance.yml
+      sha256: 43a66488f91f5ef679b0cd16ff82f356fbe86cb9318bd498fb1722c59f8af181
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-28"
+  limitation_origin: unknown
+  notes: >-
+    Same-model evidence pending independent reproduction. CLEAR v1.0
+    provided earlier sponsor-calibration context only. Initial Lean
+    elaboration errors were corrected without changing the registered
+    cases or scoring. The strict-ranking and evidence-separation
+    extensions, calculator and mutation checks are supplementary.
+    Eight local proof mutations failed with unchanged proofs, including
+    type failures. No assessment of real-world bias or permission is made.

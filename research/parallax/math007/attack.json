@@ -1,0 +1,165 @@
+{
+  "scale": {
+    "counts": {
+      "closed_traps": 18,
+      "local_points": 4508,
+      "misses": 672,
+      "plateau_misses": 192,
+      "spectra": 2260,
+      "strict_traps": 18,
+      "tables": 65534,
+      "two_step_traps": 0
+    },
+    "witnesses": {
+      "closed": {
+        "best": [
+          1,
+          2,
+          2,
+          7
+        ],
+        "best_units": 14063860188099072,
+        "budget": "16",
+        "divisor": 16101494090922240,
+        "local": [
+          0,
+          3,
+          3,
+          6
+        ],
+        "local_units": 14059866735602688,
+        "negative_bits": 447
+      },
+      "misses": {
+        "best": [
+          0,
+          0,
+          6,
+          6
+        ],
+        "best_units": 167674200982378131824640,
+        "budget": "64/3",
+        "divisor": 240928922367448970054400,
+        "local": [
+          1,
+          1,
+          5,
+          5
+        ],
+        "local_units": 167551472109569805803520,
+        "negative_bits": 390
+      },
+      "plateau_misses": {
+        "best": [
+          1,
+          2,
+          2,
+          7
+        ],
+        "best_units": 14063860188099072,
+        "budget": "16",
+        "divisor": 16101494090922240,
+        "local": [
+          0,
+          3,
+          3,
+          6
+        ],
+        "local_units": 14059866735602688,
+        "negative_bits": 447
+      },
+      "strict": {
+        "best": [
+          1,
+          2,
+          2,
+          7
+        ],
+        "best_units": 14063860188099072,
+        "budget": "16",
+        "divisor": 16101494090922240,
+        "local": [
+          0,
+          3,
+          3,
+          6
+        ],
+        "local_units": 14059866735602688,
+        "negative_bits": 447
+      },
+      "worst": {
+        "best": [
+          0,
+          0,
+          6,
+          6
+        ],
+        "best_units": 31070611353600,
+        "budget": "9",
+        "divisor": 37975191654400,
+        "local": [
+          1,
+          1,
+          5,
+          5
+        ],
+        "local_units": 31005199540224,
+        "negative_bits": 6030
+      }
+    },
+    "worst_ratio": "474/475"
+  },
+  "two": {
+    "counts": {
+      "closed_traps": 0,
+      "local_points": 4646,
+      "misses": 352,
+      "plateau_misses": 0,
+      "spectra": 2260,
+      "strict_traps": 0,
+      "tables": 65534,
+      "two_step_traps": 0
+    },
+    "witnesses": {
+      "misses": {
+        "best": [
+          0,
+          0,
+          6,
+          6
+        ],
+        "best_units": 1306905600,
+        "budget": "2",
+        "divisor": 3136573440,
+        "local": [
+          1,
+          1,
+          5,
+          5
+        ],
+        "local_units": 1304163840,
+        "negative_bits": 390
+      },
+      "worst": {
+        "best": [
+          0,
+          0,
+          6,
+          6
+        ],
+        "best_units": 1568286720,
+        "budget": "2",
+        "divisor": 3136573440,
+        "local": [
+          1,
+          1,
+          5,
+          5
+        ],
+        "local_units": 1562803200,
+        "negative_bits": 6030
+      }
+    },
+    "worst_ratio": "285/286"
+  }
+}

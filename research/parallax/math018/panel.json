@@ -1,0 +1,35 @@
+{
+  "certificate_upper_in_trillionths": 46923807,
+  "discrepancies": 0,
+  "prefixes": 956,
+  "samples": [
+    {
+      "degree": 64,
+      "integrated_pass": false,
+      "integrated_upper_in_trillionths": 429080110,
+      "nonpivot": 768,
+      "support_below_minimum": true,
+      "vertex_pass": false,
+      "vertex_upper_in_trillionths": 425770895
+    },
+    {
+      "degree": 128,
+      "integrated_pass": true,
+      "integrated_upper_in_trillionths": 3729392,
+      "nonpivot": 1536,
+      "support_below_minimum": true,
+      "vertex_pass": true,
+      "vertex_upper_in_trillionths": 5300533
+    },
+    {
+      "degree": 256,
+      "integrated_pass": true,
+      "integrated_upper_in_trillionths": 1586,
+      "nonpivot": 3072,
+      "support_below_minimum": true,
+      "vertex_pass": true,
+      "vertex_upper_in_trillionths": 2256
+    }
+  ],
+  "subsets": 672
+}

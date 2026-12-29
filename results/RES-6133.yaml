@@ -1,0 +1,73 @@
+id: RES-6133
+prereg: PRE-6133
+status: reported
+outcome: refutes
+summary: >-
+  The prediction of one exact inspector report failed. All six balanced
+  cuts closed with two retained uses and one common unfolded input shape,
+  but two exact reports split the cases by the first producer visited.
+  Each report was compatible with all three sharing partitions. Anchoring
+  the first definition separated all six. The escape case had one exterior
+  use of an interior producer. All seven assertion graphs remained unresolved.
+  The projected raw inputs distinguish the assignments. Explicit permutations
+  and the partition key agreed on 265720 ordered comparisons across 1456
+  words with anchor settings. Two extraction runs agreed byte for byte.
+  Post hoc, sorting incoming rows gave one report, as did each of 24 common
+  event orders imposed across all six projections. Neither changes the miss.
+  The supplementary two-region example has seven possible partial matchings,
+  two when both producer sets coincide. A temporary swap of the middle
+  arguments of oak compiled but failed the Lean wiring audit as intended.
+reproduction:
+  command: >-
+    From the root run bash research/parallax/orbit129/sharing/check.sh
+    and python -m research.parallax.orbit129.sharing.replay and
+    python -m pytest tests/test_orbit_sharing.py -q.
+    For fresh extraction run python -B -m research.parallax.orbit129.sharing.extract
+    /path/to/leanduet out then python -B -m research.parallax.orbit129.sharing.replay
+    /path/to/leanduet out.
+  environment: >-
+    Python 3.12.16, Lean 4.19.0, Linux x86-64, Liangebra/leanduet
+    9557610c428bfeb0db3030be4f7979d5b3cf86f6. No Mathlib or model inference.
+  artifacts:
+    - path: hypotheses/H-6133.yaml
+      sha256: e2b90826a9e4d41a2757329af052e660479820950d45f3670a95e301f5599b82
+    - path: prereg/PRE-6133.yaml
+      sha256: dd9959ea3af3e1bd737b9f577f2838616c12e7c2941c0fd9caf2d375afc34440
+    - path: research/parallax/orbit129/comparison/compare.py
+      sha256: f985a8df26823e667785ffa914134f39cffd145c76a9c9138e65394b2dc9c7d1
+    - path: research/parallax/orbit129/semantic/extract.py
+      sha256: eba0d5dbe0e450a6aebb91bc1d499f6b0dc71e9fe59c9d3d6a2daa32f00eea86
+    - path: research/parallax/orbit129/sharing/Audit.lean
+      sha256: f36a15c2fb86072adc3bc9abfe1840714a5b23bda67400b1084af16eb075277d
+    - path: research/parallax/orbit129/sharing/Balanced.lean
+      sha256: 076197567cacae4f7e04bca250cc0c42f13c002aa8bc07e3e43e69805df1e594
+    - path: research/parallax/orbit129/sharing/Panel.lean
+      sha256: fad5f1fe834c851a9e6a57006f3f2e1b493ce66ab824a9a4072424adf4af6354
+    - path: research/parallax/orbit129/sharing/README.md
+      sha256: ae69b01b199feebe7eab51422c5fcca4f9234b751b0bab1f6fc3cb4ac4cbeab8
+    - path: research/parallax/orbit129/sharing/Sharing.lean
+      sha256: 4b267997097d1b7fd97360f07db2e393fb71435a829e85dd5742d5e3daa51f6d
+    - path: research/parallax/orbit129/sharing/check.sh
+      sha256: 2d69fa539914e22e00586b1e703e824574552f94a9afbbbfda61daa58563e3bd
+    - path: research/parallax/orbit129/sharing/extract.py
+      sha256: 035bd2781abc1a4774577c9fcaf16b3acde0eed88fafc1278c2187ab5b4cd7e8
+    - path: research/parallax/orbit129/sharing/observations.json
+      sha256: d62a33628e8909a3ec839637216c4ec966ffd5a5ce34f5664ee9661ceac20373
+    - path: research/parallax/orbit129/sharing/replay.py
+      sha256: 6eef9aee7287a0177ccbaa4b27cc7d412598f9a8c49a0bd19cf93b24a3930f03
+    - path: tests/test_orbit_sharing.py
+      sha256: 211a80902d4e9195a87ee8c4bb8e55c17574e1f87ba5685302290420d9bd0807
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-28"
+  limitation_origin: unknown
+  notes: >-
+    Author-run, pending independent reproduction. The sorted, reordered,
+    two-region and mutation controls are exploratory additions. The exact
+    report comparison was scored with list order intact. Lean proves a
+    criterion conditional on aligned sites and coverage, and a sharp bound
+    for the balanced rows. Extraction, comparison and site alignment remain
+    outside those kernel proofs. The separate meta audit reads compiled terms.

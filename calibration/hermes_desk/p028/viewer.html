@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PARALLAX 028 · Invariant strategy discovery</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#020505;color:#f5fbf8;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1020px;margin:auto;padding:22px 5vw 70px}
+#sky{position:fixed;inset:0;z-index:-1}
+header,.controls,.two,.buttons,.line,.summary{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+header,.line,.summary{justify-content:space-between}
+small,header,label,.tag{font:12px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.07em;color:#98b4ae}
+header,b,.mint{color:#85fad2}
+h1{font-size:clamp(34px,6vw,62px);line-height:1.03;letter-spacing:-.055em;margin:30px 0 12px}
+h2{font-size:23px;letter-spacing:-.02em;margin:16px 0 8px}
+p{color:#bfd0cb;max-width:72ch;margin:8px 0 18px}
+button,select{font:15px system-ui;color:#ecf9f6;background:#08130f;border:1px solid #416059;padding:9px 11px;min-height:44px;border-radius:2px;cursor:pointer}
+select{display:block;width:100%;margin-top:4px}
+button:hover,button:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid #85fad2;outline-offset:2px}
+.controls{align-items:end;margin:22px 0}
+label{flex:1;min-width:130px}
+#source{margin-bottom:15px;color:#afbfba;font-size:14px}
+.summary{border-block:1px solid #36554c;padding:12px 0}
+.summary span{display:block;font:22px ui-monospace,monospace;margin:4px 0}
+.two{align-items:stretch;margin:16px 0}
+article{flex:1;min-width:275px;background:#081310f0;border-top:2px solid #85fad2;padding:16px}
+article:last-child{border-color:#ffc989}
+.warm,article:last-child strong{color:#ffc989}
+strong{font:36px/1.1 ui-monospace,monospace;letter-spacing:-.04em;color:#85fad2}
+article small{letter-spacing:.04em}
+.probe{border-top:1px solid #213832;padding:11px 0;display:grid;gap:4px;grid-template-columns:24px auto 44px;align-items:start;font-size:15px}
+.probe span:last-child{text-align:right;font:15px ui-monospace,monospace}
+#difference{margin:12px 0;color:#effdf8}
+#example{color:#85fad2}
+#ruletext{font:14px/1.5 ui-monospace,monospace;color:#dbe9e3}
+table{width:100%;border-collapse:collapse;font:14px ui-monospace,monospace;background:#060d0be8}
+td,th{text-align:right;padding:11px 5px;border-bottom:1px solid #29473d}
+td:first-child,th:first-child{text-align:left}
+th{font-weight:400;color:#9cbbb3}
+details{border-top:1px solid #36554c;margin-top:19px;padding-top:14px}
+summary{cursor:pointer;color:#85fad2}
+@media(max-width:670px){main{padding-top:14px}.controls{gap:10px}label{min-width:43%}header,small,label{font-size:10px}.two{display:grid;grid-template-columns:1fr}article{min-width:0}.summary{gap:5px}.summary span{font-size:18px}select,button{font-size:14px;padding:7px}td,th{font-size:12px}header{gap:5px}h1{margin-top:22px}}
+</style>
+<canvas id="sky" aria-hidden="true"></canvas>
+<main>
+<header>Open Recursion &nbsp; / &nbsp; PARALLAX 028 <button id="motion">Pause stars</button></header>
+<h1>Same fault, different bill.</h1>
+<p>Two operators face identical equipment and prices. Only the letters on their checks differ. Follow the same fault through both decisions, then change a price or a connection.</p>
+<div class="controls">
+<label>Instrument<select id="rig">
+<optgroup label="Healthcare"><option value="ward">Ward tracker</option><option value="imaging">Image archive</option></optgroup>
+<optgroup label="Trading"><option value="replay">Market replay</option><option value="settlement">Settlement</option></optgroup>
+<optgroup label="Construction"><option value="hoist">Hoist telemetry</option><option value="site">Site access</option></optgroup>
+</select></label>
+<label>Change<select id="condition"><option value="base">Original</option><option value="price">One price</option><option value="wire" selected>One wire</option></select></label>
+<label>Fault<select id="fault"></select></label>
+<label>Feedback<select id="arm"><option value="opening">Opening</option><option value="private">Private</option><option value="shared" selected>Shared</option><option value="scrambled">Scrambled</option></select></label>
+<label>Designer<select id="role"></select></label>
+<label>Rule<select id="rule"></select></label>
+</div>
+<div id="source"></div>
+<div class="summary">
+<div><small>Using rule</small><span id="code"></span></div>
+<div><small>Stable tree</small><span id="stable"></span></div>
+<div><small>Minimum worst</small><span id="best"></span></div>
+</div>
+<p id="difference" aria-live="polite"></p>
+<div class="two"><article id="left"></article><article id="right"></article></div>
+<div class="buttons"><button id="swap">Show tie</button><button id="random">Shuffle letters</button><button id="example">Reset example</button></div>
+<h2>What should change?</h2>
+<p id="treatment"></p>
+<table><thead><tr><th>Scenario</th><th>First check</th><th>Optimal first</th><th>Worst</th></tr></thead><tbody id="comparison"></tbody></table>
+<p>Check names in this table use the original lettering. Each scenario has a different, uniquely optimal first check. A strategy passes only if it stays physically identical under every relabeling and reaches minimum worst cost in all three scenarios.</p>
+<details open>
+<summary>Read the strategy</summary>
+<p id="ruletext"></p>
+<p>Each route returns 1 if it covers the fault. The interpreter takes the lowest first key, breaks ties with the second and resolves any remaining tie alphabetically. F estimates the price of buying a fixed set of follow-up checks after seeing the first answer. The interpreter buys one check at a time.</p>
+<p>Try FC to break F ties by current price. Try FG to use price per separated pair. Both pass every held-out instrument in this selected panel. Changing Rule manually is an exploratory comparison.</p>
+</details>
+<details>
+<summary>Recorded benchmark</summary>
+<p>Six roles on three frozen models worked in three industry folds. The shared arm ended with CG or FL in every fold. CG was stable but missed optimal switches. FL obtained minimum worst cost, yet a letter swap changed a later choice.</p>
+<table><tr><th>Condition</th><th>Stable</th><th>Full passes</th></tr>
+<tr><td>Opening</td><td>26 / 36</td><td>5 / 36</td></tr>
+<tr><td>Private</td><td>24 / 36</td><td>2 / 36</td></tr>
+<tr><td>Shared</td><td>24 / 36</td><td>0 / 36</td></tr>
+<tr><td>Scrambled</td><td>24 / 36</td><td>0 / 36</td></tr></table>
+<p>The panel uses fictional workflows and credits. The generator deliberately selects cases with different optimal openings. Stable tree is an all-label property, even when a particular shuffle leaves this fault's path unchanged.</p>
+</details>
+</main>
+<script>
+/* STARS */
+</script>
+<script>
+'use strict';
+const data=/* DATA */null;
+const el=x=>document.getElementById(x), val=x=>el(x).value, letters='ABCDEFG';
+const ids=[0,1,2,3,4,5,6], stations=[0,1,2,3,4];
+const keys={C:'price',B:'largest group size',G:'price per separated pair',N:'price plus worst cheapest next check',F:'price plus the higher cost of the two minimum follow-up batches',L:'displayed letter'};
+const names=()=>data.rigs[val('rig')][1].split('|');
+const getMenu=c=>data.menus[val('rig')+'_'+c];
+for(const seat of data.seats)el('role').add(new Option(seat[0].toUpperCase()+seat.slice(1),seat));
+el('role').add(new Option('Team pick','team'));
+el('role').value='charts';
+el('rule').add(new Option('Recorded','auto'));
+for(const key of data.keys)el('rule').add(new Option(key,key));
+function current(){
+  const fold=data.rigs[val('rig')][0],arm=val('arm'),role=val('role');
+  if(val('rule')!=='auto')return val('rule');
+  return role==='team'?data.teams[fold][arm][2]:data.rules[fold][arm][role];
+}
+function run(menu,rule,order){
+  const checks=menu.checks,hit=(i,s)=>checks[i][1].includes(String(s));
+  const split=(i,S)=>[S.filter(s=>!hit(i,s)),S.filter(s=>hit(i,s))];
+  const useful=S=>ids.filter(i=>split(i,S).every(g=>g.length));
+  function batch(S){
+    if(S.length<2)return 0;
+    const options=useful(S);
+    let best=Infinity;
+    for(let mask=1;mask<(1<<options.length);mask++){
+      const set=options.filter((_,j)=>mask&(1<<j));
+      const fee=set.reduce((v,i)=>v+checks[i][0],0);
+      if(fee<best&&new Set(S.map(s=>set.map(i=>Number(hit(i,s))).join(''))).size===S.length)best=fee;
+    }
+    return best;
+  }
+  function rank(i,S){
+    const fee=checks[i][0],g=split(i,S);
+    const score=k=>{
+      if(k==='C')return fee;
+      if(k==='B')return Math.max(...g.map(s=>s.length));
+      if(k==='G')return 12*fee/(g[0].length*g[1].length);
+      if(k==='N')return fee+Math.max(...g.map(s=>s.length===1?0:Math.min(...useful(s).map(j=>checks[j][0]))));
+      if(k==='F')return fee+Math.max(...g.map(batch));
+      return order.indexOf(i);
+    };
+    return [score(rule[0]),score(rule[1]),order.indexOf(i)];
+  }
+  const paths=stations.map(()=>[]),fees=stations.map(()=>0);
+  function build(S){
+    if(S.length===1)return S[0];
+    const options=useful(S).map(i=>[i,...rank(i,S)]);
+    options.sort((a,b)=>a[1]-b[1]||a[2]-b[2]||a[3]-b[3]);
+    const i=options[0][0];
+    for(const s of S){paths[s].push([i,Number(hit(i,s))]);fees[s]+=checks[i][0]}
+    return [i,...split(i,S).map(build)];
+  }
+  const tree=build(stations);
+  return {paths,fees,tree,order,worst:Math.max(...fees)};
+}
+function panel(id,title,result,m,s){
+  const routes=result.paths[s].map(([i,b])=>{
+    const [fee,path]=m.checks[i],n=path.split('').map(j=>names()[j]).join(' + ');
+    return '<div class="probe"><b>'+letters[result.order.indexOf(i)]+'</b><span>'+n+' → '+b+'</span><span>+'+fee+'</span></div>';
+  }).join('');
+  el(id).innerHTML='<div class="line"><small>'+title+'</small><strong>'+result.fees[s]+'</strong></div><p>Credits for this fault · '+result.worst+' worst</p>'+routes;
+}
+function paint(shuffle=false){
+  const m=getMenu(val('condition')),code=current(),order=[...ids],s=Number(val('fault'));
+  const tied=m.swaps[code],pair=tied.length?tied:['F','G'];
+  const [a,b]=pair.map(x=>letters.indexOf(x));
+  if(shuffle){
+    for(let i=6;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
+  }else [order[a],order[b]]=[order[b],order[a]];
+  const left=run(m,code,ids),right=run(m,code,order);
+  el('code').textContent=code;el('best').textContent=m.best;
+  el('stable').textContent=tied.length?'No':'Yes';
+  el('source').textContent='Held out '+data.rigs[val('rig')][0]+' · '+(val('rule')==='auto'?'Recorded choice':'Manual rule comparison');
+  el('difference').textContent=names()[s]+' fault · '+left.fees[s]+' → '+right.fees[s]+' credits. '+(JSON.stringify(left.tree)===JSON.stringify(right.tree)?'Same physical tree.':'The physical tree changed.');
+  panel('left','Original labels',left,m,s);
+  panel('right',shuffle?'Random labels':'Swap '+pair.join(' and '),right,m,s);
+  el('swap').textContent='Swap '+pair.join(' and ');
+  el('ruletext').textContent=code+' ranks by '+keys[code[0]]+', then '+keys[code[1]]+'.';
+  const base=getMenu('base'),price=getMenu('price'),wire=getMenu('wire');
+  const i=ids.find(x=>base.checks[x][0]!==price.checks[x][0]);
+  const j=ids.find(x=>base.checks[x][1]!==wire.checks[x][1]);
+  const route=x=>x.checks[j][1].split('').map(h=>names()[h]).join(' + ');
+  el('treatment').textContent='The price change moves check '+letters[i]+' from '+base.checks[i][0]+' to '+price.checks[i][0]+(price.checks[i][0]===1?' credit.':' credits.')+' The separate wiring change takes check '+letters[j]+' from '+route(base)+' to '+route(wire)+' at the original price.';
+  el('comparison').innerHTML=['base','price','wire'].map((c,i)=>{
+    const j=getMenu(c),r=run(j,code,ids);
+    return '<tr class="'+(c===val('condition')?'mint':'')+'"><td>'+['Original','Price','Wire'][i]+'</td><td>'+letters[r.tree[0]]+'</td><td>'+j.first+'</td><td>'+r.worst+'</td></tr>';
+  }).join('');
+}
+function refresh(){
+  el('fault').replaceChildren(...names().map((n,i)=>new Option(n,i)));
+  el('fault').value='2';paint();
+}
+document.querySelectorAll('select').forEach(e=>e.onchange=()=>paint());
+el('rig').onchange=refresh;
+el('swap').onclick=()=>paint();
+el('random').onclick=()=>paint(true);
+el('example').onclick=()=>{
+  for(const [k,v] of Object.entries({rig:'ward',condition:'wire',arm:'shared',role:'charts',rule:'auto'}))el(k).value=v;
+  refresh();
+};
+refresh();
+</script>
+</html>

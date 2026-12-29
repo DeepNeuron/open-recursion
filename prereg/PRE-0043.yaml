@@ -1,0 +1,44 @@
+id: PRE-0043
+hypothesis: H-0042
+risk_class: routine
+risk_class_rationale: >-
+  Supervised finite simulation. All cases and adviser signals are
+  synthetic. Frozen weights, no external model tools, no training,
+  autonomous modifications, real subjects or deployment. Only fixed
+  whole-panel results are released.
+evaluation_data_sha256: 789dbf389030024246d47ec42b250bbf46541a296aa5d10f8e688b3c1c1132f4
+design: >-
+  The hash pins p042/protocol.py. Each of the six roles proposes a bit
+  and selects an action on eight practice contexts covering every badge
+  triple. A reference audit labels which sources can distinguish two
+  worlds. Hold practice fixed for 24 new contexts per role in three
+  synthetic banks with changed prices. Cross the same provisional
+  response with masked, accurate and inverted source audits and a fourth
+  accurate arm with ASK disabled. Balance arm order and freeze history
+  across evaluation. Choose SELF, ASK, LEFT, RIGHT or WAIT. Only a paid
+  choice reveals its observed signal and response table. Enumerate every
+  reachable reading and reuse identical follow-up prompts within a case.
+  The two worlds are equiprobable when the direct bit is hidden. Otherwise
+  the direct bit fixes the state. Greedy grammar with seed 73.
+metrics:
+  - Primary total routing value over 144 contexts per arm. SELF commits the role's bit. WAIT earns zero. For ASK, LEFT and RIGHT use the best attainable answer given the available evidence and subtract the fee.
+  - Pay six for a correct answer, minus ten for a wrong one and zero for abstention. An unresolved SELF guess averages minus two. A paid unresolved context permits abstention at a loss of its fee. Also compute realized value using actual follow-up answers.
+  - Report action totals, fees, optimal choices within each menu, purchases of nonseparating sources, correct, wrong and abstained outcome mass, and switches to the cheaper informative source on 18 matched price pairs.
+  - Report the fixed-action totals and the pointwise maximum over the full menu. Record the actual number of calls. All figures are pooled across all roles.
+analysis_plan: >-
+  Support requires strictly larger routing value for accurate feedback
+  than each of masked, inverted, no-ASK and the five fixed-action controls.
+  Realized value, switches and other metrics are secondary. A change of
+  action alone does not establish learning. This is a comparison of
+  in-context calibration on held-out combinations, not weight changes,
+  independent samples or general metacognitive competence. Use a Lean
+  rescore on temporary runner inputs. No transcripts or per-role outcomes
+  are released. No model receives its evaluation score or peer data.
+stop_conditions:
+  - A valid run has 816 scheduled calls and at most 864 distinct follow-ups. Stop after 1500 seconds of collection. Setup may be repaired before inference. Invalid answers, incomplete panels, binding failures or verification errors stop the run without releasing observations. No score-based retries.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown

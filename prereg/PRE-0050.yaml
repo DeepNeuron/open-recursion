@@ -1,0 +1,32 @@
+id: PRE-0050
+hypothesis: H-0046
+risk_class: routine
+risk_class_rationale: >-
+  Bounded synthetic 15x15 2D maze training on local Apple Silicon hardware with
+  deterministic BFS evaluation.
+design: >-
+  Headline v1 experiment (local ID PRE-NANO-004): tighten local spatial core to
+  a single 1-hop block (n_core=1, window_radius=1, 3x3 local 2D-RoPE attention +
+  3x3 dwconv) with bounded fixed-point Recall-Injection and contraction
+  regularizer. Train 2.50M Looped (2,498,561 params, 8.52x smaller) vs 21.28M
+  Flat (21,277,069 params) for 1200 steps (bs=64, seed=42) strictly on solvable
+  mazes L <= 16 (0 impossible mazes in training). Evaluate ID, OOD-Med, OOD-Hard,
+  Mixed across K in [4..64], interactive bs=1 adaptive early-exit vs K=48, and
+  zero-shot abstention on both ID+Impossible and OOD-Med+Impossible mixes.
+metrics:
+  - Exact BFS accuracy across K in [4, 8, 12, 16, 24, 32, 48, 64] and wall-clip rate.
+  - Interactive bs=1 adaptive early-exit speedup vs fixed K=48 and retention.
+  - Zero-shot 1-wall-blocked impossible-maze AUROC and 80/20 selective error reduction on both ID+Impossible and OOD-Med+Impossible.
+analysis_plan: >-
+  Verify all splits with exact BFS oracle, report both ID+Impossible and
+  OOD-Med+Impossible abstention numbers transparently alongside OOD-Hard (L=30..50)
+  results, and export real checkpoint trajectories for inspection.
+stop_conditions:
+  - Stop on NaN/divergence; preserve full 8/8 cumulative denominator and all open limitations.
+provenance:
+  author: ryan-bethencourt
+  requested_by: ryan-bethencourt
+  model_version: Antigravity (Gemini)
+  date: "2026-12-27"
+  limitation_origin: declared-constraint
+  notes: Mirrors local record PRE-NANO-004 (runs 7-8 of 8 cumulative runs).

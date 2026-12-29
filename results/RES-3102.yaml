@@ -1,0 +1,32 @@
+id: RES-3102
+prereg: PRE-3102
+status: reported
+outcome: supports
+summary: >-
+  PARALLAX-MATH-002. Across 11656951 enumerated inputs with multiplicity,
+  10083222 were outside the allowed range and 1440697 were constant.
+  The other 133032 had zero strict violations and 128 ties for the unit
+  constant. Both exact evaluations agreed. The lowest stored cubic
+  ratios at n=16,32,64 were about 1.815, 1.314, 1.139 respectively.
+  This supports the finite panel claim only. Separate analytic work
+  in PROOF.md gives restricted results, counterexamples to weakened
+  matrix tests and an obstruction to a uniform fourth-moment assumption.
+  The general Song–Yue lower bound is unresolved here.
+reproduction:
+  command: python3 research/parallax/math002/search.py
+  environment: Linux x86_64, CPython 3.12 standard library. Compare stdout with panel.json.
+  artifacts:
+    - path: research/parallax/math002/search.py
+      sha256: 5401f6369f28e7a7819d0dc84104eeda868c31462d426e05110cc9c5801a2b27
+    - path: research/parallax/math002/oracle.py
+      sha256: de83c920b7ff7eb0b5ddc8143423b9001e2f66a5e999b4fe654f5e630312d102
+    - path: research/parallax/math002/panel.json
+      sha256: 53c41ec33b82446804b010e0df6661cfa00109702d1f2a24a8679eca60965fc6
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown
+  notes: Both methods share an input enumerator and author. No external reproduction.

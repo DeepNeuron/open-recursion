@@ -1,0 +1,36 @@
+id: PRE-3119
+hypothesis: H-3119
+risk_class: routine
+risk_class_rationale: Finite sign polynomials, formal lemmas and local exact enumeration.
+design: >-
+  The motivating degree-128 calculation and a ten-spin pilot were
+  explored before this plan. Recheck the degree-128 flip and diagonal
+  observables. On four logical signs with even levels 2 and 4 and
+  weights (1/3)^j, enumerate the eight-spin lift, comparing direct
+  integrated amplitudes with Fourier predictions. For a new negative
+  control use seven Fano points, 256 logical addresses with 17 copies
+  of a 15-row design and one common all-defect row. Compare zero or
+  line defects to singleton or all-point defects. Use a uniform
+  eight-bit pad, complementary data orientations, paired address bits
+  and paired dual-rail labels to make distinct data words. Check
+  conditional mask counts, two-site statistics and variance retained
+  by the specified matching. Separately exhaust the balanced Boolean
+  functions on four signs and the three pairings for projection
+  energy, degree, influence and replica identities.
+metrics:
+  - Exact equalities, distinct words, retained fractions, comparison counts and failed cases.
+analysis_plan: >-
+  Require agreement on both representations, identical one- and
+  two-site statistics of the full real amplitude states for the
+  design, and survival 17/32 versus zero. Check the inequalities
+  including zero projected variance. The all-degree extension is
+  a written argument. No empirical extrapolation to Song–Yue.
+stop_conditions:
+  - Stop on disagreement and retain the witness. Report any failed checks and changes.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown
+  notes: Same-author adversarial tests. The design is known in advance.

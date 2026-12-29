@@ -1,0 +1,30 @@
+id: PRE-3118
+hypothesis: H-3118
+risk_class: routine
+risk_class_rationale: Finite sign sums and exact moment calculations.
+design: >-
+  Use even Walsh levels 2 through d with coefficient a^k on each
+  k-mask. On n=5,7,9 signs with d=2,4 and a=1/2, compare integrated
+  derivative energy from a Hamming weight recurrence with direct
+  signed mask sums on every input. Check projected fractions for
+  every subset of the nonpivot signs, and all ordered path prefixes
+  admitting a next label for the same examples. For even d=64,128,256
+  and N=n-1=12d (a=1/4), measure exact vertex and integrated leakage
+  off the event |sum of N signs| >= (6/5)sqrt(dN), recording any
+  failure of the 1/10000 target. Check the rational error certificate
+  at d=512 with N >= 100d and a squared equal to 3d/(4N).
+metrics:
+  - Counts of subsets and prefixes, exact comparisons, and outward rounded rational leakage bounds.
+analysis_plan: >-
+  Require agreement on the exact calculations and a successful
+  d=512 certificate. The three smaller degrees probe outside the
+  theorem range and may fail. No claim about constant variance.
+stop_conditions:
+  - Stop the registered panel on disagreement and retain the witness. Report any failures or interrupted calculations.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown
+  notes: Same-author calculations using independent representations.

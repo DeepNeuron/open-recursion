@@ -1,0 +1,20 @@
+id: H-3524
+class: scientific-hypothesis
+statement: >-
+  A routed interaction can reverse on every ABAB loop and be hidden
+  from either bank separately. For the proposed cubic Boolean gadget,
+  grouping its Walsh mask probabilities by external incidences after
+  internal equality tests has Euclidean norm at most one half. This
+  would allow exponential suppression of block parity readouts under
+  disjoint composition even with blocks crossing gadgets.
+status: preregistered
+stated_by: codex-gpt-6
+falsification_criteria:
+  - A failed bank or reversal identity or a local partial partition with squared norm above one quarter.
+prereg: [PRE-3524]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown

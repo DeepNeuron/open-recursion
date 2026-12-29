@@ -1,0 +1,17 @@
+id: H-0015
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  On PRE-0014's faulty, disclosed 24 tapes, ranking AI specialists by
+  prior task performance yields more newly supported correct decisions
+  per simulated dollar and per acquisition minute than the cheapest AI.
+falsification_criteria:
+  - Lower efficiency on both metrics refutes this prediction. Mixed signs, ties or undefined rates are inconclusive.
+prereg: [PRE-0014]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-26"
+  limitation_origin: unknown
+  notes: Fixed exercise on previously published market tapes with new provider tasks.

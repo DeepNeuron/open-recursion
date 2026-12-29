@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PARALLAX-020 · The hidden state</title>
+<style>
+:root{color-scheme:dark;--line:#293748;--mint:#7ff5cf;--frost:#a7cbff;--gold:#ffc98b;--grey:#a6b4c6}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 30% 2%,#10243985,transparent 52%),#010306;color:#eaf2ff;font:16px/1.48 system-ui}
+#sky{position:fixed;inset:0;z-index:-1;pointer-events:none}
+main{width:min(1050px,94%);margin:auto;padding:18px 0 44px}
+header,nav,.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+header{border-bottom:1px solid var(--line);padding-bottom:16px}
+header b,.push{margin-right:auto}
+header i,.mint{color:var(--mint);font-style:normal}
+.amber{color:var(--gold)}
+h1{font-size:clamp(32px,5vw,54px);letter-spacing:-.048em;line-height:1.05;margin:26px 0 12px}
+h2{font-size:20px;letter-spacing:-.02em;margin:0}
+p{margin:7px 0 14px;max-width:83ch;color:#c1cede}
+small,.tag,code{font:13px/1.48 ui-monospace,monospace;color:var(--grey)}
+.tag{letter-spacing:.055em;color:var(--mint);font-size:12px}
+code{color:var(--frost);font-size:15px}
+button,select,input{font:14px system-ui;color:#eff6ff;border-radius:5px;border:1px solid #425369;background:#0b1624;padding:10px 13px;max-width:100%}
+button,select{cursor:pointer}
+button:hover,select:hover{border-color:var(--mint)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid white;outline-offset:2px}
+button.primary,button[aria-pressed=true]{background:var(--mint);border-color:var(--mint);color:#071b1c;font-weight:600}
+section{border:1px solid var(--line);padding:18px;background:#07111df5;border-radius:9px}
+.duo{display:grid;grid-template-columns:1.04fr 1fr;gap:14px;margin:16px 0;align-items:start}
+.duo>section{min-width:0}
+#challenge{background:linear-gradient(145deg,#102536f5,#07121ff5)}
+#equation{font:24px ui-monospace,monospace;letter-spacing:-.03em;color:var(--mint)}
+#expr{flex:1;min-width:130px;font:16px ui-monospace,monospace}
+.keys{margin:10px 0 15px;gap:6px}
+.keys button{font:16px ui-monospace,monospace;padding:6px 10px;flex:1}
+.inset{padding:13px 15px;border-left:3px solid var(--mint);background:#0e2b2a;margin:15px 0 8px}
+#answer{font-weight:600}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;text-align:right}
+th,td{padding:5px 9px;border-bottom:1px solid var(--line)}
+th{font:13px ui-monospace,monospace;color:var(--grey)}
+td{font-size:15px}
+td:first-child,th:first-child{text-align:left}
+td small,th span{display:block}
+#measures td{font:14px ui-monospace,monospace;padding:5px 8px}
+#measures tr:nth-child(even){background:#101d2d}
+#measures td:nth-child(5){color:var(--mint);font-weight:bold}
+#measures td:last-child{color:var(--frost)}
+#measures.raw td:last-child,#measures.raw th:last-child{display:none}
+#reveal,#results{margin:16px 0}
+#results{background:#07121df5}
+#results h2{margin-top:4px}
+#match td{font:14px ui-monospace,monospace}
+#match tr:nth-child(2n) td{border-bottom:1px solid #607487}
+#agent{margin-left:auto}
+#trace{padding:10px 0}
+#matrix{margin-bottom:12px}
+#matrix tr.chosen{background:#142d32}
+#matrix td:nth-child(2){font:14px ui-monospace,monospace;text-align:left}
+#matrix th:nth-child(2){text-align:left}
+#matrix th,#matrix td{padding:10px 6px}
+summary{color:var(--frost);cursor:pointer;margin:14px 0}
+[hidden]{display:none!important}
+@media(max-width:735px){
+ header .tag{order:3;width:100%}
+ .duo{grid-template-columns:1fr}
+ section{padding:12px}
+ select,button{flex:auto;padding:9px 8px;font-size:13px}
+ td,th,#matrix td:nth-child(2),#match td{font-size:11px;padding:6px 2px}
+ #matrix td:nth-child(2){max-width:96px;overflow-wrap:anywhere}
+ #matrix th,#matrix td{padding:8px 2px}
+ small,td small{font-size:11px}
+ #equation{font-size:18px}
+ h2{font-size:18px}
+ #measures td{padding:4px 8px}
+}
+</style>
+<canvas id="sky" aria-hidden="true"></canvas>
+<main>
+<header><b><i>✦</i> Open Recursion</b><span class="tag">PARALLAX-020 / ONTOLOGICAL EXPANSION</span><button id="motion">Pause stars</button></header>
+<h1>What did the old model miss?</h1>
+<p>Our instrument expects response <code>Y = X</code>. Before applying drive X, the lab sets three preparation channels A, B and C. Can you find a state that explains the readings and predicts a new experiment?</p>
+<nav>
+<select id="world" aria-label="Experiment"></select>
+<select id="panel" aria-label="Presentation"><option value="native">Original channels</option><option value="rotated">Relabeled + reversed rows</option></select>
+<select id="arm" aria-label="Data shown"><option value="raw">Raw readings</option><option value="gap">Show gap Y − X</option></select>
+<button id="next" class="push">Next experiment →</button>
+</nav>
+<div class="duo">
+<section>
+<div class="row"><h2 class="push">Lab notebook</h2><small id="sample"></small></div>
+<p>Each row is a separate preparation.</p>
+<table id="measures"><thead><tr><th>X</th><th>A</th><th>B</th><th>C</th><th>Y</th><th>Gap</th></tr></thead><tbody id="readings"></tbody></table>
+</section>
+<section id="challenge">
+<span class="tag">YOUR HYPOTHESIS</span>
+<h2>Define the missing state S</h2>
+<p>Use the three channels, zero and the operations below. Enclose every operation in parentheses, at most two levels deep. Try <code>(A+C)</code> for the syntax.</p>
+<div class="row"><span id="equation">Y = X +</span><input aria-label="Proposed state formula" maxlength="40" id="expr" placeholder="S" autocomplete="off" spellcheck="false"></div>
+<div id="keys" class="keys row"></div>
+<div class="row"><button class="primary" id="submit">Test formula</button><button id="keep">Keep Y = X</button><button id="unknown">Insufficient evidence</button></div>
+<div id="reply" role="status" class="inset" hidden><div id="answer"></div><div id="why"></div></div>
+<p id="prompt">The same readings went to six AI roles. They had to commit to an equation before seeing any test inputs.</p>
+<button id="skip">Reveal the law and agent results ↓</button>
+<details><summary>What counts as discovering a state?</summary>
+<p>A valid formula must give the right response across all 27 preparations. Different spellings count together. The AI must also predict six new readings directly, then pass both tests after a change of labels and row order.</p>
+<p>The apparatus is synthetic. Only the six discovery cases and the no-change control have unique equations in this language. The notebook also includes two cases where a single law is unjustified.</p>
+</details>
+</section>
+</div>
+<div id="details" hidden>
+<section id="reveal">
+<span class="tag" id="kind"></span>
+<h2 id="law"></h2>
+<p id="lesson"></p>
+<div id="testArea">
+<div class="row"><h2 class="push">Three interventions</h2><select id="agent" aria-label="Inspect one role"></select></div>
+<p id="trace"></p>
+<table id="match"><thead><tr><th>Run</th><th>X</th><th>A</th><th>B</th><th>C</th><th>True Y</th><th>Agent<span>formula</span></th><th>Agent<span>direct</span></th><th>You</th></tr></thead><tbody id="testrows"></tbody></table>
+<p>Each pair changes one preparation channel while keeping the drive fixed. The formula column comes from executing the agent’s locked state. Direct answers came from a separate model call.</p>
+</div>
+</section>
+<section id="results">
+<h2>Six roles, three local models</h2>
+<p id="summary"></p>
+<table id="matrix"><thead><tr><th>Role</th><th>Commitment</th><th>Observed<span>/ 12</span></th><th>Unseen<span>/ 15</span></th><th>Direct<span>/ 6</span></th><th>Effects<span>/ 3</span></th></tr></thead><tbody id="agents"></tbody></table>
+<small>All agent responses are recorded. A dash means no executable formula or no applicable forecast. A correct guess without a law earns no discovery credit.</small>
+<div class="inset" id="overall"></div>
+<p id="baselines"></p>
+</section>
+</div>
+<small id="foot"></small>
+</main>
+<script>
+/* STARS */
+</script>
+<script>
+const data=/* DATA */null;
+const el=id=>document.getElementById(id);
+const world=()=>el("world").value,panel=()=>el("panel").value,arm=()=>el("arm").value;
+const exp=()=>data.panels[panel()][world()];
+const result=()=>data.result.arms[arm()];
+const rows=()=>result().rows[world()];
+const response=seat=>rows()[seat][panel()==="native"?0:1];
+const present=p=>panel()==="native"?p:[p[2],p[0],p[1]];
+const idx=p=>(p[0]+1)*9+(p[1]+1)*3+p[2]+1;
+const mNames={qwen:"Qwen2.5 0.5B",qwen3:"Qwen3 0.6B",smol:"SmolLM2 360M"};
+const title={lag:"Preparation contrast",coupling:"Coupled inputs",gate:"Gated contrast",energy:"Difference of squares",sum_gate:"Gated sum",triple:"Three-way coupling",null:"The original model holds",alias:"Two sensors always moved together",omitted:"The same inputs produced different readings"};
+let manual=null;
+function load(){
+ const r=exp();
+ el("sample").textContent=r.rows.length+" OBSERVATIONS";
+ el("measures").className=arm();
+ el("readings").innerHTML=r.rows.map(row=>"<tr>"+row.map(n=>"<td>"+n+"</td>").join("")+"</tr>").join("");
+ manual=null;el("expr").value="";el("reply").hidden=true;el("details").hidden=true;el("prompt").hidden=false;
+}
+function test(action){
+ const r=exp(),input=el("expr").value.replace(/\s/g,"").toUpperCase();
+ el("reply").hidden=false;
+ if(action==="rule"&&!Object.hasOwn(data.formulas,input)){
+  el("answer").textContent="Check the formula";
+  el("why").textContent="Use A, B, C, 0 and up to two levels of parenthesized operations.";
+  return;
+ }
+ manual=action==="unknown"?null:data.functions[data.formulas[action==="keep"?"0":input]];
+ const correct=action==="unknown"?r.fits.length!==1:action==="keep"?world()==="null":
+  r.target!==null&&world()!=="null"&&manual===data.functions[r.target];
+ const n=manual?r.rows.filter(x=>manual[idx(x.slice(1,4))]===x[5]).length:0;
+ el("answer").textContent=correct?"Correct commitment":"Revisit the hypothesis";
+ el("why").textContent=(manual?n+" of "+r.rows.length+" readings explained. ":"")+(
+  !r.fits.length?"No function of the recorded channels fits.":r.fits.length>1?"Several distinct functions fit.":world()==="null"?"No additional state was needed.":"There is one matching behavior in the language.");
+ el("prompt").hidden=true;reveal(false);
+}
+function reveal(scroll){
+ const r=exp(),w=world(),names=r.fits,determined=names.length===1;
+ el("details").hidden=false;el("testArea").hidden=!determined;
+ el("kind").textContent=title[w].toUpperCase();
+ el("law").textContent=determined?(w==="null"?"Y = X":"Y = X + "+names[0]):names.length?names.length+" different behaviors fit":"No compatible state";
+ el("lesson").textContent=determined?"The symbolic search tested 8,116 formulas and grouped them into 588 distinct behaviors. Only one matched every observation. The formula shown is one way to express it.":
+  names.length?"Compatible states include "+names.join(", ")+". A separate search recommends setting (A, B, C) to ("+r.suggestion.point.join(", ")+"). After measuring Y − X, at most "+r.suggestion.worst_remaining+" possibilities would remain.":"For identical recorded inputs, a hidden preparation changes the response. Recheck the instrument or request another measurement. More algebra on the same channels cannot remove this contradiction.";
+ if(determined){
+  const seat=el("agent").value,a=response(seat);
+  el("trace").textContent=seat+" committed to "+a.proposal+" and predicted "+a.direct_hits+" of six new readings correctly.";
+  el("testrows").innerHTML=data.held.slice(0,6).map((i,j)=>{
+   const p=present(data.grid[i]),x=data.drive[i],y=x+data.functions[r.target][idx(p)];
+   const grade=v=>'<td class="'+(v==null?"":v===y?"mint":"amber")+'">'+(v??"—")+'</td>';
+   return "<tr><td>"+(1+Math.floor(j/2))+(j%2?"b":"a")+"</td>"+[x,...p,y].map(n=>"<td>"+n+"</td>").join("")+grade(a.executed?.[j])+grade(a.direct[j])+grade(manual?x+manual[idx(p)]:null)+"</tr>";
+  }).join("");
+ }
+ el("summary").textContent=(arm()==="gap"?"With the computed gap":"With raw readings")+" · "+(panel()==="native"?"original order":"rotated channels and reversed row order");
+ el("agents").innerHTML=Object.keys(rows()).map(seat=>{
+  const a=response(seat),v=a.action==="UNKNOWN"?null:a;
+  return '<tr class="'+(determined&&el("agent").value===seat?"chosen":"")+'"><td>'+seat+'<small>'+mNames[data.result.models[seat]]+'</small></td><td>'+a.proposal+'</td>'+[v?.train,v?.test,a.direct_hits,a.effect_hits].map(n=>"<td>"+(n??"—")+"</td>").join("")+"</tr>";
+ }).join("");
+ const d=result().discovery;
+ el("overall").textContent="Across six hidden laws · "+d.paired_rule+"/36 paired state recoveries · "+d.paired_joint+"/36 with all six direct forecasts correct in both presentations.";
+ el("baselines").textContent="Executing the agent proposals earned "+d.test+"/1,080 correct held-out readings with abstentions scored as misses. Keeping the original law earned "+data.result.baselines.keep.test+". Exhaustive search earned "+data.result.baselines.search.test+".";
+ if(scroll)el("reveal").scrollIntoView({block:"start"});
+}
+Object.keys(data.panels.native).forEach((w,i)=>el("world").add(new Option("Sample 0"+(1+i),w)));
+for(const seat of Object.keys(data.result.models))el("agent").add(new Option("Inspect "+seat,seat));
+for(const char of ["A","B","C","0","+","−","×","(",")","⌫"]){
+ const button=document.createElement("button");button.textContent=char;
+ button.onclick=()=>{const e=el("expr");e.value=char==="⌫"?e.value.slice(0,-1):(e.value+(char==="×"?"*":char==="−"?"-":char)).slice(0,40)};
+ el("keys").append(button);
+}
+el("submit").onclick=()=>test("rule");
+el("keep").onclick=()=>test("keep");
+el("unknown").onclick=()=>test("unknown");
+el("skip").onclick=()=>reveal(true);
+el("agent").onchange=()=>reveal(false);
+el("expr").onkeydown=e=>{if(e.key==="Enter")test("rule")};
+el("next").onclick=()=>{const w=el("world");w.selectedIndex=(w.selectedIndex+1)%w.options.length;load()};
+for(const id of ["world","panel","arm"])el(id).onchange=load;
+el("foot").textContent=data.result.usage.calls+" local model calls · 216 proposals locked before 168 forecast calls. Controls and held-out keys are embedded in this offline replay.";
+load();
+</script>
+</html>

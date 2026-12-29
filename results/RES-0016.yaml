@@ -1,0 +1,57 @@
+id: RES-0016
+prereg: PRE-0019
+status: reported
+outcome: refutes
+summary: >-
+  H-0020 required one joint success in 36 raw role-law pairs. No role
+  recovered a hidden state. The gap-assisted arm also scored zero.
+  The 72 raw proposals included 47 UNKNOWN, one KEEP and 24 STATE
+  expressions equivalent to zero. None used a preparation input.
+  Search identified all seven determinate functions and correctly
+  withheld on both negative controls under both presentations.
+  Direct prediction, intervention and control tables are in
+  calibration/hermes_desk/p020/README.md.
+reproduction:
+  command: >-
+    python -m calibration.hermes_desk.p020.benchmark for replay.
+    For a fresh log at d73f7bd286b6ccd553d82a19834176f28213a867 run
+    timeout 1200 python -m calibration.hermes_desk.p020.collect
+    /path/to/llama-server /path/to/weights fresh.jsonl with the
+    pinned parent setup. Pass fresh.jsonl to the published benchmark.
+  environment: >-
+    Python 3.12.16 on Linux x86_64. Hermes Agent 0.19.0 auxiliary
+    client, llama.cpp b6062 CPU with four threads and one slot per
+    server. Context 8192, greedy constrained responses, seed 73.
+    Qwen2.5 0.5B Q4_K_M, Qwen3 0.6B Q8_0 and SmolLM2 360M Q8_0.
+    216 proposals followed by 168 forecasts. No agent tools.
+  artifacts:
+    - path: calibration/hermes_desk/benchmark.py
+      sha256: 3c9d1eb103501b263b1326c5537c4036d994134a5d2ccb269b44d271bc60770e
+    - path: calibration/hermes_desk/collect.py
+      sha256: 171b26913f11d7c519748a546e1f0c271cde0820f5da9f422f8e98062255cce2
+    - path: calibration/hermes_desk/p020/laws.py
+      sha256: 55c41687a39a82731cd101206ec2a794d39a841a063ac12d1627ed326b3a0e36
+    - path: calibration/hermes_desk/p020/protocol.py
+      sha256: e2b30934e892b3571fcd9c854792738ffb9d3ee8e2ca172369420c485a372df3
+    - path: calibration/hermes_desk/p020/collect.py
+      sha256: c72d3ad2c8c5bc2bff16072e965a8cb5a63d66980a2200d2af96d4b8db487d99
+    - path: calibration/hermes_desk/p020/calls.jsonl
+      sha256: 9d20b4f0c50f96d821d7401e9efc278d916af3455cc32d238539bba84c91ce6d
+    - path: calibration/hermes_desk/p020/benchmark.py
+      sha256: 3c7948709d0a270ddc3de0adfdeaf070495cb8f6351f61444b4b77721d092e83
+    - path: calibration/hermes_desk/p020/diagnostics.py
+      sha256: 6fa18a925594609ec0f4c2a0a47edc0dbce68c7e004983eed76d3b0e802473a4
+    - path: calibration/hermes_desk/p020/view.py
+      sha256: 986e3f1c0ce6df210d9fd6fa6e5684b2920e763e0c4913b727eb365e18014864
+    - path: calibration/hermes_desk/p020/viewer.html
+      sha256: 20b15ffdea2a8018d4423ae2d316aabce8aa29987b3bbd0833c6eb06af3cc391
+    - path: playground/parallax/stars.js
+      sha256: 61074ca77e4142392355581cab7f46ceb8a77c390b783aabfdcc757429891f84
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-26"
+  limitation_origin: unknown
+  notes: Designer-run finite experiment. Interactive replay and next-experiment suggestion added as diagnostics.

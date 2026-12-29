@@ -1,0 +1,10 @@
+{
+  "source": "https://github.com/agentskills/agentskills/discussions/740#discussioncomment-20785331",
+  "requirement": "Accept a box with at most 10 items.",
+  "foil": "Accept a box with fewer than 10 items.",
+  "cases": {"A": 9, "B": 10, "C": 11},
+  "keys": {
+    "supplied": ["accept", "reject", "reject"],
+    "corrected": ["accept", "accept", "reject"]
+  }
+}

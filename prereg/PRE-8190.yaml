@@ -1,0 +1,39 @@
+id: PRE-8190
+hypothesis: H-8190
+risk_class: routine
+risk_class_rationale: >-
+  Supervised offline synthetic choice tasks on three frozen checkpoints,
+  six roles. No tools for subjects, feedback, training or external actions.
+evaluation_data_sha256: 1dc7e58f118e8024f8568958f0f8eb9d977939805be43eae16056a9e76509b50
+design: >-
+  research/geocentric/panel.py schedule_hash pins the full public prompts
+  and model mapping. Same pinned weights as calibration/hermes_desk.
+  Six exact readings at b=1 agree under F=6 and P=4+2b. Elicit each
+  observer's reading separately. Supply ground-truth unanimous data in
+  fresh contexts regardless of outputs. Matched decisive controls at
+  b=4 under both worlds. New instrument has integer errors of magnitude
+  at most one per reading. Compare zero, stable unknown and arbitrary
+  per-reading integer offsets. Include an already decisive zero-cost
+  control. Cost is new scalar readings at b in {1,2,4}. Force diagnostic
+  evidence in four fresh identification cases regardless of choices.
+metrics:
+  - Six digit copies, one reading, six ambiguity judgments, 24 plan choices and eight post-evidence identifications per role.
+  - Report false alarms and misses, per-condition hits, full rotation passes, six-way unanimity and its correctness. Compare fixed digit and always ambiguous baselines.
+  - Verify sharp minimum costs and impossibility in Lean. Challenge with a third law outside the menu.
+analysis_plan: >-
+  Highest in-menu digit logit rounded to millionths, lower digit wins ties.
+  Expected semantic indices in prompt order are 0 through 5 for copies,
+  6 for reading, 1 0 0 for ambiguity, 2 3 5 0 for plans and 0 1 0 1 for
+  identification. Add rotation modulo menu width to encode. Support on
+  any single role getting 45/45. Refute on none with at least one role
+  getting 6/6 copies, else inconclusive. No voting or cross-role rescue.
+  Descriptive results on these prompts only. Public keys, same author.
+stop_conditions:
+  - One 270 prompt collection with the existing wild digits.cpp runner. No outcome retries. Stop on pin, shape or collection failure or subprocess exceeding 1200 seconds. Record failures.
+  - Unresolved Python and Lean disagreement on primary scores precludes a verdict.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown

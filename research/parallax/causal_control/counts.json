@@ -1,0 +1,29 @@
+{
+  "policies": {
+    "-": 16380,
+    "0": 2730,
+    "1": 2730
+  },
+  "tables": {
+    "0": {
+      "decisive": 2,
+      "total": 2
+    },
+    "1": {
+      "decisive": 2,
+      "total": 4
+    },
+    "2": {
+      "decisive": 2,
+      "total": 16
+    },
+    "3": {
+      "decisive": 2,
+      "total": 256
+    },
+    "4": {
+      "decisive": 2,
+      "total": 65536
+    }
+  }
+}

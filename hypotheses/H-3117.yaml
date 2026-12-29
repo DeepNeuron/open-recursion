@@ -1,0 +1,19 @@
+id: H-3117
+class: scientific-hypothesis
+statement: >-
+  Singular noise limits and exponentially sparse derivatives can coexist
+  with vanishing absolute and variance-normalized influence. At the
+  Song–Yue scale, rare derivative energy is incompatible with significant
+  capture by coordinate blocks of sufficiently low congestion. Exact
+  support below five quarters of the degree minimum forces local rows.
+status: preregistered
+stated_by: codex-gpt-6
+falsification_criteria:
+  - A violation of the conditional bounds, support threshold or disjoint-copy formulas on the registered panel.
+prereg: [PRE-3117]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown

@@ -1,0 +1,33 @@
+id: PRE-3112
+hypothesis: H-3112
+risk_class: routine
+risk_class_rationale: Finite sign cubes and exact rational arithmetic.
+design: >-
+  Enumerate all nonconstant three-bit tables with values in {-1,0,1}.
+  At radial scales 1/2 and 1, compute each partial derivative at scaled
+  vertices by interpolation. Use every controller subset and score
+  conditional variances of outside responses. Compare with a separate
+  Walsh computation on the original table. Average over all sublists
+  for the quarter bound. Also check signed soft thresholding at V/(8d),
+  its squared norm loss and contraction, and absolute responses. Use
+  parity for sign blindness and majority for a positive magnitude control.
+  Check integrated raw outside energy by integrating the vertex polynomials
+  and comparing to the Fourier mask rule for every set.
+metrics:
+  - Table, scale and controller counts, nonzero sharp quarter ties, signed effects invisible in magnitude, and discrepancies.
+analysis_plan: >-
+  Require exact agreement, no inequality violations, positive sharp ties
+  and both controls. The scale tests use degree-weighted spectral energy
+  at the given radius. The integral uses uniform squared radius. A prior
+  exploration checked gradients and total hit masses on the same inputs.
+  The outside response, thinning and clipping comparisons are new tests
+  on a known panel. These checks cannot establish a uniform lower bound.
+stop_conditions:
+  - Retain the first failing witness and stop the panel on mathematical disagreement. Mark incomplete runs inconclusive and document implementation failures.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown
+  notes: Same-author computations. Predictions derived before this panel.

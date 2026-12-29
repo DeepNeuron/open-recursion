@@ -1,0 +1,28 @@
+id: RES-3119
+prereg: PRE-3118
+status: reported
+outcome: supports
+summary: >-
+  The direct and recurrence calculations agreed. All 672 subset
+  and 956 prefix checks passed. At 64 degrees both vertex and
+  integrated leakage exceed 1/10000. Both pass at 128 and 256.
+  All three rare sets are smaller than minimum exact support.
+  The uniform rational upper bound at degree 512 is at most
+  46923807 trillionths. These tests do not establish the general
+  theorem or a counterexample to Song–Yue.
+reproduction:
+  command: python3 research/parallax/math018/audit.py
+  environment: CPython 3.12. Exact arithmetic. Compare stdout with panel.json.
+  artifacts:
+    - path: research/parallax/math018/audit.py
+      sha256: add4cf5d71d4fdd0cda739e889211c15c1bcb26837f16bb0b702ed3f30bf4b59
+    - path: research/parallax/math018/panel.json
+      sha256: 56c2b4080c20c1ea2fd1ea162e919c6f3b1e438e8088b3dad1cb360292ca7835
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown
+  notes: Locally registered before the panel. Same-author exact calculations.

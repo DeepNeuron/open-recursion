@@ -1,0 +1,33 @@
+id: PRE-3523
+hypothesis: H-3523
+risk_class: routine
+risk_class_rationale: Exact sums over four data signs, switch permutations and mathematical bounds.
+design: >-
+  Exhaust all 65,536 sign tables on the four ordered roles of a
+  height-two tree. In order these are winner, other child winner,
+  losing leaf on the winning side, losing leaf on the other side.
+  No symmetry is imposed between the two losing leaves. At cut
+  depth zero reroute the root alone or both levels, giving L=2 or
+  L=4. At depth one reroute both children together, giving L=2.
+  Work in role coordinates, with relative permutations, and compare
+  to direct physical-coordinate evaluation in separate tests.
+metrics:
+  - Nonconstant and asymmetric counts, tight orbit bounds, failures of the uncharged comparison, full localization, positive loop score and symmetry projection error.
+analysis_plan: >-
+  Compute E, winner-only variance G, variance W under reroutings,
+  and the sum of queried switch influences by exact integer sums.
+  Check sqrt(LG) <= sqrt(E-W) + sqrt((L-1)W) by sign-aware squaring
+  and W <= the sum of switch influences over rerouted levels.
+  Try to break G <= E/L. Record counts of strict failures including
+  asymmetric tables and ties on nonconstant functions. Report loss
+  from averaging the two bottom losers by squared norm. No predicted
+  counts. Retain all negative and null results.
+stop_conditions:
+  - Stop on failure of the charged inequality or switch budget and inspect the witness.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown
+  notes: The orbit projection argument and potential histogram extension preceded registration. Same-author calculations.

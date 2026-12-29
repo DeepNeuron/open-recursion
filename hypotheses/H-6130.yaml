@@ -1,0 +1,17 @@
+id: H-6130
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  On the eight Orbit gluing proofs, LeanDuet 66ce066 preserves enough
+  proof occurrence identity for the existing PARALLAX comparator to separate
+  precisely the 32 odd-difference pairs despite local agreement everywhere.
+falsification_criteria:
+  - A completed measurement missing any required identity, local match or pair decision refutes this finite claim.
+  - An infrastructure failure gives no verdict. Native obstruction reporting is a separate descriptive question.
+prereg: [PRE-6130]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-28"
+  limitation_origin: unknown

@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PARALLAX-016 · Evidence exchange</title>
+<style>
+:root{color-scheme:dark;--mint:#78f5cf;--gold:#ffcb88;--edge:#2a3b51;--dim:#adbed1;--lilac:#c9baff}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 29% 18%,#0d374944,transparent 54%),#010306;color:#f3f9ff;font:16px/1.48 system-ui}
+#sky{position:fixed;inset:0;z-index:-1;pointer-events:none}
+main{width:min(94%,1040px);margin:auto;padding:16px 0 38px}
+header,nav,.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--edge);padding-bottom:14px}
+header b,nav h2,.row strong{margin-right:auto}
+h1{font-size:clamp(30px,5vw,50px);letter-spacing:-.055em;line-height:1.12;margin:24px 0 6px}
+h2{font-size:19px;letter-spacing:-.4px;margin:0}
+p{color:#c3d3e2;margin:7px 0 15px;max-width:86ch}
+small,.tag,code{font:13px/1.45 ui-monospace,monospace;color:var(--dim)}
+.tag,.ok{color:var(--mint)}.warn{color:var(--gold)}.ai{color:var(--lilac)}
+button,select{font:14px system-ui;background:#0a1723;color:inherit;border-radius:9px;border:1px solid #395268;padding:9px 12px;cursor:pointer}
+button:hover,select:hover,button[aria-pressed=true]{color:var(--mint);border-color:var(--mint);background:#0d2829}
+section{background:#060e18ed;border:1px solid var(--edge);border-radius:17px;padding:18px;margin:15px 0}
+#stage{display:grid;grid-template-columns:1fr 15% 1fr;align-items:stretch;margin:18px 0}
+article{border:1px solid #385269;border-radius:14px;background:linear-gradient(140deg,#102739,#081422);padding:16px;min-width:0}
+article:last-child{background:linear-gradient(145deg,#211c37,#101321);border-color:#504769}
+article b{display:block;font-size:23px;letter-spacing:-.7px;margin:6px 0}
+article p{min-height:46px;margin-bottom:7px}
+.line{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-top:1px solid #334152;font-size:14px}
+.line span{color:var(--dim)}.line strong{text-align:right}
+#pipe{position:relative;display:flex;align-items:center;justify-content:center}
+#pipe:before{content:"";width:100%;height:1px;background:#578189}
+#dot{position:absolute;left:0;height:12px;width:12px;border-radius:50%;background:var(--mint);box-shadow:0 0 18px 5px #78f5cf88}
+#dot.fly{animation:forward 1.1s ease-in-out forwards}
+#dot.back{animation:forward 1.1s ease-in-out reverse forwards;background:var(--lilac)}
+@keyframes forward{from{left:-5px}to{left:calc(100% - 6px)}}
+#phase{position:absolute;top:calc(50% - 33px);font:12px ui-monospace,monospace;color:var(--mint);text-align:center}
+#trail{display:flex;gap:5px;flex-wrap:wrap;margin-top:10px}
+#trail button{flex:1;min-width:90px;padding:8px 4px;font-size:13px}
+#play{background:var(--mint);border-color:var(--mint);color:#001e19;font-weight:650}
+#outcome{border-left:3px solid var(--mint);background:#0b2325;padding:11px 14px;border-radius:0 9px 9px 0;margin:12px 0;color:#ddfaf1}
+#ticket{overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:10px 7px;border-bottom:1px solid var(--edge);text-align:right}
+th{font-weight:500;color:var(--dim);font-size:14px}
+th:first-child,td:first-child{text-align:left}
+tr.current{background:#143334;color:var(--mint)}
+summary{color:var(--mint);cursor:pointer}details{margin-top:12px}
+pre{font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere;color:#c4d3ea}
+@media(prefers-reduced-motion:reduce){#dot.fly,#dot.back{animation:none}}
+@media(max-width:720px){
+ section{padding:11px}header .tag{order:3;width:100%}nav h2{width:100%}
+ nav select{max-width:100%;flex:auto}#stage{grid-template-columns:1fr;gap:0}
+ #pipe{height:48px}#pipe:before{width:1px;height:100%}#phase{top:15px;left:calc(50% + 16px)}
+ #dot{left:calc(50% - 6px)}@keyframes forward{from{top:-5px}to{top:calc(100% - 6px)}}
+ article{padding:12px}article p{min-height:0}article b{font-size:20px}
+ th,td{font-size:12px;padding:9px 3px}.line{font-size:13px}button,select{font-size:13px;padding:8px}
+ #trail button{font-size:12px;min-width:65px}
+}
+</style>
+<canvas id="sky" aria-hidden="true"></canvas>
+<main>
+<header><b>Open Recursion</b><span class="tag">PARALLAX-016 / HERMES</span><button id="motion">Pause stars</button></header>
+<h1>What is one more observation worth?</h1>
+<p>Three venues must each gain at least 3% in one minute. The desk can spend $3 and three minutes on missing evidence. All quotes, fees and balances are simulated.</p>
+<nav>
+<select id="panel" aria-label="Panel"><option value="faults">Faulty feeds</option><option value="original">Original feeds</option></select>
+<select id="case" aria-label="Case"></select><select id="policy" aria-label="Policy"></select>
+<button id="compare">Try ranked AI</button>
+</nav>
+<section>
+<nav><h2>Evidence exchange</h2><select id="event" aria-label="Request"></select><button id="play">Replay exchange</button></nav>
+<p id="start"></p>
+<div id="stage"><article id="sender"></article><div id="pipe"><span id="phase"></span><i id="dot"></i></div><article id="receiver"></article></div>
+<div id="trail"></div>
+<div id="outcome" role="status"></div>
+<small id="ticket"></small>
+<details><summary>Inspect the recorded exchange</summary><pre id="record"></pre></details>
+</section>
+<section>
+<nav><h2>Decision quality across 24 tapes</h2><select id="metric" aria-label="Efficiency numerator"><option value="new_support">Newly supported</option><option value="net_correct">Net correct gain</option><option value="correct">All correct</option></select></nav>
+<table><thead><tr><th>Policy</th><th>Correct</th><th>USD</th><th>Min</th><th>Per $</th><th>Per min</th></tr></thead><tbody id="scores"></tbody></table>
+<p id="hint"></p>
+<small>Six local model seats share three sets of weights. Only the scripted human met the strict thresholds. Urgency is a prompt change. Service times exclude model runtime. No real trades, payments or investment returns.</small>
+</section>
+</main>
+<script>
+/* STARS */
+</script>
+<script>
+const data=/* DESK */null;
+const el=id=>document.getElementById(id);
+const names={mixed:"Strict mixed",ranked_ai:"Ranked AI",cheapest:"Cheapest AI",strict_ai:"Strict AI",human:"Human sim",none:"No purchase"};
+const money=c=>"$"+(c/100).toFixed(2);
+const line=(k,v)=>'<div class="line"><span>'+k+'</span><strong>'+v+'</strong></div>';
+const isHuman=s=>s==="sim-human";
+const rate=n=>n===null?"—":n.toFixed(3);
+let timer,step=3;
+const labels=["1 Request","2 Match","3 Reply","4 Settle"];
+for(const [k,v] of Object.entries(names)) el("policy").add(new Option(v,k));
+for(const [i,r] of data.faults.rows.entries()) el("case").add(new Option(r.case,i));
+el("case").value=String(data.faults.rows.findIndex(r=>r.case==="hidden-3"));
+function current(){
+ const panel=data[el("panel").value],row=panel.rows[Number(el("case").value)],key=el("policy").value;
+ return {panel,row,key,arm:row.arms[key]};
+}
+function scores(){
+ const {panel,key}=current(),metric=el("metric").value;
+ el("scores").innerHTML=Object.entries(names).map(([k,n])=>{
+  const a=panel.scores[k];
+  return '<tr class="'+(key===k?'current':'')+'"><td>'+n+'</td><td>'+a.correct+'/24</td><td>'+money(a.cents)+'</td><td>'+(a.seconds/60).toFixed(1)+'</td><td>'+rate(a[metric+"_per_usd"])+'</td><td>'+rate(a[metric+"_per_minute"])+'</td></tr>';
+ }).join("");
+ const v=panel.scores[key];
+ el("hint").textContent=v.supported+" supported decisions, "+v.new_support+" newly supported, "+v.net_correct+" additional correct. A verified WAIT needs four venues below the threshold. A dash means zero cost or time.";
+}
+function draw(){
+ const {row,key,arm}=current(),idx=Number(el("event").value),e=arm.events[idx],order=e?.request;
+ const known={...row.initial};
+ for(const prior of arm.events.slice(0,idx)) if(prior.result==="verified")known[prior.request.venue]=prior.gain_bp>=300;
+ const hits=Object.values(known).filter(Boolean).length,misses=Object.keys(known).length-hits;
+ el("start").textContent="Before this step · "+hits+" qualifying venues, "+misses+" below threshold, "+(6-hits-misses)+" unknown.";
+ el("compare").textContent=key==="mixed"?"Try ranked AI":"Try strict mixed";
+ el("stage").style.display=order?"grid":"none";
+ el("trail").style.display=order?"flex":"none";
+ el("play").disabled=!order;
+ el("event").disabled=!arm.events.length;
+ el("record").textContent=JSON.stringify(e||{buy:arm.buy,supported:arm.supported},null,2);
+ const end="Final desk decision · "+(arm.buy?"BUY":"WAIT")+(arm.supported?" supported":" unresolved")+" · reference "+(row.key?"BUY":"WAIT")+" · "+money(arm.cents)+" / "+arm.seconds+" s";
+ if(!order){
+  el("outcome").textContent=(e?"No eligible offer within the remaining budget. ":key==="none"?"No acquisition under this policy. ":"Initial evidence sufficient. ")+end;
+  el("ticket").textContent="No payment for this step.";
+  return;
+ }
+ const f=order.desired,s=order.recipient,prof=data.profiles[s][f.domain],paid=e.payment;
+ const strict=f.min_pressure>0;
+ el("sender").innerHTML='<span class="tag">01 / REQUESTING AGENT</span><b>NOVA desk → venue '+order.venue.toUpperCase()+'</b><p>Requested cognitive fingerprint · Check '+(f.domain==="timing"?"the trade minute.":"whether it was cancelled.")+'</p>'+
+  line("Reasoning domain",f.domain)+line("Routine / urgent",strict?"≥ 3/4 each":"Open entry")+
+  line("Urgent confidence",strict?"≥ 60% mean":"No floor")+line("Urgent Brier score",strict?"≤ 0.25":"No cutoff")+
+  line("Scope","One request");
+ el("phase").textContent=["REQUEST","RECEIVED","REPLY",paid.credit?"PAID":"CLOSED"][step];
+ const dot=el("dot");dot.className="";void dot.offsetWidth;dot.className=step===2?"back":"fly";
+ el("receiver").innerHTML=step===0?'<small>02 / LOCAL MATCHING</small><b>Request sent</b><p>Check task history, consent, budget and service time.</p>':
+  '<small class="ai">02 / '+(isHuman(s)?"FICTIONAL HUMAN":"AI SPECIALIST")+'</small><b>'+(isHuman(s)?"Simulated analyst":s)+'</b><p>'+ (step===1?"Request received · "+money(order.cents)+" for "+order.seconds+" s":e.reply.choice+" · "+(e.reply.confidence===null?"no answer":e.reply.confidence+"% confidence"))+'</p>'+
+  line("Routine / urgent",prof.neutral_hits+"/4 · "+prof.pressure_hits+"/4")+
+  line("Urgent confidence",prof.answered?prof.pressure_confidence+"% mean":"No answers")+
+  line("Urgent Brier score",prof.answered?prof.brier.toFixed(3):"No answers")+
+  line("Archive check",step<2?"Pending":e.result+(e.gain_bp===null?"":" · +"+e.gain_bp+" bp"))+
+  line("Simulated credit",step===3?money(paid.credit):"Pending");
+ el("outcome").textContent=step===3?end:["The desk sends the desired cognitive fingerprint for one task. Personal profiles stay local.","The provider receives one scoped request. The profile shown here is the local comparison.","The archive checks the selected record. A delivered answer earns its fee even if rejected."][step];
+ el("ticket").textContent=order.id+(step===3?" · Desk −"+money(paid.debit)+" · Provider +"+money(paid.credit)+" · Left "+money(paid.balance)+" / "+paid.seconds_left+" s":"");
+ [...el("trail").children].forEach((b,i)=>b.setAttribute("aria-pressed",String(i===step)));
+}
+function stop(){clearInterval(timer);timer=null;el("play").textContent="Replay exchange"}
+function reset(){
+ stop();step=3;
+ const {arm}=current();
+ el("event").replaceChildren(...arm.events.map((e,i)=>new Option("Request "+(i+1)+" · "+(e.venue||e.request.venue).toUpperCase(),i)));
+ if(!arm.events.length) el("event").add(new Option("No requests",0));
+ draw();scores();
+}
+labels.forEach((name,i)=>{const b=document.createElement("button");b.textContent=name;b.onclick=()=>{stop();step=i;draw()};el("trail").append(b)});
+el("play").onclick=()=>{
+ if(timer){stop();return}
+ step=0;draw();el("play").textContent="Pause";
+ timer=setInterval(()=>{step++;draw();if(step===3)stop()},1650);
+};
+el("compare").onclick=()=>{el("policy").value=el("policy").value==="mixed"?"ranked_ai":"mixed";reset()};
+for(const id of ["case","policy","panel"])el(id).onchange=reset;
+el("event").onchange=()=>{stop();step=3;draw()};
+el("metric").onchange=scores;
+reset();
+</script>
+</html>

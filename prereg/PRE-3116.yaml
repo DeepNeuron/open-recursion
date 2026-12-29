@@ -1,0 +1,27 @@
+id: PRE-3116
+hypothesis: H-3116
+risk_class: routine
+risk_class_rationale: Finite calculations on small sign cubes and symbolic inequalities.
+design: >-
+  For even degrees 2, 4 and 6 enumerate every input of the two
+  homogeneous products described below. In each block use the four
+  terms obtained by selecting one variable from each of two pairs.
+  Use either all plus signs or a minus sign on the last term.
+  Divide by four per block. Compare edge energies, Walsh magnitudes,
+  derivative L1/L2 overlaps and the terminal-interval inequality on
+  widths 1, 1/2, 1/4 and 1/8 by exact arithmetic. Also test each
+  mixed block signing at these degrees.
+metrics:
+  - Number of cases and discrepancies, including exact control values.
+analysis_plan: >-
+  Require exact agreement with the independent finite calculations.
+  At degree d the squared overlap ranges from 2 to the power 1-d for the all-plus product to 1/2 for all signed blocks.
+stop_conditions:
+  - Stop on the first discrepancy and retain the witness. Report implementation failures and incomplete panels.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown
+  notes: Same-author cross-checks. No asymptotic conclusion follows from the panel alone.

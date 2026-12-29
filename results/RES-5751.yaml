@@ -1,0 +1,64 @@
+id: RES-5751
+prereg: PRE-5751
+status: reported
+outcome: refutes
+summary: >-
+  No bracket-only pass, one flag-only pass, zero shared and 23 neither
+  among 24 matched tables. This refutes the registered bracket advantage
+  on the fixed panel by a single discordant table. No role passed a
+  full skill. No table passed both selection and inversion, so conditional
+  composition is undefined. Copying was exact on 8 of 12 role-wordings
+  without the suffix and 5 of 12 with it. Across five probes 111 of
+  120 tables were constant. A post hoc count found 447 zero responses
+  out of 480. All 528 requests completed using 29,960 tokens.
+reproduction:
+  command: >-
+    Run bash calibration/hermes_desk/p051/check.sh and
+    python -m pytest tests/test_parallax_051.py -q. The collection
+    workflow is archived at bcb9a33f8cd872f4e101472431fbe5e986ebed18.
+    Public replay verifies aggregates without recovering raw responses.
+  environment: >-
+    Ubuntu 24.04 x86_64 on GitHub Actions, Python 3.12, Lean 4.19.0,
+    llama.cpp b6062 CPU using four threads, one slot, context 2048,
+    batch and microbatch 256. Greedy binary grammar with seed 73.
+    Qwen2.5 0.5B Q4_K_M, Qwen3 0.6B Q8_0 and SmolLM2 360M Q8_0
+    with two roles on each frozen model.
+  artifacts:
+    - path: tests/test_parallax_051.py
+      sha256: 85128581e6ce2775a019ba6b0b1e6d7fbd10c9a0ce64ab52f5d93f6bcd60b928
+    - path: hypotheses/H-5751.yaml
+      sha256: f9480a272f8983bb3ee839d48c64262fb90ff27c2ed1534d8c091bce5cabd2af
+    - path: prereg/PRE-5751.yaml
+      sha256: e1160b364394e10b5cd7db0187086e41027b736ea50a69288b3fd0a9918e3429
+    - path: calibration/hermes_desk/p051/__init__.py
+      sha256: 4dded7da6cd41ff7770dd5057db2725853b373e1186ff27401df1d1fcf46b39e
+    - path: calibration/hermes_desk/p051/collect.py
+      sha256: cec6ee815742de350f4db2411d440be63940e6e2d0cb6be1b454986abcbf945b
+    - path: calibration/hermes_desk/p051/protocol.py
+      sha256: 75bc4f725e4252e9ff8d79d57b2554f4e77c1bc1134aa1e80a45d1f344d25cc0
+    - path: calibration/hermes_desk/p051/replay.py
+      sha256: 62f264fc7c05749ac1d1f27e9a4e8a5d5f1cc7a8042819ab15daff2ca44a80a2
+    - path: calibration/hermes_desk/p051/score.py
+      sha256: ca1e1f2989dee91fb608de8a61e8541f30bdae59242315234e33d2c32e5ee050
+    - path: calibration/hermes_desk/p051/Conditional.lean
+      sha256: 89818770148c6ed4e66f2127f8004529c0797f1e2ba918d04d134da48f5b1347
+    - path: calibration/hermes_desk/p051/Release.lean
+      sha256: 10872f4836a7386f6eba553b8d1863d2f0c5458bd22e664d6e06fbf6e336411d
+    - path: calibration/hermes_desk/p051/check.sh
+      sha256: ea1d356c226533b176faad6c551fc19813347ba267712a1015338d782501550d
+    - path: calibration/hermes_desk/p051/pooled.json
+      sha256: a4959db3927d201e0c24220823a7780cc530a012c7d0404d99bac167da6f252c
+    - path: calibration/hermes_desk/collect.py
+      sha256: 171b26913f11d7c519748a546e1f0c271cde0820f5da9f422f8e98062255cce2
+    - path: calibration/hermes_desk/benchmark.py
+      sha256: 3c9d1eb103501b263b1326c5537c4036d994134a5d2ccb269b44d271bc60770e
+    - path: calibration/hermes_desk/p047/teachback/collect.py
+      sha256: 0edea3f5da656a5b9f1ce4e8766a60f1b91591ccbfb2ba9e918bc934c434bf9c
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown
+  notes: GitHub Actions run 52219974184. Author-run synthetic evaluation without independent reproduction or human data.

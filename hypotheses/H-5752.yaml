@@ -1,0 +1,17 @@
+id: H-5752
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  On the fixed PARALLAX-052 panel, placing the output instruction
+  before the selection question yields more correct answers than
+  placing it after, among matched items parseable in both positions.
+falsification_criteria:
+  - With at least 192 of 384 selection pairs parseable on both sides, more correct-to-wrong transitions than wrong-to-correct transitions from after to before refutes the claim.
+  - A tie or coverage below 192 leaves the claim inconclusive. Count invalid responses separately on all attempts.
+prereg: [PRE-5752]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown

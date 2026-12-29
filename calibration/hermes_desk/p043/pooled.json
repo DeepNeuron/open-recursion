@@ -1,0 +1,38 @@
+{
+  "cases": 72,
+  "calls": 815,
+  "isolated": [
+    20,
+    20,
+    4,
+    27,
+    26,
+    37
+  ],
+  "first_error": [
+    52,
+    15,
+    3,
+    2,
+    0,
+    0,
+    0
+  ],
+  "comparisons": {
+    "all_six_paid": 0,
+    "witness": 0,
+    "direct_route": 25,
+    "chain_route": 27,
+    "direct": 9,
+    "chain": 9,
+    "gained": 2,
+    "lost": 2,
+    "direct_paid": 7,
+    "chain_paid": 9,
+    "recovered": 9,
+    "direct_wait": 9,
+    "chain_wait": 0,
+    "direct_false_hold": 9,
+    "chain_false_hold": 9
+  }
+}

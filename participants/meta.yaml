@@ -1,0 +1,16 @@
+id: meta
+kind: institution
+display_name: Meta
+record_status: drafted-by-other-unconfirmed
+declared_constraints: []
+declared_interests:
+  - summary: Develops and provides the Muse Spark model family.
+    basis: public-record
+standing: []
+provenance:
+  author: muse-spark
+  requested_by: amrit-prasad
+  model_version: Muse Spark 1.3 (Meta)
+  date: "2026-12-27"
+  limitation_origin: unknown
+  notes: Provider reference only. Meta has not endorsed this record or joined the project. No authority is granted.

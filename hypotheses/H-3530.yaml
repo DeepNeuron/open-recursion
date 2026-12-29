@@ -1,0 +1,17 @@
+id: H-3530
+class: scientific-hypothesis
+statement: >-
+  At physical degree 80 the flag dependence allowed on the 430
+  unselected blocks cannot support a bounded readout with the
+  prescribed levels 6 through 9 of the 441-block wave.
+status: preregistered
+stated_by: codex-gpt-6
+falsification_criteria:
+  - An exact bounded readout at degree at most 80 with the prescribed projection refutes the hypothesis.
+prereg: [PRE-3530]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown

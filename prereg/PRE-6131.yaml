@@ -1,0 +1,39 @@
+id: PRE-6131
+hypothesis: H-6131
+risk_class: routine
+risk_class_rationale: Local finite mathematics, fixed Lean extraction and offline graph comparison without model inference, training or external agency.
+evaluation_data_sha256: 4b5d67feed9b0a6ee558d8b55a5072b0dbe375b6f756186e7c6ec36090eadebf
+design: >-
+  Bounds.lean in research/parallax/orbit129/semantic fixes four proofs of
+  one bound. Alder and birch are inline, willow and maple name reordered
+  steps. Run the native benchmark and proof projection from LeanDuet
+  66ce066d101c3fde3da75b25260639c7a5f426b9 in one batch on Lean 4.19.0.
+  Recover the three packs of three h premises from actual typed evidence.
+  Check all six unordered case pairs. Each local patch retains two packs as
+  matchings. Match every choice of two against every other, preserving
+  first/second roles in the selected pairs, up to all six-vertex permutations.
+  Globally forget grouping and keep the set of unordered pairs of endpoints.
+  Compare by the unchanged PARALLAX canonical graph routine with oriented
+  edge individualization and exhaustive relabeling as a separate check.
+  Also count natural-valued assignments making every selected bound tight,
+  with values 0 through 2 since every vertex occurs. Existing proofs were
+  compiled before registration. Public designed cases, no blindness.
+metrics:
+  - Count matching two-pack restrictions out of 54, same-certificate matches out of two, and cross-certificate separations out of four.
+  - Count tight solutions per support. Record native argument status, a control erasing endpoints and the conclusion-only collapse.
+analysis_plan: >-
+  Require extraction of the exact nine constraints per case and all 54
+  local matches. Both global comparisons must identify alder with willow
+  and birch with maple and separate the other four pairs. Require three
+  tight assignments for alder and willow and one for birch and maple.
+  These are certificate invariants. No claim that equivalent conclusions
+  are distinguishable at every abstraction or that LeanDuet performs
+  global obstruction detection natively.
+stop_conditions:
+  - Keep all cases, channels and predicted decisions fixed. Preserve missing evidence separately from a mismatch. No outcome-based replacement or changes to the proof panel.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-28"
+  limitation_origin: unknown

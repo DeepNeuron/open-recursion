@@ -1,0 +1,34 @@
+id: PRE-3103
+hypothesis: H-3103
+risk_class: routine
+risk_class_rationale: Finite sign-cube calculations only.
+design: >-
+  Enumerate all sign tables on 1 through 3 bits, all ternary tables
+  on 3 bits, and 512 sign tables of length 16 from CPython Random(31003)
+  using choice((-1,1)). Include constants. For each input and sign mask
+  independently compute the projection by averaging in Hamming spheres
+  and by signed Walsh levels. Test variance and total influence additivity
+  using vertex and edge sums after splitting off the projection.
+  Count failures of additivity for the first bit. For every set partition
+  use centered conditional block means g, peak P=max |g|, v=E g^2,
+  q=E g^4, L=total influence of g and k=block size. Let b count the
+  maximum number of blocks met by a supported Fourier mode. Test sum P
+  <= 4 b^2, and (sum v)^2 <= 16 b^4 M max(k v^3/(L q)) over nonzero
+  blocks, taking the empty maximum as zero. M is maximum influence.
+metrics:
+  - Counts of tables, masks, partitions, coordinate discrepancies and failures.
+  - First coordinate discrepancy with exact energy counts.
+analysis_plan: >-
+  Require zero method disagreements, zero aggregate or bound failures
+  and at least one coordinate discrepancy. These finite checks do not
+  establish the general analytic theorems. Separate asymptotic arguments
+  and deterministic example checks are outside the panel.
+stop_conditions:
+  - Stop with the offending case on first aggregate, bound or comparison failure. Incomplete data are inconclusive.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown
+  notes: Both methods implemented by the same contributor.

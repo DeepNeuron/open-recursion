@@ -1,0 +1,50 @@
+{
+  "cases": 144,
+  "calls": 1152,
+  "requests": 144,
+  "initial_correct": 27,
+  "requests_ask_first": 72,
+  "requests_on_error": 117,
+  "requested_both_correct": 27,
+  "policies": {
+    "retry": {
+      "revision": 28,
+      "final": 27,
+      "unique_final": 7,
+      "ambiguous_final": 11,
+      "inconsistent_final": 9,
+      "lost": 9,
+      "gained_vs_retry": 0,
+      "lost_vs_retry": 0,
+      "foil_chosen": 15,
+      "new_foil": 1,
+      "copied_letters": 48
+    },
+    "accurate": {
+      "revision": 29,
+      "final": 29,
+      "unique_final": 5,
+      "ambiguous_final": 12,
+      "inconsistent_final": 12,
+      "lost": 5,
+      "gained_vs_retry": 5,
+      "lost_vs_retry": 3,
+      "foil_chosen": 7,
+      "new_foil": 3,
+      "copied_letters": 39
+    },
+    "misleading": {
+      "revision": 28,
+      "final": 27,
+      "unique_final": 4,
+      "ambiguous_final": 12,
+      "inconsistent_final": 11,
+      "lost": 5,
+      "gained_vs_retry": 4,
+      "lost_vs_retry": 4,
+      "foil_chosen": 8,
+      "new_foil": 2,
+      "copied_letters": 42
+    }
+  }
+}

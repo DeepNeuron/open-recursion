@@ -1,0 +1,45 @@
+id: PRE-0011
+hypothesis: H-0012
+risk_class: routine
+risk_class_rationale: >-
+  Bounded local classification of four synthetic receipt messages.
+  No external tools for agents, training, order placement or market data.
+evaluation_data_sha256: 30d0ca108e88108e697ef9d846e2eb35c3e8481fbfe056e9328f6ba0a4acc9cc
+design: >-
+  Freeze calibration/hermes_desk/p014. Replay PRE-0009's 24 cases in
+  panel.json order, first original then with endpoint indices in the
+  final two columns replaced by a stale +450 bp and a withdrawn +375 bp
+  print respectively. Retain identical inputs within hidden pairs.
+  Same six seats, models and local inference settings as PRE-0009.
+  Each judges just its own receipt twice with reversed A/B mappings,
+  fresh context each time. Accept only two affirmative judgments.
+  Count inconsistent judgments as unstable and withhold that print.
+  No prices, other seats, routes, case IDs or labels reach the models.
+  Python compares integer ticks against +300 bp inclusive. The complete
+  six-venue reference tape requires three qualifying venues to BUY.
+  Audit each set of judgments twice through Hermes MCP. Disclose common
+  roots via citations, then replace the lineage with separate endpoint
+  aliases. A retained origin counts once if all retained prints from it
+  qualify. PARALLAX requires three such origins after model screening.
+  Four qualifying endpoints out of six before screening define majority.
+metrics:
+  - Primary is correct out of 24 on faulty feeds with disclosed routes, PARALLAX versus majority. Report paired wins, losses, ties, false buys and missed buys.
+  - Show both conditions with and without lineage, including three raw signals, four model-screened signals, trace alone and deterministic receipt metadata plus trace.
+  - Report response stability and receipt judgments by model, tokens and elapsed inference time.
+analysis_plan: >-
+  More primary correct decisions support H-0012, fewer refute and equal
+  totals are inconclusive. Only the comparison with deterministic metadata
+  at the same threshold and visibility tests added value over this rule.
+  Masked reratings share judgments. No independent samples, significance,
+  market performance, or generalization claims. The reference favors
+  venue counting. The designer knows the cases.
+stop_conditions:
+  - Commit before inference. Run once, 576 constrained completions, no output-based retries or selection.
+  - Stop on malformed response, service failure, incomplete trace, leakage, operator request or 900 seconds. Keep partial records and report failed execution without a primary score.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-26"
+  limitation_origin: unknown
+  notes: No new inference prior to registration. Same contributor created the panel and analysis.

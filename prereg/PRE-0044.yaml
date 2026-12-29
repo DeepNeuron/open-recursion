@@ -1,0 +1,38 @@
+id: PRE-0044
+hypothesis: H-0043
+risk_class: routine
+risk_class_rationale: >-
+  Supervised synthetic instrument decisions with frozen local models.
+  No training, self-modification, external tools for the models, human
+  subjects, real decisions or individual reporting.
+evaluation_data_sha256: 4afa1c745f0c7e420c8303c650541a181226e17be581b36bca79e4e6dd7fc5a8
+design: >-
+  The digest pins p043/protocol.py. Six roles share three frozen models.
+  Cross each role with three banks and four source profiles. Compare an
+  integrated action and interpretation with a chain using the role's own
+  outputs. Counterbalance which runs first and isolate each model call.
+  Within the case reuse exact visible prompt and grammar matches. After
+  both attempts exercise six isolated tasks with reference inputs. On
+  optimal WAIT cases use a hypothetical constant source observation for
+  the two downstream diagnostics. Exclude these cases from the matched
+  six-step witness criterion. Greedy constrained decoding with seed 73.
+metrics:
+  - Primary number of matched all-six isolated passes with a failed direct attempt among 54 purchase cases, and strict complete success out of 72 by method.
+  - Count correct isolated answers at each step. Record the first incorrect intermediate result on the chained path or no error. Count final recoveries after intermediate errors.
+  - Report route and complete successes, paid successes, waits, inappropriate abstentions after an optimal purchase, matched gains and losses, and the actual call count.
+analysis_plan: >-
+  Full success requires the unique best action and the right terminal
+  answer. An optimal WAIT terminates successfully without buying evidence.
+  Support requires a positive witness count and a strict net gain from
+  chaining. A matched witness is an observed response pattern, not a
+  competence estimate. Correct intermediate inputs in diagnostics never
+  replace the role's generated answers in the chain. Report only pooled
+  totals after Lean rescoring. No role-level results or response logs.
+stop_conditions:
+  - Require a complete panel with 504 to 936 calls within 1500 seconds of collection. Setup may be repaired before inference. Stop on invalid, incomplete or unverifiable output. No partial release or score-based retry.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown

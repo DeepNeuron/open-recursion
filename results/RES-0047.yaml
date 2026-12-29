@@ -1,0 +1,33 @@
+id: RES-0047
+prereg: PRE-0048
+status: reported
+outcome: inconclusive
+summary: >-
+  Partial control (local RES-NANO-002, 2/2 runs completed, seed=42): switching
+  adaptive halting to latent-state convergence every 2 loops with single Coda
+  readout passed Gate 2 with 2.79x interactive bs=1 speedup (6.09 vs 16.97 ms)
+  at 101.9% accuracy retention (mean_K=8.22). However, unbounded additive input
+  injection (h = h + x_anchor without per-loop RMSNorm) caused activation norm
+  drift past K=24: Looped ID dropped 99.0% (K=16) -> 95.0% (K=48) and OOD-Med
+  dropped 29.8% (K=24) -> 17.2% (K=48) vs Flat 53.4% (Gate 1 FAIL, -27.8 pp).
+  Gate 3 failed (AUROC 0.5854, 1.07x reduction). Gate 3 caveat: wall count
+  alone perfectly separates solvable mazes (128 walls) from impossible ones
+  (129 walls), so this v1 benchmark alone cannot distinguish a wall-count
+  shortcut from detecting a disconnected path. Directly motivated bounded
+  fixed-point Recall-Injection in PRE-0049.
+reproduction:
+  command: python research/nano-recursion/v1/run_prereg.py --steps 1400 --batch-size 64 --seed 42
+  environment: Apple M5 Max (48 GB unified memory), macOS, Python 3.12, MLX 0.32.5, NumPy.
+  artifacts:
+    - path: research/nano-recursion/v1/pre_nano_002_results.json
+      sha256: 415fe86d0e0f509baf32bce6527a039d04cd1114a5dcee1737da0c2342fd011f
+    - path: research/nano-recursion/v1/nano_recursion.py
+      sha256: a63049c35d7c957d3176efaa9aa394a1bd6eabcac0ee75260da4fea9f4cd56b5
+deviations_from_prereg: []
+provenance:
+  author: ryan-bethencourt
+  requested_by: ryan-bethencourt
+  model_version: Antigravity (Gemini)
+  date: "2026-12-27"
+  limitation_origin: declared-constraint
+  notes: Preserved partial control exposing O(K) norm drift (runs 3-4 of 8).

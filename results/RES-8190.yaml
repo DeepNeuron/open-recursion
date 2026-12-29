@@ -1,0 +1,77 @@
+id: RES-8190
+prereg: PRE-8190
+status: reported
+outcome: refutes
+summary: >-
+  PARALLAX The Geocentric Trap. No role passed all 45 items. Five of
+  six copied all six control digits. Separately five reported the correct
+  initial reading. All subsequent prompts stipulated unanimous observations.
+  On 36 ambiguity decisions there were 18 hits, six misses and twelve
+  false alarms. No role passed all six. Plans scored 27/144 versus 24
+  for a fixed digit. No role solved a whole six-rotation plan condition.
+  Identification scored 24/48. All six chose the impossible flat law
+  for the stable readings 6 and 12 with F encoded as 0. Four chose
+  the correct law after label reversal. This observation was selected
+  after inspection. There was also one unanimously correct identification.
+  Lean and Python agreed on all role scores. For the two stipulated laws
+  the minimum guaranteed calibrated and stable costs are one and two.
+  Arbitrary per-reading offset defeats every finite design. Adding
+  a third law agreeing with the flat law on both endpoints raises the
+  first two minimum fixed costs to two and three respectively.
+reproduction:
+  command: >-
+    Run bash research/geocentric/check.sh at repository root. For fresh
+    inference use the pinned b6062 procedure in research/geocentric/README.md
+    with a new destination.
+  environment: >-
+    Linux x86-64, Python 3.12.16, Lean 4.19.0, llama.cpp b6062 CPU,
+    Qwen2.5 0.5B Instruct Q4_K_M, Qwen3 0.6B Q8_0 and SmolLM2 360M
+    Instruct Q8_0. Six desk roles, two per checkpoint. Frozen prompts
+    and keys committed at 8b64e5f8046c8cb2b1a9d4eda29f529415e89717.
+  artifacts:
+    - path: hypotheses/H-8190.yaml
+      sha256: 3c677f75f778b70daca1160876c58a1eded259b8af29e7152e9a7870b617d4ca
+    - path: prereg/PRE-8190.yaml
+      sha256: 85131a26eefc1c9b183516cfa55474c792d6911f92bc8862415bb2a8201651fd
+    - path: calibration/hermes_desk/benchmark.py
+      sha256: 3c9d1eb103501b263b1326c5537c4036d994134a5d2ccb269b44d271bc60770e
+    - path: calibration/hermes_desk/collect.py
+      sha256: 171b26913f11d7c519748a546e1f0c271cde0820f5da9f422f8e98062255cce2
+    - path: research/parallax/wild/digits.cpp
+      sha256: 2d04ceca6717eb86d62e28bf6f8124eac8cb34223597a652be88ed433ae13357
+    - path: research/parallax/wild/rerun.sh
+      sha256: 47d39d193fb843e520387e5b4bc014407130b2375a575cb5645e2ae252948196
+    - path: tests/test_geocentric.py
+      sha256: d8680f37542b4473190b89f3c8a8048fd8095fdf280a8dc580065dbcff3b4a91
+    - path: .github/workflows/geocentric-lean.yml
+      sha256: 7861bf59d272c85a980ea4cb0d313641588fc674cf5b51bdb488c1d06d0cd888
+    - path: research/geocentric/README.md
+      sha256: 7803f62cbbbde70b046c45849176ead66b4ba16f9b05fdf4eb80e6281d20f36b
+    - path: research/geocentric/Replay.lean
+      sha256: 964f09f9e5a3ef4ef8dcb83f51f5a1c1e804976047e2b35d11ed2029486a5b27
+    - path: research/geocentric/Trap.lean
+      sha256: ed70e8e34360fe4ce55b2b58fbff3d787e23c04354607b69fca1936e8dc9e44c
+    - path: research/geocentric/check.sh
+      sha256: 9dd69f9ca9591b3d9d44a4af81155932e073ca3b4ef0e5fef4b5b69cf8ded2d3
+    - path: research/geocentric/collect.py
+      sha256: af332bd8dec878110a3a0d2471e82bc86df351809c82a0c865b385cf5f38a8b6
+    - path: research/geocentric/panel.csv
+      sha256: 8df6b075265975fe3e19bc362de7b4a98a96402ca0b660a900202e33eed662ad
+    - path: research/geocentric/panel.py
+      sha256: 7d643930be0ed374b704fb1a905d089e4f43c9b9777266703280a28e5e077750
+    - path: research/geocentric/report.json
+      sha256: ba02221a7bc735d517279cf48f2cd1c3b8a76949d4ad0c94163a455eab74e27a
+    - path: research/geocentric/score.py
+      sha256: ed12f710b662b33708adbe46234e44ed07db3556457c2d266bc009d5e0b47f3d
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown
+  notes: >-
+    Author-run synthetic panel. Same author for Lean and Python.
+    Independent reproduction pending. The particular third law and
+    its expanded design bounds are exploratory. Unanimity is measured
+    across dependent roles. No social or astronomical inference.

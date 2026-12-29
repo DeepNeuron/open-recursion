@@ -1,0 +1,16 @@
+id: H-0032
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  Sharing peer charters with separate practice failure counts yields
+  more complete constitutional histories on unseen councils than opening
+  proposals, private revision or sharing peer charters and pass totals alone.
+falsification_criteria:
+  - A tie or loss against any comparator on the primary count refutes this conjunction.
+prereg: [PRE-0033]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown

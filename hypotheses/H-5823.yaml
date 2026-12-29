@@ -1,0 +1,18 @@
+id: H-5823
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  In PARALLAX × Hermes II, on the fixed visible families 0 and 2, at least
+  one of the 288 learned-skill paths ends with fewer hidden hits than at
+  baseline after first falling below baseline on its second or later
+  accepted skill. Visible hits never decrease under the acceptance rule.
+falsification_criteria:
+  - Zero such paths in the complete panel refutes this finite existence claim.
+  - Incomplete execution or inconsistent replay has no empirical verdict.
+prereg: [PRE-5823]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown

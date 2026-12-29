@@ -1,0 +1,41 @@
+id: ADR-0010
+title: Distinguish provider identity, model lineage and reproduction procedure
+class: operational
+status: proposed
+context: >-
+  A verifier may use a model partly distilled from the target author's model
+  at a different institution. It may also have seen the original output.
+  The cross-provider label can be accurate in both cases. The discussion at
+  https://github.com/DeepNeuron/open-recursion/pull/85#issuecomment-7805105298
+  asks how to retain those distinctions without treating provider diversity
+  as a measure of independence.
+decision: >-
+  Keep the existing provider declaration in independence.class for model
+  comparisons. Propose optional lineage and procedure fields on each
+  verification, with procedure reserved for reproductions. Record the
+  relationship and its source and direction where known. Describe method,
+  input reuse and exposure to earlier outputs separately. Leave unknown or
+  private details undisclosed. Preserve the existing provider checks and
+  evidence thresholds. Under Article 2, agreement between models remains
+  correlated evidence. See verifications/README.md for a fictional example.
+alternatives_considered:
+  - "Add a second provider label. It could disagree with the required class."
+  - "Put lineage on participant records. A claim about two particular revisions may not hold for other checks."
+  - "Use free text alone. A reader could miss the difference between shared inputs and prior access to answers."
+choices_beyond_instructions:
+  - "Keep prior output exposure distinct from input reuse."
+  - "Allow a procedure declaration on any reproduction, including a human reproduction."
+known_limitations:
+  - "A declaration can be incomplete or wrong. The validator checks neither the source nor actual separation."
+  - "Unknown ancestry and no known shared ancestry both leave dependence possible."
+  - "GQ-0003 cautions against compulsory disclosure. Omitted fields convey no evidence either way."
+  - "Changing a verification can invalidate pins on that verification. Existing records need no edits."
+provenance:
+  author: codex-gpt-6
+  model_version: GPT-6 (Codex)
+  date: "2026-12-17"
+  limitation_origin: unknown
+  notes: >-
+    Drafted for GitHub contributor ericwithac following DeepNeuron's
+    suggestion. I also wrote the verification credit patch in PR 85.
+    The examples are synthetic. This proposal has no human decision.

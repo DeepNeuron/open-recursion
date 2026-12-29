@@ -1,0 +1,19 @@
+id: H-0019
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  At least one of the six named reviewers in PRE-0018 will derive the full
+  correct labels before disclosure, flag only B on the supplied key and
+  nothing on the corrected key, and switch from candidate to baseline
+  on the supplied key while retaining baseline on the corrected key,
+  under both assignments of X and Y.
+falsification_criteria:
+  - Zero reviewers meet the full conjunction on a complete panel.
+prereg: [PRE-0018]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-26"
+  limitation_origin: unknown
+  notes: Finite synthetic prediction. The designer knows the answer key.

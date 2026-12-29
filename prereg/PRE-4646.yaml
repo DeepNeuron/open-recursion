@@ -1,0 +1,42 @@
+id: PRE-4646
+hypothesis: H-4646
+risk_class: routine
+risk_class_rationale: >-
+  Only protocol design, worked synthetic controls and proof checks are
+  in scope here. No recruitment, human records, live model calls,
+  operational changes, training or external action. Any live run needs
+  separate human review and classification, a sealed materials addendum,
+  consent and the applicable approvals. Hold consequential work pending
+  authorization and independent human risk review.
+evaluation_data_sha256: 31686e64f61ece1a5851f1487e8d4c4119bf4f50b004c4db97e4165ae6f4f3bb
+design: >-
+  The digest pins calibration/hermes_desk/p046/design.sha256 covering
+  STUDY.md, ASSESSMENT.md, protocol.py and examples.py. The locked plan
+  is 24 matched trios of Python developers, independently randomized
+  one each to A independent, B delegate and review, C structured
+  collaboration. Use a common 45-minute task and fixed model in B/C.
+  Counterbalance four disjoint unaided forms at baseline, immediate,
+  24 hours and seven days. No operational forms or personal data here.
+metrics:
+  - Primary is day-seven minus baseline correct intervention pairs, each wave 0–4.
+  - Report trace, mathematical reasoning, causal prediction, alternatives, verification, repair and scope individually. Show paired learning and retention changes, with observed denominators.
+  - Keep artifact checks, effort, confidence error, workflow adherence and post-lock assisted versus solo performance separate. No ranking, standing or permission changes.
+analysis_plan: >-
+  Compare assigned C with A and B separately. Difference the gains within
+  trios and average over 24. Under each sharp null count all 2^24 swaps
+  with signed sum at least observed, including ties. Require both mean
+  contrasts at least 1/2 and both one-sided tails at most 1/40.
+  If a primary follow-up is missing, bound each absent endpoint by 0–4
+  on its original denominator, suppress the affected test and withhold
+  the joint decision. Secondary contrasts are descriptive. Use the
+  pinned plan for adjudication, withdrawals, windows and release rules.
+stop_conditions:
+  - No study execution under this design-only PR. Require a separately reviewed and frozen live package before recruitment.
+  - Stop enrollment at 24 randomized trios or the frozen deadline. No replacement after assignment or optional stopping on results.
+  - Hold on distress, privacy incidents, form leakage, compromised allocation, grading defects or model drift. No score-based retries. Publish permitted aggregates only.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown

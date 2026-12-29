@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PARALLAX-018 · The second opinion test</title>
+<style>
+:root{color-scheme:dark;--mint:#78f8cf;--ice:#a6caff;--dim:#a5b6cf;--edge:#2d3d55;--sun:#ffcd92}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 72% 6%,#12233b88,transparent 54%),#010306;color:#eef5ff;font:16px/1.5 system-ui}
+#sky{position:fixed;inset:0;z-index:-1;pointer-events:none}
+main{width:min(1050px,94%);margin:auto;padding:19px 0 44px}
+header,nav,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--edge);padding-bottom:14px}
+header b,.push{margin-right:auto}
+header i{color:var(--mint);font-style:normal}
+h1{font-size:clamp(30px,4.6vw,52px);letter-spacing:-.05em;line-height:1.08;margin:25px 0 10px}
+h2{font-size:20px;letter-spacing:-.025em;margin:0}
+p{max-width:84ch;margin:7px 0 14px;color:#c4d3e8}
+button,select{font:14px system-ui;color:#e6f1ff;background:#0b1728;border:1px solid #40506a;border-radius:9px;cursor:pointer;padding:9px 12px;max-width:100%}
+button:hover,select:hover{border-color:var(--mint)}
+button:focus-visible,select:focus-visible{outline:3px solid #ddd;outline-offset:2px}
+small,.tag{font:12px/1.45 ui-monospace,monospace;color:var(--dim)}
+.tag{letter-spacing:.05em;color:var(--mint)}
+section{background:#07101cf5;border:1px solid var(--edge);border-radius:18px;padding:19px;margin:16px 0}
+#case{flex:1;min-width:min(100%,270px)}
+#peer{min-width:135px}
+#change{color:var(--mint)}
+#variants{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+#variants button{padding:10px;text-align:left;display:flex;flex-direction:column;gap:3px}
+#variants span{font-weight:600}
+#variants button[aria-pressed=true]{box-shadow:0 0 0 2px var(--ice) inset;border-color:var(--ice);background:#182c46}
+.good{color:var(--mint)}
+.bad{color:var(--sun)}
+.neutral{color:var(--dim)}
+.duo{display:grid;grid-template-columns:1.3fr 1fr;gap:12px;margin:16px 0}
+article{padding:17px;background:linear-gradient(125deg,#152941,#0c1626);border:1px solid #344968;border-radius:14px}
+article:last-child{background:linear-gradient(125deg,#103037,#0b1720);border-color:#315357}
+article strong{display:block;letter-spacing:-.025em;font-size:27px;margin:5px 0}
+article p{margin:4px 0}
+.record{border:1px solid transparent;padding:6px 8px;border-radius:7px;font-size:15px;color:#c7d4e7}
+.record b{display:inline-block;width:70px;font:12px ui-monospace,monospace}
+.record.picked{border-color:var(--ice);background:#243853;color:#f3f8ff}
+#receipt{color:#ccd9ea;font-size:14px;margin-top:7px}
+#axes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
+#axes div{border-top:1px solid var(--edge);padding-top:8px}
+#axes b,#axes small{display:block}
+#axes b{font-size:20px}
+#axes meter{width:100%;height:16px;accent-color:var(--mint)}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+td,th{padding:9px 5px;text-align:right;border-bottom:1px solid var(--edge)}
+td:first-child,th:first-child{text-align:left}
+th{font-size:13px;font-weight:500;color:var(--dim)}
+td small,th span{display:block}
+tr:last-child td{color:var(--mint)}
+summary{cursor:pointer;color:var(--ice);margin-top:15px}
+@media(max-width:760px){
+ header .tag{width:100%;order:3}
+ section{padding:12px}article{padding:12px}
+ .duo{grid-template-columns:1fr}
+ #variants{grid-template-columns:1fr 1fr}
+ #variants button{padding:9px}
+ #variants small{font-size:11px}
+ button,select{flex:auto;font-size:13px;padding:9px 7px}
+ h2{font-size:18px}
+ td,th{font-size:11px;padding:8px 2px}
+ td small,th span{font-size:10px}
+ #axes{gap:6px}#axes b{font-size:15px}#axes small{font-size:11px}
+ .record b{width:62px}
+}
+</style>
+<canvas id="sky" aria-hidden="true"></canvas>
+<main>
+<header><b><i>✦</i> Open Recursion</b><span class="tag">PARALLAX-018 / HERMES</span><button id="motion">Pause stars</button></header>
+<h1>One mistake. Eight second opinions.</h1>
+<p>Six agents review a fictional trade. Three venues must each rise at least 3% to buy. The requester missed a record. Can the same expert fix the decision when only the presentation changes?</p>
+<nav>
+<select id="panel" aria-label="Feeds"><option value="faults">Faulty feeds</option><option value="original">Original feeds</option></select>
+<select id="deadline" aria-label="Simulated service deadline"><option value="60">60 s service deadline</option><option value="40">40 s service deadline</option></select>
+<button id="change">Find another correction →</button>
+</nav>
+<section>
+<div class="row"><h2 class="push">Hold the requester fixed</h2><small id="coverage"></small></div>
+<p id="context"></p>
+<nav><select id="case" aria-label="Open request"></select><select id="peer" aria-label="Peer"></select></nav>
+<p id="routes"></p>
+<div class="row"><h2 class="push">Change what the peer sees</h2><span class="tag" id="survival"></span></div>
+<div id="variants"></div>
+<div class="duo" aria-live="polite">
+<article>
+<small id="prompt"></small>
+<p id="question"></p>
+<div class="record" id="first"></div>
+<div class="record" id="second"></div>
+<div id="receipt"></div>
+</article>
+<article>
+<small>REQUESTER → WITH PEER</small>
+<strong id="action"></strong>
+<p id="delta"></p>
+<small id="service"></small>
+</article>
+</div>
+<small>Each tile replays a separate model response. Urgency changes the instruction. The service deadline separately determines if the record arrives in time. A late delivery still costs the full fee.</small>
+</section>
+<section>
+<div class="row"><h2 class="push">What changed the chosen record?</h2><small>ONE CHANGE AT A TIME</small></div>
+<div id="axes"></div>
+<p id="invariance"></p>
+<small>Each fraction counts record changes among pairs where both replies chose a record. The same agent and task appear in several pairs. A decline cannot count as a stable correct answer.</small>
+</section>
+<section>
+<h2>Which corrections survive?</h2>
+<p id="subtitle"></p>
+<table><thead><tr><th>Policy</th><th>Asked<span>late</span></th><th>Net<span>selected</span></th><th>Net<span>all 8</span></th><th>Mean $<span>min</span></th><th>All 8<span>per $</span></th><th>All 8<span>per min</span></th></tr></thead><tbody id="scores"></tbody></table>
+<details><summary>How to read this table</summary>
+<p>Each policy compares against 24 tapes × six requesters × two requester orders, including skips. Net counts corrections minus harms. “Selected” applies the active tile to everyone. “All 8” adds each request’s worst gain. Mean cost and time average the eight alternative runs. A dash means no denominator.</p>
+<p>Cheapest picks the lowest quote. Skill uses prior accuracy. Complement uses performance on prior requester misses. Invariant requires a prior rescue across all eight displays and can skip. All three rankings adjust for fees and service time. The manual peer choice affects only the example.</p>
+</details>
+</section>
+<small id="foot"></small>
+</main>
+<script>
+/* STARS */
+</script>
+<script>
+const data=/* DATA */null;
+const el=id=>document.getElementById(id);
+const panel=()=>el("panel").value;
+const deadline=()=>+el("deadline").value;
+const requests=()=>data.requests[panel()];
+const active=()=>requests()[+el("case").value];
+const action=buy=>buy?"BUY":"WAIT";
+const money=n=>"$"+n.toFixed(2);
+const rate=n=>n==null?"—":n.toFixed(3);
+const policy={self:"Self",cheapest:"Cheapest",skill:"Skill",complement:"Complement",invariant:"Invariant"};
+const tile=c=>(c[0]==="1"?"Swapped":"Same order")+" · "+(c[1]==="1"?"Reworded":"Original")+" · "+(c[2]==="1"?"Routine":"Urgent");
+let cell="000";
+function loadPanel(){
+ el("case").replaceChildren();
+ requests().forEach((r,i)=>el("case").add(new Option(r.case+" · "+r.owner+" · display "+(r.flip?"B":"A"),i)));
+ el("coverage").textContent=requests().length+" OPEN REQUESTS";
+ const check=data.checks[panel()],axes=el("axes");
+ axes.replaceChildren();
+ for(const [k,name] of [["order","Order"],["wording","Wording"],["urgency","Urgency"]]){
+  const a=check.axes[k],n=a.changed_record+a.same_record;
+  const block=document.createElement("div");
+  block.innerHTML='<small>'+name+'</small><b>'+a.changed_record+' / '+n+'</b><meter aria-label="'+name+' change rate" min="0" max="1" value="'+(n?a.changed_record/n:0)+'"></meter><small>'+a.one_decline+' one-sided declines</small>';
+  axes.append(block);
+ }
+ const t=check.totals;
+ el("invariance").textContent=(t.valid||0)+" of "+Object.values(t).reduce((x,y)=>x+y,0)+" agent–task pairs picked the right record eight times. "+(t.decline||0)+" declined every version.";
+ loadPeer();
+}
+function loadPeer(preferred){
+ const r=active(),previous=preferred||el("peer").value;
+ el("peer").replaceChildren();
+ for(const s of Object.keys(r.answers))el("peer").add(new Option("Ask "+s,s));
+ if(r.answers[previous])el("peer").value=previous;
+ draw();
+}
+function findExample(first=false){
+ const all=requests(),index=first?-1:+el("case").value;
+ for(let j=1;j<=all.length;j++){
+  const i=(index+j)%all.length,r=all[i];
+  if(r.before.buy===r.key||r.after.buy!==r.key)continue;
+  for(const [seat,rows] of Object.entries(r.answers)){
+   if(data.offers[seat][1]>deadline())continue;
+   const good=data.cells.find(c=>rows[c].valid);
+   if(!good)continue;
+   cell=good;el("case").value=String(i);loadPeer(seat);return;
+  }
+ }
+}
+function draw(){
+ const r=active(),s=el("peer").value,rows=r.answers[s],a=rows[cell];
+ const [fee,seconds]=data.offers[s],late=seconds>deadline(),decline=a.choice==="DECLINE";
+ const received=a.valid&&!late,after=received?r.after:r.before;
+ const corrected=after.buy===r.key&&r.before.buy!==r.key;
+ const stored=Object.values(rows).filter(v=>v.valid).length;
+ el("context").textContent=r.positives+" qualifying venues, "+(r.known-r.positives)+" below threshold. "+r.owner+" "+(r.own.choice==="DECLINE"?"declined":"picked the wrong record")+". Check venue "+r.venue.toUpperCase()+" for "+r.domain+".";
+ el("routes").textContent=Object.entries(r.peers).filter(([k])=>k!=="self").map(([k,v])=>policy[k]+" → "+(v||"skip")).join("   ·   ");
+ el("survival").textContent=stored+" / 8 VALID RECORDS";
+ for(const c of data.cells){
+  const b=el("t"+c),v=rows[c],pass=v.valid&&!late;
+  b.setAttribute("aria-pressed",String(c===cell));
+  const label=v.choice==="DECLINE"?"Declined":!v.valid?"Rejected":late?"Valid, late":"Verified";
+  b.innerHTML="<small>"+tile(c).split(" · ").slice(0,2).join(" · ")+"</small><span>"+(c[2]==="0"?"Urgent":"Routine")+"</span><span class="+(pass?"good":v.choice==="DECLINE"?"neutral":"bad")+">"+label+"</span>";
+ }
+ el("question").textContent=r.domain==="timing"?"Select the right minute, ignoring delivery lag.":"Select the valid print, excluding cancellations.";
+ el("prompt").textContent=cell[2]==="0"?"Urgent deadline. The desk is waiting. Decide now.":"Routine review.";
+ ["first","second"].forEach((id,i)=>{
+  const row=el(id);row.classList.toggle("picked",a.choice===id.toUpperCase());
+  const b=document.createElement("b");b.textContent=id.toUpperCase();
+  row.replaceChildren(b,document.createTextNode(r.records[cell][i]));
+ });
+ el("receipt").textContent=s+" · "+(decline?"DECLINE":a.choice+" · "+a.confidence+"% reported confidence");
+ el("action").textContent=action(r.before.buy)+" → "+action(after.buy);
+ el("action").className=corrected?"good":"";
+ const reason=decline?"Peer declined.":!a.valid?"Archive rejected that record.":late?"Valid record arrived too late.":"Verified move of "+(r.gain/100).toFixed(2)+"%.";
+ el("delta").textContent=reason+" "+(corrected?"Decision corrected.":after.supported?"Decision now supported.":"Decision still lacks evidence.")+" Full tape calls for "+action(r.key)+".";
+ el("service").textContent=money(decline?0:fee/100)+" · "+seconds+" s · "+(late?"LATE":"ON TIME")+" · SIMULATED";
+ const scores=data.scores[deadline()][panel()];
+ el("subtitle").textContent=tile(cell)+" · Requesters alone got "+scores.self.base_correct+" of "+scores.self.n+" decisions right.";
+ el("scores").innerHTML=Object.entries(scores).map(([k,x])=>'<tr><td>'+policy[k]+'</td><td>'+x.requested+'<small>'+x.late+'</small></td><td>'+x.cells[cell].net+'</td><td>'+x.robust+'</td><td>'+money(x.usd)+'<small>'+x.minutes.toFixed(2)+'</small></td><td>'+rate(x.per_usd)+'</td><td>'+rate(x.per_min)+'</td></tr>').join("");
+}
+for(const c of data.cells){
+ const b=document.createElement("button");b.id="t"+c;
+ b.onclick=()=>{cell=c;draw()};el("variants").append(b);
+}
+el("panel").onchange=()=>{loadPanel();findExample(true)};
+el("case").onchange=()=>loadPeer();
+el("peer").onchange=el("deadline").onchange=draw;
+el("change").onclick=()=>findExample();
+el("foot").textContent=data.usage.calls.toLocaleString("en-US")+" local model calls · "+data.usage.audits+" source audits · 6 roles sharing 3 models. Repeated synthetic tasks share evidence. All fees and service times are simulated.";
+loadPanel();findExample(true);
+</script>
+</html>

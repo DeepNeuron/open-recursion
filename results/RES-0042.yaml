@@ -1,0 +1,72 @@
+id: RES-0042
+prereg: PRE-0043
+status: reported
+outcome: refutes
+summary: >-
+  Across 144 contexts the accurate audit policy scored -108 in
+  routing value, masked -108, reversed -108 and no ask
+  -144. The best constant action scored 252. A strict win
+  over every comparator was required. Actual responses with accurate
+  feedback earned -288 net points, with 0 of 18
+  matched price switches correct. The run completed 942 calls. See
+  calibration/hermes_desk/p042/pooled.json for all whole-panel totals.
+  The roles abstained after every paid acquisition. The measured policies
+  all earned minus 288 points after fees. No individual records were published.
+reproduction:
+  command: >-
+    Run bash calibration/hermes_desk/p042/check.sh and
+    python -m pytest tests/test_parallax_042.py -q. Fresh collection used
+    the workflow in afbf475636d91e497b90dd812dbce894d1d6cd0d. The
+    private observations are deliberately unavailable for replay.
+  environment: >-
+    GitHub Actions ubuntu-24.04 x86_64, Python 3.12, Hermes Agent 0.19.0,
+    llama.cpp b6062 CPU, four threads and one slot, context 2048,
+    batch and microbatch 256, greedy grammar with seed 73. Qwen2.5 0.5B
+    Q4_K_M, Qwen3 0.6B Q8_0 and SmolLM2 360M Q8_0. Lean 4.19.0 with Std.
+  artifacts:
+    - path: .github/workflows/parallax-042-lean.yml
+      sha256: 00abfef9249f2dc2a7d886606fd53cb5689b66020c6a77fe53b1bba81d40d2b1
+    - path: calibration/hermes_desk/benchmark.py
+      sha256: 3c9d1eb103501b263b1326c5537c4036d994134a5d2ccb269b44d271bc60770e
+    - path: calibration/hermes_desk/collect.py
+      sha256: 171b26913f11d7c519748a546e1f0c271cde0820f5da9f422f8e98062255cce2
+    - path: calibration/hermes_desk/p042/Panel.lean
+      sha256: 6461cfe13370f0782f4351c50b86bdfbd84657598f8e30603e60a9d08ee18a6b
+    - path: calibration/hermes_desk/p042/Published.lean
+      sha256: 875049728cc264ee8de844c2cd796d4070dbd39fa60f8cc814aac2ffbc8d42c2
+    - path: calibration/hermes_desk/p042/README.md
+      sha256: ef8e6b6c60cbddc095dbbc5f0709cee67c85c20df3602516edb3dd3c80de0d20
+    - path: calibration/hermes_desk/p042/Routing.lean
+      sha256: d29a135a469b108baf60971a5fc2c76f7c8bda1584d5cae9450283993ff8249a
+    - path: calibration/hermes_desk/p042/__init__.py
+      sha256: 8a0a4e4de9cbae5cbbf1e6b68356b6166ad63fcf4ba24a1d87892fcc5ab434dd
+    - path: calibration/hermes_desk/p042/check.sh
+      sha256: 4231e0b476c3ebdfe0d00b0c20bd243623fdfda7df37a29946ab80aa38f8711b
+    - path: calibration/hermes_desk/p042/collect.py
+      sha256: 4b5d4a48e6cfa849377cde2efed5e2d18c1daa21c9e18e276e1c323271244e69
+    - path: calibration/hermes_desk/p042/pooled.json
+      sha256: a48d467085c984e18875dfcf5f15ed877f3012656b5df55dd75ca5527a99a4eb
+    - path: calibration/hermes_desk/p042/protocol.py
+      sha256: 789dbf389030024246d47ec42b250bbf46541a296aa5d10f8e688b3c1c1132f4
+    - path: calibration/hermes_desk/p042/published.py
+      sha256: dcaa954fe875fcf78a6215c3d9f002f77bd2c85177d2565a33afe447f9655b36
+    - path: calibration/hermes_desk/p042/score.py
+      sha256: 22a8bff64065592259b810ec798ab646c6d27d9fb9e85382102fd1f29892860a
+    - path: hypotheses/H-0042.yaml
+      sha256: 1f74bcb9d61cce16066d13877751ed26baaa5da67a50a968cf316ce5909a4ef5
+    - path: prereg/PRE-0043.yaml
+      sha256: a4f68645cabd58a8b9e0d4eed6b564791db8b19eaf6d94a490477d64f1dc03d0
+    - path: tests/test_parallax_042.py
+      sha256: 7d1757e8da554784c71d5df6726ca1aeb4e6bcb60320b1c8582dbecd6500dd8f
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown
+  notes: >-
+    Run 52166992065 failed during the release metadata lookup before any
+    inference. Run 52167144572 used the direct URL with the same pinned
+    digest. No protocol changes or score-based retries. No independent
+    reproduction yet.

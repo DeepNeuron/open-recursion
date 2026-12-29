@@ -1,0 +1,17 @@
+id: H-4747
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  On the fixed PARALLAX-047 six-role panel, a retained rule selected
+  after feedback from the PARALLAX-046 lesson will solve strictly more
+  matched pairs than reset, pre-feedback rule and neutral note separately.
+  Its paired advantage over reset must be positive in each task bank.
+falsification_criteria:
+  - Any tie or deficit in the three pooled comparisons, or a nonpositive gain over reset in either bank, refutes this conjunction on this panel.
+prereg: [PRE-4747]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown

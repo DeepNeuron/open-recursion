@@ -1,0 +1,40 @@
+id: RES-3114
+prereg: PRE-3113
+status: reported
+outcome: supports
+summary: >-
+  All 6558 nonconstant ternary three-bit tables passed all three gate
+  policies across eight controller sets. All raw identities were exact.
+  Area equalled total influence for 934 absolute and 30 soft cases.
+  First-hit equality counts including the empty set were 52464 raw,
+  25308 absolute and 14340 soft, also the counts for outside starts.
+  For odd m from 3 through 11 the alternating gate retained exactly
+  1/m of the variance at depth m+1. Fixed soft thresholds also gave
+  strictly positive deep mass in every case, defeating the hard degree
+  cutoff. For 1 through 8 pairs, adaptive success was one versus
+  1/(2m) under independent replay. The first panel uses a discrete
+  radius law. The bipartite panel integrates the continuous first
+  radius exactly. These results do not imply a uniform lower bound
+  for Song–Yue.
+reproduction:
+  command: python3 research/parallax/math013/audit.py
+  environment: CPython 3.12 with integer and rational arithmetic. Compare stdout with panel.json.
+  artifacts:
+    - path: research/parallax/math013/audit.py
+      sha256: 0b434b49d03a2a192113230e2a6ef50a813a87fe9e14534d14bdd888bd161ad9
+    - path: research/parallax/math013/hierarchy.py
+      sha256: 1709381f2dffef9b9b27c628c6c97942cd31d799a01244825aa25dbe0d732189
+    - path: research/parallax/math013/panel.json
+      sha256: 628277e679ba46d0f43e806bca97ee9641f444c38fac6b495217151bdb79daa4
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown
+  notes: >-
+    Same-author cross-checks. The replay matrix algorithm and its
+    regression tests are additional work outside this registration.
+    Whether bounded-rank replay with positive success is forced in
+    the small-ratio regime remains open.

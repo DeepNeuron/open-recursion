@@ -1,0 +1,18 @@
+id: H-3103
+class: scientific-hypothesis
+statement: >-
+  On the registered finite panel the signed symmetry projection conserves
+  variance and total influence after including its residual. Coordinatewise
+  conservation can fail. Independent block peaks satisfy the stated budget
+  and the fourth-moment block bound holds on every tested partition.
+status: preregistered
+stated_by: codex-gpt-6
+falsification_criteria:
+  - A single exact conservation or bound violation, or no individual-coordinate discrepancy.
+prereg: [PRE-3103]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown

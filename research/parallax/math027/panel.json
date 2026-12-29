@@ -1,0 +1,59 @@
+{
+  "target": "9.269229326472",
+  "physical79": {
+    "nodes": 32,
+    "norm": "0.503545897068",
+    "maximum_residual": "3.000000e-100",
+    "slope_ceiling": "9.247830120000"
+  },
+  "cubic": {
+    "states": 14489644,
+    "maximum": "0.999979981292",
+    "at": [
+      226,
+      -37,
+      123
+    ],
+    "least_signed": "-0.999957903267",
+    "disagreement": "0.000000411326",
+    "degree": 89,
+    "variance": "0.196888721638",
+    "low_band": "0.194826785276",
+    "band_share": "0.989527402360",
+    "peak": "0.000227905343",
+    "ratio": "46.568563469476",
+    "flag_only": "0.000000042783",
+    "truncated_endpoint": "536.422839748416"
+  },
+  "sextic": {
+    "states": 14489644,
+    "maximum": "0.997223009650",
+    "at": [
+      316,
+      45,
+      311
+    ],
+    "least_signed": "-0.997223009650",
+    "disagreement": "0.000002863662",
+    "degree": 89,
+    "variance": "0.196942062171",
+    "low_band": "0.194826785276",
+    "band_share": "0.989259395015",
+    "peak": "0.000228084622",
+    "ratio": "46.579954006550",
+    "flag_only": "0.000000054818",
+    "truncated_endpoint": "3755.508427808580"
+  },
+  "cap88": {
+    "terms": 115,
+    "nodes": 114,
+    "norm": "9.256186803845",
+    "maximum_residual": "4.485393e-72"
+  },
+  "quadratic": {
+    "terms": 88,
+    "nodes": 87,
+    "norm": "9.167347577129",
+    "maximum_residual": "2.596366e-69"
+  }
+}

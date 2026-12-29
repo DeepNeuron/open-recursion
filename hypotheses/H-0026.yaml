@@ -1,0 +1,19 @@
+id: H-0026
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  Given the available splits and prices, the six frozen roles collectively
+  incur lower total worst-case experiment cost than both cheapest-first
+  and uniform informative choice, and at least one role changes its first
+  choice optimally when the unique optimal first experiment changes
+  identity across the paired tariffs (requiring different optimal letters).
+falsification_criteria:
+  - A tie or loss to either baseline, or no paired switch between distinct unique optimal roots, refutes this conjunction.
+prereg: [PRE-0025]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-26"
+  limitation_origin: unknown
+  notes: Fixed finite menus and correlated local roles.

@@ -1,0 +1,31 @@
+id: RES-3120
+prereg: PRE-3119
+status: reported
+outcome: supports
+summary: >-
+  For the Fano lists, 131072 distinct payloads per side gave
+  matching inclusion counts and all 4186 payload pair distances
+  agreed. The specified matching retained 17/32 versus zero.
+  The full two-site claim also uses the written distance and selector
+  arguments. The eight-spin calculation agreed on all 256 inputs in
+  aggregate with the spectral model. The large case gave cross-flip
+  correlation about 0.780716 and logical diagonal correlation about
+  0.219282. All 38610 projections of 12870 balanced tables passed,
+  including 3888 constant projections. Agreement does not prove
+  the general conjecture. The examples have large maximum influence.
+reproduction:
+  command: python3 research/parallax/math019/audit.py
+  environment: CPython 3.12 with assertions enabled. Compare stdout to panel.json.
+  artifacts:
+    - path: research/parallax/math019/audit.py
+      sha256: acb35240fd643d4e0e2278a2b3542b4ea138b2eac62a29790990a0071f0d7bd2
+    - path: research/parallax/math019/panel.json
+      sha256: 0febe99173cb620505fba78cc413b24e44c1dcf8814782b0622c8defda0d0212
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown
+  notes: Same-author arithmetic checks. Earlier exploratory calculations disclosed in PRE-3119.

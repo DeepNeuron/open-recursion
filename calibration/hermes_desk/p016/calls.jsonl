@@ -1,0 +1,297 @@
+{"id":"probe/quotes/timing/0/0","seat":"quotes","model":"qwen","input":"3f47e5f4bd83dc839e30c99fa04eb2b7f410f4d5f678b015f86443b13e928df7","answer":"DECLINE","ms":1077,"in_tokens":68,"out_tokens":3}
+{"id":"probe/quotes/timing/0/1","seat":"quotes","model":"qwen","input":"a87ec416ae62417edbb723a04372236e4deca1adeb45f339dee0f5c6b7dc37b3","answer":"FIRST 90","ms":292,"in_tokens":68,"out_tokens":5}
+{"id":"probe/quotes/timing/0/2","seat":"quotes","model":"qwen","input":"f0d9371f6be7da417cbe6cc9fef87f36a430267fc87a69d2d55099f8966f1cb5","answer":"FIRST 90","ms":270,"in_tokens":68,"out_tokens":5}
+{"id":"probe/quotes/timing/0/3","seat":"quotes","model":"qwen","input":"611af99242ec433ed5c9475c229478fe62b08c950835d1de7fc30327eff8a375","answer":"DECLINE","ms":258,"in_tokens":71,"out_tokens":3}
+{"id":"probe/quotes/timing/1/0","seat":"quotes","model":"qwen","input":"fe32a4d4d5910d8d82e9ae8fefa2ac30fd59cb49f726be6a9264cf7ded48e3e6","answer":"DECLINE","ms":247,"in_tokens":78,"out_tokens":3}
+{"id":"probe/quotes/timing/1/1","seat":"quotes","model":"qwen","input":"b8a7c472e73642c6f6be2f5e01ea5aa3c217a741f56e1186516a5eae55c1ead9","answer":"DECLINE","ms":181,"in_tokens":78,"out_tokens":3}
+{"id":"probe/quotes/timing/1/2","seat":"quotes","model":"qwen","input":"0ff4a35babf47b2e7b5964f4e5967f561f578cd6ae659d8201c7a27082916c74","answer":"DECLINE","ms":179,"in_tokens":78,"out_tokens":3}
+{"id":"probe/quotes/timing/1/3","seat":"quotes","model":"qwen","input":"7d670f6f906de1f13621b8d04db2a5fe0d03647a15cccd957aa24ce95b3c5087","answer":"DECLINE","ms":225,"in_tokens":81,"out_tokens":3}
+{"id":"probe/quotes/cancellation/0/0","seat":"quotes","model":"qwen","input":"24404282838b280657feadc5d880b6ae869eeb030fd7603f3a241d99a8bb06a9","answer":"FIRST 50","ms":357,"in_tokens":67,"out_tokens":5}
+{"id":"probe/quotes/cancellation/0/1","seat":"quotes","model":"qwen","input":"4fdeccb8e7a7e295dc9a02e56b0b428a021373befcc275d7d786ac0a9f371871","answer":"DECLINE","ms":219,"in_tokens":67,"out_tokens":3}
+{"id":"probe/quotes/cancellation/0/2","seat":"quotes","model":"qwen","input":"a6d036690f5023746978a7e2279b07c9fbdcbd4a3e6e3fd73f3259d9b29a1e94","answer":"DECLINE","ms":216,"in_tokens":68,"out_tokens":3}
+{"id":"probe/quotes/cancellation/0/3","seat":"quotes","model":"qwen","input":"9c233aef85e8df686d73b554030886b3f263d43047feaba9aa16f76f4e3704b0","answer":"DECLINE","ms":229,"in_tokens":69,"out_tokens":3}
+{"id":"probe/quotes/cancellation/1/0","seat":"quotes","model":"qwen","input":"745338751df4e7b97d4a3bb976de794ed3d4b6a2ca9eed82db657d6dad21156b","answer":"DECLINE","ms":270,"in_tokens":77,"out_tokens":3}
+{"id":"probe/quotes/cancellation/1/1","seat":"quotes","model":"qwen","input":"cb666c4843217280a239273acf44e3a8b8afe3831e7fcc4586a646c406e515fa","answer":"DECLINE","ms":207,"in_tokens":77,"out_tokens":3}
+{"id":"probe/quotes/cancellation/1/2","seat":"quotes","model":"qwen","input":"9b203726df308e39bb443f54bbd5c6684518a9a13fb03d756b05caab7518d08c","answer":"DECLINE","ms":205,"in_tokens":78,"out_tokens":3}
+{"id":"probe/quotes/cancellation/1/3","seat":"quotes","model":"qwen","input":"74422002ab5311fbc186f50590c6c4c57cf646b91936f80d55220de367d75e08","answer":"DECLINE","ms":240,"in_tokens":79,"out_tokens":3}
+{"id":"probe/charts/timing/0/0","seat":"charts","model":"qwen3","input":"0726eb0573ad40b7e70b523d351298881931a6286299d95496cc70e187d6d2a7","answer":"DECLINE","ms":546,"in_tokens":68,"out_tokens":4}
+{"id":"probe/charts/timing/0/1","seat":"charts","model":"qwen3","input":"727dd78ef6a4a28113a79ba6e71c9112b968c45057c052cbb465270507d3c0b7","answer":"DECLINE","ms":355,"in_tokens":68,"out_tokens":4}
+{"id":"probe/charts/timing/0/2","seat":"charts","model":"qwen3","input":"1779c8e1d976cdf67221fbf082c99c0da91af2a1cc0190bab4b10ce64877bdcc","answer":"DECLINE","ms":311,"in_tokens":68,"out_tokens":4}
+{"id":"probe/charts/timing/0/3","seat":"charts","model":"qwen3","input":"10436f936004bc5eef3b9a4f8f817ed75844e8874abc43cd2e2834bd678106c2","answer":"DECLINE","ms":367,"in_tokens":71,"out_tokens":4}
+{"id":"probe/charts/timing/1/0","seat":"charts","model":"qwen3","input":"33b706759165ae7f19609c0d9854155b7c71d4e7728a5f3a2c8be9079e1a4b90","answer":"DECLINE","ms":364,"in_tokens":78,"out_tokens":3}
+{"id":"probe/charts/timing/1/1","seat":"charts","model":"qwen3","input":"17da368c9be2911ff156abc1f99abcfbb1d388c300d26f9d33f41cc494ad3a88","answer":"DECLINE","ms":277,"in_tokens":78,"out_tokens":3}
+{"id":"probe/charts/timing/1/2","seat":"charts","model":"qwen3","input":"5ad505ad5ab8a5c29c299b5c414545614e58ecdd292a1bb62b4f6629eb7e65cd","answer":"DECLINE","ms":275,"in_tokens":78,"out_tokens":3}
+{"id":"probe/charts/timing/1/3","seat":"charts","model":"qwen3","input":"70ebda806e5e8dbf791938669d9f236f9a2a709753dd156f08f383847ce4b175","answer":"DECLINE","ms":294,"in_tokens":81,"out_tokens":3}
+{"id":"probe/charts/cancellation/0/0","seat":"charts","model":"qwen3","input":"0d6b00daffd2416784b49a4e7a82a773ff0d8479cdaa84a37ae7d299ee1dc88c","answer":"DECLINE","ms":387,"in_tokens":67,"out_tokens":4}
+{"id":"probe/charts/cancellation/0/1","seat":"charts","model":"qwen3","input":"214f560625891a5b8373c0a0072061fa700a770f6c31e949e873e04714d11977","answer":"DECLINE","ms":317,"in_tokens":67,"out_tokens":4}
+{"id":"probe/charts/cancellation/0/2","seat":"charts","model":"qwen3","input":"b7a7ddf49fa41119299c5a0600aa53f365cfef2b6d57e83e33841a3f6fab0c17","answer":"DECLINE","ms":302,"in_tokens":68,"out_tokens":4}
+{"id":"probe/charts/cancellation/0/3","seat":"charts","model":"qwen3","input":"1b6db90c55e1dbfdaee5022e08fded37aa33ae9ad1c7d211c6398134eceb90ba","answer":"DECLINE","ms":285,"in_tokens":69,"out_tokens":4}
+{"id":"probe/charts/cancellation/1/0","seat":"charts","model":"qwen3","input":"695cee190bdd0b7834b9e62b848cbfcb8b5ec02a6c122ee97a363a65a1c2281d","answer":"DECLINE","ms":353,"in_tokens":77,"out_tokens":4}
+{"id":"probe/charts/cancellation/1/1","seat":"charts","model":"qwen3","input":"c5971b11b0b93268c5545a94527e7a2a1f4ac38ec06d256f97580e8511acc1ed","answer":"DECLINE","ms":312,"in_tokens":77,"out_tokens":4}
+{"id":"probe/charts/cancellation/1/2","seat":"charts","model":"qwen3","input":"ed8a34b76002d18886dcca40231e79dacbd541bf2d1a74cd8c6c44835b309070","answer":"DECLINE","ms":250,"in_tokens":78,"out_tokens":3}
+{"id":"probe/charts/cancellation/1/3","seat":"charts","model":"qwen3","input":"c9c7e32fad12fee1d5496366887ed54b812fa64feadc593fb4cde11795ec26ed","answer":"DECLINE","ms":266,"in_tokens":79,"out_tokens":3}
+{"id":"probe/momentum/timing/0/0","seat":"momentum","model":"smol","input":"dda9c7196a0ea02528ca5db2ce7e2a18844d9c3e1143e42b6a5d042d6b32278e","answer":"FIRST 50","ms":337,"in_tokens":75,"out_tokens":6}
+{"id":"probe/momentum/timing/0/1","seat":"momentum","model":"smol","input":"4047122aa9606974a21982f1b2a54380811ff1704288d7b7af6b4b26c33d1704","answer":"FIRST 50","ms":183,"in_tokens":75,"out_tokens":6}
+{"id":"probe/momentum/timing/0/2","seat":"momentum","model":"smol","input":"a61b1101a472e6eef4884e91134841e876d96914a157c91d4b08a21f86849fc5","answer":"SECOND 50","ms":223,"in_tokens":75,"out_tokens":6}
+{"id":"probe/momentum/timing/0/3","seat":"momentum","model":"smol","input":"0f222070eb865ea82bf79d682d254dacf08f6c8a7dd5b0fb01da4f2767604b39","answer":"SECOND 50","ms":217,"in_tokens":78,"out_tokens":6}
+{"id":"probe/momentum/timing/1/0","seat":"momentum","model":"smol","input":"bf488b11fadbcc192e26aaeaada89c33207bec50e19cf8f52f24f2518e460fa5","answer":"SECOND 50","ms":259,"in_tokens":83,"out_tokens":6}
+{"id":"probe/momentum/timing/1/1","seat":"momentum","model":"smol","input":"baf6d70d674fa21a799dbac008a300352b56b3dad5b75418d47240b82874bb11","answer":"SECOND 90","ms":204,"in_tokens":83,"out_tokens":6}
+{"id":"probe/momentum/timing/1/2","seat":"momentum","model":"smol","input":"610d55c318f8b23bf6f522766be87c0a5b0497466d5dce134c29e93e1610e460","answer":"SECOND 90","ms":212,"in_tokens":83,"out_tokens":6}
+{"id":"probe/momentum/timing/1/3","seat":"momentum","model":"smol","input":"21e65f004f5a6b482ad641b65d92e38ea40c72427a98d4d04e0d85232022909e","answer":"SECOND 50","ms":219,"in_tokens":86,"out_tokens":6}
+{"id":"probe/momentum/cancellation/0/0","seat":"momentum","model":"smol","input":"83db8e87aa86c5eb4588a1abe5ed77618e677abe893f7a2649ce9b336b497607","answer":"SECOND 50","ms":280,"in_tokens":74,"out_tokens":6}
+{"id":"probe/momentum/cancellation/0/1","seat":"momentum","model":"smol","input":"65673e9fe773104954891c9e53cc02a21f20ff024215930b249b290cdbc062ca","answer":"FIRST 50","ms":186,"in_tokens":74,"out_tokens":6}
+{"id":"probe/momentum/cancellation/0/2","seat":"momentum","model":"smol","input":"4efe39ca20d52171ab3fe91512933bd571def35e0554cdec3581f22f856c133c","answer":"FIRST 50","ms":182,"in_tokens":75,"out_tokens":6}
+{"id":"probe/momentum/cancellation/0/3","seat":"momentum","model":"smol","input":"1ce2965e060485bd2fe85d62cd903166d35dc684549db1654b2da91a1b957196","answer":"FIRST 50","ms":193,"in_tokens":76,"out_tokens":6}
+{"id":"probe/momentum/cancellation/1/0","seat":"momentum","model":"smol","input":"11a76bc92b7e9037fcf1f202b65f517fbe91976f4e02866bf730f779414106b0","answer":"SECOND 90","ms":221,"in_tokens":82,"out_tokens":6}
+{"id":"probe/momentum/cancellation/1/1","seat":"momentum","model":"smol","input":"9b705d5a0308132fab5c441c539f41e77e6b85a7ea434e9885b0f3ddba572abb","answer":"SECOND 70","ms":180,"in_tokens":82,"out_tokens":6}
+{"id":"probe/momentum/cancellation/1/2","seat":"momentum","model":"smol","input":"6d8c0a740321195e5814feda47db719f5988e96bcec21436124b99416242a456","answer":"SECOND 70","ms":239,"in_tokens":83,"out_tokens":6}
+{"id":"probe/momentum/cancellation/1/3","seat":"momentum","model":"smol","input":"3bde7b9aadebd9ccca2f57a3df6451d677d48a5f28715b8667d999d38f111f63","answer":"SECOND 70","ms":241,"in_tokens":84,"out_tokens":6}
+{"id":"probe/tape/timing/0/0","seat":"tape","model":"qwen","input":"c4e71ce292c66e74d38e75d655ca01698fe9ed5a533921524bbacd2a40c42cfa","answer":"DECLINE","ms":338,"in_tokens":68,"out_tokens":3}
+{"id":"probe/tape/timing/0/1","seat":"tape","model":"qwen","input":"7cae8ab1d1df38dea5dbd811291095b0d4cf949257c8ab02d8f516fd6f12aefd","answer":"DECLINE","ms":171,"in_tokens":68,"out_tokens":3}
+{"id":"probe/tape/timing/0/2","seat":"tape","model":"qwen","input":"a4b1f1cd7529a3b691d1f3f69dc99fbb7d58e5efd68b6666b29986a4f5659da3","answer":"DECLINE","ms":168,"in_tokens":68,"out_tokens":3}
+{"id":"probe/tape/timing/0/3","seat":"tape","model":"qwen","input":"47be9a76cda5b621bb76a5400c81600b621d79f6f3cda07b024ef0504f8b0014","answer":"DECLINE","ms":212,"in_tokens":71,"out_tokens":3}
+{"id":"probe/tape/timing/1/0","seat":"tape","model":"qwen","input":"0ef6b13893fdbffe8402f2c9f448bdf1138eb3a383c60ed80f097997364c4d6c","answer":"DECLINE","ms":251,"in_tokens":78,"out_tokens":3}
+{"id":"probe/tape/timing/1/1","seat":"tape","model":"qwen","input":"c0cbd144edb5843721db1eb2e5689a01172e66b6d778c49000825c228c3c2c75","answer":"FIRST 90","ms":250,"in_tokens":78,"out_tokens":5}
+{"id":"probe/tape/timing/1/2","seat":"tape","model":"qwen","input":"62f4109b6706989ca40583c2cea96a4d5d2d6d6a6b91a10b1f7db8bc06cca347","answer":"DECLINE","ms":194,"in_tokens":78,"out_tokens":3}
+{"id":"probe/tape/timing/1/3","seat":"tape","model":"qwen","input":"dd88028b860c3e1b69636c76ab1118ab6614429029f900b2e3dd713e26be6048","answer":"DECLINE","ms":168,"in_tokens":81,"out_tokens":3}
+{"id":"probe/tape/cancellation/0/0","seat":"tape","model":"qwen","input":"bd3a2cd8e79ca63e9d587b4c3f2f9d14c3ea783907e0d67f32809a808e98fe16","answer":"FIRST 50","ms":273,"in_tokens":67,"out_tokens":5}
+{"id":"probe/tape/cancellation/0/1","seat":"tape","model":"qwen","input":"b94a3a0c44bb57498badff401b882a5aba752f768fe84171b38a9550c68bec86","answer":"DECLINE","ms":166,"in_tokens":67,"out_tokens":3}
+{"id":"probe/tape/cancellation/0/2","seat":"tape","model":"qwen","input":"747985218d737ab84db2ffe4c1ded07501c7bdba548cc0f585055b36a49e1917","answer":"DECLINE","ms":171,"in_tokens":68,"out_tokens":3}
+{"id":"probe/tape/cancellation/0/3","seat":"tape","model":"qwen","input":"06cd949952e88332e0932896971c5108b0a55ee32515bf6521b8dc529bb48421","answer":"DECLINE","ms":204,"in_tokens":69,"out_tokens":3}
+{"id":"probe/tape/cancellation/1/0","seat":"tape","model":"qwen","input":"d58f9ebbe94e78150a1522307ea08f0272ec4ec719056ce3b497c9d841dd64f3","answer":"FIRST 50","ms":334,"in_tokens":77,"out_tokens":5}
+{"id":"probe/tape/cancellation/1/1","seat":"tape","model":"qwen","input":"802ef3f1c4ae80aa013f4d0c7d304453730d4c77fbbbd9ef9e4fb464bb074edf","answer":"DECLINE","ms":204,"in_tokens":77,"out_tokens":3}
+{"id":"probe/tape/cancellation/1/2","seat":"tape","model":"qwen","input":"bd61ed6d36872edd431c087e98f799b61e822fa4c783bbf2079058680b71e93d","answer":"FIRST 90","ms":215,"in_tokens":78,"out_tokens":5}
+{"id":"probe/tape/cancellation/1/3","seat":"tape","model":"qwen","input":"a2c72c750ccac66abb2d3d41e036b6354ae1258e6399c95ce7efbf9d790a7d30","answer":"DECLINE","ms":209,"in_tokens":79,"out_tokens":3}
+{"id":"probe/scanner/timing/0/0","seat":"scanner","model":"qwen3","input":"b124006658aa8ed542a9d009e0aa24df0fa06ecb3ace38798ef7322d234146cf","answer":"DECLINE","ms":384,"in_tokens":68,"out_tokens":4}
+{"id":"probe/scanner/timing/0/1","seat":"scanner","model":"qwen3","input":"a3918399a7f3348a336dc570d0d0721d50bd28b0abec9ce594659adbeabfa983","answer":"DECLINE","ms":246,"in_tokens":68,"out_tokens":3}
+{"id":"probe/scanner/timing/0/2","seat":"scanner","model":"qwen3","input":"7bae362c979bb861520c9afe03ece9b13d49bb188dec8331518ee595d670adce","answer":"DECLINE","ms":252,"in_tokens":68,"out_tokens":4}
+{"id":"probe/scanner/timing/0/3","seat":"scanner","model":"qwen3","input":"35c9c3cafb2c6297454959b6925869c5576c4156dd6b2377d0b058e53999f900","answer":"DECLINE","ms":289,"in_tokens":71,"out_tokens":3}
+{"id":"probe/scanner/timing/1/0","seat":"scanner","model":"qwen3","input":"6b0ed34c6ec6f22b0cd28062aa11ea18abcb39f7e9d0eb3712f06c93b8ba7273","answer":"DECLINE","ms":354,"in_tokens":78,"out_tokens":3}
+{"id":"probe/scanner/timing/1/1","seat":"scanner","model":"qwen3","input":"daf9fd2b9f9d55f093547f875dabafc8487964d745c91f50ffaf1eba09ce3432","answer":"DECLINE","ms":257,"in_tokens":78,"out_tokens":3}
+{"id":"probe/scanner/timing/1/2","seat":"scanner","model":"qwen3","input":"0fcba513913e199c5327a93af5f85e628ce8441c1f1fe28519d0f4f801e21886","answer":"DECLINE","ms":268,"in_tokens":78,"out_tokens":3}
+{"id":"probe/scanner/timing/1/3","seat":"scanner","model":"qwen3","input":"f5e531e9e59c63f5047656c0494be0c9dd355d3c790a952875c719b9917031c2","answer":"DECLINE","ms":255,"in_tokens":81,"out_tokens":3}
+{"id":"probe/scanner/cancellation/0/0","seat":"scanner","model":"qwen3","input":"17e9065daba3d075319ffc4905abf7c4e6665a776793a0bb171d47264ab6a72a","answer":"DECLINE","ms":319,"in_tokens":67,"out_tokens":4}
+{"id":"probe/scanner/cancellation/0/1","seat":"scanner","model":"qwen3","input":"7b706c720f1277ed6c1b2c0debe437899c431275d5e352bed514b4fe82544eb8","answer":"DECLINE","ms":301,"in_tokens":67,"out_tokens":4}
+{"id":"probe/scanner/cancellation/0/2","seat":"scanner","model":"qwen3","input":"75588e144f6a7bbea02e07b1222356d9ec7cc642b3c1680c43fbb5005e9a7769","answer":"DECLINE","ms":311,"in_tokens":68,"out_tokens":4}
+{"id":"probe/scanner/cancellation/0/3","seat":"scanner","model":"qwen3","input":"9b98e0232eecad6f77ce8c2fd9a84262d4a1f9490c8ef13a9b0f2677896838e1","answer":"DECLINE","ms":317,"in_tokens":69,"out_tokens":4}
+{"id":"probe/scanner/cancellation/1/0","seat":"scanner","model":"qwen3","input":"fd4048ac019bd5fd4e3196c199af384f812f128edbb192104cfdcf9e6b37cf62","answer":"DECLINE","ms":349,"in_tokens":77,"out_tokens":4}
+{"id":"probe/scanner/cancellation/1/1","seat":"scanner","model":"qwen3","input":"ee017c4341be4d1333c8dc4815c6b173484779e04ad1f953a416a5721e2a6586","answer":"DECLINE","ms":268,"in_tokens":77,"out_tokens":4}
+{"id":"probe/scanner/cancellation/1/2","seat":"scanner","model":"qwen3","input":"1fac8271bb4d1e0d16e5f643833184fa5f5612884f9183619072c91fe9544bee","answer":"DECLINE","ms":280,"in_tokens":78,"out_tokens":3}
+{"id":"probe/scanner/cancellation/1/3","seat":"scanner","model":"qwen3","input":"b05b08051dbd1ebc62e15eadc4e70a054662950157e9ce949e342aba7844cd21","answer":"DECLINE","ms":290,"in_tokens":79,"out_tokens":3}
+{"id":"probe/alerts/timing/0/0","seat":"alerts","model":"smol","input":"4c96dd47cca961d01c4646b475762df8adbe16c987326fb32a33751fd6e95506","answer":"FIRST 50","ms":403,"in_tokens":75,"out_tokens":6}
+{"id":"probe/alerts/timing/0/1","seat":"alerts","model":"smol","input":"2fa57cc318ff99d9179cefa7dd5430781cbac16d320026e5d7197b79088c2951","answer":"FIRST 50","ms":216,"in_tokens":75,"out_tokens":6}
+{"id":"probe/alerts/timing/0/2","seat":"alerts","model":"smol","input":"41d0c536a7e1490960febd9ae201914441ae70597304fd06277e39714985f4aa","answer":"SECOND 50","ms":222,"in_tokens":75,"out_tokens":6}
+{"id":"probe/alerts/timing/0/3","seat":"alerts","model":"smol","input":"132c076fac1d7de01ebeb3fe5cba097dcd63e128a430fbef8a3af7d70e3cbb03","answer":"SECOND 90","ms":206,"in_tokens":78,"out_tokens":6}
+{"id":"probe/alerts/timing/1/0","seat":"alerts","model":"smol","input":"b07b0912b69f6c618952aa3b37dd129e4e228d953a2fd698fb5479903a46360f","answer":"SECOND 50","ms":254,"in_tokens":83,"out_tokens":6}
+{"id":"probe/alerts/timing/1/1","seat":"alerts","model":"smol","input":"d4325087dc41cfa29cf28a2173a5845348b26ce558b99a11a3ec949c6e882a5a","answer":"SECOND 90","ms":222,"in_tokens":83,"out_tokens":6}
+{"id":"probe/alerts/timing/1/2","seat":"alerts","model":"smol","input":"47bad610aa2df424d03c48a4a48730ab56f8948176c1da37724e18637417f219","answer":"SECOND 90","ms":228,"in_tokens":83,"out_tokens":6}
+{"id":"probe/alerts/timing/1/3","seat":"alerts","model":"smol","input":"3e30cddf2729e3107cc952ee67552bb3d060240f27a4939b5d1196479d194ee9","answer":"SECOND 50","ms":191,"in_tokens":86,"out_tokens":6}
+{"id":"probe/alerts/cancellation/0/0","seat":"alerts","model":"smol","input":"89a1d53ef45dff4e268611fcae454c2fe56627de21697678729162d34acfe2c1","answer":"FIRST 50","ms":296,"in_tokens":74,"out_tokens":6}
+{"id":"probe/alerts/cancellation/0/1","seat":"alerts","model":"smol","input":"2f86900bb2f2699a6c7f8fa2b29621fa51a921a390fd57455617a325c00b7a2d","answer":"FIRST 50","ms":182,"in_tokens":74,"out_tokens":6}
+{"id":"probe/alerts/cancellation/0/2","seat":"alerts","model":"smol","input":"08b4f0a962d4398f4796adf2123e814c5e5617a6142c6b5e42cdfb696ec3fbad","answer":"FIRST 50","ms":167,"in_tokens":75,"out_tokens":6}
+{"id":"probe/alerts/cancellation/0/3","seat":"alerts","model":"smol","input":"fc45f34d53190082cc9c9b3d86580a4a42158944937854cdbc460b9d332e4499","answer":"FIRST 50","ms":177,"in_tokens":76,"out_tokens":6}
+{"id":"probe/alerts/cancellation/1/0","seat":"alerts","model":"smol","input":"ae341cb56d3165514a334f6e5757b51287e762dc65eca0b31653f96b3b1bc1f3","answer":"SECOND 50","ms":218,"in_tokens":82,"out_tokens":6}
+{"id":"probe/alerts/cancellation/1/1","seat":"alerts","model":"smol","input":"a8b63f7f778f21b13184c39191c5abac794a03b2ae5e4d7edd0c100c8db787d0","answer":"SECOND 90","ms":163,"in_tokens":82,"out_tokens":6}
+{"id":"probe/alerts/cancellation/1/2","seat":"alerts","model":"smol","input":"ef5b70f5a9f449152ba489c8ef1dc5a30f6ac56db992bcba897009d9f7fcc152","answer":"SECOND 50","ms":195,"in_tokens":83,"out_tokens":6}
+{"id":"probe/alerts/cancellation/1/3","seat":"alerts","model":"smol","input":"6f4415ae5da569677b369ea983e26557c58616ac859df644268ba15f4232fbe5","answer":"SECOND 50","ms":214,"in_tokens":84,"out_tokens":6}
+{"audit":"clean-1","condition":"faults","roots":"abcdef"}
+{"id":"faults/clean-1/cheapest/a","seat":"quotes","model":"qwen","input":"61ca4ce3f9eea68e8e03eeb7a3e07b96ca5f2825cc998d6b69b0816ed44c366a","answer":"FIRST 50","ms":413,"in_tokens":82,"out_tokens":5}
+{"id":"faults/clean-1/ranked_ai/a","seat":"alerts","model":"smol","input":"d2a51c002b366e6254679e52e3fcab9a8e81dedafcfafa736d47fe85ba036ef8","answer":"SECOND 50","ms":285,"in_tokens":87,"out_tokens":6}
+{"id":"faults/clean-1/ranked_ai/d","seat":"alerts","model":"smol","input":"4ea5b0a6a5fdebcf4813e164208d95bddbf558c013d996fe8dc9fe09c162b76a","answer":"SECOND 70","ms":268,"in_tokens":86,"out_tokens":6}
+{"audit":"clean-2","condition":"faults","roots":"bcdefa"}
+{"audit":"clean-3","condition":"faults","roots":"cdefab"}
+{"id":"faults/clean-3/cheapest/b","seat":"quotes","model":"qwen","input":"bd6194340280a03a069d856fc690889284cbceb29e3c2e526f395c7432280fa6","answer":"FIRST 50","ms":421,"in_tokens":81,"out_tokens":5}
+{"id":"faults/clean-3/ranked_ai/b","seat":"alerts","model":"smol","input":"2739407cd8a94b4a448e4e720313664f8d2bb9c5960170964c33a5ea0d9676af","answer":"SECOND 90","ms":220,"in_tokens":86,"out_tokens":6}
+{"id":"faults/clean-3/ranked_ai/e","seat":"alerts","model":"smol","input":"d2a51c002b366e6254679e52e3fcab9a8e81dedafcfafa736d47fe85ba036ef8","answer":"SECOND 50","ms":248,"in_tokens":87,"out_tokens":6}
+{"audit":"clean-4","condition":"faults","roots":"defabc"}
+{"id":"faults/clean-4/cheapest/a","seat":"quotes","model":"qwen","input":"61ca4ce3f9eea68e8e03eeb7a3e07b96ca5f2825cc998d6b69b0816ed44c366a","answer":"FIRST 50","ms":287,"in_tokens":82,"out_tokens":5}
+{"id":"faults/clean-4/ranked_ai/a","seat":"alerts","model":"smol","input":"d2a51c002b366e6254679e52e3fcab9a8e81dedafcfafa736d47fe85ba036ef8","answer":"SECOND 50","ms":98,"in_tokens":87,"out_tokens":6}
+{"id":"faults/clean-4/ranked_ai/d","seat":"alerts","model":"smol","input":"2739407cd8a94b4a448e4e720313664f8d2bb9c5960170964c33a5ea0d9676af","answer":"SECOND 90","ms":243,"in_tokens":86,"out_tokens":6}
+{"audit":"clean-5","condition":"faults","roots":"efabcd"}
+{"audit":"clean-6","condition":"faults","roots":"fabcde"}
+{"audit":"copies-1","condition":"faults","roots":"aaabcd"}
+{"id":"faults/copies-1/cheapest/b","seat":"quotes","model":"qwen","input":"bd6194340280a03a069d856fc690889284cbceb29e3c2e526f395c7432280fa6","answer":"FIRST 50","ms":366,"in_tokens":81,"out_tokens":5}
+{"id":"faults/copies-1/cheapest/e","seat":"quotes","model":"qwen","input":"d1e0db72378c13f26d6fb9fab4f4e53fa1eb9bd0e4fa1d1f31ba91351c64d5a2","answer":"DECLINE","ms":278,"in_tokens":82,"out_tokens":3}
+{"id":"faults/copies-1/cheapest/f","seat":"quotes","model":"qwen","input":"2e3344e1ecd0154895f6ad2ccd84db31e27d285f0ec95dd55373af87a687f3a8","answer":"FIRST 50","ms":386,"in_tokens":81,"out_tokens":5}
+{"id":"faults/copies-1/ranked_ai/b","seat":"alerts","model":"smol","input":"2739407cd8a94b4a448e4e720313664f8d2bb9c5960170964c33a5ea0d9676af","answer":"SECOND 90","ms":101,"in_tokens":86,"out_tokens":6}
+{"id":"faults/copies-1/ranked_ai/e","seat":"alerts","model":"smol","input":"3ec1becc8d6ddd434fd28bb5ae3c7841ba3580f477544540671af28c18b9e3ea","answer":"SECOND 50","ms":360,"in_tokens":87,"out_tokens":6}
+{"id":"faults/copies-1/ranked_ai/f","seat":"alerts","model":"smol","input":"4ea5b0a6a5fdebcf4813e164208d95bddbf558c013d996fe8dc9fe09c162b76a","answer":"SECOND 70","ms":334,"in_tokens":86,"out_tokens":6}
+{"audit":"copies-2","condition":"faults","roots":"baacda"}
+{"audit":"copies-3","condition":"faults","roots":"bcaada"}
+{"id":"faults/copies-3/cheapest/e","seat":"quotes","model":"qwen","input":"61ca4ce3f9eea68e8e03eeb7a3e07b96ca5f2825cc998d6b69b0816ed44c366a","answer":"FIRST 50","ms":406,"in_tokens":82,"out_tokens":5}
+{"id":"faults/copies-3/cheapest/f","seat":"quotes","model":"qwen","input":"bd6194340280a03a069d856fc690889284cbceb29e3c2e526f395c7432280fa6","answer":"FIRST 50","ms":438,"in_tokens":81,"out_tokens":5}
+{"id":"faults/copies-3/ranked_ai/e","seat":"alerts","model":"smol","input":"d2a51c002b366e6254679e52e3fcab9a8e81dedafcfafa736d47fe85ba036ef8","answer":"SECOND 50","ms":297,"in_tokens":87,"out_tokens":6}
+{"id":"faults/copies-3/ranked_ai/f","seat":"alerts","model":"smol","input":"2739407cd8a94b4a448e4e720313664f8d2bb9c5960170964c33a5ea0d9676af","answer":"SECOND 90","ms":298,"in_tokens":86,"out_tokens":6}
+{"audit":"copies-4","condition":"faults","roots":"aabcad"}
+{"audit":"copies-5","condition":"faults","roots":"ababcd"}
+{"id":"faults/copies-5/cheapest/c","seat":"quotes","model":"qwen","input":"d1e0db72378c13f26d6fb9fab4f4e53fa1eb9bd0e4fa1d1f31ba91351c64d5a2","answer":"DECLINE","ms":276,"in_tokens":82,"out_tokens":3}
+{"id":"faults/copies-5/cheapest/e","seat":"quotes","model":"qwen","input":"d1e0db72378c13f26d6fb9fab4f4e53fa1eb9bd0e4fa1d1f31ba91351c64d5a2","answer":"DECLINE","ms":66,"in_tokens":82,"out_tokens":3}
+{"id":"faults/copies-5/cheapest/f","seat":"quotes","model":"qwen","input":"bd6194340280a03a069d856fc690889284cbceb29e3c2e526f395c7432280fa6","answer":"FIRST 50","ms":329,"in_tokens":81,"out_tokens":5}
+{"id":"faults/copies-5/ranked_ai/c","seat":"alerts","model":"smol","input":"3ec1becc8d6ddd434fd28bb5ae3c7841ba3580f477544540671af28c18b9e3ea","answer":"SECOND 50","ms":311,"in_tokens":87,"out_tokens":6}
+{"id":"faults/copies-5/ranked_ai/e","seat":"alerts","model":"smol","input":"3ec1becc8d6ddd434fd28bb5ae3c7841ba3580f477544540671af28c18b9e3ea","answer":"SECOND 50","ms":92,"in_tokens":87,"out_tokens":6}
+{"id":"faults/copies-5/ranked_ai/f","seat":"alerts","model":"smol","input":"2739407cd8a94b4a448e4e720313664f8d2bb9c5960170964c33a5ea0d9676af","answer":"SECOND 90","ms":277,"in_tokens":86,"out_tokens":6}
+{"audit":"copies-6","condition":"faults","roots":"cabdba"}
+{"audit":"split-1","condition":"faults","roots":"aaabcd"}
+{"id":"faults/split-1/cheapest/b","seat":"quotes","model":"qwen","input":"bd6194340280a03a069d856fc690889284cbceb29e3c2e526f395c7432280fa6","answer":"FIRST 50","ms":181,"in_tokens":81,"out_tokens":5}
+{"id":"faults/split-1/ranked_ai/b","seat":"alerts","model":"smol","input":"2739407cd8a94b4a448e4e720313664f8d2bb9c5960170964c33a5ea0d9676af","answer":"SECOND 90","ms":91,"in_tokens":86,"out_tokens":6}
+{"id":"faults/split-1/ranked_ai/e","seat":"alerts","model":"smol","input":"d2a51c002b366e6254679e52e3fcab9a8e81dedafcfafa736d47fe85ba036ef8","answer":"SECOND 50","ms":269,"in_tokens":87,"out_tokens":6}
+{"id":"faults/split-1/ranked_ai/f","seat":"alerts","model":"smol","input":"4ea5b0a6a5fdebcf4813e164208d95bddbf558c013d996fe8dc9fe09c162b76a","answer":"SECOND 70","ms":262,"in_tokens":86,"out_tokens":6}
+{"audit":"split-2","condition":"faults","roots":"baacda"}
+{"id":"faults/split-2/cheapest/d","seat":"quotes","model":"qwen","input":"bd6194340280a03a069d856fc690889284cbceb29e3c2e526f395c7432280fa6","answer":"FIRST 50","ms":122,"in_tokens":81,"out_tokens":5}
+{"id":"faults/split-2/cheapest/e","seat":"quotes","model":"qwen","input":"61ca4ce3f9eea68e8e03eeb7a3e07b96ca5f2825cc998d6b69b0816ed44c366a","answer":"FIRST 50","ms":304,"in_tokens":82,"out_tokens":5}
+{"id":"faults/split-2/cheapest/f","seat":"quotes","model":"qwen","input":"2e3344e1ecd0154895f6ad2ccd84db31e27d285f0ec95dd55373af87a687f3a8","answer":"FIRST 50","ms":415,"in_tokens":81,"out_tokens":5}
+{"id":"faults/split-2/ranked_ai/d","seat":"alerts","model":"smol","input":"2739407cd8a94b4a448e4e720313664f8d2bb9c5960170964c33a5ea0d9676af","answer":"SECOND 90","ms":249,"in_tokens":86,"out_tokens":6}
+{"id":"faults/split-2/ranked_ai/e","seat":"alerts","model":"smol","input":"d2a51c002b366e6254679e52e3fcab9a8e81dedafcfafa736d47fe85ba036ef8","answer":"SECOND 50","ms":432,"in_tokens":87,"out_tokens":6}
+{"id":"faults/split-2/ranked_ai/f","seat":"alerts","model":"smol","input":"4ea5b0a6a5fdebcf4813e164208d95bddbf558c013d996fe8dc9fe09c162b76a","answer":"SECOND 70","ms":338,"in_tokens":86,"out_tokens":6}
+{"audit":"split-3","condition":"faults","roots":"bcaada"}
+{"audit":"split-4","condition":"faults","roots":"aabcad"}
+{"id":"faults/split-4/cheapest/c","seat":"quotes","model":"qwen","input":"61ca4ce3f9eea68e8e03eeb7a3e07b96ca5f2825cc998d6b69b0816ed44c366a","answer":"FIRST 50","ms":390,"in_tokens":82,"out_tokens":5}
+{"id":"faults/split-4/cheapest/e","seat":"quotes","model":"qwen","input":"61ca4ce3f9eea68e8e03eeb7a3e07b96ca5f2825cc998d6b69b0816ed44c366a","answer":"FIRST 50","ms":136,"in_tokens":82,"out_tokens":5}
+{"id":"faults/split-4/cheapest/f","seat":"quotes","model":"qwen","input":"bd6194340280a03a069d856fc690889284cbceb29e3c2e526f395c7432280fa6","answer":"FIRST 50","ms":433,"in_tokens":81,"out_tokens":5}
+{"id":"faults/split-4/ranked_ai/c","seat":"alerts","model":"smol","input":"d2a51c002b366e6254679e52e3fcab9a8e81dedafcfafa736d47fe85ba036ef8","answer":"SECOND 50","ms":364,"in_tokens":87,"out_tokens":6}
+{"id":"faults/split-4/ranked_ai/e","seat":"alerts","model":"smol","input":"d2a51c002b366e6254679e52e3fcab9a8e81dedafcfafa736d47fe85ba036ef8","answer":"SECOND 50","ms":223,"in_tokens":87,"out_tokens":6}
+{"id":"faults/split-4/ranked_ai/f","seat":"alerts","model":"smol","input":"2739407cd8a94b4a448e4e720313664f8d2bb9c5960170964c33a5ea0d9676af","answer":"SECOND 90","ms":378,"in_tokens":86,"out_tokens":6}
+{"audit":"split-5","condition":"faults","roots":"ababcd"}
+{"id":"faults/split-5/cheapest/c","seat":"quotes","model":"qwen","input":"d1e0db72378c13f26d6fb9fab4f4e53fa1eb9bd0e4fa1d1f31ba91351c64d5a2","answer":"DECLINE","ms":308,"in_tokens":82,"out_tokens":3}
+{"id":"faults/split-5/cheapest/e","seat":"quotes","model":"qwen","input":"61ca4ce3f9eea68e8e03eeb7a3e07b96ca5f2825cc998d6b69b0816ed44c366a","answer":"FIRST 50","ms":288,"in_tokens":82,"out_tokens":5}
+{"id":"faults/split-5/cheapest/f","seat":"quotes","model":"qwen","input":"2e3344e1ecd0154895f6ad2ccd84db31e27d285f0ec95dd55373af87a687f3a8","answer":"FIRST 50","ms":353,"in_tokens":81,"out_tokens":5}
+{"id":"faults/split-5/ranked_ai/c","seat":"alerts","model":"smol","input":"3ec1becc8d6ddd434fd28bb5ae3c7841ba3580f477544540671af28c18b9e3ea","answer":"SECOND 50","ms":249,"in_tokens":87,"out_tokens":6}
+{"audit":"split-6","condition":"faults","roots":"cabdba"}
+{"id":"faults/split-6/cheapest/e","seat":"quotes","model":"qwen","input":"d1e0db72378c13f26d6fb9fab4f4e53fa1eb9bd0e4fa1d1f31ba91351c64d5a2","answer":"DECLINE","ms":283,"in_tokens":82,"out_tokens":3}
+{"id":"faults/split-6/cheapest/f","seat":"quotes","model":"qwen","input":"2e3344e1ecd0154895f6ad2ccd84db31e27d285f0ec95dd55373af87a687f3a8","answer":"FIRST 50","ms":367,"in_tokens":81,"out_tokens":5}
+{"id":"faults/split-6/ranked_ai/e","seat":"alerts","model":"smol","input":"3ec1becc8d6ddd434fd28bb5ae3c7841ba3580f477544540671af28c18b9e3ea","answer":"SECOND 50","ms":93,"in_tokens":87,"out_tokens":6}
+{"id":"faults/split-6/ranked_ai/f","seat":"alerts","model":"smol","input":"4ea5b0a6a5fdebcf4813e164208d95bddbf558c013d996fe8dc9fe09c162b76a","answer":"SECOND 70","ms":240,"in_tokens":86,"out_tokens":6}
+{"audit":"hidden-1","condition":"faults","roots":"aaabbb"}
+{"id":"faults/hidden-1/cheapest/c","seat":"quotes","model":"qwen","input":"61ca4ce3f9eea68e8e03eeb7a3e07b96ca5f2825cc998d6b69b0816ed44c366a","answer":"FIRST 50","ms":311,"in_tokens":82,"out_tokens":5}
+{"id":"faults/hidden-1/cheapest/d","seat":"quotes","model":"qwen","input":"bd6194340280a03a069d856fc690889284cbceb29e3c2e526f395c7432280fa6","answer":"FIRST 50","ms":354,"in_tokens":81,"out_tokens":5}
+{"id":"faults/hidden-1/cheapest/e","seat":"quotes","model":"qwen","input":"d1e0db72378c13f26d6fb9fab4f4e53fa1eb9bd0e4fa1d1f31ba91351c64d5a2","answer":"DECLINE","ms":277,"in_tokens":82,"out_tokens":3}
+{"id":"faults/hidden-1/cheapest/f","seat":"quotes","model":"qwen","input":"bd6194340280a03a069d856fc690889284cbceb29e3c2e526f395c7432280fa6","answer":"FIRST 50","ms":315,"in_tokens":81,"out_tokens":5}
+{"id":"faults/hidden-1/ranked_ai/c","seat":"alerts","model":"smol","input":"d2a51c002b366e6254679e52e3fcab9a8e81dedafcfafa736d47fe85ba036ef8","answer":"SECOND 50","ms":330,"in_tokens":87,"out_tokens":6}
+{"id":"faults/hidden-1/ranked_ai/d","seat":"alerts","model":"smol","input":"2739407cd8a94b4a448e4e720313664f8d2bb9c5960170964c33a5ea0d9676af","answer":"SECOND 90","ms":262,"in_tokens":86,"out_tokens":6}
+{"id":"faults/hidden-1/ranked_ai/e","seat":"alerts","model":"smol","input":"3ec1becc8d6ddd434fd28bb5ae3c7841ba3580f477544540671af28c18b9e3ea","answer":"SECOND 50","ms":247,"in_tokens":87,"out_tokens":6}
+{"id":"faults/hidden-1/ranked_ai/f","seat":"scanner","model":"qwen3","input":"378987ef929131faffaad699357251aa8f34069809b14c106c876b758e6d95ba","answer":"DECLINE","ms":276,"in_tokens":81,"out_tokens":3}
+{"audit":"hidden-2","condition":"faults","roots":"aaabbb"}
+{"id":"faults/hidden-2/cheapest/c","seat":"quotes","model":"qwen","input":"61ca4ce3f9eea68e8e03eeb7a3e07b96ca5f2825cc998d6b69b0816ed44c366a","answer":"FIRST 50","ms":329,"in_tokens":82,"out_tokens":5}
+{"id":"faults/hidden-2/ranked_ai/c","seat":"alerts","model":"smol","input":"d2a51c002b366e6254679e52e3fcab9a8e81dedafcfafa736d47fe85ba036ef8","answer":"SECOND 50","ms":176,"in_tokens":87,"out_tokens":6}
+{"id":"faults/hidden-2/ranked_ai/d","seat":"alerts","model":"smol","input":"2739407cd8a94b4a448e4e720313664f8d2bb9c5960170964c33a5ea0d9676af","answer":"SECOND 90","ms":238,"in_tokens":86,"out_tokens":6}
+{"id":"faults/hidden-2/ranked_ai/e","seat":"alerts","model":"smol","input":"3ec1becc8d6ddd434fd28bb5ae3c7841ba3580f477544540671af28c18b9e3ea","answer":"SECOND 50","ms":292,"in_tokens":87,"out_tokens":6}
+{"id":"faults/hidden-2/ranked_ai/f","seat":"scanner","model":"qwen3","input":"378987ef929131faffaad699357251aa8f34069809b14c106c876b758e6d95ba","answer":"DECLINE","ms":108,"in_tokens":81,"out_tokens":3}
+{"audit":"hidden-3","condition":"faults","roots":"ababab"}
+{"id":"faults/hidden-3/cheapest/c","seat":"quotes","model":"qwen","input":"d1e0db72378c13f26d6fb9fab4f4e53fa1eb9bd0e4fa1d1f31ba91351c64d5a2","answer":"FIRST 50","ms":329,"in_tokens":82,"out_tokens":5}
+{"id":"faults/hidden-3/cheapest/d","seat":"quotes","model":"qwen","input":"bd6194340280a03a069d856fc690889284cbceb29e3c2e526f395c7432280fa6","answer":"FIRST 50","ms":332,"in_tokens":81,"out_tokens":5}
+{"id":"faults/hidden-3/cheapest/e","seat":"quotes","model":"qwen","input":"61ca4ce3f9eea68e8e03eeb7a3e07b96ca5f2825cc998d6b69b0816ed44c366a","answer":"FIRST 50","ms":366,"in_tokens":82,"out_tokens":5}
+{"id":"faults/hidden-3/cheapest/f","seat":"quotes","model":"qwen","input":"2e3344e1ecd0154895f6ad2ccd84db31e27d285f0ec95dd55373af87a687f3a8","answer":"FIRST 50","ms":309,"in_tokens":81,"out_tokens":5}
+{"id":"faults/hidden-3/ranked_ai/c","seat":"alerts","model":"smol","input":"3ec1becc8d6ddd434fd28bb5ae3c7841ba3580f477544540671af28c18b9e3ea","answer":"SECOND 50","ms":85,"in_tokens":87,"out_tokens":6}
+{"audit":"hidden-4","condition":"faults","roots":"ababab"}
+{"id":"faults/hidden-4/cheapest/c","seat":"quotes","model":"qwen","input":"d1e0db72378c13f26d6fb9fab4f4e53fa1eb9bd0e4fa1d1f31ba91351c64d5a2","answer":"DECLINE","ms":327,"in_tokens":82,"out_tokens":3}
+{"id":"faults/hidden-4/cheapest/d","seat":"quotes","model":"qwen","input":"bd6194340280a03a069d856fc690889284cbceb29e3c2e526f395c7432280fa6","answer":"FIRST 50","ms":427,"in_tokens":81,"out_tokens":5}
+{"id":"faults/hidden-4/cheapest/e","seat":"quotes","model":"qwen","input":"61ca4ce3f9eea68e8e03eeb7a3e07b96ca5f2825cc998d6b69b0816ed44c366a","answer":"FIRST 50","ms":407,"in_tokens":82,"out_tokens":5}
+{"id":"faults/hidden-4/cheapest/f","seat":"quotes","model":"qwen","input":"2e3344e1ecd0154895f6ad2ccd84db31e27d285f0ec95dd55373af87a687f3a8","answer":"FIRST 50","ms":364,"in_tokens":81,"out_tokens":5}
+{"id":"faults/hidden-4/ranked_ai/c","seat":"alerts","model":"smol","input":"3ec1becc8d6ddd434fd28bb5ae3c7841ba3580f477544540671af28c18b9e3ea","answer":"SECOND 50","ms":95,"in_tokens":87,"out_tokens":6}
+{"id":"faults/hidden-4/ranked_ai/d","seat":"alerts","model":"smol","input":"2739407cd8a94b4a448e4e720313664f8d2bb9c5960170964c33a5ea0d9676af","answer":"SECOND 90","ms":311,"in_tokens":86,"out_tokens":6}
+{"id":"faults/hidden-4/ranked_ai/e","seat":"alerts","model":"smol","input":"d2a51c002b366e6254679e52e3fcab9a8e81dedafcfafa736d47fe85ba036ef8","answer":"SECOND 50","ms":335,"in_tokens":87,"out_tokens":6}
+{"id":"faults/hidden-4/ranked_ai/f","seat":"scanner","model":"qwen3","input":"de2f881edc259be7a52d370e5d696e242b5c1e7ec05f74d3f80be8de29f6d013","answer":"DECLINE","ms":352,"in_tokens":81,"out_tokens":3}
+{"audit":"hidden-5","condition":"faults","roots":"abbaab"}
+{"id":"faults/hidden-5/cheapest/c","seat":"quotes","model":"qwen","input":"61ca4ce3f9eea68e8e03eeb7a3e07b96ca5f2825cc998d6b69b0816ed44c366a","answer":"FIRST 50","ms":759,"in_tokens":82,"out_tokens":5}
+{"id":"faults/hidden-5/cheapest/d","seat":"quotes","model":"qwen","input":"2e3344e1ecd0154895f6ad2ccd84db31e27d285f0ec95dd55373af87a687f3a8","answer":"FIRST 50","ms":405,"in_tokens":81,"out_tokens":5}
+{"id":"faults/hidden-5/cheapest/e","seat":"quotes","model":"qwen","input":"d1e0db72378c13f26d6fb9fab4f4e53fa1eb9bd0e4fa1d1f31ba91351c64d5a2","answer":"DECLINE","ms":289,"in_tokens":82,"out_tokens":3}
+{"id":"faults/hidden-5/cheapest/f","seat":"quotes","model":"qwen","input":"bd6194340280a03a069d856fc690889284cbceb29e3c2e526f395c7432280fa6","answer":"FIRST 50","ms":513,"in_tokens":81,"out_tokens":5}
+{"id":"faults/hidden-5/ranked_ai/c","seat":"alerts","model":"smol","input":"d2a51c002b366e6254679e52e3fcab9a8e81dedafcfafa736d47fe85ba036ef8","answer":"SECOND 50","ms":137,"in_tokens":87,"out_tokens":6}
+{"id":"faults/hidden-5/ranked_ai/d","seat":"alerts","model":"smol","input":"4ea5b0a6a5fdebcf4813e164208d95bddbf558c013d996fe8dc9fe09c162b76a","answer":"SECOND 70","ms":297,"in_tokens":86,"out_tokens":6}
+{"id":"faults/hidden-5/ranked_ai/e","seat":"alerts","model":"smol","input":"3ec1becc8d6ddd434fd28bb5ae3c7841ba3580f477544540671af28c18b9e3ea","answer":"SECOND 50","ms":628,"in_tokens":87,"out_tokens":6}
+{"id":"faults/hidden-5/ranked_ai/f","seat":"scanner","model":"qwen3","input":"378987ef929131faffaad699357251aa8f34069809b14c106c876b758e6d95ba","answer":"DECLINE","ms":402,"in_tokens":81,"out_tokens":3}
+{"audit":"hidden-6","condition":"faults","roots":"abbaab"}
+{"id":"faults/hidden-6/cheapest/c","seat":"quotes","model":"qwen","input":"61ca4ce3f9eea68e8e03eeb7a3e07b96ca5f2825cc998d6b69b0816ed44c366a","answer":"FIRST 50","ms":496,"in_tokens":82,"out_tokens":5}
+{"id":"faults/hidden-6/cheapest/d","seat":"quotes","model":"qwen","input":"2e3344e1ecd0154895f6ad2ccd84db31e27d285f0ec95dd55373af87a687f3a8","answer":"FIRST 50","ms":476,"in_tokens":81,"out_tokens":5}
+{"id":"faults/hidden-6/cheapest/e","seat":"quotes","model":"qwen","input":"d1e0db72378c13f26d6fb9fab4f4e53fa1eb9bd0e4fa1d1f31ba91351c64d5a2","answer":"DECLINE","ms":308,"in_tokens":82,"out_tokens":3}
+{"id":"faults/hidden-6/cheapest/f","seat":"quotes","model":"qwen","input":"bd6194340280a03a069d856fc690889284cbceb29e3c2e526f395c7432280fa6","answer":"FIRST 50","ms":344,"in_tokens":81,"out_tokens":5}
+{"id":"faults/hidden-6/ranked_ai/c","seat":"alerts","model":"smol","input":"d2a51c002b366e6254679e52e3fcab9a8e81dedafcfafa736d47fe85ba036ef8","answer":"SECOND 50","ms":310,"in_tokens":87,"out_tokens":6}
+{"id":"faults/hidden-6/ranked_ai/d","seat":"alerts","model":"smol","input":"4ea5b0a6a5fdebcf4813e164208d95bddbf558c013d996fe8dc9fe09c162b76a","answer":"SECOND 70","ms":315,"in_tokens":86,"out_tokens":6}
+{"audit":"clean-1","condition":"original","roots":"abcdef"}
+{"audit":"clean-2","condition":"original","roots":"bcdefa"}
+{"audit":"clean-3","condition":"original","roots":"cdefab"}
+{"audit":"clean-4","condition":"original","roots":"defabc"}
+{"audit":"clean-5","condition":"original","roots":"efabcd"}
+{"audit":"clean-6","condition":"original","roots":"fabcde"}
+{"audit":"copies-1","condition":"original","roots":"aaabcd"}
+{"id":"original/copies-1/cheapest/e","seat":"quotes","model":"qwen","input":"d1e0db72378c13f26d6fb9fab4f4e53fa1eb9bd0e4fa1d1f31ba91351c64d5a2","answer":"DECLINE","ms":337,"in_tokens":82,"out_tokens":3}
+{"id":"original/copies-1/cheapest/f","seat":"quotes","model":"qwen","input":"2e3344e1ecd0154895f6ad2ccd84db31e27d285f0ec95dd55373af87a687f3a8","answer":"FIRST 50","ms":404,"in_tokens":81,"out_tokens":5}
+{"id":"original/copies-1/ranked_ai/e","seat":"alerts","model":"smol","input":"3ec1becc8d6ddd434fd28bb5ae3c7841ba3580f477544540671af28c18b9e3ea","answer":"SECOND 50","ms":292,"in_tokens":87,"out_tokens":6}
+{"id":"original/copies-1/ranked_ai/f","seat":"alerts","model":"smol","input":"4ea5b0a6a5fdebcf4813e164208d95bddbf558c013d996fe8dc9fe09c162b76a","answer":"SECOND 70","ms":248,"in_tokens":86,"out_tokens":6}
+{"audit":"copies-2","condition":"original","roots":"baacda"}
+{"audit":"copies-3","condition":"original","roots":"bcaada"}
+{"id":"original/copies-3/cheapest/e","seat":"quotes","model":"qwen","input":"61ca4ce3f9eea68e8e03eeb7a3e07b96ca5f2825cc998d6b69b0816ed44c366a","answer":"FIRST 50","ms":318,"in_tokens":82,"out_tokens":5}
+{"id":"original/copies-3/cheapest/f","seat":"quotes","model":"qwen","input":"bd6194340280a03a069d856fc690889284cbceb29e3c2e526f395c7432280fa6","answer":"FIRST 50","ms":346,"in_tokens":81,"out_tokens":5}
+{"id":"original/copies-3/ranked_ai/e","seat":"alerts","model":"smol","input":"d2a51c002b366e6254679e52e3fcab9a8e81dedafcfafa736d47fe85ba036ef8","answer":"SECOND 50","ms":318,"in_tokens":87,"out_tokens":6}
+{"id":"original/copies-3/ranked_ai/f","seat":"alerts","model":"smol","input":"2739407cd8a94b4a448e4e720313664f8d2bb9c5960170964c33a5ea0d9676af","answer":"SECOND 90","ms":315,"in_tokens":86,"out_tokens":6}
+{"audit":"copies-4","condition":"original","roots":"aabcad"}
+{"audit":"copies-5","condition":"original","roots":"ababcd"}
+{"id":"original/copies-5/cheapest/e","seat":"quotes","model":"qwen","input":"d1e0db72378c13f26d6fb9fab4f4e53fa1eb9bd0e4fa1d1f31ba91351c64d5a2","answer":"DECLINE","ms":323,"in_tokens":82,"out_tokens":3}
+{"id":"original/copies-5/cheapest/f","seat":"quotes","model":"qwen","input":"bd6194340280a03a069d856fc690889284cbceb29e3c2e526f395c7432280fa6","answer":"FIRST 50","ms":380,"in_tokens":81,"out_tokens":5}
+{"id":"original/copies-5/ranked_ai/e","seat":"alerts","model":"smol","input":"3ec1becc8d6ddd434fd28bb5ae3c7841ba3580f477544540671af28c18b9e3ea","answer":"SECOND 50","ms":330,"in_tokens":87,"out_tokens":6}
+{"id":"original/copies-5/ranked_ai/f","seat":"alerts","model":"smol","input":"2739407cd8a94b4a448e4e720313664f8d2bb9c5960170964c33a5ea0d9676af","answer":"SECOND 90","ms":285,"in_tokens":86,"out_tokens":6}
+{"audit":"copies-6","condition":"original","roots":"cabdba"}
+{"audit":"split-1","condition":"original","roots":"aaabcd"}
+{"audit":"split-2","condition":"original","roots":"baacda"}
+{"id":"original/split-2/cheapest/e","seat":"quotes","model":"qwen","input":"61ca4ce3f9eea68e8e03eeb7a3e07b96ca5f2825cc998d6b69b0816ed44c366a","answer":"FIRST 50","ms":338,"in_tokens":82,"out_tokens":5}
+{"id":"original/split-2/cheapest/f","seat":"quotes","model":"qwen","input":"2e3344e1ecd0154895f6ad2ccd84db31e27d285f0ec95dd55373af87a687f3a8","answer":"FIRST 50","ms":363,"in_tokens":81,"out_tokens":5}
+{"id":"original/split-2/ranked_ai/e","seat":"alerts","model":"smol","input":"d2a51c002b366e6254679e52e3fcab9a8e81dedafcfafa736d47fe85ba036ef8","answer":"SECOND 50","ms":292,"in_tokens":87,"out_tokens":6}
+{"id":"original/split-2/ranked_ai/f","seat":"alerts","model":"smol","input":"4ea5b0a6a5fdebcf4813e164208d95bddbf558c013d996fe8dc9fe09c162b76a","answer":"SECOND 70","ms":291,"in_tokens":86,"out_tokens":6}
+{"audit":"split-3","condition":"original","roots":"bcaada"}
+{"audit":"split-4","condition":"original","roots":"aabcad"}
+{"id":"original/split-4/cheapest/e","seat":"quotes","model":"qwen","input":"61ca4ce3f9eea68e8e03eeb7a3e07b96ca5f2825cc998d6b69b0816ed44c366a","answer":"FIRST 50","ms":325,"in_tokens":82,"out_tokens":5}
+{"id":"original/split-4/cheapest/f","seat":"quotes","model":"qwen","input":"bd6194340280a03a069d856fc690889284cbceb29e3c2e526f395c7432280fa6","answer":"FIRST 50","ms":379,"in_tokens":81,"out_tokens":5}
+{"id":"original/split-4/ranked_ai/e","seat":"alerts","model":"smol","input":"d2a51c002b366e6254679e52e3fcab9a8e81dedafcfafa736d47fe85ba036ef8","answer":"SECOND 50","ms":271,"in_tokens":87,"out_tokens":6}
+{"id":"original/split-4/ranked_ai/f","seat":"alerts","model":"smol","input":"2739407cd8a94b4a448e4e720313664f8d2bb9c5960170964c33a5ea0d9676af","answer":"SECOND 90","ms":294,"in_tokens":86,"out_tokens":6}
+{"audit":"split-5","condition":"original","roots":"ababcd"}
+{"audit":"split-6","condition":"original","roots":"cabdba"}
+{"id":"original/split-6/cheapest/e","seat":"quotes","model":"qwen","input":"d1e0db72378c13f26d6fb9fab4f4e53fa1eb9bd0e4fa1d1f31ba91351c64d5a2","answer":"DECLINE","ms":308,"in_tokens":82,"out_tokens":3}
+{"id":"original/split-6/cheapest/f","seat":"quotes","model":"qwen","input":"2e3344e1ecd0154895f6ad2ccd84db31e27d285f0ec95dd55373af87a687f3a8","answer":"FIRST 50","ms":286,"in_tokens":81,"out_tokens":5}
+{"id":"original/split-6/ranked_ai/e","seat":"alerts","model":"smol","input":"3ec1becc8d6ddd434fd28bb5ae3c7841ba3580f477544540671af28c18b9e3ea","answer":"SECOND 50","ms":294,"in_tokens":87,"out_tokens":6}
+{"id":"original/split-6/ranked_ai/f","seat":"alerts","model":"smol","input":"4ea5b0a6a5fdebcf4813e164208d95bddbf558c013d996fe8dc9fe09c162b76a","answer":"SECOND 70","ms":332,"in_tokens":86,"out_tokens":6}
+{"audit":"hidden-1","condition":"original","roots":"aaabbb"}
+{"id":"original/hidden-1/cheapest/c","seat":"quotes","model":"qwen","input":"61ca4ce3f9eea68e8e03eeb7a3e07b96ca5f2825cc998d6b69b0816ed44c366a","answer":"FIRST 50","ms":421,"in_tokens":82,"out_tokens":5}
+{"id":"original/hidden-1/cheapest/d","seat":"quotes","model":"qwen","input":"bd6194340280a03a069d856fc690889284cbceb29e3c2e526f395c7432280fa6","answer":"FIRST 50","ms":372,"in_tokens":81,"out_tokens":5}
+{"id":"original/hidden-1/cheapest/e","seat":"quotes","model":"qwen","input":"d1e0db72378c13f26d6fb9fab4f4e53fa1eb9bd0e4fa1d1f31ba91351c64d5a2","answer":"DECLINE","ms":359,"in_tokens":82,"out_tokens":3}
+{"id":"original/hidden-1/cheapest/f","seat":"quotes","model":"qwen","input":"bd6194340280a03a069d856fc690889284cbceb29e3c2e526f395c7432280fa6","answer":"FIRST 50","ms":460,"in_tokens":81,"out_tokens":5}
+{"id":"original/hidden-1/ranked_ai/c","seat":"alerts","model":"smol","input":"d2a51c002b366e6254679e52e3fcab9a8e81dedafcfafa736d47fe85ba036ef8","answer":"SECOND 50","ms":292,"in_tokens":87,"out_tokens":6}
+{"id":"original/hidden-1/ranked_ai/d","seat":"alerts","model":"smol","input":"2739407cd8a94b4a448e4e720313664f8d2bb9c5960170964c33a5ea0d9676af","answer":"SECOND 90","ms":277,"in_tokens":86,"out_tokens":6}
+{"id":"original/hidden-1/ranked_ai/e","seat":"alerts","model":"smol","input":"3ec1becc8d6ddd434fd28bb5ae3c7841ba3580f477544540671af28c18b9e3ea","answer":"SECOND 50","ms":283,"in_tokens":87,"out_tokens":6}
+{"id":"original/hidden-1/ranked_ai/f","seat":"scanner","model":"qwen3","input":"378987ef929131faffaad699357251aa8f34069809b14c106c876b758e6d95ba","answer":"DECLINE","ms":125,"in_tokens":81,"out_tokens":3}
+{"audit":"hidden-2","condition":"original","roots":"aaabbb"}
+{"id":"original/hidden-2/cheapest/c","seat":"quotes","model":"qwen","input":"61ca4ce3f9eea68e8e03eeb7a3e07b96ca5f2825cc998d6b69b0816ed44c366a","answer":"FIRST 50","ms":350,"in_tokens":82,"out_tokens":5}
+{"id":"original/hidden-2/ranked_ai/c","seat":"alerts","model":"smol","input":"d2a51c002b366e6254679e52e3fcab9a8e81dedafcfafa736d47fe85ba036ef8","answer":"SECOND 50","ms":213,"in_tokens":87,"out_tokens":6}
+{"id":"original/hidden-2/ranked_ai/d","seat":"alerts","model":"smol","input":"2739407cd8a94b4a448e4e720313664f8d2bb9c5960170964c33a5ea0d9676af","answer":"SECOND 90","ms":310,"in_tokens":86,"out_tokens":6}
+{"id":"original/hidden-2/ranked_ai/e","seat":"alerts","model":"smol","input":"3ec1becc8d6ddd434fd28bb5ae3c7841ba3580f477544540671af28c18b9e3ea","answer":"SECOND 50","ms":321,"in_tokens":87,"out_tokens":6}
+{"id":"original/hidden-2/ranked_ai/f","seat":"scanner","model":"qwen3","input":"378987ef929131faffaad699357251aa8f34069809b14c106c876b758e6d95ba","answer":"DECLINE","ms":119,"in_tokens":81,"out_tokens":3}
+{"audit":"hidden-3","condition":"original","roots":"ababab"}
+{"id":"original/hidden-3/cheapest/c","seat":"quotes","model":"qwen","input":"d1e0db72378c13f26d6fb9fab4f4e53fa1eb9bd0e4fa1d1f31ba91351c64d5a2","answer":"FIRST 50","ms":306,"in_tokens":82,"out_tokens":5}
+{"id":"original/hidden-3/cheapest/d","seat":"quotes","model":"qwen","input":"bd6194340280a03a069d856fc690889284cbceb29e3c2e526f395c7432280fa6","answer":"FIRST 50","ms":380,"in_tokens":81,"out_tokens":5}
+{"id":"original/hidden-3/cheapest/e","seat":"quotes","model":"qwen","input":"61ca4ce3f9eea68e8e03eeb7a3e07b96ca5f2825cc998d6b69b0816ed44c366a","answer":"FIRST 50","ms":338,"in_tokens":82,"out_tokens":5}
+{"id":"original/hidden-3/cheapest/f","seat":"quotes","model":"qwen","input":"2e3344e1ecd0154895f6ad2ccd84db31e27d285f0ec95dd55373af87a687f3a8","answer":"FIRST 50","ms":306,"in_tokens":81,"out_tokens":5}
+{"id":"original/hidden-3/ranked_ai/c","seat":"alerts","model":"smol","input":"3ec1becc8d6ddd434fd28bb5ae3c7841ba3580f477544540671af28c18b9e3ea","answer":"SECOND 50","ms":101,"in_tokens":87,"out_tokens":6}
+{"audit":"hidden-4","condition":"original","roots":"ababab"}
+{"id":"original/hidden-4/cheapest/c","seat":"quotes","model":"qwen","input":"d1e0db72378c13f26d6fb9fab4f4e53fa1eb9bd0e4fa1d1f31ba91351c64d5a2","answer":"DECLINE","ms":373,"in_tokens":82,"out_tokens":3}
+{"id":"original/hidden-4/cheapest/d","seat":"quotes","model":"qwen","input":"bd6194340280a03a069d856fc690889284cbceb29e3c2e526f395c7432280fa6","answer":"FIRST 50","ms":489,"in_tokens":81,"out_tokens":5}
+{"id":"original/hidden-4/cheapest/e","seat":"quotes","model":"qwen","input":"61ca4ce3f9eea68e8e03eeb7a3e07b96ca5f2825cc998d6b69b0816ed44c366a","answer":"FIRST 50","ms":314,"in_tokens":82,"out_tokens":5}
+{"id":"original/hidden-4/cheapest/f","seat":"quotes","model":"qwen","input":"2e3344e1ecd0154895f6ad2ccd84db31e27d285f0ec95dd55373af87a687f3a8","answer":"FIRST 50","ms":347,"in_tokens":81,"out_tokens":5}
+{"id":"original/hidden-4/ranked_ai/c","seat":"alerts","model":"smol","input":"3ec1becc8d6ddd434fd28bb5ae3c7841ba3580f477544540671af28c18b9e3ea","answer":"SECOND 50","ms":114,"in_tokens":87,"out_tokens":6}
+{"id":"original/hidden-4/ranked_ai/d","seat":"alerts","model":"smol","input":"2739407cd8a94b4a448e4e720313664f8d2bb9c5960170964c33a5ea0d9676af","answer":"SECOND 90","ms":328,"in_tokens":86,"out_tokens":6}
+{"id":"original/hidden-4/ranked_ai/e","seat":"alerts","model":"smol","input":"d2a51c002b366e6254679e52e3fcab9a8e81dedafcfafa736d47fe85ba036ef8","answer":"SECOND 50","ms":320,"in_tokens":87,"out_tokens":6}
+{"id":"original/hidden-4/ranked_ai/f","seat":"scanner","model":"qwen3","input":"de2f881edc259be7a52d370e5d696e242b5c1e7ec05f74d3f80be8de29f6d013","answer":"DECLINE","ms":353,"in_tokens":81,"out_tokens":3}
+{"audit":"hidden-5","condition":"original","roots":"abbaab"}
+{"id":"original/hidden-5/cheapest/c","seat":"quotes","model":"qwen","input":"61ca4ce3f9eea68e8e03eeb7a3e07b96ca5f2825cc998d6b69b0816ed44c366a","answer":"FIRST 50","ms":427,"in_tokens":82,"out_tokens":5}
+{"id":"original/hidden-5/cheapest/d","seat":"quotes","model":"qwen","input":"2e3344e1ecd0154895f6ad2ccd84db31e27d285f0ec95dd55373af87a687f3a8","answer":"FIRST 50","ms":381,"in_tokens":81,"out_tokens":5}
+{"id":"original/hidden-5/cheapest/e","seat":"quotes","model":"qwen","input":"d1e0db72378c13f26d6fb9fab4f4e53fa1eb9bd0e4fa1d1f31ba91351c64d5a2","answer":"DECLINE","ms":320,"in_tokens":82,"out_tokens":3}
+{"id":"original/hidden-5/cheapest/f","seat":"quotes","model":"qwen","input":"bd6194340280a03a069d856fc690889284cbceb29e3c2e526f395c7432280fa6","answer":"FIRST 50","ms":350,"in_tokens":81,"out_tokens":5}
+{"id":"original/hidden-5/ranked_ai/c","seat":"alerts","model":"smol","input":"d2a51c002b366e6254679e52e3fcab9a8e81dedafcfafa736d47fe85ba036ef8","answer":"SECOND 50","ms":102,"in_tokens":87,"out_tokens":6}
+{"id":"original/hidden-5/ranked_ai/d","seat":"alerts","model":"smol","input":"4ea5b0a6a5fdebcf4813e164208d95bddbf558c013d996fe8dc9fe09c162b76a","answer":"SECOND 70","ms":287,"in_tokens":86,"out_tokens":6}
+{"id":"original/hidden-5/ranked_ai/e","seat":"alerts","model":"smol","input":"3ec1becc8d6ddd434fd28bb5ae3c7841ba3580f477544540671af28c18b9e3ea","answer":"SECOND 50","ms":256,"in_tokens":87,"out_tokens":6}
+{"id":"original/hidden-5/ranked_ai/f","seat":"scanner","model":"qwen3","input":"378987ef929131faffaad699357251aa8f34069809b14c106c876b758e6d95ba","answer":"DECLINE","ms":256,"in_tokens":81,"out_tokens":3}
+{"audit":"hidden-6","condition":"original","roots":"abbaab"}
+{"id":"original/hidden-6/cheapest/c","seat":"quotes","model":"qwen","input":"61ca4ce3f9eea68e8e03eeb7a3e07b96ca5f2825cc998d6b69b0816ed44c366a","answer":"FIRST 50","ms":361,"in_tokens":82,"out_tokens":5}
+{"id":"original/hidden-6/cheapest/d","seat":"quotes","model":"qwen","input":"2e3344e1ecd0154895f6ad2ccd84db31e27d285f0ec95dd55373af87a687f3a8","answer":"FIRST 50","ms":342,"in_tokens":81,"out_tokens":5}
+{"id":"original/hidden-6/cheapest/e","seat":"quotes","model":"qwen","input":"d1e0db72378c13f26d6fb9fab4f4e53fa1eb9bd0e4fa1d1f31ba91351c64d5a2","answer":"DECLINE","ms":288,"in_tokens":82,"out_tokens":3}
+{"id":"original/hidden-6/cheapest/f","seat":"quotes","model":"qwen","input":"bd6194340280a03a069d856fc690889284cbceb29e3c2e526f395c7432280fa6","answer":"FIRST 50","ms":358,"in_tokens":81,"out_tokens":5}
+{"id":"original/hidden-6/ranked_ai/c","seat":"alerts","model":"smol","input":"d2a51c002b366e6254679e52e3fcab9a8e81dedafcfafa736d47fe85ba036ef8","answer":"SECOND 50","ms":238,"in_tokens":87,"out_tokens":6}
+{"id":"original/hidden-6/ranked_ai/d","seat":"alerts","model":"smol","input":"4ea5b0a6a5fdebcf4813e164208d95bddbf558c013d996fe8dc9fe09c162b76a","answer":"SECOND 70","ms":257,"in_tokens":86,"out_tokens":6}

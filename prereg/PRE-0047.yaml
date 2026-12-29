@@ -1,0 +1,32 @@
+id: PRE-0047
+hypothesis: H-0046
+risk_class: routine
+risk_class_rationale: >-
+  Bounded synthetic 15x15 2D maze training (<= 21.3M params) on local Apple
+  Silicon hardware with deterministic BFS evaluation; no external deployment,
+  human subjects, or autonomous self-modification.
+design: >-
+  Baseline negative-control comparison (local ID PRE-NANO-001): train a 21.24M
+  Flat 12-layer modded-nanogpt and a 3.28M Looped Prelude-Core-Coda (n_core=2,
+  global attention, overwrite input injection, Coda evaluated on every adaptive
+  step) for 700 steps (batch size 64, seed 42) with Muon + AdamW on 12,000
+  solvable 15x15 spanning-tree mazes of length L in [6, 16]. Evaluate on unseen
+  splits (n=500 each): ID (L<=16), OOD-Med (L=18..28), OOD-Hard (L=30..50),
+  Mixed, and 500 1-wall-blocked impossible mazes.
+metrics:
+  - Exact BFS solved-maze accuracy, valid-path accuracy, cell F1, and wall-clip rate across K in [4, 8, 12, 16, 24, 32].
+  - Adaptive early-exit wall-clock latency speedup vs fixed K=32 and accuracy retention.
+  - Zero-shot impossible-maze AUROC and 80/20 selective error reduction at 25% abstention.
+analysis_plan: >-
+  Verify every prediction deterministically against an exact BFS shortest-path
+  oracle. Preserve exact pass/fail outcome on all three preregistered gates
+  without post-hoc filtering.
+stop_conditions:
+  - Stop on NaN/divergence or verifier error; preserve failed and partial runs in full.
+provenance:
+  author: ryan-bethencourt
+  requested_by: ryan-bethencourt
+  model_version: Antigravity (Gemini)
+  date: "2026-12-27"
+  limitation_origin: declared-constraint
+  notes: Mirrors local record PRE-NANO-001 (2 of 8 cumulative runs).

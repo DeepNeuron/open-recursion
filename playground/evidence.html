@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Two reviews, one run? · Open Recursion</title>
+  <meta name="description" content="Can you spot a shared scoring error? Inspect two synthetic evidence trails in your browser.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="evidence.css">
+  <script defer src="score.js"></script>
+  <script defer src="evidence.js"></script>
+</head>
+<body>
+<header><nav class="wrap" aria-label="Playground">
+  <a class="brand" href="index.html">Open Recursion</a>
+  <a href="index.html">Calculator</a>
+</nav></header>
+<main class="wrap">
+  <noscript>Enable JavaScript to try this offline example.</noscript>
+  <div class="intro">
+    <div>
+      <span class="tag">EVI-001 &nbsp; / &nbsp; Synthetic evidence</span>
+      <h1 tabindex="-1" id="title">Two reviews, one run?</h1>
+      <p id="prompt"></p>
+    </div>
+    <div class="row tabs" role="group" aria-label="Choose a round">
+      <button id="one">01 · Reviews</button>
+      <button id="two">02 · Rerun</button>
+    </div>
+  </div>
+  <div class="cards" id="cards"></div>
+  <aside><b>Scoring plan</b> &nbsp; Baseline 50/100. Each run has 100 assigned trials.
+    Timeouts count as failures. Compare relative gains.</aside>
+  <section class="panel quiz" aria-labelledby="question">
+    <h2 id="question"></h2>
+    <div class="row" id="choices"></div>
+    <div id="result" hidden>
+      <h2 id="feedback" role="status"></h2>
+      <p id="reason"></p>
+      <div class="row" role="group" aria-label="Recalculate with">
+        <button id="dashboard">Dashboard</button>
+        <button id="plan">Scoring plan</button>
+      </div>
+      <div id="calc" aria-live="polite" aria-atomic="true"></div>
+      <p id="next"></p>
+      <div class="row">
+        <button id="again" class="primary"></button>
+        <a href="index.html">Edit the counts →</a>
+      </div>
+    </div>
+  </section>
+  <footer>
+    <span>Synthetic cases · No model calls or tracking</span>
+    <a href="https://github.com/DeepNeuron/open-recursion/tree/main/skills/independent-review">Review example</a>
+    <a href="https://github.com/DeepNeuron/open-recursion/tree/main/skills/claim-audit">Claim audit</a>
+  </footer>
+</main>
+<template id="run">
+  <article class="panel">
+    <div class="row"><h2></h2><code></code></div>
+    <div class="row"><strong></strong><span>Dashboard · scorer v1</span></div>
+    <div class="strip" aria-hidden="true"></div>
+    <p></p>
+  </article>
+</template>
+<template id="reviews">
+  <article class="panel">
+    <div class="row"><h2>Review notes</h2><code>suite-b/run-17</code></div>
+    <p><b>Reviewer A</b> checked the dashboard arithmetic. 56 passes in 80 completed trials gives 70%.</p>
+    <p><b>Reviewer B</b> saw A’s conclusion, followed the link and confirmed it led to run 17.</p>
+  </article>
+</template>
+</body>
+</html>

@@ -1,0 +1,78 @@
+id: RES-0023
+prereg: PRE-0024
+status: reported
+outcome: refutes
+summary: >-
+  Both arms calibrated on 3/8 solvable families, predicted 48/384
+  unfamiliar readings correctly, completed 0/24 new instruments and
+  transferred fully on 0/8 families. Incomplete codes count as misses.
+  Shared search tied private search and missed the exact matched
+  uniform expectation of 164242123733/173324642400 families.
+  Neither arm fit the sealed control. No cross-role pair transferred.
+  Lean checked all 18 final outcomes, eight feasible families and four
+  sealed collisions. Post hoc, only dawn contained an unselected pair
+  with full transfer in each pool. See calibration/hermes_desk/p025/README.md.
+reproduction:
+  command: >-
+    python -m calibration.hermes_desk.p025.benchmark for replay,
+    python -m calibration.hermes_desk.p025.certificate --lean
+    /path/to/lean for verification and python -m
+    calibration.hermes_desk.p025.diagnostics for exploratory analysis.
+    For fresh inference use the wrapper in calibration/hermes_desk/p025/README.md
+    and timeout 1200 python -m calibration.hermes_desk.p025.collect
+    /path/to/wrapper /path/to/weights fresh.jsonl with the collector at
+    b03302da082a5332a6347f8b285e270cc4f3e7e1. Pass fresh.jsonl to the
+    published benchmark.
+  environment: >-
+    Linux x86_64, Python 3.12, Hermes Agent 0.19.0 auxiliary client,
+    llama.cpp b6062 CPU, four threads, one slot, context 2048,
+    batch and microbatch 256, greedy grammar and seed 73.
+    Qwen2.5 0.5B Q4_K_M, Qwen3 0.6B Q8_0 and SmolLM2 360M Q8_0.
+    Lean 4.19.0 with Std.
+  artifacts:
+    - path: calibration/hermes_desk/benchmark.py
+      sha256: 3c9d1eb103501b263b1326c5537c4036d994134a5d2ccb269b44d271bc60770e
+    - path: calibration/hermes_desk/collect.py
+      sha256: 171b26913f11d7c519748a546e1f0c271cde0820f5da9f422f8e98062255cce2
+    - path: calibration/hermes_desk/p020/laws.py
+      sha256: 55c41687a39a82731cd101206ec2a794d39a841a063ac12d1627ed326b3a0e36
+    - path: calibration/hermes_desk/p021/protocol.py
+      sha256: ae9a8f1426af42050378f3302f698a50ce82181efd047ee482308630fe73c984
+    - path: calibration/hermes_desk/p024/protocol.py
+      sha256: 615cdc2998747fa15796628c7e2d06269d9a282c7bc20c31ecc9da90551a5465
+    - path: calibration/hermes_desk/p025/lab.py
+      sha256: ba124dc1a8707dfcb51c9b39e3cb04aab299740d9fbf7608031cddf39af14582
+    - path: calibration/hermes_desk/p025/protocol.py
+      sha256: 5d888ef3f06a25ec814d467dc1f03c78454b341dd30601dc7614061fa842f0db
+    - path: calibration/hermes_desk/p025/collect.py
+      sha256: e80b78400b1ad70094c616e1e91cc75b130f6bd8adcedbc6a9fe6e44270f5e05
+    - path: calibration/hermes_desk/p025/calls.jsonl
+      sha256: ad77d9a57c44387ef61034dabb5fac6c6525918b5d93ed55c98c99c952489081
+    - path: calibration/hermes_desk/p025/benchmark.py
+      sha256: c115f6d2697fbf97761aaa7e838a55a08da0b53c81f357d5c4a5bdffb74829c3
+    - path: calibration/hermes_desk/p025/diagnostics.py
+      sha256: bfd6240d74a6f74f284b3265f29165314c0aadba039a308565132c9d238295b8
+    - path: calibration/hermes_desk/p025/Representation.lean
+      sha256: c23409e9f9a876de19b404048d57d24657281df2d409e77e668d369eb25f507a
+    - path: calibration/hermes_desk/p025/certificate.py
+      sha256: 37b7db918450e6210ffe20196f8f68228286870344c672cb2d68569ade2a9e6b
+    - path: calibration/hermes_desk/p025/view.py
+      sha256: b0c16a2c6c3e3f3c36dea8bef57759b55709a450787f13fb73bc16d15e7be212
+    - path: calibration/hermes_desk/p025/viewer.html
+      sha256: c7405625aee66e5768e6a04b6bf696e1fd6ff2aeca4db884b89c39408929fad2
+    - path: playground/parallax/stars.js
+      sha256: 61074ca77e4142392355581cab7f46ceb8a77c390b783aabfdcc757429891f84
+deviations_from_prereg:
+  - >-
+    While the original collector was running, a baseline check exposed a
+    type mismatch in lab.predict. Commit 118a5b26ef2138b1a66b6d5c1084cd7cedf3c2b5
+    converted integer query bits to string digits to match the stored keys.
+    The collector never calls predict. No calls were repeated or selected.
+    The panel, eligibility, scoring rule and analysis plan are unchanged.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-26"
+  limitation_origin: unknown
+  notes: Author-run synthetic benchmark. The any-pair diagnostic and dawn replacement were added after scoring and excluded from the primary metric. Pending independent reproduction.

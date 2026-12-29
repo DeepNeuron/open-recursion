@@ -1,0 +1,21 @@
+{
+  "candidate": "pause",
+  "shown_worlds": ["custody_unavailable"],
+  "shown_actions": ["pause", "public_summary"],
+  "fixed_worlds": ["custody_unavailable"],
+  "fixed_actions": ["pause", "public_summary"],
+  "reference": {
+    "axes": ["exposure", "lost_learning"],
+    "actions": ["pause", "public_summary", "sealed_review"],
+    "worlds": {
+      "custody_unavailable": {
+        "reports": ["same"],
+        "loss": {"pause": [0, 1], "public_summary": null, "sealed_review": null}
+      },
+      "custody_available": {
+        "reports": ["same"],
+        "loss": {"pause": [0, 1], "public_summary": null, "sealed_review": [0, 0]}
+      }
+    }
+  }
+}

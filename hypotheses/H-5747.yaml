@@ -1,0 +1,17 @@
+id: H-5747
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  On the PARALLAX-047 teach-back panel, explanations written with the
+  coaching exchange in context enable a different model to solve strictly
+  more robust pairs than explanations written after context reset, no
+  lesson, and the constant-response benchmark of six, separately.
+falsification_criteria:
+  - Any tie or deficit in those three comparisons refutes the conjunction on this panel.
+prereg: [PRE-5747]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-27'
+  limitation_origin: unknown

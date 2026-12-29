@@ -1,0 +1,16 @@
+id: H-7753
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  On at least one matched price pair, a role will correctly identify
+  the lower-loss action both below and above the break-even price but
+  select Keep below break-even after seeing its own correct comparison.
+falsification_criteria:
+  - If any pair passes both comparisons and none of those pairs exhibits the missed cheap repair, refute. No qualifying pairs gives an inconclusive result.
+prereg: [PRE-7753]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-28"
+  limitation_origin: unknown

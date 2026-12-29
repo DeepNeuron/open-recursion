@@ -1,0 +1,62 @@
+id: RES-5750
+prereg: PRE-5750
+status: reported
+outcome: inconclusive
+summary: Across six roles the exact standalone counts from copy through translation
+  were [4, 0, 0, 0, 0]. Initial uninterrupted pass counts were [4, 0, 0, 0, 0]. Roles
+  with a later pass after an earlier miss numbered 0. The registered verdict is inconclusive.
+  Translation among intervention passes was undefined (no qualifying roles), and among
+  four-step prefixes it was undefined (no qualifying roles). The fresh panel completed
+  504 requests using 36548 tokens.
+reproduction:
+  command: Run bash calibration/hermes_desk/p050/check.sh and python -m pytest tests/test_parallax_050.py
+    -q. See parallax-050-inference.yml at 57a27a9ff6e497d5483424ec2a451584ef8abeac for
+    the frozen collection. Private predictions were discarded after verification.
+  environment: Ubuntu 24.04 x86_64 GitHub Actions. Python 3.12. llama.cpp b6062 CPU,
+    four threads one slot, context 2048, batch and microbatch 256, greedy binary grammar
+    seed 73. Qwen2.5 0.5B Q4_K_M, Qwen3 0.6B Q8_0 and SmolLM2 360M Q8_0 with two roles
+    each. Lean 4.19.0 with Std.
+  artifacts:
+  - path: .github/workflows/parallax-050-lean.yml
+    sha256: 26d077e1419536dcad98801c6e81097349e1fee4f38bebae10407aaa7b6a47a8
+  - path: calibration/hermes_desk/benchmark.py
+    sha256: 3c9d1eb103501b263b1326c5537c4036d994134a5d2ccb269b44d271bc60770e
+  - path: calibration/hermes_desk/collect.py
+    sha256: 171b26913f11d7c519748a546e1f0c271cde0820f5da9f422f8e98062255cce2
+  - path: calibration/hermes_desk/p047/teachback/collect.py
+    sha256: 0edea3f5da656a5b9f1ce4e8766a60f1b91591ccbfb2ba9e918bc934c434bf9c
+  - path: calibration/hermes_desk/p050/Ladder.lean
+    sha256: 4bfd7494643e66a5c6c29085924cd71fcae5b3df7df99977333dcc48a76e9735
+  - path: calibration/hermes_desk/p050/README.md
+    sha256: 414d06fd7d45e79cacee36657ed43d2b3f3f71cfa5f67fea5d547c6aaf593f13
+  - path: calibration/hermes_desk/p050/Release.lean
+    sha256: 97100187ac86b8f057a62b2e6d0e4360939043aff80203bca938bed23d751ea8
+  - path: calibration/hermes_desk/p050/__init__.py
+    sha256: 6a9d480b6cc75e034cac847b6170a9e3c49e5130cd35ae8592192ade1bca2e41
+  - path: calibration/hermes_desk/p050/check.sh
+    sha256: 0c39359ab660602d06c99ca7494e6ad4224bc443c3f222bb5e5cb9fa069892b4
+  - path: calibration/hermes_desk/p050/collect.py
+    sha256: b5730ad902804ceb85faac47733203a540bebccd62e7235569d2ca03eb17d5b1
+  - path: calibration/hermes_desk/p050/pooled.json
+    sha256: 5b69db9f7981541404fbce2c28361f27e4be238d1f7850d1dacad05cbb79114a
+  - path: calibration/hermes_desk/p050/protocol.py
+    sha256: 1be6cde17612b87e7232cb32a6a91ea9ea2b5dc0371a3c335b3a52956122481b
+  - path: calibration/hermes_desk/p050/replay.py
+    sha256: e973a30c2fd2f1880015ab2bd868c4ed11c402173d6de5a27706a509c301ccb7
+  - path: calibration/hermes_desk/p050/score.py
+    sha256: bbbeb98b0cc43c8a4c63fb32f0507a0bc31e53955993c01d4ec9da34ac1c6a89
+  - path: hypotheses/H-5750.yaml
+    sha256: 3210bad41a057420fdf6bcc21548cf044ad5cf9b79a6aa4740299a3a3375cf6b
+  - path: prereg/PRE-5750.yaml
+    sha256: 0a36df94b6a23765091701ffaf05121d99e6ba261e1d2f756b1ba70d03ed7db0
+  - path: tests/test_parallax_050.py
+    sha256: 1eb5cdf352a3c9ee5dbb75b3473c8bec1270fa827ab75f60b74756d67e265872
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-27'
+  limitation_origin: unknown
+  notes: Hosted run 52213201463. No training or human data. Author-run measurement without
+    independent reproduction.

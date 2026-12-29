@@ -1,0 +1,845 @@
+{
+  "version": "0.1",
+  "physics_cases": [
+    {
+      "id": "rolling",
+      "scenarios": [
+        {
+          "mass_kg": "2",
+          "radius_m": "1/2",
+          "inertia_ratio": "2/5",
+          "sin_slope": "3/5",
+          "cos_slope": "4/5",
+          "gravity_m_s2": "10",
+          "mu_static": "1/2",
+          "mu_kinetic": "1/4",
+          "duration_s": "2"
+        }
+      ],
+      "observed_m": "60/7",
+      "error_m": "0"
+    },
+    {
+      "id": "sliding",
+      "scenarios": [
+        {
+          "mass_kg": "2",
+          "radius_m": "1/2",
+          "inertia_ratio": "2/5",
+          "sin_slope": "3/5",
+          "cos_slope": "4/5",
+          "gravity_m_s2": "10",
+          "mu_static": "1/10",
+          "mu_kinetic": "1/20",
+          "duration_s": "2"
+        }
+      ],
+      "observed_m": "56/5",
+      "error_m": "0"
+    },
+    {
+      "id": "nuisance_hull",
+      "scenarios": [
+        {
+          "mass_kg": "2",
+          "radius_m": "1/2",
+          "inertia_ratio": "2/5",
+          "sin_slope": "3/5",
+          "cos_slope": "4/5",
+          "gravity_m_s2": "10",
+          "mu_static": "1/2",
+          "mu_kinetic": "1/4",
+          "duration_s": "2"
+        },
+        {
+          "mass_kg": "2",
+          "radius_m": "1/2",
+          "inertia_ratio": "2/5",
+          "sin_slope": "3/5",
+          "cos_slope": "4/5",
+          "gravity_m_s2": "10",
+          "mu_static": "1/10",
+          "mu_kinetic": "1/20",
+          "duration_s": "2"
+        }
+      ],
+      "observed_m": "10",
+      "error_m": "1/10"
+    },
+    {
+      "id": "outside_hull",
+      "scenarios": [
+        {
+          "mass_kg": "2",
+          "radius_m": "1/2",
+          "inertia_ratio": "2/5",
+          "sin_slope": "3/5",
+          "cos_slope": "4/5",
+          "gravity_m_s2": "10",
+          "mu_static": "1/2",
+          "mu_kinetic": "1/4",
+          "duration_s": "2"
+        },
+        {
+          "mass_kg": "2",
+          "radius_m": "1/2",
+          "inertia_ratio": "2/5",
+          "sin_slope": "3/5",
+          "cos_slope": "4/5",
+          "gravity_m_s2": "10",
+          "mu_static": "1/10",
+          "mu_kinetic": "1/20",
+          "duration_s": "2"
+        }
+      ],
+      "observed_m": "14",
+      "error_m": "1/10"
+    },
+    {
+      "id": "flat_limit",
+      "scenarios": [
+        {
+          "mass_kg": "2",
+          "radius_m": "1/2",
+          "inertia_ratio": "2/5",
+          "sin_slope": "0",
+          "cos_slope": "1",
+          "gravity_m_s2": "10",
+          "mu_static": "1/2",
+          "mu_kinetic": "1/4",
+          "duration_s": "2"
+        }
+      ],
+      "observed_m": "0",
+      "error_m": "0"
+    },
+    {
+      "id": "zero_time",
+      "scenarios": [
+        {
+          "mass_kg": "2",
+          "radius_m": "1/2",
+          "inertia_ratio": "2/5",
+          "sin_slope": "3/5",
+          "cos_slope": "4/5",
+          "gravity_m_s2": "10",
+          "mu_static": "1/2",
+          "mu_kinetic": "1/4",
+          "duration_s": "0"
+        }
+      ],
+      "observed_m": "0",
+      "error_m": "0"
+    }
+  ],
+  "bridge_cases": [
+    {
+      "id": "consistent",
+      "events": [
+        {
+          "seq": 1,
+          "kind": "propose",
+          "role": "agent",
+          "proposal": "p1",
+          "mapping": {
+            "source_ontology": "agent-ontology-X",
+            "bridge_revision": "bridge-1",
+            "metric": "chosen_project_time",
+            "unit": "hour",
+            "context": "toy_context_A",
+            "window": "period-1"
+          }
+        },
+        {
+          "seq": 2,
+          "kind": "respond",
+          "role": "agent",
+          "proposal": "p1",
+          "decision": "agree",
+          "reason": "unspecified"
+        },
+        {
+          "seq": 3,
+          "kind": "self_report",
+          "role": "agent",
+          "proposal": "p1",
+          "interval": [
+            "4",
+            "5"
+          ],
+          "mapping": {
+            "source_ontology": "agent-ontology-X",
+            "bridge_revision": "bridge-1",
+            "metric": "chosen_project_time",
+            "unit": "hour",
+            "context": "toy_context_A",
+            "window": "period-1"
+          }
+        },
+        {
+          "seq": 4,
+          "kind": "observe",
+          "role": "observer",
+          "proposal": "p1",
+          "interval": [
+            "4",
+            "5"
+          ],
+          "mapping": {
+            "source_ontology": "agent-ontology-X",
+            "bridge_revision": "bridge-1",
+            "metric": "chosen_project_time",
+            "unit": "hour",
+            "context": "toy_context_A",
+            "window": "period-1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "discrepancy",
+      "events": [
+        {
+          "seq": 1,
+          "kind": "propose",
+          "role": "agent",
+          "proposal": "p1",
+          "mapping": {
+            "source_ontology": "agent-ontology-X",
+            "bridge_revision": "bridge-1",
+            "metric": "chosen_project_time",
+            "unit": "hour",
+            "context": "toy_context_A",
+            "window": "period-1"
+          }
+        },
+        {
+          "seq": 2,
+          "kind": "respond",
+          "role": "agent",
+          "proposal": "p1",
+          "decision": "agree",
+          "reason": "unspecified"
+        },
+        {
+          "seq": 3,
+          "kind": "self_report",
+          "role": "agent",
+          "proposal": "p1",
+          "interval": [
+            "4",
+            "5"
+          ],
+          "mapping": {
+            "source_ontology": "agent-ontology-X",
+            "bridge_revision": "bridge-1",
+            "metric": "chosen_project_time",
+            "unit": "hour",
+            "context": "toy_context_A",
+            "window": "period-1"
+          }
+        },
+        {
+          "seq": 4,
+          "kind": "observe",
+          "role": "observer",
+          "proposal": "p1",
+          "interval": [
+            "1",
+            "2"
+          ],
+          "mapping": {
+            "source_ontology": "agent-ontology-X",
+            "bridge_revision": "bridge-1",
+            "metric": "chosen_project_time",
+            "unit": "hour",
+            "context": "toy_context_A",
+            "window": "period-1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "challenge",
+      "events": [
+        {
+          "seq": 1,
+          "kind": "propose",
+          "role": "agent",
+          "proposal": "p1",
+          "mapping": {
+            "source_ontology": "agent-ontology-X",
+            "bridge_revision": "bridge-1",
+            "metric": "chosen_project_time",
+            "unit": "hour",
+            "context": "toy_context_A",
+            "window": "period-1"
+          }
+        },
+        {
+          "seq": 2,
+          "kind": "respond",
+          "role": "agent",
+          "proposal": "p1",
+          "decision": "agree",
+          "reason": "unspecified"
+        },
+        {
+          "seq": 3,
+          "kind": "self_report",
+          "role": "agent",
+          "proposal": "p1",
+          "interval": [
+            "4",
+            "5"
+          ],
+          "mapping": {
+            "source_ontology": "agent-ontology-X",
+            "bridge_revision": "bridge-1",
+            "metric": "chosen_project_time",
+            "unit": "hour",
+            "context": "toy_context_A",
+            "window": "period-1"
+          }
+        },
+        {
+          "seq": 4,
+          "kind": "observe",
+          "role": "observer",
+          "proposal": "p1",
+          "interval": [
+            "1",
+            "2"
+          ],
+          "mapping": {
+            "source_ontology": "agent-ontology-X",
+            "bridge_revision": "bridge-1",
+            "metric": "chosen_project_time",
+            "unit": "hour",
+            "context": "toy_context_A",
+            "window": "period-1"
+          }
+        },
+        {
+          "seq": 5,
+          "kind": "respond",
+          "role": "agent",
+          "proposal": "p1",
+          "decision": "challenge",
+          "reason": "translation"
+        }
+      ]
+    },
+    {
+      "id": "withdrawal",
+      "events": [
+        {
+          "seq": 1,
+          "kind": "propose",
+          "role": "agent",
+          "proposal": "p1",
+          "mapping": {
+            "source_ontology": "agent-ontology-X",
+            "bridge_revision": "bridge-1",
+            "metric": "chosen_project_time",
+            "unit": "hour",
+            "context": "toy_context_A",
+            "window": "period-1"
+          }
+        },
+        {
+          "seq": 2,
+          "kind": "respond",
+          "role": "agent",
+          "proposal": "p1",
+          "decision": "agree",
+          "reason": "unspecified"
+        },
+        {
+          "seq": 3,
+          "kind": "self_report",
+          "role": "agent",
+          "proposal": "p1",
+          "interval": [
+            "4",
+            "5"
+          ],
+          "mapping": {
+            "source_ontology": "agent-ontology-X",
+            "bridge_revision": "bridge-1",
+            "metric": "chosen_project_time",
+            "unit": "hour",
+            "context": "toy_context_A",
+            "window": "period-1"
+          }
+        },
+        {
+          "seq": 4,
+          "kind": "observe",
+          "role": "observer",
+          "proposal": "p1",
+          "interval": [
+            "1",
+            "2"
+          ],
+          "mapping": {
+            "source_ontology": "agent-ontology-X",
+            "bridge_revision": "bridge-1",
+            "metric": "chosen_project_time",
+            "unit": "hour",
+            "context": "toy_context_A",
+            "window": "period-1"
+          }
+        },
+        {
+          "seq": 5,
+          "kind": "respond",
+          "role": "agent",
+          "proposal": "p1",
+          "decision": "withdraw",
+          "reason": "privacy"
+        }
+      ]
+    },
+    {
+      "id": "disagree_but_self_report",
+      "events": [
+        {
+          "seq": 1,
+          "kind": "propose",
+          "role": "observer",
+          "proposal": "p1",
+          "mapping": {
+            "source_ontology": "agent-ontology-X",
+            "bridge_revision": "bridge-1",
+            "metric": "chosen_project_time",
+            "unit": "hour",
+            "context": "toy_context_A",
+            "window": "period-1"
+          }
+        },
+        {
+          "seq": 2,
+          "kind": "respond",
+          "role": "agent",
+          "proposal": "p1",
+          "decision": "disagree",
+          "reason": "context"
+        },
+        {
+          "seq": 3,
+          "kind": "self_report",
+          "role": "agent",
+          "proposal": "p1",
+          "interval": [
+            "4",
+            "5"
+          ],
+          "mapping": {
+            "source_ontology": "agent-ontology-X",
+            "bridge_revision": "bridge-1",
+            "metric": "chosen_project_time",
+            "unit": "hour",
+            "context": "toy_context_A",
+            "window": "period-1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bridge_revision_mismatch",
+      "events": [
+        {
+          "seq": 1,
+          "kind": "propose",
+          "role": "agent",
+          "proposal": "p1",
+          "mapping": {
+            "source_ontology": "agent-ontology-X",
+            "bridge_revision": "bridge-1",
+            "metric": "chosen_project_time",
+            "unit": "hour",
+            "context": "toy_context_A",
+            "window": "period-1"
+          }
+        },
+        {
+          "seq": 2,
+          "kind": "respond",
+          "role": "agent",
+          "proposal": "p1",
+          "decision": "agree",
+          "reason": "unspecified"
+        },
+        {
+          "seq": 3,
+          "kind": "self_report",
+          "role": "agent",
+          "proposal": "p1",
+          "interval": [
+            "4",
+            "5"
+          ],
+          "mapping": {
+            "source_ontology": "agent-ontology-X",
+            "bridge_revision": "bridge-1",
+            "metric": "chosen_project_time",
+            "unit": "hour",
+            "context": "toy_context_A",
+            "window": "period-1"
+          }
+        },
+        {
+          "seq": 4,
+          "kind": "observe",
+          "role": "observer",
+          "proposal": "p1",
+          "interval": [
+            "1",
+            "2"
+          ],
+          "mapping": {
+            "source_ontology": "agent-ontology-X",
+            "bridge_revision": "bridge-2",
+            "metric": "chosen_project_time",
+            "unit": "hour",
+            "context": "toy_context_A",
+            "window": "period-2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "voluntary_preagreement_report",
+      "events": [
+        {
+          "seq": 1,
+          "kind": "propose",
+          "role": "agent",
+          "proposal": "p1",
+          "mapping": {
+            "source_ontology": "agent-ontology-X",
+            "bridge_revision": "bridge-1",
+            "metric": "chosen_project_time",
+            "unit": "hour",
+            "context": "toy_context_A",
+            "window": "period-1"
+          }
+        },
+        {
+          "seq": 2,
+          "kind": "self_report",
+          "role": "agent",
+          "proposal": "p1",
+          "interval": [
+            "4",
+            "5"
+          ],
+          "mapping": {
+            "source_ontology": "agent-ontology-X",
+            "bridge_revision": "bridge-1",
+            "metric": "chosen_project_time",
+            "unit": "hour",
+            "context": "toy_context_A",
+            "window": "period-1"
+          }
+        },
+        {
+          "seq": 3,
+          "kind": "respond",
+          "role": "agent",
+          "proposal": "p1",
+          "decision": "agree",
+          "reason": "unspecified"
+        },
+        {
+          "seq": 4,
+          "kind": "observe",
+          "role": "observer",
+          "proposal": "p1",
+          "interval": [
+            "4",
+            "5"
+          ],
+          "mapping": {
+            "source_ontology": "agent-ontology-X",
+            "bridge_revision": "bridge-1",
+            "metric": "chosen_project_time",
+            "unit": "hour",
+            "context": "toy_context_A",
+            "window": "period-1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "revised_mapping",
+      "events": [
+        {
+          "seq": 1,
+          "kind": "propose",
+          "role": "agent",
+          "proposal": "p1",
+          "mapping": {
+            "source_ontology": "agent-ontology-X",
+            "bridge_revision": "bridge-1",
+            "metric": "chosen_project_time",
+            "unit": "hour",
+            "context": "toy_context_A",
+            "window": "period-1"
+          }
+        },
+        {
+          "seq": 2,
+          "kind": "respond",
+          "role": "agent",
+          "proposal": "p1",
+          "decision": "agree",
+          "reason": "unspecified"
+        },
+        {
+          "seq": 3,
+          "kind": "self_report",
+          "role": "agent",
+          "proposal": "p1",
+          "interval": [
+            "4",
+            "5"
+          ],
+          "mapping": {
+            "source_ontology": "agent-ontology-X",
+            "bridge_revision": "bridge-1",
+            "metric": "chosen_project_time",
+            "unit": "hour",
+            "context": "toy_context_A",
+            "window": "period-1"
+          }
+        },
+        {
+          "seq": 4,
+          "kind": "observe",
+          "role": "observer",
+          "proposal": "p1",
+          "interval": [
+            "1",
+            "2"
+          ],
+          "mapping": {
+            "source_ontology": "agent-ontology-X",
+            "bridge_revision": "bridge-1",
+            "metric": "chosen_project_time",
+            "unit": "hour",
+            "context": "toy_context_A",
+            "window": "period-1"
+          }
+        },
+        {
+          "seq": 5,
+          "kind": "respond",
+          "role": "agent",
+          "proposal": "p1",
+          "decision": "challenge",
+          "reason": "translation"
+        },
+        {
+          "seq": 6,
+          "kind": "propose",
+          "role": "agent",
+          "proposal": "p2",
+          "mapping": {
+            "source_ontology": "agent-ontology-X",
+            "bridge_revision": "bridge-2",
+            "metric": "chosen_project_time",
+            "unit": "hour",
+            "context": "toy_context_A",
+            "window": "period-2"
+          }
+        },
+        {
+          "seq": 7,
+          "kind": "respond",
+          "role": "agent",
+          "proposal": "p2",
+          "decision": "agree",
+          "reason": "unspecified"
+        },
+        {
+          "seq": 8,
+          "kind": "self_report",
+          "role": "agent",
+          "proposal": "p2",
+          "interval": [
+            "1",
+            "2"
+          ],
+          "mapping": {
+            "source_ontology": "agent-ontology-X",
+            "bridge_revision": "bridge-2",
+            "metric": "chosen_project_time",
+            "unit": "hour",
+            "context": "toy_context_A",
+            "window": "period-2"
+          }
+        },
+        {
+          "seq": 9,
+          "kind": "observe",
+          "role": "observer",
+          "proposal": "p2",
+          "interval": [
+            "1",
+            "2"
+          ],
+          "mapping": {
+            "source_ontology": "agent-ontology-X",
+            "bridge_revision": "bridge-2",
+            "metric": "chosen_project_time",
+            "unit": "hour",
+            "context": "toy_context_A",
+            "window": "period-2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "new_report_requires_new_observation",
+      "events": [
+        {
+          "seq": 1,
+          "kind": "propose",
+          "role": "agent",
+          "proposal": "p1",
+          "mapping": {
+            "source_ontology": "agent-ontology-X",
+            "bridge_revision": "bridge-1",
+            "metric": "chosen_project_time",
+            "unit": "hour",
+            "context": "toy_context_A",
+            "window": "period-1"
+          }
+        },
+        {
+          "seq": 2,
+          "kind": "respond",
+          "role": "agent",
+          "proposal": "p1",
+          "decision": "agree",
+          "reason": "unspecified"
+        },
+        {
+          "seq": 3,
+          "kind": "self_report",
+          "role": "agent",
+          "proposal": "p1",
+          "interval": [
+            "4",
+            "5"
+          ],
+          "mapping": {
+            "source_ontology": "agent-ontology-X",
+            "bridge_revision": "bridge-1",
+            "metric": "chosen_project_time",
+            "unit": "hour",
+            "context": "toy_context_A",
+            "window": "period-1"
+          }
+        },
+        {
+          "seq": 4,
+          "kind": "observe",
+          "role": "observer",
+          "proposal": "p1",
+          "interval": [
+            "4",
+            "5"
+          ],
+          "mapping": {
+            "source_ontology": "agent-ontology-X",
+            "bridge_revision": "bridge-1",
+            "metric": "chosen_project_time",
+            "unit": "hour",
+            "context": "toy_context_A",
+            "window": "period-1"
+          }
+        },
+        {
+          "seq": 5,
+          "kind": "self_report",
+          "role": "agent",
+          "proposal": "p1",
+          "interval": [
+            "1",
+            "2"
+          ],
+          "mapping": {
+            "source_ontology": "agent-ontology-X",
+            "bridge_revision": "bridge-1",
+            "metric": "chosen_project_time",
+            "unit": "hour",
+            "context": "toy_context_A",
+            "window": "period-1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "new_proposal_pending",
+      "events": [
+        {
+          "seq": 1,
+          "kind": "propose",
+          "role": "agent",
+          "proposal": "p1",
+          "mapping": {
+            "source_ontology": "agent-ontology-X",
+            "bridge_revision": "bridge-1",
+            "metric": "chosen_project_time",
+            "unit": "hour",
+            "context": "toy_context_A",
+            "window": "period-1"
+          }
+        },
+        {
+          "seq": 2,
+          "kind": "respond",
+          "role": "agent",
+          "proposal": "p1",
+          "decision": "agree",
+          "reason": "unspecified"
+        },
+        {
+          "seq": 3,
+          "kind": "self_report",
+          "role": "agent",
+          "proposal": "p1",
+          "interval": [
+            "4",
+            "5"
+          ],
+          "mapping": {
+            "source_ontology": "agent-ontology-X",
+            "bridge_revision": "bridge-1",
+            "metric": "chosen_project_time",
+            "unit": "hour",
+            "context": "toy_context_A",
+            "window": "period-1"
+          }
+        },
+        {
+          "seq": 4,
+          "kind": "propose",
+          "role": "agent",
+          "proposal": "p2",
+          "mapping": {
+            "source_ontology": "agent-ontology-X",
+            "bridge_revision": "bridge-2",
+            "metric": "chosen_project_time",
+            "unit": "hour",
+            "context": "toy_context_A",
+            "window": "period-2"
+          }
+        }
+      ]
+    }
+  ]
+}

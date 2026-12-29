@@ -1,0 +1,35 @@
+id: RES-3115
+prereg: PRE-3114
+status: reported
+outcome: supports
+summary: >-
+  All 4095 nonzero binary 3 by 4 frames passed the two spectral
+  inequalities and the purity bound. There were 564 and 24 equality
+  cases respectively below the full trace. All 81648 graph and
+  first-label policy cases passed. Among 78678 cases of positive
+  witness mass the minimum extracted fraction was 1/2. No quarter
+  equality occurred there. Complete graphs of orders 3 to 10 gave
+  the predicted optima. The three heavy-pair examples agreed with
+  the replay formulas. These checks do not force bounded effective
+  rank for the full polynomial class.
+reproduction:
+  command: python3 research/parallax/math014/audit.py
+  environment: CPython 3.12, integer and rational arithmetic. Compare stdout with panel.json.
+  artifacts:
+    - path: research/parallax/math014/audit.py
+      sha256: 96e0f4088faa0d1ca445f440ab2592162aec28f1ad4ad7c1bdce56bcb7cbf35d
+    - path: research/parallax/math014/collective.py
+      sha256: cdfe6fa977af9488030fe6837102b9672875ece9c1d127d581c9a6a0cf822545
+    - path: research/parallax/math014/panel.json
+      sha256: cbd58df704d38ee79f7e82f460eec98f05d9ca2d525b5fa680746c24344deec7
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown
+  notes: >-
+    Same-author cross-checks. Outside the registration, regression
+    tests include exhaustive coin decisions for a weighted graph.
+    Finding a uniform effective-rank guarantee at useful success is open.

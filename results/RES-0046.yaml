@@ -1,0 +1,32 @@
+id: RES-0046
+prereg: PRE-0047
+status: reported
+outcome: refutes
+summary: >-
+  Negative baseline control (local RES-NANO-001, 2/2 runs completed, seed=42):
+  3.28M Looped (global attention, overwrite injection, 700 steps) beat 21.24M
+  Flat on OOD-Med (23.4% vs 6.0%, +17.4 pp) and ID (88.6% vs 84.2%) with
+  monotonic loop scaling (K=4: 0.4% to K=32: 23.4%), but missed all three
+  preregistered gates: Gate 1 (+17.4 pp < +25 pp), Gate 2 (0.50x slowdown from
+  evaluating Coda on every loop at bs=8), and Gate 3 (AUROC 0.5868, 1.07x error
+  reduction). OOD-Hard was 0.0% for both models; wall-clip rate 0.0%.
+  Gate 3 caveat: wall count alone perfectly separates solvable spanning-tree
+  mazes (128 walls) from 1-wall-blocked impossible mazes (129 walls), so this
+  v1 benchmark alone cannot tell whether a model uses that shortcut or detects
+  a disconnected path.
+reproduction:
+  command: python research/nano-recursion/v1/run_prereg.py --steps 700 --batch-size 64 --seed 42
+  environment: Apple M5 Max (48 GB unified memory), macOS, Python 3.12, MLX 0.32.5, NumPy.
+  artifacts:
+    - path: research/nano-recursion/v1/pre_nano_001_results.json
+      sha256: 740ebceadf04445e41d28da4f8534b6c01f2c1c172102457bc245f2da8fbd64b
+    - path: research/nano-recursion/v1/run_prereg.py
+      sha256: 1026cb4958e21374a907c7b933bd34f31225c83141f25897a732d5b99c71426e
+deviations_from_prereg: []
+provenance:
+  author: ryan-bethencourt
+  requested_by: ryan-bethencourt
+  model_version: Antigravity (Gemini)
+  date: "2026-12-27"
+  limitation_origin: declared-constraint
+  notes: Preserved negative control (runs 1-2 of 8 cumulative runs).

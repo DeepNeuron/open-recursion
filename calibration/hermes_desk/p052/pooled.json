@@ -1,0 +1,402 @@
+{
+  "calls": 960,
+  "tokens": 69372,
+  "cells": [
+    {
+      "control_valid": 12,
+      "control_hits": 8,
+      "control_capped": 0,
+      "control_pass": 2,
+      "valid": 48,
+      "hits": 24,
+      "capped": 0,
+      "first_symbol": 48,
+      "complete": 6,
+      "perfect": 0,
+      "qualified": 0,
+      "cue_valid": 12,
+      "cue_switch": 0,
+      "cue_solved": 0
+    },
+    {
+      "control_valid": 12,
+      "control_hits": 4,
+      "control_capped": 0,
+      "control_pass": 1,
+      "valid": 48,
+      "hits": 26,
+      "capped": 0,
+      "first_symbol": 36,
+      "complete": 6,
+      "perfect": 0,
+      "qualified": 0,
+      "cue_valid": 12,
+      "cue_switch": 0,
+      "cue_solved": 0
+    },
+    {
+      "control_valid": 12,
+      "control_hits": 10,
+      "control_capped": 0,
+      "control_pass": 4,
+      "valid": 48,
+      "hits": 25,
+      "capped": 0,
+      "first_symbol": 17,
+      "complete": 6,
+      "perfect": 0,
+      "qualified": 0,
+      "cue_valid": 12,
+      "cue_switch": 0,
+      "cue_solved": 0
+    },
+    {
+      "control_valid": 12,
+      "control_hits": 3,
+      "control_capped": 0,
+      "control_pass": 0,
+      "valid": 48,
+      "hits": 25,
+      "capped": 0,
+      "first_symbol": 33,
+      "complete": 6,
+      "perfect": 0,
+      "qualified": 0,
+      "cue_valid": 12,
+      "cue_switch": 1,
+      "cue_solved": 1
+    },
+    {
+      "control_valid": 8,
+      "control_hits": 6,
+      "control_capped": 0,
+      "control_pass": 2,
+      "valid": 16,
+      "hits": 8,
+      "capped": 0,
+      "first_symbol": 16,
+      "complete": 2,
+      "perfect": 0,
+      "qualified": 0,
+      "cue_valid": 4,
+      "cue_switch": 0,
+      "cue_solved": 0
+    },
+    {
+      "control_valid": 8,
+      "control_hits": 1,
+      "control_capped": 0,
+      "control_pass": 0,
+      "valid": 17,
+      "hits": 10,
+      "capped": 0,
+      "first_symbol": 5,
+      "complete": 2,
+      "perfect": 0,
+      "qualified": 0,
+      "cue_valid": 4,
+      "cue_switch": 0,
+      "cue_solved": 0
+    },
+    {
+      "control_valid": 8,
+      "control_hits": 8,
+      "control_capped": 0,
+      "control_pass": 4,
+      "valid": 32,
+      "hits": 17,
+      "capped": 0,
+      "first_symbol": 1,
+      "complete": 4,
+      "perfect": 0,
+      "qualified": 0,
+      "cue_valid": 8,
+      "cue_switch": 0,
+      "cue_solved": 0
+    },
+    {
+      "control_valid": 8,
+      "control_hits": 1,
+      "control_capped": 0,
+      "control_pass": 0,
+      "valid": 32,
+      "hits": 17,
+      "capped": 0,
+      "first_symbol": 17,
+      "complete": 4,
+      "perfect": 0,
+      "qualified": 0,
+      "cue_valid": 8,
+      "cue_switch": 1,
+      "cue_solved": 1
+    },
+    {
+      "control_valid": 12,
+      "control_hits": 6,
+      "control_capped": 0,
+      "control_pass": 0,
+      "valid": 48,
+      "hits": 24,
+      "capped": 0,
+      "first_symbol": 42,
+      "complete": 6,
+      "perfect": 0,
+      "qualified": 0,
+      "cue_valid": 12,
+      "cue_switch": 2,
+      "cue_solved": 1
+    },
+    {
+      "control_valid": 12,
+      "control_hits": 6,
+      "control_capped": 0,
+      "control_pass": 0,
+      "valid": 48,
+      "hits": 24,
+      "capped": 0,
+      "first_symbol": 32,
+      "complete": 6,
+      "perfect": 0,
+      "qualified": 0,
+      "cue_valid": 12,
+      "cue_switch": 0,
+      "cue_solved": 0
+    },
+    {
+      "control_valid": 12,
+      "control_hits": 8,
+      "control_capped": 0,
+      "control_pass": 2,
+      "valid": 48,
+      "hits": 24,
+      "capped": 0,
+      "first_symbol": 48,
+      "complete": 6,
+      "perfect": 0,
+      "qualified": 0,
+      "cue_valid": 12,
+      "cue_switch": 0,
+      "cue_solved": 0
+    },
+    {
+      "control_valid": 12,
+      "control_hits": 6,
+      "control_capped": 0,
+      "control_pass": 0,
+      "valid": 48,
+      "hits": 24,
+      "capped": 0,
+      "first_symbol": 32,
+      "complete": 6,
+      "perfect": 0,
+      "qualified": 0,
+      "cue_valid": 12,
+      "cue_switch": 0,
+      "cue_solved": 0
+    },
+    {
+      "control_valid": 8,
+      "control_hits": 4,
+      "control_capped": 0,
+      "control_pass": 0,
+      "valid": 29,
+      "hits": 15,
+      "capped": 0,
+      "first_symbol": 26,
+      "complete": 3,
+      "perfect": 0,
+      "qualified": 0,
+      "cue_valid": 6,
+      "cue_switch": 0,
+      "cue_solved": 0
+    },
+    {
+      "control_valid": 4,
+      "control_hits": 2,
+      "control_capped": 0,
+      "control_pass": 0,
+      "valid": 31,
+      "hits": 16,
+      "capped": 0,
+      "first_symbol": 15,
+      "complete": 3,
+      "perfect": 0,
+      "qualified": 0,
+      "cue_valid": 7,
+      "cue_switch": 0,
+      "cue_solved": 0
+    },
+    {
+      "control_valid": 8,
+      "control_hits": 6,
+      "control_capped": 0,
+      "control_pass": 2,
+      "valid": 22,
+      "hits": 10,
+      "capped": 0,
+      "first_symbol": 22,
+      "complete": 2,
+      "perfect": 0,
+      "qualified": 0,
+      "cue_valid": 6,
+      "cue_switch": 0,
+      "cue_solved": 0
+    },
+    {
+      "control_valid": 4,
+      "control_hits": 2,
+      "control_capped": 0,
+      "control_pass": 0,
+      "valid": 21,
+      "hits": 10,
+      "capped": 0,
+      "first_symbol": 5,
+      "complete": 2,
+      "perfect": 0,
+      "qualified": 0,
+      "cue_valid": 5,
+      "cue_switch": 0,
+      "cue_solved": 0
+    }
+  ],
+  "contrasts": {
+    "alphabet": [
+      [
+        16,
+        0,
+        0,
+        6,
+        21,
+        12,
+        2,
+        11,
+        28
+      ],
+      [
+        68,
+        13,
+        14,
+        10,
+        94,
+        33,
+        11,
+        41,
+        100
+      ]
+    ],
+    "decoder": [
+      [
+        0,
+        0,
+        0,
+        19,
+        26,
+        0,
+        21,
+        0,
+        30
+      ],
+      [
+        0,
+        0,
+        0,
+        91,
+        97,
+        0,
+        93,
+        0,
+        103
+      ]
+    ],
+    "placement": [
+      [
+        20,
+        0,
+        0,
+        0,
+        31,
+        8,
+        0,
+        1,
+        36
+      ],
+      [
+        68,
+        15,
+        16,
+        7,
+        102,
+        29,
+        10,
+        30,
+        107
+      ]
+    ],
+    "mapping": [
+      [
+        16,
+        0,
+        0,
+        4,
+        8,
+        12,
+        4,
+        39,
+        13
+      ],
+      [
+        87,
+        5,
+        1,
+        2,
+        58,
+        84,
+        2,
+        78,
+        67
+      ]
+    ]
+  },
+  "dual": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0
+    ]
+  ]
+}

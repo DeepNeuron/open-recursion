@@ -1,0 +1,2 @@
+Benchmark B, seed 7
+Passed 6 of 10 checks.

@@ -1,0 +1,17 @@
+id: H-0029
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  On the fixed strategy equivalence panel, sharing case-aware practice
+  scores yields more efficient, individually cost-preserving proposals
+  on unseen instruments than opening proposals, private revision or
+  sharing scores that ignore the identity of the payer.
+falsification_criteria:
+  - A tie or loss to any comparator refutes the conjunction on this panel.
+prereg: [PRE-0030]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-26"
+  limitation_origin: unknown

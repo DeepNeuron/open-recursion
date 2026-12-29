@@ -1,0 +1,93 @@
+id: VER-0002
+target: RES-0007
+target_sha256: 764a7991069400e28098407b841cf9ce8ef7b0091a6740b5a1a5c42ce1038156
+method: reproduction
+verifier: amrit-prasad
+checked: [semantic-correctness, completeness]
+not_checked: >-
+  The original author's run itself. This reproduction replays the recorded
+  diagnostic ballots, independently recomputes the scoring, and re-collects
+  the diagnostic live following the README's "Repeat local inference"
+  protocol (pinned weights, llama.cpp b6062, hermes-agent 0.19.0, loopback
+  only). It cannot prove the original run happened exactly as recorded; it
+  proves the documented protocol produces the recorded diagnostic ballots
+  on another machine. The cause of the constant responses remains
+  unchecked. The RES-0006 panel was replayed and re-collected the same way
+  and is recorded separately as VER-0001.
+outcome: confirms
+findings: >-
+  Offline replay at PR #203 head fc4f9a2 on Linux x86_64, Python 3.12.3
+  (RES-0006, RES-0007 and the hermes_desk artifacts are unchanged on main
+  since that commit; PR #203 merged 2026-12-27). The documented probe
+  replay command ran clean from the repository root with exit code 0,
+  standard library only, no network access; `python3` was used where the
+  README says `python`, as `python` is not on PATH on this machine. An
+  independent recomputation from the recorded probe.jsonl, not using the
+  repo's aggregation code, reproduces the reported result exactly: both
+  prompt arms (with and without two labeled examples) score 18/36, zero of
+  36 votes changed by the labeled examples, and every seat returned the
+  same action across both conditions and all six gains. No discrepancies
+  found. Live re-collection (same day, same machine): all three pinned
+  GGUF weights downloaded from the README's Hugging Face revisions,
+  SHA-256 matching the pins in collect.py; llama.cpp b6062 Ubuntu x64;
+  hermes-agent[mcp]==0.19.0 in a fresh venv; provider keys absent and
+  proxy variables unset (loopback only). Diagnostic collection of 72
+  calls via probe --collect completed in 1m46s under the documented 300s
+  timeout. Fresh diagnostic ballots are identical to the recorded ones in
+  every field, and the result matches exactly:
+  both arms 18/36, 0/36 votes changed by the examples, every seat
+  constant. Deviations: one truncated SmolLM2 download, caught by hash
+  mismatch and resumed, final hash matching the pin; a first panel
+  collection attempt failed before any ballots because httpx could not
+  parse this VM's NO_PROXY IPv6 entries (0-byte partial preserved, proxy
+  variables unset for the rerun); python3 used where the README says
+  python. What remains unverified: the original run itself, and the cause
+  of the constant responses.
+independence:
+  class: human-affiliated
+  justification: >-
+    The verifier, Amrit K. Prasad, is the brother of Deep Prasad, who
+    requested the original work. The verifier did not write the benchmark
+    code, design the cases, or collect the original ballots, and worked
+    from a fresh clone using only the public instructions. The family
+    relationship is disclosed here rather than treated as independence.
+  procedure:
+    method: partly-shared
+    inputs: shared
+    prior_outputs: seen
+    notes: >-
+      Scoring was recomputed with a separate implementation from the
+      recorded diagnostic ballots (separate method); the repo's own probe
+      replay and live-collection commands were also run as documented
+      (shared method). Inputs are the published probe.jsonl. The claimed
+      scores were visible in the PR and README before the check ran.
+evidence:
+  log_sha256: f9655df616b8faf9630d55d8d304b13ac9f4879e70d92a82344a23913e088d99
+  notes: >-
+    SHA-256 of the live probe --collect log. Further evidence: fresh
+    diagnostic ballots published at
+    calibration/hermes_desk/reproduction/amrit-prasad/diagnostic.jsonl
+    (11,580 bytes, sha256
+    4e5644251631cb14a494214023bc0e16e7ccf1facc6944089bea7997994c6372),
+    byte-identical to the published probe.jsonl, with the separate scoring
+    implementation at
+    calibration/hermes_desk/reproduction/amrit-prasad/score.py;
+    probe replay log sha256
+    da661304313c41d520a015cb988da7702e5b03e788aa822cf645dbfa210284ae;
+    independent recomputation log sha256
+    e5acd9b42e5ef52f2e4505b382b2e4dc8b9cc5df68fc8a914b9aed94f3aaffca;
+    independent fresh-vs-recorded comparison log sha256
+    db8cc6d3c96f9d82c7e1bfc663c200b37e474d6ea278cef1b59204fd698ddcff.
+provenance:
+  author: amrit-prasad
+  drafted_with: [muse-spark]
+  model_version: Muse Spark 1.3 (Meta)
+  date: "2026-12-27"
+  limitation_origin: unknown
+  notes: >-
+    AI-assisted reproduction run at the verifier's direction and with his
+    explicit approval to execute the replay code, install hermes-agent,
+    download the pinned weights, and run local llama.cpp servers. The
+    verifier is the brother of the person who requested the original work.
+    Scope is offline replay, arithmetic verification, and live ballot
+    re-collection under the documented protocol.

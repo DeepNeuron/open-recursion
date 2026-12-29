@@ -1,0 +1,50 @@
+id: RES-0008
+prereg: PRE-0011
+status: reported
+outcome: refutes
+summary: >-
+  All 576 completions and 96 MCP audits completed. On faulty feeds with
+  disclosed origins, PARALLAX with model screening always waited and
+  scored 12/24 (zero false buys, 12 misses). Numerical majority scored
+  15/24 (nine false buys, zero misses). Nine paired wins, 12 losses and
+  three ties refute H-0012. Trace alone and metadata plus trace each
+  scored 17/24 with different errors. Masking origins changed the latter
+  to 16/24 with four false buys and four misses. Without faults, metadata
+  scored 21/24 disclosed and 17/24 masked. Across both conditions, 235 of
+  288 receipt judgments changed semantic answer when labels reversed.
+  Only two seats ever admitted a receipt, making three confirmations
+  impossible. This is a synthetic classification result. Full tables,
+  including all controls, are in calibration/hermes_desk/p014/README.md.
+reproduction:
+  command: >-
+    python -m calibration.hermes_desk.p014.benchmark for offline replay.
+    At frozen commit 07b4fb9a4133fd8e63f76c832b0f61f6538c8217 run
+    timeout 900 python -m calibration.hermes_desk.p014.collect
+    /path/to/llama-server /path/to/weights new.jsonl for new inference.
+  environment: >-
+    Linux x86_64 CPU, Python 3.12.16, hermes-agent[mcp] 0.19.0 auxiliary
+    model client and MCP registry, llama.cpp b6062 CPU, four threads,
+    context 8192, one slot per model. Qwen2.5 0.5B Q4_K_M, Qwen3 0.6B
+    Q8_0 and SmolLM2 360M Q8_0, greedy constrained choices, seed 73.
+    Weight hashes in calibration/hermes_desk/collect.py.
+  artifacts:
+    - path: calibration/hermes_desk/benchmark.py
+      sha256: 3c9d1eb103501b263b1326c5537c4036d994134a5d2ccb269b44d271bc60770e
+    - path: calibration/hermes_desk/collect.py
+      sha256: 171b26913f11d7c519748a546e1f0c271cde0820f5da9f422f8e98062255cce2
+    - path: calibration/hermes_desk/p014/panel.json
+      sha256: 30d0ca108e88108e697ef9d846e2eb35c3e8481fbfe056e9328f6ba0a4acc9cc
+    - path: calibration/hermes_desk/p014/benchmark.py
+      sha256: 929fc6d8ec726ee24064d086c2cd709a6c9e7e5726c1fd5732894ce1e08f66cf
+    - path: calibration/hermes_desk/p014/collect.py
+      sha256: 54f2510de114a4ba64a65c75615a9fd89a8a1253bff6132caf1870997daacfa8
+    - path: calibration/hermes_desk/p014/votes.jsonl
+      sha256: c76521a6d88bc032f89d38e7faf382f27f3915a35d6bb641dad6ebc1a64eb922
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-26"
+  limitation_origin: unknown
+  notes: Author-reported local experiment. No independent reproduction, prices from real venues or orders.

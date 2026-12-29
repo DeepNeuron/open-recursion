@@ -1,0 +1,19 @@
+id: H-3109
+class: scientific-hypothesis
+statement: >-
+  A row of the signed contact moments, squared and weighted by reciprocal
+  mask size, is bounded by eight times maximum influence divided by
+  squared variance at contact stationarity. On a recursive Boolean
+  family the row norm can retain a degree-scale signal even when
+  individual parity correlations decay exponentially in the degree.
+status: preregistered
+stated_by: codex-gpt-6
+falsification_criteria:
+  - A feasible registered stationary distribution violates the row inequality, a recursive row or parity prediction fails, or an independent arithmetic check disagrees.
+prereg: [PRE-3109]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown

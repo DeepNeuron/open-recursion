@@ -1,0 +1,91 @@
+id: RES-0027
+prereg: PRE-0028
+status: reported
+outcome: refutes
+summary: >-
+  H-0027 was refuted. Opening, private, shared and scrambled feedback
+  cost 1667, 1730, 1722 and 1722 worst-path credits across 144 trees
+  each. Accurate and rotated peer costs gave different prompts but
+  identical proposals in all 36 matched revisions. The eight-credit
+  difference from private was confined to construction. All team
+  selections retained their opening proposals and totaled 254 over
+  24 tasks against 252 for balanced-first and 244 for the exact
+  minimum. Lean verified the 24 minima, 576 primary tree costs and
+  six aggregate vectors. The separate 5040-label diagnostic is
+  exploratory. See calibration/hermes_desk/p027/README.md.
+reproduction:
+  command: >-
+    python -m calibration.hermes_desk.p027.benchmark for replay,
+    python -m calibration.hermes_desk.p027.certificate --lean /path/to/lean
+    for verification, python -m calibration.hermes_desk.p027.diagnostic
+    for the label follow-up. For fresh inference use the wrapper
+    in calibration/hermes_desk/p027/README.md and timeout 1800 python
+    -m calibration.hermes_desk.p027.collect /path/to/wrapper
+    /path/to/weights fresh.jsonl. Pass fresh.jsonl to the benchmark.
+  environment: >-
+    Linux x86_64, Python 3.12, Hermes Agent 0.19.0, llama.cpp b6062
+    CPU with four threads and one slot, context 2048, batch and
+    microbatch 256, greedy grammar, seed 73. Qwen2.5 0.5B Q4_K_M,
+    Qwen3 0.6B Q8_0 and SmolLM2 360M Q8_0. Lean 4.19.0 with Std.
+  artifacts:
+    - path: calibration/hermes_desk/benchmark.py
+      sha256: 3c9d1eb103501b263b1326c5537c4036d994134a5d2ccb269b44d271bc60770e
+    - path: calibration/hermes_desk/collect.py
+      sha256: 171b26913f11d7c519748a546e1f0c271cde0820f5da9f422f8e98062255cce2
+    - path: calibration/hermes_desk/p020/laws.py
+      sha256: 55c41687a39a82731cd101206ec2a794d39a841a063ac12d1627ed326b3a0e36
+    - path: calibration/hermes_desk/p021/protocol.py
+      sha256: ae9a8f1426af42050378f3302f698a50ce82181efd047ee482308630fe73c984
+    - path: calibration/hermes_desk/p024/protocol.py
+      sha256: 615cdc2998747fa15796628c7e2d06269d9a282c7bc20c31ecc9da90551a5465
+    - path: calibration/hermes_desk/p025/lab.py
+      sha256: ba124dc1a8707dfcb51c9b39e3cb04aab299740d9fbf7608031cddf39af14582
+    - path: calibration/hermes_desk/p026/lab.py
+      sha256: c82e698cbefe4f2476209cf23301cd76ecf33bed2611a4f9b4ad88e693e3d43a
+    - path: calibration/hermes_desk/p026/benchmark.py
+      sha256: 38f9da3a8a6aac72d2f6375690b2e3de3bac1b2720114501b526edb9bc80e7c5
+    - path: calibration/hermes_desk/p026/protocol.py
+      sha256: 7eaf189003cb16e4f7f1c34040133f8b6e676834dfc17aa540f5aa1968d91b0e
+    - path: calibration/hermes_desk/p026/certificate.py
+      sha256: 5dd88349504e694cc555587aaef8c8b16bb36508b85d1d802bb53c8151abc76f
+    - path: calibration/hermes_desk/p026/Disambiguation.lean
+      sha256: d7471699330db264d15dee71291d8342d19416b27ad9dd19fcd8ee9f84260c0a
+    - path: calibration/hermes_desk/p027/README.md
+      sha256: 0a612fb323f2c95f5cbc6aaa3d68497a7941f1883fe8d53858087b48cecaba4b
+    - path: calibration/hermes_desk/p027/Strategy.lean
+      sha256: 018b3b562db6b54f79885634ef1bc66f3df207e21a3b4ab2137fc326adc4a1bc
+    - path: calibration/hermes_desk/p027/__init__.py
+      sha256: 911563a7dfe3a3d5f1a45508a7108c2dab580ec3a1cdc2d37d7590858280c647
+    - path: calibration/hermes_desk/p027/benchmark.py
+      sha256: 1e446faa39ad4ba062cffa692f66b0efabd0eeab06dfb71a04147047059eff77
+    - path: calibration/hermes_desk/p027/calls.jsonl
+      sha256: 407239b99f409bd984214c494606c7922e4fc2e0218ed765e05ce1a485118ee1
+    - path: calibration/hermes_desk/p027/certificate.py
+      sha256: 0a5a492d69a0706b5d59b76ae48d98750679bda7526b115e8d62f9fd44d246d5
+    - path: calibration/hermes_desk/p027/collect.py
+      sha256: 675f770da87cae55d96bb97a9f98559087b6207c510dddbec68344aa4eec651f
+    - path: calibration/hermes_desk/p027/diagnostic.py
+      sha256: 1719e2da9eada9be653648307606d202edc73a81e8a29e9117e153bf08199978
+    - path: calibration/hermes_desk/p027/lab.py
+      sha256: 79dddf2f8c426ab7059a3079b6eb0b7183e8c474e6096f290d79a581ab59edce
+    - path: calibration/hermes_desk/p027/protocol.py
+      sha256: e0881c9611f16a381ca6e80b9caf3de11ad463bc6e8fadf4266ea3b7d2994630
+    - path: calibration/hermes_desk/p027/view.py
+      sha256: f13a8f03030a28c899f58f80c160b163dc0e1821743a65493c8e2c2a48b74174
+    - path: calibration/hermes_desk/p027/viewer.html
+      sha256: 964a48869a96a34a2a2565dd78ab576a847a2b2e3f83f433ca379236f6bdbd2c
+    - path: playground/parallax/stars.js
+      sha256: 61074ca77e4142392355581cab7f46ceb8a77c390b783aabfdcc757429891f84
+    - path: tests/test_parallax_027.py
+      sha256: 6441ce97fd20a5d8ed21f6fd889e437ed066953c6ced99a35f2a6ba015ec5188
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-26"
+  limitation_origin: unknown
+  notes: >-
+    One uninterrupted collection. The single-file Lean check was killed
+    under memory pressure. The same declarations passed as sequential
+    modules. This synthetic author report awaits independent reproduction.

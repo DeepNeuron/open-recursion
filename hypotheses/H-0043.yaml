@@ -1,0 +1,17 @@
+id: H-0043
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  On the fixed 72 cases, at least one of the 54 cases requiring a purchase
+  has all six isolated answers correct for the same role while its direct
+  attempt fails. Passing each role's outputs through the six steps also
+  yields strictly more full successes than the direct approach overall.
+falsification_criteria:
+  - No such matched purchase case, or a tie or loss in total success for the chain, refutes the conjunction on this panel.
+prereg: [PRE-0044]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown

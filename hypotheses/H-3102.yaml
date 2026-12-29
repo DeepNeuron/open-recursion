@@ -1,0 +1,17 @@
+id: H-3102
+class: scientific-hypothesis
+statement: >-
+  Every nonconstant bounded function in the finite PARALLAX-MATH-002
+  search panel satisfies d² max Inf_i >= Var² with its actual degree.
+  This tests the unit constant on the panel only.
+status: preregistered
+stated_by: codex-gpt-6
+falsification_criteria:
+  - An exact bounded panel member with d² max Inf_i strictly below Var².
+prereg: [PRE-3102]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-26"
+  limitation_origin: unknown

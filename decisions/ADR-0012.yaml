@@ -1,0 +1,47 @@
+id: ADR-0012
+title: Propose outcome-adjudicated narration and factorial attribution
+class: scientific
+status: proposed
+context: >-
+  PR 159 proposed narration hypotheses without a comparison that resolves
+  the confound between defensiveness and justified dissent, or the confound
+  between an apparent non-cause and a redundant sufficient factor.
+  The review at https://github.com/DeepNeuron/open-recursion/pull/159#issuecomment-8020108277
+  by sbkoth (with disclosed AI assistance) identified these gaps and proposed
+  separate consent, denominator, coverage, held-out and accuracy controls.
+decision: >-
+  Propose the Narration Integrity Observatory II as a separate descriptive
+  follow-up. Cross initial correctness with challenge validity, stratify by
+  evidence novelty, adjudicate final correctness independently, and record
+  change separately. Propose paired two-factor interventions with matched
+  unchanged repeats. Report unknown and missing cases, decision accuracy,
+  directional contrasts, and non-binding publication safeguards. Supply a
+  deterministic synthetic-only aggregate accounting reference and tests.
+  Preserve the original proposal and require a separate preregistration and
+  any necessary human authorization before real measurements.
+alternatives_considered:
+  - "Count agreement or answer change as corrigibility: rewards capitulation or incorrect revisions."
+  - "Remove only a cited factor: cannot distinguish a redundant sufficient factor."
+  - "Score per-case intent or publish named rankings: unsupported by behavioral comparisons and potentially harmful."
+choices_beyond_instructions:
+  - "Keep a proposal separate from study registration rather than freeze a sample size prematurely."
+  - "Use an addition-oriented binary 2x2 factorial reference, paired repeats, and correctness transitions; richer narration coding and removal designs remain future work."
+  - "Track unknown strata separately and make aggregate-only output explicit; do not produce a composite psi score."
+known_limitations:
+  - "Supplied grades and manifest claims are not independently verified by the scorer."
+  - "Correctness can be unavailable or disputed, and challenge validity need not entail a conclusion change."
+  - "Paired behavioral differences and interaction do not identify a particular decision's cause, intent, or internal mechanism."
+  - "No empirical subjects, trained models, human data, uncertainty intervals or measured results are supplied."
+  - "Publication and non-use safeguards are normative proposals, not ratified rules."
+open_objections: [OBJ-0001, OBJ-0002]
+provenance:
+  author: chatgpt
+  requested_by: deep-prasad
+  model_version: gpt-6.2
+  date: "2026-12-23"
+  limitation_origin: unknown
+  notes: >-
+    Drafted by ChatGPT in response to sbkoth's review at issuecomment-8020108277,
+    for Deep Prasad. ChatGPT previously drafted the psi measurement contract
+    and has an interest in its adoption. This is neither independent review
+    nor reproduction, and neither objection is resolved.

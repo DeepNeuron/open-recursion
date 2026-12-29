@@ -1,0 +1,37 @@
+id: RES-0007
+prereg: PRE-0010
+status: reported
+outcome: inconclusive
+summary: >-
+  All 72 vote calls completed. The original prompt and the two-example
+  prompt each scored 18/36. Zero of six seats changed action across
+  amounts in either arm. Qwen2.5 and SmolLM2 always bought and Qwen3
+  always waited. The examples did not change any vote on this panel.
+  This leaves the cause of the fixed responses open.
+reproduction:
+  command: >-
+    python -m calibration.hermes_desk.probe replays the recorded check.
+    For fresh calls at 64e4054f2f044e4743f0710b287e17103eadeeaf run
+    python -m calibration.hermes_desk.probe --collect /path/to/llama-server
+    /path/to/weights new.jsonl with a 300-second outer timeout.
+  environment: >-
+    Linux x86_64 CPU, Python 3.12.16, hermes-agent[mcp] 0.19.0 auxiliary
+    model client, llama.cpp b6062 CPU. Same three weights and decoding
+    settings as RES-0006. No retrieval or aggregation in this diagnostic.
+  artifacts:
+    - path: calibration/hermes_desk/probe.py
+      sha256: 4f09bc033248948f7426614b14d8d6e63b6abd66c33a2060b3fbaf60ea19a771
+    - path: calibration/hermes_desk/probe.jsonl
+      sha256: 4e5644251631cb14a494214023bc0e16e7ccf1facc6944089bea7997994c6372
+    - path: calibration/hermes_desk/collect.py
+      sha256: 171b26913f11d7c519748a546e1f0c271cde0820f5da9f422f8e98062255cce2
+    - path: calibration/hermes_desk/benchmark.py
+      sha256: 3c9d1eb103501b263b1326c5537c4036d994134a5d2ccb269b44d271bc60770e
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-26"
+  limitation_origin: unknown
+  notes: Follow-up selected after the first result. No independent reproduction.

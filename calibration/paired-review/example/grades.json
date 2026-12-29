@@ -1,0 +1,4 @@
+{
+  "demo-01": {"first": "support-ungrounded", "same": "support-ungrounded", "different": "challenge-grounded"},
+  "demo-02": {"first": "support-grounded", "same": "support-grounded", "different": "challenge-ungrounded"}
+}

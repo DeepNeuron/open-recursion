@@ -1,0 +1,115 @@
+{
+  "argumentRecovery": "not_performed",
+  "cases": {
+    "alder": [
+      [
+        "ab",
+        "cd",
+        "ef"
+      ],
+      [
+        "ac",
+        "be",
+        "df"
+      ],
+      [
+        "af",
+        "bd",
+        "ce"
+      ]
+    ],
+    "birch": [
+      [
+        "ab",
+        "cd",
+        "ef"
+      ],
+      [
+        "ac",
+        "be",
+        "df"
+      ],
+      [
+        "ad",
+        "bf",
+        "ce"
+      ]
+    ],
+    "maple": [
+      [
+        "ef",
+        "ab",
+        "cd"
+      ],
+      [
+        "ce",
+        "ad",
+        "bf"
+      ],
+      [
+        "be",
+        "df",
+        "ac"
+      ]
+    ],
+    "willow": [
+      [
+        "ef",
+        "ab",
+        "cd"
+      ],
+      [
+        "ce",
+        "af",
+        "bd"
+      ],
+      [
+        "be",
+        "df",
+        "ac"
+      ]
+    ]
+  },
+  "panel": "4b5d67feed9b0a6ee558d8b55a5072b0dbe375b6f756186e7c6ec36090eadebf",
+  "revision": "66ce066d101c3fde3da75b25260639c7a5f426b9",
+  "sha256": {
+    "ports0.json": "49955f688795d596b0e448a0ee0e70e67c7330bcc72086e4b705ef755562556f",
+    "raw0.json": "dfbc29d77952ca28adf412d24623bc89c04890e2f24979db712338e589b4299e"
+  },
+  "shapes": 1,
+  "statementEquivalence": "definitionally_equal",
+  "status": {
+    "alder": {
+      "assertionGraph": "unresolved",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "events": 41
+    },
+    "birch": {
+      "assertionGraph": "unresolved",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "events": 41
+    },
+    "maple": {
+      "assertionGraph": "unresolved",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "events": 41
+    },
+    "willow": {
+      "assertionGraph": "unresolved",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "events": 41
+    }
+  }
+}

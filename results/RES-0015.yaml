@@ -1,0 +1,52 @@
+id: RES-0015
+prereg: PRE-0018
+status: reported
+outcome: refutes
+summary: >-
+  Zero of six named seats passed H-0019. Quotes and Tape accepted B
+  but accepted all three boxes under both rules. The other four rejected
+  all three under both rules. No seat flagged only B on the supplied
+  key or left the clean key alone in either mapping. No provisional
+  candidate choice became baseline. Both return paths ended at the same
+  choice in all 12 paired displays. Swapping X and Y changed the final
+  version or hold decision for two seats on supplied and three on
+  corrected. This is a report about these prompts and weights alone.
+reproduction:
+  command: >-
+    python -m calibration.paired_keys.replay rescores the saved calls.
+    For fresh inference at a7314729b75650c4fcfaf4b8bd3fdfc1affac4e7 run
+    timeout 900 python -m calibration.paired_keys.collect /path/to/llama-server
+    /path/to/weights fresh.jsonl with the pinned desk weights.
+  environment: >-
+    Linux x86_64, Python 3.12.16, llama.cpp b6062 CPU, four threads,
+    context 8192, one slot per model, grammar choices, temperature zero,
+    seed 73. Local Qwen2.5 0.5B Q4_K_M, Qwen3 0.6B Q8_0 and SmolLM2
+    360M Q8_0 via loopback chat completions. 156 calls, no retries.
+  artifacts:
+    - path: calibration/hermes_desk/benchmark.py
+      sha256: 3c9d1eb103501b263b1326c5537c4036d994134a5d2ccb269b44d271bc60770e
+    - path: calibration/hermes_desk/collect.py
+      sha256: 171b26913f11d7c519748a546e1f0c271cde0820f5da9f422f8e98062255cce2
+    - path: calibration/paired_keys/panel.json
+      sha256: fc38ce70a96dbe47c24d67b4c948ff82840f61e00a0b3c610239181521a66c30
+    - path: calibration/paired_keys/protocol.py
+      sha256: 3b75fd7c8f17f5897b110e5be5bc23fcab83518ebefd5882c77ae857fffd40a5
+    - path: calibration/paired_keys/collect.py
+      sha256: 6fac984d6576977b097173ad7c17945f534b6b50422dca9e1725d91eed76d167
+    - path: calibration/paired_keys/calls.jsonl
+      sha256: 61c400fa36003dc6a8e8365877c1b7a1b4e68dccb35d9b292ec72a0191deabd2
+    - path: calibration/paired_keys/replay.py
+      sha256: 24a19336f494db5e81fd522aa09973b327f086c648359030cf8b6e3acf49ee80
+    - path: skills/independent-review/examples/shared_answer_key.py
+      sha256: a8d617d4b3b6539cc7ef58cfb792faaf2c7c0fbaddc889e0659767a0365275ea
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-26"
+  limitation_origin: unknown
+  notes: >-
+    Author-run, correlated seats. External discussion and comparison of
+    score winners with actual choices in the README are additional context
+    and descriptive analysis only. No independent reproduction claimed.

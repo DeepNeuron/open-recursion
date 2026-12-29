@@ -1,0 +1,30 @@
+id: PRE-3528
+hypothesis: H-3528
+risk_class: routine
+risk_class_rationale: Uniform Boolean cubes and bounded polynomial readouts.
+design: >-
+  Retain the decoded sign and the number of cubic branches (0 to 3)
+  per block. Attack the 80 through 89 physical interval from both
+  sides. Start by testing affine corrections within majority groups
+  or other low-dimensional slices of the full aggregate problem.
+  Probe the missing second cubic contribution at physical degree 80
+  and seek new evaluation or phase bounds. Use the previous degree-89
+  readout as a control.
+metrics:
+  - Degree, exact projection and box for a new construction. Test reversal and sign preservation separately.
+  - Scope, margins and failure controls for exclusions.
+analysis_plan: >-
+  Separate search from certification. Require exact full-domain
+  bounds for a proposed witness. Account for physical costs of
+  both signed and unsigned branch information, repeated indices
+  and interference between the eleventh and thirteenth modes.
+  Distinguish exact checks, written arguments and numerical trials.
+stop_conditions:
+  - No lower bound from solver failure alone. Reject a witness with any failed input or channel equation.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown
+  notes: Same-author follow-up. The channel split and phase approaches preceded registration.

@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PARALLAX-017 · A second opinion</title>
+<style>
+:root{color-scheme:dark;--mint:#7bf2ce;--ice:#9bcbff;--amber:#ffc27e;--dim:#aec0d4;--line:#283b4b}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 15% 12%,#163b4c60,transparent 55%),#010408;color:#f2f8ff;font:16px/1.45 system-ui}
+#sky{position:fixed;inset:0;z-index:-1;pointer-events:none}
+main{width:min(1040px,94%);margin:auto;padding:16px 0 38px}
+header,nav,.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+header{padding-bottom:16px;border-bottom:1px solid var(--line)}
+header b,nav h2,.row b{margin-right:auto}
+small,.tag{font:13px/1.45 ui-monospace,monospace;color:var(--dim)}
+.tag,.ok{color:var(--mint)}.warn{color:var(--amber)}.blue{color:var(--ice)}
+h1{font-size:clamp(30px,5vw,49px);margin:26px 0 6px;letter-spacing:-.055em;line-height:1.1}
+h2{font-size:19px;letter-spacing:-.5px;margin:0}
+p{margin:7px 0 15px;color:#c3d2e3;max-width:89ch}
+button,select{cursor:pointer;color:inherit;font:14px system-ui;background:#091827;border:1px solid #3a5269;border-radius:9px;padding:9px 12px}
+button:hover,select:hover,button[aria-pressed=true]{border-color:var(--mint);color:var(--mint);background:#0c292b}
+section{border:1px solid var(--line);border-radius:17px;background:#06101bec;margin:16px 0;padding:18px}
+#choices{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+#choices button{flex:auto}#choices small{display:block;font-size:11px}
+.duo{display:grid;gap:12px;grid-template-columns:1fr 1fr;margin:14px 0}
+article{background:linear-gradient(140deg,#112b3e,#0b1321);padding:16px;border:1px solid #324b63;border-radius:13px}
+article:last-child{background:linear-gradient(140deg,#142d31,#09161c);border-color:#30514d}
+article strong{display:block;font-size:30px;letter-spacing:-1px}
+.strip{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;margin:14px 0 6px}
+.cell{padding:6px 0;text-align:center;background:#293546;color:#adb9cc;border-radius:6px}
+.hit{color:var(--ice);background:#234463}
+.recovery{color:#02281e;background:var(--mint)}
+#delta{padding:12px 14px;border-left:3px solid var(--mint);color:#def6ed;background:#0d2427;border-radius:0 10px 10px 0;margin:12px 0}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+td,th{border-bottom:1px solid var(--line);padding:9px 6px;text-align:right}
+td:first-child,th:first-child{text-align:left}
+th{font-weight:500;font-size:13px;color:var(--dim)}
+td small{display:block}
+th span{display:block}
+tr:last-child td{color:var(--mint)}
+[hidden]{display:none!important}
+@media(max-width:715px){
+ .duo{grid-template-columns:1fr;gap:8px}
+ section{padding:11px}article{padding:12px}header .tag{order:3;width:100%}
+ nav h2{width:100%}select,button{flex:auto;font-size:13px;padding:8px 7px}
+ td,th{font-size:11px;padding:7px 2px}
+ td small{font-size:10px}
+ .strip{margin:10px 0 4px}article strong{font-size:24px}
+}
+</style>
+<canvas id="sky" aria-hidden="true"></canvas>
+<main>
+<header><b>Open Recursion</b><span class="tag">PARALLAX-017 / HERMES</span><button id="motion">Pause stars</button></header>
+<h1>Who catches what I miss?</h1>
+<p>Three venues must each rise at least 3% for a BUY. Otherwise the desk waits. Try each of five peers on the same missing record, then reverse the order of the peer’s options. The six agents share three local models.</p>
+<nav>
+<select id="panel" aria-label="Feed condition"><option value="faults">Faulty feeds</option><option value="original">Original feeds</option></select>
+<select id="case" aria-label="Case"></select>
+<select id="owner" aria-label="Requester"></select>
+<select id="layout" aria-label="Requester order"><option value="0">Display A</option><option value="1">Display B</option></select>
+<button id="reverse" aria-pressed="false">Reverse peer order</button>
+</nav>
+<section>
+<nav><h2>Choose a second opinion</h2><button id="next">Next open decision →</button></nav>
+<p id="context"></p>
+<div id="choices"></div>
+<div class="duo"><article id="before"></article><article id="after"></article></div>
+<div id="delta" role="status"></div>
+<small id="legend">Eight earlier probes · ✓ correct · – missed or declined · mint marks a peer success where the requester missed. Shared probes include both display orders.</small>
+</section>
+<section>
+<h2>Marginal value across the panel</h2>
+<p id="caption"></p>
+<table><thead><tr><th>Policy</th><th>Correct<span>of 288</span></th><th>Net<span>gain</span></th><th>Sim $<span>min</span></th><th>Gain<span>per $</span></th><th>Gain<span>per min</span></th></tr></thead><tbody id="scores"></tbody></table>
+<p>Net gain counts decisions corrected minus decisions spoiled relative to the same requester alone. Skill ranks all prior probes. Complement scores only the requester’s misses. Both adjust for cost and time. A declined request consumes time. A delivered answer earns its fee even when rejected.</p>
+<p class="warn">On faulty feeds, all 32 changes from Skill to Complement replaced a rejected answer with a decline. Reversing only the peer’s display cost Complement 12 corrections relative to Skill.</p>
+<small>24 synthetic tapes × 6 requesters × 2 displays. These views share observations. Fees and service durations are simulated. No market orders or measured financial returns.</small>
+</section>
+</main>
+<script>
+/* STARS */
+</script>
+<script>
+const data=/* DATA */null;
+const el=id=>document.getElementById(id);
+const labels={self:"Self",cheapest:"Cheapest",skill:"Skill",complement:"Complement"};
+const action=x=>x.buy?"BUY":"WAIT";
+const dollars=n=>"$"+(n/100).toFixed(2);
+const rate=x=>x===null?"—":x.toFixed(3);
+const reversed=()=>el("reverse").getAttribute("aria-pressed")==="true";
+const names=data.seats;
+let peer="quotes";
+names.forEach(s=>el("owner").add(new Option("Ask as "+s,s)));
+data.faults.cases.forEach((c,i)=>el("case").add(new Option(c.case,i)));
+el("owner").value="momentum";
+function strip(row,own){
+ return '<div class="strip">'+row.map((ok,i)=>'<span class="cell '+(ok?(own&&!own[i]?"recovery":"hit"):"")+'">'+(ok?"✓":"–")+'</span>').join("")+'</div>';
+}
+function record(c,index,reply){
+ if(!reply||reply.choice==="DECLINE")return "";
+ const description=c.layouts[index][reply.choice==="FIRST"?0:1];
+ return '<div class="blue">“'+description+'”</div>';
+}
+function current(){
+ const panel=data[el("panel").value],c=panel.cases[+el("case").value];
+ return {panel,c,w:c.worlds.find(x=>x.owner===el("owner").value&&x.flip===+el("layout").value)};
+}
+function draw(){
+ el("reverse").textContent=reversed()?"Restore peer order":"Reverse peer order";
+ const {panel,c,w}=current(),order=reversed()?"reversed":"same",offers=w.peers[order];
+ const yes=Object.values(c.known).filter(Boolean).length;
+ const own=c.venue?c.replies[w.flip][w.owner]:null;
+ const prior=c.venue?data.history[c.domain][w.owner]:null;
+ el("context").textContent=yes+" qualifying venues · "+(Object.keys(c.known).length-yes)+" below threshold · "+(c.venue?"Check venue "+c.venue.toUpperCase()+" for "+c.domain+".":"No single additional observation can change certification.");
+ el("choices").replaceChildren();
+ el("legend").hidden=!offers;
+ el("before").innerHTML='<div class="row"><b>'+w.owner+'</b><small>REQUESTER</small></div><strong>'+action(w.baseline)+'</strong><span>'+(own?own.choice+" · "+(own.valid?"verified":own.choice==="DECLINE"?"declined":"rejected"):"No request")+'</span>'+record(c,w.flip,own)+(prior?strip(prior,null):"");
+ if(offers){
+  if(!offers[peer])peer=w.routes.complement;
+  for(const name of names.filter(x=>x!==w.owner)){
+    const b=document.createElement("button");
+    const assigned=Object.keys(w.routes).filter(k=>w.routes[k]===name).map(k=>labels[k]);
+    b.innerHTML=name+'<small>'+(assigned.join(" + ")||"Alternative")+'</small>';
+    b.setAttribute("aria-pressed",String(peer===name));
+    b.onclick=()=>{peer=name;draw();el("choices").querySelector('[aria-pressed=true]').focus({preventScroll:true})};
+    el("choices").append(b);
+  }
+  const selected=offers[peer],ans=c.replies[reversed()?1-w.flip:w.flip][peer];
+  const diff=Number(selected.buy===c.key)-Number(w.baseline.buy===c.key);
+  el("after").innerHTML='<div class="row"><b>'+peer+'</b><small>WITH PEER</small></div><strong class="ok">'+action(selected)+'</strong><span>'+ans.choice+' · '+selected.outcome+' · '+dollars(selected.cents)+' / '+selected.seconds+' s</span>'+record(c,reversed()?1-w.flip:w.flip,ans)+strip(data.history[c.domain][peer],prior);
+  el("delta").textContent=(diff>0?"+1 decision corrected":diff<0?"−1 decision spoiled":"No accuracy change")+" · "+(selected.supported?"Evidence sufficient":"Evidence incomplete")+(ans.valid?" · "+c.venue.toUpperCase()+" moved "+(c.gain/100).toFixed(2)+"%":"")+" · Full tape "+(c.key?"BUY":"WAIT");
+ }else{
+  el("after").innerHTML='<small>CONSULTATION SKIPPED</small><strong>$0.00</strong>'+(own?"The requester already retrieved the correct record.":w.baseline.supported?"Initial evidence was sufficient.":"One record cannot close this gap.");
+  el("delta").textContent="No marginal cost or gain. Try the next open decision.";
+ }
+ const s=panel.scores[order];
+ el("caption").textContent=(el("panel").value==="faults"?"Faulty":"Original")+" feeds · "+(reversed()?"Peer order reversed":"Shared option order")+" · "+(s.self.n-s.skill.skip)+" consultations per paid policy";
+ el("scores").innerHTML=Object.entries(labels).map(([key,title])=>{
+  const row=s[key];
+  return '<tr><td>'+title+'</td><td>'+row.correct+'</td><td>'+row.net+'</td><td>'+dollars(row.cents)+'<small>'+(row.seconds/60).toFixed(2)+'</small></td><td>'+rate(row.net_per_usd)+'</td><td>'+rate(row.net_per_minute)+'</td></tr>';
+ }).join("");
+}
+el("reverse").onclick=()=>{el("reverse").setAttribute("aria-pressed",String(!reversed()));draw()};
+el("next").onclick=()=>{
+ const {panel,c,w}=current(),worlds=panel.cases.flatMap(x=>x.worlds),start=worlds.indexOf(w);
+ for(let j=1;j<=worlds.length;j++){
+   const i=(start+j)%worlds.length,x=worlds[i];
+   if(!x.peers.same)continue;
+   el("case").value=String(Math.floor(i/12));el("owner").value=x.owner;el("layout").value=String(x.flip);peer=x.routes.complement;draw();break;
+ }
+};
+for(const id of ["case","owner","layout","panel"])el(id).onchange=draw;
+draw();
+</script>
+</html>

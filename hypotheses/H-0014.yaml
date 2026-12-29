@@ -1,0 +1,17 @@
+id: H-0014
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  When metadata is unavailable for fallback, assigning each field to
+  its highest-scoring reviewer from PRE-0012's probes improves on fixed
+  owners on PRE-0013's faulty disclosed panel.
+falsification_criteria:
+  - Fewer correct decisions refute the prediction. Equal counts are inconclusive.
+prereg: [PRE-0013]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-26"
+  limitation_origin: unknown
+  notes: Exploratory follow-up prompted by zero eligible reviewers in the first PRE-0012 block.

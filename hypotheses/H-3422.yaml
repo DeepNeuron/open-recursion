@@ -1,0 +1,20 @@
+id: H-3422
+class: scientific-hypothesis
+statement: >-
+  Parallel binary switching loops can retain nonvanishing endpoint
+  response and vanishing reads times maximum influence with exact
+  degree (inverse square root of maximum influence) to the power
+  1+o(1). On the forest, using only the total vote as observable
+  imposes a further degree cost. Truncating which levels cast votes
+  can escape that restriction without changing the gates.
+status: preregistered
+stated_by: codex-gpt-6
+falsification_criteria:
+  - Failure of the proposed degree identity for distinct tree blocks, or a failure of the limiting loop score and influence estimates.
+prereg: [PRE-3422]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown

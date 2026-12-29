@@ -1,0 +1,62 @@
+{
+  "panels": [
+    {
+      "modulate": false,
+      "tables": 4096,
+      "visible": 4032,
+      "qualified": 4032,
+      "min_ratio": "9/2",
+      "minimizers": 8,
+      "root_tight": 512,
+      "child_tight": 32
+    },
+    {
+      "modulate": true,
+      "tables": 4096,
+      "visible": 4032,
+      "qualified": 4032,
+      "min_ratio": "12",
+      "minimizers": 28,
+      "root_tight": 512,
+      "child_tight": 0
+    }
+  ],
+  "outside": [
+    {
+      "side_by_root": [
+        0,
+        0
+      ],
+      "sampled": "1/2",
+      "average": "1/2",
+      "equal": true
+    },
+    {
+      "side_by_root": [
+        0,
+        1
+      ],
+      "sampled": "0",
+      "average": "1/2",
+      "equal": false
+    },
+    {
+      "side_by_root": [
+        1,
+        0
+      ],
+      "sampled": "1",
+      "average": "1/2",
+      "equal": false
+    },
+    {
+      "side_by_root": [
+        1,
+        1
+      ],
+      "sampled": "1/2",
+      "average": "1/2",
+      "equal": true
+    }
+  ]
+}

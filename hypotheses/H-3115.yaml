@@ -1,0 +1,15 @@
+id: H-3115
+class: scientific-hypothesis
+statement: >-
+  A vanishing Song–Yue ratio forces normalized noise stability to vanish at every fixed positive noise and forces a jump in the limiting profile. The converse fails on parity.
+status: preregistered
+stated_by: codex-gpt-6
+falsification_criteria:
+  - A violation of the registered inequalities or disagreement with the predicted analytic controls.
+prereg: [PRE-3115]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown

@@ -1,0 +1,145 @@
+{
+  "description": "Local usage controls for A2A #2670. The last step is the surviving retry. Task IDs and keys are separate local fields.",
+  "cases": [
+    {
+      "name": "usage-history-complete-exact",
+      "history_available": true,
+      "steps": [
+        {"op": "apply", "task_id": "B", "idempotency_key": "A", "usage": {}},
+        {"op": "retry", "task_id": "B", "idempotency_key": "A", "usage": {"search": 1}}
+      ],
+      "expected": {
+        "history": "complete", "attempts": 2, "unreported": 0,
+        "reported": {"search": 1}, "interpretation": "exact"
+      }
+    },
+    {
+      "name": "usage-crashed-attempt-counted",
+      "history_available": true,
+      "steps": [
+        {"op": "apply", "task_id": "B", "idempotency_key": "A", "crashed": true},
+        {"op": "retry", "task_id": "B", "idempotency_key": "A", "usage": {"search": 1}}
+      ],
+      "expected": {
+        "history": "crashed-attempt-recorded", "attempts": 2, "unreported": 1,
+        "reported": {"search": 1}, "interpretation": "lower bound"
+      }
+    },
+    {
+      "name": "usage-history-unavailable-unknown",
+      "history_available": false,
+      "steps": [
+        {"op": "retry", "task_id": "B", "idempotency_key": "A", "usage": {"search": 1}}
+      ],
+      "expected": {
+        "history": "unavailable", "attempts": null, "unreported": null,
+        "reported": {"search": 1}, "interpretation": "lower bound"
+      }
+    },
+    {
+      "name": "usage-history-wrong-task",
+      "history_available": true,
+      "steps": [
+        {"op": "apply", "task_id": "B", "idempotency_key": "A", "usage": {}},
+        {"op": "retry", "task_id": "B", "idempotency_key": "B", "usage": {"search": 1}}
+      ],
+      "expected": {
+        "history": "unavailable", "attempts": null, "unreported": null,
+        "reported": {"search": 1}, "interpretation": "lower bound"
+      }
+    },
+    {
+      "name": "usage-history-wrong-task-nonzero",
+      "history_available": true,
+      "steps": [
+        {"op": "apply", "task_id": "B", "idempotency_key": "A", "usage": {"search": 7}},
+        {"op": "retry", "task_id": "B", "idempotency_key": "B", "usage": {"search": 1}}
+      ],
+      "expected": {
+        "history": "unavailable", "attempts": null, "unreported": null,
+        "reported": {"search": 1}, "interpretation": "lower bound"
+      }
+    },
+    {
+      "name": "usage-history-same-task-nonzero",
+      "history_available": true,
+      "steps": [
+        {"op": "apply", "task_id": "B", "idempotency_key": "A", "usage": {"search": 7}},
+        {"op": "retry", "task_id": "B", "idempotency_key": "A", "usage": {"search": 1}}
+      ],
+      "expected": {
+        "history": "complete", "attempts": 2, "unreported": 0,
+        "reported": {"search": 8}, "interpretation": "exact"
+      }
+    },
+    {
+      "name": "usage-history-reused-key-zero",
+      "history_available": true,
+      "steps": [
+        {"op": "apply", "task_id": "A", "idempotency_key": "A", "usage": {}},
+        {"op": "retry", "task_id": "B", "idempotency_key": "A", "usage": {"search": 1}}
+      ],
+      "expected": {
+        "history": "unavailable", "attempts": null, "unreported": null,
+        "reported": {"search": 1}, "interpretation": "lower bound"
+      }
+    },
+    {
+      "name": "usage-history-reused-key-nonzero",
+      "history_available": true,
+      "steps": [
+        {"op": "apply", "task_id": "A", "idempotency_key": "A", "usage": {"search": 7}},
+        {"op": "retry", "task_id": "B", "idempotency_key": "A", "usage": {"search": 1}}
+      ],
+      "expected": {
+        "history": "unavailable", "attempts": null, "unreported": null,
+        "reported": {"search": 1}, "interpretation": "lower bound"
+      }
+    },
+    {
+      "name": "usage-history-reused-key-crash",
+      "history_available": true,
+      "steps": [
+        {"op": "apply", "task_id": "A", "idempotency_key": "A", "crashed": true},
+        {"op": "retry", "task_id": "B", "idempotency_key": "A", "usage": {"search": 1}}
+      ],
+      "expected": {
+        "history": "unavailable", "attempts": null, "unreported": null,
+        "reported": {"search": 1}, "interpretation": "lower bound"
+      }
+    },
+    {
+      "name": "usage-history-key-only",
+      "history_available": true,
+      "steps": [
+        {"op": "apply", "idempotency_key": "A", "usage": {"search": 7}},
+        {"op": "retry", "idempotency_key": "A", "usage": {"search": 1}}
+      ],
+      "expected": {
+        "history": "unavailable", "attempts": null, "unreported": null,
+        "reported": {"search": 1}, "interpretation": "lower bound"
+      }
+    },
+    {
+      "name": "usage-history-reused-key-middle",
+      "history_available": true,
+      "steps": [
+        {"op": "apply", "task_id": "B", "idempotency_key": "A", "usage": {"search": 2}},
+        {"op": "retry", "task_id": "A", "idempotency_key": "A", "usage": {"search": 7, "tokens": 300}},
+        {"op": "retry", "task_id": "B", "idempotency_key": "A", "usage": {"search": 1}}
+      ],
+      "expected": {
+        "history": "unavailable", "attempts": null, "unreported": null,
+        "reported": {"search": 3}, "interpretation": "lower bound"
+      }
+    }
+  ],
+  "provenance": {
+    "author": "codex-gpt-6",
+    "requested_by": "deep-prasad",
+    "model_version": "GPT-6 (Codex)",
+    "date": "2026-12-27",
+    "limitation_origin": "unknown",
+    "notes": "Synthetic usage controls based on eshaanjain26 and VoiceScapee's feedback at https://github.com/a2aproject/A2A/issues/2670#issuecomment-8105605970. Eshaan Jain (@eshaanjain26) proposed the key swap at https://github.com/a2aproject/A2A/issues/2670#issuecomment-8132063200. Open Recursion added the seven-search variant. Deep Prasad proposed testing two tasks that reuse a key. Local field names only."
+  }
+}

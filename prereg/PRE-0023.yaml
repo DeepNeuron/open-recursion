@@ -1,0 +1,38 @@
+id: PRE-0023
+hypothesis: H-0024
+risk_class: routine
+risk_class_rationale: Local frozen inference over synthetic four-state sensors with a finite gate grammar.
+evaluation_data_sha256: 1d525861adcf2b13d332899778ae309acb0ef2762c178af8e5324405de503aac
+design: >-
+  Freeze p024/lab.py, protocol.py and collect.py. Extend the three
+  deficient PARALLAX-023 instruments with a single three-input gate on
+  four internal parity taps. No raw pin is directly measured. Each of
+  six roles constructs circuits on three initial cases and three more
+  with a frozen summary of its own first successes. Encode successes by
+  gate and ordered input flip pattern, proved against all eight inputs.
+  Pool only the calibration data. Freeze libraries before transfer.
+  Test six new wirings and three sealed cases under two labelings.
+  Compare bare synthesis, pooled literal circuits, private rules and
+  pooled rules. All four allow NONE. No measured truth is supplied.
+metrics:
+  - Each arm has 36 role and solvable case pairs. Both labelings must separate all eight old collision pairs with one additional bit. Compare paired count against all three other arms.
+  - Count single hits, false NONE, separated pairs with NONE worth zero, observed rival discriminations, all-control roles and paired NONE on sealed cases. Report usage, calibration discoveries, provenance, and distinct truth tables.
+  - Report exact uniform independent draws among legal circuits excluding NONE, exhaustive feasibility, and first matching rule decoding for private and pooled libraries after each round. A missing rule is an abstention, never evidence of impossibility.
+analysis_plan: >-
+  Support requires the shared rule arm to beat all three comparators
+  strictly and at least one role to pass every paired sealed control.
+  Otherwise refute. Invalidate if replay, separation checks, isolation
+  or Lean verification fail. Require agreement between exhaustive
+  circuit simulation and the flip representation, and Lean checking
+  of the representation, old ambiguity and the sealed obstruction.
+  Only the live model arms determine the primary outcome. Transfer
+  wirings are new but flip patterns may repeat. Report descriptively.
+stop_conditions:
+  - One 468-call run, 1200 seconds. Stop and preserve any partial evidence on service failure, truncation, invalid response or binding error. No selection or retries based on scores.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-26"
+  limitation_origin: unknown
+  notes: The author supplies the gate family and representation language. No model training or autonomous changes.

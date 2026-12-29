@@ -1,0 +1,19 @@
+id: H-3106
+class: scientific-hypothesis
+statement: >-
+  A bounded search by single parity changes can improve an influence
+  certificate on some three-bit sign inputs while respecting the
+  representation cost. Exact enumeration dominates the synthesized
+  certificate. On flat product spectra even exhaustive four-bit changes
+  respect the stated small normalized bound.
+status: preregistered
+stated_by: codex-gpt-6
+falsification_criteria:
+  - No strict gain, a failed replay, or one inequality or spectral disagreement.
+prereg: [PRE-3106]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown

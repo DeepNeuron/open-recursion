@@ -1,0 +1,45 @@
+id: PRE-0016
+hypothesis: H-0017
+risk_class: routine
+risk_class_rationale: >-
+  Supervised local choice of fictional records. No external action,
+  market access, training or real transfers.
+evaluation_data_sha256: 30d0ca108e88108e697ef9d846e2eb35c3e8481fbfe056e9328f6ba0a4acc9cc
+design: >-
+  Freeze calibration/hermes_desk/p018 at registration. Reuse PRE-0015
+  models, probes, six seats, prices, disclosed MCP origins and 24 synthetic
+  tapes per panel. Run all 2x2x2 combinations of original/reversed record
+  order, original/paraphrased record descriptions and urgent/routine
+  prompt. Hold decoding budget fixed. No prices or keys in prompts.
+  Use the two original urgent displays as fixed requesters for each seat.
+  Recompute self, cheapest, skill and complement from fresh original
+  urgent probes. For invariant routing count each prior requester miss
+  in the target domain only when the peer got the underlying probe right
+  in all eight variants. Divide this count by (fee cents / 300 + seconds
+  / 180), break ties by fee, seconds and identifier. Skip when zero for
+  every peer. Permit at most one consultation at the same missing venue,
+  only after own failure on a one-record certification boundary.
+  Replay all alternatives from the fresh matrix. A verified delivery
+  adds one record. Pay every delivery and count all quoted service time.
+  Declines cost time alone. Exclude own and calibration costs.
+metrics:
+  - Primary robust gain is the sum of within-view minima of correct-after minus correct-self over eight peer variants. Divide by mean total simulated USD and separately by mean total serial minutes across variants. Zero denominator is undefined.
+  - Report robust newly supported decisions, best-case corrections, routing coverage, per-cell net, rejection and decline counts. Show original panel and cheapest and skill controls. Count all-eight valid replies separately from consistent declines, and inspect single-axis changes in record identity.
+  - Primary simulated cutoff 60 s. Secondary 40 s cutoff ignores arrivals after 40 s while retaining full charges and quoted duration. Record actual model time and tokens separately.
+analysis_plan: >-
+  Support H-0017 only with positive robust gain and both rates strictly
+  above Complement on faulty feeds at 60 s. Zero robust gain refutes the
+  existence component even when rates are undefined. Both strictly
+  lower refute efficiency. Otherwise inconclusive. Repeated templates,
+  shared weights and paired replays are dependent. Urgency is a cue
+  and the service cutoff is simulated. No real-time or financial claims.
+stop_conditions:
+  - Register before inference. One pass, 384 calibration calls, 1344 task calls across 28 eligible tapes, 48 audits. No outcome-based retries.
+  - Stop at 1200 seconds, operator request, invalid reply, leakage, service failure or source mismatch. Preserve partial rows and report failed execution without a primary score.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-26"
+  limitation_origin: unknown
+  notes: Counts checked with a constant stub. No new model calls before registration.

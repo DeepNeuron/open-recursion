@@ -1,0 +1,16 @@
+id: H-7751
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  At least one role will classify all four isolated transitions of an
+  invalid, correct-ending path correctly yet accept that same path as
+  a whole on the fixed PARALLAX-051B panel.
+falsification_criteria:
+  - Zero such within-role, within-path events among the 144 invalid chains.
+prereg: [PRE-7751]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown

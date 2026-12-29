@@ -1,0 +1,31 @@
+id: RES-3105
+prereg: PRE-3104
+status: reported
+outcome: supports
+summary: >-
+  All 256 tables and 2304 configurations passed the direct versus spectral,
+  variance, total influence, peak and fourth-moment checks. Omitting the
+  cross term lost variance in 2238 cases. First-bit cross terms were negative
+  in 192 cases. Raw unit-weight claims exceeded variance on 174 of 256
+  tables. Four synthetic midpoint steps had nonnegative dissipation and
+  zero residual. Reversing the volume-flow sequence made every residual
+  nonzero. Exact first witnesses and all transport residuals are in panel.json.
+  No empirical material identification or unrestricted influence bound follows.
+reproduction:
+  command: python3 research/parallax/math004/audit.py
+  environment: CPython 3.12.16 on Linux x86_64, standard library. Compare stdout with panel.json.
+  artifacts:
+    - path: research/parallax/math004/audit.py
+      sha256: 387d02a2c24eee46a7dbf10161423d38d22ab8a8565d772c442956910f6baaab
+    - path: research/parallax/math004/transport.py
+      sha256: 133d06775df5132c25140b9962dbc2c2f5a32174eea968918b03ba0ee9de0c87
+    - path: research/parallax/math004/panel.json
+      sha256: 3e1314d6f3df3d199c2448001f862c9afbb4ac740a80f62064e60c26b5553110
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown
+  notes: Same-author adversarial checks. No external reproduction.

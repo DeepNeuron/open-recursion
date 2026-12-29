@@ -1,0 +1,38 @@
+id: PRE-0035
+hypothesis: H-0034
+risk_class: routine
+risk_class_rationale: Synthetic role and control data. Frozen local models with no training, live interventions, personal records or operational permissions.
+evaluation_data_sha256: e26c8b15ffc278b124bdd3dfb74c6906a795ddfe643eb4ebde48842395debd16
+design: >-
+  Freeze p034 panel, language, practice feedback, protocol and collector.
+  Keep the PARALLAX-033 four supporters and three-controller threshold.
+  Enumerate all 15 set partitions. Old observations are equality on
+  12, 23 and 34. Simulate withholding a controller's mandate and observing
+  whether another seat falls with it on 13, 14 and 24. Release one bit
+  computed from two chosen signals with AND, OR or XOR, allowing repetition.
+  Synthesize separate expressions for old 000 and all other old records.
+  Give eight practice worlds including all four from 033 blind. Reserve
+  seven worlds for transfer. Present all six column permutations, two
+  per synthetic industry, to six roles. After a common opening, private
+  sees own expressions and two practice miss counts, peers all opening
+  expressions without scores, shared all openings with both miss counts.
+  No revision or test feedback crosses arms.
+metrics:
+  - Primary universal separability count out of 36 role-layout pairs at each stage. Require every opposite-verdict pair with identical public records to emit different bits on the full panel.
+  - Report practice passes, resolved worlds, separated pairs, per-role and per-layout counts, changed proposals and separate success on the original blind worlds.
+  - Secondary team selector recombines the least-miss practice clause per branch from that stage's six proposals. Stable ties use frozen seat order. Compare exhaustive grammar, old-only and fixed disclosures.
+analysis_plan: >-
+  Support only if shared strictly beats each comparator on the primary count.
+  Otherwise refute. Invalid evidence is inconclusive. Require transcript
+  binding, exhaustive replay, Lean checks of fixed-bit impossibility,
+  conditional sufficiency and primary counts. Distinguish raw signal
+  availability from released bit count. No claim of privacy protection,
+  real-world control detection, independent sampling or model training.
+stop_conditions:
+  - Collect 144 valid answers within 1800 seconds. Permit at most four service restarts retaining all completed records and reporting counts. Stop on invalid content, truncation or binding failure. No score-based retries.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown

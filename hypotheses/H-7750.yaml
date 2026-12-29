@@ -1,0 +1,16 @@
+id: H-7750
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  At least one role will classify and locate the first error on all four
+  traces of each of two crossed blocks that differ in domain, error
+  mechanism and position. All eight traces end at the correct answer.
+falsification_criteria:
+  - No single role meets the joint two-block requirement on this fixed panel.
+prereg: [PRE-7750]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown

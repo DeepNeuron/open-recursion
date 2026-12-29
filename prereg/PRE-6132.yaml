@@ -1,0 +1,35 @@
+id: PRE-6132
+hypothesis: H-6132
+risk_class: routine
+risk_class_rationale: Finite algebra, offline Lean extraction and deterministic comparison without training, model inference or agency.
+evaluation_data_sha256: 9d40b24b4e73368de4573a0581b9b5eda94ad9be43d7bf0c6bea388887ca45bc
+design: >-
+  Panel.lean in research/parallax/orbit129/structure was designed and
+  compiled before registration. Run LeanDuet 66ce066d101c3fde3da75b25260639c7a5f426b9
+  on Lean 4.19.0, one batch of aspen, larch, hazel, cedar. Recover the three
+  matrices per proof via ordered typed inputs. Exclude enumeration proofs,
+  solution parametrizations and labels from scoring. In (Z/4)^2 write D for
+  negative swap, S for swap and N for negation. Expect DDS for larch,
+  DDN for aspen, SDD for hazel and NDD for cedar. Compare corresponding
+  deletions of one edge on the fixed directed triangle, then compare full
+  circuits as sets and with addition. This is a public designed test.
+metrics:
+  - Count nonempty additive chart families for 18 patches, and global set and additive matches for six unordered pairs.
+  - Record fixed point counts, PARALLAX decisions on unlabeled solutions with and without addition, and independent addition-preserving bijection counts.
+  - Report native argument and assertion graph status descriptively.
+analysis_plan: >-
+  Require all twelve matrices, all eighteen local matches, six global set
+  matches, four solutions each and a common set key. Use the unchanged
+  PARALLAX canonicalizer on the commutative addition tables with names and
+  proof structure erased. Check against all 24 permutations. Require both
+  approaches and global additive chart existence to identify larch with
+  hazel and aspen with cedar, separating the four other pairs. Solution
+  isomorphism alone is not presumed sufficient for a global chart.
+stop_conditions:
+  - Preserve all four cases and criteria. Missing evidence is not a negative pair decision. No replacements after extraction.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-28"
+  limitation_origin: unknown

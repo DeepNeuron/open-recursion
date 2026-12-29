@@ -1,0 +1,34 @@
+id: PRE-3522
+hypothesis: H-3522
+risk_class: routine
+risk_class_rationale: Finite sign tables and mathematical inequalities only.
+design: >-
+  One height-two binary tree has one root winner, one root loser and
+  two depth-one losers. Exhaust the 4096 sign tables on the two
+  individual top signs and the sum of the bottom pair. Evaluate each
+  on all 128 inputs. Also let the table be multiplied by the left
+  child control in a second panel. Compute squared data derivatives
+  by rank, control influences, the loop score and exact Walsh degree.
+  Check the root and child transfers. Check that the conditional
+  energy sampled at the child selected by a losing parent equals
+  the full depth-one average. Seek failure of this identity among
+  the four rules that output one of the two depth-one losers chosen
+  by a function of the root sign.
+metrics:
+  - Counts of failures, tight root and child transfers, nonzero loop scores and minimum ratio at score at least 1/8.
+analysis_plan: >-
+  Use exact integer arithmetic and squared comparisons for root and
+  child transfer with costs four times the root influence and eight
+  times maximum control influence respectively. Search for failure
+  of the conditional sampling identity outside the symmetry class.
+  Keep nulls, ties and all disagreements. The general proof and the
+  candidate outside-class tests preceded registration.
+stop_conditions:
+  - Stop to investigate any disagreement under the stated assumptions.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown
+  notes: Same-author follow-up to the original MATH-022 panel.

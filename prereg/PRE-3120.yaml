@@ -1,0 +1,36 @@
+id: PRE-3120
+hypothesis: H-3120
+risk_class: routine
+risk_class_rationale: Finite sign polynomials, rational arithmetic and formal inequalities.
+design: >-
+  For s=2,3,4,6,8,12,16 use defect counts 0,1,16i^2 for 1<=i<=s.
+  Build the alternating interpolation weights, symmetrize over subsets,
+  then include common full-set padding to a power-of-two list with
+  padding fraction at most 1/32. Require exact agreement of response
+  derivatives through s and separation at s+1 for K twice the defect
+  count. Check all joint binary patterns up to s using factorial
+  counts. Record the zero and singleton probabilities and verify
+  the finite-field response at z=1/8. For cut caps 2,3,8,16,32,64,128
+  compare the polynomial filter via two recurrences on all integer
+  cuts, using ceil(sqrt(8 times the cap)) terms. Independently exhaust
+  every balanced four-sign table and every partition without singletons
+  using adjacent edges in increasing order. Compare direct projection,
+  Fourier survival and the filter interval. Attack the selector proof
+  with a small explicit toy state in the sign or Walsh basis, including
+  a negative control for a leaked selector bit.
+metrics:
+  - Exact comparisons, first separating orders, padding bounds, interval failures and conditional trace checks.
+analysis_plan: >-
+  All equalities and inequalities must hold. The toy trace checks
+  the masking mechanism only. The general Boolean construction,
+  asymptotic rates and probabilistic existence argument are analytical.
+  No claim of numerical stability or resolution of Song–Yue.
+stop_conditions:
+  - Stop on a disagreement and report the case and correction before rerunning.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown
+  notes: Same-author checks. The proposed filter and lower-bound design preceded registration.

@@ -1,0 +1,42 @@
+id: ADR-0011
+title: Propose a bounded exact representation-gluing instrument
+class: scientific
+status: proposed
+context: >-
+  ADR-0010 distinguishes declared provider identity, model lineage and
+  reproduction procedure. The founder asked whether cohomological gluing
+  of local representations could help characterize distinct verification
+  procedures, even without knowing their underlying architecture.
+decision: >-
+  Propose an offline, exact integer-translation instrument on a declared
+  finite nerve in calibration/representation_gluing. Separate failed
+  triangle closure from a closed non-exact cochain and exact gluing.
+  Return signed fundamental-cycle witnesses and global origins when they
+  exist. Synthetic examples and unit tests establish only the intended
+  mathematical behavior of the implementation. Any empirical study must
+  be separately proposed and pre-registered. No evidence threshold,
+  status, standing, operational authority, or safety boundary changes.
+alternatives_considered:
+  - "Compare final answers alone: cannot distinguish observationally equivalent procedures."
+  - "Fit a numerical diversity score: not justified without a specified observation model and calibration."
+  - "Start with arbitrary nonabelian transition maps: defer until the observation model warrants them."
+choices_beyond_instructions:
+  - "Use constant integer translation coefficients and a finite declared nerve, rather than general sheaves or internal representations."
+  - "Use a deterministic spanning forest and report signed residuals, not a universal gluing distance."
+  - "Keep the instrument separate from the governed verification schema and validator."
+known_limitations:
+  - "Inputs are declared translations; the instrument does not extract or validate them from actual models."
+  - "Local agreement of true sheaf sections already implies gluing; the obstruction here concerns compatible transition origins."
+  - "Cycle witnesses depend on the nerve and forest; sparse or missing overlap data can conceal obstructions."
+  - "An observed signature does not identify classical versus quantum architecture, causal independence, lineage, or error correlation."
+  - "No model data or held-out evaluation has been collected."
+provenance:
+  author: chatgpt
+  requested_by: deep-prasad
+  model_version: gpt-6.2
+  date: "2026-12-17"
+  limitation_origin: unknown
+  notes: >-
+    Proposed by ChatGPT at the founder's request. This is an interested AI
+    contribution with synthetic developer checks, not an independent
+    reproduction, approval, ratification, or authority grant.

@@ -1,0 +1,32 @@
+{
+  "arms": {
+    "none": {
+      "pairs": 5,
+      "exact": 12,
+      "flips": 3
+    },
+    "reset": {
+      "pairs": 5,
+      "exact": 12,
+      "flips": 2
+    },
+    "retained": {
+      "pairs": 6,
+      "exact": 12,
+      "flips": 1
+    },
+    "direct": {
+      "pairs": 6,
+      "exact": 12,
+      "flips": 0
+    }
+  },
+  "gain": 1,
+  "loss": 0,
+  "repeat_drift": 4,
+  "changed": 6,
+  "blank": 0,
+  "calls": 210,
+  "tokens": 34058,
+  "capped": 10
+}

@@ -1,0 +1,39 @@
+id: PRE-6130
+hypothesis: H-6130
+risk_class: routine
+risk_class_rationale: Fixed propositional proofs and local deterministic analysis. No model inference, training or external agency.
+evaluation_data_sha256: 9879d724971e10bbcc6ec6111a57f85217ea861d6689af0ac4880b5fce395f19
+design: >-
+  Panel.lean in research/parallax/orbit129/gluing contains elm, ash, pine,
+  fir, yew, oak, lime, cedar in binary order 000 through 111. Each bit
+  selects identity or swap on XY, YZ, XZ respectively. Fix ordered final
+  conjunction ports. Run LeanDuet 66ce066d101c3fde3da75b25260639c7a5f426b9
+  native benchmark extraction and proof_dependencies on Lean 4.19.0 in
+  two batches of four. Keep raw evidence separate from the answer key.
+  Retain application occurrences, ordered inputs, hypothesis slots and
+  sharing. Each patch sees one layer with incident half-edges, including
+  the fixed source interface at X and ordered root at Z. A patch may
+  independently permute its layer and matching boundary wires. Joint maps
+  must agree on every shared wire. This is a test of the existing binary
+  overlap example on real proof terms. No blindness is claimed.
+metrics:
+  - Count local matches per layer and global isomorphisms among all 64 ordered pairs including the diagonal.
+  - Count explicit native obstruction decisions separately from evidence sufficient for external detection.
+  - Compare with a control erasing sharing by unfolding each producer at each use.
+analysis_plan: >-
+  Require all eight graphs to preserve the intended sharing up to typed
+  renaming, all 192 patch comparisons to match, and the unchanged PARALLAX
+  comparator on actual ports to identify all 32 equal-parity and separate
+  all 32 unequal-parity pairs. Cross-check by enumerating layer maps with
+  fixed final ports. Unknown includes missing or unresolved evidence and
+  earns no match. Expect the unfolded control to identify all 64. Do not
+  infer native comparison from external scoring or theorem inequivalence
+  from proof occurrence identity.
+stop_conditions:
+  - Preserve all eight cases. Report tool or build failures separately. No changing the panel, expected classes or scoring after observation.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-28"
+  limitation_origin: unknown

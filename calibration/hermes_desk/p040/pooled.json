@@ -1,0 +1,275 @@
+{
+  "calls": 720,
+  "conditions": {
+    "confirm/list": {
+      "paths": 18,
+      "met_by_pass": [
+        15,
+        16,
+        15
+      ],
+      "suffix_start": [
+        15,
+        0,
+        0
+      ],
+      "censored": 3,
+      "lost_after_second": 1,
+      "final_abstain": 0,
+      "final_conflict": 3,
+      "median_ms": [
+        226.5,
+        218.5,
+        172.5
+      ],
+      "tokens": [
+        2414,
+        2558,
+        2414
+      ]
+    },
+    "confirm/repeat": {
+      "paths": 18,
+      "met_by_pass": [
+        15,
+        15,
+        15
+      ],
+      "suffix_start": [
+        14,
+        0,
+        1
+      ],
+      "censored": 3,
+      "lost_after_second": 1,
+      "final_abstain": 0,
+      "final_conflict": 3,
+      "median_ms": [
+        226.5,
+        102,
+        101.5
+      ],
+      "tokens": [
+        2414,
+        2416,
+        2416
+      ]
+    },
+    "cycle/list": {
+      "paths": 36,
+      "met_by_pass": [
+        1,
+        17,
+        9
+      ],
+      "suffix_start": [
+        1,
+        8,
+        0
+      ],
+      "censored": 27,
+      "lost_after_second": 8,
+      "final_abstain": 0,
+      "final_conflict": 27,
+      "median_ms": [
+        220,
+        212,
+        172.5
+      ],
+      "tokens": [
+        4826,
+        5122,
+        4837
+      ]
+    },
+    "cycle/repeat": {
+      "paths": 36,
+      "met_by_pass": [
+        1,
+        1,
+        1
+      ],
+      "suffix_start": [
+        1,
+        0,
+        0
+      ],
+      "censored": 35,
+      "lost_after_second": 0,
+      "final_abstain": 0,
+      "final_conflict": 35,
+      "median_ms": [
+        220,
+        121,
+        100.5
+      ],
+      "tokens": [
+        4826,
+        4828,
+        4828
+      ]
+    },
+    "inconsistent/list": {
+      "paths": 18,
+      "met_by_pass": [
+        0,
+        0,
+        0
+      ],
+      "suffix_start": [
+        0,
+        0,
+        0
+      ],
+      "censored": 18,
+      "lost_after_second": 0,
+      "final_abstain": 0,
+      "final_conflict": 18,
+      "median_ms": [
+        218,
+        212,
+        175
+      ],
+      "tokens": [
+        2413,
+        2545,
+        2413
+      ]
+    },
+    "inconsistent/repeat": {
+      "paths": 18,
+      "met_by_pass": [
+        0,
+        0,
+        0
+      ],
+      "suffix_start": [
+        0,
+        0,
+        0
+      ],
+      "censored": 18,
+      "lost_after_second": 0,
+      "final_abstain": 0,
+      "final_conflict": 18,
+      "median_ms": [
+        218,
+        103,
+        99.5
+      ],
+      "tokens": [
+        2413,
+        2414,
+        2414
+      ]
+    },
+    "open/list": {
+      "paths": 18,
+      "met_by_pass": [
+        0,
+        0,
+        0
+      ],
+      "suffix_start": [
+        0,
+        0,
+        0
+      ],
+      "censored": 18,
+      "lost_after_second": 0,
+      "final_abstain": 0,
+      "final_conflict": 0,
+      "median_ms": [
+        228.5,
+        215,
+        169.5
+      ],
+      "tokens": [
+        2412,
+        2589,
+        2411
+      ]
+    },
+    "open/repeat": {
+      "paths": 18,
+      "met_by_pass": [
+        0,
+        0,
+        0
+      ],
+      "suffix_start": [
+        0,
+        0,
+        0
+      ],
+      "censored": 18,
+      "lost_after_second": 0,
+      "final_abstain": 0,
+      "final_conflict": 0,
+      "median_ms": [
+        228.5,
+        101,
+        101
+      ],
+      "tokens": [
+        2412,
+        2412,
+        2412
+      ]
+    },
+    "swap/list": {
+      "paths": 54,
+      "met_by_pass": [
+        0,
+        28,
+        19
+      ],
+      "suffix_start": [
+        0,
+        19,
+        0
+      ],
+      "censored": 35,
+      "lost_after_second": 9,
+      "final_abstain": 0,
+      "final_conflict": 35,
+      "median_ms": [
+        219,
+        212.5,
+        172.5
+      ],
+      "tokens": [
+        7239,
+        7680,
+        7247
+      ]
+    },
+    "swap/repeat": {
+      "paths": 54,
+      "met_by_pass": [
+        0,
+        0,
+        0
+      ],
+      "suffix_start": [
+        0,
+        0,
+        0
+      ],
+      "censored": 54,
+      "lost_after_second": 0,
+      "final_abstain": 0,
+      "final_conflict": 54,
+      "median_ms": [
+        219,
+        121,
+        101
+      ],
+      "tokens": [
+        7239,
+        7242,
+        7242
+      ]
+    }
+  }
+}

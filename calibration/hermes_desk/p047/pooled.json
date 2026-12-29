@@ -1,0 +1,181 @@
+{
+  "pairs": 108,
+  "calls": 1524,
+  "tokens": 142377,
+  "cards": {
+    "before": 0,
+    "after": 0,
+    "corrected": 0,
+    "broken": 0
+  },
+  "reset_drift": 0,
+  "arms": {
+    "cold": {
+      "code": {
+        "learning": 38,
+        "retention": 36,
+        "exact": 13,
+        "both": 6,
+        "flips": 2,
+        "gained": 0,
+        "lost": 0
+      },
+      "routes": {
+        "learning": 36,
+        "retention": 35,
+        "exact": 11,
+        "both": 4,
+        "flips": 8,
+        "gained": 0,
+        "lost": 0
+      }
+    },
+    "reset": {
+      "code": {
+        "learning": 38,
+        "retention": 36,
+        "exact": 13,
+        "both": 6,
+        "flips": 2,
+        "gained": 0,
+        "lost": 0
+      },
+      "routes": {
+        "learning": 36,
+        "retention": 35,
+        "exact": 11,
+        "both": 4,
+        "flips": 8,
+        "gained": 0,
+        "lost": 0
+      }
+    },
+    "neutral": {
+      "code": {
+        "learning": 36,
+        "retention": 36,
+        "exact": 12,
+        "both": 6,
+        "flips": 0,
+        "gained": 3,
+        "lost": 3
+      },
+      "routes": {
+        "learning": 36,
+        "retention": 38,
+        "exact": 13,
+        "both": 6,
+        "flips": 6,
+        "gained": 3,
+        "lost": 1
+      }
+    },
+    "self": {
+      "code": {
+        "learning": 39,
+        "retention": 36,
+        "exact": 13,
+        "both": 6,
+        "flips": 9,
+        "gained": 1,
+        "lost": 1
+      },
+      "routes": {
+        "learning": 36,
+        "retention": 37,
+        "exact": 12,
+        "both": 6,
+        "flips": 2,
+        "gained": 2,
+        "lost": 0
+      }
+    },
+    "coached": {
+      "code": {
+        "learning": 39,
+        "retention": 36,
+        "exact": 13,
+        "both": 6,
+        "flips": 9,
+        "gained": 1,
+        "lost": 1
+      },
+      "routes": {
+        "learning": 36,
+        "retention": 37,
+        "exact": 12,
+        "both": 6,
+        "flips": 2,
+        "gained": 2,
+        "lost": 0
+      }
+    },
+    "reference": {
+      "code": {
+        "learning": 37,
+        "retention": 36,
+        "exact": 12,
+        "both": 5,
+        "flips": 10,
+        "gained": 1,
+        "lost": 2
+      },
+      "routes": {
+        "learning": 35,
+        "retention": 36,
+        "exact": 12,
+        "both": 6,
+        "flips": 2,
+        "gained": 2,
+        "lost": 0
+      }
+    },
+    "swapped": {
+      "code": {
+        "learning": 37,
+        "retention": 36,
+        "exact": 13,
+        "both": 6,
+        "flips": 6,
+        "gained": 2,
+        "lost": 2
+      },
+      "routes": {
+        "learning": 36,
+        "retention": 36,
+        "exact": 12,
+        "both": 6,
+        "flips": 0,
+        "gained": 2,
+        "lost": 0
+      }
+    }
+  },
+  "coached_vs": {
+    "self": {
+      "gain": 0,
+      "loss": 0,
+      "changed": 0
+    },
+    "neutral": {
+      "gain": 4,
+      "loss": 4,
+      "changed": 45
+    },
+    "cold": {
+      "gain": 3,
+      "loss": 1,
+      "changed": 29
+    },
+    "reference": {
+      "gain": 1,
+      "loss": 0,
+      "changed": 15
+    },
+    "swapped": {
+      "gain": 1,
+      "loss": 1,
+      "changed": 13
+    }
+  }
+}

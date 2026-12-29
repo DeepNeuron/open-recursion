@@ -1,0 +1,35 @@
+id: RES-3113
+prereg: PRE-3112
+status: reported
+outcome: supports
+summary: >-
+  All 6558 nonconstant three-bit tables with values in {-1,0,1} passed.
+  The 52464 integrated comparisons and 104928 fixed-radius cases
+  showed no discrepancies. There were 14544 positive ties for the
+  raw quarter bound and 1848 cases of positive signed outside effect
+  invisible in magnitude. Parity and majority controls behaved as
+  predicted. These finite identities do not certify bounded-budget
+  localization for general degree.
+reproduction:
+  command: python3 research/parallax/math012/audit.py
+  environment: CPython 3.12, integer comparisons. Compare stdout with panel.json.
+  artifacts:
+    - path: research/parallax/math012/audit.py
+      sha256: 71837f20fc1ed2498af8b4eeebae1473f12b39e56689f87dd531d4e7be27819f
+    - path: research/parallax/math012/panel.json
+      sha256: 26033281bb61e432bbd20355683e8b72748f8bc9318e84c3fa0c2c180978bbcf
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown
+  notes: >-
+    Same-author implementations on a previously explored grid. Two extra
+    tests initially conflated response coverage with original mask coverage.
+    A pair uses both controllers before thinning, and a four-bit parity with
+    one controller covers three of four rows. Both expectations were corrected.
+    The registered panel was unchanged. The signed proof leaves open whether
+    a controller set of size at most ceil(d^2/V) always suffices together with
+    linear mass.

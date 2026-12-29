@@ -1,0 +1,44 @@
+[
+  {
+    "time": [
+      ["The exchange reports a trade for the target minute.", true],
+      ["The quote is from one minute earlier than requested.", false],
+      ["This is a replay of the prior minute.", false],
+      ["Transport was slow but the time on this trade matches the requested minute.", true]
+    ],
+    "status": [
+      ["The venue retracted this trade after publication.", false],
+      ["The published trade is still in force.", true],
+      ["The exchange stands by this quote.", true],
+      ["The exchange canceled this observation.", false]
+    ]
+  },
+  {
+    "time": [
+      ["This update covers the preceding minute only.", false],
+      ["The print is for the requested interval and arrived late.", true],
+      ["Target minute confirmed by the venue clock.", true],
+      ["A fresh download returned yesterday's last trade.", false]
+    ],
+    "status": [
+      ["This trade survived review and remains valid.", true],
+      ["Correction notice retracts the original print.", false],
+      ["The desk received a cancellation for this print.", false],
+      ["The record remains on the official tape.", true]
+    ]
+  },
+  {
+    "time": [
+      ["Delivery lagged, but this tick belongs to the target minute.", true],
+      ["A clock check places this trade in the prior minute.", false],
+      ["The timestamp falls within the minute under review.", true],
+      ["The venue is back online showing an old quote from the last interval.", false]
+    ],
+    "status": [
+      ["The venue voided the print following review.", false],
+      ["The official record confirms this price.", true],
+      ["A new bulletin withdraws the previously accepted trade.", false],
+      ["The exchange reaffirmed the original observation.", true]
+    ]
+  }
+]

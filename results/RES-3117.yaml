@@ -1,0 +1,25 @@
+id: RES-3117
+prereg: PRE-3116
+status: reported
+outcome: supports
+summary: >-
+  All 14 block signings passed at four widths. Both extreme signings
+  have identical squared spectra. At degrees 2, 4 and 6 the all-plus
+  squared overlap is 1/2, 1/8 and 1/32. The all-signed value is
+  always 1/2. The finite examples have large influence ratios.
+reproduction:
+  command: python3 research/parallax/math016/audit.py
+  environment: CPython 3.12. Exact arithmetic. Compare stdout with panel.json.
+  artifacts:
+    - path: research/parallax/math016/audit.py
+      sha256: 3a95f33205d9482df41627fb91d9e1bfb7a5e06b9654ed7be9d5d6f40e646ccd
+    - path: research/parallax/math016/panel.json
+      sha256: ee6a906978d5281a494ec6966f0e0001848965dc0fb0358dcfe19c1672717d47
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown
+  notes: Same-author independent calculations. No uniform influence bound follows.

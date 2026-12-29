@@ -1,0 +1,27 @@
+id: PRE-3529
+hypothesis: H-3529
+risk_class: routine
+risk_class_rationale: Finite Boolean-cube interpolation and bounded real polynomials.
+design: >-
+  Test simultaneous sign-sum evaluations for multiple order-eleven
+  profiles on the same branch populations. Compare the joint budget
+  with the exact sum of the MATH-028 grid bounds. Seek a stronger
+  physical obstruction and a concrete incompatibility example.
+metrics:
+  - Cost bound for the absolute value of the sum on the 39 profiles.
+  - Remaining signal forced onto cheaper profiles, and physical degree interval.
+analysis_plan: >-
+  Try overlapping tensor rules, shared interpolation or phase probes.
+  Check lower-order annihilation, the thirteen-sign contribution,
+  population feasibility and unsigned flag costs. Distinguish passing
+  an individual test from admitting a bounded physical realization.
+  Include a failed control and an independent arithmetic replay.
+stop_conditions:
+  - Only exact bounds count. Report a failed numerical search as inconclusive.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown
+  notes: Same-author follow-up. Shared grids and coefficient extraction motivated the design.

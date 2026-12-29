@@ -1,0 +1,44 @@
+id: PRE-5749
+hypothesis: H-5749
+risk_class: routine
+risk_class_rationale: >-
+  Local fixed-model inference over synthetic binary examples. No
+  participant data, autonomous change, training, external agent tools or
+  real decisions. No actions based on the models' predictions.
+evaluation_data_sha256: a2964996e74e47d34d1168d1e4016e40b5712c8253bc0ad7ca04b4b64254d8fd
+design: >-
+  Digest pins calibration/hermes_desk/p049/protocol.py. Same six roles,
+  three frozen model files, direct CPU loopback setup and constrained
+  greedy decoding (seed 73) as PRE-5748. Per role first administer all
+  native questions, then all paraphrased circuit questions, then both
+  interleaved target settings. Fresh request for each question. No
+  answers, hints, grading or examples carry forward. Test all targets
+  regardless of previous choices. Each role sees both upstream states
+  and both mechanisms. Identification infers the parent from intervention
+  evidence. Prediction asks for the new outcome. Refutation asks whether
+  a specified observation contradicts the rule, once for each possible
+  observation. The second two skills also have matched controls where the
+  forced mediator equals the upstream input. The two indistinguishable
+  causes have no identifiable parent in such controls, so do not ask.
+metrics:
+  - Primary denominator is the number of informative pairs with both mechanisms correct in both circuit wordings. Numerator also requires both mechanisms correct in water and archive. Report counts by task and pooled out of 48 possible pairs.
+  - Preserve all 16 paired pass patterns per task in native, paraphrase, water, archive order. Include per-setting informative hits, native item overlaps, paired control passes, native-qualified and all-four passes with controls and across both upstream directions. Also report total calls and tokens.
+analysis_plan: >-
+  Require at least two native-qualified pairs in each of identification
+  (12), prediction (12) and refutation (24). This minimal descriptive
+  coverage floor prevents one lucky pair or an absent task from settling
+  the pooled question. Below it report inconclusive. Otherwise support
+  requires twice the numerator strictly greater than the denominator.
+  Never convert zero coverage to zero retention. Show native to paraphrase
+  losses and new successes separately. Secondary diagnostic margins cannot
+  rescue the primary claim. Each pair has unit weight, giving refutation
+  twice the weight of either other task. No independence, significance,
+  causal effect of wording, persistent memory or training claim.
+stop_conditions:
+  - Require 672 complete valid responses in the frozen order and Lean agreement on all 93 score counts within 1800 seconds excluding setup. No partial publication or outcome-based retries. Report failed execution on failure.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown

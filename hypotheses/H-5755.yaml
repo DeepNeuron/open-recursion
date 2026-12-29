@@ -1,0 +1,17 @@
+id: H-5755
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  On PARALLAX-055, at least one role on one object passes the unnegated
+  literal table and also answers all sixteen unnegated invented-word
+  questions correctly under both meanings and both definition orders.
+falsification_criteria:
+  - At least one perfect literal table but no matched transfer refutes this finite-panel prediction.
+  - If no literal table passes, the prediction is inconclusive. A failed execution has no verdict.
+prereg: [PRE-5755]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown

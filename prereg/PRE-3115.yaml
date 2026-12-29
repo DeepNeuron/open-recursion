@@ -1,0 +1,27 @@
+id: PRE-3115
+hypothesis: H-3115
+risk_class: routine
+risk_class_rationale: Finite calculations on small sign cubes and symbolic inequalities.
+design: >-
+  Use all 65534 nonconstant Boolean functions on four signs, using
+  exact unnormalized Walsh sums and edge differences. Compare the
+  integrated derivative multiplier at 1/3 with the noise polynomial
+  after deleting one random member. Check the squared 1/3 estimate
+  against the influence ratio and compare the full noise polynomial
+  at 1/3 with a direct count by Hamming distance. Also check parity
+  degrees 1 through 32 and the two-pair controller tie analytically
+  and on a rational grid from -1 to 1 in steps of 1/10.
+metrics:
+  - Number of cases and discrepancies, including exact control values.
+analysis_plan: >-
+  Require exact agreement with the independent finite calculations.
+  Parity has ratio d squared. The two-pair optimum is continuous with unequal one-sided derivatives at zero.
+stop_conditions:
+  - Stop on the first discrepancy and retain the witness. Report implementation failures and incomplete panels.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown
+  notes: Same-author cross-checks. No asymptotic conclusion follows from the panel alone.

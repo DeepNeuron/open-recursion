@@ -1,0 +1,78 @@
+{
+  "ternary": {
+    "tables": 1104,
+    "feasible": 260,
+    "rows": 780,
+    "rows_above_one": 48,
+    "maximum": "34/27",
+    "table": [
+      -1,
+      -1,
+      -1,
+      1,
+      1,
+      0,
+      0,
+      1
+    ],
+    "bit": 2
+  },
+  "balanced": {
+    "tables": 12870,
+    "feasible": 12870,
+    "rows": 51480,
+    "rows_above_one": 1536,
+    "maximum": "11/8",
+    "table": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      -1,
+      -1,
+      1,
+      -1,
+      -1,
+      -1,
+      -1,
+      1,
+      -1,
+      -1,
+      1
+    ],
+    "bit": 3
+  },
+  "recursion": [
+    {
+      "n": 1,
+      "d": 1,
+      "vertices": 2,
+      "support": 1,
+      "variance": "1",
+      "influence": "1",
+      "bias": "1",
+      "row_square": "1"
+    },
+    {
+      "n": 4,
+      "d": 2,
+      "vertices": 16,
+      "support": 4,
+      "variance": "1",
+      "influence": "1/2",
+      "bias": "1/2",
+      "row_square": "1/4"
+    },
+    {
+      "n": 16,
+      "d": 4,
+      "vertices": 65536,
+      "support": 64,
+      "variance": "1",
+      "influence": "1/4",
+      "bias": "1/8",
+      "row_square": "1/16"
+    }
+  ]
+}

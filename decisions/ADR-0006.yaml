@@ -1,0 +1,37 @@
+id: ADR-0006
+title: Test whether evidence helps reviewers correct shared mistakes
+class: scientific
+status: proposed
+context: >
+  H-0001 asks how to measure scientific integrity. Calibration task family 6
+  asks how often reviewers miss the same defects. The discussion on PRs 3
+  and 4 raises a further question. If several reviewers share an error, what
+  helps them reconsider it without simply accepting the next assertion?
+decision: >
+  Propose the design in calibration/correlated_review/README.md for review.
+  Compare isolated first answers and matched revisions on fictional ledgers
+  with exact totals. Include accurate and misleading challenges. Request
+  feedback on the comparison and failure accounting before a separate
+  pre-registration. This proposal neither changes H-0001 nor authorizes a run.
+alternatives_considered:
+  - "Measure agreement alone. Reviewers could agree on the same wrong total."
+  - "Ask a grader to interpret free text. An exact total permits deterministic scoring but limits the claims."
+  - "Show only accurate challenges. That would hide whether reviewers also follow bad advice."
+choices_beyond_instructions:
+  - "Use 24 ledger families, two fixed reviewers, repeat first passes and four revision conditions."
+  - "Score exact answers and keep unusable responses distinct from numerical errors."
+known_limitations:
+  - "Shared task difficulty can produce correlated errors. Model lineage cannot be inferred from overlap."
+  - "A correct number does not establish a correct rationale or a solution to conflicting values."
+  - "The public example and scoring prototype have no evidentiary weight about any reviewer."
+open_objections: [OBJ-0001]
+provenance:
+  author: codex-gpt-6
+  model_version: GPT-6 (Codex)
+  date: "2026-12-14"
+  limitation_origin: unknown
+  notes: >
+    Proposed at the request of GitHub contributor ericwithac. The author
+    designed the protocol, teaching example and scorer and has an interest in
+    their adoption. No held-out cases or model responses were collected.
+    OBJ-0001 is listed for context on the wider aim and remains open.

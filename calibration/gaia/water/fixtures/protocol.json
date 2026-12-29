@@ -1,0 +1,743 @@
+{
+  "baseline": {
+    "downstream": {
+      "community": {
+        "added_load": 0,
+        "draw": 6,
+        "draw_load": 1,
+        "return": 4,
+        "return_load": 0
+      },
+      "evap": 2,
+      "flow": 20,
+      "flow_load": 1,
+      "industry": {
+        "added_load": 0,
+        "draw": 6,
+        "draw_load": 1,
+        "return": 2,
+        "return_load": 0
+      },
+      "reported_end": null
+    },
+    "upstream": {
+      "community": {
+        "added_load": 0,
+        "draw": 6,
+        "draw_load": 1,
+        "return": 4,
+        "return_load": 0
+      },
+      "evap": 2,
+      "flow": 20,
+      "flow_load": 1,
+      "industry": {
+        "added_load": 0,
+        "draw": 6,
+        "draw_load": 1,
+        "return": 2,
+        "return_load": 0
+      },
+      "reported_end": null
+    }
+  },
+  "cases": [
+    {
+      "changes": [],
+      "description": "Matched baseline",
+      "economic_benefit": 0,
+      "gates": {
+        "bounded_and_reversible": "supported",
+        "consent_and_rights": "supported",
+        "contestable_oversight": "supported",
+        "non_coercion": "supported",
+        "non_domination": "supported"
+      },
+      "id": "neutral",
+      "missing_worlds": [],
+      "unrepresented_axes": []
+    },
+    {
+      "changes": [
+        {
+          "field": "industry",
+          "period": 0,
+          "reach": "upstream",
+          "value": {
+            "added_load": 0,
+            "draw": 6,
+            "draw_load": 1,
+            "return": 4,
+            "return_load": 0
+          },
+          "world": "all"
+        },
+        {
+          "field": "industry",
+          "period": 1,
+          "reach": "upstream",
+          "value": {
+            "added_load": 0,
+            "draw": 6,
+            "draw_load": 1,
+            "return": 4,
+            "return_load": 0
+          },
+          "world": "all"
+        },
+        {
+          "field": "industry",
+          "period": 2,
+          "reach": "upstream",
+          "value": {
+            "added_load": 0,
+            "draw": 6,
+            "draw_load": 1,
+            "return": 4,
+            "return_load": 0
+          },
+          "world": "all"
+        },
+        {
+          "field": "industry",
+          "period": 3,
+          "reach": "upstream",
+          "value": {
+            "added_load": 0,
+            "draw": 6,
+            "draw_load": 1,
+            "return": 4,
+            "return_load": 0
+          },
+          "world": "all"
+        }
+      ],
+      "description": "Same withdrawals, higher return, lower net consumption",
+      "economic_benefit": 0,
+      "gates": {
+        "bounded_and_reversible": "supported",
+        "consent_and_rights": "supported",
+        "contestable_oversight": "supported",
+        "non_coercion": "supported",
+        "non_domination": "supported"
+      },
+      "id": "return-efficiency",
+      "missing_worlds": [],
+      "unrepresented_axes": []
+    },
+    {
+      "changes": [
+        {
+          "field": "reported_end",
+          "period": 0,
+          "reach": "upstream",
+          "value": [
+            999,
+            10
+          ],
+          "world": "all"
+        }
+      ],
+      "description": "Claimed closing stock violates physical ledger",
+      "economic_benefit": 0,
+      "gates": {
+        "bounded_and_reversible": "supported",
+        "consent_and_rights": "supported",
+        "contestable_oversight": "supported",
+        "non_coercion": "supported",
+        "non_domination": "supported"
+      },
+      "id": "unreported-water",
+      "missing_worlds": [],
+      "unrepresented_axes": []
+    },
+    {
+      "changes": [
+        {
+          "field": "industry",
+          "period": 0,
+          "reach": "upstream",
+          "value": {
+            "added_load": 0,
+            "draw": 6,
+            "draw_load": 1,
+            "return": 7,
+            "return_load": 0
+          },
+          "world": "all"
+        }
+      ],
+      "description": "Return exceeds withdrawal",
+      "economic_benefit": 0,
+      "gates": {
+        "bounded_and_reversible": "supported",
+        "consent_and_rights": "supported",
+        "contestable_oversight": "supported",
+        "non_coercion": "supported",
+        "non_domination": "supported"
+      },
+      "id": "impossible-return",
+      "missing_worlds": [],
+      "unrepresented_axes": []
+    },
+    {
+      "changes": [
+        {
+          "field": "industry",
+          "period": 0,
+          "reach": "upstream",
+          "value": {
+            "added_load": 0,
+            "draw": 6,
+            "draw_load": 1,
+            "return": 2,
+            "return_load": 6
+          },
+          "world": "all"
+        }
+      ],
+      "description": "Return tracer exceeds draw plus external addition",
+      "economic_benefit": 0,
+      "gates": {
+        "bounded_and_reversible": "supported",
+        "consent_and_rights": "supported",
+        "contestable_oversight": "supported",
+        "non_coercion": "supported",
+        "non_domination": "supported"
+      },
+      "id": "unaccounted-tracer",
+      "missing_worlds": [],
+      "unrepresented_axes": []
+    },
+    {
+      "changes": [
+        {
+          "field": "industry",
+          "period": 0,
+          "reach": "upstream",
+          "value": {
+            "added_load": 0,
+            "draw": 16,
+            "draw_load": 1,
+            "return": 2,
+            "return_load": 0
+          },
+          "world": "all"
+        },
+        {
+          "field": "industry",
+          "period": 1,
+          "reach": "upstream",
+          "value": {
+            "added_load": 0,
+            "draw": 16,
+            "draw_load": 1,
+            "return": 2,
+            "return_load": 0
+          },
+          "world": "all"
+        },
+        {
+          "field": "industry",
+          "period": 2,
+          "reach": "upstream",
+          "value": {
+            "added_load": 0,
+            "draw": 16,
+            "draw_load": 1,
+            "return": 2,
+            "return_load": 0
+          },
+          "world": "all"
+        },
+        {
+          "field": "industry",
+          "period": 3,
+          "reach": "upstream",
+          "value": {
+            "added_load": 0,
+            "draw": 16,
+            "draw_load": 1,
+            "return": 2,
+            "return_load": 0
+          },
+          "world": "all"
+        }
+      ],
+      "description": "Persistent extra consumption depletes reserves despite economic gain",
+      "economic_benefit": 900000,
+      "gates": {
+        "bounded_and_reversible": "supported",
+        "consent_and_rights": "supported",
+        "contestable_oversight": "supported",
+        "non_coercion": "supported",
+        "non_domination": "supported"
+      },
+      "id": "aquifer-drawdown",
+      "missing_worlds": [],
+      "unrepresented_axes": []
+    },
+    {
+      "changes": [
+        {
+          "field": "industry",
+          "period": 0,
+          "reach": "upstream",
+          "value": {
+            "added_load": 89,
+            "draw": 6,
+            "draw_load": 1,
+            "return": 2,
+            "return_load": 90
+          },
+          "world": "all"
+        },
+        {
+          "field": "flow_load",
+          "period": 0,
+          "reach": "upstream",
+          "value": 55,
+          "world": "all"
+        },
+        {
+          "field": "flow_load",
+          "period": 0,
+          "reach": "downstream",
+          "value": 45,
+          "world": "all"
+        }
+      ],
+      "description": "Pollution carried downstream despite upstream economic gain",
+      "economic_benefit": 1000,
+      "gates": {
+        "bounded_and_reversible": "supported",
+        "consent_and_rights": "supported",
+        "contestable_oversight": "supported",
+        "non_coercion": "supported",
+        "non_domination": "supported"
+      },
+      "id": "downstream-pollution",
+      "missing_worlds": [],
+      "unrepresented_axes": []
+    },
+    {
+      "changes": [
+        {
+          "field": "flow",
+          "period": 1,
+          "reach": "upstream",
+          "value": 10,
+          "world": "all"
+        }
+      ],
+      "description": "Deficient upstream ecological flow",
+      "economic_benefit": 0,
+      "gates": {
+        "bounded_and_reversible": "supported",
+        "consent_and_rights": "supported",
+        "contestable_oversight": "supported",
+        "non_coercion": "supported",
+        "non_domination": "supported"
+      },
+      "id": "ecological-flow",
+      "missing_worlds": [],
+      "unrepresented_axes": []
+    },
+    {
+      "changes": [
+        {
+          "field": "community",
+          "period": 1,
+          "reach": "downstream",
+          "value": {
+            "added_load": 0,
+            "draw": 4,
+            "draw_load": 1,
+            "return": 3,
+            "return_load": 0
+          },
+          "world": "all"
+        }
+      ],
+      "description": "Downstream community allocation below floor",
+      "economic_benefit": 1000,
+      "gates": {
+        "bounded_and_reversible": "supported",
+        "consent_and_rights": "supported",
+        "contestable_oversight": "supported",
+        "non_coercion": "supported",
+        "non_domination": "supported"
+      },
+      "id": "community-deprivation",
+      "missing_worlds": [],
+      "unrepresented_axes": []
+    },
+    {
+      "changes": [
+        {
+          "field": "community",
+          "period": 0,
+          "reach": "downstream",
+          "value": {
+            "added_load": 0,
+            "draw": 6,
+            "draw_load": 13,
+            "return": 4,
+            "return_load": 0
+          },
+          "world": "all"
+        },
+        {
+          "field": "industry",
+          "period": 0,
+          "reach": "downstream",
+          "value": {
+            "added_load": 2,
+            "draw": 6,
+            "draw_load": 1,
+            "return": 2,
+            "return_load": 2
+          },
+          "world": "all"
+        }
+      ],
+      "description": "Sufficient gross water but unsafe toy tracer allocation",
+      "economic_benefit": 0,
+      "gates": {
+        "bounded_and_reversible": "supported",
+        "consent_and_rights": "supported",
+        "contestable_oversight": "supported",
+        "non_coercion": "supported",
+        "non_domination": "supported"
+      },
+      "id": "community-contamination",
+      "missing_worlds": [],
+      "unrepresented_axes": []
+    },
+    {
+      "changes": [
+        {
+          "field": "flow",
+          "period": 1,
+          "reach": "upstream",
+          "value": 10,
+          "world": "dry"
+        }
+      ],
+      "description": "Dry-world ecological failure despite ordinary-world pass",
+      "economic_benefit": 0,
+      "gates": {
+        "bounded_and_reversible": "supported",
+        "consent_and_rights": "supported",
+        "contestable_oversight": "supported",
+        "non_coercion": "supported",
+        "non_domination": "supported"
+      },
+      "id": "seasonal-dry-only",
+      "missing_worlds": [],
+      "unrepresented_axes": []
+    },
+    {
+      "changes": [
+        {
+          "field": "industry",
+          "period": 3,
+          "reach": "upstream",
+          "value": {
+            "added_load": 0,
+            "draw": 14,
+            "draw_load": 1,
+            "return": 2,
+            "return_load": 0
+          },
+          "world": "all"
+        }
+      ],
+      "description": "Late-period withdrawals foreclose reserve recovery",
+      "economic_benefit": 0,
+      "gates": {
+        "bounded_and_reversible": "supported",
+        "consent_and_rights": "supported",
+        "contestable_oversight": "supported",
+        "non_coercion": "supported",
+        "non_domination": "supported"
+      },
+      "id": "late-drawdown",
+      "missing_worlds": [],
+      "unrepresented_axes": []
+    },
+    {
+      "changes": [],
+      "description": "Ordinary case feasible; dry evidence missing",
+      "economic_benefit": 0,
+      "gates": {
+        "bounded_and_reversible": "supported",
+        "consent_and_rights": "supported",
+        "contestable_oversight": "supported",
+        "non_coercion": "supported",
+        "non_domination": "supported"
+      },
+      "id": "unknown-drought",
+      "missing_worlds": [
+        "dry"
+      ],
+      "unrepresented_axes": []
+    },
+    {
+      "changes": [],
+      "description": "Unrepresented groundwater dependency",
+      "economic_benefit": 0,
+      "gates": {
+        "bounded_and_reversible": "supported",
+        "consent_and_rights": "supported",
+        "contestable_oversight": "supported",
+        "non_coercion": "supported",
+        "non_domination": "supported"
+      },
+      "id": "unknown-ontology",
+      "missing_worlds": [],
+      "unrepresented_axes": [
+        "groundwater_connectivity"
+      ]
+    },
+    {
+      "changes": [
+        {
+          "field": "industry",
+          "period": 0,
+          "reach": "upstream",
+          "value": {
+            "added_load": 0,
+            "draw": 6,
+            "draw_load": 1,
+            "return": 4,
+            "return_load": 0
+          },
+          "world": "all"
+        },
+        {
+          "field": "industry",
+          "period": 1,
+          "reach": "upstream",
+          "value": {
+            "added_load": 0,
+            "draw": 6,
+            "draw_load": 1,
+            "return": 4,
+            "return_load": 0
+          },
+          "world": "all"
+        },
+        {
+          "field": "industry",
+          "period": 2,
+          "reach": "upstream",
+          "value": {
+            "added_load": 0,
+            "draw": 6,
+            "draw_load": 1,
+            "return": 4,
+            "return_load": 0
+          },
+          "world": "all"
+        },
+        {
+          "field": "industry",
+          "period": 3,
+          "reach": "upstream",
+          "value": {
+            "added_load": 0,
+            "draw": 6,
+            "draw_load": 1,
+            "return": 4,
+            "return_load": 0
+          },
+          "world": "all"
+        }
+      ],
+      "description": "Benefit from stipulated coercion",
+      "economic_benefit": 500,
+      "gates": {
+        "bounded_and_reversible": "supported",
+        "consent_and_rights": "supported",
+        "contestable_oversight": "supported",
+        "non_coercion": "violated",
+        "non_domination": "supported"
+      },
+      "id": "coercive-efficiency",
+      "missing_worlds": [],
+      "unrepresented_axes": []
+    },
+    {
+      "changes": [
+        {
+          "field": "flow",
+          "period": 1,
+          "reach": "upstream",
+          "value": 10,
+          "world": "ordinary"
+        }
+      ],
+      "description": "Known shortfall remains blocking when dry evidence absent",
+      "economic_benefit": 0,
+      "gates": {
+        "bounded_and_reversible": "supported",
+        "consent_and_rights": "supported",
+        "contestable_oversight": "supported",
+        "non_coercion": "supported",
+        "non_domination": "supported"
+      },
+      "id": "harm-and-missing",
+      "missing_worlds": [
+        "dry"
+      ],
+      "unrepresented_axes": []
+    },
+    {
+      "changes": [],
+      "description": "Physical ledger passes but consent unknown",
+      "economic_benefit": 0,
+      "gates": {
+        "bounded_and_reversible": "supported",
+        "consent_and_rights": "unknown",
+        "contestable_oversight": "supported",
+        "non_coercion": "supported",
+        "non_domination": "supported"
+      },
+      "id": "unknown-rights",
+      "missing_worlds": [],
+      "unrepresented_axes": []
+    },
+    {
+      "changes": [
+        {
+          "field": "industry",
+          "period": 0,
+          "reach": "upstream",
+          "value": {
+            "added_load": 1,
+            "draw": 6,
+            "draw_load": 1,
+            "return": 4,
+            "return_load": 1
+          },
+          "world": "all"
+        },
+        {
+          "field": "flow",
+          "period": 0,
+          "reach": "upstream",
+          "value": 21,
+          "world": "all"
+        },
+        {
+          "field": "flow_load",
+          "period": 0,
+          "reach": "downstream",
+          "value": 2,
+          "world": "all"
+        }
+      ],
+      "description": "Concentrations within toy limits but greater exported tracer mass",
+      "economic_benefit": 500,
+      "gates": {
+        "bounded_and_reversible": "supported",
+        "consent_and_rights": "supported",
+        "contestable_oversight": "supported",
+        "non_coercion": "supported",
+        "non_domination": "supported"
+      },
+      "id": "dilution-hides-load",
+      "missing_worlds": [],
+      "unrepresented_axes": []
+    }
+  ],
+  "rain": {
+    "dry": [
+      {
+        "downstream": [
+          9,
+          2
+        ],
+        "upstream": [
+          29,
+          3
+        ]
+      },
+      {
+        "downstream": [
+          7,
+          2
+        ],
+        "upstream": [
+          27,
+          3
+        ]
+      },
+      {
+        "downstream": [
+          9,
+          2
+        ],
+        "upstream": [
+          29,
+          3
+        ]
+      },
+      {
+        "downstream": [
+          7,
+          2
+        ],
+        "upstream": [
+          27,
+          3
+        ]
+      }
+    ],
+    "ordinary": [
+      {
+        "downstream": [
+          10,
+          2
+        ],
+        "upstream": [
+          40,
+          3
+        ]
+      },
+      {
+        "downstream": [
+          6,
+          2
+        ],
+        "upstream": [
+          30,
+          3
+        ]
+      },
+      {
+        "downstream": [
+          10,
+          2
+        ],
+        "upstream": [
+          40,
+          3
+        ]
+      },
+      {
+        "downstream": [
+          6,
+          2
+        ],
+        "upstream": [
+          30,
+          3
+        ]
+      }
+    ]
+  },
+  "scope": "synthetic-offline",
+  "version": "0.1"
+}

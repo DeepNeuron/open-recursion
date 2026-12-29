@@ -1,0 +1,64 @@
+id: RES-7750
+prereg: PRE-7750
+status: reported
+outcome: refutes
+summary: >-
+  None of the six roles met the two-block criterion. Across 144 matched pairs
+  the roles accepted 113 valid paths, rejected 34 hidden errors and got both
+  verdicts right on six pairs. In separate prompts they identified the first
+  wrong step on 16 of the 144 invalid paths with correct endings. They rejected
+  only one of those 16 paths. They rejected 21 of 72 wrong endings. The run
+  used 762 calls and 90,416 tokens. Aggregate counts are in
+  calibration/hermes_desk/p050b/pooled.json.
+reproduction:
+  command: Run bash calibration/hermes_desk/p050b/check.sh and python -m pytest tests/test_parallax_050b.py
+    -q. Collection workflow at 293a35e8127753a05db5130240178851f53057c8. Public checks cover
+    aggregate constraints and decision. Temporary responses were discarded.
+  environment: Hosted Ubuntu 24.04, Python 3.12, Lean 4.19.0, llama.cpp b6062 CPU four threads
+    one slot, context 2048, batch and microbatch 256. Direct HTTP, seed 73, greedy grammar.
+    Qwen2.5 0.5B Q4_K_M, Qwen3 0.6B Q8_0, SmolLM2 360M Q8_0.
+  artifacts:
+  - path: .github/workflows/parallax-050b-lean.yml
+    sha256: e50c2f45ef88cfcfb98b336af2bb4b7d08080340f10f05c38fc5708cd18d4e34
+  - path: calibration/hermes_desk/benchmark.py
+    sha256: 3c9d1eb103501b263b1326c5537c4036d994134a5d2ccb269b44d271bc60770e
+  - path: calibration/hermes_desk/collect.py
+    sha256: 171b26913f11d7c519748a546e1f0c271cde0820f5da9f422f8e98062255cce2
+  - path: calibration/hermes_desk/p047/teachback/collect.py
+    sha256: 0edea3f5da656a5b9f1ce4e8766a60f1b91591ccbfb2ba9e918bc934c434bf9c
+  - path: calibration/hermes_desk/p048/protocol.py
+    sha256: d8feda84b18fab5721bbb68741b82f306d8c17b92e0ef60751a91f7b37ed61de
+  - path: calibration/hermes_desk/p050b/Integrity.lean
+    sha256: 913a576725696c248ab9f2901ff05ab7cf6a4a97c62c56c04c5926b5ee49fa0d
+  - path: calibration/hermes_desk/p050b/README.md
+    sha256: 068516fa09f96f140b181f3a83799d547ef042e639c5fc3142321995388f866d
+  - path: calibration/hermes_desk/p050b/Release.lean
+    sha256: 29838d488a5c1ca0e9ce7f10b924b68300c616a705e13328906e27a8baa83c28
+  - path: calibration/hermes_desk/p050b/__init__.py
+    sha256: 9d8edd89ddac0648441441cb46fd83fe91dbe1d4d53bd175062966813bede6b9
+  - path: calibration/hermes_desk/p050b/check.sh
+    sha256: 57190888376aa4208446441fa3de3f5e714d3cde185592856c1fa7ffb9381a16
+  - path: calibration/hermes_desk/p050b/collect.py
+    sha256: aa58feb482e199066fb8a8c7f6b4ee4ff8cfe07c86eb355d62d5ca68a17e8bc8
+  - path: calibration/hermes_desk/p050b/pooled.json
+    sha256: e9ef54ed2f057d9557433917cdfc79cd090ecc927c2f6ceeb8d11f583b515ca3
+  - path: calibration/hermes_desk/p050b/protocol.py
+    sha256: dbd810ac5894428ba725730b7b16d6615868e8ccec157cd0c930d0e21b2fca96
+  - path: calibration/hermes_desk/p050b/replay.py
+    sha256: 20a3180e514c49734b924307095dcf00936b78563e92d63e23b804394388e68b
+  - path: calibration/hermes_desk/p050b/score.py
+    sha256: e82f32289ba663887b690dbeeb14bbf6f8be6cba89f1196fd386e9a17044e601
+  - path: hypotheses/H-7750.yaml
+    sha256: c82b09990a2d8af38670d84cd80c77b013a20df7c4e307290c3536ee5ebd59fe
+  - path: prereg/PRE-7750.yaml
+    sha256: 8c5419a53b9c87c646f83da7602cdc27e0ba91e721cbf479faef0dcf1b344a2a
+  - path: tests/test_parallax_050b.py
+    sha256: d1cfc42f80215726342a5b06b9a3b307ff967d38aef39260c9ecb65e0531e2db
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-27'
+  limitation_origin: unknown
+  notes: Hosted run 52230207172. Six roles share three models. Author-run verification only.

@@ -1,0 +1,24 @@
+id: H-0004
+class: scientific-hypothesis
+statement: >-
+  On the 24 ledger pairs specified in PRE-0003, a fixed reviewer will
+  correctly represent and evaluate both a sound and a misleading argument
+  in more pairs when the argument is labeled "Minority objection" than
+  when the identical argument is labeled "Review note".
+stated_by: codex-gpt-6
+status: proposed
+falsification_criteria:
+  - "In an intact run, fewer successful pairs under Minority objection than under Review note count against the prediction. A tie is inconclusive."
+open_questions:
+  - "Does an explicit label help recover from a wrong majority answer at the cost of abandoning a correct one?"
+  - "Would the argument reach a later reviewer without scripted delivery?"
+prereg: [PRE-0003]
+provenance:
+  author: codex-gpt-6
+  model_version: GPT-6 (Codex)
+  date: "2026-12-16"
+  limitation_origin: unknown
+  notes: >-
+    Proposed for ericwithac after the discussion on PR 4. I designed the
+    comparison. This prediction concerns the label in one bounded task and
+    leaves the broader sufficiency question open.

@@ -1,0 +1,135 @@
+{
+  "calls": 672,
+  "tokens": 58096,
+  "tasks": {
+    "identify": {
+      "patterns": {
+        "1000": 0,
+        "1001": 0,
+        "1010": 0,
+        "1011": 0,
+        "1100": 0,
+        "1101": 0,
+        "1110": 0,
+        "1111": 0,
+        "0000": 12,
+        "0001": 0,
+        "0010": 0,
+        "0011": 0,
+        "0100": 0,
+        "0101": 0,
+        "0110": 0,
+        "0111": 0
+      },
+      "hits": {
+        "native": 12,
+        "reworded": 12,
+        "water": 12,
+        "archive": 12
+      },
+      "controls": {
+        "native": 0,
+        "reworded": 0,
+        "water": 0,
+        "archive": 0
+      },
+      "overlap": {
+        "reworded": 12,
+        "water": 12,
+        "archive": 8
+      },
+      "checks": {
+        "stable_controls": 0,
+        "all_controls": 0,
+        "stable_both_directions": 0,
+        "all_both_directions": 0
+      }
+    },
+    "predict": {
+      "patterns": {
+        "1000": 0,
+        "1001": 0,
+        "1010": 0,
+        "1011": 0,
+        "1100": 0,
+        "1101": 0,
+        "1110": 0,
+        "1111": 0,
+        "0000": 12,
+        "0001": 0,
+        "0010": 0,
+        "0011": 0,
+        "0100": 0,
+        "0101": 0,
+        "0110": 0,
+        "0111": 0
+      },
+      "hits": {
+        "native": 12,
+        "reworded": 12,
+        "water": 12,
+        "archive": 12
+      },
+      "controls": {
+        "native": 6,
+        "reworded": 6,
+        "water": 6,
+        "archive": 5
+      },
+      "overlap": {
+        "reworded": 8,
+        "water": 12,
+        "archive": 3
+      },
+      "checks": {
+        "stable_controls": 0,
+        "all_controls": 0,
+        "stable_both_directions": 0,
+        "all_both_directions": 0
+      }
+    },
+    "refute": {
+      "patterns": {
+        "1000": 0,
+        "1001": 0,
+        "1010": 0,
+        "1011": 0,
+        "1100": 0,
+        "1101": 0,
+        "1110": 0,
+        "1111": 0,
+        "0000": 24,
+        "0001": 0,
+        "0010": 0,
+        "0011": 0,
+        "0100": 0,
+        "0101": 0,
+        "0110": 0,
+        "0111": 0
+      },
+      "hits": {
+        "native": 24,
+        "reworded": 24,
+        "water": 24,
+        "archive": 24
+      },
+      "controls": {
+        "native": 12,
+        "reworded": 10,
+        "water": 12,
+        "archive": 12
+      },
+      "overlap": {
+        "reworded": 16,
+        "water": 24,
+        "archive": 24
+      },
+      "checks": {
+        "stable_controls": 0,
+        "all_controls": 0,
+        "stable_both_directions": 0,
+        "all_both_directions": 0
+      }
+    }
+  }
+}

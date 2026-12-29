@@ -1,0 +1,18 @@
+id: H-8192
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  With four bounded latent updates and a correct collision report plus
+  worked checks, at least one copy-capable desk role chooses the minimum
+  plan revision across every code rotation on its own eligible Part II
+  proposals and both sides of its assigned one-bit control pair.
+falsification_criteria:
+  - No role passes all action gates despite at least one four-update role copying all three digits.
+  - No such copy-capable role makes the result inconclusive.
+prereg: [PRE-8192]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown

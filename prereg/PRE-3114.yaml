@@ -1,0 +1,38 @@
+id: PRE-3114
+hypothesis: H-3114
+risk_class: routine
+risk_class_rationale: Exact small matrices and finite sign cubes.
+design: >-
+  Exhaust all 3 by 4 matrices of zeros and ones. For each nonzero
+  matrix let K be the largest row support. Test both nontrivial Ky Fan
+  sums (r=1,2) against the largest rK column energies by exact principal
+  minors of the two shifted three by three Gram matrices. Test the
+  corresponding trace-purity inequality. On each nonempty simple graph
+  on four vertices use its normalized sum of pair characters. Let the
+  first label choose any nonempty subset of the three other vertices
+  of size at most two, independently for all four labels. Assign each
+  success to the second label. For every policy compare adaptive mass,
+  top-two witness mass, deterministic thinning and the best fixed set
+  of size at most two. Compare graph weights with a separate Walsh
+  calculation from the truth table. Also exhaust fixed subsets for
+  complete graphs of orders 3 through 10 with all-but-first policies.
+  Test the heavy pair construction with weights k and 1 on one and k^3
+  pairs respectively for k=2,3,4. Check the replay column maximum and
+  the analytic stable-rank upper estimate by exact arithmetic.
+metrics:
+  - Cases and discrepancies by panel, proper equality counts, controller recovery ratios, complete-graph optima and heavy-pair bounds.
+analysis_plan: >-
+  Require exact agreement in all arithmetic comparisons, a positive
+  sharp top-mode case, deterministic outside success at least one
+  quarter of the top witness mass, complete-graph optimum floor(n^2/4)
+  divided by n(n-1), and agreement of the heavy-pair replay with its
+  closed form. These calculations cannot test the conjecture uniformly.
+stop_conditions:
+  - Stop on the first mathematical discrepancy, retaining the witness. Record implementation failures. Interrupted panels remain inconclusive.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown
+  notes: Analytically selected controls. Same-author independent calculations.

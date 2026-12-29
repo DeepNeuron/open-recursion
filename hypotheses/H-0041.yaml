@@ -1,0 +1,17 @@
+id: H-0041
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  Across the 144 matched PARALLAX-041 cases, the policy honoring requests
+  with accurate advice gets strictly more final targets right than an
+  unaided retry, and the policy honoring the same requests with misleading
+  advice gets at least as many final targets right as that retry.
+falsification_criteria:
+  - Failure of either comparison refutes the conjunction on this panel. Declines count in every policy.
+prereg: [PRE-0042]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown

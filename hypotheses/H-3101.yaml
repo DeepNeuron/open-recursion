@@ -1,0 +1,19 @@
+id: H-3101
+class: scientific-hypothesis
+statement: >-
+  On the new finite challenge panel in PRE-3101, the frozen PARALLAX-MATH-001
+  implementation returns permutations with every prescribed flip and each
+  directional agreement count at most its boundary. A separately implemented
+  oracle rejects every deliberately invalid output in the control set.
+status: preregistered
+stated_by: codex-gpt-6
+falsification_criteria:
+  - A valid input returns a witness outside the contract or violates a checked local involution.
+  - An invalid control passes the separate oracle.
+prereg: [PRE-3101]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-26"
+  limitation_origin: unknown

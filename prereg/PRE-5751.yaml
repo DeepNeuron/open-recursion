@@ -1,0 +1,37 @@
+id: PRE-5751
+hypothesis: H-5751
+risk_class: routine
+risk_class_rationale: >-
+  Synthetic binary prompts with fixed models, local CPU inference and
+  no human data, training, external agent tools or real decisions.
+evaluation_data_sha256: 75bc4f725e4252e9ff8d79d57b2554f4e77c1bc1134aa1e80a45d1f344d25cc0
+design: >-
+  Digest pins protocol.py. Reuse PRE-5750 roles, weights, binary grammar,
+  seed 73 and greedy CPU settings. Six roles on three models, each with
+  88 fresh requests in a seeded permutation. Five tasks cross two
+  wordings, two target positions and all four two-bit inputs. Attention
+  copies a bracketed bit. Binding looks up a named bit. Selection follows
+  a flag. Inversion complements the bracketed bit. Composition selects by
+  flag and then applies a conditional complement. Eight additional copies
+  per role cross digit, wording and presence of the common response suffix.
+  No feedback, shared answer history or adaptive testing.
+metrics:
+  - Primary unit is a four-row table for one role, wording and target side. All four answers must be right. Pair attention and selection within each of the 24 units. Count wins, losses, both and neither.
+  - Within each task order outputs by target then distractor, undo the required complement if any and pool all 16 response patterns. Report hits, target switches, solved target pairs, distractor switches, exact counts by wording and position and roles perfect across all 16 requests.
+  - On unequal inputs change only the target cue within a form. Report switches and both-correct pairs. Preserve all 32 five-task exact-pass profiles across matched tables. Measure composition conditional on both selection and inversion being exact for the same unit. An empty denominator is undefined.
+  - For direct copy record single hits, perfect roles per suffix condition and joint two-digit pass counts per role and wording.
+analysis_plan: >-
+  Compare bracket-only and flag-only exact wins. More bracket-only
+  supports, more flag-only refutes, equal is inconclusive. This describes
+  a finite panel. Correlated roles and repeated inputs preclude an
+  independence claim. All other comparisons are descriptive and cannot
+  change the primary result. Behavioral equivalence cannot identify
+  internal operations. Publish aggregate counts only.
+stop_conditions:
+  - Require 528 completed valid responses and agreement with Lean on all 155 counts within 1800 seconds excluding setup. Otherwise record failed execution. No partial release or outcome-based retries.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown

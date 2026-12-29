@@ -1,0 +1,41 @@
+id: PRE-5747
+hypothesis: H-5747
+risk_class: routine
+risk_class_rationale: >-
+  Separate follow-up after observing PRE-4747. Synthetic local inference
+  only. No human study, private prompts, model updates, tools, deployment
+  or persistent agent changes. Teacher text is quoted task data.
+evaluation_data_sha256: bc3f24df11b0202cf62561ce708a5c45d7e6f126034910772522400e635d67a0
+design: >-
+  Digest fixes calibration/hermes_desk/p047/teachback/panel.py.
+  Six frozen roles write a draft, receive the 046 principle and a
+  human-designed request to explain it in their own conceptual terms, then
+  teach from scratch with context reset. The retained condition includes
+  draft, lesson and feedback. The reset condition exactly repeats the
+  first prompt. Send the final teaching text only to the next role in
+  roster order, always on different weights. Four conditions in seeded
+  order per case. No note, reset explanation, retained explanation and
+  direct rule. Each teacher has four unseen listener problems covering the
+  four strict direction pairs, presented with shared score 0 and 9. No
+  ties in the answer key. Use the PRE-4747 runtime. Teacher text is free
+  generation capped at 192 tokens, cleaned to 520 characters. Retain
+  incomplete or empty teaching texts as observed. Listeners have four
+  constrained two-letter answers.
+metrics:
+  - Robust exact direction pairs under both joint scores out of 24. Also exact single responses out of 48, flips, retained gains and losses versus reset.
+  - Draft versus reset disagreement and retained versus reset changes on cleaned texts. Empty and token-capped counts across all 18 generations. Total calls and tokens.
+analysis_plan: >-
+  Decide H-5747 using strict pooled comparisons against reset, no note
+  and six. Direct rule is diagnostic. A fixed legal answer solves six.
+  Human readers can separately check the analogy, mapping, example,
+  invariance and teachability. No model score establishes human
+  understanding, an internal ontology or lasting change. The initial
+  negative result motivated this follow-up. No pooling across studies.
+stop_conditions:
+  - Require 210 complete requests and Lean agreement on 14 listener counts within 1800 seconds excluding setup. No partial results or outcome-driven retries. Record a failed execution if these checks fail.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-27'
+  limitation_origin: unknown

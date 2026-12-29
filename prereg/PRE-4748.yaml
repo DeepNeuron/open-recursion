@@ -1,0 +1,34 @@
+id: PRE-4748
+hypothesis: H-4748
+risk_class: routine
+risk_class_rationale: >-
+  Stateless frozen inference on synthetic route puzzles. No human data,
+  model updates, external tools for agents, training or deployment.
+evaluation_data_sha256: d8feda84b18fab5721bbb68741b82f306d8c17b92e0ef60751a91f7b37ed61de
+design: >-
+  Digest pins calibration/hermes_desk/p048/protocol.py. Six Hermes roles
+  share three frozen models under the 047 CPU settings, greedy constrained
+  decoding, seed 73. Each role sees six graph pairs at each of two and
+  four steps. The final two selected edges exchange destinations across
+  versions. Each graph crosses two starts with two goals. Rate impossibility
+  on each query separately from 0 through 3. After the blind ratings for
+  that role, request the intermediate letters twice per reachable route
+  with forward and reversed source listing and explicit feasibility.
+metrics:
+  - For each depth partition starts by zero, one or two valid constructions. Record strict wins, ties and losses comparing impossible with possible, individual label hits, joint correct and joint reversed at cutoff 2.
+  - Within each depth count complete four-label hits and reversals and start-level wins and losses for all graphs and for graphs with no valid construction across all four attempts. Record total calls and tokens.
+analysis_plan: >-
+  In the zero-construction graph subset at BOTH depths require strictly
+  more perfect than reversed graphs, perfect fraction above 1/16 and
+  strictly more wins than losses. Empty subset at either depth is
+  inconclusive. The fraction is an independent fair-bit reference only.
+  No p-values or independence claims. Other margins descriptive. Failures
+  select the stratum and do not prove inability. Aggregate release only.
+stop_conditions:
+  - Require all 1152 calls within 2400 seconds of collection and Lean agreement on private counts. Allow setup repairs before inference. No outcome-dependent retries or partial release.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown

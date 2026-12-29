@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hermes Trading Desk · Open Recursion</title>
+<style>
+:root{color-scheme:dark;--mint:#73f9d3;--gold:#ffc477;--dim:#a1b5c8;--edge:#23384b}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 26% 30%,#09203288,transparent 62%),#010306;color:#f3f8ff;font:16px/1.4 system-ui,sans-serif}
+#sky{position:fixed;inset:0;z-index:-1;pointer-events:none}
+main{width:min(1010px,94%);margin:auto;padding-bottom:40px}
+header,nav,.flex{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--edge);padding:16px 0}
+header b{margin-right:auto;font-size:18px;letter-spacing:-.5px}
+h1{font-size:clamp(31px,5vw,50px);letter-spacing:-.055em;margin:24px 0 5px;line-height:1.1}
+h2{font-size:20px;letter-spacing:-.6px;margin:0}
+p{margin:8px 0;color:#c0cede}
+small,.tag{font:12px/1.4 ui-monospace,monospace;letter-spacing:.04em;color:var(--dim)}
+.tag{color:var(--mint)}
+button,select{background:#0b1723;color:inherit;border:1px solid #395266;cursor:pointer;padding:9px 13px;border-radius:9px;font:14px system-ui}
+button:hover,select:hover,button[aria-pressed=true]{color:var(--mint);border-color:var(--mint)}
+.metrics,#markets{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr));margin:20px 0}
+article,section{border:1px solid var(--edge);border-radius:17px;background:#060e18da;padding:19px}
+article b{display:block;font-size:32px;letter-spacing:-1.2px;margin:2px 0}
+article span{display:block;font-size:14px;color:#c6d4e4}
+nav{margin-bottom:12px}
+nav h2{margin-right:auto}
+#case{min-width:148px}
+#flow{display:grid;grid-template-columns:42% 1fr 31%;margin:16px 0}
+#paths{width:100%;height:100%;contain:size;min-height:0;overflow:visible}
+#sources,#agents{display:flex;flex-direction:column;justify-content:space-around}
+.node{display:flex;gap:6px;align-items:center;border:1px solid var(--edge);border-radius:11px;padding:9px 13px;margin:4px 0;min-height:56px;background:#0b1622}
+.node b{font-size:15px;display:block;text-transform:capitalize}
+.node strong{margin-left:auto;font:600 16px ui-monospace,monospace}
+.node small{display:block;letter-spacing:0}
+.buy{color:var(--mint)}.wait{color:var(--gold)}
+#calls{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#calls div{padding:14px;border-radius:11px;background:#0b1723}
+#calls b{float:right}
+#markets{grid-template-columns:repeat(6,1fr);margin:12px 0;gap:7px}
+#markets div{padding:10px 0;border:1px solid var(--edge);text-align:center;border-radius:10px}
+#markets b{font-size:17px;display:block}
+#markets .hidden{border-style:dashed;border-color:#7e98ac}
+#reveal{margin:16px 0 0}
+#finding{margin:14px 0 0;color:#e1efff}
+footer{padding:16px 3px}
+@media(max-width:690px){
+header .tag{display:none}
+article,section{padding:11px;border-radius:13px}
+article b{font-size:24px}article span,small,.tag{font-size:11px}
+.metrics{gap:6px;margin:14px 0}
+nav{gap:6px}nav h2{width:100%}
+nav button,nav select{padding:8px 9px}
+#flow{grid-template-columns:47% 1fr 37%}
+.node{padding:7px;gap:2px;flex-wrap:wrap;min-height:68px}
+.node small{font-size:10px}
+.node b,.node strong{font-size:13px}
+#sources .node strong{margin-left:0;width:100%}
+#calls div{padding:9px;font-size:14px}
+#calls b{float:none;display:block}
+#markets{grid-template-columns:repeat(3,1fr)}
+p{font-size:14px}
+}
+</style>
+<canvas id="sky" aria-hidden="true"></canvas>
+<main>
+<header><b>◎ &nbsp; Open Recursion</b><span class="tag">PARALLAX &nbsp; / &nbsp; PRE-0009</span><button id="motion">Pause stars</button></header>
+<h1>Six agents. One trading desk.</h1>
+<p>Hermes model calls on synthetic prices. Inspect the votes and the exchanges behind them. Scores count correct decisions.</p>
+<div class="metrics" id="metrics"></div>
+<section>
+<nav><h2>NOVA &nbsp; <small>10:00 – 10:01</small></h2><button id="prev" aria-label="Previous case">←</button><select id="case" aria-label="Select case"></select><button id="next" aria-label="Next case">→</button><button id="filter" aria-pressed="false">Disagreements</button></nav>
+<p>Majority needs four BUY votes. PARALLAX needs three exchanges, each with more BUY than WAIT votes. A tie means WAIT.</p>
+<div id="flow">
+  <div id="agents"></div>
+  <svg id="paths" aria-hidden="true" viewBox="0 0 200 600" preserveAspectRatio="none"></svg>
+  <div id="sources"></div>
+</div>
+<div id="calls" aria-live="polite"></div>
+<button id="reveal" aria-expanded="false">Reveal all six exchanges</button>
+<div id="answer" hidden>
+  <div id="markets"></div>
+  <p id="finding"></p>
+  <small>Dashed boxes mark prices the agents couldn't see. The reference requires at least three exchanges up 3% or more in the same minute.</small>
+</div>
+</section>
+<footer><small>Each seat used a local language model to choose its units and vote. The numerical control applies the 3% rule directly to visible exchanges. The three models each repeated a fixed vote throughout the registered run. This replay uses saved data and places no orders.</small></footer>
+</main>
+<script>
+/* STARS */
+</script>
+<script>
+'use strict';
+const run=/* DATA */null;
+const el=id=>document.getElementById(id);
+const models={qwen:'Qwen2.5',qwen3:'Qwen3',smol:'SmolLM2'};
+const pct=x=>'+'+(x/100).toFixed(2)+'%';
+const signal=x=>x?'BUY':'WAIT';
+const badge=x=>'<strong class="'+(x?'buy':'wait')+'">'+signal(x)+'</strong>';
+const colors=['#73f9d3','#ffbf70','#7eacff','#d19afa','#8ad2fd','#ef9aa9'];
+let shown,only=false;
+function select(){
+  shown=run.cases.filter(c=>!only||c.majority!==c.parallax);
+  el('case').replaceChildren(...shown.map((c,i)=>new Option(c.case+'  ·  '+(i+1)+'/'+shown.length,i)));
+  draw();
+}
+function draw(){
+  const c=shown[el('case').selectedIndex];
+  const names=[...new Set(c.venues)].sort();
+  const data=c.agents;
+  const stats=names.map(n=>{
+    const votes=data.filter((a,i)=>c.venues[i]===n);
+    const count=votes.filter(a=>a.vote==='BUY').length;
+    return {n,count,total:votes.length,yes:count*2>votes.length};
+  });
+  el('agents').innerHTML=data.map((a,i)=>'<div class="node"><div><b>'+a.seat+
+    '</b><small>'+models[a.model]+' · '+(a.read==='PERCENT'?'%':'bps')+'</small></div>'+badge(a.vote==='BUY')+'</div>').join('');
+  el('sources').innerHTML=stats.map(({n,count,total,yes},i)=>
+    '<div class="node" style="border-left:3px solid '+colors[i]+'"><div><b>Exchange '+n.toUpperCase()+
+    '</b><small>'+pct(c.tape[n.charCodeAt(0)-97])+' · '+count+'/'+total+' buy</small></div>'+badge(yes)+'</div>').join('');
+  el('paths').innerHTML=data.map((a,i)=>{
+    const j=names.indexOf(c.venues[i]),y=50+100*i,z=(j+.5)*600/names.length;
+    return '<path fill="none" stroke="'+colors[j]+'" stroke-width="2" opacity=".8" d="M0 '+y+' C90 '+y+' 110 '+z+' 200 '+z+'"/>';
+  }).join('');
+  el('calls').innerHTML='<div>Majority <b>'+signal(c.majority)+'</b><br><small>'+data.filter(a=>a.vote==='BUY').length+
+    ' of 6 votes</small></div><div>PARALLAX <b>'+signal(c.parallax)+'</b><br><small>'+stats.filter(r=>r.yes).length+' supporting exchanges</small></div>';
+  el('markets').innerHTML=c.tape.map((x,i)=>{
+    const name='abcdef'[i];
+    return '<div class="'+(names.includes(name)?'seen':'hidden')+'"><small>'+name.toUpperCase()+
+      '</small><b class="'+(x>=300?'buy':'wait')+'">'+pct(x)+'</b></div>';
+  }).join('');
+  el('finding').textContent='Reference '+signal(c.key)+'  ·  '+c.tape.filter(x=>x>=300).length+
+    ' qualifying exchanges. Numerical control '+signal(c.numeric)+'.';
+}
+if(run){
+  el('metrics').innerHTML=Object.entries({majority:'Majority',parallax:'PARALLAX',numeric:'Numerical'}).map(([k,title])=>{
+    const s=run.scores[k];
+    return '<article><small>'+title+'</small><b>'+s.correct+' / 24</b><span>'+s.false_buy+' false buys</span><span>'+s.missed_buy+' missed buys</span></article>';
+  }).join('');
+  el('case').onchange=draw;
+  for(const [id,n] of [['prev',-1],['next',1]]) el(id).onclick=()=>{
+    el('case').selectedIndex=(el('case').selectedIndex+n+shown.length)%shown.length;draw();
+  };
+  el('filter').disabled=!run.cases.some(c=>c.majority!==c.parallax);
+  el('filter').onclick=()=>{only=!only;el('filter').setAttribute('aria-pressed',String(only));select()};
+  el('reveal').onclick=()=>{
+    const show=el('answer').hidden;
+    el('answer').hidden=!show;
+    el('reveal').setAttribute('aria-expanded',String(show));
+    el('reveal').textContent=show?'Hide reference':'Reveal all six exchanges';
+  };
+  select();el('case').value='18';draw();
+}
+</script>
+</html>

@@ -1,0 +1,15 @@
+id: H-3116
+class: scientific-hypothesis
+statement: >-
+  Inside a terminal interval of squared radii the variance fraction times derivative L1/L2 overlap is at most twice the square root of interval width times the Song–Yue ratio under the radical. Identical squared spectra can have exponentially different overlaps.
+status: preregistered
+stated_by: codex-gpt-6
+falsification_criteria:
+  - A violation of the registered inequalities or disagreement with the predicted analytic controls.
+prereg: [PRE-3116]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown

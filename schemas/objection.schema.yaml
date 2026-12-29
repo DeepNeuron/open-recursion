@@ -4,7 +4,7 @@ type: object
 additionalProperties: false
 required: [id, title, type, raised_by, targets, parties_objected_to, statement, status, provenance]
 properties:
-  id: {type: string, pattern: "^OBJ-[0-9]{4}$"}
+  id: {$ref: "#/$defs/objection_id"}
   title: {$ref: "#/$defs/text"}
   type: {enum: [safety, technical, normative, procedural]}
   secondary_types:

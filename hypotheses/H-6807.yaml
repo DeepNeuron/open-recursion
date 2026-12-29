@@ -1,0 +1,21 @@
+id: H-6807
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  PARALLAX VII. A truthful but selective evaluator can manufacture
+  apparent Pareto survival or universal optimality by choosing which
+  worlds and rivals are visible. Against a fixed reference the exact
+  omission tradeoff is a two-sided cover of adverse comparisons with
+  mandatory handling of blocked worlds. Separate checks of the two
+  dimensions can miss a joint omission. Without an external restriction
+  on unseen comparisons, a clean display cannot certify completeness.
+falsification_criteria:
+  - Any counterexample to the claimed equivalences within their assumptions, mismatch on a registered row or failure of a named witness refutes that component.
+  - Incomplete verification is inconclusive.
+prereg: [PRE-6807]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-28"
+  limitation_origin: unknown

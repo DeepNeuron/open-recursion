@@ -1,0 +1,19 @@
+id: H-0022
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  Compared with generic review of the same initial proposals, one round
+  of symbolic feedback increases the number of role-case pairs that
+  recover the unique structure and predict every clean held-out reading
+  under both labelings. At least one such pair succeeds in each family
+  with feedback.
+falsification_criteria:
+  - No strict increase in paired successes, or zero feedback successes in either family, refutes this finite prediction after instrument checks pass.
+prereg: [PRE-0021]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-26"
+  limitation_origin: unknown
+  notes: Bounded synthesis of maps in supplied mathematical structures.

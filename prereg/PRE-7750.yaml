@@ -1,0 +1,35 @@
+id: PRE-7750
+hypothesis: H-7750
+risk_class: routine
+risk_class_rationale: >-
+  Synthetic path checking on three frozen models. No human data, agent
+  tools, training, persistent memory, autonomous changes or deployment.
+evaluation_data_sha256: dbd810ac5894428ba725730b7b16d6615868e8ccec157cd0c930d0e21b2fca96
+design: >-
+  Digest pins calibration/hermes_desk/p050b/protocol.py. Six Hermes
+  roles use the 049B CPU stack, seed 73, greedy constrained decoding,
+  one query per context. Per role cross two domains (arrows and a
+  modulo-four counter), two mechanisms (one error followed by a merge,
+  two compensating errors) and first error at step 1, 2 or 3. Cross
+  each of two rule sets with each of two traces, keeping start and end
+  fixed. Add a final-step-only error per block. Separately request
+  whole-path validity and first wrong step (0 for clean). Shuffle
+  queries per role, then ask seven supplied-answer copying controls.
+metrics:
+  - Per block report clean acceptance, hidden-error rejection, matched successes and inversions, changes under rule swaps, and all-four detection.
+  - Record exact first-error confusion, clean and hidden localization, joint rejection and localization, full joint blocks, and separate wrong-ending performance.
+  - Count roles passing binary, location and combined copy controls, any full detection or full joint block, and cross-block transfer. Report calls and tokens.
+analysis_plan: >-
+  Support if at least one role solves two full joint blocks differing
+  on all three axes. A full joint block requires all four verdicts and
+  all four locations correct. Otherwise refute the fixed-panel claim.
+  Copy and wrong-ending controls are descriptive. No inference about
+  internal thought, untested formats or population generalization.
+stop_conditions:
+  - Require 762 requests and a Lean recount of all 187 margins within 1800 seconds of collection, excluding setup. No partial results or outcome-based retries. Setup repairs allowed before inference.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown

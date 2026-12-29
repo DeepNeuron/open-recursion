@@ -1,0 +1,33 @@
+id: RES-3524
+prereg: PRE-3524
+status: reported
+outcome: supports
+summary: >-
+  Of 65536 Boolean role tables, 36 met both bank tests and the
+  reversal test. Of those, 24 had no invariant active pair. Four
+  attained the minimum d^2 M of 9/2 within those 24, including the
+  proposed cubic. Its physical peak influence was 1/2. All 203
+  partial partitions passed the squared norm cap of 1/4. Two attained
+  it. The stronger 1/8 cap failed for the all-external pattern and
+  both patterns with the two internal sibling pairs and the switches
+  external or paired. The full joint table is in panel.json. These
+  tests concern a local gadget and leave general Song–Yue open.
+reproduction:
+  command: python3 research/parallax/math024/audit.py
+  environment: CPython 3.12 with assertions enabled. Compare stdout to panel.json.
+  artifacts:
+    - path: research/parallax/math024/audit.py
+      sha256: 51b905fc991ac01d3863d16c25bc64f938e748e8edc3127ffb0acd43d0cfa923
+    - path: research/parallax/math024/panel.json
+      sha256: cd4ecebc1760862e8cdc2c1adec6a46b2413926875066d8e7c8cc1fe7bbcad5d
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown
+  notes: >-
+    Same-author checks. Extra gate, matching, hyperedge, projection
+    and negative controls are exploratory. The reduction and sharp
+    global optimum are written arguments with partial Lean coverage.

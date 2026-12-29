@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who gets the call? · PARALLAX-015</title>
+<style>
+:root{color-scheme:dark;--mint:#78f5cf;--gold:#ffcb88;--edge:#283c51;--dim:#adc2d4}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 20% 18%,#0b393f55,transparent 58%),#010407;color:#f3f9ff;font:16px/1.48 system-ui}
+#sky{position:fixed;inset:0;z-index:-1;pointer-events:none}
+main{width:min(94%,1030px);margin:auto;padding:17px 0 44px}
+header,nav,.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--edge);padding-bottom:15px}
+header b,nav h2,.row strong{margin-right:auto}
+h1{font-size:clamp(33px,5vw,53px);letter-spacing:-.055em;line-height:1.07;margin:26px 0 8px}
+h2{font-size:19px;letter-spacing:-.4px;margin:0}
+p{color:#c1d1df;margin:7px 0 15px;max-width:86ch}
+small,.tag{font:13px/1.45 ui-monospace,monospace;color:var(--dim)}
+.tag,.ok{color:var(--mint)}.warn{color:var(--gold)}
+button,select{font:14px system-ui;background:#0a1723;color:inherit;border-radius:8px;border:1px solid #395268;padding:9px 12px;cursor:pointer}
+button:hover,select:hover,button[aria-pressed=true]{color:var(--mint);border-color:var(--mint);background:#0d2829}
+section{background:#06101bea;border:1px solid var(--edge);border-radius:15px;padding:18px;margin:16px 0}
+.split{display:grid;grid-template-columns:1fr 1.05fr;gap:16px;margin:14px 0}
+article{border:1px solid var(--edge);border-radius:12px;background:#0a1621;padding:14px}
+#roster{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+#roster button{text-align:left;padding:11px}
+#roster small{display:block;font-size:12px;margin-top:3px}
+#roster b{font-size:16px;text-transform:capitalize}
+#roster span{float:right}
+#items div{border-top:1px solid var(--edge);padding-top:8px;margin-top:8px;font-size:14px}
+#items small{display:block;margin-top:4px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:9px 6px;border-bottom:1px solid var(--edge);text-align:right}
+th{font-weight:500;color:var(--dim);font-size:14px}
+th:first-child,td:first-child{text-align:left}
+td small{display:block}
+details{margin-top:15px} summary{cursor:pointer;color:var(--mint)}
+@media(max-width:730px){
+  .split{grid-template-columns:1fr}
+  section{padding:12px}header .tag{order:3;width:100%}
+  nav h2{width:100%}th,td{font-size:12px;padding:8px 3px}
+  #roster button{padding:9px}#roster b{font-size:14px}#roster small{font-size:11px}
+  button,select{font-size:13px;padding:8px}
+}
+</style>
+<canvas id="sky" aria-hidden="true"></canvas>
+<main>
+<header><b>Open Recursion</b><span class="tag">PARALLAX-015 / HERMES</span><button id="motion">Pause stars</button></header>
+<h1>Who gets the call?</h1>
+<p>Six reviewers audition for two jobs. To qualify, each must reject both bad receipts and accept at least one good one. Changing the order of the options must preserve the answer for a probe to count.</p>
+<section>
+<nav><h2>01 &nbsp; Check the reviewers</h2>
+<select id="block" aria-label="Calibration block"><option value="0">Block 1 · cases 1–8</option><option value="1">Block 2 · cases 9–16</option><option value="2">Block 3 · cases 17–24</option></select>
+<button id="time">Timing</button><button id="status">Cancellation</button></nav>
+<div class="split"><div id="roster"></div><article><div class="row"><strong id="name"></strong><small id="model"></small></div><div id="items"></div></article></div>
+<div id="summary" aria-live="polite"></div>
+</section>
+<section>
+<nav><h2>02 &nbsp; Follow a decision</h2><select id="case" aria-label="Case"></select>
+<button id="faults" aria-pressed="true">Faulty feeds</button></nav>
+<p id="context"></p>
+<table><thead><tr><th>Feed</th><th>Owner said</th><th>Assigned to</th><th>Field check</th></tr></thead><tbody id="trace"></tbody></table>
+<details><summary>Read the original receipts</summary><div id="notes"></div></details>
+</section>
+<section>
+<nav><h2>03 &nbsp; Compare all 24 cases</h2><button id="hidden" aria-pressed="false">Hide shared origins</button></nav>
+<p id="condition"></p>
+<table><thead><tr><th>Method</th><th>Correct</th><th>False buys</th><th>Missed buys</th></tr></thead><tbody id="scores"></tbody></table>
+<p>Three qualifying origins are required, except for majority voting which needs four of six feeds. A receipt must pass both field checks. Delegation uses metadata if nobody qualifies or a delegate changes answers.</p>
+<details open><summary>Separate experiment · force a reviewer</summary>
+<p id="forced"></p><small>PRE-0013 uses 96 fresh calls, reusing results for identical prompts. It has its own fixed-owner control. Neither arm has metadata fallback.</small>
+<p id="admit"></p><strong>Post hoc · Does assignment order matter?</strong>
+<p>Keep faulty feeds and disclosed origins fixed. Change only which reviewer team handles each block. Each digit identifies the original team. The recorded order was 123.</p><div class="row" id="orders"></div></details>
+</section>
+<small>PRE-0012 / PRE-0013 · Offline replay · Synthetic NOVA quotes · No orders or profitability estimates<br>qwen = Qwen2.5 0.5B · qwen3 = Qwen3 0.6B · smol = SmolLM2 360M</small>
+</main>
+<script>
+/* STARS */
+</script>
+<script>
+const data=/* DATA */null;
+const el=id=>document.getElementById(id);
+const on=id=>el(id).getAttribute("aria-pressed")==="true";
+let seat="quotes",task="time";
+const label=v=>v===null?"Unstable":v?"Pass":"Fail";
+function draw(){
+  const index=Number(el("block").value),block=data.blocks[index],profiles=block.profiles[task];
+  for(const t of ["time","status"]) el(t).setAttribute("aria-pressed",String(t===task));
+  el("roster").replaceChildren();
+  for(const [name,s] of Object.entries(profiles)){
+    const b=document.createElement("button");
+    b.innerHTML='<span>'+ (s.hits+s.rejects)+'/4</span><b>'+name+'</b><small>'+s.hits+'/2 valid passed<br>'+s.rejects+'/2 bad rejected</small><small class="'+(s.eligible?"ok":"warn")+'">'+(s.eligible?"Qualified":"Withheld")+'</small>';
+    b.setAttribute("aria-pressed",String(seat===name));
+    b.onclick=()=>{seat=name;draw();el("roster").children[Object.keys(profiles).indexOf(name)].focus({preventScroll:true})};
+    el("roster").append(b);
+  }
+  el("name").textContent=seat+" · probe pairs";
+  el("model").textContent=data.models[seat];
+  el("items").innerHTML=block.probes[task][seat].map(([text,good,pair])=>{
+    const key=(task==="time"?["STALE","CURRENT"]:["VOID","ACTIVE"])[Number(good)];
+    return '<div>'+text+'<small class="'+(pair.every(x=>x===key)?"ok":"warn")+'">'+pair.join(" / ")+' · expected '+key+'</small></div>';
+  }).join("");
+  const qualified=Object.keys(profiles).filter(s=>profiles[s].eligible);
+  el("summary").textContent=qualified.length?"Eligible for this check — "+qualified.join(", "):"No reviewer qualified for this check. The desk uses the structured receipt field.";
+  const kind=on("faults")?"faults":"original";
+  const row=data.receipts[kind+"_"+el("case").value],checks=row.routes.filter(r=>r.task===task);
+  el("context").textContent=(task==="time"?"Timing":"Cancellation")+" · "+checks.filter(c=>!c.fallback).length+" of 6 decisions use a model answer. The owner also answers for comparison.";
+  el("trace").innerHTML=checks.map(c=>'<tr><td>'+c.owner+'</td><td>'+label(c.fixed)+'</td><td>'+(c.fallback?"Metadata":c.reviewer)+(c.fallback&&c.reviewer?"<small>"+c.reviewer+" unstable</small>":"")+'</td><td class="'+(c.accepted?"ok":"warn")+'">'+label(c.accepted)+'</td></tr>').join("");
+  el("notes").innerHTML=row.notes.map((n,i)=>'<p>'+checks[i].owner+' · '+n+'</p>').join("");
+  const panel=kind+(on("hidden")?"_masked":"_disclosed");
+  el("condition").textContent=(on("faults")?"Faulty":"Original")+" feeds · "+(on("hidden")?"masked":"disclosed")+" origins · both checks combined";
+  const names={majority:"Majority",trace:"Origins only",metadata:"Metadata",fixed:"Fixed owners",delegated:"Delegation",no_fallback:"Delegation without fallback"};
+  el("scores").innerHTML=Object.entries(data.scores[panel].scores).map(([k,v])=>'<tr><td>'+names[k]+'</td><td>'+v.correct+'/24</td><td>'+v.false_buy+'</td><td>'+v.missed_buy+'</td></tr>').join("");
+  const f=data.diagnostic.panels[panel],chosen=data.diagnostic.selected[index];
+  const admitted=Object.keys(data.sensitivity.accepted[index]).filter(k=>data.sensitivity.accepted[index][k]);
+  el("admit").textContent="This team accepted "+(admitted.length?admitted.join(", "):"no receipt types")+". Direct and delayed were valid. Cached and withdrawn were invalid.";
+  el("orders").innerHTML=Object.entries(data.sensitivity.post_hoc_order_scores).map(([order,n])=>'<article><small>'+order+'</small><br><b>'+n+'/24</b></article>').join("");
+  el("forced").textContent="Block "+(index+1)+" assigned timing to "+chosen.time+" and cancellation to "+chosen.status+". Across all blocks, forced delegation scored "+f.forced.correct+"/24 and fixed owners scored "+f.fixed.correct+"/24.";
+}
+function selectBlock(){
+  el("case").replaceChildren(...data.blocks[el("block").value].cases.map(name=>new Option(name,name)));
+  draw();
+}
+el("block").onchange=selectBlock;
+el("case").onchange=draw;
+for(const id of ["time","status"]) el(id).onclick=()=>{task=id;draw()};
+for(const id of ["faults","hidden"]) el(id).onclick=()=>{el(id).setAttribute("aria-pressed",String(!on(id)));draw()};
+selectBlock();
+</script>
+</html>

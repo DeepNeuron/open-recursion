@@ -1,0 +1,18 @@
+id: H-8193
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  At least one frozen role in one fixed word-command interface and
+  depth can identify every hidden law across all three layouts of the
+  two-probe lab without a supplied first measurement. A correct claim
+  must follow observations that uniquely distinguish its law.
+falsification_criteria:
+  - No role and arm combination succeeds in all twelve unguided worlds.
+  - Withhold a verdict if the runner fails or the replays disagree.
+prereg: [PRE-8193]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown

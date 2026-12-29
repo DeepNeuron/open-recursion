@@ -1,0 +1,78 @@
+{
+  "cases": 144,
+  "calls": 942,
+  "fixed": {
+    "SELF": -288,
+    "ASK": 252,
+    "LEFT": 144,
+    "RIGHT": 144,
+    "WAIT": 0
+  },
+  "oracle": 594,
+  "policies": {
+    "masked": {
+      "route": -108,
+      "realized": -288,
+      "fees": 96,
+      "optimal": 27,
+      "self": 96,
+      "ask": 48,
+      "left": 0,
+      "right": 0,
+      "wait": 0,
+      "correct_half": 96,
+      "wrong_half": 96,
+      "abstain_half": 96,
+      "wasted": 24,
+      "switches": 0
+    },
+    "feedback": {
+      "route": -108,
+      "realized": -288,
+      "fees": 96,
+      "optimal": 27,
+      "self": 96,
+      "ask": 48,
+      "left": 0,
+      "right": 0,
+      "wait": 0,
+      "correct_half": 96,
+      "wrong_half": 96,
+      "abstain_half": 96,
+      "wasted": 24,
+      "switches": 0
+    },
+    "reversed": {
+      "route": -108,
+      "realized": -288,
+      "fees": 96,
+      "optimal": 27,
+      "self": 96,
+      "ask": 48,
+      "left": 0,
+      "right": 0,
+      "wait": 0,
+      "correct_half": 96,
+      "wrong_half": 96,
+      "abstain_half": 96,
+      "wasted": 24,
+      "switches": 0
+    },
+    "noask": {
+      "route": -144,
+      "realized": -288,
+      "fees": 96,
+      "optimal": 30,
+      "self": 96,
+      "ask": 0,
+      "left": 0,
+      "right": 48,
+      "wait": 0,
+      "correct_half": 96,
+      "wrong_half": 96,
+      "abstain_half": 96,
+      "wasted": 30,
+      "switches": 0
+    }
+  }
+}

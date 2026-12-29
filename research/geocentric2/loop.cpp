@@ -1,0 +1,106 @@
+// Inference only, llama.cpp b6062. Each input line gets a clean context.
+#include "llama.h"
+#include <algorithm>
+#include <cmath>
+#include <iostream>
+#include <stdexcept>
+#include <string>
+#include <vector>
+using namespace std;
+using Tokens = vector<llama_token>;
+#define require(x) do { if (!(x)) throw runtime_error("failed " #x); } while (0)
+
+int main(int argc, char **argv) {
+    require(argc == 2);
+    require(getenv("GGML_DIR"));
+    ggml_backend_load_all_from_path(getenv("GGML_DIR"));
+    llama_backend_init();
+    auto model = llama_model_load_from_file(argv[1], llama_model_default_params());
+    require(model);
+    auto par = llama_context_default_params();
+    par.n_seq_max=1; par.n_ctx=512; par.n_batch=256; par.n_ubatch=256;
+    par.n_threads=4; par.n_threads_batch=4;
+    par.embeddings=true; par.pooling_type=LLAMA_POOLING_TYPE_NONE;
+    auto ctx=llama_init_from_model(model,par);
+    require(ctx);
+    auto mem=llama_get_memory(ctx);
+    auto vocab=llama_model_get_vocab(model);
+    auto tokenize=[&](string s) {
+        Tokens t(256);
+        int n=llama_tokenize(vocab,s.data(),s.size(),t.data(),256,false,false);
+        require(n>0 && n<=256);
+        t.resize(n);
+        return t;
+    };
+    Tokens ids;
+    for (string d: {"0","1","2"}) {
+        auto t=tokenize(d);
+        require(t.size()==1);
+        ids.push_back(t.front());
+    }
+    // One latent slot replaces itself. The original prefix stays in memory.
+    // Only the suffix used for scoring can see this slot. Its KV is then removed.
+    const int dim=llama_model_n_embd(model);
+    using State=vector<float>;
+    auto norm=[&](State x) {
+        double sum=0;
+        for (double v:x) sum+=v*v;
+        double rms=sqrt(sum/dim);
+        require(isfinite(rms) && rms>0);
+        for (float &v:x) v/=rms;
+        return x;
+    };
+    auto state=[&]() {
+        auto x=llama_get_embeddings_ith(ctx,-1);
+        require(x);
+        return norm(State(x,x+dim));
+    };
+    auto run=[&](llama_batch b,int n) {
+        require(!llama_decode(ctx,b));
+        llama_synchronize(ctx);
+        require(llama_memory_seq_pos_max(mem,0)==n-1);
+    };
+    auto trim=[&](int n) {require(llama_memory_seq_rm(mem,0,n,-1));};
+    string line;
+    while (getline(cin,line)) {
+        replace(line.begin(),line.end(),'~','\n');
+        size_t cut=line.find('|');
+        require(cut!=string::npos);
+        auto pre=tokenize(line.substr(0,cut)), post=tokenize(line.substr(cut+1));
+        int n=pre.size();
+        llama_memory_clear(mem,true);
+        run(llama_batch_get_one(pre.data(),n),n);
+        State anchor=state();
+        auto readout=[&](int start) {
+            run(llama_batch_get_one(post.data(),post.size()),start+post.size());
+            float *scores=llama_get_logits_ith(ctx,-1);
+            require(scores);
+            for (auto id:ids) {
+                require(isfinite(scores[id]));
+                cout << lround(1000000.0*scores[id]) << " ";
+            }
+            trim(start);
+        };
+        readout(n);
+        for (bool shuffle:{false,true}) {
+            State h=anchor;
+            for (int k=1;k<=4;k++) {
+                if (shuffle && k>1) rotate(h.begin(),h.begin()+dim/2,h.end());
+                for (int i=0;i<dim;i++) h[i]+=anchor[i];
+                h=norm(h);
+                for (float &v:h) v*=0.02f;
+                llama_batch b{};
+                b.n_tokens=1;
+                b.embd=h.data();
+                run(b,n+1);
+                h=state();
+                if (k==4 || (!shuffle && k<=2)) readout(n+1);
+                trim(n);
+            }
+        }
+        cout << endl;
+    }
+    llama_free(ctx);
+    llama_model_free(model);
+    llama_backend_free();
+}

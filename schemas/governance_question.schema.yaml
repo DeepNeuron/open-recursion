@@ -9,7 +9,7 @@ type: object
 additionalProperties: false
 required: [id, class, title, statement, raised_by, status, provenance]
 properties:
-  id: {type: string, pattern: "^GQ-[0-9]{4}$"}
+  id: {$ref: "#/$defs/governance_question_id"}
   class: {const: open-question}
   title: {$ref: "#/$defs/text"}
   statement: {$ref: "#/$defs/text"}
@@ -21,8 +21,7 @@ properties:
   notes: {type: string}
   answered_by:
     description: The decision record that answers the question.
-    type: string
-    pattern: "^ADR-[0-9]{4}$"
+    $ref: "#/$defs/decision_id"
   provenance: {$ref: "#/$defs/provenance"}
 allOf:
   - if:

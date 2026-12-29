@@ -1,0 +1,32 @@
+name: parallax-math027-lean
+
+on:
+  pull_request:
+    paths:
+      - 'research/parallax/math026/audit.py'
+      - 'research/parallax/math026/floor.py'
+      - 'research/parallax/math027/**'
+      - '.github/workflows/parallax-math027-lean.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  math027:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 3 -o lean.tar.zst https://github.com/leanprover/lean4/releases/download/v4.19.0/lean-4.19.0-linux.tar.zst
+          echo "6fe3ce97a58f44e2b3567d455b994eacec5bfe9ae7774f2a573444480ba813fe  lean.tar.zst" | sha256sum --check
+          tar --zstd -xf lean.tar.zst
+          export PATH="$RUNNER_TEMP/lean-4.19.0-linux/bin:$PATH"
+          echo "$RUNNER_TEMP/lean-4.19.0-linux/bin" >> "$GITHUB_PATH"
+      - name: Check exact routing, phase and evaluation certificates
+        run: bash research/parallax/math027/check-lean.sh

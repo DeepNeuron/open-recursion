@@ -1,0 +1,76 @@
+{
+  "version": "0.1",
+  "schedules": [
+    [
+      0
+    ],
+    [
+      1
+    ],
+    [
+      2
+    ],
+    [
+      3
+    ],
+    [
+      0,
+      3
+    ],
+    [
+      3,
+      0
+    ],
+    [
+      2,
+      2
+    ],
+    [
+      1,
+      0,
+      3,
+      2
+    ],
+    [
+      3,
+      0,
+      0,
+      1
+    ]
+  ],
+  "prices": [
+    {
+      "id": "balanced",
+      "sense": 3,
+      "lookup": 1,
+      "bit_transfer": 1,
+      "entry_write": 1,
+      "model_step": 1
+    },
+    {
+      "id": "sensor_expensive",
+      "sense": 9,
+      "lookup": 1,
+      "bit_transfer": 1,
+      "entry_write": 2,
+      "model_step": 1
+    },
+    {
+      "id": "memory_expensive",
+      "sense": 1,
+      "lookup": 1,
+      "bit_transfer": 5,
+      "entry_write": 5,
+      "model_step": 1
+    }
+  ],
+  "budgets": [
+    1,
+    5,
+    10,
+    15,
+    25,
+    40,
+    60
+  ]
+}

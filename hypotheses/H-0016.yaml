@@ -1,0 +1,17 @@
+id: H-0016
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  On PRE-0015's faulty same-order panel, choosing a peer who recovered
+  the requester's historical misses yields larger net decision accuracy
+  gains per simulated dollar and minute than ranking by standalone skill.
+falsification_criteria:
+  - Both rates lower refute this prediction. A split, tie or undefined rate is inconclusive.
+prereg: [PRE-0015]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-26"
+  limitation_origin: unknown
+  notes: Finite matched comparison following position-dependent responses in RES-0011.

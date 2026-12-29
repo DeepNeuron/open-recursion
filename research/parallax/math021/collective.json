@@ -1,0 +1,197 @@
+{
+  "sign_tables": {
+    "2": {
+      "adaptive_wins": 0,
+      "adaptive_ties": 154,
+      "adaptive_loses": 102
+    },
+    "4": {
+      "adaptive_wins": 0,
+      "adaptive_ties": 146,
+      "adaptive_loses": 110
+    }
+  },
+  "cubes": [
+    {
+      "h": 2,
+      "t": 1,
+      "q": 1,
+      "inputs": 128,
+      "reads": 5,
+      "rounds": 2,
+      "ABAB": 0.75,
+      "AABB": 0,
+      "V": 0.75
+    },
+    {
+      "h": 3,
+      "t": 1,
+      "q": 1,
+      "inputs": 32768,
+      "reads": 5,
+      "rounds": 2,
+      "ABAB": 0.25,
+      "AABB": 0,
+      "V": 0.5
+    },
+    {
+      "h": 3,
+      "t": 1,
+      "q": 2,
+      "inputs": 32768,
+      "reads": 10,
+      "rounds": 2,
+      "ABAB": 0.5,
+      "AABB": 0,
+      "V": 0.5
+    },
+    {
+      "h": 3,
+      "t": 2,
+      "q": 1,
+      "inputs": 32768,
+      "reads": 7,
+      "rounds": 3,
+      "ABAB": 0.375,
+      "AABB": 0,
+      "V": 0.5
+    }
+  ],
+  "bounds": [
+    {
+      "h": 16,
+      "t": 2,
+      "q": 73,
+      "feasible": true,
+      "reads": 511,
+      "rounds": 3,
+      "bound_approx": 0.2482918133
+    },
+    {
+      "h": 16,
+      "t": 4,
+      "q": 19,
+      "feasible": true,
+      "reads": 209,
+      "rounds": 5,
+      "bound_approx": 0.2486082985
+    },
+    {
+      "h": 16,
+      "t": 8,
+      "q": 5,
+      "feasible": true,
+      "reads": 95,
+      "rounds": 9,
+      "bound_approx": 0.2489410053
+    },
+    {
+      "h": 32,
+      "t": 2,
+      "q": 273,
+      "feasible": true,
+      "reads": 1911,
+      "rounds": 3,
+      "bound_approx": 0.2482263063
+    },
+    {
+      "h": 32,
+      "t": 5,
+      "q": 44,
+      "feasible": true,
+      "reads": 572,
+      "rounds": 6,
+      "bound_approx": 0.2482894547
+    },
+    {
+      "h": 32,
+      "t": 16,
+      "q": 5,
+      "feasible": true,
+      "reads": 175,
+      "rounds": 17,
+      "bound_approx": 0.2492433523
+    },
+    {
+      "h": 64,
+      "t": 2,
+      "q": 1057,
+      "feasible": true,
+      "reads": 7399,
+      "rounds": 3,
+      "bound_approx": 0.2482083182
+    },
+    {
+      "h": 64,
+      "t": 8,
+      "q": 67,
+      "feasible": true,
+      "reads": 1273,
+      "rounds": 9,
+      "bound_approx": 0.2483295807
+    },
+    {
+      "h": 64,
+      "t": 32,
+      "q": 5,
+      "feasible": true,
+      "reads": 335,
+      "rounds": 33,
+      "bound_approx": 0.2493678963
+    },
+    {
+      "h": 128,
+      "t": 2,
+      "q": 4161,
+      "feasible": true,
+      "reads": 29127,
+      "rounds": 3,
+      "bound_approx": 0.248203628
+    },
+    {
+      "h": 128,
+      "t": 11,
+      "q": 138,
+      "feasible": true,
+      "reads": 3450,
+      "rounds": 12,
+      "bound_approx": 0.2482321649
+    },
+    {
+      "h": 128,
+      "t": 64,
+      "q": 5,
+      "feasible": true,
+      "reads": 655,
+      "rounds": 65,
+      "bound_approx": 0.2494240744
+    },
+    {
+      "h": 256,
+      "t": 2,
+      "q": 16513,
+      "feasible": true,
+      "reads": 115591,
+      "rounds": 3,
+      "bound_approx": 0.2482024321
+    },
+    {
+      "h": 256,
+      "t": 16,
+      "q": 259,
+      "feasible": true,
+      "reads": 9065,
+      "rounds": 17,
+      "bound_approx": 0.2482359601
+    },
+    {
+      "h": 256,
+      "t": 128,
+      "q": 5,
+      "feasible": true,
+      "reads": 1295,
+      "rounds": 129,
+      "bound_approx": 0.2494507114
+    }
+  ]
+}

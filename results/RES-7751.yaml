@@ -1,0 +1,72 @@
+id: RES-7751
+prereg: PRE-7751
+status: reported
+outcome: refutes
+summary: >-
+  No role judged every step correctly on any of the 144 invalid chains.
+  The registered event and both stricter variants had zero occurrences.
+  Global acceptance conditional on exact local answers is undefined.
+  When shown the full chain and asked about one designated step, roles
+  distinguished that step from its valid twin on 11 of 144 pairs and
+  accepted the invalid chain in 10 of those 11 cases. All 1,129 requests
+  completed using 109,224 tokens. Pooled counts are available in
+  calibration/hermes_desk/p051b/pooled.json.
+reproduction:
+  command: Run bash calibration/hermes_desk/p051b/check.sh and python -m pytest tests/test_parallax_051b.py
+    -q from the repository root. Collection workflow at d909a0e67b571e93823cb0e674a9d14554f27980.
+    Public checks cover pooled margins and verdict. Individual replies were discarded.
+  environment: GitHub-hosted Ubuntu 24.04, Python 3.12, Lean 4.19.0, llama.cpp b6062 CPU
+    four threads, one slot, context 2048, batch and microbatch 256. Direct HTTP, seed 73,
+    greedy Yes/No grammar. Qwen2.5 0.5B Q4_K_M, Qwen3 0.6B Q8_0, SmolLM2 360M Q8_0.
+  artifacts:
+  - path: .github/workflows/parallax-051b-lean.yml
+    sha256: 24442e2d71b2661fbbbd701ca8ad61e904435c648a36cab17605c2db1484dd0b
+  - path: calibration/hermes_desk/benchmark.py
+    sha256: 3c9d1eb103501b263b1326c5537c4036d994134a5d2ccb269b44d271bc60770e
+  - path: calibration/hermes_desk/collect.py
+    sha256: 171b26913f11d7c519748a546e1f0c271cde0820f5da9f422f8e98062255cce2
+  - path: calibration/hermes_desk/p047/teachback/collect.py
+    sha256: 0edea3f5da656a5b9f1ce4e8766a60f1b91591ccbfb2ba9e918bc934c434bf9c
+  - path: calibration/hermes_desk/p048/protocol.py
+    sha256: d8feda84b18fab5721bbb68741b82f306d8c17b92e0ef60751a91f7b37ed61de
+  - path: calibration/hermes_desk/p050b/protocol.py
+    sha256: dbd810ac5894428ba725730b7b16d6615868e8ccec157cd0c930d0e21b2fca96
+  - path: calibration/hermes_desk/p050b/replay.py
+    sha256: 20a3180e514c49734b924307095dcf00936b78563e92d63e23b804394388e68b
+  - path: calibration/hermes_desk/p051b/Local.lean
+    sha256: 3c25b30f63676cc2e51911c68b3ecabe559e7872ea2d2e75ef36769f79efd01a
+  - path: calibration/hermes_desk/p051b/README.md
+    sha256: fb8f2f30f1993de1cfbbe0373a00d53156ed31be8d7f4b9f1a5e41c77d4a028a
+  - path: calibration/hermes_desk/p051b/Release.lean
+    sha256: 26580a6bf88d904f32d39b7d54e55b9927f3c00fd21cfd67b3ab0298cdd164dd
+  - path: calibration/hermes_desk/p051b/__init__.py
+    sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  - path: calibration/hermes_desk/p051b/check.sh
+    sha256: 9d340e96b7221ea2a95633a86f0e5f01fb19cd91caae345997e5a9c1b72ec94e
+  - path: calibration/hermes_desk/p051b/collect.py
+    sha256: 53c6baa89e7a1109bc37d04ef9ce996b4b063aa753f25181a82ff1ee838279f2
+  - path: calibration/hermes_desk/p051b/pooled.json
+    sha256: 26c0f04a35d1cc365de8d1ed91236718886ca2e8405dc3ab1aac0390f280da84
+  - path: calibration/hermes_desk/p051b/protocol.py
+    sha256: 7c5c0111cfd8274fb11be9e91900f1b474a1743e8dfc98ce3a9a887d95fb5c4f
+  - path: calibration/hermes_desk/p051b/reference.py
+    sha256: ba7c2fcfd4433aa69ab876d6ae88b4b2e8269219d983fff41ec7326557f78cc9
+  - path: calibration/hermes_desk/p051b/replay.py
+    sha256: 1a5c42df226c3c48cc054aaa90c37a1ff40623f4aa53e12cfd143f17fd51ad45
+  - path: calibration/hermes_desk/p051b/score.py
+    sha256: 480fa0b97dc35659025ddd170d191bc9573aa80ce978fc7aea474db1d6131db6
+  - path: hypotheses/H-7751.yaml
+    sha256: bb0689fe4bc2d1edde5b3f8731c651baad0f483bf0761f4206112485cf410f98
+  - path: prereg/PRE-7751.yaml
+    sha256: 64365df2963bac6a859d5b54a08903896110c0a6a291e3cebbb04aba3878b6a1
+  - path: tests/test_parallax_051b.py
+    sha256: 1775a4ec0aa860936f890e4f16caf7ff1aa130796033bdff7bbee615095f97e2
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-27'
+  limitation_origin: unknown
+  notes: Hosted run 52234176694. Author-run only. Six roles share three models. The fair-coin
+    expectation is a supplemental descriptive reference.

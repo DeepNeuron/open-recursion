@@ -1,0 +1,137 @@
+{
+  "cap_order_error_ppm_floor": [
+    [
+      2,
+      3,
+      0
+    ],
+    [
+      3,
+      4,
+      59753
+    ],
+    [
+      8,
+      7,
+      46875
+    ],
+    [
+      16,
+      11,
+      48065
+    ],
+    [
+      32,
+      15,
+      38775
+    ],
+    [
+      64,
+      22,
+      39780
+    ],
+    [
+      128,
+      31,
+      39924
+    ]
+  ],
+  "cubes": {
+    "partitions": 51480,
+    "tables": 12870
+  },
+  "laws": [
+    {
+      "address_exponent": 64,
+      "defects": 64,
+      "empty_A_ppm_floor": 918235,
+      "first_difference": 3,
+      "order": 2,
+      "response_ppm_floor": [
+        918235,
+        15546
+      ],
+      "singleton_B_ppm_floor": 994997
+    },
+    {
+      "address_exponent": 155,
+      "defects": 144,
+      "empty_A_ppm_floor": 907703,
+      "first_difference": 4,
+      "order": 3,
+      "response_ppm_floor": [
+        907703,
+        15475
+      ],
+      "singleton_B_ppm_floor": 990463
+    },
+    {
+      "address_exponent": 314,
+      "defects": 256,
+      "empty_A_ppm_floor": 887183,
+      "first_difference": 5,
+      "order": 4,
+      "response_ppm_floor": [
+        887183,
+        15185
+      ],
+      "singleton_B_ppm_floor": 971869
+    },
+    {
+      "address_exponent": 722,
+      "defects": 576,
+      "empty_A_ppm_floor": 891380,
+      "first_difference": 7,
+      "order": 6,
+      "response_ppm_floor": [
+        891380,
+        15322
+      ],
+      "singleton_B_ppm_floor": 980616
+    },
+    {
+      "address_exponent": 1295,
+      "defects": 1024,
+      "empty_A_ppm_floor": 886034,
+      "first_difference": 9,
+      "order": 8,
+      "response_ppm_floor": [
+        886034,
+        15264
+      ],
+      "singleton_B_ppm_floor": 976934
+    },
+    {
+      "address_exponent": 3090,
+      "defects": 2304,
+      "empty_A_ppm_floor": 878301,
+      "first_difference": 13,
+      "order": 12,
+      "response_ppm_floor": [
+        878301,
+        15166
+      ],
+      "singleton_B_ppm_floor": 970684
+    },
+    {
+      "address_exponent": 5611,
+      "defects": 4096,
+      "empty_A_ppm_floor": 873726,
+      "first_difference": 17,
+      "order": 16,
+      "response_ppm_floor": [
+        873726,
+        15106
+      ],
+      "singleton_B_ppm_floor": 966798
+    }
+  ],
+  "traces": {
+    "equal_marginals": 2951,
+    "leaked_witness": [
+      0,
+      1,
+      24
+    ]
+  }
+}

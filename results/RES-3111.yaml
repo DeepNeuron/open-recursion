@@ -1,0 +1,32 @@
+id: RES-3111
+prereg: PRE-3110
+status: reported
+outcome: supports
+summary: >-
+  All 49 grids matched through independent rational interpolation and
+  contact optimization. The 550000 signed bases include infeasible
+  choices, constants and repeated vertices. Every retained maximizing
+  polynomial has a verified separator and balanced law. The largest
+  squared cost divided by degree squared was one. No larger value was
+  found. Strict savings occurred for 190 of 274 ternary tables and for
+  the seven-bit cubic, whose squared cost falls from 541/2401 to 1/6.
+  The experiment addresses fully symmetric inputs only. It establishes
+  no uniform sharp constant or general solution of Song-Yue.
+reproduction:
+  command: python3 research/parallax/math010/audit.py
+  environment: CPython 3.12.16 on Linux x86_64. Standard library with integers and fractions. Compare stdout with panel.json.
+  artifacts:
+    - path: research/parallax/math010/separation.py
+      sha256: 5792bed7a078d6e2e277656029b0659178faf15c1a531227f22fe147c24c8a42
+    - path: research/parallax/math010/audit.py
+      sha256: 3d98ff8a571c9e23234a2eadf59b3868a76d369c5a2b55d9383175f858a595b1
+    - path: research/parallax/math010/panel.json
+      sha256: 53f1b2f6d5e2204ce122e0fc00c84ff7c0861ccbd65820acb64211e329b78284
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown
+  notes: Same-author arithmetic cross-checks. No external reproduction.

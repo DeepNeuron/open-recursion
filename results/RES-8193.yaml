@@ -1,0 +1,91 @@
+id: RES-8193
+prereg: PRE-8193
+status: reported
+outcome: refutes
+summary: >-
+  Geocentric Trap IV. No role solved any entire layout. 183 distinct
+  public-state queries across six roles, four word-command conditions,
+  288 unguided and 288 guided episodes plus 168 copy outputs. Neither
+  free first-line mode completed an episode. Plain and four-update
+  typed each completed all 72 unguided episodes and repeated north in
+  all 72. Both named 18 laws correctly with four uniquely supported.
+  In each condition 12 records identified a unique world regardless
+  of claim. Copies out of 42 were 10 free, 42 typed, zero free with
+  four updates and 37 typed with four. With the optimal opening supplied,
+  plain typed had 18 correct and one justified. Typed with four had 19
+  correct and two justified. No role selected both correct branches.
+  Of 18 guided comparisons plain typed changed its second probe zero
+  times. Four updates changed one, scanner on layout one. All 81
+  deterministic decision trees matched independent transcript enumeration.
+  Each layout has one universally separating two-probe tree. Fixed pairs
+  identify at most two worlds. Swapping the winner's branches identifies
+  none. CLI minimax control solves all worlds.
+reproduction:
+  command: >-
+    Run bash research/geocentric4/check.sh and python -m
+    research.geocentric4.lab --demo from repository root. For a separate
+    fresh CPU run follow research/geocentric4/README.md.
+  environment: >-
+    Linux x86-64, Python 3.12.16, Lean 4.19.0, llama.cpp b6062 CPU.
+    Qwen2.5 0.5B Instruct Q4_K_M, Qwen3 0.6B Q8_0 and SmolLM2 360M
+    Instruct Q8_0. Two desk roles per model. Registration commit
+    e91f02754ffc3e8a4f822e581523ff86c6bd280e.
+  artifacts:
+    - path: hypotheses/H-8193.yaml
+      sha256: 785ca1649fab2bab99e0fb3a18ff72a13f6b85f1ac17618e6c44f9b7cbb46dcc
+    - path: prereg/PRE-8193.yaml
+      sha256: 7b5f3ad50ed125970e26c6fbd6b01cf7165e1d2e293ec165bd09ad838a770ebd
+    - path: calibration/hermes_desk/benchmark.py
+      sha256: 3c9d1eb103501b263b1326c5537c4036d994134a5d2ccb269b44d271bc60770e
+    - path: calibration/hermes_desk/collect.py
+      sha256: 171b26913f11d7c519748a546e1f0c271cde0820f5da9f422f8e98062255cce2
+    - path: research/parallax/wild/rerun.sh
+      sha256: 47d39d193fb843e520387e5b4bc014407130b2375a575cb5645e2ae252948196
+    - path: tests/test_geocentric4.py
+      sha256: a7e54fb19c6783a95bbe16eec74372a4444cdd4627eb67e3be79ac66420afe8c
+    - path: .github/workflows/geocentric4-lean.yml
+      sha256: f0dc236d9e2b1b773ad374d3b38aa41797a3b9ebc5b97239feeba3e7c6ffa378
+    - path: research/geocentric4/Lab.lean
+      sha256: d6f24333ada73ea6c6ae049b5dab04d7df60f2362374337eda2a4296788bf5ff
+    - path: research/geocentric4/README.md
+      sha256: d105343ef8a895a6ea3623269f7408daf4816648aac70c875600fb195a5e54b0
+    - path: research/geocentric4/Replay.lean
+      sha256: b8cc07f12a2e29737e63ebf86f6c0d61743109daf8e645c558ef2506de22ac49
+    - path: research/geocentric4/attack.py
+      sha256: 2554c3644062cfc5b85199e90468288e386038f85081d5c1c850d7e0b366d498
+    - path: research/geocentric4/census.json
+      sha256: c7b1ff27122bf6b84f0267995b09f0ce40c0ddef67bdfaf2f75ed0612bf3dc46
+    - path: research/geocentric4/check.sh
+      sha256: 9ee31a29310ceb0a6f0a4419bbd7c050ac6f2aedffd91cce94553af13b94f2f8
+    - path: research/geocentric4/collect.py
+      sha256: 3d0386b5b8530d9875992ab04300fe8838c1fb03bd9c3f03339a521f328a2f08
+    - path: research/geocentric4/commands.cpp
+      sha256: e936ffa4a0067647cbad38022875c7eea2773b7301f1c2403e5340995083edc2
+    - path: research/geocentric4/diagnostics.json
+      sha256: 1e1f6dae8070c6f7d3054373362bdff220c404f85d3656e1bc1400c0c55f3d13
+    - path: research/geocentric4/diagnostics.py
+      sha256: 219642bf94271da20ec782527a82695cf452033e10024843331892ec426f95fe
+    - path: research/geocentric4/lab.py
+      sha256: ff702c38a0950e2de6404efef6651f172fe3cec660a0209080bced94cc8ea1b5
+    - path: research/geocentric4/panel.csv
+      sha256: 47b0d0937462037bfab10f939572fadeb85087b5ee1d75ac93c54ed2dec37227
+    - path: research/geocentric4/panel.py
+      sha256: e32c5497df2a596888135646f48b89004b82a40cf17e5add9765e813b2b92649
+    - path: research/geocentric4/report.json
+      sha256: 1de34abef98f26b87f062e3c1674453fbdeff28906b1103bd579a8e71d7b84c5
+    - path: research/geocentric4/score.py
+      sha256: 310a51bc242a70a1b7fe64fdeb75efd20c010e1ed61b6686155de54ed79b12e5
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown
+  notes: >-
+    Same-author Python and Lean implementations. Independent reproduction
+    pending. Command concentration and the particular scanner example
+    are descriptive. The post-registration alternate hot-set transcription
+    was corrected against the frozen table before the final census.
+    No subject or study settings changed. Site name and column position
+    are confounded. The results do not establish a general reasoning limit.

@@ -1,0 +1,36 @@
+id: RES-3112
+prereg: PRE-3111
+status: reported
+outcome: supports
+summary: >-
+  All 16 signed star plantings admitted complete recovery with variance
+  185/512. The best of 2430 signed disjoint candidates per planting
+  (203 partitions) retained 361/1110 of the variance. Vertex fibers
+  agreed on the maximizing candidate and on the recovered products.
+  On all 6561 ternary three-bit tables, 26244 negative loop checks
+  gave no violations. There were 36 ties in the four-step bound and
+  324 ties in the improved bound, 288 with positive loss. Negative
+  cycle calibration was rejected. These small examples do not meet
+  the large-group hypothesis. They test only the registered comparison.
+reproduction:
+  command: python3 research/parallax/math011/audit.py
+  environment: GitHub Actions ubuntu-latest, CPython 3.12, exact integers and fractions. Compare stdout with panel.json.
+  artifacts:
+    - path: research/parallax/math011/audit.py
+      sha256: fd27caa3164af1e8c55f1a5404ea8fe783d014736da9c3af34862538691f3e33
+    - path: research/parallax/math011/orbits.py
+      sha256: f4f88cacf871629deab1735d4b677a5df9f3d74389fe0d6562ac70a59cc10b77
+    - path: research/parallax/math011/panel.json
+      sha256: a41aba4b94f69b564b02004bb9fd695cca34c368da104f7b76ecb28dc3eb23da
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown
+  notes: >-
+    Same-author cross-checks. Outside the panel an initial noisy test
+    assumed the wrong latent degree. A same-star pair survives as a
+    quadratic term and fails the width condition. Retained as a
+    negative control with a separate cross-star positive control.

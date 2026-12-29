@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PARALLAX 039 · Active translation discovery</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#040707;color:#f3fcf8;font:16px/1.5 system-ui}
+main{width:min(920px,92vw);margin:auto;padding:30px 0 80px}#sky{position:fixed;inset:0;pointer-events:none;z-index:-1}
+nav,.line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+small,label,code{font:13px/1.55 ui-monospace,monospace;letter-spacing:.04em;color:#8fffe1}
+small,label{text-transform:uppercase}h1{font-size:clamp(36px,6vw,64px);line-height:1.03;letter-spacing:-.05em;margin:44px 0 16px}
+h2{font-size:22px;letter-spacing:-.03em;margin:0}p{color:#c0d1ce;max-width:70ch;margin:10px 0 18px}
+section{background:#081211ee;border:1px solid #25433f;margin:24px 0;padding:clamp(14px,3vw,28px)}
+select,button{background:#0b1b19;color:#edfdf7;border:1px solid #38544f;padding:10px;border-radius:3px;cursor:pointer;font:inherit;min-width:0}
+select{width:100%;margin-top:5px;font:15px system-ui;text-transform:capitalize}button:hover:not(:disabled),button[aria-pressed=true]{border-color:#80fada;background:#15392f}
+button:disabled{opacity:.5;cursor:default}button:focus-visible,select:focus-visible{outline:3px solid #ffc582}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr));margin:18px 0}
+#steps,#filters{grid-template-columns:repeat(4,minmax(0,1fr))}#steps button{text-align:left}
+#steps b{display:block;font-size:18px}#keys{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
+#keys code{padding:6px 12px;background:#12312a;font-size:16px}.out{opacity:.45;text-decoration:line-through}
+#board button{display:grid;gap:3px;text-align:left}#board strong{font:19px monospace}#board span{font-size:14px;color:#bed2ce}
+#result{border-left:3px solid #83f3d7;padding:12px;background:#10231f;margin-bottom:16px}
+#result.bad{border-color:#ffbd88}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+td,th{text-align:right;padding:10px 3px;border-bottom:1px solid #27443e}th:first-child,td:first-child{text-align:left}
+th{font-size:13px;color:#b1c9c3}details{color:#bbceca}summary{cursor:pointer;color:#8fffe1}
+@media(max-width:640px){#steps,#filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid{gap:6px}#board button{padding:8px 5px}#board strong{font-size:14px}#board span,small,label{font-size:11px}table{font-size:13px}}
+</style>
+<canvas id="sky" aria-hidden="true"></canvas>
+<main>
+<nav><small>Open Recursion / 039</small><button id="motion">Pause stars</button></nav>
+<h1>Three tests.<br>Six possible wirings.</h1>
+<p>Tape found a way to distinguish every wiring of the construction instrument.
+Then it gave the same answer six times. Replay the decisive test or design your own.</p>
+<section>
+<h2>Trace the evidence</h2>
+<div id="filters" class="grid">
+<label>Instrument<select id="device"></select></label>
+<label>Role<select id="role"></select></label>
+<label>Designer sees<select id="arm"><option value="ledger">Ledger</option><option value="history">History only</option></select></label>
+<label>Hidden case<select id="world"></select></label>
+</div>
+<details><summary>How to read a test</summary>
+<p>The old sensors are A, B and C. Each test compares two states.
+The three printed bits show which old sensors changed. The letter names
+the new sensor to measure. A response of 1 means it changed too.
+For example, 010 → D returns 1 exactly when B maps to D.
+The wiring FDE means A maps to F, B to D and C to E.</p>
+<p>History shows previous results. Ledger also lists compatible wirings during test selection.
+The final answer receives only the readings. This replay shows the possible wirings in both conditions for inspection.</p></details>
+<div id="steps" class="grid"></div>
+<div id="result" aria-live="polite"></div>
+<small>Possible wirings</small><div id="keys"></div>
+</section>
+<section>
+<div class="line"><h2>Try another test</h2><button id="reset">Start over</button></div>
+<p>Pick a numbered test to branch from the selected step. Each split shows how many remaining wirings would return 0 or 1. If one side is empty the test adds no information.</p>
+<div id="board" class="grid"></div>
+<div class="line"><button id="back">Undo test</button><button id="agent">Replay role</button><button id="balanced">Balanced solver</button></div>
+</section>
+<section>
+<h2>Across 108 cases</h2>
+<p>Six roles × three instruments × six wirings. Identification means only one wiring fits. Answer accuracy scores what the role actually chose.</p>
+<table><thead><tr><th>Condition</th><th>Identified</th><th>Correct</th><th>Tests used</th></tr></thead><tbody id="scores"></tbody></table>
+<p>The best fixed set identifies 72 cases. A balanced adaptive solver identifies all 108 using 288 tests. The solver is a separate control.</p>
+</section>
+<small>PARALLAX-039 · Synthetic instruments · PRE-0040</small>
+</main>
+<script>
+/* STARS */
+const data=/* DATA */null;
+const el=id=>document.getElementById(id), set=(id,xs)=>xs.forEach((x,i)=>el(id).add(new Option(x,i)));
+set('device',data.devices.map(d=>d.name));set('role',data.roles);set('world',data.keys.map((_,i)=>'Case '+(i+1)));
+el('device').value=2;el('role').value=3;el('world').value=4;
+let manual=null, solver=false, turn=3;
+const bank=()=>+el('device').value, world=()=>+el('world').value;
+const menu=()=>data.devices[bank()];
+const live=h=>data.keys.filter((k,i)=>h.every(([d,v])=>menu().bits[i][d-1]===v));
+function record(){
+ return solver?data.balanced[bank()][world()]:data.traces[el('arm').value][bank()][data.roles[el('role').value]][world()];
+}
+function button(html,fn){
+ const b=document.createElement('button');b.innerHTML=html;b.onclick=fn;return b;
+}
+function draw(){
+ const r=record(), path=manual??r.history;
+ turn=Math.min(turn,path.length);
+ const h=path.slice(0,turn), keys=live(h), done=keys.length===1||h.length===3;
+ const owner=manual?'You':solver?'Solver':data.roles[el('role').value];
+ el('steps').replaceChildren(...[null,...path].map((step,i)=>{
+   const name=i?'Test '+step[0]+' → '+step[1]:'Start';
+   const b=button('<small>'+name+'</small><b>'+live(path.slice(0,i)).length+' left</b>',()=>{turn=i;draw();el('steps').children[i].focus()});
+   b.setAttribute('aria-pressed',String(i===turn));return b;
+ }));
+ el('keys').replaceChildren(...data.keys.map(k=>{
+   const c=document.createElement('code');c.textContent=k;
+   if(!keys.includes(k)) c.className='out';return c;
+ }));
+ let msg=owner+' · '+(3-h.length)+' tests left. ';
+ if(done){
+   msg+=(keys.length===1?'Identified '+keys[0]+'. ':'Still ambiguous. ');
+   if(manual===null) msg+='Answer '+r.guess+(r.exact?' was correct. ':' was wrong. ');
+   msg+='Actual wiring '+r.key+'.';
+ }else msg+='Select a step above or run a test below.';
+ el('result').textContent=msg;
+ el('result').className=done&&manual===null&&!r.exact?'bad':'';
+ el('board').replaceChildren(...menu().menu.map(([bits,ch],i)=>{
+   const d=String(i+1), used=h.find(s=>s[0]===d);
+   const n=live([...h,[d,0]]).length;
+   const info=used?'Result '+used[1]:'Split '+n+' / '+(keys.length-n);
+   const b=button('<small>Test '+d+'</small><strong>'+bits+' → '+ch+'</strong><span>'+info+'</span>',()=>{
+     manual=[...h,[d,menu().bits[world()][i]]];turn=manual.length;draw();
+   });
+   b.disabled=done||!!used;return b;
+ }));
+ el('back').disabled=!turn;
+}
+function replay(useSolver){solver=useSolver;manual=null;turn=3;draw()}
+for(const id of ['device','role','arm','world']) el(id).onchange=()=>replay(false);
+el('reset').onclick=()=>{manual=[];turn=0;draw()};
+el('back').onclick=()=>{turn--;draw()};
+el('agent').onclick=()=>replay(false);el('balanced').onclick=()=>replay(true);
+for(const name of ['history','ledger']){
+ const row=el('scores').insertRow(),s=data.stats[name];
+ for(const x of [name==='history'?'History':'Ledger',s.unique,s.exact,s.tests])row.insertCell().textContent=x;
+}
+draw();
+</script>
+</html>

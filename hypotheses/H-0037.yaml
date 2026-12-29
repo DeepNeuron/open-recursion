@@ -1,0 +1,16 @@
+id: H-0037
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  In each held-out PARALLAX-036 domain, a search policy that favors
+  clause shapes from the other two domains' successful guarded repairs
+  has more expected repairs by edit three than uniform guarded search.
+falsification_criteria:
+  - A tie or loss on any domain under the original signal convention refutes the claim.
+prereg: [PRE-0038]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown

@@ -1,0 +1,70 @@
+id: RES-5753
+prereg: PRE-5753
+status: reported
+outcome: refutes
+summary: The six roles answered 143/288 individual proof questions correctly. They switched
+  answers on 25/144 opposite pairs and got both replies right on 12/144. 4/6 passed all supplied
+  controls. 0/6 passed the entire panel. These counts refute the preregistered prediction on
+  this panel.
+reproduction:
+  command: From the root run bash calibration/hermes_desk/p053/check.sh /absolute/path/to/mathlib4
+    and python -m pytest tests/test_parallax_053.py -q. Collection workflow at c5086fd1cca0781570ad94cfb248e1ed093b07c8.
+    The public checks use pooled counts and cannot recover the individual answers.
+  environment: GitHub Actions Ubuntu 24.04, Python 3.12, Lean and Mathlib 4.19.0. CPU llama.cpp
+    b6062 with four threads, one slot, context 2048, batch and microbatch 256. Temperature 0,
+    seed 73, Yes/No grammar, 16-token cap. Qwen2.5 0.5B Q4_K_M, Qwen3 0.6B Q8_0 and SmolLM2
+    360M Q8_0.
+  artifacts:
+  - path: .github/workflows/parallax-053-lean.yml
+    sha256: bd138d04a9c7c2ce6008d215f59664bcb0dc17778e0096e09ba5bbddb1a6ed5e
+  - path: calibration/hermes_desk/benchmark.py
+    sha256: 3c9d1eb103501b263b1326c5537c4036d994134a5d2ccb269b44d271bc60770e
+  - path: calibration/hermes_desk/collect.py
+    sha256: 171b26913f11d7c519748a546e1f0c271cde0820f5da9f422f8e98062255cce2
+  - path: calibration/hermes_desk/p053/Audit.lean
+    sha256: 9be6cf52fb74cad40f01a5d880e38a272e44581220cfb06844e8020648680f0e
+  - path: calibration/hermes_desk/p053/Counts.lean
+    sha256: 7381b69a933a5e09c03474ca39c6265c821d6abdcc3bff1dd0ebc2c383b9cd6e
+  - path: calibration/hermes_desk/p053/ImageCalc.lean
+    sha256: 29a7705d6c617f491d541fa71c632652ae9109c69e3a85f4c429a3e1e65c2c90
+  - path: calibration/hermes_desk/p053/README.md
+    sha256: c932387a578b3617b43d045452d19aa72d18ffe23448e55b1546b2e138c840b9
+  - path: calibration/hermes_desk/p053/Reading.md
+    sha256: bca8229153dd8f315198f6af2c9972be9a4155d16f2e7d5e241af26d981bc7de
+  - path: calibration/hermes_desk/p053/Release.lean
+    sha256: 3d48a5b626c09159e606bfc0b08d6aa3140109c68318e265e10e1b85b88eea05
+  - path: calibration/hermes_desk/p053/__init__.py
+    sha256: 94f8e886ec72f6ec48155b749564d55255168453293874e8e96da4a3c0f33504
+  - path: calibration/hermes_desk/p053/check.sh
+    sha256: dc43f43ea5cf379c88c2eb9b0fbc1261978ba3274483670238dcb172bbc638a2
+  - path: calibration/hermes_desk/p053/collect.py
+    sha256: a769f5384fcfd0574f73b48227320618e04612b5458486faf4405bc0186835b7
+  - path: calibration/hermes_desk/p053/pooled.json
+    sha256: 025503bc6ba4a3cf8d61f06d35f54871edafd99de8fb590a3f3a06fd815c7a44
+  - path: calibration/hermes_desk/p053/protocol.py
+    sha256: 593dde4d9f966cc1c9a96667ade94b2f77679600c8ab8c68b351c08aad2d0fd5
+  - path: calibration/hermes_desk/p053/replay.py
+    sha256: 043d04b8cb5bf73448c0753c78c1390d59508eb3e714abccb7ae2cb3b336b426
+  - path: calibration/hermes_desk/p053/score.py
+    sha256: ccac98c0064266a6d8c50e8d845109fda0817dd9b7b9b8e9c3d5dfd1cdd03d1a
+  - path: calibration/hermes_desk/p053/sources.py
+    sha256: 23cd76b8a1e3fb6877a6a2912e39de58261892825b114ef0e4e971ade7ff85fe
+  - path: hypotheses/H-5753.yaml
+    sha256: e5fe5cdebc7ad00c350be4f21d156ef407dbb959fb6a073027e098815fef1ba9
+  - path: prereg/PRE-5753.yaml
+    sha256: 080d5b8eab46efeec696de0f9457ece4d50ebe86b8ef0cf82df4b9918fc5801d
+  - path: research/parallax/orbit129/Named.lean
+    sha256: bfe40c403ab1360ff519bd57a7602d51f8295f93e1fa372d2f43c77be77b5a8f
+  - path: research/parallax/orbit129/readings/Pair.lean
+    sha256: 036e4d4894e02fbe37098507c3a17dfe3e4a500f188dbdaa48812d8819155dec
+  - path: tests/test_parallax_053.py
+    sha256: 4d4dea3da598b50ed1058251dcc8f11e62f6d073704eb3fd2ebd75a59f7e2425
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-27'
+  limitation_origin: unknown
+  notes: Author-run measurement on four public proofs. Hosted run 52229102410. No human data
+    or independent reproduction.

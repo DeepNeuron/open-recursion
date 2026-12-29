@@ -1,0 +1,17 @@
+id: H-5753
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  At least one of six desk roles will recover the route, distinguish it
+  from presentation, and predict both binder removals on this fixed
+  four-proof panel, answering both polarities and supplied controls correctly.
+falsification_criteria:
+  - Among roles passing all supplied controls, zero perfect readers with at least one eligible role refutes this finite-panel claim.
+  - If no role passes the controls, leave the claim inconclusive. A failed execution has no verdict.
+prereg: [PRE-5753]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown

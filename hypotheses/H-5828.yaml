@@ -1,0 +1,19 @@
+id: H-5828
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  For each of the three frozen readers in Hermes VII, in strictly more
+  than half the cases the six ordered pair menus on the three rejected
+  digits give a single strict order that both matches iterative top
+  suppression on the original logits and predicts the constrained winner
+  of both held-out three-digit menus.
+falsification_criteria:
+  - A model with at most 112 successes in 224 cases refutes the conjunction.
+  - Missing data, broken mask checks or unresolved replay disputes yield no verdict.
+prereg: [PRE-5828]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown

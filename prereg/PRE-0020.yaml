@@ -1,0 +1,43 @@
+id: PRE-0020
+hypothesis: H-0021
+risk_class: routine
+risk_class_rationale: Simulated normalized readings, local frozen inference and deterministic finite arithmetic only.
+evaluation_data_sha256: c35005a9090f9bfc8570716940370f3cb394d5cfc40d30a18e2acad2db9d4050
+design: >-
+  Freeze p021/protocol.py, collect.py and p020/laws.py before inference.
+  Search the 588 distinct gap functions of PARALLAX-020 using initial
+  readings only. Six designed cases have 6, 8, 4, 4, 12 and 9 survivors.
+  Treat each survivor once as the true response law in its case. For
+  each case cross six existing roles on three pinned local models with
+  two menu orders (reverse both settings and formulas) and two arms.
+  Supply matching formulas alone or also predicted outputs at all
+  possible interventions. No ranking, answer key or held-out rows.
+  Each role selects one of ten unmeasured settings. For every possible
+  observed gap that leaves multiple rivals, obtain a fresh second choice
+  among the nine unused settings after showing that reading and the
+  updated search. Stop automatically on uniqueness. One decision per
+  distinct history within a policy. No repeated draws or feedback.
+metrics:
+  - Count true laws uniquely identified after at most two measurements over 43 truths per role and order. Primary arm includes predicted readings. Neither unresolved guesses nor duplicate expressions earn credit.
+  - Report first-step identifications, measurements consumed, remaining candidates, and correct predictions at sealed settings by unanimous surviving functions only. Count abstentions separately. These predictions belong to the symbolic tool.
+  - Compare both arms with no experiment, exact uniform pairs without replacement, best fixed pair and optimal two-step contingent plan. For each first choice compare against the best constant second choice and check whether different ambiguous readings elicit different settings.
+analysis_plan: >-
+  For each order pool the 258 role-truth paths in the predictions arm.
+  Require strict improvement over exact uniform expectation in both.
+  Also require one same role-case out of 36 beating the maximum count
+  over all 45 fixed pairs in both orders. Both conditions support H-0021,
+  otherwise refuted. Report both components and formula-only results.
+  Before scoring verify disjoint sets, distinct holdout signatures,
+  complete branch coverage, exact survivor sizes and a strict adaptive
+  advantage over fixed in every case. Invalidate on failure. Cases and
+  pools were selected for adaptive advantage and distinguishability.
+  Settings, counterfactual paths, orders and repeated roles are dependent.
+stop_conditions:
+  - One execution with 144 roots and all unresolved branches. Stop on malformed or unbound answers, service error, leakage, or a 1200 second limit. Keep partial log without a primary result. No score-based retries.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-26"
+  limitation_origin: unknown
+  notes: Author-designed finite challenge. Search is supplied automatically. No real physics apparatus or training.

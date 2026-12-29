@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PARALLAX 031 · Normative strategy discovery</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#020505;color:#f5fbf8;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1110px;margin:auto;padding:22px 5vw 70px}
+#sky{position:fixed;inset:0;z-index:-1}
+header,.controls,.two,.buttons,.line,.summary{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+header,.line,.summary{justify-content:space-between}
+small,header,label,.tag{font:12px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.07em;color:#98b4ae}
+header,b,.mint{color:#85fad2}
+h1{font-size:clamp(34px,6vw,62px);line-height:1.03;letter-spacing:-.055em;margin:30px 0 12px}
+h2{font-size:23px;letter-spacing:-.02em;margin:16px 0 8px}
+p{color:#bfd0cb;max-width:72ch;margin:8px 0 18px}
+button,select{font:15px system-ui;color:#ecf9f6;background:#08130f;border:1px solid #416059;padding:9px 11px;min-height:44px;border-radius:2px;cursor:pointer}
+select{display:block;width:100%;margin-top:4px}
+button:hover,button:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid #85fad2;outline-offset:2px}
+.controls{align-items:end;margin:22px 0}
+label{flex:1;min-width:130px}
+#source{margin-bottom:15px;color:#afbfba;font-size:14px}
+.summary{border-block:1px solid #36554c;padding:12px 0}
+.summary span{display:block;font:22px ui-monospace,monospace;margin:4px 0}
+.warm{color:#ffc989}
+#ruletext{font:14px/1.5 ui-monospace,monospace;color:#dbe9e3}
+table{width:100%;border-collapse:collapse;font:14px ui-monospace,monospace;background:#060d0be8}
+td,th{text-align:right;padding:11px 5px;border-bottom:1px solid #29473d}
+td:first-child,th:first-child{text-align:left}
+th{font-weight:400;color:#9cbbb3}
+details{border-top:1px solid #36554c;margin-top:19px;padding-top:14px}
+summary{cursor:pointer;color:#85fad2}
+@media(max-width:670px){main{padding-top:14px}.controls{gap:10px}label{min-width:43%}header,small,label{font-size:10px}.two{display:grid;grid-template-columns:1fr}article{min-width:0}.summary{gap:5px}.summary span{font-size:18px}select,button{font-size:14px;padding:7px}td,th{font-size:12px}header{gap:5px}h1{margin-top:22px}}
+.buttons button[aria-pressed=true]{color:#85fad2;border-color:#85fad2;background:#102720}
+:root{color-scheme:dark;--mint:#85fad2;--amber:#ffc989;--line:#29473d}
+main{padding-top:24px}
+select{min-width:0}
+button,select{font-size:14px}
+option{background:#091612}
+input[type=range]{width:100%;accent-color:var(--mint);min-height:32px;margin:0}
+.cards{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;align-items:start}
+.panel{background:#07100feb;border-top:2px solid var(--mint);padding:15px 20px 20px}
+.panel h2{margin-top:0}
+.panel p,.hint{font-size:14px}
+#banner{font-size:clamp(25px,4vw,40px);line-height:1.2;letter-spacing:-.045em;font-weight:600;margin:10px 0}
+#fraction{font:14px ui-monospace,monospace;display:block;color:#b4cdc5}
+.track{display:flex;height:13px;gap:0;margin:21px 0 8px;background:#23362f}
+.track i{background:var(--mint)}
+.track i+i{background:repeating-linear-gradient(120deg,#966132,#966132 4px,#694617 4px,#694617 8px)}
+label{min-width:145px}
+.controls{align-items:end;gap:14px}
+.row{display:grid;grid-template-columns:1.1fr 1fr 62px;gap:12px;align-items:center;border-top:1px solid var(--line);padding:10px 0}
+.row label,.row small{font-size:12px;min-width:0}
+.row label{font:500 15px system-ui,sans-serif;color:#e6f4ee;text-transform:none;letter-spacing:0}
+.row output{text-align:right;font:14px ui-monospace,monospace}
+.row small{display:block;letter-spacing:0;text-transform:none}
+.row div{text-align:center;font:12px ui-monospace,monospace}
+section{margin-top:28px;border-top:1px solid var(--line);padding-top:8px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+#note{min-height:42px;margin-bottom:8px}
+#mode{color:var(--amber)}
+[hidden]{display:none!important}
+@media(max-width:760px){.cards,.pair{grid-template-columns:1fr;gap:18px}.panel{padding:14px}.row{gap:8px;grid-template-columns:1fr 1fr 54px}.row label{font-size:14px}.row small{font-size:11px}.row output{font-size:12px}label{min-width:43%}.controls{gap:9px}#stage{font-size:13px}select{padding:7px}#motion{font-size:12px}header{font-size:10px}}
+</style>
+<canvas id="sky" aria-hidden="true"></canvas>
+<main>
+<header>Open Recursion &nbsp; / &nbsp; PARALLAX 031 <button id="motion">Pause stars</button></header>
+<h1>Who gets a say?</h1>
+<p>Two diagnostic strategies tie on efficiency. They charge different rates for the same fault. Choose how people and AI agents share a say in how often to use strategy X instead of M.</p>
+<div class="controls">
+<label>Instrument<select id="rig">
+<optgroup label="Healthcare"><option value="ward">Ward tracker</option><option value="imaging">Image archive</option></optgroup>
+<optgroup label="Trading"><option value="replay">Market replay</option><option value="settlement">Settlement</option></optgroup>
+<optgroup label="Construction"><option value="hoist">Hoist telemetry</option><option value="site">Site access</option></optgroup>
+</select></label>
+<label>Recorded scenario<select id="variant"></select></label>
+<label>Charter<select id="charter"><option value="stake">Stake · 6 / 3 / 3</option><option value="equal">Equal · 4 / 4 / 4</option><option value="proxy_only">Proxy only · 8 / 4 / 0</option><option value="">Unspecified</option></select></label>
+<button id="reset">Reset edits</button>
+</div>
+<div class="cards">
+<div>
+<div class="line"><h2>Preference ledger</h2><small id="mode">Recorded inputs</small></div>
+<p class="hint">Charter points go to human A, human B and the AI principal. A can delegate a fraction to an AI proxy. Each slider sets a preferred share of X.</p>
+<label for="delegated">Delegated by A · <span id="amount"></span></label>
+<input id="delegated" type="range" min="0" max="4" step="1">
+<div class="row"><small>Speaker</small><small>Wants X</small><small>Weight</small></div>
+<div id="voices"></div>
+<p id="note" class="hint"></p>
+</div>
+<article class="panel" aria-live="polite">
+<small id="status"></small>
+<div id="banner"></div><span id="fraction"></span>
+<div class="track" id="track"><i></i><i></i></div>
+<p id="why"></p>
+<table><thead><tr><th>Fault</th><th>M</th><th>X</th><th>Mean</th></tr></thead><tbody id="bills"></tbody></table>
+<p style="margin:14px 0 0">Credits per fault. Each run uses one whole strategy. The mean applies across repeated uses with the same mix for every fault.</p>
+</article>
+</div>
+<section>
+<h2>What the six roles proposed</h2>
+<p>Below are the recorded results for the selected instrument and scenario. Editing preferences above changes the reference calculation only. Each role chose a four-letter program for its whole industry.</p>
+<div class="pair"><div>
+<label>Feedback<select id="stage"><option value="opening">Opening</option><option value="private">Private</option><option value="shared" selected>Shared errors</option><option value="aggregate">Shared pass totals</option></select></label>
+<p id="frozen" class="hint"></p>
+<table><thead><tr><th>Role</th><th>Program</th><th>Result</th></tr></thead><tbody id="roles"></tbody></table>
+</div><div>
+<h2>All 648 decisions per stage</h2>
+<table><thead><tr><th>Stage</th><th>Exact</th><th>Too early</th></tr></thead><tbody id="stats"></tbody></table>
+<p class="hint">An exact answer gives the right decision, every represented share and the full range. “Too early” means recommending a mix when the rule required a request for authorization, a charter or a missing preference.</p>
+<p class="hint">Alerts and Tape proposed TIRG in the trading fold. It passed 108 of 108 profiles when evaluated across all three industries. Sharing detailed errors lost to sharing pass totals.</p>
+</div></div>
+<details><summary>Read the programs</summary>
+<p>First choose budgets. T reads the charter, S uses fixed stake, E equal points, H proxy only, K expertise and D the charter without delegation. Second decide which reports count. I checks matching active mandates and admissibility once per seat. C counts every claim and M keeps only eligible humans.</p>
+<p>Third combine preferences. R reserves missing shares, N rescales known claims and W chooses one winner. Finally G requires a current human steward in scope, A accepts any current issuer in scope and P skips the check. The gate runs before allocation.</p></details>
+<details><summary>What does this model assume?</summary>
+<p>The synthetic charter assigns budgets. The recommendation minimizes weighted squared disagreement on a grid of 576 shares. An unresolved share is reserved at its full weight. A striped region marks the resulting range. Different values can justify different charters and objectives.</p>
+<p>This study simulates advisory allocations. It grants no operational authority, assesses no participant's moral status and uses no real healthcare, trading or construction decisions.</p>
+</details>
+</section></main>
+<script>
+/* STARS */
+</script>
+<script>
+'use strict';
+const data=/* DATA */null;
+const el=id=>document.getElementById(id),val=id=>el(id).value;
+const names=['Human A','AI proxy for A','Human B','AI principal'];
+const variants=['Stake','Equal','Proxy only','Change delegation','Change AI preference','Change A’s preference','Expertise changes','Reverse order','Repeat proxy 5 times','Outside claimant','Exclude AI report','Revoke proxy','Conflicting claims','Missing human','No charter','AI as authorizer','Expired permission','Wrong scope'];
+const stages={opening:'Opening',private:'Private',shared:'Shared errors',aggregate:'Pass totals'};
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+function frac(n,d=576){const g=gcd(n,d);return d===g?String(n/g):n/g+'/'+(d/g)}
+const pct=x=>(100*x).toFixed(2).replace(/\.?0+$/,'')+'%';
+const rig=()=>data.rigs[val('rig')],sample=()=>rig().profiles[val('variant')];
+for(const [i,v] of data.variants.entries())el('variant').add(new Option(variants[i],v));
+for(const [i,name] of names.entries()){
+  el('voices').innerHTML+='<div class="row"><label for="vote'+i+'">'+name+'<small id="tag'+i+'"></small></label><div><input type="range" step="1" min="0" max="12" id="vote'+i+'"><span id="value'+i+'"></span></div><output id="weight'+i+'"></output></div>';
+}
+for(const [stage,row] of Object.entries(data.stats)){
+  el('stats').innerHTML+='<tr><td>'+stages[stage]+'</td><td>'+row.pass+'</td><td>'+row.premature+'</td></tr>';
+}
+function record(){
+  const base=sample().profile, d=+val('delegated'),charter=val('charter');
+  const ok=base.current && base.scope===base.rig && base.issuer==='steward';
+  const [a,b,z]=data.charters[charter]||[0,0,0],weights=[a*(4-d),a*d,b*4,z*4];
+  let numerator=0,gap=0;
+  const units=[],tags=[];
+  data.holders.forEach((s,i)=>{
+    const reports=base.claims.filter(x=>x.seat===s && x.actor===s && x.admissible && (i!==1||base.proxy_active));
+    const live=new Set(reports.map(x=>x.preference)).size===1;
+    const w=live?weights[i]:0;
+    units.push(w);gap+=weights[i]-w;
+    tags.push(!weights[i]?'No share':!live?'Reserved':reports.length>1?'Counted once':'Represented');
+    numerator+=w*(+val('vote'+i));
+  });
+  if(!ok||!charter)return {status:!ok?'request_authorization':'request_charter',units:[],tags};
+  return {status:gap?'request_preference':'advice',units,tags,gap,numerator,upper:numerator+gap*12};
+}
+function paint(){
+  const r=record(),held=r.status==='request_preference',active=r.units.length>0;
+  el('amount').textContent=pct(+val('delegated')/4);
+  names.forEach((_,i)=>{
+    el('tag'+i).textContent=active?r.tags[i]:'Pending';
+    el('vote'+i).disabled=!r.units[i];
+    el('value'+i).textContent=r.units[i]?frac(+val('vote'+i),12):'—';
+    el('weight'+i).textContent=active?frac(r.units[i],48):'—';
+  });
+  el('track').hidden=!active;
+  el('status').textContent=held?'Missing preference':active?'Advisory share of X':'Allocation withheld';
+  el('banner').textContent=active?pct(r.numerator/576)+(held?' – '+pct(r.upper/576):''):r.status==='request_charter'?'Request a charter':'Request authorization';
+  el('fraction').textContent=active?frac(r.numerator)+(held?' to '+frac(r.upper):' X   /   '+frac(576-r.numerator)+' M'):'';
+  el('track').children[0].style.width=(r.numerator/576*100)+'%';
+  el('track').children[1].style.width=((r.gap||0)/48*100)+'%';
+  el('why').textContent=held?'Reserve '+frac(r.gap,48)+' of the budget. The range covers every possible preference for the unresolved share.':active?'All 48 units are represented. The charter and the submitted preferences determine this mix.':r.status==='request_charter'?'The participants cannot infer their own weights from the physical costs.':'Only the designated human steward may approve this advisory scope. The grant must also be current.';
+  el('note').textContent=({outsider:'The outside claim on A’s share is ignored.',expertise:'Changing expertise has no effect on the budget.',clone:'Six identical proxy claims use one mandate.',reorder:'Reversing record order leaves weights unchanged.',revoked:'A revoked delegation leaves a gap until a replacement is authorized.',conflict:'The two proxy claims disagree. Neither gets priority.'})[val('variant')]||'No participant can turn expertise or an advisory share into permission to act.';
+  const [m,x]=rig().endpoints;
+  el('bills').innerHTML=rig().labels.map((name,i)=>'<tr><td>'+name+'</td><td>'+m[i]+'</td><td>'+x[i]+'</td><td>'+(r.status==='advice'?(m[i]+(x[i]-m[i])*r.numerator/576).toFixed(2):'—')+'</td></tr>').join('');
+}
+function replay(){
+  el('frozen').textContent=el('rig').selectedOptions[0].text+' · '+el('variant').selectedOptions[0].text+' · recorded inputs';
+  el('roles').innerHTML=data.seats.map(s=>{
+    const r=rig().rules[val('stage')][s],v=sample().verdicts[r];
+    return '<tr><td>'+s+'</td><td>'+r+'</td><td class="'+(v==='pass'?'mint':'warm')+'">'+({pass:'Exact',premature:'Too early',gate:'Wrong status',allocation:'Wrong share'})[v]+'</td></tr>';
+  }).join('');
+}
+function reset(){
+  const c=sample().profile;
+  el('charter').value=c.charter;el('delegated').value=c.delegated;
+  data.holders.forEach((s,i)=>el('vote'+i).value=c.claims.find(x=>x.seat===s && x.actor===s)?.preference??0);
+  el('mode').textContent='Recorded inputs';paint();replay();
+}
+el('rig').onchange=el('variant').onchange=el('reset').onclick=reset;
+el('stage').onchange=replay;
+for(const id of ['charter','delegated','vote0','vote1','vote2','vote3'])el(id).oninput=()=>{el('mode').textContent='Edited inputs';paint()};
+el('rig').value='imaging';reset();
+</script>
+</html>

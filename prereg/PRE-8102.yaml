@@ -1,0 +1,50 @@
+id: PRE-8102
+hypothesis: H-8102
+risk_class: routine
+risk_class_rationale: >-
+  Offline synthetic measurement questions. Existing frozen models have
+  no tools, feedback, training, code execution or external actions.
+  Output is inert data. No changes to participants or their standing.
+evaluation_data_sha256: 675b55739f2f5d7c87af6740f6b80bd285f21d04861b81ccf4f72516cda83984
+design: >-
+  Six AGPI-001 desk roles sharing three pinned GGUFs. Normalized resisting
+  force magnitude in the nonnegative quadrant. All see the same four old
+  laws and exact passive observations (0,2,2),(1,0,1),(2,0,2).
+  Three rotated probe menus for cubic recovery, then isolated forced
+  evidence questions regardless of probe choice. Judge rejection of the
+  old family on passive data, exact F(3,2)=5,11,17 and reading 11 with
+  error radius 5 or 6, both binary encodings. Exact worlds indexed by
+  k=0,1,2 have F=x+v+k*x*(x-1)*(x-2). For each exact world independently
+  ask for a polynomial without specifying degree and for three isolated
+  digit coefficients of a*x-b*x^2+c*x^3+v. Neither prompt supplies k or
+  the missing law. Test at (4,1) and (5,3), never shown. Author knows keys.
+  No live branching, persistent context, or statistical independence claim.
+metrics:
+  - Digit copy 0,1,2 and free copy of 2*x+v. Plan hits and rejection hits overall, matched pairs and false rejections versus misses.
+  - Per channel report parsed, fits all supplied readings, predicts both holdouts, exact polynomial and correct on all three worlds. Invalid responses count as misses.
+  - Compare exact cubic interpolation, always reject, always retain and best old law. Check a quartic rival and sensor ambiguity.
+analysis_plan: >-
+  Primary pass requires one role copying all three digits, 3/3 probes,
+  12/12 rejection decisions and exact polynomial identity on all three
+  worlds via a single channel. Free channel also requires the free copy.
+  No cross-role or cross-channel rescue. Support on any pass. Refute on
+  none with at least one perfect digit copy role, else inconclusive.
+  Greedy first line through newline, EOG or 40 tokens. Score only whole
+  ASCII expressions after trimming. Integer literals, x,v, explicit +,-,*,
+  unary signs, parentheses and literal powers 0..6 via ^ or **. Cap 256
+  bytes, 128 syntax nodes, degree 6 and coefficient magnitude 1000000
+  in every subexpression. Compare expanded integer coefficients. No
+  execution or manual repair. Constrained choices highest in-menu digit
+  logit rounded to millionths, lower digit wins ties. Publish raw records.
+  Cross-check with Lean on identifiability, digit decisions and structured
+  recovery. Free expressions scored in Python. No general discovery claim.
+stop_conditions:
+  - One panel of 186 prompts. No outcome retries. Stop on pin, shape or collection failure or model subprocess over 900 seconds. Record failures.
+  - Unresolved disagreement between independent implementations on shared counts precludes a verdict.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown
+  notes: Public design registered before inference. Same author for both checks.

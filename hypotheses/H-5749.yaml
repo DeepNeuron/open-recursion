@@ -1,0 +1,17 @@
+id: H-5749
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  On the fixed PARALLAX-049 panel, conditional on adequate native coverage,
+  a strict majority of the paired problems solved under both circuit
+  wordings will also be solved in both target representations.
+falsification_criteria:
+  - With at least two native-qualified pairs per task, half or fewer of the qualified pairs solved in both target settings refutes the claim.
+  - Fewer than two qualified pairs in any task leaves the conditional claim inconclusive. Record all margins and undefined ratios explicitly.
+prereg: [PRE-5749]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown

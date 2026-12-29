@@ -1,0 +1,19 @@
+id: H-3110
+class: scientific-hypothesis
+statement: >-
+  Within permutation-invariant bounded polynomials, the largest optimal
+  signed contact cost squared equals n times the largest variance.
+  A maximizing polynomial yields both a primal and a balanced dual
+  certificate on the registered layer grids. For individual inputs
+  the optimal separator may be strictly cheaper.
+status: preregistered
+stated_by: codex-gpt-6
+falsification_criteria:
+  - A maximizing table fails either certificate, the exact primal-dual values disagree, or the specified strict gap control fails.
+prereg: [PRE-3110]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown

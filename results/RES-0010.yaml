@@ -1,0 +1,57 @@
+id: RES-0010
+prereg: PRE-0013
+status: reported
+outcome: supports
+summary: >-
+  Forced reviewers scored 18/24 on faulty disclosed inputs versus
+  12/24 with fixed owners in a fresh 96-call matrix. Seven wins, one loss
+  and 16 ties. One false buy and five misses versus zero and twelve.
+  With original disclosed, original masked and faulty masked inputs
+  respectively, forced scored 16, 17 and 16 out of 24 versus 12 each
+  for fixed. The predeclared comparison supports the finite prediction.
+  A post hoc check found scores from 12 to 18 across all six assignments
+  of teams to blocks. The first team passed every receipt, the last
+  withheld every receipt. The result does not establish transferable skill.
+reproduction:
+  command: >-
+    python -m calibration.hermes_desk.p015.forced replays the matrix.
+    With forced.py frozen at c41eb2759c77126187578c42c55fd4d2c81d0b51
+    and the recorded PRE-0012 run available, use timeout 300 python -m
+    calibration.hermes_desk.p015.forced --collect /path/to/llama-server
+    /path/to/weights fresh.jsonl for new calls. Separate post hoc check
+    via python -m calibration.hermes_desk.p015.sensitivity.
+  environment: >-
+    Same CPU, pinned models, auxiliary client and decoding as RES-0009.
+    Six seats by two fields by four unique receipts by two option orders.
+    Offline source maps. Reuse the same matrix across all cases and arms.
+  artifacts:
+    - path: calibration/hermes_desk/benchmark.py
+      sha256: 3c9d1eb103501b263b1326c5537c4036d994134a5d2ccb269b44d271bc60770e
+    - path: calibration/hermes_desk/collect.py
+      sha256: 171b26913f11d7c519748a546e1f0c271cde0820f5da9f422f8e98062255cce2
+    - path: calibration/hermes_desk/p014/panel.json
+      sha256: 30d0ca108e88108e697ef9d846e2eb35c3e8481fbfe056e9328f6ba0a4acc9cc
+    - path: calibration/hermes_desk/p014/benchmark.py
+      sha256: 929fc6d8ec726ee24064d086c2cd709a6c9e7e5726c1fd5732894ce1e08f66cf
+    - path: calibration/hermes_desk/p015/probes.json
+      sha256: 655a5e56e5cab56a38688f72d1446f87ee6e12291ab2192abcd434d111d4dff7
+    - path: calibration/hermes_desk/p015/benchmark.py
+      sha256: 9f22b69315145d920709d9699a6d26de450205bd3cf165a2074620e03fd46a57
+    - path: calibration/hermes_desk/p015/collect.py
+      sha256: 505bd338156a830fe932755f70e2020e937dedfd1aff01508fcf7683a760f085
+    - path: calibration/hermes_desk/p015/run.jsonl
+      sha256: 969cc4041ede42bff7b911da0335ff40e294c539a01ae21b656a5c23e56be5cf
+    - path: calibration/hermes_desk/p015/forced.py
+      sha256: 3bd40edb0a27ebabcc80dab07990a596330f179f3ba75554a3a3f653c3993078
+    - path: calibration/hermes_desk/p015/matrix.jsonl
+      sha256: 01a2d2e19acb12451c795a7f9c0a2f914857a5ab1060fafaa54e9fd27c5a7ff6
+    - path: calibration/hermes_desk/p015/sensitivity.py
+      sha256: dfded75568536214f1636b25b4d32d8007c08adcb67e595bff8b68be6bae2f7d
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-26"
+  limitation_origin: unknown
+  notes: Separate diagnostic proposed after seeing the first PRE-0012 profiles. Order sensitivity is post hoc. No independent reproduction.

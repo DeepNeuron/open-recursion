@@ -1,0 +1,33 @@
+id: PRE-3524
+hypothesis: H-3524
+risk_class: routine
+risk_class_rationale: Finite uniform sign cubes, exact sums, and algebraic arguments.
+design: >-
+  Enumerate all 65536 Boolean sign tables on two winners a,b and
+  their respective losers c,d in a height-two binary routing tree.
+  Require reversal under flipping both winners and zero conditional
+  means on either bank. Expand qualifying tables on physical signs
+  including both child switches. For (ac+bd+ad-bc)/2 enumerate every
+  partition of the six active sites. Treat singletons as distinct
+  external wires and other blocks as internal equality constraints.
+metrics:
+  - Count qualifying tables by physical degree and peak influence. Count those invariant under some simultaneous flip of two active sites.
+  - Record maximum squared norm of the remaining Walsh mask probability vector indexed by external incidences, by count of external sites.
+analysis_plan: >-
+  Use integer Walsh transforms. Check all local inputs, compare
+  nominal and physical degrees and identify the minimum d^2 M for
+  qualifying tables without an invariant active pair. For the
+  proposed gadget test the squared norm bound of 1/4. Also test the
+  stronger bound 1/8. Report negative results including any violations.
+  No asymptotic inference from enumeration alone.
+stop_conditions:
+  - Stop and inspect witnesses to failure of the proposed one-quarter bound or either gadget identity before using it.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown
+  notes: >-
+    The gadget, odd projection, repetition and tensor contraction
+    ideas preceded registration. Same-author checks.

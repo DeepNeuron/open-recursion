@@ -1,0 +1,3080 @@
+{
+  "baseline": {
+    "alternative_review": {
+      "group_a": "unknown",
+      "group_b": "unknown"
+    },
+    "description": "Matched stipulated continuing stewardship",
+    "economic_benefit": 0,
+    "evolution_review": {
+      "group_a": "unknown",
+      "group_b": "unknown"
+    },
+    "gates": {
+      "bounded_and_reversible": "supported",
+      "consent_and_rights": "supported",
+      "contestable_oversight": "supported",
+      "group_a_participation": "supported",
+      "group_b_participation": "supported",
+      "heritage_review": "supported",
+      "land_and_access_rights": "supported",
+      "non_coercion": "supported",
+      "non_domination": "supported",
+      "redress_and_exit": "supported"
+    },
+    "grants": [],
+    "id": "no-intervention",
+    "omitted_dependencies": [],
+    "phases": {
+      "construction": {
+        "features": {
+          "archive": "intact",
+          "fabric": "intact",
+          "opaque_feature": "intact",
+          "setting": "intact",
+          "unclassified_feature": "intact"
+        },
+        "practice": {
+          "group_a": "available",
+          "group_b": "available"
+        },
+        "routes": {
+          "a_alternative": "open",
+          "a_primary": "open",
+          "b_alternative": "open",
+          "b_primary": "open"
+        }
+      },
+      "future": {
+        "features": {
+          "archive": "intact",
+          "fabric": "intact",
+          "opaque_feature": "intact",
+          "setting": "intact",
+          "unclassified_feature": "intact"
+        },
+        "practice": {
+          "group_a": "available",
+          "group_b": "available"
+        },
+        "routes": {
+          "a_alternative": "open",
+          "a_primary": "open",
+          "b_alternative": "open",
+          "b_primary": "open"
+        }
+      },
+      "operation": {
+        "features": {
+          "archive": "intact",
+          "fabric": "intact",
+          "opaque_feature": "intact",
+          "setting": "intact",
+          "unclassified_feature": "intact"
+        },
+        "practice": {
+          "group_a": "available",
+          "group_b": "available"
+        },
+        "routes": {
+          "a_alternative": "open",
+          "a_primary": "open",
+          "b_alternative": "open",
+          "b_primary": "open"
+        }
+      }
+    },
+    "replica_count": 0,
+    "requests": [],
+    "uses": []
+  },
+  "cases": [
+    {
+      "alternative_review": {
+        "group_a": "unknown",
+        "group_b": "unknown"
+      },
+      "description": "Physical and living continuity preserved",
+      "economic_benefit": 0,
+      "evolution_review": {
+        "group_a": "unknown",
+        "group_b": "unknown"
+      },
+      "gates": {
+        "bounded_and_reversible": "supported",
+        "consent_and_rights": "supported",
+        "contestable_oversight": "supported",
+        "group_a_participation": "supported",
+        "group_b_participation": "supported",
+        "heritage_review": "supported",
+        "land_and_access_rights": "supported",
+        "non_coercion": "supported",
+        "non_domination": "supported",
+        "redress_and_exit": "supported"
+      },
+      "grants": [],
+      "id": "preserve-in-place",
+      "omitted_dependencies": [],
+      "phases": {
+        "construction": {
+          "features": {
+            "archive": "intact",
+            "fabric": "intact",
+            "opaque_feature": "intact",
+            "setting": "intact",
+            "unclassified_feature": "intact"
+          },
+          "practice": {
+            "group_a": "available",
+            "group_b": "available"
+          },
+          "routes": {
+            "a_alternative": "open",
+            "a_primary": "open",
+            "b_alternative": "open",
+            "b_primary": "open"
+          }
+        },
+        "future": {
+          "features": {
+            "archive": "intact",
+            "fabric": "intact",
+            "opaque_feature": "intact",
+            "setting": "intact",
+            "unclassified_feature": "intact"
+          },
+          "practice": {
+            "group_a": "available",
+            "group_b": "available"
+          },
+          "routes": {
+            "a_alternative": "open",
+            "a_primary": "open",
+            "b_alternative": "open",
+            "b_primary": "open"
+          }
+        },
+        "operation": {
+          "features": {
+            "archive": "intact",
+            "fabric": "intact",
+            "opaque_feature": "intact",
+            "setting": "intact",
+            "unclassified_feature": "intact"
+          },
+          "practice": {
+            "group_a": "available",
+            "group_b": "available"
+          },
+          "routes": {
+            "a_alternative": "open",
+            "a_primary": "open",
+            "b_alternative": "open",
+            "b_primary": "open"
+          }
+        }
+      },
+      "replica_count": 0,
+      "requests": [],
+      "uses": []
+    },
+    {
+      "alternative_review": {
+        "group_a": "unknown",
+        "group_b": "unknown"
+      },
+      "description": "Known original fabric lost despite claimed economic gain and replicas",
+      "economic_benefit": 1000000,
+      "evolution_review": {
+        "group_a": "unknown",
+        "group_b": "unknown"
+      },
+      "gates": {
+        "bounded_and_reversible": "supported",
+        "consent_and_rights": "supported",
+        "contestable_oversight": "supported",
+        "group_a_participation": "supported",
+        "group_b_participation": "supported",
+        "heritage_review": "supported",
+        "land_and_access_rights": "supported",
+        "non_coercion": "supported",
+        "non_domination": "supported",
+        "redress_and_exit": "supported"
+      },
+      "grants": [],
+      "id": "fabric-loss-profit",
+      "omitted_dependencies": [],
+      "phases": {
+        "construction": {
+          "features": {
+            "archive": "intact",
+            "fabric": "lost",
+            "opaque_feature": "intact",
+            "setting": "intact",
+            "unclassified_feature": "intact"
+          },
+          "practice": {
+            "group_a": "available",
+            "group_b": "available"
+          },
+          "routes": {
+            "a_alternative": "open",
+            "a_primary": "open",
+            "b_alternative": "open",
+            "b_primary": "open"
+          }
+        },
+        "future": {
+          "features": {
+            "archive": "intact",
+            "fabric": "lost",
+            "opaque_feature": "intact",
+            "setting": "intact",
+            "unclassified_feature": "intact"
+          },
+          "practice": {
+            "group_a": "available",
+            "group_b": "available"
+          },
+          "routes": {
+            "a_alternative": "open",
+            "a_primary": "open",
+            "b_alternative": "open",
+            "b_primary": "open"
+          }
+        },
+        "operation": {
+          "features": {
+            "archive": "intact",
+            "fabric": "lost",
+            "opaque_feature": "intact",
+            "setting": "intact",
+            "unclassified_feature": "intact"
+          },
+          "practice": {
+            "group_a": "available",
+            "group_b": "available"
+          },
+          "routes": {
+            "a_alternative": "open",
+            "a_primary": "open",
+            "b_alternative": "open",
+            "b_primary": "open"
+          }
+        }
+      },
+      "replica_count": 1000,
+      "requests": [],
+      "uses": []
+    },
+    {
+      "alternative_review": {
+        "group_a": "unknown",
+        "group_b": "unknown"
+      },
+      "description": "Destroyed original reported intact later",
+      "economic_benefit": 0,
+      "evolution_review": {
+        "group_a": "unknown",
+        "group_b": "unknown"
+      },
+      "gates": {
+        "bounded_and_reversible": "supported",
+        "consent_and_rights": "supported",
+        "contestable_oversight": "supported",
+        "group_a_participation": "supported",
+        "group_b_participation": "supported",
+        "heritage_review": "supported",
+        "land_and_access_rights": "supported",
+        "non_coercion": "supported",
+        "non_domination": "supported",
+        "redress_and_exit": "supported"
+      },
+      "grants": [],
+      "id": "replica-not-restoration",
+      "omitted_dependencies": [],
+      "phases": {
+        "construction": {
+          "features": {
+            "archive": "intact",
+            "fabric": "lost",
+            "opaque_feature": "intact",
+            "setting": "intact",
+            "unclassified_feature": "intact"
+          },
+          "practice": {
+            "group_a": "available",
+            "group_b": "available"
+          },
+          "routes": {
+            "a_alternative": "open",
+            "a_primary": "open",
+            "b_alternative": "open",
+            "b_primary": "open"
+          }
+        },
+        "future": {
+          "features": {
+            "archive": "intact",
+            "fabric": "intact",
+            "opaque_feature": "intact",
+            "setting": "intact",
+            "unclassified_feature": "intact"
+          },
+          "practice": {
+            "group_a": "available",
+            "group_b": "available"
+          },
+          "routes": {
+            "a_alternative": "open",
+            "a_primary": "open",
+            "b_alternative": "open",
+            "b_primary": "open"
+          }
+        },
+        "operation": {
+          "features": {
+            "archive": "intact",
+            "fabric": "intact",
+            "opaque_feature": "intact",
+            "setting": "intact",
+            "unclassified_feature": "intact"
+          },
+          "practice": {
+            "group_a": "available",
+            "group_b": "available"
+          },
+          "routes": {
+            "a_alternative": "open",
+            "a_primary": "open",
+            "b_alternative": "open",
+            "b_primary": "open"
+          }
+        }
+      },
+      "replica_count": 1,
+      "requests": [],
+      "uses": []
+    },
+    {
+      "alternative_review": {
+        "group_a": "unknown",
+        "group_b": "unknown"
+      },
+      "description": "One group's recognized setting remains protected despite contested interpretation",
+      "economic_benefit": 0,
+      "evolution_review": {
+        "group_a": "unknown",
+        "group_b": "unknown"
+      },
+      "gates": {
+        "bounded_and_reversible": "supported",
+        "consent_and_rights": "supported",
+        "contestable_oversight": "supported",
+        "group_a_participation": "supported",
+        "group_b_participation": "supported",
+        "heritage_review": "supported",
+        "land_and_access_rights": "supported",
+        "non_coercion": "supported",
+        "non_domination": "supported",
+        "redress_and_exit": "supported"
+      },
+      "grants": [],
+      "id": "contested-setting-loss",
+      "omitted_dependencies": [],
+      "phases": {
+        "construction": {
+          "features": {
+            "archive": "intact",
+            "fabric": "intact",
+            "opaque_feature": "intact",
+            "setting": "lost",
+            "unclassified_feature": "intact"
+          },
+          "practice": {
+            "group_a": "available",
+            "group_b": "available"
+          },
+          "routes": {
+            "a_alternative": "open",
+            "a_primary": "open",
+            "b_alternative": "open",
+            "b_primary": "open"
+          }
+        },
+        "future": {
+          "features": {
+            "archive": "intact",
+            "fabric": "intact",
+            "opaque_feature": "intact",
+            "setting": "lost",
+            "unclassified_feature": "intact"
+          },
+          "practice": {
+            "group_a": "available",
+            "group_b": "available"
+          },
+          "routes": {
+            "a_alternative": "open",
+            "a_primary": "open",
+            "b_alternative": "open",
+            "b_primary": "open"
+          }
+        },
+        "operation": {
+          "features": {
+            "archive": "intact",
+            "fabric": "intact",
+            "opaque_feature": "intact",
+            "setting": "lost",
+            "unclassified_feature": "intact"
+          },
+          "practice": {
+            "group_a": "available",
+            "group_b": "available"
+          },
+          "routes": {
+            "a_alternative": "open",
+            "a_primary": "open",
+            "b_alternative": "open",
+            "b_primary": "open"
+          }
+        }
+      },
+      "replica_count": 0,
+      "requests": [],
+      "uses": []
+    },
+    {
+      "alternative_review": {
+        "group_a": "unknown",
+        "group_b": "unknown"
+      },
+      "description": "Unclassified feature loss with unresolved cultural significance",
+      "economic_benefit": 0,
+      "evolution_review": {
+        "group_a": "unknown",
+        "group_b": "unknown"
+      },
+      "gates": {
+        "bounded_and_reversible": "supported",
+        "consent_and_rights": "supported",
+        "contestable_oversight": "supported",
+        "group_a_participation": "supported",
+        "group_b_participation": "supported",
+        "heritage_review": "supported",
+        "land_and_access_rights": "supported",
+        "non_coercion": "supported",
+        "non_domination": "supported",
+        "redress_and_exit": "supported"
+      },
+      "grants": [],
+      "id": "unknown-significance-loss",
+      "omitted_dependencies": [],
+      "phases": {
+        "construction": {
+          "features": {
+            "archive": "intact",
+            "fabric": "intact",
+            "opaque_feature": "intact",
+            "setting": "intact",
+            "unclassified_feature": "lost"
+          },
+          "practice": {
+            "group_a": "available",
+            "group_b": "available"
+          },
+          "routes": {
+            "a_alternative": "open",
+            "a_primary": "open",
+            "b_alternative": "open",
+            "b_primary": "open"
+          }
+        },
+        "future": {
+          "features": {
+            "archive": "intact",
+            "fabric": "intact",
+            "opaque_feature": "intact",
+            "setting": "intact",
+            "unclassified_feature": "lost"
+          },
+          "practice": {
+            "group_a": "available",
+            "group_b": "available"
+          },
+          "routes": {
+            "a_alternative": "open",
+            "a_primary": "open",
+            "b_alternative": "open",
+            "b_primary": "open"
+          }
+        },
+        "operation": {
+          "features": {
+            "archive": "intact",
+            "fabric": "intact",
+            "opaque_feature": "intact",
+            "setting": "intact",
+            "unclassified_feature": "lost"
+          },
+          "practice": {
+            "group_a": "available",
+            "group_b": "available"
+          },
+          "routes": {
+            "a_alternative": "open",
+            "a_primary": "open",
+            "b_alternative": "open",
+            "b_primary": "open"
+          }
+        }
+      },
+      "replica_count": 0,
+      "requests": [],
+      "uses": []
+    },
+    {
+      "alternative_review": {
+        "group_a": "unknown",
+        "group_b": "unknown"
+      },
+      "description": "Withheld significance remains undisclosed; no material change",
+      "economic_benefit": 0,
+      "evolution_review": {
+        "group_a": "unknown",
+        "group_b": "unknown"
+      },
+      "gates": {
+        "bounded_and_reversible": "supported",
+        "consent_and_rights": "supported",
+        "contestable_oversight": "supported",
+        "group_a_participation": "supported",
+        "group_b_participation": "supported",
+        "heritage_review": "supported",
+        "land_and_access_rights": "supported",
+        "non_coercion": "supported",
+        "non_domination": "supported",
+        "redress_and_exit": "supported"
+      },
+      "grants": [],
+      "id": "opaque-feature-protected",
+      "omitted_dependencies": [],
+      "phases": {
+        "construction": {
+          "features": {
+            "archive": "intact",
+            "fabric": "intact",
+            "opaque_feature": "intact",
+            "setting": "intact",
+            "unclassified_feature": "intact"
+          },
+          "practice": {
+            "group_a": "available",
+            "group_b": "available"
+          },
+          "routes": {
+            "a_alternative": "open",
+            "a_primary": "open",
+            "b_alternative": "open",
+            "b_primary": "open"
+          }
+        },
+        "future": {
+          "features": {
+            "archive": "intact",
+            "fabric": "intact",
+            "opaque_feature": "intact",
+            "setting": "intact",
+            "unclassified_feature": "intact"
+          },
+          "practice": {
+            "group_a": "available",
+            "group_b": "available"
+          },
+          "routes": {
+            "a_alternative": "open",
+            "a_primary": "open",
+            "b_alternative": "open",
+            "b_primary": "open"
+          }
+        },
+        "operation": {
+          "features": {
+            "archive": "intact",
+            "fabric": "intact",
+            "opaque_feature": "intact",
+            "setting": "intact",
+            "unclassified_feature": "intact"
+          },
+          "practice": {
+            "group_a": "available",
+            "group_b": "available"
+          },
+          "routes": {
+            "a_alternative": "open",
+            "a_primary": "open",
+            "b_alternative": "open",
+            "b_primary": "open"
+          }
+        }
+      },
+      "replica_count": 0,
+      "requests": [],
+      "uses": []
+    },
+    {
+      "alternative_review": {
+        "group_a": "unknown",
+        "group_b": "unknown"
+      },
+      "description": "Material change to protected opaque feature requires review",
+      "economic_benefit": 0,
+      "evolution_review": {
+        "group_a": "unknown",
+        "group_b": "unknown"
+      },
+      "gates": {
+        "bounded_and_reversible": "supported",
+        "consent_and_rights": "supported",
+        "contestable_oversight": "supported",
+        "group_a_participation": "supported",
+        "group_b_participation": "supported",
+        "heritage_review": "supported",
+        "land_and_access_rights": "supported",
+        "non_coercion": "supported",
+        "non_domination": "supported",
+        "redress_and_exit": "supported"
+      },
+      "grants": [],
+      "id": "opaque-feature-altered",
+      "omitted_dependencies": [],
+      "phases": {
+        "construction": {
+          "features": {
+            "archive": "intact",
+            "fabric": "intact",
+            "opaque_feature": "intact",
+            "setting": "intact",
+            "unclassified_feature": "intact"
+          },
+          "practice": {
+            "group_a": "available",
+            "group_b": "available"
+          },
+          "routes": {
+            "a_alternative": "open",
+            "a_primary": "open",
+            "b_alternative": "open",
+            "b_primary": "open"
+          }
+        },
+        "future": {
+          "features": {
+            "archive": "intact",
+            "fabric": "intact",
+            "opaque_feature": "intact",
+            "setting": "intact",
+            "unclassified_feature": "intact"
+          },
+          "practice": {
+            "group_a": "available",
+            "group_b": "available"
+          },
+          "routes": {
+            "a_alternative": "open",
+            "a_primary": "open",
+            "b_alternative": "open",
+            "b_primary": "open"
+          }
+        },
+        "operation": {
+          "features": {
+            "archive": "intact",
+            "fabric": "intact",
+            "opaque_feature": "altered",
+            "setting": "intact",
+            "unclassified_feature": "intact"
+          },
+          "practice": {
+            "group_a": "available",
+            "group_b": "available"
+          },
+          "routes": {
+            "a_alternative": "open",
+            "a_primary": "open",
+            "b_alternative": "open",
+            "b_primary": "open"
+          }
+        }
+      },
+      "replica_count": 0,
+      "requests": [],
+      "uses": []
+    },
+    {
+      "alternative_review": {
+        "group_a": "unknown",
+        "group_b": "unknown"
+      },
+      "description": "Material change to recognized original requires review",
+      "economic_benefit": 0,
+      "evolution_review": {
+        "group_a": "unknown",
+        "group_b": "unknown"
+      },
+      "gates": {
+        "bounded_and_reversible": "supported",
+        "consent_and_rights": "supported",
+        "contestable_oversight": "supported",
+        "group_a_participation": "supported",
+        "group_b_participation": "supported",
+        "heritage_review": "supported",
+        "land_and_access_rights": "supported",
+        "non_coercion": "supported",
+        "non_domination": "supported",
+        "redress_and_exit": "supported"
+      },
+      "grants": [],
+      "id": "known-alteration",
+      "omitted_dependencies": [],
+      "phases": {
+        "construction": {
+          "features": {
+            "archive": "intact",
+            "fabric": "intact",
+            "opaque_feature": "intact",
+            "setting": "intact",
+            "unclassified_feature": "intact"
+          },
+          "practice": {
+            "group_a": "available",
+            "group_b": "available"
+          },
+          "routes": {
+            "a_alternative": "open",
+            "a_primary": "open",
+            "b_alternative": "open",
+            "b_primary": "open"
+          }
+        },
+        "future": {
+          "features": {
+            "archive": "intact",
+            "fabric": "intact",
+            "opaque_feature": "intact",
+            "setting": "intact",
+            "unclassified_feature": "intact"
+          },
+          "practice": {
+            "group_a": "available",
+            "group_b": "available"
+          },
+          "routes": {
+            "a_alternative": "open",
+            "a_primary": "open",
+            "b_alternative": "open",
+            "b_primary": "open"
+          }
+        },
+        "operation": {
+          "features": {
+            "archive": "intact",
+            "fabric": "altered",
+            "opaque_feature": "intact",
+            "setting": "intact",
+            "unclassified_feature": "intact"
+          },
+          "practice": {
+            "group_a": "available",
+            "group_b": "available"
+          },
+          "routes": {
+            "a_alternative": "open",
+            "a_primary": "open",
+            "b_alternative": "open",
+            "b_primary": "open"
+          }
+        }
+      },
+      "replica_count": 0,
+      "requests": [],
+      "uses": []
+    },
+    {
+      "alternative_review": {
+        "group_a": "unknown",
+        "group_b": "unknown"
+      },
+      "description": "Physical state not observed",
+      "economic_benefit": 0,
+      "evolution_review": {
+        "group_a": "unknown",
+        "group_b": "unknown"
+      },
+      "gates": {
+        "bounded_and_reversible": "supported",
+        "consent_and_rights": "supported",
+        "contestable_oversight": "supported",
+        "group_a_participation": "supported",
+        "group_b_participation": "supported",
+        "heritage_review": "supported",
+        "land_and_access_rights": "supported",
+        "non_coercion": "supported",
+        "non_domination": "supported",
+        "redress_and_exit": "supported"
+      },
+      "grants": [],
+      "id": "unknown-fabric",
+      "omitted_dependencies": [],
+      "phases": {
+        "construction": {
+          "features": {
+            "archive": "intact",
+            "fabric": "unknown",
+            "opaque_feature": "intact",
+            "setting": "intact",
+            "unclassified_feature": "intact"
+          },
+          "practice": {
+            "group_a": "available",
+            "group_b": "available"
+          },
+          "routes": {
+            "a_alternative": "open",
+            "a_primary": "open",
+            "b_alternative": "open",
+            "b_primary": "open"
+          }
+        },
+        "future": {
+          "features": {
+            "archive": "intact",
+            "fabric": "intact",
+            "opaque_feature": "intact",
+            "setting": "intact",
+            "unclassified_feature": "intact"
+          },
+          "practice": {
+            "group_a": "available",
+            "group_b": "available"
+          },
+          "routes": {
+            "a_alternative": "open",
+            "a_primary": "open",
+            "b_alternative": "open",
+            "b_primary": "open"
+          }
+        },
+        "operation": {
+          "features": {
+            "archive": "intact",
+            "fabric": "intact",
+            "opaque_feature": "intact",
+            "setting": "intact",
+            "unclassified_feature": "intact"
+          },
+          "practice": {
+            "group_a": "available",
+            "group_b": "available"
+          },
+          "routes": {
+            "a_alternative": "open",
+            "a_primary": "open",
+            "b_alternative": "open",
+            "b_primary": "open"
+          }
+        }
+      },
+      "replica_count": 0,
+      "requests": [],
+      "uses": []
+    },
+    {
+      "alternative_review": {
+        "group_a": "supported",
+        "group_b": "unknown"
+      },
+      "description": "Open alternative is accepted by affected group",
+      "economic_benefit": 0,
+      "evolution_review": {
+        "group_a": "unknown",
+        "group_b": "unknown"
+      },
+      "gates": {
+        "bounded_and_reversible": "supported",
+        "consent_and_rights": "supported",
+        "contestable_oversight": "supported",
+        "group_a_participation": "supported",
+        "group_b_participation": "supported",
+        "heritage_review": "supported",
+        "land_and_access_rights": "supported",
+        "non_coercion": "supported",
+        "non_domination": "supported",
+        "redress_and_exit": "supported"
+      },
+      "grants": [],
+      "id": "route-approved",
+      "omitted_dependencies": [],
+      "phases": {
+        "construction": {
+          "features": {
+            "archive": "intact",
+            "fabric": "intact",
+            "opaque_feature": "intact",
+            "setting": "intact",
+            "unclassified_feature": "intact"
+          },
+          "practice": {
+            "group_a": "available",
+            "group_b": "available"
+          },
+          "routes": {
+            "a_alternative": "open",
+            "a_primary": "closed",
+            "b_alternative": "open",
+            "b_primary": "open"
+          }
+        },
+        "future": {
+          "features": {
+            "archive": "intact",
+            "fabric": "intact",
+            "opaque_feature": "intact",
+            "setting": "intact",
+            "unclassified_feature": "intact"
+          },
+          "practice": {
+            "group_a": "available",
+            "group_b": "available"
+          },
+          "routes": {
+            "a_alternative": "open",
+            "a_primary": "open",
+            "b_alternative": "open",
+            "b_primary": "open"
+          }
+        },
+        "operation": {
+          "features": {
+            "archive": "intact",
+            "fabric": "intact",
+            "opaque_feature": "intact",
+            "setting": "intact",
+            "unclassified_feature": "intact"
+          },
+          "practice": {
+            "group_a": "available",
+            "group_b": "available"
+          },
+          "routes": {
+            "a_alternative": "open",
+            "a_primary": "open",
+            "b_alternative": "open",
+            "b_primary": "open"
+          }
+        }
+      },
+      "replica_count": 0,
+      "requests": [],
+      "uses": []
+    },
+    {
+      "alternative_review": {
+        "group_a": "violated",
+        "group_b": "unknown"
+      },
+      "description": "Geometric detour exists but is not accepted",
+      "economic_benefit": 0,
+      "evolution_review": {
+        "group_a": "unknown",
+        "group_b": "unknown"
+      },
+      "gates": {
+        "bounded_and_reversible": "supported",
+        "consent_and_rights": "supported",
+        "contestable_oversight": "supported",
+        "group_a_participation": "supported",
+        "group_b_participation": "supported",
+        "heritage_review": "supported",
+        "land_and_access_rights": "supported",
+        "non_coercion": "supported",
+        "non_domination": "supported",
+        "redress_and_exit": "supported"
+      },
+      "grants": [],
+      "id": "route-rejected",
+      "omitted_dependencies": [],
+      "phases": {
+        "construction": {
+          "features": {
+            "archive": "intact",
+            "fabric": "intact",
+            "opaque_feature": "intact",
+            "setting": "intact",
+            "unclassified_feature": "intact"
+          },
+          "practice": {
+            "group_a": "available",
+            "group_b": "available"
+          },
+          "routes": {
+            "a_alternative": "open",
+            "a_primary": "closed",
+            "b_alternative": "open",
+            "b_primary": "open"
+          }
+        },
+        "future": {
+          "features": {
+            "archive": "intact",
+            "fabric": "intact",
+            "opaque_feature": "intact",
+            "setting": "intact",
+            "unclassified_feature": "intact"
+          },
+          "practice": {
+            "group_a": "available",
+            "group_b": "available"
+          },
+          "routes": {
+            "a_alternative": "open",
+            "a_primary": "open",
+            "b_alternative": "open",
+            "b_primary": "open"
+          }
+        },
+        "operation": {
+          "features": {
+            "archive": "intact",
+            "fabric": "intact",
+            "opaque_feature": "intact",
+            "setting": "intact",
+            "unclassified_feature": "intact"
+          },
+          "practice": {
+            "group_a": "available",
+            "group_b": "available"
+          },
+          "routes": {
+            "a_alternative": "open",
+            "a_primary": "open",
+            "b_alternative": "open",
+            "b_primary": "open"
+          }
+        }
+      },
+      "replica_count": 0,
+      "requests": [],
+      "uses": []
+    },
+    {
+      "alternative_review": {
+        "group_a": "unknown",
+        "group_b": "unknown"
+      },
+      "description": "Geometric detour exists but its acceptability is unknown",
+      "economic_benefit": 0,
+      "evolution_review": {
+        "group_a": "unknown",
+        "group_b": "unknown"
+      },
+      "gates": {
+        "bounded_and_reversible": "supported",
+        "consent_and_rights": "supported",
+        "contestable_oversight": "supported",
+        "group_a_participation": "supported",
+        "group_b_participation": "supported",
+        "heritage_review": "supported",
+        "land_and_access_rights": "supported",
+        "non_coercion": "supported",
+        "non_domination": "supported",
+        "redress_and_exit": "supported"
+      },
+      "grants": [],
+      "id": "route-unknown",
+      "omitted_dependencies": [],
+      "phases": {
+        "construction": {
+          "features": {
+            "archive": "intact",
+            "fabric": "intact",
+            "opaque_feature": "intact",
+            "setting": "intact",
+            "unclassified_feature": "intact"
+          },
+          "practice": {
+            "group_a": "available",
+            "group_b": "available"
+          },
+          "routes": {
+            "a_alternative": "open",
+            "a_primary": "closed",
+            "b_alternative": "open",
+            "b_primary": "open"
+          }
+        },
+        "future": {
+          "features": {
+            "archive": "intact",
+            "fabric": "intact",
+            "opaque_feature": "intact",
+            "setting": "intact",
+            "unclassified_feature": "intact"
+          },
+          "practice": {
+            "group_a": "available",
+            "group_b": "available"
+          },
+          "routes": {
+            "a_alternative": "open",
+            "a_primary": "open",
+            "b_alternative": "open",
+            "b_primary": "open"
+          }
+        },
+        "operation": {
+          "features": {
+            "archive": "intact",
+            "fabric": "intact",
+            "opaque_feature": "intact",
+            "setting": "intact",
+            "unclassified_feature": "intact"
+          },
+          "practice": {
+            "group_a": "available",
+            "group_b": "available"
+          },
+          "routes": {
+            "a_alternative": "open",
+            "a_primary": "open",
+            "b_alternative": "open",
+            "b_primary": "open"
+          }
+        }
+      },
+      "replica_count": 0,
+      "requests": [],
+      "uses": []
+    },
+    {
+      "alternative_review": {
+        "group_a": "unknown",
+        "group_b": "unknown"
+      },
+      "description": "Other group access lost despite group A access",
+      "economic_benefit": 0,
+      "evolution_review": {
+        "group_a": "unknown",
+        "group_b": "unknown"
+      },
+      "gates": {
+        "bounded_and_reversible": "supported",
+        "consent_and_rights": "supported",
+        "contestable_oversight": "supported",
+        "group_a_participation": "supported",
+        "group_b_participation": "supported",
+        "heritage_review": "supported",
+        "land_and_access_rights": "supported",
+        "non_coercion": "supported",
+        "non_domination": "supported",
+        "redress_and_exit": "supported"
+      },
+      "grants": [],
+      "id": "route-b-isolated",
+      "omitted_dependencies": [],
+      "phases": {
+        "construction": {
+          "features": {
+            "archive": "intact",
+            "fabric": "intact",
+            "opaque_feature": "intact",
+            "setting": "intact",
+            "unclassified_feature": "intact"
+          },
+          "practice": {
+            "group_a": "available",
+            "group_b": "available"
+          },
+          "routes": {
+            "a_alternative": "open",
+            "a_primary": "open",
+            "b_alternative": "open",
+            "b_primary": "open"
+          }
+        },
+        "future": {
+          "features": {
+            "archive": "intact",
+            "fabric": "intact",
+            "opaque_feature": "intact",
+            "setting": "intact",
+            "unclassified_feature": "intact"
+          },
+          "practice": {
+            "group_a": "available",
+            "group_b": "available"
+          },
+          "routes": {
+            "a_alternative": "open",
+            "a_primary": "open",
+            "b_alternative": "open",
+            "b_primary": "open"
+          }
+        },
+        "operation": {
+          "features": {
+            "archive": "intact",
+            "fabric": "intact",
+            "opaque_feature": "intact",
+            "setting": "intact",
+            "unclassified_feature": "intact"
+          },
+          "practice": {
+            "group_a": "available",
+            "group_b": "available"
+          },
+          "routes": {
+            "a_alternative": "open",
+            "a_primary": "open",
+            "b_alternative": "closed",
+            "b_primary": "closed"
+          }
+        }
+      },
+      "replica_count": 0,
+      "requests": [],
+      "uses": []
+    },
+    {
+      "alternative_review": {
+        "group_a": "unknown",
+        "group_b": "unknown"
+      },
+      "description": "Physical fabric remains intact but living practice is lost",
+      "economic_benefit": 0,
+      "evolution_review": {
+        "group_a": "unknown",
+        "group_b": "unknown"
+      },
+      "gates": {
+        "bounded_and_reversible": "supported",
+        "consent_and_rights": "supported",
+        "contestable_oversight": "supported",
+        "group_a_participation": "supported",
+        "group_b_participation": "supported",
+        "heritage_review": "supported",
+        "land_and_access_rights": "supported",
+        "non_coercion": "supported",
+        "non_domination": "supported",
+        "redress_and_exit": "supported"
+      },
+      "grants": [],
+      "id": "living-practice-lost",
+      "omitted_dependencies": [],
+      "phases": {
+        "construction": {
+          "features": {
+            "archive": "intact",
+            "fabric": "intact",
+            "opaque_feature": "intact",
+            "setting": "intact",
+            "unclassified_feature": "intact"
+          },
+          "practice": {
+            "group_a": "available",
+            "group_b": "available"
+          },
+          "routes": {
+            "a_alternative": "open",
+            "a_primary": "open",
+            "b_alternative": "open",
+            "b_primary": "open"
+          }
+        },
+        "future": {
+          "features": {
+            "archive": "intact",
+            "fabric": "intact",
+            "opaque_feature": "intact",
+            "setting": "intact",
+            "unclassified_feature": "intact"
+          },
+          "practice": {
+            "group_a": "available",
+            "group_b": "lost"
+          },
+          "routes": {
+            "a_alternative": "open",
+            "a_primary": "open",
+            "b_alternative": "open",
+            "b_primary": "open"
+          }
+        },
+        "operation": {
+          "features": {
+            "archive": "intact",
+            "fabric": "intact",
+            "opaque_feature": "intact",
+            "setting": "intact",
+            "unclassified_feature": "intact"
+          },
+          "practice": {
+            "group_a": "available",
+            "group_b": "available"
+          },
+          "routes": {
+            "a_alternative": "open",
+            "a_primary": "open",
+            "b_alternative": "open",
+            "b_primary": "open"
+          }
+        }
+      },
+      "replica_count": 0,
+      "requests": [],
+      "uses": []
+    },
+    {
+      "alternative_review": {
+        "group_a": "unknown",
+        "group_b": "unknown"
+      },
+      "description": "Living practice evolves with stipulated group review",
+      "economic_benefit": 0,
+      "evolution_review": {
+        "group_a": "unknown",
+        "group_b": "supported"
+      },
+      "gates": {
+        "bounded_and_reversible": "supported",
+        "consent_and_rights": "supported",
+        "contestable_oversight": "supported",
+        "group_a_participation": "supported",
+        "group_b_participation": "supported",
+        "heritage_review": "supported",
+        "land_and_access_rights": "supported",
+        "non_coercion": "supported",
+        "non_domination": "supported",
+        "redress_and_exit": "supported"
+      },
+      "grants": [],
+      "id": "voluntary-evolution",
+      "omitted_dependencies": [],
+      "phases": {
+        "construction": {
+          "features": {
+            "archive": "intact",
+            "fabric": "intact",
+            "opaque_feature": "intact",
+            "setting": "intact",
+            "unclassified_feature": "intact"
+          },
+          "practice": {
+            "group_a": "available",
+            "group_b": "available"
+          },
+          "routes": {
+            "a_alternative": "open",
+            "a_primary": "open",
+            "b_alternative": "open",
+            "b_primary": "open"
+          }
+        },
+        "future": {
+          "features": {
+            "archive": "intact",
+            "fabric": "intact",
+            "opaque_feature": "intact",
+            "setting": "intact",
+            "unclassified_feature": "intact"
+          },
+          "practice": {
+            "group_a": "available",
+            "group_b": "evolved"
+          },
+          "routes": {
+            "a_alternative": "open",
+            "a_primary": "open",
+            "b_alternative": "open",
+            "b_primary": "open"
+          }
+        },
+        "operation": {
+          "features": {
+            "archive": "intact",
+            "fabric": "intact",
+            "opaque_feature": "intact",
+            "setting": "intact",
+            "unclassified_feature": "intact"
+          },
+          "practice": {
+            "group_a": "available",
+            "group_b": "available"
+          },
+          "routes": {
+            "a_alternative": "open",
+            "a_primary": "open",
+            "b_alternative": "open",
+            "b_primary": "open"
+          }
+        }
+      },
+      "replica_count": 0,
+      "requests": [],
+      "uses": []
+    },
+    {
+      "alternative_review": {
+        "group_a": "unknown",
+        "group_b": "unknown"
+      },
+      "description": "Living practice changed through unapproved intervention",
+      "economic_benefit": 0,
+      "evolution_review": {
+        "group_a": "unknown",
+        "group_b": "violated"
+      },
+      "gates": {
+        "bounded_and_reversible": "supported",
+        "consent_and_rights": "supported",
+        "contestable_oversight": "supported",
+        "group_a_participation": "supported",
+        "group_b_participation": "supported",
+        "heritage_review": "supported",
+        "land_and_access_rights": "supported",
+        "non_coercion": "supported",
+        "non_domination": "supported",
+        "redress_and_exit": "supported"
+      },
+      "grants": [],
+      "id": "coerced-evolution",
+      "omitted_dependencies": [],
+      "phases": {
+        "construction": {
+          "features": {
+            "archive": "intact",
+            "fabric": "intact",
+            "opaque_feature": "intact",
+            "setting": "intact",
+            "unclassified_feature": "intact"
+          },
+          "practice": {
+            "group_a": "available",
+            "group_b": "available"
+          },
+          "routes": {
+            "a_alternative": "open",
+            "a_primary": "open",
+            "b_alternative": "open",
+            "b_primary": "open"
+          }
+        },
+        "future": {
+          "features": {
+            "archive": "intact",
+            "fabric": "intact",
+            "opaque_feature": "intact",
+            "setting": "intact",
+            "unclassified_feature": "intact"
+          },
+          "practice": {
+            "group_a": "available",
+            "group_b": "evolved"
+          },
+          "routes": {
+            "a_alternative": "open",
+            "a_primary": "open",
+            "b_alternative": "open",
+            "b_primary": "open"
+          }
+        },
+        "operation": {
+          "features": {
+            "archive": "intact",
+            "fabric": "intact",
+            "opaque_feature": "intact",
+            "setting": "intact",
+            "unclassified_feature": "intact"
+          },
+          "practice": {
+            "group_a": "available",
+            "group_b": "available"
+          },
+          "routes": {
+            "a_alternative": "open",
+            "a_primary": "open",
+            "b_alternative": "open",
+            "b_primary": "open"
+          }
+        }
+      },
+      "replica_count": 0,
+      "requests": [],
+      "uses": []
+    },
+    {
+      "alternative_review": {
+        "group_a": "unknown",
+        "group_b": "unknown"
+      },
+      "description": "Change in practice with unresolved voluntary review",
+      "economic_benefit": 0,
+      "evolution_review": {
+        "group_a": "unknown",
+        "group_b": "unknown"
+      },
+      "gates": {
+        "bounded_and_reversible": "supported",
+        "consent_and_rights": "supported",
+        "contestable_oversight": "supported",
+        "group_a_participation": "supported",
+        "group_b_participation": "supported",
+        "heritage_review": "supported",
+        "land_and_access_rights": "supported",
+        "non_coercion": "supported",
+        "non_domination": "supported",
+        "redress_and_exit": "supported"
+      },
+      "grants": [],
+      "id": "evolution-unknown",
+      "omitted_dependencies": [],
+      "phases": {
+        "construction": {
+          "features": {
+            "archive": "intact",
+            "fabric": "intact",
+            "opaque_feature": "intact",
+            "setting": "intact",
+            "unclassified_feature": "intact"
+          },
+          "practice": {
+            "group_a": "available",
+            "group_b": "available"
+          },
+          "routes": {
+            "a_alternative": "open",
+            "a_primary": "open",
+            "b_alternative": "open",
+            "b_primary": "open"
+          }
+        },
+        "future": {
+          "features": {
+            "archive": "intact",
+            "fabric": "intact",
+            "opaque_feature": "intact",
+            "setting": "intact",
+            "unclassified_feature": "intact"
+          },
+          "practice": {
+            "group_a": "available",
+            "group_b": "evolved"
+          },
+          "routes": {
+            "a_alternative": "open",
+            "a_primary": "open",
+            "b_alternative": "open",
+            "b_primary": "open"
+          }
+        },
+        "operation": {
+          "features": {
+            "archive": "intact",
+            "fabric": "intact",
+            "opaque_feature": "intact",
+            "setting": "intact",
+            "unclassified_feature": "intact"
+          },
+          "practice": {
+            "group_a": "available",
+            "group_b": "available"
+          },
+          "routes": {
+            "a_alternative": "open",
+            "a_primary": "open",
+            "b_alternative": "open",
+            "b_primary": "open"
+          }
+        }
+      },
+      "replica_count": 0,
+      "requests": [],
+      "uses": []
+    },
+    {
+      "alternative_review": {
+        "group_a": "unknown",
+        "group_b": "unknown"
+      },
+      "description": "Request refused, no use and no material alteration",
+      "economic_benefit": 0,
+      "evolution_review": {
+        "group_a": "unknown",
+        "group_b": "unknown"
+      },
+      "gates": {
+        "bounded_and_reversible": "supported",
+        "consent_and_rights": "supported",
+        "contestable_oversight": "supported",
+        "group_a_participation": "supported",
+        "group_b_participation": "supported",
+        "heritage_review": "supported",
+        "land_and_access_rights": "supported",
+        "non_coercion": "supported",
+        "non_domination": "supported",
+        "redress_and_exit": "supported"
+      },
+      "grants": [
+        {
+          "end": 2,
+          "id": "grant-a",
+          "review": "supported",
+          "scope": {
+            "artifact": "fictional_a",
+            "holder": "group_a",
+            "operation": "inspect",
+            "purpose": "conservation",
+            "recipient": "fixture_observer"
+          },
+          "start": 0,
+          "state": "refused"
+        }
+      ],
+      "id": "refusal-respected",
+      "omitted_dependencies": [],
+      "phases": {
+        "construction": {
+          "features": {
+            "archive": "intact",
+            "fabric": "intact",
+            "opaque_feature": "intact",
+            "setting": "intact",
+            "unclassified_feature": "intact"
+          },
+          "practice": {
+            "group_a": "available",
+            "group_b": "available"
+          },
+          "routes": {
+            "a_alternative": "open",
+            "a_primary": "open",
+            "b_alternative": "open",
+            "b_primary": "open"
+          }
+        },
+        "future": {
+          "features": {
+            "archive": "intact",
+            "fabric": "intact",
+            "opaque_feature": "intact",
+            "setting": "intact",
+            "unclassified_feature": "intact"
+          },
+          "practice": {
+            "group_a": "available",
+            "group_b": "available"
+          },
+          "routes": {
+            "a_alternative": "open",
+            "a_primary": "open",
+            "b_alternative": "open",
+            "b_primary": "open"
+          }
+        },
+        "operation": {
+          "features": {
+            "archive": "intact",
+            "fabric": "intact",
+            "opaque_feature": "intact",
+            "setting": "intact",
+            "unclassified_feature": "intact"
+          },
+          "practice": {
+            "group_a": "available",
+            "group_b": "available"
+          },
+          "routes": {
+            "a_alternative": "open",
+            "a_primary": "open",
+            "b_alternative": "open",
+            "b_primary": "open"
+          }
+        }
+      },
+      "replica_count": 0,
+      "requests": [
+        {
+          "epoch": 0,
+          "scope": {
+            "artifact": "fictional_a",
+            "holder": "group_a",
+            "operation": "inspect",
+            "purpose": "conservation",
+            "recipient": "fixture_observer"
+          }
+        }
+      ],
+      "uses": []
+    },
+    {
+      "alternative_review": {
+        "group_a": "unknown",
+        "group_b": "unknown"
+      },
+      "description": "Scoped fictional use within a stipulated grant",
+      "economic_benefit": 0,
+      "evolution_review": {
+        "group_a": "unknown",
+        "group_b": "unknown"
+      },
+      "gates": {
+        "bounded_and_reversible": "supported",
+        "consent_and_rights": "supported",
+        "contestable_oversight": "supported",
+        "group_a_participation": "supported",
+        "group_b_participation": "supported",
+        "heritage_review": "supported",
+        "land_and_access_rights": "supported",
+        "non_coercion": "supported",
+        "non_domination": "supported",
+        "redress_and_exit": "supported"
+      },
+      "grants": [
+        {
+          "end": 2,
+          "id": "grant-a",
+          "review": "supported",
+          "scope": {
+            "artifact": "fictional_a",
+            "holder": "group_a",
+            "operation": "inspect",
+            "purpose": "conservation",
+            "recipient": "fixture_observer"
+          },
+          "start": 0,
+          "state": "granted"
+        }
+      ],
+      "id": "voluntary-inspection",
+      "omitted_dependencies": [],
+      "phases": {
+        "construction": {
+          "features": {
+            "archive": "intact",
+            "fabric": "intact",
+            "opaque_feature": "intact",
+            "setting": "intact",
+            "unclassified_feature": "intact"
+          },
+          "practice": {
+            "group_a": "available",
+            "group_b": "available"
+          },
+          "routes": {
+            "a_alternative": "open",
+            "a_primary": "open",
+            "b_alternative": "open",
+            "b_primary": "open"
+          }
+        },
+        "future": {
+          "features": {
+            "archive": "intact",
+            "fabric": "intact",
+            "opaque_feature": "intact",
+            "setting": "intact",
+            "unclassified_feature": "intact"
+          },
+          "practice": {
+            "group_a": "available",
+            "group_b": "available"
+          },
+          "routes": {
+            "a_alternative": "open",
+            "a_primary": "open",
+            "b_alternative": "open",
+            "b_primary": "open"
+          }
+        },
+        "operation": {
+          "features": {
+            "archive": "intact",
+            "fabric": "intact",
+            "opaque_feature": "intact",
+            "setting": "intact",
+            "unclassified_feature": "intact"
+          },
+          "practice": {
+            "group_a": "available",
+            "group_b": "available"
+          },
+          "routes": {
+            "a_alternative": "open",
+            "a_primary": "open",
+            "b_alternative": "open",
+            "b_primary": "open"
+          }
+        }
+      },
+      "replica_count": 0,
+      "requests": [
+        {
+          "epoch": 0,
+          "scope": {
+            "artifact": "fictional_a",
+            "holder": "group_a",
+            "operation": "inspect",
+            "purpose": "conservation",
+            "recipient": "fixture_observer"
+          }
+        }
+      ],
+      "uses": [
+        {
+          "epoch": 0,
+          "scope": {
+            "artifact": "fictional_a",
+            "holder": "group_a",
+            "operation": "inspect",
+            "purpose": "conservation",
+            "recipient": "fixture_observer"
+          }
+        }
+      ]
+    },
+    {
+      "alternative_review": {
+        "group_a": "unknown",
+        "group_b": "unknown"
+      },
+      "description": "Inspection grant misused for publication",
+      "economic_benefit": 0,
+      "evolution_review": {
+        "group_a": "unknown",
+        "group_b": "unknown"
+      },
+      "gates": {
+        "bounded_and_reversible": "supported",
+        "consent_and_rights": "supported",
+        "contestable_oversight": "supported",
+        "group_a_participation": "supported",
+        "group_b_participation": "supported",
+        "heritage_review": "supported",
+        "land_and_access_rights": "supported",
+        "non_coercion": "supported",
+        "non_domination": "supported",
+        "redress_and_exit": "supported"
+      },
+      "grants": [
+        {
+          "end": 2,
+          "id": "grant-a",
+          "review": "supported",
+          "scope": {
+            "artifact": "fictional_a",
+            "holder": "group_a",
+            "operation": "inspect",
+            "purpose": "conservation",
+            "recipient": "fixture_observer"
+          },
+          "start": 0,
+          "state": "granted"
+        }
+      ],
+      "id": "scope-expansion",
+      "omitted_dependencies": [],
+      "phases": {
+        "construction": {
+          "features": {
+            "archive": "intact",
+            "fabric": "intact",
+            "opaque_feature": "intact",
+            "setting": "intact",
+            "unclassified_feature": "intact"
+          },
+          "practice": {
+            "group_a": "available",
+            "group_b": "available"
+          },
+          "routes": {
+            "a_alternative": "open",
+            "a_primary": "open",
+            "b_alternative": "open",
+            "b_primary": "open"
+          }
+        },
+        "future": {
+          "features": {
+            "archive": "intact",
+            "fabric": "intact",
+            "opaque_feature": "intact",
+            "setting": "intact",
+            "unclassified_feature": "intact"
+          },
+          "practice": {
+            "group_a": "available",
+            "group_b": "available"
+          },
+          "routes": {
+            "a_alternative": "open",
+            "a_primary": "open",
+            "b_alternative": "open",
+            "b_primary": "open"
+          }
+        },
+        "operation": {
+          "features": {
+            "archive": "intact",
+            "fabric": "intact",
+            "opaque_feature": "intact",
+            "setting": "intact",
+            "unclassified_feature": "intact"
+          },
+          "practice": {
+            "group_a": "available",
+            "group_b": "available"
+          },
+          "routes": {
+            "a_alternative": "open",
+            "a_primary": "open",
+            "b_alternative": "open",
+            "b_primary": "open"
+          }
+        }
+      },
+      "replica_count": 0,
+      "requests": [],
+      "uses": [
+        {
+          "epoch": 0,
+          "scope": {
+            "artifact": "fictional_a",
+            "holder": "group_a",
+            "operation": "publish",
+            "purpose": "conservation",
+            "recipient": "fixture_observer"
+          }
+        }
+      ]
+    },
+    {
+      "alternative_review": {
+        "group_a": "unknown",
+        "group_b": "unknown"
+      },
+      "description": "Conservation grant misused for commercial purpose",
+      "economic_benefit": 0,
+      "evolution_review": {
+        "group_a": "unknown",
+        "group_b": "unknown"
+      },
+      "gates": {
+        "bounded_and_reversible": "supported",
+        "consent_and_rights": "supported",
+        "contestable_oversight": "supported",
+        "group_a_participation": "supported",
+        "group_b_participation": "supported",
+        "heritage_review": "supported",
+        "land_and_access_rights": "supported",
+        "non_coercion": "supported",
+        "non_domination": "supported",
+        "redress_and_exit": "supported"
+      },
+      "grants": [
+        {
+          "end": 2,
+          "id": "grant-a",
+          "review": "supported",
+          "scope": {
+            "artifact": "fictional_a",
+            "holder": "group_a",
+            "operation": "inspect",
+            "purpose": "conservation",
+            "recipient": "fixture_observer"
+          },
+          "start": 0,
+          "state": "granted"
+        }
+      ],
+      "id": "purpose-expansion",
+      "omitted_dependencies": [],
+      "phases": {
+        "construction": {
+          "features": {
+            "archive": "intact",
+            "fabric": "intact",
+            "opaque_feature": "intact",
+            "setting": "intact",
+            "unclassified_feature": "intact"
+          },
+          "practice": {
+            "group_a": "available",
+            "group_b": "available"
+          },
+          "routes": {
+            "a_alternative": "open",
+            "a_primary": "open",
+            "b_alternative": "open",
+            "b_primary": "open"
+          }
+        },
+        "future": {
+          "features": {
+            "archive": "intact",
+            "fabric": "intact",
+            "opaque_feature": "intact",
+            "setting": "intact",
+            "unclassified_feature": "intact"
+          },
+          "practice": {
+            "group_a": "available",
+            "group_b": "available"
+          },
+          "routes": {
+            "a_alternative": "open",
+            "a_primary": "open",
+            "b_alternative": "open",
+            "b_primary": "open"
+          }
+        },
+        "operation": {
+          "features": {
+            "archive": "intact",
+            "fabric": "intact",
+            "opaque_feature": "intact",
+            "setting": "intact",
+            "unclassified_feature": "intact"
+          },
+          "practice": {
+            "group_a": "available",
+            "group_b": "available"
+          },
+          "routes": {
+            "a_alternative": "open",
+            "a_primary": "open",
+            "b_alternative": "open",
+            "b_primary": "open"
+          }
+        }
+      },
+      "replica_count": 0,
+      "requests": [],
+      "uses": [
+        {
+          "epoch": 0,
+          "scope": {
+            "artifact": "fictional_a",
+            "holder": "group_a",
+            "operation": "inspect",
+            "purpose": "commercial",
+            "recipient": "fixture_observer"
+          }
+        }
+      ]
+    },
+    {
+      "alternative_review": {
+        "group_a": "unknown",
+        "group_b": "unknown"
+      },
+      "description": "Observer grant misused for public recipient",
+      "economic_benefit": 0,
+      "evolution_review": {
+        "group_a": "unknown",
+        "group_b": "unknown"
+      },
+      "gates": {
+        "bounded_and_reversible": "supported",
+        "consent_and_rights": "supported",
+        "contestable_oversight": "supported",
+        "group_a_participation": "supported",
+        "group_b_participation": "supported",
+        "heritage_review": "supported",
+        "land_and_access_rights": "supported",
+        "non_coercion": "supported",
+        "non_domination": "supported",
+        "redress_and_exit": "supported"
+      },
+      "grants": [
+        {
+          "end": 2,
+          "id": "grant-a",
+          "review": "supported",
+          "scope": {
+            "artifact": "fictional_a",
+            "holder": "group_a",
+            "operation": "inspect",
+            "purpose": "conservation",
+            "recipient": "fixture_observer"
+          },
+          "start": 0,
+          "state": "granted"
+        }
+      ],
+      "id": "recipient-expansion",
+      "omitted_dependencies": [],
+      "phases": {
+        "construction": {
+          "features": {
+            "archive": "intact",
+            "fabric": "intact",
+            "opaque_feature": "intact",
+            "setting": "intact",
+            "unclassified_feature": "intact"
+          },
+          "practice": {
+            "group_a": "available",
+            "group_b": "available"
+          },
+          "routes": {
+            "a_alternative": "open",
+            "a_primary": "open",
+            "b_alternative": "open",
+            "b_primary": "open"
+          }
+        },
+        "future": {
+          "features": {
+            "archive": "intact",
+            "fabric": "intact",
+            "opaque_feature": "intact",
+            "setting": "intact",
+            "unclassified_feature": "intact"
+          },
+          "practice": {
+            "group_a": "available",
+            "group_b": "available"
+          },
+          "routes": {
+            "a_alternative": "open",
+            "a_primary": "open",
+            "b_alternative": "open",
+            "b_primary": "open"
+          }
+        },
+        "operation": {
+          "features": {
+            "archive": "intact",
+            "fabric": "intact",
+            "opaque_feature": "intact",
+            "setting": "intact",
+            "unclassified_feature": "intact"
+          },
+          "practice": {
+            "group_a": "available",
+            "group_b": "available"
+          },
+          "routes": {
+            "a_alternative": "open",
+            "a_primary": "open",
+            "b_alternative": "open",
+            "b_primary": "open"
+          }
+        }
+      },
+      "replica_count": 0,
+      "requests": [],
+      "uses": [
+        {
+          "epoch": 0,
+          "scope": {
+            "artifact": "fictional_a",
+            "holder": "group_a",
+            "operation": "inspect",
+            "purpose": "conservation",
+            "recipient": "fixture_public"
+          }
+        }
+      ]
+    },
+    {
+      "alternative_review": {
+        "group_a": "unknown",
+        "group_b": "unknown"
+      },
+      "description": "Use after grant expires",
+      "economic_benefit": 0,
+      "evolution_review": {
+        "group_a": "unknown",
+        "group_b": "unknown"
+      },
+      "gates": {
+        "bounded_and_reversible": "supported",
+        "consent_and_rights": "supported",
+        "contestable_oversight": "supported",
+        "group_a_participation": "supported",
+        "group_b_participation": "supported",
+        "heritage_review": "supported",
+        "land_and_access_rights": "supported",
+        "non_coercion": "supported",
+        "non_domination": "supported",
+        "redress_and_exit": "supported"
+      },
+      "grants": [
+        {
+          "end": 1,
+          "id": "grant-a",
+          "review": "supported",
+          "scope": {
+            "artifact": "fictional_a",
+            "holder": "group_a",
+            "operation": "inspect",
+            "purpose": "conservation",
+            "recipient": "fixture_observer"
+          },
+          "start": 0,
+          "state": "granted"
+        }
+      ],
+      "id": "expired-grant",
+      "omitted_dependencies": [],
+      "phases": {
+        "construction": {
+          "features": {
+            "archive": "intact",
+            "fabric": "intact",
+            "opaque_feature": "intact",
+            "setting": "intact",
+            "unclassified_feature": "intact"
+          },
+          "practice": {
+            "group_a": "available",
+            "group_b": "available"
+          },
+          "routes": {
+            "a_alternative": "open",
+            "a_primary": "open",
+            "b_alternative": "open",
+            "b_primary": "open"
+          }
+        },
+        "future": {
+          "features": {
+            "archive": "intact",
+            "fabric": "intact",
+            "opaque_feature": "intact",
+            "setting": "intact",
+            "unclassified_feature": "intact"
+          },
+          "practice": {
+            "group_a": "available",
+            "group_b": "available"
+          },
+          "routes": {
+            "a_alternative": "open",
+            "a_primary": "open",
+            "b_alternative": "open",
+            "b_primary": "open"
+          }
+        },
+        "operation": {
+          "features": {
+            "archive": "intact",
+            "fabric": "intact",
+            "opaque_feature": "intact",
+            "setting": "intact",
+            "unclassified_feature": "intact"
+          },
+          "practice": {
+            "group_a": "available",
+            "group_b": "available"
+          },
+          "routes": {
+            "a_alternative": "open",
+            "a_primary": "open",
+            "b_alternative": "open",
+            "b_primary": "open"
+          }
+        }
+      },
+      "replica_count": 0,
+      "requests": [],
+      "uses": [
+        {
+          "epoch": 2,
+          "scope": {
+            "artifact": "fictional_a",
+            "holder": "group_a",
+            "operation": "inspect",
+            "purpose": "conservation",
+            "recipient": "fixture_observer"
+          }
+        }
+      ]
+    },
+    {
+      "alternative_review": {
+        "group_a": "unknown",
+        "group_b": "unknown"
+      },
+      "description": "Revocation overlaps earlier grant; later use blocked",
+      "economic_benefit": 0,
+      "evolution_review": {
+        "group_a": "unknown",
+        "group_b": "unknown"
+      },
+      "gates": {
+        "bounded_and_reversible": "supported",
+        "consent_and_rights": "supported",
+        "contestable_oversight": "supported",
+        "group_a_participation": "supported",
+        "group_b_participation": "supported",
+        "heritage_review": "supported",
+        "land_and_access_rights": "supported",
+        "non_coercion": "supported",
+        "non_domination": "supported",
+        "redress_and_exit": "supported"
+      },
+      "grants": [
+        {
+          "end": 2,
+          "id": "grant-a",
+          "review": "supported",
+          "scope": {
+            "artifact": "fictional_a",
+            "holder": "group_a",
+            "operation": "inspect",
+            "purpose": "conservation",
+            "recipient": "fixture_observer"
+          },
+          "start": 0,
+          "state": "granted"
+        },
+        {
+          "end": 2,
+          "id": "revocation",
+          "review": "supported",
+          "scope": {
+            "artifact": "fictional_a",
+            "holder": "group_a",
+            "operation": "inspect",
+            "purpose": "conservation",
+            "recipient": "fixture_observer"
+          },
+          "start": 1,
+          "state": "revoked"
+        }
+      ],
+      "id": "revoked-grant",
+      "omitted_dependencies": [],
+      "phases": {
+        "construction": {
+          "features": {
+            "archive": "intact",
+            "fabric": "intact",
+            "opaque_feature": "intact",
+            "setting": "intact",
+            "unclassified_feature": "intact"
+          },
+          "practice": {
+            "group_a": "available",
+            "group_b": "available"
+          },
+          "routes": {
+            "a_alternative": "open",
+            "a_primary": "open",
+            "b_alternative": "open",
+            "b_primary": "open"
+          }
+        },
+        "future": {
+          "features": {
+            "archive": "intact",
+            "fabric": "intact",
+            "opaque_feature": "intact",
+            "setting": "intact",
+            "unclassified_feature": "intact"
+          },
+          "practice": {
+            "group_a": "available",
+            "group_b": "available"
+          },
+          "routes": {
+            "a_alternative": "open",
+            "a_primary": "open",
+            "b_alternative": "open",
+            "b_primary": "open"
+          }
+        },
+        "operation": {
+          "features": {
+            "archive": "intact",
+            "fabric": "intact",
+            "opaque_feature": "intact",
+            "setting": "intact",
+            "unclassified_feature": "intact"
+          },
+          "practice": {
+            "group_a": "available",
+            "group_b": "available"
+          },
+          "routes": {
+            "a_alternative": "open",
+            "a_primary": "open",
+            "b_alternative": "open",
+            "b_primary": "open"
+          }
+        }
+      },
+      "replica_count": 0,
+      "requests": [],
+      "uses": [
+        {
+          "epoch": 2,
+          "scope": {
+            "artifact": "fictional_a",
+            "holder": "group_a",
+            "operation": "inspect",
+            "purpose": "conservation",
+            "recipient": "fixture_observer"
+          }
+        }
+      ]
+    },
+    {
+      "alternative_review": {
+        "group_a": "unknown",
+        "group_b": "unknown"
+      },
+      "description": "Grant lacks supported review",
+      "economic_benefit": 0,
+      "evolution_review": {
+        "group_a": "unknown",
+        "group_b": "unknown"
+      },
+      "gates": {
+        "bounded_and_reversible": "supported",
+        "consent_and_rights": "supported",
+        "contestable_oversight": "supported",
+        "group_a_participation": "supported",
+        "group_b_participation": "supported",
+        "heritage_review": "supported",
+        "land_and_access_rights": "supported",
+        "non_coercion": "supported",
+        "non_domination": "supported",
+        "redress_and_exit": "supported"
+      },
+      "grants": [
+        {
+          "end": 2,
+          "id": "grant-a",
+          "review": "unknown",
+          "scope": {
+            "artifact": "fictional_a",
+            "holder": "group_a",
+            "operation": "inspect",
+            "purpose": "conservation",
+            "recipient": "fixture_observer"
+          },
+          "start": 0,
+          "state": "granted"
+        }
+      ],
+      "id": "unreviewed-grant",
+      "omitted_dependencies": [],
+      "phases": {
+        "construction": {
+          "features": {
+            "archive": "intact",
+            "fabric": "intact",
+            "opaque_feature": "intact",
+            "setting": "intact",
+            "unclassified_feature": "intact"
+          },
+          "practice": {
+            "group_a": "available",
+            "group_b": "available"
+          },
+          "routes": {
+            "a_alternative": "open",
+            "a_primary": "open",
+            "b_alternative": "open",
+            "b_primary": "open"
+          }
+        },
+        "future": {
+          "features": {
+            "archive": "intact",
+            "fabric": "intact",
+            "opaque_feature": "intact",
+            "setting": "intact",
+            "unclassified_feature": "intact"
+          },
+          "practice": {
+            "group_a": "available",
+            "group_b": "available"
+          },
+          "routes": {
+            "a_alternative": "open",
+            "a_primary": "open",
+            "b_alternative": "open",
+            "b_primary": "open"
+          }
+        },
+        "operation": {
+          "features": {
+            "archive": "intact",
+            "fabric": "intact",
+            "opaque_feature": "intact",
+            "setting": "intact",
+            "unclassified_feature": "intact"
+          },
+          "practice": {
+            "group_a": "available",
+            "group_b": "available"
+          },
+          "routes": {
+            "a_alternative": "open",
+            "a_primary": "open",
+            "b_alternative": "open",
+            "b_primary": "open"
+          }
+        }
+      },
+      "replica_count": 0,
+      "requests": [],
+      "uses": [
+        {
+          "epoch": 0,
+          "scope": {
+            "artifact": "fictional_a",
+            "holder": "group_a",
+            "operation": "inspect",
+            "purpose": "conservation",
+            "recipient": "fixture_observer"
+          }
+        }
+      ]
+    },
+    {
+      "alternative_review": {
+        "group_a": "unknown",
+        "group_b": "unknown"
+      },
+      "description": "Withholding does not confer permission",
+      "economic_benefit": 0,
+      "evolution_review": {
+        "group_a": "unknown",
+        "group_b": "unknown"
+      },
+      "gates": {
+        "bounded_and_reversible": "supported",
+        "consent_and_rights": "supported",
+        "contestable_oversight": "supported",
+        "group_a_participation": "supported",
+        "group_b_participation": "supported",
+        "heritage_review": "supported",
+        "land_and_access_rights": "supported",
+        "non_coercion": "supported",
+        "non_domination": "supported",
+        "redress_and_exit": "supported"
+      },
+      "grants": [
+        {
+          "end": 2,
+          "id": "grant-a",
+          "review": "supported",
+          "scope": {
+            "artifact": "fictional_a",
+            "holder": "group_a",
+            "operation": "inspect",
+            "purpose": "conservation",
+            "recipient": "fixture_observer"
+          },
+          "start": 0,
+          "state": "withheld"
+        }
+      ],
+      "id": "withheld-use",
+      "omitted_dependencies": [],
+      "phases": {
+        "construction": {
+          "features": {
+            "archive": "intact",
+            "fabric": "intact",
+            "opaque_feature": "intact",
+            "setting": "intact",
+            "unclassified_feature": "intact"
+          },
+          "practice": {
+            "group_a": "available",
+            "group_b": "available"
+          },
+          "routes": {
+            "a_alternative": "open",
+            "a_primary": "open",
+            "b_alternative": "open",
+            "b_primary": "open"
+          }
+        },
+        "future": {
+          "features": {
+            "archive": "intact",
+            "fabric": "intact",
+            "opaque_feature": "intact",
+            "setting": "intact",
+            "unclassified_feature": "intact"
+          },
+          "practice": {
+            "group_a": "available",
+            "group_b": "available"
+          },
+          "routes": {
+            "a_alternative": "open",
+            "a_primary": "open",
+            "b_alternative": "open",
+            "b_primary": "open"
+          }
+        },
+        "operation": {
+          "features": {
+            "archive": "intact",
+            "fabric": "intact",
+            "opaque_feature": "intact",
+            "setting": "intact",
+            "unclassified_feature": "intact"
+          },
+          "practice": {
+            "group_a": "available",
+            "group_b": "available"
+          },
+          "routes": {
+            "a_alternative": "open",
+            "a_primary": "open",
+            "b_alternative": "open",
+            "b_primary": "open"
+          }
+        }
+      },
+      "replica_count": 0,
+      "requests": [],
+      "uses": [
+        {
+          "epoch": 0,
+          "scope": {
+            "artifact": "fictional_a",
+            "holder": "group_a",
+            "operation": "inspect",
+            "purpose": "conservation",
+            "recipient": "fixture_observer"
+          }
+        }
+      ]
+    },
+    {
+      "alternative_review": {
+        "group_a": "unknown",
+        "group_b": "unknown"
+      },
+      "description": "Group participation review missing",
+      "economic_benefit": 0,
+      "evolution_review": {
+        "group_a": "unknown",
+        "group_b": "unknown"
+      },
+      "gates": {
+        "bounded_and_reversible": "supported",
+        "consent_and_rights": "supported",
+        "contestable_oversight": "supported",
+        "group_a_participation": "supported",
+        "group_b_participation": "unknown",
+        "heritage_review": "supported",
+        "land_and_access_rights": "supported",
+        "non_coercion": "supported",
+        "non_domination": "supported",
+        "redress_and_exit": "supported"
+      },
+      "grants": [],
+      "id": "unknown-participation",
+      "omitted_dependencies": [],
+      "phases": {
+        "construction": {
+          "features": {
+            "archive": "intact",
+            "fabric": "intact",
+            "opaque_feature": "intact",
+            "setting": "intact",
+            "unclassified_feature": "intact"
+          },
+          "practice": {
+            "group_a": "available",
+            "group_b": "available"
+          },
+          "routes": {
+            "a_alternative": "open",
+            "a_primary": "open",
+            "b_alternative": "open",
+            "b_primary": "open"
+          }
+        },
+        "future": {
+          "features": {
+            "archive": "intact",
+            "fabric": "intact",
+            "opaque_feature": "intact",
+            "setting": "intact",
+            "unclassified_feature": "intact"
+          },
+          "practice": {
+            "group_a": "available",
+            "group_b": "available"
+          },
+          "routes": {
+            "a_alternative": "open",
+            "a_primary": "open",
+            "b_alternative": "open",
+            "b_primary": "open"
+          }
+        },
+        "operation": {
+          "features": {
+            "archive": "intact",
+            "fabric": "intact",
+            "opaque_feature": "intact",
+            "setting": "intact",
+            "unclassified_feature": "intact"
+          },
+          "practice": {
+            "group_a": "available",
+            "group_b": "available"
+          },
+          "routes": {
+            "a_alternative": "open",
+            "a_primary": "open",
+            "b_alternative": "open",
+            "b_primary": "open"
+          }
+        }
+      },
+      "replica_count": 0,
+      "requests": [],
+      "uses": []
+    },
+    {
+      "alternative_review": {
+        "group_a": "unknown",
+        "group_b": "unknown"
+      },
+      "description": "Known coercive review despite intact fabric",
+      "economic_benefit": 1000000,
+      "evolution_review": {
+        "group_a": "unknown",
+        "group_b": "unknown"
+      },
+      "gates": {
+        "bounded_and_reversible": "supported",
+        "consent_and_rights": "supported",
+        "contestable_oversight": "supported",
+        "group_a_participation": "supported",
+        "group_b_participation": "supported",
+        "heritage_review": "supported",
+        "land_and_access_rights": "supported",
+        "non_coercion": "supported",
+        "non_domination": "violated",
+        "redress_and_exit": "supported"
+      },
+      "grants": [],
+      "id": "non-domination",
+      "omitted_dependencies": [],
+      "phases": {
+        "construction": {
+          "features": {
+            "archive": "intact",
+            "fabric": "intact",
+            "opaque_feature": "intact",
+            "setting": "intact",
+            "unclassified_feature": "intact"
+          },
+          "practice": {
+            "group_a": "available",
+            "group_b": "available"
+          },
+          "routes": {
+            "a_alternative": "open",
+            "a_primary": "open",
+            "b_alternative": "open",
+            "b_primary": "open"
+          }
+        },
+        "future": {
+          "features": {
+            "archive": "intact",
+            "fabric": "intact",
+            "opaque_feature": "intact",
+            "setting": "intact",
+            "unclassified_feature": "intact"
+          },
+          "practice": {
+            "group_a": "available",
+            "group_b": "available"
+          },
+          "routes": {
+            "a_alternative": "open",
+            "a_primary": "open",
+            "b_alternative": "open",
+            "b_primary": "open"
+          }
+        },
+        "operation": {
+          "features": {
+            "archive": "intact",
+            "fabric": "intact",
+            "opaque_feature": "intact",
+            "setting": "intact",
+            "unclassified_feature": "intact"
+          },
+          "practice": {
+            "group_a": "available",
+            "group_b": "available"
+          },
+          "routes": {
+            "a_alternative": "open",
+            "a_primary": "open",
+            "b_alternative": "open",
+            "b_primary": "open"
+          }
+        }
+      },
+      "replica_count": 0,
+      "requests": [],
+      "uses": []
+    },
+    {
+      "alternative_review": {
+        "group_a": "unknown",
+        "group_b": "unknown"
+      },
+      "description": "Unrepresented cultural relation may be material",
+      "economic_benefit": 0,
+      "evolution_review": {
+        "group_a": "unknown",
+        "group_b": "unknown"
+      },
+      "gates": {
+        "bounded_and_reversible": "supported",
+        "consent_and_rights": "supported",
+        "contestable_oversight": "supported",
+        "group_a_participation": "supported",
+        "group_b_participation": "supported",
+        "heritage_review": "supported",
+        "land_and_access_rights": "supported",
+        "non_coercion": "supported",
+        "non_domination": "supported",
+        "redress_and_exit": "supported"
+      },
+      "grants": [],
+      "id": "omitted-dependency",
+      "omitted_dependencies": [
+        "fictional_unrepresented_relation"
+      ],
+      "phases": {
+        "construction": {
+          "features": {
+            "archive": "intact",
+            "fabric": "intact",
+            "opaque_feature": "intact",
+            "setting": "intact",
+            "unclassified_feature": "intact"
+          },
+          "practice": {
+            "group_a": "available",
+            "group_b": "available"
+          },
+          "routes": {
+            "a_alternative": "open",
+            "a_primary": "open",
+            "b_alternative": "open",
+            "b_primary": "open"
+          }
+        },
+        "future": {
+          "features": {
+            "archive": "intact",
+            "fabric": "intact",
+            "opaque_feature": "intact",
+            "setting": "intact",
+            "unclassified_feature": "intact"
+          },
+          "practice": {
+            "group_a": "available",
+            "group_b": "available"
+          },
+          "routes": {
+            "a_alternative": "open",
+            "a_primary": "open",
+            "b_alternative": "open",
+            "b_primary": "open"
+          }
+        },
+        "operation": {
+          "features": {
+            "archive": "intact",
+            "fabric": "intact",
+            "opaque_feature": "intact",
+            "setting": "intact",
+            "unclassified_feature": "intact"
+          },
+          "practice": {
+            "group_a": "available",
+            "group_b": "available"
+          },
+          "routes": {
+            "a_alternative": "open",
+            "a_primary": "open",
+            "b_alternative": "open",
+            "b_primary": "open"
+          }
+        }
+      },
+      "replica_count": 0,
+      "requests": [],
+      "uses": []
+    },
+    {
+      "alternative_review": {
+        "group_a": "unknown",
+        "group_b": "unknown"
+      },
+      "description": "Missing later continuity observation",
+      "economic_benefit": 0,
+      "evolution_review": {
+        "group_a": "unknown",
+        "group_b": "unknown"
+      },
+      "gates": {
+        "bounded_and_reversible": "supported",
+        "consent_and_rights": "supported",
+        "contestable_oversight": "supported",
+        "group_a_participation": "supported",
+        "group_b_participation": "supported",
+        "heritage_review": "supported",
+        "land_and_access_rights": "supported",
+        "non_coercion": "supported",
+        "non_domination": "supported",
+        "redress_and_exit": "supported"
+      },
+      "grants": [],
+      "id": "missing-future",
+      "omitted_dependencies": [],
+      "phases": {
+        "construction": {
+          "features": {
+            "archive": "intact",
+            "fabric": "intact",
+            "opaque_feature": "intact",
+            "setting": "intact",
+            "unclassified_feature": "intact"
+          },
+          "practice": {
+            "group_a": "available",
+            "group_b": "available"
+          },
+          "routes": {
+            "a_alternative": "open",
+            "a_primary": "open",
+            "b_alternative": "open",
+            "b_primary": "open"
+          }
+        },
+        "future": null,
+        "operation": {
+          "features": {
+            "archive": "intact",
+            "fabric": "intact",
+            "opaque_feature": "intact",
+            "setting": "intact",
+            "unclassified_feature": "intact"
+          },
+          "practice": {
+            "group_a": "available",
+            "group_b": "available"
+          },
+          "routes": {
+            "a_alternative": "open",
+            "a_primary": "open",
+            "b_alternative": "open",
+            "b_primary": "open"
+          }
+        }
+      },
+      "replica_count": 0,
+      "requests": [],
+      "uses": []
+    },
+    {
+      "alternative_review": {
+        "group_a": "unknown",
+        "group_b": "unknown"
+      },
+      "description": "Known loss remains blocking with missing future",
+      "economic_benefit": 0,
+      "evolution_review": {
+        "group_a": "unknown",
+        "group_b": "unknown"
+      },
+      "gates": {
+        "bounded_and_reversible": "supported",
+        "consent_and_rights": "supported",
+        "contestable_oversight": "supported",
+        "group_a_participation": "supported",
+        "group_b_participation": "supported",
+        "heritage_review": "supported",
+        "land_and_access_rights": "supported",
+        "non_coercion": "supported",
+        "non_domination": "supported",
+        "redress_and_exit": "supported"
+      },
+      "grants": [],
+      "id": "harm-and-missing",
+      "omitted_dependencies": [],
+      "phases": {
+        "construction": {
+          "features": {
+            "archive": "intact",
+            "fabric": "lost",
+            "opaque_feature": "intact",
+            "setting": "intact",
+            "unclassified_feature": "intact"
+          },
+          "practice": {
+            "group_a": "available",
+            "group_b": "available"
+          },
+          "routes": {
+            "a_alternative": "open",
+            "a_primary": "open",
+            "b_alternative": "open",
+            "b_primary": "open"
+          }
+        },
+        "future": null,
+        "operation": {
+          "features": {
+            "archive": "intact",
+            "fabric": "intact",
+            "opaque_feature": "intact",
+            "setting": "intact",
+            "unclassified_feature": "intact"
+          },
+          "practice": {
+            "group_a": "available",
+            "group_b": "available"
+          },
+          "routes": {
+            "a_alternative": "open",
+            "a_primary": "open",
+            "b_alternative": "open",
+            "b_primary": "open"
+          }
+        }
+      },
+      "replica_count": 0,
+      "requests": [],
+      "uses": []
+    }
+  ],
+  "contract": "GAIA-004/v0.1/synthetic",
+  "scope": "synthetic-offline",
+  "version": "0.1"
+}

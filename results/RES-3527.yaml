@@ -1,0 +1,52 @@
+id: RES-3527
+prereg: PRE-3527
+status: reported
+outcome: supports
+summary: >-
+  Two bounded degree-89 readouts preserve all level 6 through 9
+  coefficients, blindness to either bank and ABAB reversal. The
+  cubic-count solution reaches ratio 46.568563 and maximum 0.999980.
+  Its uniform sign error is 0.000000411326. The sextic-count solution
+  reaches 46.579954, maximum 0.997223 and sign error 0.000002863662.
+  Dropping count powers beyond two and repairing both moments yields
+  endpoint magnitudes above 536 and 3755. Positive control degree 91
+  replays. A dual rule excludes all majority readouts through degree
+  88 and a second rule excludes the quadratic-count basis at 89.
+  The proposed 32-point phase proof excludes unrestricted physical
+  degree 79 or less, narrowing the interval to 80 through 89.
+  The analogous search at 80 was inconclusive. No general Song–Yue
+  conclusion follows.
+reproduction:
+  command: python3 research/parallax/math027/audit.py
+  environment: Python 3.12 with assertions enabled. Compare stdout with panel.json.
+  artifacts:
+    - path: research/parallax/math027/audit.py
+      sha256: 31642c76b4a6ddbe31499edc33450f13eec65cde50e53c0d68eee62e73b724a1
+    - path: research/parallax/math027/cap88.txt
+      sha256: d341b8bc0ef33f9b2ff6faf47359dd69c157f068fe14786163dfb5e6501524d4
+    - path: research/parallax/math027/cubic.txt
+      sha256: 6687b9e92ce309ce44ebb6af3e49dcd40ff7711fe3cf7cd1ab83c30f4cc2a75a
+    - path: research/parallax/math027/emit.py
+      sha256: e408eb6208fffc16a6729209cb488db19632c81b360be228f9c869edee24bcc7
+    - path: research/parallax/math027/panel.json
+      sha256: 1413718b505769cf7fa2fcd7fe48d788e63f3895970f16ad8693974293f9c1c4
+    - path: research/parallax/math027/phase.py
+      sha256: 79d2cc410da46c8fe6101e19ef55804ab8d9756716b35bc719e7436015066143
+    - path: research/parallax/math027/phase.txt
+      sha256: f27ba955af10e65a77439968981df635b10b321a8493b24d756f0d6a4b5c1081
+    - path: research/parallax/math027/quadratic.txt
+      sha256: 4b2f44989aaa56d8e7ce04d9056ff4582caded040107127c8cb07f011bef0a0c
+    - path: research/parallax/math027/routing.txt
+      sha256: bab637e695eabbb7ea2e8e62113f6a09fcc021e4b83927745b8019af685e72e7
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown
+  notes: >-
+    Same-author investigation. The minimum count power, exact
+    majority optimality and specific phase rule are exploratory.
+    Numerical trials at 85 and 87 failed. Count powers four and
+    five passed numerical screening only. Partial Lean coverage.

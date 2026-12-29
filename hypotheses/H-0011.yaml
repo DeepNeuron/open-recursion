@@ -1,0 +1,17 @@
+id: H-0011
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  On PRE-0010's 36 seat-gain pairs, prepending two labeled examples
+  increases the number of correct individual votes over the original
+  prompt.
+falsification_criteria:
+  - A lower total refutes the finite prediction. A tie is inconclusive.
+prereg: [PRE-0010]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-26"
+  limitation_origin: unknown
+  notes: The fixed votes observed in RES-0006 motivated this diagnostic.

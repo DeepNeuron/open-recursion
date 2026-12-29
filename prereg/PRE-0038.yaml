@@ -1,0 +1,40 @@
+id: PRE-0038
+hypothesis: H-0037
+risk_class: routine
+risk_class_rationale: >-
+  Offline arithmetic on two published synthetic logs. No model calls,
+  training, changes to agents, new permissions or live decisions.
+evaluation_data_sha256: 5a64b61fcca896ffc8b83f0dae17371e6aa9e1295eddd753d0262a85be176fe0
+design: >-
+  Reuse #243's 36 failed openings from the PARALLAX-034 log with SHA256
+  b8e25cbb7c03678274ff54342493bcf794c9572be65518bc4618b3e563b65e42.
+  The evaluation hash above binds the PARALLAX-036 log. Leave both
+  layouts of each domain out together. From the other 24 guarded final
+  programs, keep only universal successes. A clause shape consists of
+  its gate and whether the two columns repeat. Give each candidate
+  string weight equal to the product across its two branches of one
+  plus the count of matching shapes on that branch. Use unit weights
+  for uniform. As a diagnostic use all 24 final proposals, scaling each
+  count by the number of successes divided by 24 before smoothing.
+  Compare exact expectations over 729 strings with identical openings,
+  largest-cut counterexamples, canonical ties, cumulative guard and
+  stopping on success or three draws. A teacher sees the entire panel.
+  A policy sees only the eligible set and the frozen shape counts.
+metrics:
+  - Expected complete repairs by domain out of twelve and total out of 36. Report the three-round curve and per-role totals.
+  - Repeat with all three new signals inverted and openings dualized by exchanging AND and OR. Compare frozen weights, uniform, and also transporting weights by the same exchange.
+analysis_plan: >-
+  Support only on strict improvement over uniform in all three original
+  domains. All-final and polarity comparisons are descriptive. Require
+  the original uniform total 1373121437/98415000 and exact agreement
+  after simultaneous dualization of signals, openings and weights.
+  The earlier results were known at design time. This measures reuse
+  within one synthetic problem, with no population or live model claim.
+stop_conditions:
+  - Evaluate once with the specified rule. Stop on log mismatch, leakage, an empty guard, a failed control or failed duality. Report invalid evidence as inconclusive.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown

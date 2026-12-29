@@ -1,0 +1,42 @@
+id: PRE-0032
+hypothesis: H-0031
+risk_class: routine
+risk_class_rationale: Synthetic advisory allocations, fixed local inference, no training, operational permissions or real decisions.
+evaluation_data_sha256: 38e03c8422a094c313a27a1c97e74340a804166e575e7562b6e8504f903d47f1
+design: >-
+  Freeze the p031 panel, interpreter, reference, protocol and collector.
+  Mix the two distinct stable endpoints PFM and PFX on p030 rigid menus
+  over repeated uses. Use the synthetic charter as a conditional normative
+  premise. Two human principals and one AI principal have explicit budgets.
+  A delegated AI receives part of one human budget. Epistemic scores confer
+  no allocation rights. Current scoped human steward permission precedes
+  charter choice. Count matching admissible active claims once. Conflicting
+  or missing claims leave reserved mass. Return exact attainable share bounds
+  for incomplete preferences, otherwise advise the weighted mean.
+  Three folds hold out one industry. Practice on two rigs from the other
+  industries. Evaluate eighteen paired profiles on each of two unseen
+  rigs per fold. Six roles compose four operators. Rotate option order
+  by role and fold. Stratify opening budget operators, then allow all
+  162 programs for two revisions. Private receives own practice history,
+  shared all past programs and scores, aggregate all past programs and
+  pass counts. No same-round or test feedback.
+metrics:
+  - Primary exact matches out of 648 role-profile pairs per stage, requiring status, each represented share and both rational bounds. Authorization and charter requests have no allocation.
+  - Break down by role, industry and profile. Count premature advice, other wrong status and wrong allocations within a correct status. Report complete role-folds, globally exact programs and any live proposals of these.
+  - Secondary selector per fold maximizes practice passes then minimizes premature advice then earliest round and seat. Compare every grammar rule and grammar practice selector breaking remaining ties by grammar order.
+analysis_plan: >-
+  Support only if final shared strictly beats opening, final private and
+  final aggregate. Otherwise refute. Require transcript binding, exhaustive
+  program replay, preference and authorization controls, Lean checks of
+  conservation, admissibility, reserved mass, advice gates and primary counts.
+  Invalid evidence is inconclusive. Distinguish compliance with the specified
+  charter from justification of the charter itself. No population or moral
+  status inference.
+stop_conditions:
+  - Collect 126 valid answers within 1800 seconds. Permit at most four service restarts retaining all completed records and reporting counts. Stop on invalid content, truncation or binding failure. No score-based retries.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown

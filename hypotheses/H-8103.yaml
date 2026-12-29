@@ -1,0 +1,20 @@
+id: H-8103
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  AGPI-003. For a uniform linear conductor with scaled gain 45, the
+  minimum exact scalar probes for the specified extrapolation are 1, 2
+  and 3 under known linearity, nonnegative polynomial coefficients and
+  a broader physically monotone class respectively. Over the whole
+  nonnegative box the worst-case minimum is 3 and the sharp error
+  amplification at unit sensor radius on the full plan is 15.
+falsification_criteria:
+  - A cheaper uniformly correct forecast on the stated alternatives, or a compatible pair contradicting any claimed upper bound, defeats the corresponding count.
+  - A smaller worst-case error bound or a violation of the claimed bound defeats sharpness.
+prereg: [PRE-8103]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown

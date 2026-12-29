@@ -1,0 +1,34 @@
+id: PRE-8105
+hypothesis: H-8105
+risk_class: routine
+risk_class_rationale: >-
+  Synthetic finite dynamical systems and exact algebra. No fitting of
+  model weights, actuation or changes to agents.
+design: >-
+  Discrete map (2x,F), F=b*v+c*x^p with integers b=9..24, p=2,3 and
+  c=(b-2^p)*k for k=1..6. One exact scalar reset per system per query,
+  B=F(0,1), C=F(1,0), D=F(2,0). Predict F(3,1) in every system.
+  Count all calibration readings. Arbitrary deterministic adaptive order,
+  exact worst case. Compare independent (p,k), common unknown (p,k),
+  and common known (p,k). Each b varies independently. Discover a
+  coordinate v+q(x) by exact polynomial search on the three observed
+  transitions only. Search q=a*x+d*x^2+e*x^3 with coefficients -6..6.
+metrics:
+  - Unique recovered polynomials across 192 laws and exact transfer to every b at the unseen target and on multi-step states.
+  - Tight worst-case reading counts and independent attacks on every insufficient subset at the repeated hard system (b,p,k)=(16,2,4) for m=1..3.
+  - Controls for changed shear, resonance, lossy projection, invertible recoding and an expanded meter allowing F(32,1).
+analysis_plan: >-
+  Prove sufficiency and exhibit matched rivals on the adaptive hard
+  transcript. Check with Lean and independent finite search. Compare
+  direct parameter reconstruction and the polynomial search. Require all
+  predictions for support. Refute on a counterexample to the registered
+  family. Withhold for unresolved discrepancies. Controls change the
+  stated problem and are reported separately.
+stop_conditions:
+  - One fixed grid and target. Do not alter after enumeration.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown

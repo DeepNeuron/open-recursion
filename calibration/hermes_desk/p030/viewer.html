@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PARALLAX 030 · Canonical strategy discovery</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#020505;color:#f5fbf8;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1020px;margin:auto;padding:22px 5vw 70px}
+#sky{position:fixed;inset:0;z-index:-1}
+header,.controls,.two,.buttons,.line,.summary{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+header,.line,.summary{justify-content:space-between}
+small,header,label,.tag{font:12px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.07em;color:#98b4ae}
+header,b,.mint{color:#85fad2}
+h1{font-size:clamp(34px,6vw,62px);line-height:1.03;letter-spacing:-.055em;margin:30px 0 12px}
+h2{font-size:23px;letter-spacing:-.02em;margin:16px 0 8px}
+p{color:#bfd0cb;max-width:72ch;margin:8px 0 18px}
+button,select{font:15px system-ui;color:#ecf9f6;background:#08130f;border:1px solid #416059;padding:9px 11px;min-height:44px;border-radius:2px;cursor:pointer}
+select{display:block;width:100%;margin-top:4px}
+button:hover,button:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid #85fad2;outline-offset:2px}
+.controls{align-items:end;margin:22px 0}
+label{flex:1;min-width:130px}
+#source{margin-bottom:15px;color:#afbfba;font-size:14px}
+.summary{border-block:1px solid #36554c;padding:12px 0}
+.summary span{display:block;font:22px ui-monospace,monospace;margin:4px 0}
+.warm{color:#ffc989}
+#ruletext{font:14px/1.5 ui-monospace,monospace;color:#dbe9e3}
+table{width:100%;border-collapse:collapse;font:14px ui-monospace,monospace;background:#060d0be8}
+td,th{text-align:right;padding:11px 5px;border-bottom:1px solid #29473d}
+td:first-child,th:first-child{text-align:left}
+th{font-weight:400;color:#9cbbb3}
+details{border-top:1px solid #36554c;margin-top:19px;padding-top:14px}
+summary{cursor:pointer;color:#85fad2}
+@media(max-width:670px){main{padding-top:14px}.controls{gap:10px}label{min-width:43%}header,small,label{font-size:10px}.two{display:grid;grid-template-columns:1fr}article{min-width:0}.summary{gap:5px}.summary span{font-size:18px}select,button{font-size:14px;padding:7px}td,th{font-size:12px}header{gap:5px}h1{margin-top:22px}}
+.buttons button[aria-pressed=true]{color:#85fad2;border-color:#85fad2;background:#102720}
+#ledger{margin:12px 0;table-layout:fixed;font-size:16px}
+#ledger td,#ledger th{text-align:center;padding:12px 2px}
+#ledger th:last-child{width:23%}
+#ledger td:last-child{font-size:12px}
+#ledger td:first-child,#ledger td:nth-child(2){background:#ffc98910;color:#ffc989}
+#ledger tr.chosen{background:#123127}
+#ledger tr.chosen td{color:#85fad2;font-weight:bold}
+#status{font-size:19px;color:#85fad2}
+#status.bad{color:#ffc989}
+#pair{font:14px ui-monospace,monospace}
+.buttons{margin:24px 0 0}
+#controls{margin-top:10px}
+select{min-width:0}
+select,button{font-size:14px}
+label{min-width:145px}
+@media(max-width:660px){.buttons{gap:6px}.buttons button{flex:1;padding:6px;font-size:13px}#ledger td:last-child{font-size:11px}label{min-width:42%;max-width:100%}.summary span{font-size:16px}#pair{font-size:12px}#status{font-size:17px}}
+</style>
+<canvas id="sky" aria-hidden="true"></canvas>
+<main>
+<header>Open Recursion &nbsp; / &nbsp; PARALLAX 030 <button id="motion">Pause stars</button></header>
+<h1>When should the agent stop?</h1>
+<p>Each row below is a different way to pay for an optimal diagnosis. If swapping two stations leaves all priced checks unchanged, a stable rule must charge them equally. Try changing only the prices.</p>
+<div class="buttons">
+<button id="rigid">Unique order</button><button id="rescue">Fair tie</button><button id="blocked">Impossible tie</button>
+</div>
+<div class="controls" id="controls">
+<label>Instrument<select id="rig">
+<optgroup label="Healthcare"><option value="ward">Ward tracker</option><option value="imaging">Image archive</option></optgroup>
+<optgroup label="Trading"><option value="replay">Market replay</option><option value="settlement">Settlement</option></optgroup>
+<optgroup label="Construction"><option value="hoist">Hoist telemetry</option><option value="site">Site access</option></optgroup>
+</select></label>
+<label>Program source<select id="role"><option value="PFX">Winning rule · PFX</option><option value="PSM">Unique only · PSM</option><option value="LBM">Display · LBM</option><option value="edit">Custom</option></select></label>
+</div>
+<div class="summary" id="summary"></div>
+<div class="line"><h2>Optimal bills</h2><button id="swap">Swap A and B</button></div>
+<div class="warm" id="pair"></div>
+<table id="ledger"></table>
+<p id="status" aria-live="polite"></p>
+<p id="why"></p>
+<details><summary>Inspect the seven checks and prices</summary><div id="routes"></div></details>
+<h2>Build a strategy</h2>
+<p>Choose one operation per step to explore the same 54 programs the agents could propose. Every program starts with all optimal bills.</p>
+<div class="controls">
+<label>1 · Order stations<select id="frame">
+<option value="P">P · Priced wiring</option><option value="R">R · Wiring alone</option>
+<option value="C">C · Price sums</option><option value="D">D · Trip counts</option>
+<option value="A">A · Keep all</option><option value="L">L · Display order</option>
+</select></label>
+<label>2 · Handle ties<select id="gate">
+<option value="S">S · Stop on ties</option><option value="F">F · Filter bills</option><option value="B">B · Skip filter</option>
+</select></label>
+<label>3 · Pick a bill<select id="pick">
+<option value="M">M · First</option><option value="X">X · Last</option><option value="O">O · Only if sole</option>
+</select></label>
+</div>
+<div id="program" class="summary"></div>
+<p id="explain"></p>
+<h2>Six roles, three frozen models</h2>
+<p>A complete discovery means one role got every menu in a held-out industry right. Menu passes include correctly stopping when all efficient choices break symmetry.</p>
+<table><thead><tr><th>Stage</th><th>Complete</th><th>Passes</th><th>False stops</th></tr></thead><tbody id="stats"></tbody></table>
+<p>Quotes proposed PFX at opening. Momentum and Alerts both retained it with shared feedback. Both used SmolLM2 and both successes came in the healthcare fold. The other two folds produced no complete discoveries.</p>
+<details><summary>Scope and limits</summary>
+<p>Each fictional instrument has one hidden fault among five stations. Every menu has multiple bill vectors attaining both the smallest maximum and smallest sum. Scores cover all 120 station orders and 5,040 check orders. Highlighted rows are all bills the program can return across these displays. Swapping A and B changes the columns shown here. Other possible displays are already included in the score.</p>
+<p>These prices and connections deliberately create difficult ties. A stop concerns deterministic strategies with stable physical costs at both minima. Randomization, other objectives and decisions about real people are outside this experiment.</p></details>
+</main>
+<script>
+/* STARS */
+</script>
+<script>
+'use strict';
+const data=/* DATA */null;
+const el=id=>document.getElementById(id),val=id=>el(id).value;
+let tariff='rescue',swapped=false;
+const fields=['frame','gate','pick'];
+const cards=items=>items.map(([k,v])=>'<div><small>'+k+'</small><span>'+v+'</span></div>').join('');
+for(const s of data.seats)el('role').add(new Option('Shared · '+s,s));
+for(const [name,row] of Object.entries(data.stats)){
+  el('stats').innerHTML+='<tr><td>'+name+'</td><td>'+row.complete+'/18</td><td>'+row.passed+'/108</td><td>'+row.miss+'</td></tr>';
+}
+function paint(){
+  const m=data.menus[val('rig')+'_'+tariff], role=val('role');
+  const program=data.seats.includes(role)?data.rules[m.fold].shared[role]:role==='edit'?fields.map(val).join(''):role;
+  fields.forEach((f,i)=>el(f).value=program[i]);
+  for(const id of ['rigid','rescue','blocked'])el(id).setAttribute('aria-pressed',String(id===tariff));
+  const selected=m.choices[program], symmetric=m.group.length>1, fixed=m.fixed.map(v=>v.join(','));
+  const cols=swapped?[1,0,2,3,4]:[0,1,2,3,4], letter=i=>'ABCDE'[i];
+  el('summary').innerHTML=cards([['Program',program],['Worst',m.minima[0]],['Total',m.minima[1]],['Fair bills',fixed.length+' / '+m.vectors.length]]);
+  el('pair').textContent=cols.slice(0,2).map(i=>letter(i)+' · '+m.labels[i]).join('  ↔  ');
+  el('ledger').innerHTML='<thead><tr>'+cols.map(i=>'<th>'+letter(i)+'</th>').join('')+'<th>Stable?</th></tr></thead><tbody>'+m.vectors.map((v,j)=>
+    '<tr class="'+(selected.includes(j)?'chosen':'')+'">'+cols.map(i=>'<td>'+v[i]+'</td>').join('')+
+    '<td>'+(fixed.includes(v.join(','))?'Yes':'No')+(selected.includes(j)?' ◆':'')+'</td></tr>').join('')+'</tbody>';
+  const result=m.trials[program], outcomes={solved:'Pass · One stable bill',blocked:'Pass · Correct stop',miss:'Fail · Stopped too soon',drift:'Fail · Bills change with labels'};
+  el('status').textContent=outcomes[result]+(selected.length?'  ◆':'');
+  el('status').className=['drift','miss'].includes(result)?'bad':'';
+  el('why').textContent=(!symmetric?'Prices distinguish every station. Any one optimal row can be chosen consistently.':fixed.length?'A and B are interchangeable. At least one optimal row still charges both equally.':'A and B are interchangeable. Every optimal row charges them differently, so a deterministic strategy must give up one requirement.')+
+    (selected.length?' The diamond marks each possible output.':' This program returns no bill.');
+  el('routes').innerHTML='<p>'+m.labels.map((s,i)=>letter(i)+' · '+s).join(' / ')+'</p><table><tr><th>Check</th><th>Trips on</th><th>Price</th></tr>'+m.checks.map(([fee,path],j)=>'<tr><td>'+(j+1)+'</td><td>'+path.split('').map(letter).join(' + ')+'</td><td>'+fee+'</td></tr>').join('')+'</table>';
+  const r=data.catalog[program];
+  el('program').innerHTML=cards([['Across menus',r.passed+'/18'],['False stops',r.miss],['Unstable',r.drift]]);
+  el('explain').textContent=({F:'Filter out bills that read differently across tied station orders.',S:'Stop whenever more than one station order survives.',B:'Keep every bill even if orders tie.'})[program[1]]+' '+({M:'Choose the lexicographically first remaining bill.',X:'Choose the lexicographically last remaining bill.',O:'Continue only if one bill remains.'})[program[2]]+' An empty list always means stop.';
+}
+for(const id of ['rigid','rescue','blocked'])el(id).onclick=()=>{tariff=id;paint()};
+for(const id of fields)el(id).onchange=()=>{el('role').value='edit';paint()};
+el('rig').onchange=el('role').onchange=paint;
+el('swap').onclick=()=>{swapped=!swapped;paint()};
+el('rig').value='imaging';paint();
+</script>
+</html>

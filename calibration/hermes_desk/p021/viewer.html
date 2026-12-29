@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PARALLAX-021 · Two experiments</title>
+<style>
+:root{color-scheme:dark;--mint:#83f6d1;--ice:#aecfff;--amber:#ffc584;--line:#283749;--soft:#adbdcf}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 33% 0,#11273b88,transparent 55%),#010306;color:#edf4ff;font:16px/1.5 system-ui}
+#sky{position:fixed;inset:0;pointer-events:none;z-index:-1}
+main{width:min(1090px,94%);margin:auto;padding:18px 0 52px}
+header,.row,.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header{border-bottom:1px solid var(--line);padding-bottom:14px}
+.push{margin-right:auto}
+small,code,.tag,.track b,.choice{font:13px/1.5 ui-monospace,monospace;color:var(--soft)}
+.tag{color:var(--mint);letter-spacing:.08em;font-size:12px}
+h1{font-size:clamp(35px,5vw,58px);line-height:1.04;letter-spacing:-.055em;margin:26px 0 12px}
+h2{letter-spacing:-.025em;margin:2px 0 6px;font-size:21px}
+p{margin:6px 0 16px;max-width:82ch;color:#becde0}
+b.mint,#score{color:var(--mint)}
+#score{font:600 28px/1.15 ui-monospace,monospace}
+button,select{cursor:pointer;background:#0c1827;color:#f1f6ff;border:1px solid #3c5066;border-radius:5px;padding:9px 12px;max-width:100%;font:14px system-ui}
+button:hover,select:hover{border-color:var(--mint)}
+:focus-visible{outline:2px solid white;outline-offset:2px}
+section{background:#08111ef2;border:1px solid var(--line);border-radius:9px;padding:18px;min-width:0}
+.duo{display:grid;grid-template-columns:1fr 1.08fr;gap:14px;margin:16px 0}
+#menu{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}
+.choice{display:flex;justify-content:space-between;gap:5px;align-items:center;flex-wrap:wrap;color:var(--ice);padding:10px}
+.choice strong{color:white}
+.choice[aria-pressed=true]{border-color:var(--mint);background:#103832}
+.chip{display:inline-block;min-width:19px;text-align:center;background:#182b41;border-radius:3px;padding:1px 4px;margin:1px}
+.one{background:#143d35;color:var(--mint)}
+#branch{background:linear-gradient(145deg,#0d2031fa,#070f1cf5)}
+#branches{margin:10px 0}
+.leaf{border-left:2px solid var(--amber);padding:7px 10px;background:#121f31;margin:6px 0}
+.done{border-color:var(--mint)}
+.leaf code{display:block;overflow-wrap:anywhere;color:var(--ice);margin:3px 0}
+select.next{padding:6px;font:13px ui-monospace,monospace}
+.track{flex:1;height:8px;background:#223041;min-width:45px}
+.track div{height:100%;background:var(--ice)}
+.bar{padding:6px 0}
+.bar button,.bar span{width:114px;text-align:left;font-size:14px}
+.bar button{padding:6px 10px}
+.bar b{min-width:50px;font:14px ui-monospace,monospace;text-align:right}
+#settings{margin:8px 0}
+summary{cursor:pointer;color:var(--ice);padding:10px 0}
+#initial{display:flex;flex-wrap:wrap;gap:8px}
+#initial code{background:#0e1d31;padding:4px 8px}
+#note{margin:8px 0;color:var(--amber)}
+footer{margin-top:16px}
+@media(max-width:790px){.duo{grid-template-columns:1fr}section{padding:13px}header .tag{order:3;width:100%}.choice{padding:7px}.bar button,.bar span{width:100px}}
+</style>
+<canvas id="sky" aria-hidden="true"></canvas>
+<main>
+<header><b class="push">Open Recursion</b><span class="tag">PARALLAX / 021 &nbsp; ACTIVE ONTOLOGICAL EXPANSION</span><button id="motion">Pause stars</button></header>
+<h1>Two experiments. Which law survives?</h1>
+<p>Every formula fits the same readings. Pick a first experiment, then decide what to measure next for each possible result. Can you beat the best pair chosen in advance?</p>
+<div class="row"><label>Sample <select id="sample"></select></label><button id="reset">Start over</button><button id="optimal">Show optimal plan</button><button id="fixed">Show best fixed pair</button></div>
+<div class="duo">
+<section>
+<span class="tag">01 / PREPARE THE MATERIAL</span>
+<h2>Choose three settings</h2>
+<p>Each run sets (A, B, C). The boxes count how many laws predict each possible reading. A green 1 means that reading identifies a law immediately.</p>
+<div id="menu"></div>
+<details><summary id="howmany"></summary><div id="initial"></div><p>Each line gives (A, B, C) → S, where S = Y − X. Search retained every distinct function consistent with these synthetic measurements.</p></details>
+</section>
+<section id="branch">
+<span class="tag">02 / FOLLOW THE EVIDENCE</span>
+<div class="row"><h2 class="push">Laws identified</h2><span id="score" role="status"></span></div>
+<small id="origin"></small>
+<div id="branches"></div>
+<p id="note"></p>
+<small id="test"></small>
+</section>
+</div>
+<section>
+<span class="tag">03 / REPLAY THE SIX AGENTS</span>
+<h2>Who used the first reading?</h2>
+<div class="row" id="settings"><select id="arm" aria-label="Symbolic assistance"><option value="predictions">Formulas + predictions</option><option value="formulas">Formulas only</option></select><select id="order" aria-label="Presentation"><option value="forward">Forward order</option><option value="reverse">Reverse order</option></select></div>
+<p>Select an agent to load its exact choices above. Each bar counts how many possible laws the plan identifies in this sample. The tool handles elimination and stops on a unique answer.</p>
+<div id="bars"></div>
+<p id="all"></p>
+<p><b class="mint">Try the winning plan.</b> In sample 01 with predictions, load tape in forward order. Then reverse the menus and load tape again. The first run separates the same groups of laws. What happens to the second choice?</p>
+<small id="run"></small>
+</section>
+<footer><small>Offline replay · Synthetic materials · Six roles share three small local models. Samples were selected to reward adaptive design. The tool knows the formula language. A unique fit here does not establish a physical mechanism.</small></footer>
+</main>
+<script>
+/* STARS */
+const data=/* DATA */null;
+const $=id=>document.getElementById(id), report=data.report;
+let first=null,second={},origin;
+const name=()=>$('sample').value, lab=()=>data.cases[name()], ref=()=>report.references[name()];
+const axis=i=>'('+data.grid[i].join(', ')+')';
+const pool=()=>$('order').value==='forward'?[...lab().pool]:[...lab().pool].reverse();
+const letter=i=>'ABCDEFGHIJ'[pool().indexOf(i)];
+function laws(){
+ const ids=lab().vectors.map((_,i)=>i);
+ return $('order').value==='reverse'?ids.reverse():ids;
+}
+function groups(ids,i){
+ const out=new Map();
+ for(const k of ids){const y=lab().vectors[k][i]; if(!out.has(y))out.set(y,[]);out.get(y).push(k)}
+ return [...out.entries()].sort((a,b)=>a[0]-b[0]);
+}
+function start(i=null,follow={},label='Your plan'){
+ first=i;second={...follow};origin=label;
+ $('menu').innerHTML=pool().map(j=>'<button class="choice" aria-pressed="'+(j===i)+'" data-i="'+j+'"><strong>'+letter(j)+' '+axis(j)+'</strong><span>'+groups(laws(),j).map(([y,g])=>'<span title="S = '+y+'" class="chip '+(g.length===1?'one':'')+'">'+g.length+'</span>').join('')+'</span></button>').join('');
+ document.querySelectorAll('.choice').forEach(el=>el.onclick=()=>{start(+el.dataset.i);$('menu').querySelector('[aria-pressed=true]').focus()});
+ $('initial').innerHTML=lab().initial.map((j,k)=>'<code>'+axis(j)+' → '+lab().gaps[k]+'</code>').join('');
+ $('howmany').textContent='Inspect the '+lab().initial.length+' initial readings';
+ render();
+}
+function render(){
+ const n=laws().length;
+ $('origin').textContent=first===null?'Start with any run on the grid.':origin+' · First run '+letter(first)+' '+axis(first);
+ let count=0, forecasts=0, pending=0;
+ const tree=first===null?[]:groups(laws(),first);
+ $('branches').innerHTML=tree.map(([y,g])=>{
+   const j=second[y], needs=g.length>1;
+   const leaves=j===undefined?[[y,g]]:groups(g,j);
+   const hits=leaves.filter(([,v])=>v.length===1).length;
+   count+=hits;
+   for(const [,v] of leaves) forecasts+=v.length*lab().held.filter(k=>v.every(t=>lab().vectors[t][k]===lab().vectors[v[0]][k])).length;
+   if(needs&&j===undefined)pending++;
+   const choices=needs?'<select class="next" aria-label="Follow-up for '+y+'" data-y="'+y+'"><option value="">Choose next run</option>'+pool().filter(k=>k!==first).map(k=>'<option '+(k===j?'selected':'')+' value="'+k+'">'+letter(k)+' '+axis(k)+'</option>').join('')+'</select>':'';
+   const result=j===undefined?'':'<details><summary>Outcomes at '+letter(j)+'</summary>'+leaves.map(([z,l])=>'<code>S = '+z+' → '+l.map(k=>lab().formulas[k]).join(' or ')+'</code>').join('')+'</details>';
+   return '<div class="leaf '+(hits===g.length?'done':'')+'"><div class="row"><strong class="push">If S = '+y+'</strong>'+choices+'<small>'+hits+' / '+g.length+' solved</small></div><code>'+g.map(k=>lab().formulas[k]).join(' · ')+'</code>'+result+'</div>';
+ }).join('')||'<p>'+n+' rival formulas remain. Each will take a turn as the hidden law.</p><code>'+laws().map(k=>lab().formulas[k]).join(' · ')+'</code>';
+ $('score').textContent=count+' / '+n;
+ $('note').textContent=first===null?'The best fixed pair solves '+ref().fixed+' of '+n+'.':pending?pending+' more follow-up choices to complete the plan.':'Best fixed pair '+ref().fixed+' / '+n+'  ·  Adaptive ceiling '+ref().adaptive+' / '+n;
+ $('test').textContent=first===null?'':forecasts+' of '+(n*lab().held.length)+' sealed predictions are unanimous. The tool abstains on the rest.';
+ document.querySelectorAll('.next').forEach(el=>el.onchange=()=>{const y=el.dataset.y;if(el.value==='')delete second[y];else second[y]=+el.value;origin='Your edit';render();document.querySelector('[data-y="'+y+'"]').focus()});
+}
+function loadPlan(i,s,title){start(i,s,title);$('branch').scrollIntoView({block:'nearest'})}
+function refresh(){
+ start();
+ const order=$('order').value, arm=report.arms[$('arm').value], rows=arm.rows[order], n=laws().length;
+ function bar(title,k,button=false){
+   return '<div class="bar">'+(button?'<button data-seat="'+title+'">'+title+'</button>':'<span>'+title+'</span>')+'<div class="track"><div style="width:'+100*k/n+'%"></div></div><b>'+k+' / '+n+'</b></div>';
+ }
+ $('bars').innerHTML=data.seats.map(s=>bar(s,rows[s][name()].identified,true)).join('')+bar('Best fixed',ref().fixed)+bar('Adaptive',ref().adaptive);
+ document.querySelectorAll('[data-seat]').forEach(el=>el.onclick=()=>{const s=el.dataset.seat,r=rows[s][name()];loadPlan(r.first,r.second,s)});
+ const r=arm.orders[order],base=report.per_order;
+ $('all').textContent='Across all six samples in this condition, the roles identified '+r.identified+' / '+r.truths+' hidden laws. Uniform sampling averages '+(Object.values(report.references).reduce((a,x)=>a+x.pair_sum/x.pair_count,0)*6).toFixed(1)+'. Best fixed pairs solve '+base.fixed+' and optimal adaptive plans solve '+base.adaptive+'.';
+ $('run').textContent=report.usage.calls+' live calls recorded · Changing the menu order also reverses the list of formulas.';
+}
+$('sample').innerHTML=Object.keys(data.cases).map((c,i)=>'<option value="'+c+'">0'+(i+1)+' · '+c+'</option>').join('');
+for(const id of ['sample','order','arm'])$(id).onchange=refresh;
+$('reset').onclick=()=>start();
+$('optimal').onclick=()=>loadPlan(ref().first,ref().second,'Optimal plan');
+$('fixed').onclick=()=>{const [i,j]=ref().pair;loadPlan(i,Object.fromEntries(groups(laws(),i).filter(([,g])=>g.length>1).map(([y])=>[y,j])),'Fixed pair')};
+refresh();
+</script>
+</html>

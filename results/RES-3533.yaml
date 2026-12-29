@@ -1,0 +1,40 @@
+id: RES-3533
+prereg: PRE-3533
+status: reported
+outcome: supports
+summary: >-
+  The fixed degree-81 wave requires a decoded odd sign interaction
+  graph of chromatic number at least 351. At least three disjoint
+  edges span 24 or more Penrose steps on the sampled patch. The
+  square control forces eight spanning 28 or more. A 351-sign
+  scalar control passes the moment threshold. Earlier small
+  separated-set tests were weaker. Pure relabeling gives no degree
+  improvement and mixed feasibility remains unresolved.
+reproduction:
+  command: python3 research/parallax/math033/audit.py
+  environment: Python 3.12 with assertions enabled. Lean 4.19.0 for check-lean.sh.
+  artifacts:
+    - path: research/parallax/math033/Coloring.lean
+      sha256: 5614cfc5cc2d1c2ad7fdc8756f591dfffe9c5ef619abfdac2f5bd3194bd0d0b2
+    - path: research/parallax/math033/audit.py
+      sha256: 473b42dba6a327b267eedae90a22ab92dec415f8790c085d42358b2662ed85c1
+    - path: research/parallax/math033/check-lean.sh
+      sha256: 324a2413d42448d28c1fc5125fd5ee6bf9a9811c3ed037f9c732f45082a43f85
+    - path: research/parallax/math033/emit.py
+      sha256: 909a38479d1816603fe21f3cd6fbe46f6d87bf7d106ecebaa99c830608d525bb
+    - path: research/parallax/math033/geometry.py
+      sha256: 7c31789ea97a611befb7648916d83382acaf0e1f79774ebab313fc8c8d05f1e3
+    - path: research/parallax/math033/penrose.json
+      sha256: 41eec58c0eae871f5377bfee72ff1c6cc99f9c851587c2e6c8e078a9c5c1181b
+    - path: research/parallax/math033/square.json
+      sha256: 77e209f4689fbbd6e49e072ce0b7c58be61760f3d5d09910990f1b24d3d0c535
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-28"
+  limitation_origin: unknown
+  notes: >-
+    Same-author exploratory certificate search and separate arithmetic
+    checks. Analytic reduction in the accompanying note. No external review.

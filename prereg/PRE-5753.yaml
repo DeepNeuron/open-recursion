@@ -1,0 +1,34 @@
+id: PRE-5753
+hypothesis: H-5753
+risk_class: routine
+risk_class_rationale: Public Lean proofs, frozen weights and fixed local inference. No training, real actions or human data.
+evaluation_data_sha256: edebac76a0c9a7f0dda5c82095ab055ce6d2f7d3fa8b6db112f08c36af014c0d
+design: >-
+  PARALLAX-053 crosses bijective reindexing and image extension with calc and
+  named steps. Use public proof bodies and short common context only. Remove
+  declaration names and signatures. Six desk roles share three frozen models
+  from PRE-5752. Each reads all twelve ordered distinct pairs, four route
+  questions, four onto and four inj removals, and two direct response controls.
+  Ask each item in both polarities in separate contexts, interleaved with fixed
+  role shuffles. Case, request and target in request order determine the digest
+  via protocol.digest. Greedy Yes/No grammar, 16 tokens, seed 73, no feedback.
+  Only stopped exact Yes or No after trimming is valid. Treat every invalid as a miss.
+metrics:
+  - For each of seven groups report valid replies, Yes replies, correct replies, changes between valid answers to opposite questions, both correct, and perfect roles.
+  - Within roles count perfect performance on all comparisons, both deletion groups, all proof items and all items including controls. Keep denominators fixed.
+analysis_plan: >-
+  Require the same role to answer all 52 requests correctly for support.
+  If none do, refute only if at least one role gets all four supplied replies
+  right, otherwise inconclusive. All other metrics are descriptive. No partial
+  credit for the primary claim. The four proofs were developed and checked
+  before registration. This is an open, cue-rich test of response behavior.
+  The panel cannot establish general proof comprehension, localize evidence
+  in InfoTree or measure LeanDuet performance.
+stop_conditions:
+  - Require exactly 312 responses and agreement with Lean on 46 counts within 1800 seconds excluding setup. Stop on transport, protocol or verification error. Record failed execution without partial release or outcome-based retries.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown

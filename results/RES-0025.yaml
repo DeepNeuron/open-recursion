@@ -1,0 +1,28 @@
+id: RES-0025
+prereg: PRE-0026
+status: reported
+outcome: failed-execution
+summary: >-
+  The continuation bound the 86 existing calls and completed another 64.
+  The qwen3 connection then failed during the next request. No response
+  was returned for that request. The service log shows 64 successful
+  HTTP completions. The cause is unknown. No complete-panel conclusion.
+reproduction:
+  command: >-
+    Extract the first 86 lines to prefix.jsonl. Run
+    timeout 900 python -m calibration.hermes_desk.p026.resume
+    /path/to/wrapper /path/to/weights prefix.jsonl fresh.jsonl. Check the original
+    prefix with head -n 150 calibration/hermes_desk/p026/calls.jsonl | sha256sum
+    against 513b0421a879d368cc627445cdb6023aea1e6290e314833d0a7ea09e0a4834c1.
+  environment: Linux CPU, Hermes Agent 0.19.0, llama.cpp b6062, context 2048 and batch 256. Connection failure may not recur.
+  artifacts:
+    - path: calibration/hermes_desk/p026/collect.py
+      sha256: f37fa1cab9727657ad55557713fa38ace3af4f60390bda94887cbf1bb210c4ec
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-26"
+  limitation_origin: unknown
+  notes: No invalid or truncated response observed before the stop.

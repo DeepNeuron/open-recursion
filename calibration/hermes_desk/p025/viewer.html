@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PARALLAX-025 · Two clocks</title>
+<style>
+:root{color-scheme:dark;--mint:#97f4d6;--quiet:#aebcd0;--rule:#2b3b4c;--gold:#ffd298;--blue:#b9d4ff}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 73% 12%,#11203877,transparent 45%),#010306;color:#f2f7ff;font:16px/1.5 system-ui}
+#sky{position:fixed;inset:0;z-index:-1;pointer-events:none}
+main{max-width:1120px;width:94%;margin:auto;padding:18px 0 42px}
+.flex,nav,header{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer{border-bottom:1px solid var(--rule);padding:10px 0 16px}
+.push{margin-right:auto}
+h1,h2{letter-spacing:-.045em;line-height:1.08}
+h1{font-size:clamp(36px,5.3vw,69px);margin:32px 0 10px}
+h2{font-size:24px;margin:5px 0 13px}
+p{margin:6px 0 15px;color:var(--quiet);max-width:75ch}
+label,small,button,select,code,.tag,output{font:14px/1.45 ui-monospace,monospace}
+.tag{color:var(--mint);letter-spacing:.08em;text-transform:uppercase;font-size:12px}
+label,small{color:var(--quiet)}
+select,button{color:#edf5ff;background:#101e30;border:1px solid #3c5066;padding:8px;border-radius:4px;cursor:pointer}
+button:hover,select:hover,button[aria-pressed=true]{color:var(--mint);border-color:var(--mint)}
+:focus-visible{outline:2px solid white;outline-offset:2px}
+nav{margin:20px 0 12px}
+.hero{color:#031811;background:var(--mint);border-color:var(--mint);font-weight:bold}
+.hero:hover{color:black;background:white}
+.grid{display:grid;grid-template-columns:1fr 1.1fr;gap:14px;margin-bottom:14px}
+section{border:1px solid var(--rule);background:#08111df0;min-width:0;padding:20px;border-radius:7px}
+#machine{background:linear-gradient(150deg,#102439ef,#080f1bf5)}
+svg{width:100%;display:block;margin:8px 0 16px}
+svg text{font:14px ui-monospace,monospace;fill:var(--quiet)}
+#codebook{display:flex;gap:6px;flex-wrap:wrap;color:var(--blue);font:14px monospace;margin:14px 0}
+#codebook span{background:#142437;padding:6px 9px;border:1px solid var(--rule)}
+#detail{border-left:2px solid var(--blue);padding:8px 12px;min-height:70px;background:#101e2e}
+#cells{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:14px 0}
+#cells button{padding:9px 0;border-radius:3px;font-weight:bold}
+#cells button small{display:block;letter-spacing:.07em;font-size:12px;color:inherit;font-weight:normal}
+.ok{color:var(--mint);background:#0c2926;border-color:#23574c}
+.bad{color:var(--gold);background:#291d17;border-color:#66462c}
+#cells button.selected{outline:1px solid white}
+output{font-size:20px;color:var(--mint);font-weight:bold}
+#phases{display:flex;gap:6px}
+#phases button{flex:1;font-size:13px;padding:7px 3px}
+#trace{font:14px/1.6 monospace;color:var(--blue)}
+table{border-collapse:collapse;width:100%;text-align:left}
+td,th{border-bottom:1px solid var(--rule);padding:7px 3px;font:14px/1.4 ui-monospace,monospace}
+th{font-size:12px;color:var(--quiet)}
+td button{padding:5px;width:100%;font-size:13px}
+#feedback{margin-top:12px;color:var(--blue);min-height:54px}
+#results td:nth-child(n+2),#results th:nth-child(n+2){text-align:right}
+#results{margin:12px 0 18px}
+footer{color:var(--quiet);border-top:1px solid var(--rule);border-bottom:0}
+@media(max-width:900px){.grid{grid-template-columns:1fr}section{padding:15px}header .tag{order:3;width:100%}}
+@media(max-width:520px){section{padding:11px}.flex,nav{gap:7px}td button,td,th{font-size:11px;padding:5px 1px}#cells button small{font-size:10px}#cells{gap:4px}#phases button{font-size:11px}#codebook span{padding:6px 4px}small,button,select,label{font-size:13px}h2{font-size:22px}}
+</style>
+<canvas id="sky" aria-hidden="true"></canvas>
+<main>
+<header><strong class="push">Open Recursion</strong><span class="tag">PARALLAX / 025 &nbsp; Representation discovery</span><button id="motion">Pause stars</button></header>
+<h1>Two clocks. Four hidden modes.</h1>
+<p>Six pins carry a signal and background noise. Can you describe the signal with just two bits? Calibrate on synchronized clocks, then shift one clock and watch which predictions survive.</p>
+<nav>
+<label>Family <select id="family"></select></label>
+<label>Source <select id="arm"><option value="shared">Shared search</option><option value="private">Private search</option><option value="grammar">Grammar order</option><option value="oracle">Reference wiring</option><option value="manual">Your formulas</option></select></label>
+<label>Round <select id="round"><option>1</option><option>2</option><option>3</option><option selected>4</option></select></label>
+<button id="demo">Reset example</button>
+</nav>
+<div class="grid">
+<section id="machine">
+<span class="tag">01 &nbsp; / &nbsp; Build a representation</span>
+<h2>Which two features identify the mode?</h2>
+<svg id="timing" viewBox="0 0 420 108" role="img" aria-label="Relative background ticks of the two sensor banks"></svg>
+<div class="flex"><label>Bit 1 <select id="first"></select></label><label>Bit 2 <select id="second"></select></label></div>
+<div id="codebook"></div>
+<p id="detail" aria-live="polite"></p>
+<div class="flex"><button class="hero" id="shift">Shift clock</button><button id="swap">Try recorded RD</button><button id="reference">Reveal wiring</button></div>
+<p><small>R reads a pin. X and P test odd parity on two and three pins. M takes a majority. S reads the second pin if the first is 1, otherwise the third.</small></p>
+</section>
+<section>
+<span class="tag">02 &nbsp; / &nbsp; Test the frozen lookup</span>
+<div class="flex"><h2 class="push">True → predicted</h2><output id="score"></output></div>
+<div id="phases"></div><div id="cells"></div>
+<div id="trace"></div><p id="transfer"></p>
+<small>Each row is one mode at four background ticks. Select a tile to trace its six pins through your two features.</small>
+</section>
+<section>
+<span class="tag">03 &nbsp; / &nbsp; Inspect the proposals</span>
+<h2 id="history"></h2>
+<small>Click a proposal for its calibration check. Green marks balanced features. An outline marks a selected contribution.</small>
+<div id="board"></div><div id="feedback"></div>
+</section>
+<section>
+<span class="tag">04 &nbsp; / &nbsp; Live benchmark</span>
+<h2>What traveled across instruments?</h2>
+<p>Each family has three unfamiliar clock settings. A family passes only if all 48 predictions are correct. An incomplete code scores zero.</p>
+<table id="results"></table>
+<p id="random"></p>
+<small>Both groups pooled the final proposals in a fixed order. Only shared search could see peers’ earlier trials. The reference wiring is available here for inspection. It stayed hidden throughout inference.</small>
+</section>
+</div>
+<footer><small>378 Hermes calls · Six roles on three local models · Synthetic panel · Lean 4.19.0 · Offline replay<br>In the opening example, shift twice and try recorded RD. This post hoc substitution uses a discarded proposal. It earns no benchmark credit.</small></footer>
+</main>
+<script>
+/* STARS */
+const data=/* DATA */null;
+const $=id=>document.getElementById(id), modes=data.modes, task=()=>data.tasks[$('family').value];
+let phase=0, index=0, last='shared';
+function bit(e,raw){
+ const [a,b,c]=[...e.slice(1)].map(i=>Number(raw['ABCDEF'.indexOf(i)]));
+ return e[0]==='R'?a:e[0]==='X'?a^b:e[0]==='P'?a^b^c:e[0]==='M'?Number(a+b+c>=2):a?b:c;
+}
+function profile(e){
+ if(!e)return '';
+ let s='';
+ for(const m of modes){
+  const v=task().panels[0].filter(r=>r[1]===m).map(r=>bit(e,r[0]));
+  if(new Set(v).size>1)return '';
+  s+=v[0];
+ }
+ return [...s].filter(x=>x==='1').length===2?s:'';
+}
+function fit(forms){
+ let chosen=[],sig='';
+ for(const e of forms){
+  const s=profile(e);
+  if(!s)continue;
+  if(!sig){sig=s;chosen.push(e)}
+  else if(new Set([...s].map((v,i)=>v+sig[i])).size===4){chosen.push(e);break}
+ }
+ return chosen;
+}
+function timing(){
+ let html='';
+ for(const k of [0,1]){
+  const y=15+k*50;
+  html+='<text x="1" y="'+(y+19)+'">Bank '+(k+1)+'</text>';
+  for(let i=0;i<4;i++){
+   const j=(i+k*phase)%4,c=['#92f4d2','#b4ccff','#d2baff','#ffce8f'][j];
+   html+='<rect x="'+(72+i*87)+'" y="'+y+'" width="79" height="32" rx="3" fill="'+c+'" opacity=".12" stroke="'+c+'"/><text x="'+(111+i*87)+'" y="'+(y+21)+'" style="fill:'+c+'" text-anchor="middle">tick '+j+'</text>';
+  }
+ }
+ $('timing').innerHTML=html;
+}
+function draw(){
+ const f=$('first').value,g=$('second').value,valid=f&&g&&fit([f,g]).length===2;
+ const key=x=>''+bit(f,x)+bit(g,x),book={};
+ if(valid)for(const [x,y] of task().panels[0])book[key(x)]=y;
+ const predict=x=>valid?book[key(x)]:'–', scores=task().panels.map(rows=>rows.filter(([x,y])=>predict(x)===y).length);
+ $('codebook').innerHTML=valid?['00','01','10','11'].map(k=>'<span>'+k+' → '+book[k]+'</span>').join(''):'No complete lookup';
+ const total=scores[1]+scores[2]+scores[3];
+ $('detail').textContent=$('family').value==='sealed'?'Sealed control. W and X can produce the very same pins. No decoder can always tell them apart.':!valid?'A coordinate must be constant within a mode and split the modes 2–2. The two splits must differ.':total===48?'These coordinates keep the same meaning at every phase.':'Perfect calibration. At least one coordinate changes meaning when the clocks diverge.';
+ $('phases').innerHTML=scores.map((s,n)=>'<button aria-pressed="'+(phase===n)+'">'+(n?'Shift +'+n:'Training')+'<br>'+s+' / 16</button>').join('');
+ Array.from($('phases').children).forEach((el,i)=>el.onclick=()=>{phase=i;draw()});
+ $('score').textContent=scores[phase]+' / 16';
+ $('transfer').textContent=total+' / 48 correct on the three unfamiliar settings.';
+ const rows=task().panels[phase];
+ $('cells').innerHTML=rows.map(([x,y],i)=>'<button class="'+(valid?(predict(x)===y?'ok':'bad'):'')+(index===i?' selected':'')+'">'+y+' → '+predict(x)+'<small>'+x+'</small></button>').join('');
+ Array.from($('cells').children).forEach((el,i)=>el.onclick=()=>{index=i;draw()});
+ const [raw,mode]=rows[index];
+ $('trace').textContent='ABCDEF = '+raw+(valid?'  ·  '+f+' = '+bit(f,raw)+'  ·  '+g+' = '+bit(g,raw)+'  →  '+predict(raw):'  ·  No prediction');
+ timing();
+}
+function reset(){
+ const source=$('arm').value,n=Number($('round').value);
+ $('swap').hidden=$('family').value!=='dawn'||source!=='shared'||n!==4;
+ if(['private','shared'].includes(source))last=source;
+ const history=task().history[last], proposals=history.slice(0,n*6).map(r=>r[1]);
+ const chosen=source==='manual'?[$('first').value,$('second').value]:source==='oracle'?task().oracle:fit(source==='grammar'?data.forms:proposals);
+ $('first').value=chosen[0]||'';$('second').value=chosen[1]||'';
+ $('history').textContent=(last==='shared'?'Shared':'Private')+' search · Round '+n;
+ $('board').innerHTML='<table><thead><tr><th>Role</th>'+Array.from({length:n},(_,i)=>'<th>R'+(i+1)+'</th>').join('')+'</tr></thead><tbody>'+data.seats.map((seat,j)=>'<tr><td>'+seat+'</td>'+Array.from({length:n},(_,i)=>{
+   const k=i*6+j,e=proposals[k],selected=last===source&&chosen.includes(e)&&proposals.indexOf(e)===k;
+   return '<td><button data-k="'+k+'" class="'+(profile(e)?'ok':'')+'" style="'+(selected?'outline:1px solid white':'')+'">'+e+'</button></td>';
+ }).join('')+'</tr>').join('')+'</tbody></table>';
+ $('feedback').textContent='Each role keeps its own formula history. The first two complementary splits determine the lookup.';
+ document.querySelectorAll('[data-k]').forEach(el=>el.onclick=()=>{
+  const [s,e]=history[Number(el.dataset.k)],sign=profile(e);
+  let note='The split is unbalanced.';
+  for(const m of modes){
+   const rows=task().panels[0].filter(r=>r[1]===m),other=rows.find(r=>bit(e,r[0])!==bit(e,rows[0][0]));
+   if(other){note='Mode '+m+' gives different bits on '+rows[0][0]+' and '+other[0]+'.';break}
+  }
+  $('feedback').textContent=s+' · '+e+' · '+(sign?'WXYZ maps to '+sign+'.':note);
+ });
+ draw();
+}
+$('family').innerHTML=Object.keys(data.tasks).map(c=>'<option>'+c+'</option>').join('');
+for(const id of ['first','second']){
+ $(id).innerHTML='<option value="">—</option>'+data.forms.map(e=>'<option>'+e+'</option>').join('');
+ $(id).onchange=()=>{$('arm').value='manual';reset()};
+}
+$('arm').onchange=$('round').onchange=reset;
+$('family').onchange=()=>{phase=0;index=0;reset()};
+$('swap').onclick=()=>{
+ $('first').value='RD';$('arm').value='manual';reset();
+ $('detail').textContent='Post hoc repair. Quotes proposed RD in round 3. On synchronized clocks B and E cancel, so PBDE and RD looked identical. Only RD survives the shift.';
+};
+$('reference').onclick=()=>{$('arm').value='oracle';reset()};
+$('shift').onclick=()=>{phase=(phase+1)%4;draw()};
+$('demo').onclick=()=>{phase=0;index=0;last='shared';$('family').value='dawn';$('round').value='4';$('arm').value='shared';reset()};
+$('results').innerHTML='<thead><tr><th>Search</th><th>Fit / 8</th><th>Correct / 384</th><th>Pass / 8</th></tr></thead><tbody>'+Object.entries(data.totals).map(([a,r])=>'<tr><td>'+a+'</td><td>'+r.fitted+'</td><td>'+r.correct+'</td><td>'+r.complete+'</td></tr>').join('')+'</tbody>';
+$('random').textContent='Matched random proposals average '+data.random+' of 8 complete families under the same selection rule.';
+$('demo').click();
+</script>
+</html>

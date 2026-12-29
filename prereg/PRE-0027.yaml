@@ -1,0 +1,37 @@
+id: PRE-0027
+hypothesis: H-0026
+risk_class: routine
+risk_class_rationale: Synthetic prediction tables and fixed local inference. No training, external action or change to oversight.
+evaluation_data_sha256: 115224fcce35f134fbbbd850101e399443502967f89f1ebce6dc03383821e033
+design: >-
+  Continue PRE-0026 after RES-0025. Bind its exact 150-call prefix and
+  run only the 108 missing calls. Keep the original frozen files. Keep the
+  reference decoder function and first three distinct alternatives from
+  PARALLAX-025 calibration, or the sole alternative for shutter. Each world
+  supplies possible binary answers to mode membership tests on raw words.
+  Keep one probe per distinct split up to complement. Two deterministic
+  tariffs per four-world family. Each of six roles independently chooses a
+  probe at every nonsingleton node, seeing only remaining columns, useful
+  choices and prices. Traverse both answers. No communication. Automatic
+  filtering and singleton termination. Exclude forced shutter and a separate
+  calibration-only locked pair (structural check, no inference) from scores.
+metrics:
+  - Sum over 84 role-task trees of maximum path price. Also report individual totals, optimal tree counts, regret and first-choice switches.
+  - Compare with six times each baseline total. Cheapest useful probe with alphabetical ties, uniform useful probe independently at each node (exact expectation of the maximum path price), and most balanced split breaking ties by price then letter.
+  - Compute exact minimum adaptive worst price by exhaustive recurrence and cheapest fixed separating subset per task. Check both controls.
+analysis_plan: >-
+  Support requires strictly lower summed cost than cheapest-first and
+  uniform, plus a role selecting both distinct unique optimal roots on at
+  least one tariff pair. Otherwise refute. Count all tied optima as optimal
+  for cost. Invalid if any live tree fails identification, replay fails,
+  locked is separable or Lean cannot certify the adaptive minima and live
+  worst costs. No population inference.
+stop_conditions:
+  - Finish within 900 seconds. Permit up to three restarts after transport failure with the entire completed prefix retained. Stop on invalid response, truncation or failed binding. No repeat of any completed call. No score-based selection.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-26"
+  limitation_origin: unknown
+  notes: PARALLAX-026 tests choice given predictions. The harness handles elimination and supplies informative actions.

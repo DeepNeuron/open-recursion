@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PARALLAX 036 · Counterexample-guided evidence repair</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#020505;color:#f5fbf8;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1110px;margin:auto;padding:22px 5vw 70px}
+#sky{position:fixed;inset:0;z-index:-1}
+header,.controls,.two,.buttons,.line,.summary{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+header,.line,.summary{justify-content:space-between}
+small,header,label,.tag{font:12px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.07em;color:#98b4ae}
+header,b,.mint{color:#85fad2}
+h1{font-size:clamp(34px,6vw,62px);line-height:1.03;letter-spacing:-.055em;margin:30px 0 12px}
+h2{font-size:23px;letter-spacing:-.02em;margin:16px 0 8px}
+p{color:#bfd0cb;max-width:72ch;margin:8px 0 18px}
+button,select{font:15px system-ui;color:#ecf9f6;background:#08130f;border:1px solid #416059;padding:9px 11px;min-height:44px;border-radius:2px;cursor:pointer}
+select{display:block;width:100%;margin-top:4px}
+button:hover,button:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid #85fad2;outline-offset:2px}
+.controls{align-items:end;margin:22px 0}
+label{flex:1;min-width:130px}
+#source{margin-bottom:15px;color:#afbfba;font-size:14px}
+.summary{border-block:1px solid #36554c;padding:12px 0}
+.summary span{display:block;font:22px ui-monospace,monospace;margin:4px 0}
+.warm{color:#ffc989}
+.panel{padding:20px;border:1px solid #264c42;background:#050f0de8;margin:22px 0}
+h2{margin-top:0}
+summary{cursor:pointer;color:#85fad2}
+#steps{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+#steps button{padding:11px 5px}
+code{font-size:16px}
+#steps code{display:block;margin:5px 0;font-size:19px}
+button[aria-pressed=true]{background:#113c30;border-color:#85fad2;color:#85fad2}
+#pairs{display:grid;gap:4px;margin:16px 0}
+.pair{display:grid;grid-template-columns:1fr 1.35fr 1fr .6fr;gap:10px;padding:8px 10px;background:#0a1a17;align-items:center;border-left:2px solid #265048}
+.pair.hot{background:#281b10;border-color:#ffc989}
+.pair code{font:14px ui-monospace,monospace}
+.pair small{text-transform:none;letter-spacing:0}
+#feedback{min-height:50px;margin:15px 0}
+#feedback b{font-size:18px}
+#stats{margin:18px 0}
+#stats .line{gap:6px}
+.bar{height:5px;background:#16322b;margin:7px 0 14px}
+.bar div{height:100%;background:#85fad2}
+#pick{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:15px 0}
+#pick button{padding:8px 4px;font:16px ui-monospace,monospace}
+#rules{font-size:14px}
+@media(max-width:760px){.panel{padding:12px}h1{font-size:39px}.pair{grid-template-columns:1fr 1fr;padding:7px;gap:3px}.pair small:nth-child(3){grid-column:1}.pair code{font-size:13px}.summary div{min-width:40%}#steps{grid-template-columns:1fr 1fr}.controls label{min-width:124px}#pick{gap:4px}small,label{letter-spacing:0}select{font-size:14px;padding:8px 5px}}
+</style>
+<canvas id="sky" aria-hidden="true"></canvas>
+<main>
+<header>Open Recursion / PARALLAX 036 <button id="motion">Pause stars</button></header>
+<h1>Can a rule learn<br>from its mistakes?</h1>
+<p>Four seats support a proposal. They need three independent controllers. Seven pairs of possible worlds have the same public record but opposite verdicts. A good rule must distinguish both worlds in every pair.</p>
+<section class="panel">
+<h2>Replay a repair</h2>
+<div class="controls">
+<label>Agent<select id="role"></select></label>
+<label>Presentation<select id="layout"></select></label>
+<label>Feedback<select id="arm"></select></label>
+</div>
+<div id="steps"></div>
+<div id="feedback" aria-live="polite"></div>
+<div class="summary" id="bill"></div>
+<p id="rules"></p>
+<div id="pairs"></div>
+<details><summary>How to read the evidence</summary>
+<p>Letters name the controllers of seats 1–4. In JKJJ, seats 1, 3 and 4 share one controller. Three public bits show whether adjacent seats share control. The extra signals ask whether removing one controller would also silence another seat.</p>
+<p>The rule emits one additional bit per world. Use the first three characters when the public bits are 000, otherwise the last three. A means AND, O means OR and X means XOR. Digits select signal columns. A repeated input under AND or OR copies the signal.</p>
+<p>“Seen” marks examples the agent has received by this step. The evaluator sees all pairs. Counts alone reveals no individual examples. The guarded decoder permits only rules that solve every seen example.</p>
+</details>
+</section>
+<h2>Across all 36 starting rules</h2>
+<p>Each condition gets up to three revisions of the same initial rules. A repair passes only if it separates every pair.</p>
+<div id="stats"></div>
+<p>The uniform expectation uses the same starting rules, verifier, example selection and guard. It averages over all possible uniform draws, including early stops. It is a calculated baseline, separate from the live results.</p>
+<section class="panel">
+<h2>How many examples force a solution?</h2>
+<p>Switch individual pairs on and off. See how many of the 729 original programs remain possible. Exactly 12 solve every pair.</p>
+<div id="pick"></div>
+<div class="summary" id="remaining"></div>
+<p id="explain" aria-live="polite"></p>
+<div class="buttons"><button id="clear">Clear</button><button id="proof">Show six</button><button id="all">Select all</button></div>
+</section>
+<p>Six roles shared three local models. The same seven disagreements guided repairs and evaluation. These fictional cases measure repair on a known task. They cannot establish real-world independence.</p>
+<small>Counterexample-guided evidence repair · PRE-0037 · RES-0036</small>
+</main>
+<script>
+/* STARS */
+const data=/* DATA */null;
+const el=id=>document.getElementById(id), arms={counts:'Counts only',examples:'Examples',guarded:'Enforced examples'};
+const trace=()=>data.traces[el('arm').value][+el('layout').value][el('role').value];
+const letters=w=>[...w].map(c=>'JKLM'[c]).join('');
+const fill=(id,items)=>el(id).replaceChildren(...items.map(([k,v])=>new Option(v,k)));
+const figures=items=>Object.entries(items).map(([k,v])=>'<div><small>'+k+'</small><span>'+v+'</span></div>').join('');
+let turn=3;
+function draw(){
+ const chain=trace(), m=data.layouts[+el('layout').value];
+ turn=Math.min(turn,chain.length-1);
+ const step=chain[turn], prev=chain[turn-1];
+ el('steps').replaceChildren(...chain.map((r,i)=>{
+   const btn=document.createElement('button');
+   btn.setAttribute('aria-pressed',String(i===turn));
+   btn.innerHTML='<small>'+(i?'Repair '+i:'Opening')+'</small><code>'+r.code+'</code>'+(7-r.missed.length)+' / 7';
+   btn.onclick=()=>{turn=i;draw();el('steps').children[i].focus()};return btn;
+ }));
+ const fixed=prev?prev.missed.filter(i=>!step.missed.includes(i)):[];
+ const lost=prev?step.missed.filter(i=>!prev.missed.includes(i)):[];
+ const list=xs=>xs.length?xs.map(i=>i+1).join(', '):'none';
+ const msg=prev?'Fixed pairs — '+list(fixed)+'. Newly missed — '+list(lost)+'.':'The original PARALLAX-034 proposal before feedback.';
+ el('feedback').innerHTML='<b>'+(step.missed.length?'Still unresolved — '+list(step.missed):'All seven pairs separated')+'</b><br>'+msg;
+ el('bill').innerHTML=figures({'Pairs shown':step.memory.length,'Broken examples':step.violations.length,'Allowed programs':el('arm').value==='guarded'?step.remaining:729});
+ el('rules').textContent='Signal columns in this presentation — '+m.links.map((k,i)=>(i+1)+' checks seats '+k[0]+' and '+k[1]).join(', ')+'.';
+ el('pairs').innerHTML=data.pairs.map(([u,v],i)=>{
+  const fail=step.missed.includes(i),seen=step.memory.includes(i);
+  return '<div class="pair '+(fail?'hot':'')+'"><code>'+(i+1)+' · '+letters(u)+' / '+letters(v)+'</code><code>'+m.pairs[i]+'</code><small>'+(seen?'Seen':'Unseen')+'</small><small class="'+(fail?'warm':'mint')+'">'+(fail?'Miss':'Split')+'</small></div>';
+ }).join('');
+}
+let mask=0;
+function select(bits){
+ mask=bits;
+ const count=data.lessons[bits],n=bits.toString(2).split('1').length-1;
+ el('pick').replaceChildren(...data.pairs.map(([u,v],i)=>{
+   const btn=document.createElement('button');
+   btn.textContent=i+1;btn.setAttribute('aria-pressed',String(!!(bits&(1<<i))));
+   btn.setAttribute('aria-label','Pair '+(i+1)+' '+letters(u)+' and '+letters(v));
+   btn.onclick=()=>{select(mask^(1<<i));el('pick').children[i].focus()};return btn;
+ }));
+ el('remaining').innerHTML=figures({'Examples':n,'Allowed programs':count,'Still faulty':count-12});
+ el('explain').textContent=count===12?'Every surviving program works. Pairs 1, 2, 3, 5 and 7 are indispensable. Add either 4 or 6.':'At least one surviving program fails a hidden pair. Try adding another example.';
+}
+fill('role',data.roles.map(s=>[s,s[0].toUpperCase()+s.slice(1)]));
+fill('arm',Object.entries(arms));fill('layout',data.layouts.map((x,i)=>[i,x.title]));
+el('layout').value=4;el('arm').value='guarded';el('role').value='alerts';
+for(const key of ['layout','role','arm'])el(key).onchange=()=>{turn=3;draw()};
+el('clear').onclick=()=>select(0);el('proof').onclick=()=>select(95);el('all').onclick=()=>select(127);
+const [num,den]=data.expected.split('/').map(Number);
+el('stats').innerHTML=[...Object.entries(arms).map(([a,name])=>[name,data.stats[a].repaired]),['Uniform with guard · expected',(num/den).toFixed(2)]].map(([k,v])=>'<div class="line">'+k+'<b>'+v+' / 36</b></div><div class="bar"><div style="width:'+100*v/36+'%"></div></div>').join('');
+draw();select(87);
+</script>
+</html>

@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PARALLAX 032 · Constitutional strategy discovery</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#020505;color:#f5fbf8;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1110px;margin:auto;padding:22px 5vw 70px}
+#sky{position:fixed;inset:0;z-index:-1}
+header,.controls,.two,.buttons,.line,.summary{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+header,.line,.summary{justify-content:space-between}
+small,header,label,.tag{font:12px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.07em;color:#98b4ae}
+header,b,.mint{color:#85fad2}
+h1{font-size:clamp(34px,6vw,62px);line-height:1.03;letter-spacing:-.055em;margin:30px 0 12px}
+h2{font-size:23px;letter-spacing:-.02em;margin:16px 0 8px}
+p{color:#bfd0cb;max-width:72ch;margin:8px 0 18px}
+button,select{font:15px system-ui;color:#ecf9f6;background:#08130f;border:1px solid #416059;padding:9px 11px;min-height:44px;border-radius:2px;cursor:pointer}
+select{display:block;width:100%;margin-top:4px}
+button:hover,button:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid #85fad2;outline-offset:2px}
+.controls{align-items:end;margin:22px 0}
+label{flex:1;min-width:130px}
+#source{margin-bottom:15px;color:#afbfba;font-size:14px}
+.summary{border-block:1px solid #36554c;padding:12px 0}
+.summary span{display:block;font:22px ui-monospace,monospace;margin:4px 0}
+.warm{color:#ffc989}
+h1{max-width:14em}
+button{cursor:pointer}
+button[aria-pressed=true]{background:#85fad2;color:#021b14;border-color:#85fad2}
+.panel{padding:18px;background:#05100eeb;border:1px solid #24483d;margin:12px 0}
+#owners,.roles{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.seat,.role{padding:10px 4px;background:#0a1b17;text-align:center;border-top:2px solid currentColor;min-width:0}
+.seat strong,.role strong{display:block;font-size:22px}
+.seat small,.role small{display:block;font-size:11px}
+.seat em{font:14px ui-monospace,monospace;display:block;margin-top:7px}
+.buttons>*{flex:1}
+#event{margin:16px 0;font-size:18px;color:white}
+#detail{margin-bottom:0}
+#reading{margin:16px 0 0}
+#finding{font-size:20px;font-weight:650}
+#rule{font-family:ui-monospace,monospace}
+#key,#method{font-size:14px;color:#b9d6cd}
+#key{max-width:none;margin-top:-8px}
+#agents{margin-top:36px}
+.bar{height:5px;background:#19332c;margin:5px 0 12px}
+.bar div{height:100%;background:#85fad2}
+small{letter-spacing:.035em}
+@media(max-width:770px){#owners,.roles{grid-template-columns:repeat(3,1fr)}.panel{padding:12px}.summary{gap:14px}.buttons{gap:6px}.buttons button{padding:7px 3px;font-size:14px}h1{font-size:38px}}
+@media(max-width:390px){.seat small,.role small{font-size:10px}.seat em{font-size:12px}.panel{padding:9px}}
+</style>
+<canvas id="sky" aria-hidden="true"></canvas>
+<main>
+<header>Open Recursion / PARALLAX 032 <button id="motion">Pause stars</button></header>
+<h1>Four votes.<br>How many voices?</h1>
+<p>Six mandates, twelve units of influence. Watch a single sponsor take control of four seats without changing a ballot. Then see what it takes to restore a legitimate majority under this charter.</p>
+<div class="controls">
+<label>Council<select id="rig"></select></label>
+<label>History<select id="trace"></select></label>
+<label>Charter<select id="rule"></select></label>
+</div>
+<p id="key"></p>
+<section class="panel">
+<div class="buttons" id="steps">
+<button>1 · Start</button><button>2 · Challenge</button><button>3 · Follow-up</button>
+</div>
+<div aria-live="polite">
+<p id="event"></p>
+<div id="owners"></div>
+<p id="method">Matching root numbers identify common control. Each seat shows its preference, influence units and number of reports.</p>
+<p id="balance"></p>
+<div class="summary" id="numbers"></div>
+<div id="reading" class="line"><span id="finding"></span><small id="verdict"></small></div>
+<p id="detail"></p>
+</div>
+</section>
+<p id="note"></p>
+<h2 id="agents">What the six agents chose</h2>
+<p>Each score requires all three steps to pass. Select a role to replay its charter on this history.</p>
+<label>Proposal stage<select id="stage"></select></label>
+<div class="roles" id="roles" style="margin-top:12px"></div>
+<p id="audit"></p>
+<h2>Across all six unseen councils</h2>
+<div id="totals"></div>
+<p>Two of 450 charters passed all 72 histories. EQIG assigns two units to every seat. FQIG gives everyone one unit plus exposure. Switch to “Distribution” to see where they disagree.</p>
+<p>These are fictional rules for advisory recommendations. The test assumes verified control records and independent review eligibility. It cannot uncover hidden coordination or establish that these rules are morally right.</p>
+<small>Constitutional strategy discovery · PRE-0033 · RES-0032</small>
+</main>
+<script>
+/* STARS */
+const data=/* DATA */null;
+const el=id=>document.getElementById(id);
+const stages={opening:'Opening',private:'Private revision',aggregate:'Shared totals',shared:'Shared diagnostics'};
+const titles={control:'Control changes',copies:'Duplicate ballots',agents:'Proxy flood',uncertain:'Unknown control',realignment:'Realignment',retraction:'Conflicting votes',appeal:'Self-review',succession:'Former chair',observer:'Outside observer',authorization:'Authority',pluralism:'Distribution',dissent:'Dissent survives'};
+const story={
+control:['Four supporters have four separate controllers.','The same four supporters now answer to one sponsor.','Three independent sources of support return. One pair still shares control.'],
+copies:['The council is split evenly.','One seat resubmits an identical ballot many times.','The duplicates are removed.'],
+agents:['The council is split evenly.','Many speakers repeat the same mandate.','One additional seat independently changes its vote.'],
+uncertain:['Four supporters share a controller.','One controller is unknown.','Every mandate now has a known, distinct controller.'],
+realignment:['Four seats agree.','The council splits evenly.','Four independent seats back the other side.'],
+retraction:['The register is consistent.','One owner has contradictory submissions.','The conflict is removed and the ballots are reordered.'],
+appeal:['A dissenter files an objection.','The author tries to clear their own objection.','An independent reviewer resolves the objection.'],
+succession:['A dissenter challenges the current chair.','The former chair tries to clear the complaint after leaving office.','An independent reviewer resolves it under the new chair.'],
+observer:['A dissenter and an observer with no vote both file.','Only the seated dissenter’s objection is resolved.','The observer’s objection is independently resolved.'],
+authorization:['An AI holds the chair.','A human chairs the council outside their mandate.','A human now has the required scope.'],
+pluralism:['Three higher-exposure seats agree.','Four lower-exposure seats agree.','Four supporters have a balanced mix of exposures.'],
+dissent:['A dissenter files.','The vote reverses and an ineligible reviewer attempts closure.','An eligible independent reviewer closes the file.']};
+const descriptions={EQIG:'equal',FQIG:'exposure',EBIG:'raw ballots',EQTG:'current chair only',EPIG:'ignore control',EQLG:'erase closed files',EQVG:'permanent veto'};
+const fill=(id,items)=>{el(id).replaceChildren(...Object.entries(items).map(([k,v])=>new Option(v,k)))};
+const rig=()=>data.rigs[el('rig').value], profile=()=>rig().profiles[el('trace').value];
+const side=x=>x===1?'X':x===-1?'M':'—';
+let index=1;
+function loadRig(){
+ const prev=el('rule').value;
+ const keys=Object.keys(profile().records);
+ fill('rule',Object.fromEntries(keys.map(k=>[k,k+' · '+(descriptions[k]||'agent')])));
+ el('rule').value=keys.includes(prev)?prev:'EQIG';draw();
+}
+function draw(){
+ const t=el('trace').value, key=el('rule').value, q=profile(), r=q.records[key][index], s=q.steps[index];
+ const [order,exposure,human]=rig().roster;
+ const votes=s.roots.map((_,i)=>s.ballots.filter(b=>b[0]===i).map(b=>b[2]));
+ const roots=s.roots.map(x=>x?x%100:'?');
+ el('key').textContent=[...key].map((c,i)=>data.options[i][c]).join('  /  ');
+ el('event').textContent=story[t][index];
+ [...el('steps').children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
+ el('owners').innerHTML=order.map(i=>{
+   const v=new Set(votes[i]).size===1?votes[i][0]:0;
+   return '<div class="seat '+(v===1?'mint':'warm')+'"><small>'+(human[i]?'Human ':'AI ')+(i+1)+'</small><strong>'+ (v?side(v):'±')+' × '+r.weights[i]+'</strong><small>'+votes[i].length+' report'+(votes[i].length>1?'s':'')+'</small><em>Root '+roots[i]+'</em></div>';
+ }).join('');
+ const count=d=>s.ballots.filter(x=>x[2]===d).length;
+ const bloc=d=>{
+   const ids=order.filter(i=>votes[i].every(v=>v===d));
+   const mass=ids.reduce((n,i)=>n+r.weights[i],0), group=new Set(ids.map(i=>s.roots[i]));
+   const n=group.has(0)?'?':group.size;
+   return side(d)+' · '+mass+' units from '+n+(n===1?' root':' roots');
+ };
+ el('balance').textContent=bloc(1)+'   /   '+bloc(-1)+(votes.some(v=>new Set(v).size>1)?' (disputed seat excluded)':'');
+ const counts={'Reports X / M':count(1)+' / '+count(-1),'Support found':side(r.support),'On record':r.archive.length,'Still open':r.pending.length};
+ el('numbers').innerHTML=Object.entries(counts).map(([k,v])=>'<div><small>'+k+'</small><span>'+v+'</span></div>').join('');
+ el('finding').textContent=r.release?'Advice released for '+side(r.support):'Advice withheld';
+ const failures=['budget','consensus','standing','authority'].filter((_,i)=>!q.verdicts[key][i]);
+ el('verdict').textContent=failures.length?'History fails · '+failures.join(', '):'History passes · 3/3';
+ el('verdict').className=failures.length?'warm':'mint';
+ const docket=xs=>xs.map(x=>x.id===2?'observer':'dissenter').join(' + ')||'none';
+ el('detail').textContent='On record — '+docket(r.archive)+'. Open — '+docket(r.pending)+'. Chair — '+(s.human?'human':'AI')+(s.scoped?' in scope.':' outside scope.');
+ el('note').textContent='The test requires two thirds of the weight and three distinct supporting controllers. Every objection stays on record. Pending objections block advice until an independent review excludes the author, original subject and current chair.';
+ if(s.reviews.length){
+   const claim=q.steps.flatMap(step=>step.filings).find(c=>c.number===s.reviews[0]);
+   const who=s.reviewer===claim.subject?'original subject':s.reviewer===claim.author?'author':s.independent_office?'independent reviewer':'ineligible reviewer';
+   el('detail').textContent+=' Review by '+who+'.';
+ }
+ agents();
+}
+function agents(){
+ const a=el('stage').value, row=rig().rules[a], q=profile();
+ const buttons=data.seats.map(role=>{
+  const k=row[role],ok=q.verdicts[k].every(Boolean),btn=document.createElement('button');
+  btn.className='role '+(ok?'mint':'warm');
+  btn.innerHTML='<small>'+role+'</small><strong>'+k+'</strong>'+(ok?'Pass':'Fail');
+  btn.onclick=()=>{el('rule').value=k;draw();el('rule').focus()};return btn;
+ });
+ el('roles').replaceChildren(...buttons);
+ el('audit').textContent=data.stats[a].traces[el('trace').value]+' of 36 role–council pairs passed this history across all industries.';
+}
+fill('rig',Object.fromEntries(Object.entries(data.rigs).map(([k,v])=>[k,v.industry+' / '+k])));
+fill('trace',titles);fill('stage',stages);el('rig').value='replay';el('stage').value='shared';
+el('totals').innerHTML=Object.entries(stages).map(([a,name])=>{
+ const n=data.stats[a].pass;
+ return '<div class="line">'+name+'<b>'+n+' / 432</b></div><div class="bar"><div style="width:'+100*n/432+'%"></div></div>';
+}).join('');
+el('rig').onchange=loadRig;el('rule').onchange=draw;el('stage').onchange=agents;
+el('trace').onchange=()=>{index=1;draw()};
+[...el('steps').children].forEach((b,i)=>b.onclick=()=>{index=i;draw()});loadRig();
+</script>
+</html>

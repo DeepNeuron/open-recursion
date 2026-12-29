@@ -1,0 +1,18 @@
+id: H-0024
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  A shared representation of successful observable designs yields more
+  fully separating designs under both pin labelings than each of bare
+  synthesis, shared literal examples and private representation. At
+  least one shared-arm role also rejects all sealed cases in both orders.
+falsification_criteria:
+  - Any tie or loss on paired transfer or no role passing all sealed controls refutes this conjunction on this finite panel.
+prereg: [PRE-0023]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-26"
+  limitation_origin: unknown
+  notes: This measures finite symbolic operator reuse in context with fixed weights.

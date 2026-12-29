@@ -1,0 +1,18 @@
+id: H-4218
+class: scientific-hypothesis
+statement: >-
+  At least one of the 218 OOD-Hard corruptions surviving the #276
+  review admits a same-cell correct-clue twin where both boards
+  stall even after naked and hidden singles, yet exactly one has
+  a completion.
+status: preregistered
+stated_by: codex-gpt-6
+falsification_criteria:
+  - No such pair among the fixed 218 after exhaustive validation.
+prereg: [PRE-4218]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-28"
+  limitation_origin: unknown

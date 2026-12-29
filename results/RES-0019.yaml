@@ -1,0 +1,30 @@
+id: RES-0019
+prereg: PRE-0022
+status: reported
+outcome: failed-execution
+summary: >-
+  Attempt one stopped after the three anchor/native/quotes calls.
+  The next local model connection was refused after successful startup
+  health checks. There is no primary result. The original partial log
+  is preserved and excluded from any later analysis.
+reproduction:
+  command: >-
+    At 1bfc14a05292fc043a7639240be860509059e88b run timeout 1200 python
+    -m calibration.hermes_desk.p023.collect /path/to/llama-server
+    /path/to/weights fresh.jsonl with the pinned parent setup.
+  environment: >-
+    Python 3.12, Hermes Agent 0.19.0, llama.cpp b6062 CPU, pinned
+    Qwen2.5, Qwen3 and SmolLM2 files. Repository tests and Lean
+    compilation ran concurrently. Local HTTP client received
+    ConnectError (errno 111). Root cause undetermined.
+  artifacts:
+    - path: calibration/hermes_desk/p023/failed.jsonl
+      sha256: d3fd9e9aa061746b8f265f6a6657eec43da72908826f83a146da009eb0aa5cd8
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-26"
+  limitation_origin: unknown
+  notes: Stop condition observed. One fresh, separate pass planned under the identical protocol after resource-intensive tests finish. No continuation or selection of answers.

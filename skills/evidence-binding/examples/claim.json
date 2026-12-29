@@ -1,0 +1,4 @@
+{
+  "scope": {"entity": "inventory", "revision": "v1", "run": "demo"},
+  "expect": {"status": "ready", "total": 3}
+}

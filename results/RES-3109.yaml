@@ -1,0 +1,35 @@
+id: RES-3109
+prereg: PRE-3108
+status: reported
+outcome: supports
+summary: >-
+  All 16 signed Chebyshev challenges (29856 layers) had exactly two
+  endpoint contacts of the predicted orientation. Every layer recurrence,
+  spectral moment, residual equation, range and dual comparison agreed.
+  The normalized second moment ranged from about 1.00685 to 1.34134.
+  All 16 failed the necessary contact equation despite equalization.
+  Feasible mean tilts strictly decreased the ratio, with first accepted
+  dyadic exponents from 5 to 26. All three linear controls (94 layers)
+  had unit ratio and unit moment, satisfied the contact equation and
+  ruled out positive tilts. The separate written paired-block example
+  defeats sufficiency of the first-order condition. The second-order
+  test and small-cube rank implementation are follow-ups, outside the
+  registered panel. No counterexample to Song-Yue is claimed.
+reproduction:
+  command: python3 research/parallax/math008/audit.py
+  environment: CPython 3.12.16, Linux x86_64, standard library. Compare stdout with panel.json. Rational decisions and one rounded capture fraction per row.
+  artifacts:
+    - path: research/parallax/math008/audit.py
+      sha256: cdb3ad7ab8a51a68f4381b27db51bae7e734f8acd9cdfe92f7474c809a852144
+    - path: research/parallax/math008/panel.json
+      sha256: 3cf3249c16457299ea6a8d765fa69b5bf1d21aaa47d8ef4d8a3ad4b75b76343f
+    - path: research/parallax/math008/rank.py
+      sha256: bafc002dd4335d572855b7066bc24f4cb9001e1f4f44c243cef9484fa26981a7
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown
+  notes: Analytical examples motivated the tests. Separate arithmetic routes by the same author. No external reproduction.

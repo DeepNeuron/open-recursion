@@ -1,0 +1,83 @@
+id: RES-0026
+prereg: PRE-0027
+status: reported
+outcome: refutes
+summary: >-
+  H-0026 failed on the fixed panel. Across 84 scored trees the six roles
+  spent 905 worst-path credits, against 648 for cheapest-first and
+  1180259/1260 expected for uniform informative choice. Four live trees
+  reached minimum cost. No role chose both unique optimal roots on
+  dawn, drift or arc. Per 14 tasks the optimum totaled 88, balanced
+  split 90 and the best fixed sets 104. Lean checked 15 minima,
+  90 live trees including forced shutter, 30 greedy trees and the
+  locked obstruction. See calibration/hermes_desk/p026/README.md.
+reproduction:
+  command: >-
+    python -m calibration.hermes_desk.p026.benchmark for replay and
+    python -m calibration.hermes_desk.p026.certificate --lean /path/to/lean
+    for kernel checks. For fresh inference see the p026 README and run
+    timeout 1200 python -m calibration.hermes_desk.p026.collect
+    /path/to/wrapper /path/to/weights fresh.jsonl. For the last segment
+    extract the first 150 lines into prefix.jsonl and run timeout 900
+    python -m calibration.hermes_desk.p026.resume /path/to/wrapper
+    /path/to/weights prefix.jsonl completed.jsonl.
+  environment: >-
+    Linux x86_64, Python 3.12, Hermes Agent 0.19.0, llama.cpp b6062
+    CPU with four threads and one slot, context 2048, batch and
+    microbatch 256, greedy grammar, seed 73. Qwen2.5 0.5B Q4_K_M,
+    Qwen3 0.6B Q8_0 and SmolLM2 360M Q8_0. Lean 4.19.0 with Std.
+  artifacts:
+    - path: calibration/hermes_desk/benchmark.py
+      sha256: 3c9d1eb103501b263b1326c5537c4036d994134a5d2ccb269b44d271bc60770e
+    - path: calibration/hermes_desk/collect.py
+      sha256: 171b26913f11d7c519748a546e1f0c271cde0820f5da9f422f8e98062255cce2
+    - path: calibration/hermes_desk/p020/laws.py
+      sha256: 55c41687a39a82731cd101206ec2a794d39a841a063ac12d1627ed326b3a0e36
+    - path: calibration/hermes_desk/p021/protocol.py
+      sha256: ae9a8f1426af42050378f3302f698a50ce82181efd047ee482308630fe73c984
+    - path: calibration/hermes_desk/p024/protocol.py
+      sha256: 615cdc2998747fa15796628c7e2d06269d9a282c7bc20c31ecc9da90551a5465
+    - path: calibration/hermes_desk/p025/lab.py
+      sha256: ba124dc1a8707dfcb51c9b39e3cb04aab299740d9fbf7608031cddf39af14582
+    - path: calibration/hermes_desk/p026/Disambiguation.lean
+      sha256: d7471699330db264d15dee71291d8342d19416b27ad9dd19fcd8ee9f84260c0a
+    - path: calibration/hermes_desk/p026/README.md
+      sha256: 3d594fc649f8fe7cb6cbe9ad2cc6a81f7defa04f0dedb3705dafceb197703dde
+    - path: calibration/hermes_desk/p026/__init__.py
+      sha256: 14e8e1bf89b05a1cf23edac75fe89c144ce21a3886cd36d9b645bee4b655630b
+    - path: calibration/hermes_desk/p026/benchmark.py
+      sha256: 38f9da3a8a6aac72d2f6375690b2e3de3bac1b2720114501b526edb9bc80e7c5
+    - path: calibration/hermes_desk/p026/calls.jsonl
+      sha256: 972be08ec1c2ab8f6b8c0da74d5c37c0f5cfd9ead7889492bbe65465b68fde79
+    - path: calibration/hermes_desk/p026/certificate.py
+      sha256: 5dd88349504e694cc555587aaef8c8b16bb36508b85d1d802bb53c8151abc76f
+    - path: calibration/hermes_desk/p026/collect.py
+      sha256: f37fa1cab9727657ad55557713fa38ace3af4f60390bda94887cbf1bb210c4ec
+    - path: calibration/hermes_desk/p026/lab.py
+      sha256: c82e698cbefe4f2476209cf23301cd76ecf33bed2611a4f9b4ad88e693e3d43a
+    - path: calibration/hermes_desk/p026/protocol.py
+      sha256: 7eaf189003cb16e4f7f1c34040133f8b6e676834dfc17aa540f5aa1968d91b0e
+    - path: calibration/hermes_desk/p026/resume.py
+      sha256: 06431f77cb56edce893f82f2516ab75b812af53cb7d0e54d03354200db67c2cd
+    - path: calibration/hermes_desk/p026/view.py
+      sha256: 0adf07fb0a86d8a736fe0d6d14d796fe103edac2e272eb15f428cef8eb0bfb80
+    - path: calibration/hermes_desk/p026/viewer.html
+      sha256: a6a9d0d3fa06f395d8e312c8f2647ee626da3b4325061241f0d058d81059f417
+    - path: playground/parallax/stars.js
+      sha256: 61074ca77e4142392355581cab7f46ceb8a77c390b783aabfdcc757429891f84
+    - path: tests/test_parallax_026.py
+      sha256: eebcf7e438e120f665172e628a8a1a3f8e276a3e853c8d206027dc835efbf556
+deviations_from_prereg:
+  - >-
+    The single process planned by PRE-0025 stopped at 86 completions
+    (RES-0024). PRE-0026 reached 150 before connection loss (RES-0025).
+    PRE-0027 preserved both prefixes and completed 108 more responses
+    including the unanswered request. No changes to original prompts,
+    eligibility, menus or criteria. Cache state may differ after restart.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-26"
+  limitation_origin: unknown
+  notes: Author-run synthetic evaluation. Independent reproduction pending.

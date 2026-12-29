@@ -1,0 +1,38 @@
+id: PRE-3108
+hypothesis: H-3108
+risk_class: routine
+risk_class_rationale: Finite exact rational evaluations of permutation-invariant polynomials. No training or model modification.
+design: >-
+  Use d in 3,7,11,15,19,23,27,31 with n=d^2 and n=9d^2.
+  Evaluate f=S_d(m)=sin(d arcsin(m)) for the sign mean m on every
+  Hamming layer. Check using the two-step odd-wave recurrence and
+  independently the imaginary part binomial expansion. Require all
+  contacts to be endpoints, f(1)=-1, and E[f m]>0. Obtain variance
+  V, total influence T, ordered mixed difference energy B and E[f m]
+  by binomial averaging and independently by Walsh levels from
+  Krawtchouk sums. Test V(T+B)<=2T^2 for the uniform allocation.
+  Check the uniform residual at budget d^2/V by its layer equation,
+  its maximum norm and its primal-dual equality via edge energies.
+  For each challenge try f+epsilon m with epsilon starting at one,
+  halving until bounded and strictly improving d^2 T/(n V^2), stopping
+  after exponent 128. Cross-check changed variance and total influence
+  on the layers. Use the linear mean at n=1,9,81 as controls with
+  ratio one, moment one, contact equation satisfied and every positive
+  tilt infeasible. Constants excluded.
+metrics:
+  - Number of challenges and controls, number of layers, contacts, moment and contact diagnostics, dyadic exponents and exact ratios.
+analysis_plan: >-
+  Report all challenge outcomes and control behavior. A positive
+  result is evidence against sufficiency of equalization and the
+  moment test. The panel is separate from the general proof.
+  Use exact integers and rational comparisons, with decimal summaries
+  for readability. Symmetry implies the uniform allocation is optimal.
+stop_conditions:
+  - Stop on the first unexpected disagreement, retain the failing parameters and classify incomplete runs as inconclusive.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown
+  notes: Analytic direction anticipated. Two arithmetic routes by the same contributor.

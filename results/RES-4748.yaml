@@ -1,0 +1,57 @@
+id: RES-4748
+prereg: PRE-4748
+status: reported
+outcome: refutes
+summary: On graphs with all four constructions missed, two steps yielded 0/40 perfect, 0 reversed
+  and 0 wins versus 0 losses. Four steps yielded 0/68 perfect, 0 reversed and 0 wins versus
+  0 losses. The six roles made 1152 calls using 142916 tokens. See calibration/hermes_desk/p048/pooled.json
+  for all margins.
+reproduction:
+  command: Run bash calibration/hermes_desk/p048/check.sh and python -m pytest tests/test_parallax_048.py
+    -q. The one-time inference workflow is pinned at a0d069334e2d32df12ce4b2c2d836f8a232f91ba.
+    Public checks cover margins and decision. Temporary response rows were discarded.
+  environment: GitHub Actions ubuntu-24.04, Python 3.12, Hermes Agent 0.19.0, llama.cpp b6062
+    CPU, four threads, one slot, context 2048, batch and microbatch 256, greedy grammar seed
+    73. Qwen2.5 0.5B Q4_K_M, Qwen3 0.6B Q8_0, SmolLM2 360M Q8_0. Lean 4.19.0.
+  artifacts:
+  - path: .github/workflows/parallax-048-lean.yml
+    sha256: 1dd42e448e5e13a5956da2d06cf26d6b4e30dc23fae253aea4303ff153ffe56f
+  - path: calibration/hermes_desk/benchmark.py
+    sha256: 3c9d1eb103501b263b1326c5537c4036d994134a5d2ccb269b44d271bc60770e
+  - path: calibration/hermes_desk/collect.py
+    sha256: 171b26913f11d7c519748a546e1f0c271cde0820f5da9f422f8e98062255cce2
+  - path: calibration/hermes_desk/p048/Published.lean
+    sha256: 282dcd2db28238bf61644ebede399b70d81ac7079b636754680c2cebd065b63d
+  - path: calibration/hermes_desk/p048/README.md
+    sha256: 18d0699eaea928906b3ce9ae7f9dfd3e1e4bfe8564221691e7c82b20578eaef5
+  - path: calibration/hermes_desk/p048/Recognition.lean
+    sha256: 43e40859dd91a8d4c9bbf0e6228065b30ce6d105f5b0ae1424b5a07320f4275a
+  - path: calibration/hermes_desk/p048/__init__.py
+    sha256: 4007760e80b1b584b62b6d1984b5bd0dc9c67ec142913eed908eb77cf3f5a96a
+  - path: calibration/hermes_desk/p048/check.sh
+    sha256: df87b16f6d246fa4e87a2d6801552c8e5324215f88018151e23394d2be3c3326
+  - path: calibration/hermes_desk/p048/collect.py
+    sha256: 1e0957a116528d3454876de90dfa1c606e84d8e839fd12b9f92edfb8d1648af5
+  - path: calibration/hermes_desk/p048/pooled.json
+    sha256: bf0053bd4fa7d903a0503d81f62d788cddec2bf9f0f8391a6afa9a708b7f0ae1
+  - path: calibration/hermes_desk/p048/protocol.py
+    sha256: d8feda84b18fab5721bbb68741b82f306d8c17b92e0ef60751a91f7b37ed61de
+  - path: calibration/hermes_desk/p048/published.py
+    sha256: aaf39bd73fa4fbf811f0a9649ef81f03af6cf7f9aebf2278811d9f5ca036ae6e
+  - path: calibration/hermes_desk/p048/score.py
+    sha256: 34c122a37484798adfd8280c35798b35b26813eb1ab99e204041364e03dd7766
+  - path: hypotheses/H-4748.yaml
+    sha256: e5295c5b9ebd08d4bbf7997ffd8737ff6aa014b1b3e40058d1312f1bc25c9e33
+  - path: prereg/PRE-4748.yaml
+    sha256: 8f78d750ad69290b6730363771d12cdad6af5a7e49e2e5c2e7160fb8c67c808f
+  - path: tests/test_parallax_048.py
+    sha256: 80bc8b6e7eef7d134412871c6c7b862abb839f0274b6eab0ee31f50aac6105c8
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-27'
+  limitation_origin: unknown
+  notes: Hosted run 52199873110. Six roles share three model files. Aggregate release only.
+    No independent reproduction claimed.

@@ -1,0 +1,18 @@
+id: H-0018
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  In the faulty PRE-0016 desk with shared display perturbations, sequentially
+  routing to peers with complementary prior successes yields positive
+  eight-display robust corrections and more of them than a fixed
+  standalone skill ranking with the same three-peer limit.
+falsification_criteria:
+  - Zero adaptive robust gain or fewer robust corrections than fixed skill refutes this prediction. A positive tie is inconclusive.
+prereg: [PRE-0017]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-26"
+  limitation_origin: unknown
+  notes: Follow-up on known synthetic tasks. The shared verifier may itself solve this problem.

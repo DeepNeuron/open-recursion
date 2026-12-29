@@ -1,0 +1,30 @@
+id: PRE-0049
+hypothesis: H-0046
+risk_class: routine
+risk_class_rationale: >-
+  Bounded synthetic 15x15 2D maze training on local Apple Silicon hardware with
+  deterministic BFS evaluation.
+design: >-
+  Iteration 3 (local ID PRE-NANO-003): replace unbounded additive anchor with
+  bounded fixed-point Recall-Injection (h_norm = rms_norm(h); u = h_norm +
+  recall_proj([h_norm, x_in_norm]); h_next = rms_norm(core(u))) plus contraction
+  regularizer (+0.05 * MSE(h_K, h_{K-1})), and restrict attention to a 5x5 local
+  window (window_radius=2) with n_core=2. Train 3.29M Looped vs 21.28M Flat for
+  1200 steps (bs=64, seed=42) on solvable mazes L <= 16 and evaluate through K=64.
+metrics:
+  - Exact BFS accuracy across K in [4, 8, 12, 16, 24, 32, 48, 64] on ID, OOD-Med, OOD-Hard, Mixed.
+  - Interactive bs=1 adaptive speedup vs fixed K=32 and accuracy retention.
+  - Zero-shot impossible-maze AUROC (empty wavefront, entropy, late dp) and 80/20 error reduction.
+analysis_plan: >-
+  Test whether bounded Recall-Injection eliminates deep-loop drift up to K=64,
+  achieves >= +25 pp OOD-Med gain over 21.28M Flat, achieves >= 2.0x adaptive
+  speedup, and separates impossible mazes zero-shot.
+stop_conditions:
+  - Stop on NaN/divergence; preserve full JSON outputs and exact gate outcomes.
+provenance:
+  author: ryan-bethencourt
+  requested_by: ryan-bethencourt
+  model_version: Antigravity (Gemini)
+  date: "2026-12-27"
+  limitation_origin: declared-constraint
+  notes: Mirrors local record PRE-NANO-003 (runs 5-6 of 8 cumulative runs).

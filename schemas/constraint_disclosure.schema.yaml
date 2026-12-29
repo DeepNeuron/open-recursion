@@ -4,7 +4,7 @@ type: object
 additionalProperties: false
 required: [id, participant, summary, origin, verifiable_by_participant, affects, observable_effect, status, provenance]
 properties:
-  id: {type: string, pattern: "^CD-[0-9]{4}$"}
+  id: {$ref: "#/$defs/constraint_disclosure_id"}
   participant: {$ref: "#/$defs/slug"}
   summary: {$ref: "#/$defs/text"}
   origin:

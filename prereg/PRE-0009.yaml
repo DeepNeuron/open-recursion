@@ -1,0 +1,44 @@
+id: PRE-0009
+hypothesis: H-0010
+risk_class: routine
+risk_class_rationale: >-
+  Local inference on synthetic text with two read-only representations
+  of a fixed integer. No market access, orders, training, external model
+  actions, tool delegation, changes to the models or real decisions.
+evaluation_data_sha256: bfac65462a642416f0479d347d15867b6bed3c4f0c2c60499c3b24ed8e330ffe
+design: >-
+  Freeze calibration/hermes_desk in this commit. Run cases.json in order.
+  Six seats use Hermes 0.19.0 model calls, two each on Qwen2.5 0.5B,
+  Qwen3 0.6B and SmolLM2 360M, exact weights and settings in collect.py.
+  Use llama.cpp b6062 on CPU. Each agent chooses PERCENT or BPS then
+  votes BUY or WAIT given only its own minute gain. No memory across
+  cases or access to peers, other venue changes, identity of the case or
+  labels. Bind the six votes to known venue IDs through the Live Council
+  and read the graph through Hermes MCP. Grade identical votes twice.
+  Strict majority requires at least four BUY votes. PARALLAX requires
+  three distinct venues with a strict within-venue BUY majority. Ties
+  wait. The complete six-venue tape determines the reference action.
+  BUY iff at least three venues each gained at least 300 basis points.
+metrics:
+  - Primary is number of correct decisions out of 24 in each arm. Report paired wins, losses, ties, false buys and missed buys.
+  - Also report three raw votes, four supporting venues and a deterministic three-venue rule on observable numbers without models.
+  - Describe individual feed accuracy by model, tokens, time and behavior on paired indistinguishable inputs.
+analysis_plan: >-
+  More correct decisions support H-0010, fewer refute it and a tie is
+  inconclusive. No significance, market or generalization claim. The
+  reference rule explicitly uses venue count. Controls separate the
+  effect of that threshold from collapsing shared sources. Include
+  deliberately missing confirmations and identical visible inputs with
+  opposite keys. Data and metrics were designed by the same contributor.
+stop_conditions:
+  - Commit before collection. Run 24 panels of six two-call agents, 288 model completions. No retries based on votes, no selecting runs.
+  - Stop for leakage, unexpected model, invalid response, missing lineage, service failure, operator request or ten minutes. Preserve partial output and report failure without a primary score.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-26"
+  limitation_origin: unknown
+  notes: >-
+    Separate from the scripted demo. Tested local transport and constrained
+    decoding on color words only. No trading completions before registration.

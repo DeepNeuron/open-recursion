@@ -1,0 +1,12 @@
+[
+  ["a", "receipt",    3,  7, 10, true],
+  ["b", "inventory",  8,  0,  8, false],
+  ["c", "inventory",  9, 11, 20, false],
+  ["d", "receipt",   12, 15, 27, true],
+  ["e", "inventory", 30,  4, 34, false],
+  ["f", "receipt",    8,  0,  8, true],
+  ["g", "receipt",   30,  4, 34, true],
+  ["h", "inventory",  3,  7, 10, false],
+  ["i", "receipt",    9, 11, 20, true],
+  ["j", "inventory", 12, 15, 27, false]
+]

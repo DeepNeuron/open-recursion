@@ -1,0 +1,33 @@
+id: RES-3104
+prereg: PRE-3103
+status: reported
+outcome: supports
+summary: >-
+  A complete rerun after the unit correction in RES-3103 covered 7349
+  tables, 62800 signed projections and 41801 partitions with multiplicity.
+  Projection evaluators always agreed, both aggregate conservation checks
+  and both block bounds always passed. First-bit influence failed to split
+  in 52164 cases. The first witness has original first-bit energy zero
+  and two positive first-bit components. These are finite results only.
+  The theoretical reductions and deterministic examples in PROOF.md are
+  separate from the registered panel.
+reproduction:
+  command: python3 research/parallax/math003/audit.py
+  environment: CPython 3.12 on Linux x86_64, standard library. Compare stdout with panel.json.
+  artifacts:
+    - path: research/parallax/math003/audit.py
+      sha256: eab85d3a0aa089e975d38d856a7253aa263f0284cb9f21c6b2475b9259a2da2f
+    - path: research/parallax/math003/panel.json
+      sha256: b63e54977a768805c97649cf6d114b87bf46179f58f3e8f6a349475c33c17f52
+deviations_from_prereg:
+  - >-
+    After stopping and recording the first attempt, corrected the checker
+    by multiplying its right side by N squared for a common scale. Reran
+    the full frozen plan with identical inputs, seed, hypotheses and bounds.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown
+  notes: Both projection methods implemented by the same author. External reproduction outstanding.

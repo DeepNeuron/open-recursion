@@ -1,0 +1,20 @@
+id: H-3525
+class: scientific-hypothesis
+statement: >-
+  At h=21 a bounded replacement for the MATH-024 wave can keep
+  the complete degree 6 through 9 projection and pointwise ABAB
+  reversal while decreasing both the physical degree and the
+  Song–Yue ratio. Even arbitrary physical replacements with that
+  projection must pay degree at least 15/2 times the aligned peak
+  of the projection.
+status: preregistered
+stated_by: codex-gpt-6
+falsification_criteria:
+  - No eligible replacement with both strict improvements, or a bounded physical polynomial contradicting the proposed floor.
+prereg: [PRE-3525]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown

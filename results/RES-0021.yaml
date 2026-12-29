@@ -1,0 +1,78 @@
+id: RES-0021
+prereg: PRE-0022
+status: reported
+outcome: refutes
+summary: >-
+  With a witness or confirmation, six roles found complete four-reading
+  designs under both labelings on 9/36 solvable pairs. Generic review
+  scored 7 and independent uniform draws average 2298/175. Two roles
+  marked all three deficient racks BLIND under both labelings but made
+  23 false BLIND calls between them. H-0023 failed the uniform comparison.
+  Feedback repaired 11 drafts and lost 22, including 15 false BLIND
+  decisions. Lean verified the archived failure and the blind sets of
+  all 315 designs. Exploratory retention of confirmed drafts scored
+  20/36. See calibration/hermes_desk/p023/README.md for full results.
+reproduction:
+  command: >-
+    python -m calibration.hermes_desk.p023.benchmark for replay and
+    python -m calibration.hermes_desk.p023.certificate --lean /path/to/lean
+    for verification. For fresh inference use the server wrapper in
+    calibration/hermes_desk/p023/README.md and timeout 1200 python
+    -m calibration.hermes_desk.p023.serial /path/to/wrapper /path/to/weights
+    fresh.jsonl with the runner from 6ea0fb0fd007aabf3516a7b8299249310113eb6c.
+    Pass fresh.jsonl to the published benchmark.
+  environment: >-
+    Linux x86_64, Python 3.12, Hermes Agent 0.19.0 auxiliary client,
+    llama.cpp b6062 CPU, four threads and one slot per server, 1024 context,
+    batch and microbatch 256, greedy grammar, seed 73.
+    Qwen2.5 0.5B Q4_K_M, Qwen3 0.6B Q8_0 and SmolLM2 360M Q8_0.
+    Lean 4.19.0 with Std.
+  artifacts:
+    - path: calibration/hermes_desk/benchmark.py
+      sha256: 3c9d1eb103501b263b1326c5537c4036d994134a5d2ccb269b44d271bc60770e
+    - path: calibration/hermes_desk/collect.py
+      sha256: 171b26913f11d7c519748a546e1f0c271cde0820f5da9f422f8e98062255cce2
+    - path: calibration/hermes_desk/p021/protocol.py
+      sha256: ae9a8f1426af42050378f3302f698a50ce82181efd047ee482308630fe73c984
+    - path: calibration/hermes_desk/p022/structures.py
+      sha256: 4dd82ae423bc360ff95eaa4e61cf623a346f98903726efcd37a3e7c0632dc0a3
+    - path: calibration/hermes_desk/p022/calls.jsonl
+      sha256: 539b1f68f2ff810a4af900be04db9296ae1ba1b568961cd3a9161cd6c60bf25d
+    - path: calibration/hermes_desk/p022/certificate.py
+      sha256: 3a8ee0145e3e7fcd7a17baf5800fa5eb58b82f8d167571259f033c3ed84b56ef
+    - path: calibration/hermes_desk/p022/Structure.lean
+      sha256: 2f097eb1e21ba0f3cb79577e28a794c3622b75288ca3b04c8a39fbeae52825df
+    - path: calibration/hermes_desk/p023/lab.py
+      sha256: fa10fc2ba2c278d7f1ad1c484e5661232d84b0236fd31d36733514b4b6171e08
+    - path: calibration/hermes_desk/p023/protocol.py
+      sha256: fb4c7548a598d70a19ef313005e08336c4f05d1e49af5984d4f57e6897d7c1bb
+    - path: calibration/hermes_desk/p023/collect.py
+      sha256: d1a34977997d5aade65e96ff22403fab8cc0d7d6755f8d27ca66cd83e23dc6c0
+    - path: calibration/hermes_desk/p023/serial.py
+      sha256: df06e30e261e4a7bd5dffa10752f38e571b56e01613ae51a465ce344ead6ba6b
+    - path: calibration/hermes_desk/p023/calls.live.jsonl
+      sha256: 0e3681b86f16a2dac19f4726bde39c41a6b3827498a4739948196d9c7c406554
+    - path: calibration/hermes_desk/p023/calls.jsonl
+      sha256: 5782dbf05c17a2df07dc08bad4db38d2907253c9b7f9ae32a23c077beaceb77a
+    - path: calibration/hermes_desk/p023/benchmark.py
+      sha256: f59ef7fba3b3d26dc627598dc4f5ed8564598fe7411504c11aaf4a05b4d08d08
+    - path: calibration/hermes_desk/p023/certificate.py
+      sha256: 8b31c9bf9d738836982fd75463e1c925f0201ed527591e80e93e1dd8b2bda0f2
+    - path: calibration/hermes_desk/p023/Completeness.lean
+      sha256: fd9d5032d3d81e24f2bfe7f164c1d515dc0e1403d716c471988a9bd58c20da65
+    - path: calibration/hermes_desk/p023/view.py
+      sha256: e83e820232f9d59ce02ad07cb4dd2068e50e9923090f9e9aa1d656e793cacf1e
+    - path: calibration/hermes_desk/p023/viewer.html
+      sha256: c4bd0be3202a653c38612f50441233538f49294f60a0ff0de463b1b448554eb3
+    - path: playground/parallax/stars.js
+      sha256: 61074ca77e4142392355581cab7f46ceb8a77c390b783aabfdcc757429891f84
+deviations_from_prereg:
+  - After two service interruptions (RES-0019 and RES-0020), a third execution started from scratch. Only the complete 324-call run is scored.
+  - Grouped calls by model and reduced context to 1024 and batch and microbatch to 256. All 324 requests ran without truncation. The registered prompts, panel and scoring criteria were unchanged.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-26"
+  limitation_origin: unknown
+  notes: Author-run synthetic experiment. The retention policy and editable view were added after scoring. Pending independent reproduction.

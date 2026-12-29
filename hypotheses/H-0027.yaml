@@ -1,0 +1,18 @@
+id: H-0027
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  Seeing accurate peer costs while revising experiment-selection rules
+  reduces summed worst-case cost on unseen industries relative to opening,
+  private revision and scrambled peer feedback. Shared revision also
+  beats private revision in every industry and both label views in aggregate.
+falsification_criteria:
+  - Any tie or loss in the specified comparisons refutes this conjunction on the fixed panel.
+prereg: [PRE-0028]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-26"
+  limitation_origin: unknown
+  notes: In-context strategy selection under a fixed grammar. The harness executes the rule.

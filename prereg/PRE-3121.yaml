@@ -1,0 +1,36 @@
+id: PRE-3121
+hypothesis: H-3121
+risk_class: routine
+risk_class_rationale: Exact finite sums and mathematical proofs about sign functions.
+design: >-
+  Use a height h binary tree with internal control signs and leaf data.
+  Give each leaf a coefficient equal to its run of correct decisions
+  counted upward from the bottom, with one extra for a fully correct
+  path. Normalize by 2^h. Directly enumerate all configurations at
+  heights 1, 2, 3. Compute the Walsh spectrum independently of the tree
+  formulas, check the peak, degree, every coordinate influence, variance
+  and Fourier hit budget. Test the selected leaf flip B and all six
+  words using B twice and the root flip A twice. Check closure of the
+  controls and compute all squared endpoint changes. For heights 1 to
+  12 compute via single-path Boolean transforms and label counts.
+  Report scaling and variance fractions at heights 16, 32, 64, 128
+  by the analytic formulas. Attack both the degree-free budget and
+  the weaker claim that adaptive response never beats the best fixed
+  subset of the same read size, by exact search at heights 1 to 3.
+metrics:
+  - Quarter mean squared changes, hit mass, maximum influence, control closure, degree and fraction of variance.
+analysis_plan: >-
+  Compare all calculations exactly. Expect B to have squared score
+  (h+1)^2/4^h, the alternating word to have score (2h^2+2)/4^h,
+  and grouped words to give zero. The optimal fixed comparisons
+  are exploratory. Retain ties and losses. The general scaling and
+  conditional-uniformity arguments are written proofs.
+stop_conditions:
+  - Report and investigate any disagreement before resuming the panel.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown
+  notes: Same-author checks. Construction and predicted expressions preceded registration.

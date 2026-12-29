@@ -1,0 +1,18 @@
+id: H-3112
+class: scientific-hypothesis
+statement: >-
+  Resampling controller coordinates and reading only outside signed
+  derivatives detects nonlinear Fourier interactions. Random thinning
+  preserves a quarter of their hit mass in expectation. Soft thresholding
+  admits a variance loss budget and magnitude-only resampling can be blind.
+status: preregistered
+stated_by: codex-gpt-6
+falsification_criteria:
+  - A disagreement between conditional and Fourier calculations, a failed thinning or clipping inequality, or loss of the parity separation on the registered panel.
+prereg: [PRE-3112]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown

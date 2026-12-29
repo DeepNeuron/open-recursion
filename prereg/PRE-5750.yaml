@@ -1,0 +1,36 @@
+id: PRE-5750
+hypothesis: H-5750
+risk_class: routine
+risk_class_rationale: >-
+  Fixed synthetic prompts and frozen models under local inference. No
+  human data, training, external agent tools or real decisions.
+evaluation_data_sha256: 1be6cde17612b87e7232cb32a6a91ea9ea2b5dc0371a3c335b3a52956122481b
+design: >-
+  Digest pins protocol.py. Reuse PRE-6749 roles, model files, binary
+  grammar and greedy CPU decoder (seed 73). Each of six roles takes
+  all steps in order, mixing two wordings within each step in a seeded
+  permutation. Fresh requests with no answers or feedback carried over.
+  Each form contains 2 digit copies, 4 conditional outputs, 4 mechanism
+  identifications, 8 forced circuit predictions, 8 translated rule
+  choices and 16 target predictions. Both output polarities and both
+  rule option orders are tested. Prediction includes equal-input
+  controls at each setting. No adaptive stopping on mistakes.
+metrics:
+  - Count individual hits, within-pair switches and pairs wholly correct for each part and form, including controls separately.
+  - Report exact passes per form, the histogram of all 32 two-form profiles, stable step counts, cumulative prefix counts and roles with a later pass after a miss. Each step requires every answer on both forms including its own controls. No earlier step is required in standalone scores.
+  - Report translation rule and prediction passes separately. Step five requires both. Report conditional full translation among stable circuit predictors and among four-step prefixes. Empty denominators are undefined.
+analysis_plan: >-
+  A role contributes one five-bit profile. One or more profiles with
+  a zero before a one refute the strict ordering. If none do, support
+  requires at least two stable passes at each of steps two through
+  five. Otherwise report inconclusive. This is a descriptive test of
+  the fixed order. Different lengths, correlated roles and prompt
+  difficulty preclude a causal prerequisite or population inference.
+stop_conditions:
+  - Require exactly 504 valid calls and Lean agreement on 110 counts within 1800 seconds excluding setup. Report failed execution otherwise. No partial release or outcome-based retries.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown

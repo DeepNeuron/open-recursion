@@ -1,0 +1,28 @@
+name: boundary-lean
+
+on:
+  pull_request:
+    paths:
+      - 'calibration/boundary/lean/**'
+      - '.github/workflows/boundary-lean.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - name: Fetch version-pinned Lean release
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 2 --output "$RUNNER_TEMP/lean.tar.zst" https://github.com/leanprover/lean4/releases/download/v4.19.0/lean-4.19.0-linux.tar.zst
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
+          "$RUNNER_TEMP/lean-4.19.0-linux/bin/lean" --version
+      - name: Check proposed certificates (warnings are errors)
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/lean-4.19.0-linux/bin/lean" -DwarningAsError=true calibration/boundary/lean/Boundary.lean

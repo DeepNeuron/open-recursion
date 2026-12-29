@@ -1,0 +1,16 @@
+id: H-0045
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  Given only the raw reset records, the six roles will solve more
+  than 18 of 108 mirrored pairs exactly in both orientations, with at
+  least one such pair in each of the six decision classes.
+falsification_criteria:
+  - At most 18 raw pairs solved in both orientations, or a zero in any class, refutes this conjunction on the fixed panel.
+prereg: [PRE-0046]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown

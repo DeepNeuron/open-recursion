@@ -1,0 +1,52 @@
+id: RES-0011
+prereg: PRE-0014
+status: reported
+outcome: refutes
+summary: >-
+  Both AI policies scored 21/24 on faulty tapes, up from 17 without
+  purchases. Ranking added six newly supported decisions at 20.50
+  simulated USD and 2170 simulated seconds (0.293 per dollar, 0.166
+  per minute). Cheapest added seven at 15.75 USD and 1980 seconds
+  (0.444 and 0.212). Both primary rates were lower, refuting H-0015.
+  Strict AI found no eligible reviewers. Strict mixed acquired only
+  scripted human responses and scored 22/24 at 43.50 USD in 43.5
+  minutes. The two paid AI reviewers always returned their respective
+  preferred positions on delivery. No inference of human or trading
+  performance. Full tables and limitations in calibration/hermes_desk/p016.
+reproduction:
+  command: >-
+    python -m calibration.hermes_desk.p016.benchmark replays the log.
+    At 0b09f0e8bda53368cec06ad4bcc9ab5cbc5fb4c8 use timeout 1200
+    python -m calibration.hermes_desk.p016.collect /path/to/llama-server
+    /path/to/weights fresh.jsonl for a new run with the pinned weights.
+  environment: >-
+    Linux x86_64, Python 3.12.16, hermes-agent[mcp] 0.19.0 auxiliary
+    model client and MCP registry, llama.cpp b6062 CPU, four threads,
+    one slot per server, 8192 context. Greedy constrained choices,
+    seed 73. Qwen2.5 0.5B Q4_K_M, Qwen3 0.6B Q8_0 and SmolLM2 360M Q8_0.
+    249 live calls including 96 probes and 153 work orders, 48 audits.
+  artifacts:
+    - path: calibration/hermes_desk/benchmark.py
+      sha256: 3c9d1eb103501b263b1326c5537c4036d994134a5d2ccb269b44d271bc60770e
+    - path: calibration/hermes_desk/collect.py
+      sha256: 171b26913f11d7c519748a546e1f0c271cde0820f5da9f422f8e98062255cce2
+    - path: calibration/hermes_desk/p014/panel.json
+      sha256: 30d0ca108e88108e697ef9d846e2eb35c3e8481fbfe056e9328f6ba0a4acc9cc
+    - path: calibration/hermes_desk/p014/benchmark.py
+      sha256: 929fc6d8ec726ee24064d086c2cd709a6c9e7e5726c1fd5732894ce1e08f66cf
+    - path: calibration/hermes_desk/p016/market.py
+      sha256: 9bf07bc7bb2d93338997748382d3552309f65bccdbdddbfe6dafcdf99af2e98b
+    - path: calibration/hermes_desk/p016/benchmark.py
+      sha256: f3a6b7a0b1fbafc76ad1c7405e001b0db6db98fcfdb819bf6d572e1dce2af75e
+    - path: calibration/hermes_desk/p016/collect.py
+      sha256: 8c34111ab1475440c3c1e8a4bf99c768e7657f1029579d26ed055757c86c3f60
+    - path: calibration/hermes_desk/p016/calls.jsonl
+      sha256: 50c695b1108f174706a6f8acc8fdca58fc042ab8ffe4833c9017f7d33245ebb4
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-26"
+  limitation_origin: unknown
+  notes: Synthetic identities and credits. Designer-scored local experiment. No independent reproduction.

@@ -1,0 +1,99 @@
+{
+  "graphs": 144,
+  "calls": 1152,
+  "tokens": 142916,
+  "banks": {
+    "2": {
+      "missed": {
+        "n": 109,
+        "wins": 0,
+        "ties": 109,
+        "losses": 0,
+        "possible_right": 109,
+        "impossible_right": 0,
+        "both": 0,
+        "inverted": 0
+      },
+      "once": {
+        "n": 17,
+        "wins": 0,
+        "ties": 17,
+        "losses": 0,
+        "possible_right": 17,
+        "impossible_right": 0,
+        "both": 0,
+        "inverted": 0
+      },
+      "twice": {
+        "n": 18,
+        "wins": 0,
+        "ties": 18,
+        "losses": 0,
+        "possible_right": 18,
+        "impossible_right": 0,
+        "both": 0,
+        "inverted": 0
+      },
+      "all": {
+        "n": 72,
+        "perfect": 0,
+        "reversed": 0,
+        "wins": 0,
+        "losses": 0
+      },
+      "unbuilt": {
+        "n": 40,
+        "perfect": 0,
+        "reversed": 0,
+        "wins": 0,
+        "losses": 0
+      }
+    },
+    "4": {
+      "missed": {
+        "n": 140,
+        "wins": 0,
+        "ties": 140,
+        "losses": 0,
+        "possible_right": 140,
+        "impossible_right": 0,
+        "both": 0,
+        "inverted": 0
+      },
+      "once": {
+        "n": 4,
+        "wins": 0,
+        "ties": 4,
+        "losses": 0,
+        "possible_right": 4,
+        "impossible_right": 0,
+        "both": 0,
+        "inverted": 0
+      },
+      "twice": {
+        "n": 0,
+        "wins": 0,
+        "ties": 0,
+        "losses": 0,
+        "possible_right": 0,
+        "impossible_right": 0,
+        "both": 0,
+        "inverted": 0
+      },
+      "all": {
+        "n": 72,
+        "perfect": 0,
+        "reversed": 0,
+        "wins": 0,
+        "losses": 0
+      },
+      "unbuilt": {
+        "n": 68,
+        "perfect": 0,
+        "reversed": 0,
+        "wins": 0,
+        "losses": 0
+      }
+    }
+  }
+}

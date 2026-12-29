@@ -1,0 +1,19 @@
+id: H-3114
+class: scientific-hypothesis
+statement: >-
+  A successful replay path assigned to one actual witness coordinate
+  gives a sparse amplitude matrix. The leading r squared singular values
+  fit within the rK largest witness masses. A fixed list can recover at
+  least a quarter of the top K mass by thinning. Ordinary replay stable
+  rank can be misleading even for bounded pair polynomials.
+status: preregistered
+stated_by: codex-gpt-6
+falsification_criteria:
+  - A failed sparse-frame inequality, a shortfall in the controller recovery guarantee, or a failed dense-pair or heavy-pair control on the registered grid.
+prereg: [PRE-3114]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown

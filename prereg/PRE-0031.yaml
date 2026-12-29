@@ -1,0 +1,40 @@
+id: PRE-0031
+hypothesis: H-0030
+risk_class: routine
+risk_class_rationale: Bounded local inference on synthetic diagnostic bills, no external decisions, weight or prompt updates.
+evaluation_data_sha256: 4386fc06432537ba4a74ba438127d79bdbbc823b6131d5ba68de604e1b0f49db
+design: >-
+  Freeze p030 panel generation, program semantics, protocol and collector.
+  Select nine mutually nonisomorphic layouts distinct from p029 using
+  the frozen hash order. Take the first qualifying draws within each
+  type. Require multiple jointly efficient vectors. Rigid has trivial
+  priced symmetry, rescue admits both fixed and moving optima under one
+  transposition, blocked admits no total-minimal vector fixed by the
+  transposition. Three folds practice on one instrument in each other
+  industry, test two in the held-out industry, all three tariffs each.
+  Six roles compose order, filter and choice operations. Stratify opening
+  order keys by role, rotating by fold. Open all 54 programs for two
+  revisions. Private sees own practice history. Shared sees all prior
+  practice programs and scores. Aggregate shares programs and passes
+  but omits failure counts. No held-out or same-round feedback.
+metrics:
+  - Primary complete discoveries out of 18 role-fold pairs per arm. Require all six transfer menus correct, preserving one physical vector at both global cost minima across all station and check permutations when possible and stopping exactly on impossibility.
+  - Record per-menu passes out of 108, false stops, unstable choices, correct stops, rigid and rescue passes, and breakdown by role, fold and round.
+  - Secondary team selector maximizes practice passes then minimizes instability then earliest round and seat over proposals to date in each fold. Report all 54 controls including PSM (unique order), LBM (display) and PFM (agreement), grammar practice selector with grammar order as final tie break, and globally successful proposals.
+analysis_plan: >-
+  Support requires final shared strictly above opening, final private
+  and final aggregate on complete discoveries. Otherwise refute.
+  Also report whether any agent proposed a single program passing all
+  18 transfer menus, distinguishing discovery from improvement. Require
+  exact enumeration against dynamic programming, all-label checks,
+  replay isolation and Lean verification of efficiency minima, fair
+  witnesses, blocked obstructions and primary arithmetic. Invalid
+  evidence is inconclusive. No population inference or training claims.
+stop_conditions:
+  - Collect 126 valid answers within 1800 seconds. Permit at most four service restarts retaining every completed response and reporting counts. Stop on invalid content, truncation or binding failure. No score-based retries.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown

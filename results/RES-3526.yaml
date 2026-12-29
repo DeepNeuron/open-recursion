@@ -1,0 +1,38 @@
+id: RES-3526
+prereg: PRE-3526
+status: reported
+outcome: supports
+summary: >-
+  The registered first-tree split gives physical degree 95 with
+  maximum absolute value 0.997343 and ratio 53.0664. The exploratory
+  majority version reaches 91 with maximum 0.998593 and ratio 48.6857.
+  Both preserve the prescribed band and reversal but change some signs.
+  A third witness retains every output sign at degree 107 with minimum
+  signed margin above 0.000324 and ratio 67.3075. Each passes both
+  moment equations and all 97682 intervals. Direct deletion overshoots
+  537. The no-count affine subclass is obstructed. Affine search with
+  counts was inconclusive. The general physical minimum for the band
+  remains between 70 and 91.
+reproduction:
+  command: python3 research/parallax/math026/audit.py
+  environment: Python 3.12 with assertions enabled. Compare stdout with panel.json.
+  artifacts:
+    - path: research/parallax/math026/audit.py
+      sha256: 447d2b4da3068f79519b964eb4c17da59cd825680a1897888037f0d4e84027d2
+    - path: research/parallax/math026/panel.json
+      sha256: f6552accfe67c2aaa0c741f953a247e6af14454151ae32f4d41e27f2bd1e9bad
+    - path: research/parallax/math026/first.txt
+      sha256: b0d22fd483f0f629dfacf6b3c382257039dd6f237d5f9525b093c8edb086cc89
+    - path: research/parallax/math026/coefficients.txt
+      sha256: 573d62be355147af35fd6e2ab2289efebe412d5d8ef889b3ba80389afab0858b
+    - path: research/parallax/math026/signed.txt
+      sha256: ccbebe992e73e73d4c9772bebf488a42291a93d039f967ee4e88a538bc8f879b
+deviations_from_prereg:
+  - Exploratory majority split and strict sign construction added after the first-tree search.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown
+  notes: Same-author verification with partial Lean coverage. No general Song–Yue conclusion.

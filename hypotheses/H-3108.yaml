@@ -1,0 +1,18 @@
+id: H-3108
+class: scientific-hypothesis
+statement: >-
+  On a symmetric signed Chebyshev panel, exact equalization in the
+  MATH-007 allocation problem and a normalized spectral second moment
+  at most two can coexist with an explicit feasible improvement in the
+  Song-Yue ratio. The contact equation detects this failure.
+status: preregistered
+stated_by: codex-gpt-6
+falsification_criteria:
+  - Any failed arithmetic cross-check, missing improvement, extra contact, or failure of the moment or contact test on a registered challenge.
+prereg: [PRE-3108]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown

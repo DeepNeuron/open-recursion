@@ -1,0 +1,30 @@
+id: PRE-3534
+hypothesis: H-3534
+risk_class: routine
+risk_class_rationale: Finite Boolean analysis and plane geometry.
+design: >-
+  Use the Robinson triangle substitution to construct repeated regions
+  at multiple scales. Test sign identification within families of
+  corresponding positions or patches, with an unrestricted relabeling
+  control and explicit treatment of the boundary.
+metrics:
+  - Loss of linear correlation under identification and necessary absolute or squared coefficient mass.
+  - Number of synchronized signs, spatial separation and dependence on scale.
+analysis_plan: >-
+  Compare exact alignment with averaging over alternative identifications.
+  Track products that reduce to a singleton by parity. Derive a bound
+  for every allowed readout or exhibit a counterexample. Test whether
+  lower orders or higher interactions evade it. Check finite arithmetic
+  in Lean and separately in Python. Distinguish geometry-specific
+  conclusions from permutation-invariant ones.
+stop_conditions:
+  - Report only rigorous bounds or checked constructions. An unsuccessful search is inconclusive.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-28"
+  limitation_origin: unknown
+  notes: >-
+    Sign identification, averaging matchings and a fivefold example were
+    considered before registration. No claim of a blind evaluation.

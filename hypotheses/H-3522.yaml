@@ -1,0 +1,18 @@
+id: H-3522
+class: scientific-hypothesis
+statement: >-
+  In the MATH-022 forest, conditional symmetry within each loser
+  rank forces a degree barrier even when a readout can inspect the
+  controls and all ranks jointly. The root and successive switch
+  comparisons transfer squared data derivatives between ranks.
+status: preregistered
+stated_by: codex-gpt-6
+falsification_criteria:
+  - Failure of a switch comparison or of the resulting degree bound in its stated symmetry class.
+prereg: [PRE-3522]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown

@@ -1,0 +1,17 @@
+id: H-6129
+class: scientific-hypothesis
+statement: >-
+  In the fixed Orbit.pivot example, writing the same two inferences as named
+  have blocks gives each a disjoint, contained proof observation with
+  distinguishing declaration references in the pinned LeanDuet trace.
+stated_by: codex-gpt-6
+status: preregistered
+prereg: [PRE-6129]
+falsification_criteria:
+  - Either block lacks such evidence, the two blocks share their only evidence, or the rewrite changes the statement or argument.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown

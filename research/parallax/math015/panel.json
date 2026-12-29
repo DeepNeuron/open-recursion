@@ -1,0 +1,12 @@
+{
+  "by_degree": [
+    8,
+    212,
+    12648,
+    52666
+  ],
+  "discrepancies": 0,
+  "nonconstant": 65534,
+  "parities": 32,
+  "ties_grid": 21
+}

@@ -1,0 +1,77 @@
+id: RES-6135
+prereg: PRE-6135
+status: reported
+outcome: supports
+summary: >-
+  The three-region ring in both directions and the four-region ring
+  failed only as full batches. Broken had no failure. Shortcut failed
+  exactly on the first two regions and their full superset. All 48
+  native subset decisions agreed across the #340 checker, quotient sort,
+  original linear-extension search and lifted reachability. Five failed.
+  All five assertion graphs stayed unresolved. Two fresh captures agreed
+  byte for byte. Of 61440 ordered six-vertex instances, 39268 first failed
+  on a singleton, 3262 on a pair and 16 on the triple. The other 18894
+  were safe for every subset. There were no disagreements on 491520
+  decisions. The 16 triple-only cases matched the label permutations of
+  the triangle. The shortest-cycle diagnostic gave the minimum cardinality
+  in all 61440 cases and all returned witnesses failed. A producer change
+  in a temporary triangle proof compiled but failed the wiring audit.
+reproduction:
+  command: >-
+    From the repository root run bash research/parallax/orbit129/rings/check.sh
+    then python -m research.parallax.orbit129.rings.replay and
+    python -m pytest tests/test_orbit_rings.py -q.
+    For fresh extraction run python -B -m research.parallax.orbit129.rings.extract
+    /path/to/leanduet out and python -B -m research.parallax.orbit129.rings.replay
+    out /path/to/cut.py as described in the study.
+  environment: >-
+    Linux x86-64, Python 3.12.16, Lean 4.19.0. Fresh extraction uses
+    Liangebra/leanduet 9557610c428bfeb0db3030be4f7979d5b3cf86f6 and
+    research/parallax/orbit129/multioutput/cut.py from Open Recursion
+    6d0b115038f6abea77ac9c8ee9a29c4c05fd2c6b. No Mathlib or model inference.
+  artifacts:
+    - path: hypotheses/H-6135.yaml
+      sha256: a2ee5182c57158fa8a9566b7d4b7e6f06052bce669b81108879792926fe185fd
+    - path: prereg/PRE-6135.yaml
+      sha256: 1ae07af7fa5ec4c04abfddf217703c0730dcff63c9a242b22ddde930b6eda89d
+    - path: research/parallax/orbit129/semantic/extract.py
+      sha256: eba0d5dbe0e450a6aebb91bc1d499f6b0dc71e9fe59c9d3d6a2daa32f00eea86
+    - path: research/parallax/orbit129/rings/Audit.lean
+      sha256: 22b5b0dbad5820001009da852bf81d5aa62f2db89786ac856e7ec59f1b25045f
+    - path: research/parallax/orbit129/rings/Panel.lean
+      sha256: 3058cc3bd866d2da9a5dd796644ac38a786ac8a2e325ebeb0da6c28cbc7c4366
+    - path: research/parallax/orbit129/rings/Precedence.lean
+      sha256: 8920d2c67a0e5be9f38e7e1ba78bd1f56d5f964072012d0f8aa6b5d50efaa348
+    - path: research/parallax/orbit129/rings/README.md
+      sha256: 36420c2ef32dee51ae27030a1170b88457ff5ca7bbea2671c51a26cf3302ef84
+    - path: research/parallax/orbit129/rings/Rings.lean
+      sha256: acf06af3b70f4f88c76b7b3d5a137c16debb100a84d9b27f2803992e33e494bd
+    - path: research/parallax/orbit129/rings/Terminal.lean
+      sha256: a2bf4d21e9bba2c7bdc5e8135ca5be986d9869718bb466705ed15d7134a1c968
+    - path: research/parallax/orbit129/rings/check.sh
+      sha256: e014db8b9f62d52928f7936ebbc37cdb268ac344bfcbaae6770df8d09b5c8418
+    - path: research/parallax/orbit129/rings/diagnose.py
+      sha256: e2837b629392cc7ad9a4c47082e5325a4cc6e90422d0be66fe0909d9aa343260
+    - path: research/parallax/orbit129/rings/extract.py
+      sha256: c27d49448a505e63d06c433a239576699ac0bc2615f222f6b010114f724e59b9
+    - path: research/parallax/orbit129/rings/observations.json
+      sha256: 6feb6ec235292d045ee55f68fc3007e4b6721c7a8a7179b4f1016039f1851bc0
+    - path: research/parallax/orbit129/rings/replay.py
+      sha256: 198882c28442c7e135bc78e1ef57469807c21007db53c0ac272e9561505d65ad
+    - path: research/parallax/orbit129/rings/schedule.py
+      sha256: 85de0b43c7e633edad1e41e29c127462a873672b6df82d5a518204cfe4d2068c
+    - path: tests/test_orbit_rings.py
+      sha256: 939c78082c3796f02b7a5af6fcec7c54f94d2b3e09a034541808a581223016fb
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-28"
+  limitation_origin: unknown
+  notes: >-
+    Author report pending independent reproduction. The shortest-cycle
+    diagnostic, relabelling check and mutation control were exploratory
+    additions. Lean proves the general ring, terminal exception and
+    precedence criterion, conditional on fixed regions and dependencies.
+    Meta code, native extraction and enumeration are separate checks.

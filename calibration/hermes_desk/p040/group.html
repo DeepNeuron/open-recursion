@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>PARALLAX 040 · Evidence review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#080d12;color:#ecf1f1;font:16px/1.55 Arial,sans-serif;--mint:#7ee3c1;--sub:#abbac6;--edge:#283641;--amber:#ffc890}
+main{max-width:1000px;margin:auto;padding:28px 5% 60px}header,.line{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+header{border-bottom:1px solid var(--edge);padding-bottom:17px}header b,.tag,small,select,button,th,.num,.legend{font:600 12px/1.5 "DejaVu Sans Mono",monospace;letter-spacing:.06em}
+header b,.tag{color:var(--mint);text-transform:uppercase}.tag{margin:0 0 9px}small,.legend,th{color:var(--sub)}
+h1,h2,p{margin:0}h1{font-size:clamp(35px,6vw,59px);line-height:1.08;letter-spacing:-.045em;max-width:720px}h2{font-size:clamp(23px,3vw,30px);line-height:1.2;letter-spacing:-.025em}
+section{padding:30px 0;border-bottom:1px solid var(--edge)}p{color:var(--sub);max-width:710px;margin-top:12px}strong{color:#fff}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin:23px 0 5px;gap:12px}.stats>div{border-top:2px solid var(--mint);background:#101920;padding:12px 14px}.stats b{display:block;font-size:clamp(22px,3.5vw,37px);font-weight:550;line-height:1.25;font-variant-numeric:tabular-nums;letter-spacing:-.04em}.stats span{color:#b5c5ce;font-size:14px}
+select,button{color:white;border:1px solid #47606d;background:#101c27;padding:10px 12px;border-radius:4px;cursor:pointer;font-size:14px;letter-spacing:0}button[aria-pressed=true]{background:var(--mint);color:#0f2525;border-color:var(--mint)}
+label{display:flex;gap:10px;align-items:center;color:var(--sub);font-size:14px}.choices{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+table{width:100%;border-spacing:4px;table-layout:fixed;margin:12px -4px}th:first-child,td:first-child{text-align:left;width:26%}td,th{text-align:center;height:34px;font-size:14px}td:first-child{color:#d8e2eb}td{font-variant-numeric:tabular-nums}
+.yes{background:#143d33;color:#a3f4d6}.no{background:#31261f;color:var(--amber)}.legend{letter-spacing:0;font-weight:400;font-size:13px}.num{font-size:15px;color:var(--mint)}.aside{border-left:2px solid var(--mint);padding:8px 16px;background:#101920;margin-top:16px}
+#guidance{color:var(--mint);font-size:18px}footer{margin-top:20px;color:var(--sub);font-size:13px}
+@media(max-width:600px){main{padding:18px 4% 42px}.stats{gap:6px}.stats>div{padding:9px 6px}.stats span,td,th{font-size:12px}.stats b{font-size:21px}td:first-child,th:first-child{width:29%}button{font-size:13px;padding:8px}section{padding:23px 0}p{font-size:15px}.line{gap:15px}header b,small{font-size:11px}label{flex-wrap:wrap}}
+</style></head><body><main>
+<header><b>Open Recursion &nbsp; / &nbsp; 040</b><small>PARALLAX &nbsp;·&nbsp; OFFLINE</small></header>
+
+<section><div class="tag">Group view &nbsp; / &nbsp; Public evidence only</div><h2>What does the evidence warrant?</h2>
+<p>A, B and C map one-to-one to D, E and F. Each row shows which of A, B and C changed, then reports a single measured output. Try three public examples.</p>
+<div class="choices" id="cases"><button>One solution</button><button>Several solutions</button><button>Inconsistent</button></div>
+<div class="aside" aria-live="polite"><div class="num" id="example"></div><p id="guidance"></p></div>
+<p>No individual timing, votes, opt-in status or history are needed. This prompt cannot change an answer or require a response.</p></section>
+<footer>PARALLAX-040 &nbsp; • &nbsp; Synthetic evidence only &nbsp; • &nbsp; 27 December 2026</footer></main>
+<script>
+const scenarios=[["100 D=1","010 E=1","001 F=1"],["100 D=1","010 D=0","001 D=0"],["100 D=1","010 D=1","001 D=0"]];
+const buttons=[...document.querySelectorAll("#cases button")];
+function choose(i){
+ const rows=scenarios[i], live=["DEF","DFE","EDF","EFD","FDE","FED"].filter(k=>rows.every(r=>r[k.indexOf(r[4])]===r[6]));
+ buttons.forEach((b,j)=>b.setAttribute("aria-pressed",j===i));
+ document.getElementById("example").textContent=rows.join("  ·  ");
+ document.getElementById("guidance").textContent=live.length===0?"The evidence is inconsistent. Check the source before drawing a conclusion.":live.length===1?"Check the public readings independently. Dissent and abstention remain available.":"Several mappings fit. Leave the question open or request another independent test.";
+}
+buttons.forEach((b,i)=>b.onclick=()=>choose(i));choose(0);
+</script></body></html>

@@ -1,0 +1,16 @@
+id: H-5750
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  In the fixed PARALLAX-050 panel, exact two-wording passes form a
+  contiguous prefix of the proposed five-step order for each role.
+falsification_criteria:
+  - One role with a later stable pass following an earlier failure refutes this ordering on the panel.
+  - Without a violation, require at least two stable passes on every step after copy to report support. Otherwise report inconclusive.
+prereg: [PRE-5750]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown

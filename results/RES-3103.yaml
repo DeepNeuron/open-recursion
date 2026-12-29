@@ -1,0 +1,26 @@
+id: RES-3103
+prereg: PRE-3103
+status: reported
+outcome: failed-execution
+summary: >-
+  The first execution stopped at sign table (-1,-1,-1,1) and partition
+  (3,) on two bits. The program compared variance squared in units of
+  N^-4 against maximum influence in units of N^-2. With N=4 it compared
+  144 to 16*8*9/14 instead of 16*8*16*9/14. The true quantities satisfy
+  the bound. This execution is inconclusive due to a unit conversion error.
+reproduction:
+  command: >-
+    At the failed revision identified by the artifact hash,
+    run python3 research/parallax/math003/audit.py.
+  environment: CPython 3.12, Linux x86_64.
+  artifacts:
+    - path: research/parallax/math003/audit.py
+      sha256: 3e479913b1067e617cb2306f9a8663dd00edcd414652f3247a4c35fefb9856bc
+deviations_from_prereg:
+  - Omitted a scale factor of N squared in the implemented block check. Stopped at the first flagged case.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown

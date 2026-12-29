@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PARALLAX 034 · Constitutional evidence discovery</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#020505;color:#f5fbf8;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1110px;margin:auto;padding:22px 5vw 70px}
+#sky{position:fixed;inset:0;z-index:-1}
+header,.controls,.two,.buttons,.line,.summary{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+header,.line,.summary{justify-content:space-between}
+small,header,label,.tag{font:12px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.07em;color:#98b4ae}
+header,b,.mint{color:#85fad2}
+h1{font-size:clamp(34px,6vw,62px);line-height:1.03;letter-spacing:-.055em;margin:30px 0 12px}
+h2{font-size:23px;letter-spacing:-.02em;margin:16px 0 8px}
+p{color:#bfd0cb;max-width:72ch;margin:8px 0 18px}
+button,select{font:15px system-ui;color:#ecf9f6;background:#08130f;border:1px solid #416059;padding:9px 11px;min-height:44px;border-radius:2px;cursor:pointer}
+select{display:block;width:100%;margin-top:4px}
+button:hover,button:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid #85fad2;outline-offset:2px}
+.controls{align-items:end;margin:22px 0}
+label{flex:1;min-width:130px}
+#source{margin-bottom:15px;color:#afbfba;font-size:14px}
+.summary{border-block:1px solid #36554c;padding:12px 0}
+.summary span{display:block;font:22px ui-monospace,monospace;margin:4px 0}
+.warm{color:#ffc989}
+.panel{background:#06120feb;border:1px solid #2d4c42;margin:18px 0;padding:18px}
+h2{margin-top:0}
+.line h2{margin:0}
+.controls label{min-width:180px}
+#first,#second{font-family:ui-monospace,monospace}
+#pairs{display:grid;gap:6px}
+#pairs button{display:grid;grid-template-columns:3fr 2fr 1fr;align-items:center;text-align:left}
+#pairs button span:last-child{text-align:right}
+#pairs button[aria-pressed=true],#roles button[aria-pressed=true]{outline:1px solid #85fad2;background:#102922}
+code{font:15px ui-monospace,monospace}
+#roles{display:grid;gap:8px;grid-template-columns:repeat(6,1fr)}
+#roles button{padding:8px 3px}
+#roles code{display:block;margin:7px 0}
+#roles small{letter-spacing:0}
+#detail{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.world{border-top:2px solid currentColor;padding:10px;background:#0b1b17}
+.world strong{font-size:26px;letter-spacing:.09em}
+.world div{font-size:15px}
+.world p{margin:6px 0;font-size:14px}
+#hint{margin:12px 0}
+#signals{margin-top:12px}
+#signals span{font:15px ui-monospace,monospace}
+#signals b{display:block}
+#choice{font-size:15px;letter-spacing:.04em}
+#result{font-size:19px;margin:12px 0}
+#stats div.line{border-bottom:1px solid #274138;padding:8px 0}
+@media(max-width:760px){#roles{grid-template-columns:repeat(3,1fr)}.panel{padding:12px}h1{font-size:39px}.world strong{font-size:21px}#signals span{font-size:13px}.summary div{min-width:40%}#pairs button{grid-template-columns:1fr auto;font-size:14px}#pairs button code{grid-column:1/-1;margin-bottom:5px}#pairs button span:last-child{text-align:right}.controls label{min-width:160px}}
+@media(max-width:420px){small{font-size:11px}.world{padding:7px}.world div,.world p{font-size:13px}#roles code{font-size:14px}#signals{gap:8px}#signals span{font-size:12px}}
+</style>
+<canvas id="sky" aria-hidden="true"></canvas>
+<main>
+<header>Open Recursion / PARALLAX 034 <button id="motion">Pause stars</button></header>
+<h1>Can one bit expose<br>shared control?</h1>
+<p>Four seats support a proposal. The charter needs three distinct controllers among them. Seven pairs of possible worlds disagree on that verdict but have identical public records. Design one yes-or-no measurement to split every pair.</p>
+<section class="panel">
+<div class="line"><h2>Build the disclosure</h2><code class="mint" id="choice"></code></div>
+<p id="hint">The old record checks seats 12, 23 and 34 for shared control. Each new signal asks whether withholding one controller’s mandate would also silence the other seat. A 1 means yes.</p>
+<label>Presentation<select id="layout"></select></label>
+<div id="signals" class="line"></div>
+<div class="controls">
+<label>Old record is 000<select id="first"></select></label>
+<label>Any old link exists<select id="second"></select></label>
+</div>
+<div class="buttons"><button id="fixed">Try a fixed bit</button><button id="trap">Replay Alerts</button><button id="solution">Show a solution</button></div>
+<div id="result" aria-live="polite"></div>
+<div class="summary" id="bill"></div>
+</section>
+<h2>Inspect a disagreement</h2>
+<p>Choose any pair. Letters identify controllers in seat order. The label “new” marks a world held out of practice. A collision leaves the threshold unresolved.</p>
+<div id="pairs"></div>
+<div id="detail"></div>
+<p id="explain"></p>
+<section class="panel">
+<h2>What the six agents proposed</h2>
+<label>Stage<select id="stage"></select></label>
+<p>Load a program to inspect its two clauses. Each score counts separated pairs out of seven.</p>
+<div id="roles"></div>
+<div class="line" style="margin-top:14px"><button id="team">Combine best practice clauses</button><code id="teamcode"></code></div>
+</section>
+<h2>All six presentations</h2>
+<p>Each stage has 36 proposals. A complete pass separates all seven pairs, including those absent from practice.</p>
+<div id="stats"></div>
+<p>The code uses A for AND, O for OR and X for XOR. Each gate takes two signal numbers. Replay Alerts transports its construction 1 formula to the selected column order. Repeating a number under AND or OR copies its value.</p>
+<p>These are fictional, accurate signals. Releasing one bit does not guarantee privacy or eliminate the need to collect the underlying evidence. Shared control alone does not prove wrongdoing.</p>
+<small>Constitutional evidence discovery · PRE-0035 · RES-0034</small>
+</main>
+<script>
+/* STARS */
+const data=/* DATA */null;
+const el=id=>document.getElementById(id);
+const names={opening:'Opening',private:'Private feedback',peers:'Peer expressions',shared:'Shared feedback'};
+const gate={A:'AND',O:'OR',X:'XOR'};
+const world=id=>data.worlds.find(w=>w.id===id);
+const idx=()=>Number(el('layout').value), layout=()=>data.layouts[idx()];
+const code=()=>el('first').value+el('second').value;
+const letters=w=>[...w.id].map(c=>'JKLM'[c]).join('');
+const signal=w=>layout().signals[data.worlds.indexOf(w)];
+const clause=c=>c[1]===c[2]&&c[0]!=='X'?'Copy '+c[1]+' · '+c[0]:c[1]+' '+gate[c[0]]+' '+c[2];
+function fill(id,entries){el(id).replaceChildren(...entries.map(([k,v])=>new Option(v,k)))}
+function bit(w,c){
+ const [op,a,b]=w.old==='000'?c.slice(0,3):c.slice(3);
+ const s=signal(w),x=+s[a-1],y=+s[b-1];
+ return op==='A'?x&y:op==='O'?x|y:x^y;
+}
+const pairs=data.pairs.map(pair=>pair.map(world));
+const split=(pair,c)=>bit(pair[0],c)!==bit(pair[1],c);
+const count=c=>pairs.filter(p=>split(p,c)).length;
+let selected=0;
+function draw(focus=true){
+ const c=code(), failures=pairs.filter(p=>!split(p,c));
+ if(focus)selected=failures.length?pairs.indexOf(failures[0]):0;
+ const lost=new Set(failures.flat()), n=7-failures.length;
+ const practice=pairs.filter(p=>p.every(w=>w.train)&&split(p,c)).length;
+ el('choice').textContent=c;
+ el('result').textContent=n===7?'All 15 worlds are decidable.':practice===5?'Practice passes. An unseen case breaks the rule.':'At least one practice pair still collides.';
+ const figures={'Practice':practice+' / 5','Full panel':n+' / 7','Worlds decided':(15-lost.size)+' / 15'};
+ el('bill').innerHTML=Object.entries(figures).map(([k,v])=>'<div><small>'+k+'</small><span>'+v+'</span></div>').join('');
+ el('pairs').replaceChildren(...pairs.map((pair,i)=>{
+  const btn=document.createElement('button'),ok=split(pair,c),[a,b]=pair;
+  btn.setAttribute('aria-pressed',String(i===selected));
+  btn.innerHTML='<code>'+letters(a)+' / '+letters(b)+'</code><span>Old '+a.old+' · '+bit(a,c)+' vs '+bit(b,c)+'</span><span class="'+(ok?'mint':'warm')+'">'+(ok?'Split':'Collision')+'</span>';
+  btn.onclick=()=>{selected=i;draw(false);el('pairs').children[i].focus()};return btn;
+ }));
+ const pair=pairs[selected];
+ el('detail').innerHTML=pair.map(w=>'<article class="world '+(w.label==='Y'?'mint':'warm')+'"><small>'+(w.train?'Practice':'New')+'</small><div><strong>'+letters(w)+'</strong></div><div>'+new Set(w.id).size+' controllers</div><p>Signals '+signal(w)+'<br>Released bit '+bit(w,c)+'</p>'+(w.label==='Y'?'Qualifies':'Below threshold')+'</article>').join('');
+ el('explain').textContent='Both records use '+clause(pair[0].old==='000'?c.slice(0,3):c.slice(3))+'. '+(split(pair,c)?'The new bit distinguishes these two worlds.':'Even with the new bit the records match, so the charter verdict cannot be inferred.');
+ agents();
+}
+function use(c){el('first').value=c.slice(0,3);el('second').value=c.slice(3);draw()}
+function physical(c){
+ const source=['13','14','24'];
+ return [...c].map(x=>gate[x]?x:String(1+layout().links.indexOf(source[+x-1]))).join('');
+}
+function load(){
+ el('signals').innerHTML=layout().links.map((link,i)=>'<span><b>Signal '+(i+1)+'</b>Seats '+link[0]+' + '+link[1]+'</span>').join('');
+ use(physical('A31X12'));
+}
+function agents(){
+ const stage=el('stage').value, row=data.books[stage][idx()];
+ el('roles').replaceChildren(...data.roles.map(role=>{
+  const btn=document.createElement('button'), c=row[role];
+  btn.innerHTML='<small>'+role+'</small><code>'+c+'</code>'+count(c)+' / 7';
+  btn.setAttribute('aria-pressed',String(c===code()));
+  btn.onclick=()=>{use(c);el('first').focus()};return btn;
+ }));
+ el('teamcode').textContent=data.teams[stage][idx()];
+}
+fill('layout',data.layouts.map((l,i)=>[i,l.domain+' / '+l.version]));
+el('layout').value='4';fill('stage',Object.entries(names));el('stage').value='shared';
+for(const id of ['first','second']){fill(id,data.clauses.map(c=>[c,clause(c)]));el(id).onchange=()=>draw()}
+el('layout').onchange=load;el('stage').onchange=agents;
+el('team').onclick=()=>{use(el('teamcode').textContent);el('first').focus()};
+el('solution').onclick=()=>use(physical('A13A22'));
+el('trap').onclick=()=>use(physical('A31X12'));
+el('fixed').onclick=()=>use(physical('A22A22'));
+el('stats').innerHTML=Object.entries(names).map(([a,n])=>'<div class="line">'+n+'<b>'+data.stats[a].universal+' / 36</b></div>').join('');
+load();
+</script>
+</html>

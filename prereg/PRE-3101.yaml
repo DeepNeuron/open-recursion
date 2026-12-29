@@ -1,0 +1,31 @@
+id: PRE-3101
+hypothesis: H-3101
+risk_class: routine
+risk_class_rationale: Finite combinatorics on synthetic bit strings. No model changes or external actions.
+design: >-
+  Freeze research/parallax/math001/butterfly.py at SHA-256
+  c1f5813888f6545adba982d28dc0f273ffa6876ce73468dc7cb16893d2506409.
+  The earlier n <= 3 trials are exploratory. For a new challenge, exhaust
+  subsets of the four-cube of size zero through four and all legal wings
+  using a different subcube test. Add 100 connected sets per dimension
+  4 through 8 grown by random single flips to size five from one random
+  vertex, Python Random seed 31001 in dimension order, sampling legal wings
+  uniformly per vertex. Compute the entire solution set by enumerating
+  permutations of these small inputs, and compare with the construction.
+metrics:
+  - Count instances and invalid outputs, measure longest path, count inequivalent valid outputs.
+  - Check local inverses using the frozen audit. Separately reject a duplicate target, a wing violation with legal budgets and a budget violation with legal wings.
+analysis_plan: >-
+  Support only if every output belongs to its exhaustive solution set,
+  every traversed edge passes audit and all three control failures are
+  detected. A wrong output or missed control refutes. Missing cases or
+  harness errors are inconclusive. No general theorem follows from this panel.
+stop_conditions:
+  - Stop on first mismatch, failed assertion or 30 minutes elapsed and preserve the failing input.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-26"
+  limitation_origin: unknown
+  notes: Same-author adversarial reimplementation. No independent party or reproduction claim.

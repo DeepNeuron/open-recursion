@@ -1,0 +1,28 @@
+{
+  "degree128": {
+    "cross_xx_floor_1e12": 780715722162,
+    "logical_zz_floor_1e12": 219281501555,
+    "samples": 180,
+    "union_bound_below_one_per_thousand": true
+  },
+  "exhaustive": {
+    "nonconstant": 34722,
+    "projections": 38610,
+    "tables": 12870
+  },
+  "fano": {
+    "addresses_per_side": 131072,
+    "degree": 80,
+    "payload_comparisons": 4186,
+    "physical_signs": 126,
+    "survival": [
+      "17/32",
+      "0"
+    ]
+  },
+  "lift": {
+    "cross_xx": "-161/487",
+    "inputs": 256,
+    "logical_zz": "348/487"
+  }
+}

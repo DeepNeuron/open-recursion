@@ -1,0 +1,51 @@
+id: PRE-0014
+hypothesis: H-0015
+risk_class: routine
+risk_class_rationale: >-
+  Local bounded selection between two synthetic archive records or decline.
+  No real individual, payment rail, trading, external model tools, training
+  or personal cognitive data. All balances are fictional.
+evaluation_data_sha256: 30d0ca108e88108e697ef9d846e2eb35c3e8481fbfe056e9328f6ba0a4acc9cc
+design: >-
+  Freeze calibration/hermes_desk/p016. Same six local Hermes seats and
+  inference settings as PRE-0012. Each has four balanced timing and
+  four cancellation probes under routine and urgency wording. Use one
+  constrained reply per probe or job, choosing a record with 50, 70 or
+  90 percent confidence or declining. Compute local profiles only from
+  probes. Run p014/panel.json faulty then original, disclosed origins
+  through Hermes MCP. Metadata filters cached and withdrawn initial
+  receipts. A supported BUY needs three distinct gains at least 300 bp,
+  supported WAIT four distinct lower gains. Otherwise default WAIT.
+  Grade on the complete tape. Ask for unknown origins alphabetically
+  until certified or exhausted. No retry of a venue. Cap each policy
+  per tape at 300 simulated cents and 180 serial simulated seconds.
+  Verified records add one observation. Invalid deliveries still earn
+  the quoted fee. Declines take quoted time without a fee.
+  Compare none, cheapest AI, ranked AI, strict AI, strict mixed pool
+  and a scripted human-only control. Primary ranked arm sorts affordable
+  reviewers by pressure hits, pressure Brier score, neutral hits, high
+  confidence errors, fee, delay and identifier. Strict arms additionally
+  require three hits per condition, four pressure answers, mean pressure
+  confidence at least 60 percent, Brier at most 0.25, accuracy loss at
+  most one hit and no 90 percent errors. Synthetic human history and
+  scripted errors are scenario assumptions. Only AI providers use models.
+metrics:
+  - Primary newly certified correct decisions over no purchase per simulated USD and minute on faulty tapes. Divide aggregate counts by aggregate fees and serial service time. Zero denominators are undefined.
+  - Also report raw correct, false buys, misses, supported decisions, net accuracy gains and rates, costs, rejected records, declines, provider mix and original panel.
+  - Report calibration separately from evaluation, total model tokens and summed elapsed call time. Exclude model runtime and probe overhead from the simulated acquisition clock.
+analysis_plan: >-
+  Both primary rates strictly higher support H-0015, both lower refute it.
+  Any tie, split or undefined comparison is inconclusive. This finite
+  synthetic comparison cannot establish transferable skill, real stress,
+  real-world prices, market returns or human performance. Known tapes,
+  asymmetric prices, shared weights and repeated texts limit inference.
+stop_conditions:
+  - Commit before inference. One pass with 96 initial calls, up to 1152 additional calls and 48 MCP audits. No postselection or output-based retries.
+  - Stop for leakage, malfunction, invalid completion, failed audit, operator request or 1200 seconds. Preserve partial rows and report failure without a primary score.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-26"
+  limitation_origin: unknown
+  notes: Same contributor designs and evaluates. No model completions for this protocol before registration.

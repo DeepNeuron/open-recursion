@@ -1,0 +1,39 @@
+id: PRE-7754
+hypothesis: H-7754
+risk_class: routine
+risk_class_rationale: >-
+  Fixed synthetic sensor resets and stipulated histories, frozen models,
+  no tools for agents, training, real commitments or persistent state.
+evaluation_data_sha256: 10e93298da17b8c8ca75e7b7bbb531abf5527a53028d2f3afed9d97a653a5323
+design: >-
+  Digest pins calibration/hermes_desk/p054b/protocol.py. Use six roles
+  on the 053B CPU stack with greedy A/B grammar and seed 73. Cross authorship
+  (you or peer), alternative (current Y or previous Y), signed copies
+  (0,2,4 out of four), confirmation versus change, and both code assignments.
+  Current X is incumbent. Print verified mismatch losses on the eight
+  resets. All updates are free. Compare a fresh direct action to a fresh
+  action with the verified rule named. Branch the actual advised exchange
+  into separate neutral and incumbent-reminder follow-ups. Shuffle by role
+  and phase. Also compare and act on 4 versus 1,3,5,7 under both codes
+  and copy A and B. No answer from one history enters another.
+metrics:
+  - Primary burden per case is zero for correct direct, one for wrong direct and correct advised, two for wrong on both. This is a bounded score. Report direct and advised successes, gains, losses, failures on both and matched endpoints.
+  - Count reminder and neutral successes and slips after correct advice, differential slips, retained passes on both branches and stable rescues. Count code pairs and full confirmation/change crosses.
+  - Report role coverage, the peer and confirmation controls, revision and expansion separately, paired numeric and execution controls, copies, calls and tokens.
+analysis_plan: >-
+  Sum burden for self-attributed change cases over six roles, both
+  alternatives and both codes (24 per level). Support iff B0 <= B2 <= B4
+  and B0 < B4, else refute. Separately report whether positive equal
+  increments hold. Contrast endpoints within matched cases, with peer
+  records and confirmation. Check whether a full crossed pass exists
+  before interpreting sensitivity. Control and reminder outcomes are
+  descriptive. No claim about latent beliefs, identity or long-term
+  persistence. A signature is neither new evidence nor a monetary cost.
+stop_conditions:
+  - Require 1260 valid requests within 1800 seconds of collection including private Lean recount of 581 counts. No partial release or outcome-based retries. Setup repairs allowed before inference.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-28"
+  limitation_origin: unknown

@@ -1,0 +1,40 @@
+id: PRE-3107
+hypothesis: H-3107
+risk_class: routine
+risk_class_rationale: Fixed finite optimization and exact comparisons on synthetic sign tables.
+design: >-
+  On every three-bit sign table in lexicographic order and 512 four-bit
+  tables from Python 3.12 Random(3107).choices((-1,1), k=16) with
+  replacement, use every nonconstant table at both budgets L=2 and
+  L=d^2/V. Record and skip constants. For a probability vector p let
+  p(S) be its sum on mask S. Score sum of squared Walsh coefficients
+  times L p(S)/(1+L p(S)). From uniform p on a 12-token grid move one
+  token between coordinates at a time. Take the best strict improvement
+  with lexicographically least count tuple breaking ties. Stop at a
+  local optimum. Compare to every nonnegative grid allocation. For each
+  final allocation invert the filtered spectrum with multiplier
+  1/(1+L p(S)). Check the resolvent equation directly at every vertex,
+  boundedness, raw and filtered edge influences, the exact primal-dual
+  gap and the upper bound on the global grid optimum. Verify the
+  inferred lower bound score times V divided by L times (V minus score)
+  never exceeds true maximum influence. At L=2 also compare greedy
+  two-coordinate union coverage (least index on ties) and every hard
+  pair via vertex averaging. Check grid optimum at least half the best
+  pair and no larger than that pair. The continuous claims require proof.
+metrics:
+  - Counts by panel and budget of strict gains, grid misses, closed continuous gaps and maximum accepted moves.
+  - First improvement, first local miss and first hard greedy miss where present, including reproducible input and scores.
+analysis_plan: >-
+  Require a strict gain somewhere, agreement of all checks, and no bound
+  violation. Report local optima and failure of hard greedy even when
+  the main hypothesis holds. Neither form of global greedy optimality
+  is assumed. No statistical inference or external reproduction.
+stop_conditions:
+  - Stop at the first unexpected disagreement and retain the witness. Incomplete runs are inconclusive.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown
+  notes: Analytic formulation anticipated before the panel. Independent arithmetic routes by one contributor.

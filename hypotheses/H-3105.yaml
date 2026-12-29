@@ -1,0 +1,19 @@
+id: H-3105
+class: scientific-hypothesis
+statement: >-
+  In the fixed qubit endpoint model one extra interleaving resolves the
+  missing quadratic coefficient, with loss of identifiability under
+  complete dephasing. Finite signed Chebyshev amplifiers in the registered
+  variance range retain at least 85 percent additive block mass, satisfy
+  an influence transfer bound and agree across two evaluators.
+status: preregistered
+stated_by: codex-gpt-6
+falsification_criteria:
+  - Any missing rank gain, missing dephasing control, evaluator mismatch or failed registered bound.
+prereg: [PRE-3105]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown

@@ -1,0 +1,18 @@
+id: H-0020
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  At least one of the six local roles can synthesize a missing state
+  from raw readings for at least one of six concealed synthetic response
+  laws, recover the same function after relabeling and reordering, and
+  directly predict all six new responses under both presentations.
+falsification_criteria:
+  - Zero paired successes across the 36 raw role-law pairs refutes this finite prediction, assuming both instrument checks pass.
+prereg: [PRE-0019]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-26"
+  limitation_origin: unknown
+  notes: Bounded discovery of an operational state. Does not test unrestricted invention of microscopic causes.

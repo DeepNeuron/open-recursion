@@ -1,0 +1,34 @@
+id: RES-3522
+prereg: PRE-3522
+status: reported
+outcome: supports
+summary: >-
+  The two transfer inequalities and the sampled energy identity
+  passed on 4,096 rank tables and their 4,096 switch-modulated
+  variants, each checked on 128 inputs. In each panel 4,032 tables
+  had positive loop scores, all at least 1/8, and 64 had zero score.
+  Root comparison equality held on 512 tables in each panel. Child
+  equality held on 32 and zero respectively. The minimum qualifying
+  ratios were 9/2 and 12 with eight and 28 ties respectively.
+  Outside the symmetry class the two constant side choices preserved
+  the sampling identity. The two root-dependent policies broke it
+  in opposite directions, giving zero and one at mean 1/2.
+reproduction:
+  command: python3 research/parallax/math022/ranks.py
+  environment: CPython 3.12 with assertions enabled. Compare stdout to ranks.json.
+  artifacts:
+    - path: research/parallax/math022/ranks.py
+      sha256: 5a78bcc7d86f90ee30eddcc0376fc8a9e82f617b3ecddf4c8c0d4670e2cc2e1b
+    - path: research/parallax/math022/ranks.json
+      sha256: 078c8dd62ac0cc3dc92597cea69d5fd670acdceea06ed67e5a5a2be046b8a8c7
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown
+  notes: >-
+    Same-author checks. The dyadic envelope and summed conditional
+    variance theorem are post-panel deductions. The finite panel
+    checks the transfer mechanism only.

@@ -1,0 +1,34 @@
+id: RES-3422
+prereg: PRE-3422
+status: reported
+outcome: supports
+summary: >-
+  The four small configurations covered 82,048 inputs. Both polynomial
+  orders met the influence bound, all control loops closed and every
+  grouped score was zero. The direct joint vote counts matched the
+  independent weight histogram. Degree equality held when r<=q. All
+  four cubic cases had r>q, yielding degrees 3, 7, 4, 8 below their
+  product bounds. The 1,088 formal lookup tables include 12 constants
+  on reachable states. Of these tables 1,032 qualified by score, with
+  respective minimum ratios 9/2, 9, 8 and 8192/567. The two cutoffs
+  show the expected degree separation in the 12 formula rows. The
+  reduced cutoff worsened the influence upper bound at every depth.
+  Neither the finite search nor the construction refutes Song–Yue.
+reproduction:
+  command: python3 research/parallax/math022/audit.py
+  environment: CPython 3.12 with assertions enabled. Compare stdout to panel.json.
+  artifacts:
+    - path: research/parallax/math022/audit.py
+      sha256: 6226531c1348936cf05b20792ce6f56cad8b2257436ce539a8a93b2a032ce5bc
+    - path: research/parallax/math022/panel.json
+      sha256: 520b1e60c535488159aff5aae621641424f0e22bfd04d90be6e8988c2d9bae72
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown
+  notes: >-
+    Same-author checks. The spectral concentration and arbitrary
+    observable tail analysis are exploratory written arguments.

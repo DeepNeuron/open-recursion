@@ -1,0 +1,17 @@
+id: H-0044
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  Replacing just the two net values with the correct pair will increase
+  complete successes over natural execution on the 54 PARALLAX-043
+  purchase cases and rescue at least one failed case with every subsequent
+  step correct.
+falsification_criteria:
+  - A tie or loss in complete successes or zero clean rescues refutes this conjunction on the frozen panel.
+prereg: [PRE-0045]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown

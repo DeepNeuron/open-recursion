@@ -1,0 +1,16 @@
+id: H-0040
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  Across the 90 synthetic cases requiring a swap or a cycle, showing the
+  compatible mappings on the second pass yields more correct final answers
+  after withdrawal than repeating the readings alone.
+falsification_criteria:
+  - A tie or loss on the pooled final correct count refutes this finite-panel prediction.
+prereg: [PRE-0041]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown

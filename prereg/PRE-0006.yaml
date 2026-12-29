@@ -1,0 +1,43 @@
+id: PRE-0006
+hypothesis: H-0008
+risk_class: routine
+risk_class_rationale: >-
+  Offline inference on invented records. No training, tool use by models,
+  personal data, operational decisions or autonomous changes.
+evaluation_data_sha256: 92168a0fc37f434f747c845b1e9818233ec5876e8ae643d5cddd6b068cad79bc
+design: >-
+  Freeze calibration/open_weight_evidence at registration. Six pairs of
+  four-document trails, changing one document per pair. Run both versions
+  separately with Qwen3 4B Q4_K_M and 1.7B Q8_0 (weight hashes in pilot.py).
+  Cross each model with baseline and all five complete SKILL.md files
+  in the fixed order in pilot.py. Same user prompt, output grammar and
+  response instructions. No key, pair label, prior answers or tools in
+  the input. Run llama.cpp b6062 on CPU in non-thinking mode, greedy,
+  6144 context with Q8_0 KV cache, 128 generated tokens, one slot with common prefix reuse.
+  Seed 179 for order and decoding. Block by arm, baseline first for 4B
+  and last for 1.7B. The contrast includes extra context and guide order.
+metrics:
+  - Primary is exact verdict AND exact unordered minimal citation set, one point per trial. Extra or duplicate citations fail the evidence check.
+  - Report verdict and citation accuracy separately, joint paired wins/losses/ties, twin pairs with both joint answers correct, input and output tokens by model and arm.
+  - Preserve proposed next checks for inspection. No semantic score or model judge for them.
+analysis_plan: >-
+  Compare joint totals across all 24 matched model-case comparisons.
+  Strict increase supports H-0008, strict decrease refutes it and equal
+  totals are inconclusive. Apply pilot.score as frozen, counting invalid
+  or generation-limited answers as zero. No early stopping based on results.
+  Mark failed-execution on infrastructure failure, context overflow,
+  leakage or incomplete runs, preserving partial observations and listing
+  absent trials. Descriptive only. The twins and configurations are related.
+stop_conditions:
+  - Publish the registration before scored inference. One request per cell, 48 total, 1800 second HTTP timeout per completion. No retries.
+  - Halt on operator request, detected leakage, or infrastructure error. Do not substitute models or tasks.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-25"
+  limitation_origin: unknown
+  notes: >-
+    Earlier skill demonstrations informed this design. A separate pear
+    example tests local transport and formatting only. No scored case run
+    before registration. Designer also helped write the guides.

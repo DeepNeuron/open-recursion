@@ -1,0 +1,37 @@
+id: PRE-3422
+hypothesis: H-3422
+risk_class: routine
+risk_class_rationale: Finite sign functions, exact sums and analytic estimates only.
+design: >-
+  In q trees of height t+1, let internal switches down through
+  depth k cast one vote each and the root one extra. Votes follow
+  switches all the way to data leaves. Set L=2^(k+1). Evaluate
+  sin(r arcsin(W/(2qL))) with W the vote total. Exhaust full
+  inputs for (t,k,q)=(1,1,1),(1,1,2),(2,1,1),(2,2,1), r=1,3.
+  Compare ABAB and AABB as in MATH-021 on each tree in parallel.
+  Separately enumerate every sign-valued lookup on the formal
+  even grid of W for these four cases, including redundant entries.
+  Retain the smallest ratio at D>=1/8, if any. For t=4,8,12,16,24,32
+  take k=t or t/2, s=2^(t^2), q=s^2 and the closest odd r to
+  sL/k (upper in ties). Evaluate degree, influence upper bound and
+  the linear-phase product predictions in log or high precision
+  arithmetic. Large cases use formulas, no cube enumeration.
+metrics:
+  - Exact degree, variance, maximum influence, quarter mean squared changes, Song–Yue ratio and closure of the controls.
+analysis_plan: >-
+  Use integer polynomial evaluation and Walsh transforms on small
+  cubes. Verify d=(t+2)r when r<=q, without predicting equality
+  for r>q. Check the score independently from the vote histogram
+  with two moved weights k and k+2 per block. Expect zero grouped
+  response and M <= (r/(qL))^2. Compare limiting behavior with
+  D=(1-exp(-1))/4. The grid search is an adversarial probe without
+  a predicted optimum. Retain failures, losses and nulls.
+stop_conditions:
+  - Investigate any disagreement in the registered identities before resuming.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown
+  notes: Proposed constructions and proof strategy were known before registration. Same-author checks.

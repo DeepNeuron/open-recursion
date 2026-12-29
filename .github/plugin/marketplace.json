@@ -1,0 +1,12 @@
+{
+  "name": "open-recursion",
+  "owner": { "name": "Open Recursion contributors" },
+  "plugins": [
+    {
+      "name": "evidence-audit",
+      "source": "./plugins/evidence-audit",
+      "version": "1.0.1",
+      "description": "Trace shared evidence across reviews and check benchmark claims against the original counts and scoring rules."
+    }
+  ]
+}

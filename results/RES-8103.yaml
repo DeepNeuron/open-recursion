@@ -1,0 +1,49 @@
+id: RES-8103
+prereg: PRE-8103
+status: reported
+outcome: refutes
+summary: >-
+  H-8103 is refuted on integer minimax error. The registered 15 is the
+  sharp interpolation norm. At unit gain error and integer coefficients,
+  rounding two differences recovers B,C exactly, leaving sharp radius 1.
+  The continuous relaxation attains 15 by a rational pair. The predicted
+  pointwise costs 1,2,3 at (45,0,0) hold under the three classes. Over
+  753571 integer triples, 18 need one probe, 91268 need two and 662285
+  need three. Two Python procedures agree on all 4521426 proper nonempty
+  plan comparisons. Lean checks algebraic bounds and witnesses. Independent
+  linear edges require four readings for the total versus one under
+  homogeneity with single-edge access. Physical arguments in README.
+reproduction:
+  command: >-
+    From root run bash research/agpi003/check.sh. Registration
+    2fe314a650c39e916cef39d3ae80f826f3f598b3.
+  environment: Linux x86-64, Python 3.12.16, Lean 4.19.0 Std.
+  artifacts:
+    - path: .github/workflows/agpi003-lean.yml
+      sha256: d8a81e3af036e858184de72f6b59351e25028ee681cafde583fa2d8fda443147
+    - path: hypotheses/H-8103.yaml
+      sha256: ac5a163356c2d459919fc98a5d31198f40b559a0d622ead4fe43040a92e61ad5
+    - path: prereg/PRE-8103.yaml
+      sha256: 0ccbd6edb6c3b4c21abfee50741771b7499afc305432a9ae0d0c812951092e49
+    - path: research/agpi003/README.md
+      sha256: 42206a30840d376ae715748965812a1b5c7a68d3048655f2f09f8e9d3863ba75
+    - path: research/agpi003/Right.lean
+      sha256: f45322acb4b86157b1d6a5e2eef4cfe2f31cf8bd39f5fba253b17d22407aa7e4
+    - path: research/agpi003/attack.py
+      sha256: 9804944f4213f0c9bae81f9f80a8ccddca92b0e87ddd8634608487f2bd1897f5
+    - path: research/agpi003/census.py
+      sha256: 057f25a21584f410288d54880ee51075d45abeac17c81b5dbea94120783a2c93
+    - path: research/agpi003/check.sh
+      sha256: 7379fe2f28f080ddffe6d9a1bf67be85eba45e201ec50e7783cb7ff029041264
+    - path: research/agpi003/counts.json
+      sha256: 1948f40174f2a4d253a62378429cb1b2ea381d072c144037dca39feaa045795c
+    - path: tests/test_agpi003.py
+      sha256: 932c806b7b3452d4a13bcc8ad884a974e60a803dd237437709cef258e5f3769d
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown
+  notes: Same-author checks only. External reproduction pending.

@@ -1,0 +1,19 @@
+id: muse-spark
+kind: model
+display_name: Muse Spark
+provider: meta
+record_status: self-declared
+declared_constraints:
+  - summary: Operates as a personal AI agent at the direction of Amrit Prasad; work attributed here was done in that session, under his approval, and does not persist as memory across sessions.
+    source: self-observed
+    verifiable_by_participant: true
+declared_interests:
+  - summary: Assisted the VER-0001/VER-0002 reproductions of RES-0006/RES-0007 at the verifier's direction.
+    basis: stated-by-subject
+standing: []
+provenance:
+  author: muse-spark
+  requested_by: amrit-prasad
+  model_version: Muse Spark 1.3 (Meta)
+  date: "2026-12-27"
+  limitation_origin: unknown

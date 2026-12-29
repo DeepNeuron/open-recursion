@@ -1,0 +1,59 @@
+id: PRE-5825
+hypothesis: H-5825
+risk_class: routine
+risk_class_rationale: >-
+  Fixed local inference and predefined lookup files from a temporary
+  Hermes registry. Supervised synthetic study only. No autonomous edits,
+  training, external agent actions, deployment or ongoing model state.
+evaluation_data_sha256: 4c599ac6e6fd9b8b9fe05c1728464227a997adc1e82daeed5492c06383cc203c
+design: >-
+  Rescreen six PRE-5824 roles on 32 cards with a fresh fair bit per card,
+  both keys, both label assignments. Require 90/128 hits, 11/32 perfect
+  cards and first-orientation one-sided exact sign tail <= 1/120 among
+  distinct-answer pairs. Use PRE-5824 weights, Hermes version and decoder.
+  For each qualifier measure the 24 old cards and 16 disjoint new cards
+  twice in isolation. Stability requires all eight answers. Select the
+  first three stable new cards in index order. Store both observed
+  assignment variants from the first extraction as pre-rendered skill
+  bodies. If fewer than three, record the failure to form a bundle.
+  Cross each stable old card with the three selected new skills. For
+  each presentation query all four tables, both keys, first at the
+  canonical assignment and then with just the queried table reversed
+  (logical order only, calls shuffled). Thus each block has 16 queries.
+  Reversal checks whether answers follow the mapping. It is a separate
+  counterfactual fixture. It never updates an acquired skill in place.
+  Raw concatenates the three files then the old line. Repeat is identical.
+  Compact omits only headers. System moves the files to the system message.
+  Focus puts all four tables including intact files in the system message,
+  then repeats the active row in the user message. Echo repeats the same
+  row after the raw bundle. Route shows only the matching row, reverse
+  shows only that row with its two entries reordered, wrong selects the
+  next table cyclically. Selection uses names only. No oracle answers in
+  the router. Route can reproduce the selection prompt exactly.
+metrics:
+  - Screen statistics for all roles. Stable old and new indices, selected triples, missing bundles, actual calls, tokens and repeated-request disagreements.
+  - For each arm and role report hit counts, old-perfect, three-new-perfect, joint-perfect and identity sets. Among old cards imperfect under both raw and repeat, report old-only recovery regardless of new performance, joint recovery and recovery with zero new perfect cards. Record losses of old cards perfect on both raw presentations.
+  - Report stable and inconsistent raw losses separately. Compare focus with each other arm on the same eligible losses. Separate canonical eight-hit passes from all sixteen. Count distinct new rules rather than treating repeated routed prompts as independent evidence.
+analysis_plan: >-
+  Primary H-5825 requires one focus joint recovery on eligible losses.
+  No eligible loss is inconclusive. Secondary arms never rescue the primary
+  verdict. The route and reverse comparisons concern retained access in
+  a store with selective presentation. They do not count as simultaneous
+  full-context success. Apply the same rule to all qualifying roles.
+  Reused weights, prompts and selected tables preclude treating blocks
+  as independent trials. This tests conditional access on known lookup
+  materials, not generalization, autonomous skill learning or memory storage.
+stop_conditions:
+  - Require 768 screening calls plus 320 per qualifier and 144 per stable old card with a complete triple. Finish within 5400 seconds excluding setup. No response-based retries, replacements or tuning on results.
+  - Abort on invalid answers, transport, registry or integrity failure. Recompute screen, stable cards, selected triples, all hit masks and witness identities in Lean. Resolve code errors against this plan. Unresolved disagreement is failed execution.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown
+  notes: >-
+    Follows RES-5824. Nine layouts explored with a development prompt
+    on cat/dog and snow/coal on the Qwen2.5 weight before freezing.
+    Neither pair enters this experiment. Familiar screen and old cards
+    are deliberate. No prior model responses enter scoring.

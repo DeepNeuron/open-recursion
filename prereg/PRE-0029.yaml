@@ -1,0 +1,41 @@
+id: PRE-0029
+hypothesis: H-0028
+risk_class: routine
+risk_class_rationale: Synthetic finite decision trees, fixed weights and prompts, no training or external actions.
+evaluation_data_sha256: d2dbb5047ca3aa100470e9a7ecad52dfa24c9d87237c710b817a029c171466bb
+design: >-
+  Freeze p028 lab, protocol and collector. Use the nine p027 layouts.
+  Condition the panel on three different unique minimax first checks
+  per instrument, one each for base, one price edit and one independent
+  route membership toggle. Distinct prices within each menu. Three
+  folds hold out an industry, practicing on one layout from each other
+  industry and testing two held-out layouts. Each of six roles proposes
+  two distinct ordered keys. Assign different first keys at opening,
+  rotating by fold. Allow all 30 rules in two subsequent rounds. Compare
+  own practice history only, shared feedback, and shared history with
+  peer score vectors rotated among the other five seats, preserving own
+  feedback. Expose only completed rounds. No test feedback or refitting.
+metrics:
+  - Primary count over 36 role-instrument triples per arm. Require identical physical trees for all 7! letter and 5! station permutations and minimum worst cost on all three variants. Report by round, role and industry.
+  - Record all-variant tree stability, paired correct optimal openings before and after each edit on the original order, optimal menu counts and excess cost. Keep a concrete swap witness for every unstable tree.
+  - Secondary team selector over all proposals to date by fold maximizes practice passes, then stability, then sum of correct paired switches, then minimizes excess, then earliest round and seat. Compare fixed cheapest-first, letter-first, balanced-then-cheapest, all 30 rules and the best practice rule in grammar order.
+analysis_plan: >-
+  Support requires final shared primary count strictly greater than
+  opening, final private and final scrambled. Otherwise refute.
+  Invariance requires a unique minimum before consulting letters at
+  every reachable decision. Station permutations preserve all numeric
+  keys. Swapping two tied minimizers at the first tie must change the
+  physical policy. Verify the symmetry obstruction for two indistinguishable
+  duplicate checks as a structural control. Require replay isolation,
+  correct identification, Lean bounds and unique openings, compiled
+  policy cost and stability checks, and a valid symmetry obstruction.
+  Report invalid evidence as inconclusive. No population inference.
+stop_conditions:
+  - Collect 126 valid responses within 1800 seconds. Permit at most four service restarts retaining all completed calls and reporting counts. Stop on invalid content, truncation or binding failure. No score-based retries.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-26"
+  limitation_origin: unknown
+  notes: Deliberately selected switch cases, synthetic prices and deterministic fixed feature interpreter.

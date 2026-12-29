@@ -1,0 +1,31 @@
+id: RES-0020
+prereg: PRE-0022
+status: reported
+outcome: failed-execution
+summary: >-
+  Serial scheduling completed the first model's 108 calls. On the
+  first Qwen3 request the local service disappeared after prompt
+  processing. No primary score. A separate non-panel smoke test at
+  the original context encountered SIGKILL. Three smoke requests at
+  1024 context with 256 batch and microbatch passed. This is
+  consistent with memory pressure but the cause is not established.
+reproduction:
+  command: >-
+    At 5afdbd1b5572d905450a7633098ad30cc23596c3 run timeout 1200 python
+    -m calibration.hermes_desk.p023.serial /path/to/llama-server
+    /path/to/weights fresh.jsonl using the parent setup.
+  environment: >-
+    Hermes Agent 0.19.0, llama.cpp b6062 on CPU with 8192 context,
+    one active model server, four threads, constrained greedy seed 73.
+  artifacts:
+    - path: calibration/hermes_desk/p023/failed-serial.jsonl
+      sha256: 056422d1ceef7175c70592e54b51070f8d895c271fa01d871ae79601b90c6729
+deviations_from_prereg:
+  - Separate execution after RES-0019. Grouped requests by model using the same registered job generator.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-26"
+  limitation_origin: unknown
+  notes: Plan a fresh pass at context 1024 and batch and microbatch 256. No partial calls enter the new run. Reject truncation.

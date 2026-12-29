@@ -1,0 +1,37 @@
+id: PRE-5754
+hypothesis: H-5754
+risk_class: routine
+risk_class_rationale: Synthetic binary facts and public Lean source. Fixed local models without tools, training, human data or real-world actions.
+evaluation_data_sha256: 76aaad4e55ce6c525525f46f8699899517ec2046f207ef87495615a941848b61
+design: >-
+  Six roles share three frozen models from PRE-5753. Five arms each contain
+  eight cases. Direct and negated facts cross four binary objects with both
+  states. Use the eight Lean deletions checked in PARALLAX-053 as outcome
+  alone, proof alone and proof with outcome. For each case ask an affirmative
+  question, explicit not and a lexical opposite. Add two label-copy controls
+  per role. Shuffle 122 requests per role with a fixed seed, fresh context
+  and no feedback. Reuse PRE-5753 generation settings and stopped exact
+  Yes/No parser. The digest pins all ordered cases, payloads and targets via
+  protocol.digest. Require the original compiler checks to pass for reporting.
+metrics:
+  - Per arm report valid, Yes, correct and all-three-correct counts. Report copy valid, correct and both correct separately.
+  - Within arm, truth and negative wording, count pairs correct, reversed, both Yes, both No and invalid. The affirmative reply is shared. Invalid replies always miss.
+  - Count four-answer passes across the two states of the same object or two edits to the same image proof for one role. Preserve neither, gained, lost and both transitions from direct to negated facts and from proof only to proof with outcome, per wording.
+analysis_plan: >-
+  Primary contrast uses explicit not on the two image proofs for each of
+  six roles. Require both answers on the compiling edit (delete onto) and
+  both on the failing edit (delete inj) for a pass. Compare the same twelve
+  blocks before and after adding the checked result. More gains supports,
+  more losses refutes, a tie is inconclusive. No eligibility filtering.
+  The two bijective proofs only have failing edits. Include them in all
+  compiler item summaries and exclude them from opposite-state blocks.
+  Other contrasts are descriptive. Do not treat roles, wordings or items
+  as independent. No inference about general linguistic or proof ability.
+stop_conditions:
+  - Require 732 answers and agreement with Lean on all 149 counts within 1800 seconds excluding setup. On failure report failed execution without releasing partial counts or retrying based on results.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown

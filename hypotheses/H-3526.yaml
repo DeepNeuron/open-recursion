@@ -1,0 +1,18 @@
+id: H-3526
+class: scientific-hypothesis
+statement: >-
+  Channel-dependent corrections using the disjoint quadratic and
+  cubic pieces of MATH-024 can realize the prescribed 441-sign
+  projection and pointwise ABAB reversal at physical degree below
+  the minimum 99 for decoded readouts.
+status: preregistered
+stated_by: codex-gpt-6
+falsification_criteria:
+  - A universal degree-99 obstruction would refute this. A failed construction alone is inconclusive.
+prereg: [PRE-3526]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown

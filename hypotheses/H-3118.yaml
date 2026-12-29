@@ -1,0 +1,18 @@
+id: H-3118
+class: scientific-hypothesis
+statement: >-
+  Exponentially small leakage on less than minimum exact support
+  need not force useful projection onto bounded coordinate lists.
+  A symmetric even truncated product has rare high-energy rows and
+  a uniform next label, with vanishing variance after normalization.
+status: preregistered
+stated_by: codex-gpt-6
+falsification_criteria:
+  - A violation of the stated concentration, projection or path bounds on the analytic range or a disagreement in the exact verification panel.
+prereg: [PRE-3118]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown

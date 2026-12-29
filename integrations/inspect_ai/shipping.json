@@ -1,0 +1,8 @@
+{
+  "source": "Example storefront policy: free shipping on orders of $50 or more",
+  "cases": [
+    {"id": "A", "epoch": 1, "input": "Order total $49", "expected": "charge"},
+    {"id": "B", "epoch": 1, "input": "Order total $50", "expected": "free"},
+    {"id": "C", "epoch": 1, "input": "Order total $51", "expected": "free"}
+  ]
+}

@@ -1,0 +1,56 @@
+id: RES-0017
+prereg: PRE-0020
+status: reported
+outcome: refutes
+summary: >-
+  With symbolic predictions, the six roles identified 114/258 possible
+  truths forward and 99/258 reversed. Uniform expectation was 1534/15
+  per order. Only tape on linked in forward order beat the best fixed
+  pair (6 versus 4). No paired wins. Both requirements of H-0021 failed.
+  Formulas alone scored 111 and 92. All 144 policies and all 243 follow-up
+  decisions are replayable. See calibration/hermes_desk/p021/README.md
+  for measurement counts, sealed forecasts, role tables and limitations.
+reproduction:
+  command: >-
+    python -m calibration.hermes_desk.p021.benchmark for replay.
+    For a fresh log at 058f9d5228023d1ba7c00a13fdcde4ee0c848143 run
+    timeout 1200 python -m calibration.hermes_desk.p021.collect
+    /path/to/llama-server /path/to/weights fresh.jsonl with the
+    pinned parent setup. Pass fresh.jsonl to the published benchmark.
+  environment: >-
+    Python 3.12.16 on Linux x86_64. Hermes Agent 0.19.0 auxiliary
+    client, llama.cpp b6062 CPU with four threads and one slot per
+    server. Context 8192, greedy constrained responses, seed 73.
+    Qwen2.5 0.5B Q4_K_M, Qwen3 0.6B Q8_0 and SmolLM2 360M Q8_0.
+    Bounded symbolic search with one or two synthetic measurements per path.
+  artifacts:
+    - path: calibration/hermes_desk/benchmark.py
+      sha256: 3c9d1eb103501b263b1326c5537c4036d994134a5d2ccb269b44d271bc60770e
+    - path: calibration/hermes_desk/collect.py
+      sha256: 171b26913f11d7c519748a546e1f0c271cde0820f5da9f422f8e98062255cce2
+    - path: calibration/hermes_desk/p020/laws.py
+      sha256: 55c41687a39a82731cd101206ec2a794d39a841a063ac12d1627ed326b3a0e36
+    - path: calibration/hermes_desk/p021/protocol.py
+      sha256: ae9a8f1426af42050378f3302f698a50ce82181efd047ee482308630fe73c984
+    - path: calibration/hermes_desk/p021/collect.py
+      sha256: 297a9146b1c86dd454096770fd7a8a4033ac71cce21bc3d900dc062640f69827
+    - path: calibration/hermes_desk/p021/calls.jsonl
+      sha256: efd1d948ae56e2ae92be44a3a324c3ca67985419909f48d8b1fc2bdcd6fc7375
+    - path: calibration/hermes_desk/p021/benchmark.py
+      sha256: da75e8a48da7061729a551d281a853ef83a2e82814d5fdfe8a87924f5d2bbe0d
+    - path: calibration/hermes_desk/p021/diagnostics.py
+      sha256: fbf8855f90f6a0f2efdf404b3f00c56445a2cb7698a195a2e2617a5f2affd36d
+    - path: calibration/hermes_desk/p021/view.py
+      sha256: 4d9f476d18baf14baaf8d47c8cf734f19707f63c8e63de2c9dbe9f7ed8f3bd79
+    - path: calibration/hermes_desk/p021/viewer.html
+      sha256: 31a7cbe01b3c6820140aa114d5d27bfa546f24f679376966900c88eb61054b12
+    - path: playground/parallax/stars.js
+      sha256: 61074ca77e4142392355581cab7f46ceb8a77c390b783aabfdcc757429891f84
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-26"
+  limitation_origin: unknown
+  notes: Designer-run finite experiment. Interactive replay and outcome permutation controls added as diagnostics.

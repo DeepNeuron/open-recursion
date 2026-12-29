@@ -1,0 +1,18 @@
+id: H-0005
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  Across this finite paired evidence acquisition pilot, supplying the four
+  Open Recursion skill guides yields strictly more supported correct
+  decisions per simulated dollar and per simulated minute than the same
+  models without those guides, without reducing the supported correct count.
+falsification_criteria:
+  - A lower supported count or a strict loss on either efficiency metric counts against this prediction. Tied efficiency alone is inconclusive.
+prereg: [PRE-0004]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-25"
+  limitation_origin: unknown
+  notes: I helped develop the skills and designed this evaluation. Same-provider models.

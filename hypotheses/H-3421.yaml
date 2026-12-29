@@ -1,0 +1,19 @@
+id: H-3421
+class: scientific-hypothesis
+statement: >-
+  On the MATH-021 sine tree, simultaneous closed loops at intermediate
+  scales can move a constant fraction of variance with the product of
+  rounds and reads of order (height + 1) squared. For general compatible
+  schedules a fixed flip on at most the ceiling of that product can
+  recover at least one quarter of the adaptive score.
+status: preregistered
+stated_by: codex-gpt-6
+falsification_criteria:
+  - A compatible schedule violating the fixed comparison, or failure of the stated scaling for the proposed family.
+prereg: [PRE-3421]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown

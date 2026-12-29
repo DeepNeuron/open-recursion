@@ -1,0 +1,38 @@
+id: RES-0003
+prereg: PRE-0006
+status: reported
+outcome: refutes
+summary: >-
+  All 48 responses collected. Joint verdict and citation credit went
+  from 4/24 at baseline to 1/24 with all five guides. The guides had
+  0 wins, 3 losses and 21 ties. Joint scores for 4B went from
+  3/12 to 0/12 and for 1.7B from
+  1/12 to 1/12. Correct verdicts went from
+  10 to 10, exact citation sets from 10 to 1 and fully correct twin
+  pairs from 0/12 to 0/12. Total prompt tokens went from 5250 to
+  99834, including cached tokens. This is a descriptive comparison of
+  specific prompts on related synthetic cases with different quantizations.
+reproduction:
+  command: >-
+    From the root run python calibration/open_weight_evidence/report.py --check-prompts
+    on the reported revision. For fresh local inference follow
+    calibration/open_weight_evidence/README.md using the collection code at
+    6af5fed49e967a8c330819caf4f4ccc1d8b773d7.
+  environment: >-
+    Linux x86_64 CPU, Python 3.12.16, llama.cpp b6062 with OpenMP,
+    Qwen3 4B Q4_K_M and Qwen3 1.7B Q8_0, Q8_0 KV cache, 6144 context,
+    3 threads, non-thinking greedy generation with a shared grammar.
+    Weight hashes in pilot.py. Reruns may differ.
+  artifacts:
+    - path: calibration/open_weight_evidence/cases.json
+      sha256: 92168a0fc37f434f747c845b1e9818233ec5876e8ae643d5cddd6b068cad79bc
+    - path: calibration/open_weight_evidence/trials.jsonl
+      sha256: 3ee713c2ad0ffa40927256aeacb47d9c18f40fe4d8a111a6257ba0c841996bbc
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-25"
+  limitation_origin: unknown
+  notes: Same contributor helped develop the guides and designed, collected and scored this pilot. No independent reproduction.

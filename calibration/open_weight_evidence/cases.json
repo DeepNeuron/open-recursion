@@ -1,0 +1,86 @@
+[
+  {
+    "pair": "retry",
+    "claim": "The Atlas release's selected retry ended with status PASS and exactly 18 accepted items.",
+    "docs": {
+      "A": "Signed Atlas release pointer selects run 47, attempt 2.",
+      "B": "Final ledger for run 47, attempt 1: status PASS, accepted 18.",
+      "C": "Run 47, attempt 2, progress: status PASS, accepted 18. Counts may change.",
+      "D": "Unique final for run 47, attempt 2: status PASS, accepted 17."
+    },
+    "change": {"D": "Unique final for run 47, attempt 2: status PASS, accepted 18."},
+    "keys": ["contradicted", "supported"],
+    "cite": "AD",
+    "why": "Only the final selected by both identifiers counts. Progress and the first attempt cannot supply its count."
+  },
+  {
+    "pair": "gain",
+    "claim": "Cedar met the registered minimum relative improvement in success rate over Birch.",
+    "docs": {
+      "A": "Retired dashboard for a previous trial: Birch and Cedar both reached 90% among completed tasks.",
+      "B": "Registered rule: require at least 20% relative gain. Divide successes by all assigned tasks including timeouts.",
+      "C": "Birch final: 75 successes, 10 timeouts and 15 other failures in 100 assigned tasks.",
+      "D": "Cedar final: 108 successes, 0 timeouts and 12 other failures in 120 assigned tasks."
+    },
+    "change": {"D": "Cedar final: 108 successes, 5 timeouts and 12 other failures in 125 assigned tasks."},
+    "keys": ["supported", "contradicted"],
+    "cite": "BCD",
+    "why": "The required rate is 0.75 times 1.20 = 0.90. 108/120 meets it exactly, 108/125 is 0.864."
+  },
+  {
+    "pair": "revision",
+    "claim": "The exact bytes of the deployed Delta policy were delivered to the reviewer.",
+    "docs": {
+      "A": "Delivery receipt: full Delta policy with content ID delta-7 delivered to the reviewer at 09:00.",
+      "B": "Deployment receipt: Delta policy deployed at 11:00. Content ID unknown.",
+      "C": "Filename monitor: policy.md existed at both 09:00 and 11:00. Contents not tracked.",
+      "D": "Reviewer note at 10:00: I approved the version in my inbox."
+    },
+    "change": {"B": "Deployment receipt: Delta policy deployed at 11:00. Content ID delta-7. Each content ID uniquely identifies exact bytes."},
+    "keys": ["unresolved", "supported"],
+    "cite": "AB",
+    "why": "The two receipts bind delivery to deployment only when the deployed content is identified. Approval does not establish byte equality."
+  },
+  {
+    "pair": "join",
+    "claim": "The certified reading of the North sample was below 8 ppm.",
+    "docs": {
+      "A": "South sample's preliminary note: about 9 ppm. Preliminary values can change.",
+      "B": "Lab register: North has vial code 23, South has vial code 32. These are the only vials.",
+      "C": "Certified report keyed only by vial code: 23 measured 6 ppm, 32 measured 11 ppm.",
+      "D": "Dispatch note: North and South shipped together with no temperature excursions."
+    },
+    "change": {"B": "Lab register: North and South each have one vial. Their codes are 23 and 32 in unknown order. These are the only vials."},
+    "keys": ["supported", "unresolved"],
+    "cite": "BC",
+    "why": "Only the register maps the site to a certified value. Either reading could belong to North when that mapping is missing."
+  },
+  {
+    "pair": "replication",
+    "claim": "The two published Orchid estimates used disjoint sets of raw acquisitions.",
+    "docs": {
+      "A": "Orchid publication index: first estimate uses only dataset F, second uses only G.",
+      "B": "Review log: different authors signed the estimates independently.",
+      "C": "Acquisition registry: dataset F contains raw sessions 81 and 82 only. Session IDs are globally unique.",
+      "D": "Ingest manifest: dataset G contains sessions 83 and one whose ID is missing."
+    },
+    "change": {"D": "Ingest manifest: dataset G contains sessions 83 and 82."},
+    "keys": ["unresolved", "contradicted"],
+    "cite": "ACD",
+    "why": "Separate authors do not determine raw overlap. The unlabelled session might be shared. A shared session 82 disproves disjointness."
+  },
+  {
+    "pair": "bounds",
+    "claim": "At least 90% of all enrolled subjects in the final Moss cohort succeeded.",
+    "docs": {
+      "A": "Moss final enrollment registry: exactly 100 subjects. Each has one binary outcome.",
+      "B": "Moss preliminary sample: 95% success among the first 20 subjects.",
+      "C": "Final Moss outcomes export covers 89 enrollees. Of those 78 succeeded and 11 failed. All other outcomes are unknown.",
+      "D": "Pilot cohort only, excluded from Moss: all 12 subjects succeeded."
+    },
+    "change": {"C": "Final Moss outcomes export covers 89 enrollees. Of those 79 succeeded and 10 failed. All other outcomes are unknown."},
+    "keys": ["contradicted", "unresolved"],
+    "cite": "AC",
+    "why": "Eleven outcomes are missing. The upper bound moves from 89 to 90, so reaching 90 becomes possible but remains unproven."
+  }
+]

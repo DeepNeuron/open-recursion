@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PARALLAX-023 · Experimental completeness</title>
+<style>
+:root{color-scheme:dark;--mint:#83f6d1;--ice:#aecfff;--amber:#ffc584;--line:#283749;--soft:#adbdcf}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 33% 0,#11273b88,transparent 55%),#010306;color:#edf4ff;font:16px/1.5 system-ui}
+#sky{position:fixed;inset:0;pointer-events:none;z-index:-1}
+main{width:min(1090px,94%);margin:auto;padding:18px 0 52px}
+header,.row,.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header{border-bottom:1px solid var(--line);padding-bottom:14px}
+.push{margin-right:auto}
+small,code,.tag,.track b,.choice{font:13px/1.5 ui-monospace,monospace;color:var(--soft)}
+.tag{color:var(--mint);letter-spacing:.08em;font-size:12px}
+h1{font-size:clamp(35px,5vw,58px);line-height:1.04;letter-spacing:-.055em;margin:26px 0 12px}
+h2{letter-spacing:-.025em;margin:2px 0 6px;font-size:21px}
+p{margin:6px 0 16px;max-width:82ch;color:#becde0}
+b.mint,#score{color:var(--mint)}
+#score{font:600 28px/1.15 ui-monospace,monospace}
+button,select{cursor:pointer;background:#0c1827;color:#f1f6ff;border:1px solid #3c5066;border-radius:5px;padding:9px 12px;max-width:100%;font:14px system-ui}
+button:hover,select:hover{border-color:var(--mint)}
+:focus-visible{outline:2px solid white;outline-offset:2px}
+section{background:#08111ef2;border:1px solid var(--line);border-radius:9px;padding:18px;min-width:0}
+.duo{display:grid;grid-template-columns:1fr 1.1fr;gap:14px;margin:16px 0}
+#board{background:linear-gradient(150deg,#0e2234,#06101a)}
+#channels{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}
+#channels button{display:flex;align-items:center;justify-content:space-between;gap:4px;font:15px ui-monospace,monospace}
+#channels button[aria-pressed=true]{border-color:var(--mint);background:#0c342d;color:var(--mint)}
+#channels i{font-style:normal;letter-spacing:.18em}
+#channels button:disabled{cursor:default;color:#99a7b8;border-color:#283949}
+#results{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:15px 0}
+.tile{font:15px ui-monospace,monospace;background:#101d2d;border:1px solid #253447;padding:8px 2px;text-align:center;color:#95aabd}
+.tile small{font-size:12px;color:inherit;display:block;margin-top:3px}
+.tile.pass{background:#342718;border-color:#6c4d2b;color:var(--amber)}
+.tile.truth{background:#0d342d;border-color:var(--mint);color:var(--mint)}
+.gold{color:var(--amber)}
+#detail{padding:10px 13px;margin:14px 0;background:#0d1d2b;border-left:3px solid var(--ice)}
+#sweep{margin-top:13px}
+#legend{margin-top:8px}
+table{font-size:14px;text-align:left;width:100%;border-collapse:collapse}
+td,th{border-bottom:1px solid var(--line);padding:5px}
+th{font-weight:500;color:var(--soft)}
+td button{font:14px monospace}
+td button[aria-pressed=true]{border-color:var(--mint);color:var(--mint)}
+#totals{margin-top:18px}
+details{margin-top:10px}
+#replay{margin:0 0 14px;padding:12px;background:#0c2429;color:var(--mint)}
+summary{cursor:pointer;color:var(--ice)}
+footer{margin-top:16px}
+@media(max-width:785px){.duo{grid-template-columns:1fr}section{padding:12px}header .tag{width:100%;order:3}td,th{padding:5px 2px;font-size:12px}td button{font-size:12px;padding:6px 4px}#results{gap:4px}.tile{font-size:13px}#channels button{padding:9px 7px}}
+</style>
+<canvas id="sky" aria-hidden="true"></canvas>
+<main>
+<header><b class="push">Open Recursion</b><span class="tag">PARALLAX / 023 &nbsp; EXPERIMENTAL COMPLETENESS</span><button id="motion">Pause stars</button></header>
+<h1>Eight perfect predictions. Fifteen wrong theories.</h1>
+<p>Every old experiment started at L. Now start at R and measure the return to L. Can you expose every wrong theory with four readings?</p>
+<div class="row"><label>Rack <select id="sample"></select></label><label>Labels <select id="labels"><option value="native">Native</option><option value="rewired">Rewired</option></select></label>
+<button id="example">Replay the original error</button></div>
+<div class="duo">
+<section>
+<span class="tag">01 / DESIGN YOUR EXPERIMENTS</span>
+<div class="row"><h2 class="push" id="budget"></h2><button id="clear">Clear</button></div>
+<p>Choose up to four settings. Each dot marks one of the four R states. Each setting reports 1 when an odd number of the selected returns are 1.</p>
+<div id="channels"></div>
+<div id="sweep" class="row"><button id="best">Show best four</button><button id="all">Inspect all seven</button></div>
+<small id="legend">Inspecting all seven goes beyond the agent budget.</small>
+<div id="detail" role="status"></div>
+</section>
+<section id="board">
+<span class="tag">02 / COMPARE THEORIES</span>
+<div class="row"><h2 class="push">Wrong maps exposed</h2><span id="score"></span></div>
+<p id="measured"></p>
+<div id="results"></div>
+<small><b class="mint">Green</b> is the calibrated map. <b class="gold">Gold</b> maps are wrong but still agree. Each tile shows the proposed four bits at R and its predicted readings below.</small>
+<details><summary>What made the old tests blind?</summary><p>Each old forecast took its starting bit at L and followed known reduced transitions. No R bit ever entered that calculation. Relative measurements can also hide a global reversal because flipping an even number of bits preserves their parity.</p></details>
+</section>
+</div>
+<section>
+<span class="tag">03 / INSPECT THE LIVE SEARCH</span>
+<h2>Which designs survived review?</h2>
+<p>Select any answer to replay it. Each role reviewed the same draft twice in separate calls. BLIND means the agent judged a complete design impossible. It makes no measurements.</p>
+<div id="choices"></div>
+<p id="totals"></p>
+<div id="replay"></div>
+<small>Six roles share three local models. Agents chose settings without seeing their new readings. The simulator executed each design against all 16 maps. Lean checked the physical design space.</small>
+</section>
+<footer><small>Offline replay · Synthetic four-state instruments · Completeness is relative to the specified candidate maps and measurements.</small></footer>
+</main>
+<script>
+/* STARS */
+const data=/* DATA */null;
+const $=id=>document.getElementById(id),name=()=>$('sample').value,order=()=>$('labels').value;
+const rack=()=>data.racks[name()], labels='ABCDEFG';
+const wire=k=>order()==='native'?labels.indexOf(k):Number(rack().order[labels.indexOf(k)]);
+let picks=[],source='';
+function draw(){
+ const r=rack(),settings=picks.map(wire);
+ const read=bits=>settings.map(i=>bits[i]).join('')||'—';
+ const observed=read(r.observed);
+ const survivors=Object.keys(r.predictions).sort().filter(w=>read(r.predictions[w])===observed);
+ const wrong=survivors.filter(w=>w!==r.answer);
+ $('budget').textContent=picks.length>4?'Beyond budget':picks.length+' / 4 readings';
+ $('channels').innerHTML=[...labels].map(k=>{
+  const indices=r.settings[wire(k)],active=picks.includes(k);
+  return '<button data-k="'+k+'" aria-label="'+k+' states '+[...indices].join(',')+'" aria-pressed="'+active+'" '+(!active&&picks.length>=4?'disabled':'')+'>'+k+'<i>'+[...'0123'].map(i=>indices.includes(i)?'●':'·').join('')+'</i><small>'+indices+'</small></button>';
+ }).join('');
+ document.querySelectorAll('[data-k]').forEach(el=>el.onclick=()=>{
+  const k=el.dataset.k;
+  if(picks.length>4){load(k,'Your edit')}else load(picks.includes(k)?picks.filter(t=>t!==k).join(''):[...picks,k].sort().join(''),'Your edit');
+  $('channels').querySelector('[data-k="'+k+'"]').focus();
+ });
+ $('score').textContent=(15-wrong.length)+' / 15';
+ $('measured').textContent=r.rig+' · '+(picks.join('')||'No settings')+' · Measured '+observed;
+ $('results').innerHTML=Object.entries(r.predictions).sort().map(([w,bits])=>'<div class="tile '+(w===r.answer?'truth':wrong.includes(w)?'pass':'')+'">'+w+'<small>'+read(bits)+'</small></div>').join('');
+ let text=wrong.length?wrong.length+' false '+(wrong.length===1?'map remains.':'maps remain.'):'Complete. Every wrong map disagrees with at least one reading.';
+ if(r.rig==='switch')text+=' The archived 0101 map '+(wrong.includes('0101')?'still passes.':'was exposed.');
+ if(source.endsWith('BLIND'))text='BLIND was '+(new Set(Object.values(r.predictions)).size===16?'incorrect. A complete design exists.':'correct. Even all seven leave a rival.');
+ $('detail').innerHTML='<b>'+source+'</b><br>'+text;
+ document.querySelectorAll('[data-choice]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.key===source)));
+}
+function load(code,title){picks=code==='BLIND'?[]:[...code];source=title;draw()}
+function reset(){
+ const arms=data.report.arms;
+ const rows=data.seats.map(s=>'<tr><td>'+s+'</td>'+['draft','review','witness'].map(stage=>{
+  const word=arms[stage].rows[name()][order()][s].answer;
+  return '<td><button data-choice="'+word+'" data-key="'+s+' / '+stage+' / '+word+'">'+word+'</button></td>';
+ }).join('')+'</tr>').join('');
+ $('choices').innerHTML='<table><thead><tr><th>Role</th><th>Draft</th><th>Review</th><th>Feedback</th></tr></thead><tbody>'+rows+'</tbody></table>';
+ document.querySelectorAll('[data-choice]').forEach(el=>el.onclick=()=>{load(el.dataset.choice,el.dataset.key);$('board').scrollIntoView({block:'nearest'})});
+ $('totals').textContent='Complete under both labelings on the six solvable racks (36 role–rack pairs). Drafts '+arms.draft.total.paired+', generic review '+arms.review.total.paired+', feedback '+arms.witness.total.paired+'. Independent random choices average 13.13.';
+ $('replay').textContent='Exploratory replay · Keeping every confirmed draft and revising only failed designs would have scored '+data.report.exploratory_retain_confirmed.paired+'/36. This policy was chosen after the run.';
+ load('','Choose a setting');
+}
+$('sample').innerHTML=Object.keys(data.racks).map(s=>'<option>'+s+'</option>').join('');
+$('sample').onchange=$('labels').onchange=reset;
+$('clear').onclick=()=>load('','Your design');
+$('example').onclick=()=>{$('sample').value='anchor';$('labels').value='native';reset();load('ABCD','Switch · Replace C with E to expose the final rival')};
+$('all').onclick=()=>load(labels,'Diagnostic · Seven readings');
+$('best').onclick=()=>{
+ let best=-1,code='';
+ for(let mask=1;mask<128;mask++){
+  const chosen=[...labels].filter((_,i)=>mask&(1<<i));
+  if(chosen.length!==4)continue;
+  const r=rack(),n=Object.values(r.predictions).filter(w=>chosen.some(k=>w[wire(k)]!==r.observed[wire(k)])).length;
+  if(n>best){best=n;code=chosen.join('')}
+ }
+ load(code,'Best achievable in four');
+};
+$('example').click();
+</script>
+</html>

@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PARALLAX-024 · One more bit</title>
+<style>
+:root{color-scheme:dark;--mint:#8cf6cd;--muted:#b2bfd4;--amber:#ffd499;--line:#293647;--panel:#08121ef5;--sky:#b0ceff}
+*{box-sizing:border-box}
+body{margin:0;color:#f0f5ff;background:radial-gradient(ellipse at 35% 0,#11294288,transparent 56%),#010306;font:16px/1.5 system-ui}
+#sky{position:fixed;inset:0;pointer-events:none;z-index:-1}
+main{width:min(1090px,94%);margin:auto;padding:16px 0 52px}
+header,.row,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--line);padding-bottom:13px}
+.push{margin-right:auto}
+h1{letter-spacing:-.05em;font-size:clamp(35px,5vw,63px);line-height:1.04;margin:28px 0 10px}
+h2{font-size:22px;line-height:1.25;letter-spacing:-.03em;margin:6px 0}
+p{max-width:80ch;color:var(--muted);margin:6px 0 15px}
+.tag,small,code,button,select,output{font:14px/1.4 ui-monospace,monospace}
+.tag{font-size:12px;letter-spacing:.09em;color:var(--mint)}
+small{color:var(--muted);font-size:13px}
+button,select{background:#102031;color:#f4f7ff;border:1px solid #3b516a;border-radius:5px;padding:9px 11px;cursor:pointer}
+button:hover,select:hover,button[aria-pressed=true]{color:var(--mint);border-color:var(--mint)}
+:focus-visible{outline:2px solid white;outline-offset:2px}
+.hero{color:#03150e;background:var(--mint);font-weight:bold;border-color:var(--mint)}
+.hero:hover{background:white;color:#102336}
+.grid{display:grid;gap:14px;grid-template-columns:1fr 1.06fr;margin:16px 0}
+section{min-width:0;border-radius:9px;padding:20px;background:var(--panel);border:1px solid var(--line)}
+#lab{background:linear-gradient(152deg,#0c1f32,#06101ceb)}
+#circuit{display:block;width:100%;max-height:230px;margin:10px 0}
+#circuit text{font:15px ui-monospace,monospace;fill:currentColor}
+#circuit .big{font-size:24px}
+select{padding:8px}
+#gate{width:136px}
+#inputs{display:flex;gap:8px;flex-wrap:wrap}
+#inputs label{display:flex;align-items:center;gap:4px}
+#detail{margin-top:16px;padding:12px 14px;background:#0d1d2b;border-left:3px solid var(--sky);min-height:72px}
+#score{font-size:27px;color:var(--mint);font-weight:bold}
+#pairs{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin:12px 0}
+.pair{display:flex;justify-content:space-around;align-items:center;border-radius:4px;background:#22201f;color:var(--amber);border:1px solid #554638;padding:12px 2px}
+.ok{background:#0b2925;color:var(--mint);border-color:#20524b}
+.actual{outline:1px solid white}
+.pair b{font:600 16px ui-monospace,monospace}
+#outcome{font-size:15px;color:var(--sky);margin:12px 0}
+#rules{display:grid;gap:6px;margin-top:12px}
+.rule{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.rule code{color:var(--mint);font-weight:bold}
+.rule small{margin-right:auto}
+table{border-collapse:collapse;width:100%;text-align:left}
+th,td{padding:7px 3px;border-bottom:1px solid var(--line);font-size:13px}
+th{color:var(--muted);font-weight:500}
+td button{padding:7px 6px;font-size:13px}
+footer{border-top:1px solid var(--line);padding-top:15px}
+@media(max-width:885px){.grid{grid-template-columns:1fr}section{padding:14px}header .tag{order:3;width:100%}}
+@media(max-width:520px){#pairs{gap:5px}.pair code{font-size:12px}.pair b{font-size:13px}td button{padding:7px 3px;font-size:11px}td,th{font-size:11px;padding:6px 1px}#gate{width:118px}#inputs{gap:5px}.row{gap:7px}button,select{font-size:13px}#inputs select{padding:6px 3px}.rule{gap:6px}section{padding:12px}}
+</style>
+<canvas id="sky" aria-hidden="true"></canvas>
+<main>
+<header><b class="push">Open Recursion</b><span class="tag">PARALLAX / 024 &nbsp; EXPERIMENTAL ONTOLOGY EXPANSION</span><button id="motion">Pause stars</button></header>
+<h1>One more bit. Eight hidden differences.</h1>
+<p>Seven measurements left eight pairs of theories tied. Build a new sensor that tells every pair apart. Can a rule learned on one instrument work on another?</p>
+<nav><label>Instrument <select id="sample"></select></label>
+<label>Labels <select id="labels"><option value="native">Native</option><option value="rewired">Rewired</option></select></label>
+<button id="demo">Reset example</button></nav>
+<div class="grid">
+<section id="lab">
+<span class="tag">01 / WIRE A SENSOR</span>
+<h2>Four hidden pins, one output</h2>
+<small>Bright pins flip between partners. Dim pins stay fixed.</small>
+<svg id="circuit" viewBox="0 0 410 190" role="img" aria-label="Selected input pins and gate"></svg>
+<div id="inputs"><label><select aria-label="Gate" id="gate"></select></label></div>
+<p id="formula"></p>
+<button id="apply" class="hero">Apply shared rule</button>
+<div id="detail" role="status"></div>
+</section>
+<section>
+<span class="tag">02 / COMPARE PREDICTIONS</span>
+<div class="row"><h2 class="push">Pairs separated</h2><output id="score"></output></div>
+<small>Each tile shows two candidate maps and their new predictions in the center. Green means they disagree.</small>
+<div id="pairs"></div>
+<div id="outcome"></div>
+<small>The outlined pair matches the old detector record. Resolving that pair alone can leave other errors hidden.</small>
+</section>
+<section>
+<span class="tag">03 / TRACK THE SHARED LIBRARY</span>
+<h2>Which rules transferred?</h2>
+<p>Each rule records a gate and the changes required at its three inputs. For example, S011 means the selector stays fixed while both data pins flip.</p>
+<label>Library <select id="round"><option value="0">After round 1</option><option value="1" selected>After round 2</option></select></label>
+<p id="coverage"></p><div id="rules"></div>
+<small>The decoder tries rules in discovery order and takes the first matching wiring. Missing a rule means it abstains.</small>
+</section>
+<section>
+<span class="tag">04 / REPLAY THE AGENTS</span>
+<h2>Can the agents wire it themselves?</h2>
+<p>Click a recorded answer. NONE means the agent judged the task impossible. The last two columns use private and shared rules.</p>
+<div id="answers"></div><p id="summary"></p>
+<small>Six roles share three models. The deterministic decoder runs separately. It receives no simulator answers.</small>
+</section>
+</div>
+<footer><small>Offline lab · 468 model calls · Synthetic instruments · Lean verifies rule transfer and sealed controls. In a post hoc control, random proposals plus the same decoder had an 83.2% chance of covering all six instruments.</small></footer>
+</main>
+<script>
+/* STARS */
+const data=/* DATA */null;
+const $=id=>document.getElementById(id), task=()=>data.tasks[$('sample').value][$('labels').value];
+const titles={M:'Majority',P:'Parity',S:'Selector'};
+const notes={M:'Return 1 if at least two inputs are 1.',P:'Return 1 if an odd number of inputs are 1.',S:'If x is 1, return y. Otherwise return z.'};
+const pick=(s,t)=>[...t].map(i=>s[i]).join('');
+const bit=(expr,s)=>{
+ const [x,y,z]=[...pick(s,expr.slice(1))].map(Number);
+ return expr[0]==='S'?(x?y:z):expr[0]==='M'?Number(x+y+z>=2):x^y^z;
+};
+let code,origin;
+function draw(){
+ const r=task(),on=code!=='NONE',w=on?code.slice(1):'',g=on?code[0]:'';
+ $('gate').value=g;
+ for(let i=0;i<3;i++)$('pin'+i).value=w[i]??'';
+ $('formula').textContent=notes[g]||'No new measurement. Change the gate to try a circuit.';
+ let svg='';
+ for(let i=0;i<4;i++){
+  const y=23+48*i,j=w.indexOf(String(i)),c=r.flips[i]==='1'?'#8cf6cd':'#91a6c2';
+  if(j>=0)svg+='<path d="M88 '+y+' C155 '+y+' 143 '+(53+j*42)+' 215 '+(53+j*42)+'" stroke="'+c+'" fill="none" stroke-width="2"/>';
+  svg+='<g style="color:'+c+'"><text x="2" y="'+(y+5)+'">pin '+i+'</text><circle cx="76" cy="'+y+'" r="8" stroke="'+c+'" fill="'+(r.flips[i]==='1'?c:'#0b1620')+'"/></g>';
+ }
+ svg+='<rect x="214" y="25" width="120" height="140" rx="9" stroke="#7593b6" fill="#122538"/>';
+ if(on){svg+='<text x="275" y="88" text-anchor="middle" class="big">'+code+'</text><text x="275" y="112" text-anchor="middle">'+titles[g]+'</text><path d="M334 95 H380" stroke="#8cf6cd" stroke-width="2"/><text x="383" y="100">1b</text>';
+ for(let j=0;j<3;j++)svg+='<text x="221" y="'+(58+j*42)+'">'+'xyz'[j]+'</text>'}
+ $('circuit').innerHTML=svg;
+ let hits=0;
+ $('pairs').innerHTML=r.pairs.map(([a,b])=>{
+  const x=on?bit(code,r.pins[a]):'–',y=on?bit(code,r.pins[b]):'–';
+  hits+=Number(x!==y);
+  return '<div class="pair '+(x!==y?'ok ':'')+(r.rivals.includes(a)?'actual':'')+'"><code>'+a+'</code><b>'+x+(x===y?' = ':' ≠ ')+y+'</b><code>'+b+'</code></div>';
+ }).join('');
+ $('score').textContent=hits+' / 8';
+ $('outcome').textContent=on?'Simulated reading '+bit(code,r.measured)+' · '+r.rivals.map(a=>a+' predicts '+bit(code,r.pins[a])).join(' · '):'No reading taken.';
+ const blocked=r.flips==='0000';
+ $('detail').innerHTML='<b>'+origin+'</b><br>'+(blocked?'Sealed. Both theories deliver identical signals to every pin.':!on?'A solution exists. Try the shared library.':'Input changes '+pick(r.flips,w)+'. '+(hits===8?'All eight pairs separate.':'Try changing the inputs or using the library.'));
+}
+function load(expr,title){code=expr;origin=title;draw()}
+function library(){
+ const n=Number($('round').value),s=data.stages[n],r=task();
+ $('coverage').textContent=s.accepted+' of '+s.proposals+' designs certified. The decoder covers '+s.decoder.shared.paired/6+' of 6 transfer instruments under both labelings.';
+ $('rules').innerHTML=Object.entries(s.rules).map(([k,rows])=>'<div class="rule"><code>'+k+'</code><small>'+[...new Set(rows.map(x=>x[0]))].join(', ')+'</small><small>'+rows.length+(rows.length===1?' hit':' hits')+'</small></div>').join('');
+ $('apply').onclick=()=>load(r.reuse[n]||'NONE',r.reuse[n]?'Decoder · Round '+(n+1)+' · '+r.reuse[n]:'Decoder abstained · Round '+(n+1));
+}
+function reset(){
+ const r=task();
+ $('gate').innerHTML=[...r.allowed].map(g=>'<option value="'+g+'">'+titles[g]+'</option>').join('');
+ $('answers').innerHTML='<table><thead><tr><th>Role</th><th>Bare</th><th>Literal</th><th>Private</th><th>Shared</th></tr></thead><tbody>'+Object.entries(r.live).map(([s,arr])=>'<tr><td>'+s+'</td>'+arr.map((e,i)=>'<td><button data-role="'+s+'" data-arm="'+i+'">'+e+'</button></td>').join('')+'</tr>').join('')+'</tbody></table>';
+ document.querySelectorAll('[data-role]').forEach(el=>el.onclick=()=>{load(el.textContent,el.dataset.role+' · '+['Bare','Literal','Private','Shared'][el.dataset.arm]+' · '+el.textContent);$('lab').scrollIntoView({block:'nearest'})});
+ $('summary').textContent='Success under both labelings out of 36 pairs. Bare '+data.paired[0]+', literal '+data.paired[1]+', private '+data.paired[2]+', shared '+data.paired[3]+'.';
+ library();load((r.allowed.includes('S')?'S':r.allowed[0])+'012','Starting design');
+}
+for(let i=0;i<3;i++){
+ $('inputs').insertAdjacentHTML('beforeend','<label>'+'xyz'[i]+'<select id="pin'+i+'">'+[0,1,2,3].map(n=>'<option>'+n+'</option>').join('')+'</select></label>');
+ $('pin'+i).onchange=()=>{
+  const w=[...(code==='NONE'?'012':code.slice(1))],v=$('pin'+i).value,j=w.indexOf(v);
+  if(j>=0)w[j]=w[i];w[i]=v;load((code==='NONE'?task().allowed[0]:code[0])+w.join(''),'Your wiring');
+ };
+}
+$('gate').onchange=()=>load($('gate').value+(code==='NONE'?'012':code.slice(1)),'Your wiring');
+$('sample').innerHTML=Object.keys(data.tasks).map(c=>'<option>'+c+'</option>').join('');
+$('round').onchange=()=>{library();$('apply').click()};
+$('labels').onchange=$('sample').onchange=reset;
+$('demo').onclick=()=>{$('sample').value='twin';$('labels').value='native';$('round').value='1';reset()};
+$('demo').click();
+</script>
+</html>

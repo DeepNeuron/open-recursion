@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PARALLAX 027 · Experimental strategy learning</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#f0f4f3;background:#030606;font:16px/1.52 system-ui,sans-serif}
+#sky{position:fixed;inset:0;z-index:-1}
+main{max-width:1000px;margin:auto;padding:28px 5vw 60px}
+header,.controls,.stats,.actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+header{justify-content:space-between}
+small,header,dt,label{color:#99b6af;font:12px/1.5 ui-monospace,monospace;letter-spacing:.07em;text-transform:uppercase}
+header,b,#trace,output{color:#7dfbd2}
+h1{font-size:clamp(34px,6vw,64px);letter-spacing:-.055em;line-height:1.03;margin:48px 0 15px}
+p{max-width:65ch;color:#bfd0ca;margin:10px 0 22px}
+button,select{background:#0a1413;color:inherit;border:1px solid #416059;padding:10px 13px;font:inherit;cursor:pointer;border-radius:2px;min-height:44px}
+select{display:block;text-transform:capitalize;margin-top:5px;font:16px system-ui;color:white;width:100%}
+button:enabled:hover,button:focus-visible,select:focus-visible{outline:2px solid #7dfbd2}
+button:disabled{opacity:.45;cursor:default}
+.controls{align-items:end;margin:28px 0 18px}
+label{flex:1;min-width:125px}
+.stats{border-block:1px solid #28443b;padding:14px 0;gap:24px}
+dd{font:26px ui-monospace,monospace;margin:4px 0}
+section{display:grid;grid-template-columns:1.35fr 1fr;gap:24px;margin-top:26px}
+table{border-collapse:collapse;width:100%;background:#060e0de6;font:14px ui-monospace,monospace}
+td,th{text-align:center;border-bottom:1px solid #223732;padding:10px 3px}
+th{font-weight:400;color:#a4bbb4}
+td button{width:100%;padding:7px 2px;min-height:38px}
+tr.selected{background:#163d31}
+tr.selected button,#advance{background:#7dfbd2;color:#021810}
+aside{padding:20px;background:#091310e8;border-top:2px solid #7dfbd2}
+h2{margin:2px 0 8px;letter-spacing:-.03em;font-size:22px}
+#trace{font:14px/1.7 ui-monospace,monospace;margin:14px 0;overflow-wrap:anywhere}
+#status{min-height:48px}
+#advance{width:100%;margin:12px 0}
+details{margin-top:22px;border-top:1px solid #304a43;padding-top:14px}
+summary{cursor:pointer}
+@media(max-width:740px){section{grid-template-columns:1fr;gap:14px}.stats{justify-content:space-between;gap:8px}dt,header{font-size:10px}dd{font-size:22px}main{padding-top:16px}h1{margin-top:30px}.controls{gap:8px}table{font-size:13px}td,th{padding:5px 2px}}
+h1{margin:28px 0 12px}
+section{grid-template-columns:1.18fr 1fr}
+.controls{margin:18px 0;gap:10px}
+.controls label{min-width:130px}
+select{width:100%;max-width:100%;padding:8px;font-size:14px}
+td,th{padding:10px 2px}
+section>div{min-width:0}
+#stations{font-size:14px;line-height:1.8}
+#choice{margin:10px 0}
+#rule{font:14px/1.6 ui-monospace,monospace;color:#ffe2a8}
+#reset{width:100%;margin:0 0 14px}
+#results{text-align:left}
+#results th:first-child,#results td:first-child{text-align:left;padding-left:8px}
+.actions{margin-top:12px}
+.stats{justify-content:space-between}
+@media(max-width:740px){section{grid-template-columns:1fr}dd{font-size:20px}td,th{font-size:12px}.stats{gap:4px}#results td,#results th{font-size:11px}.controls label{min-width:41%;width:41%}}
+</style>
+<canvas id="sky" aria-hidden="true"></canvas>
+<main>
+<header>Open Recursion &nbsp; / &nbsp; PARALLAX 027 <button id="motion">Pause stars</button></header>
+<h1>Can a strategy travel?</h1>
+<p>Five stations, one fault. Learn a rule in two industries, then try it in a third. Change the labels or prices to see when the same rule makes a different choice.</p>
+<div class="controls">
+<label>Instrument<select id="rig">
+<optgroup label="Healthcare"><option value="ward">Ward tracking</option><option value="imaging">Imaging archive</option></optgroup>
+<optgroup label="Trading"><option value="replay" selected>Market replay</option><option value="settlement">Settlement</option></optgroup>
+<optgroup label="Construction"><option value="hoist">Hoist telemetry</option><option value="site">Site access</option></optgroup>
+</select></label>
+<label>Prices<select id="rate"><option value="a">Tariff A</option><option selected value="b">Tariff B</option></select></label>
+<label>Labels<select id="view"><option value="plain">Original</option><option value="shuffle">Shuffled</option></select></label>
+<label>Feedback<select id="stage"><option value="opening">Opening</option><option value="private">Private</option><option selected value="shared">Shared</option><option value="scrambled">Scrambled</option></select></label>
+<label>Designer<select id="role"></select></label>
+</div>
+<div id="rule"></div>
+<dl class="stats">
+<div><dt>Rule</dt><dd id="code"></dd></div>
+<div><dt>Spent</dt><dd id="spent"></dd></div>
+<div><dt>Worst</dt><dd id="worst"></dd></div>
+<div><dt>Minimum</dt><dd id="best"></dd></div>
+</dl>
+<section>
+<div>
+<table aria-label="Useful checks, price, rule score and predictions" id="grid"></table>
+<p id="stations"></p>
+</div>
+<aside aria-live="polite">
+<small id="step"></small>
+<h2 id="choice"></h2>
+<div id="status"></div>
+<div id="answers" class="actions"></div>
+<button id="advance">Follow costliest answer</button>
+<div id="trace"></div>
+<button id="reset">Restart this case</button>
+<div id="compare"></div>
+</aside>
+</section>
+<details open>
+<summary>How a tie can cost nine credits</summary>
+<p>Start on Market replay, tariff B, original labels, shared feedback and Charts. Observe 0 on the first check. Four routes now tie at 21 points. The earliest letter wins. With original labels, A checks the recorder and sequencer together. Shuffle the labels and observe 0 again. A now checks the reconciler and sequencer. The reconciler was already ruled out. The worst path rises from 14 to 23.</p>
+<button id="example">Load the trading example</button>
+</details>
+<details>
+<summary>How the rule works</summary>
+<p>A check returns 1 if it covers the faulty station, otherwise 0. The table shows the remaining stations and each check's answers. You can choose either answer at each step. Worst is the most credits needed over any path from the start. Minimum is the smallest possible worst-case cost, verified in Lean.</p>
+<p>The two digits XY weight the largest remaining group and the next price. The rule minimizes twice the current price plus X times the largest group size minus X, plus Y times the higher of the two cheapest follow-up prices. A resolved group costs zero. Scores rank the checks. Alphabetical order breaks ties. The team selection keeps the lowest practice cost seen so far.</p>
+</details>
+<details open>
+<summary>Costs across all six roles</summary>
+<p>Each column sums worst-case credits across the held-out tasks. Lower is better. Accurate and scrambled peer scores led to identical choices in all 36 paired revisions.</p>
+<table id="results"></table>
+<p>Each industry contributes eight tasks per role. The six roles share three models. These are synthetic workflow checks with fictional costs.</p>
+</details>
+</main>
+<script>
+/* STARS */
+</script>
+<script>
+'use strict';
+const report=/* DATA */null;
+const el=id=>document.getElementById(id), val=id=>el(id).value;
+for(const k of report.seats)el('role').add(new Option(k,k));
+el('role').add(new Option('Team selection','team'));
+el('role').add(new Option('Minimum cost','oracle'));
+el('role').value='charts';
+const stages=['opening','private','shared','scrambled'];
+el('results').innerHTML='<tr><th>Feedback</th><th>Health</th><th>Trading</th><th>Build</th><th>Total</th></tr>'+
+  stages.map(k=>{
+    const s=report.stats[k], d=s.industries;
+    return '<tr><td>'+k+'</td><td>'+d.healthcare+'</td><td>'+d.trading+'</td><td>'+d.construction+'</td><td>'+s.total+'</td></tr>';
+  }).join('');
+let data,node,state,spent,historyList,code;
+function reset(){
+  data=report.cases[[val('rig'),val('rate'),val('view')].join('_')];
+  const f=data.fold,s=val('stage'),r=val('role'),team=report.teams[f][s];
+  code=r==='oracle'?r:r==='team'?team[2]:report.rules[f][s][r];
+  node=data.trees[code];
+  state=[0,1,2,3,4];
+  spent=0;
+  historyList=[];
+  const course=s==='opening'?[s]:['opening',s+'2',s];
+  const evolution=course.map(k=>{
+    const xy=r==='team'?report.teams[f][k][2]:report.rules[f][k][r];
+    return xy+' ('+report.practice[f][xy]+')';
+  });
+  el('rule').textContent=r==='oracle'?'Exact minimum on this menu. No learning rounds.':
+    'Held out '+f+' · Rules by round (practice cost)   '+evolution.join(' → ')+
+    (r==='team'?' · '+team[1]+' in round '+team[0]:'');
+  paint();
+}
+function answer(b){
+  const a=node[0],[price,,,bits]=data.menu[a];
+  state=state.filter(i=>Number(bits[i])===b);
+  spent+=price;
+  historyList.push(a+' → '+b+' (+'+price+')');
+  node=node[1+b];
+  paint();
+}
+function useful(ids,bits){return new Set(ids.map(i=>bits[i])).size>1}
+function reserve(ids){
+  if(ids.length===1)return 0;
+  return Math.min(...Object.values(data.menu).filter(row=>useful(ids,row[3])).map(row=>row[0]));
+}
+function points(price,bits){
+  if(code==='oracle')return '—';
+  const groups=['0','1'].map(b=>state.filter(i=>bits[i]===b));
+  return 2*price+Number(code[0])*(Math.max(...groups.map(g=>g.length))-1)+Number(code[1])*Math.max(...groups.map(reserve));
+}
+function paint(){
+  const done=state.length===1;
+  el('code').textContent=code==='oracle'?'Exact':code;
+  el('spent').textContent=spent;
+  el('worst').textContent=data.worst[code];
+  el('best').textContent=data.worst.oracle;
+  el('stations').innerHTML=state.map(i=>'<b>S'+(i+1)+'</b> &nbsp;'+data.stations[i]).join('<br>');
+  el('grid').innerHTML='<tr><th>Test</th><th>Price</th><th>Score</th>'+state.map(i=>'<th>S'+(i+1)+'</th>').join('')+'</tr>';
+  for(const [a,[price,,,bits]] of Object.entries(data.menu)){
+    if(!useful(state,bits))continue;
+    const row=el('grid').insertRow();
+    row.className=node[0]===a?'selected':'';
+    row.innerHTML='<td>'+a+'</td><td>'+price+'</td><td>'+points(price,bits)+'</td>'+state.map(i=>'<td>'+bits[i]+'</td>').join('');
+  }
+  el('grid').hidden=done;
+  el('step').textContent=done?'Fault located':data.fold+' · '+state.length+' possible faults';
+  el('choice').textContent=done?data.stations[node]:'Run check '+node[0];
+  el('answers').replaceChildren();
+  el('advance').hidden=done;
+  el('trace').textContent=historyList.join('  /  ');
+  el('compare').textContent='Cheapest first costs up to '+data.worst.cheapest+' credits. The balanced rule costs up to '+data.worst.balanced+'.';
+  if(done){el('status').textContent='This path cost '+spent+' credits.';return}
+  const [price,,,bits]=data.menu[node[0]];
+  const names=data.stations.filter((_,i)=>bits[i]==='1');
+  el('status').innerHTML='Pay <b>'+price+'</b> to check '+names.join(' and ')+'. A 1 means the fault lies on this route.';
+  for(const b of [0,1]){
+    const btn=document.createElement('button');
+    btn.textContent='Observe '+b;
+    btn.onclick=()=>answer(b);
+    el('answers').append(btn);
+  }
+  el('advance').onclick=()=>{
+    const paths=data.paths[code];
+    const i=state.reduce((x,y)=>paths[x]>=paths[y]?x:y);
+    answer(Number(bits[i]));
+  };
+}
+document.querySelectorAll('select').forEach(s=>s.onchange=reset);
+el('reset').onclick=reset;
+el('example').onclick=()=>{
+  for(const [k,v] of Object.entries({rig:'replay',rate:'b',view:'plain',stage:'shared',role:'charts'}))el(k).value=v;
+  reset();el('rule').scrollIntoView();
+};
+reset();
+</script>
+</html>

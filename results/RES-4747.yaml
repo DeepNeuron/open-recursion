@@ -1,0 +1,59 @@
+id: RES-4747
+prereg: PRE-4747
+status: reported
+outcome: refutes
+summary: The revised note solved 12/108 matched pairs. Reset solved 10, the initial note
+  12, the neutral reminder 12 and the correct rule 11. With the revised note versus reset,
+  code yielded 6 vs 6 and routes 6 vs 4 out of 54 each. This refutes H-4747 on the fixed
+  panel. Correct choices went from 0/6 to 0/6. Cold and reset differed on 0/216 presentations.
+  The run used 1524 calls and 142377 tokens. Full margins are in calibration/hermes_desk/p047/pooled.json.
+reproduction:
+  command: Run bash calibration/hermes_desk/p047/check.sh and python -m pytest tests/test_parallax_047.py
+    -q. Collection used the workflow at 2dc917b90fb6e49949ef53b49f505546dd088bcf. Public
+    checks cover the panel and aggregate constraints. Private answers cannot be reconstructed.
+  environment: GitHub Actions ubuntu-24.04 x86_64, Python 3.12, Hermes Agent 0.19.0, llama.cpp
+    b6062 CPU four threads one slot, context 2048, batch and microbatch 256, greedy grammar
+    with seed 73. Qwen2.5 0.5B Q4_K_M, Qwen3 0.6B Q8_0 and SmolLM2 360M Q8_0. Lean 4.19.0
+    with Std.
+  artifacts:
+  - path: .github/workflows/parallax-047-lean.yml
+    sha256: ad7e5639dafd8a5a65351d155793c1c435a37e7fe732faa09ac1b85afa75ef39
+  - path: calibration/hermes_desk/benchmark.py
+    sha256: 3c9d1eb103501b263b1326c5537c4036d994134a5d2ccb269b44d271bc60770e
+  - path: calibration/hermes_desk/collect.py
+    sha256: 171b26913f11d7c519748a546e1f0c271cde0820f5da9f422f8e98062255cce2
+  - path: calibration/hermes_desk/p047/Memory.lean
+    sha256: b80c2a04c6c3c95b40c9c4eea3a53d994fb9293de27021dc02d093b6707abaa2
+  - path: calibration/hermes_desk/p047/Published.lean
+    sha256: aca0815fa4fa76e3a39ad7855fc74df7814aa9cd4819b7bc30914dc8986a70ca
+  - path: calibration/hermes_desk/p047/README.md
+    sha256: 05c06403d29d5d810728b9ea29f9efab89254710c4a6d5a6940935ef4cd45224
+  - path: calibration/hermes_desk/p047/__init__.py
+    sha256: 8ecfeed83d8b07bae193cfb335255fa09a169725ff355051e22c7547ff718370
+  - path: calibration/hermes_desk/p047/check.sh
+    sha256: 42f88a3ce493a30e326a024940327158a59fb1b4644be1f94c2b5c37eca66420
+  - path: calibration/hermes_desk/p047/collect.py
+    sha256: e8f93cae8ed6016b9469125e24074cdd1acf3df85fe3f00fe3073ef417694076
+  - path: calibration/hermes_desk/p047/pooled.json
+    sha256: 430759904d2a1baf9b403d9e70f59d1090fe35e466b5af28233dc82d9e8b80a5
+  - path: calibration/hermes_desk/p047/protocol.py
+    sha256: 2559f679c45b57cbcbdeb30895ed549fd5a8c9c573a003d8cf1a1c24b158320b
+  - path: calibration/hermes_desk/p047/published.py
+    sha256: 3452588b032ab5f0bfc8a06809bb6a9c3fa6e64698eb059e81e8e1350d768a4e
+  - path: calibration/hermes_desk/p047/score.py
+    sha256: 5b1d509d3709a894ecf0b75a41fcaecd41c0555b629f3ec565d52307fa780b0b
+  - path: hypotheses/H-4747.yaml
+    sha256: 34c68aaca529770ef9dd0509760ee0737f1e89e53d80c266f144a31805106682
+  - path: prereg/PRE-4747.yaml
+    sha256: 8f176cdade183577377d356254c4f2b62e95165b5332cd4617606b7962a40ab6
+  - path: tests/test_parallax_047.py
+    sha256: 0e2c553874b2ac7f78712be83b38da45fbbb90da46feafc1fada8a3a6bff2e04
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-27'
+  limitation_origin: unknown
+  notes: Hosted run 52196929720. Scripted replay of a public design principle. No live
+    tutoring, human outcomes, durable model changes or independent reproduction.

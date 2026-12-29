@@ -1,0 +1,100 @@
+id: RES-0030
+prereg: PRE-0031
+status: reported
+outcome: supports
+summary: >-
+  Opening, private, shared and aggregate programs achieved 1, 0, 2
+  and 1 complete discoveries of 18 role-fold opportunities respectively.
+  Both final shared successes came from the same model in healthcare.
+  They selected PFX, already proposed at opening. PFX and PFM alone
+  passed all 18 transfer menus. The final shared arm made 44 false
+  stops. The team selector retained opening programs and scored 13/18.
+  Lean checked efficiency minima, six symmetry obstructions, verdicts
+  on supplied program outputs and discovery counts. See
+  calibration/hermes_desk/p030/README.md for the verification boundary.
+reproduction:
+  command: >-
+    python -m calibration.hermes_desk.p030.benchmark for replay and
+    python -m calibration.hermes_desk.p030.certificate --lean /path/to/lean
+    --emit lean-030 for proof sources and checking.
+    For fresh inference use the p030 README wrapper with timeout 1800
+    python -m calibration.hermes_desk.p030.collect /path/to/wrapper
+    /path/to/weights fresh.jsonl. Pass fresh.jsonl to the benchmark.
+  environment: >-
+    Linux x86_64, Python 3.12, Hermes Agent 0.19.0, llama.cpp b6062
+    CPU with four threads and one slot, context 2048, batch and
+    microbatch 256, greedy grammar, seed 73. Qwen2.5 0.5B Q4_K_M,
+    Qwen3 0.6B Q8_0 and SmolLM2 360M Q8_0. Lean 4.19.0 with Std.
+  artifacts:
+    - path: calibration/hermes_desk/benchmark.py
+      sha256: 3c9d1eb103501b263b1326c5537c4036d994134a5d2ccb269b44d271bc60770e
+    - path: calibration/hermes_desk/collect.py
+      sha256: 171b26913f11d7c519748a546e1f0c271cde0820f5da9f422f8e98062255cce2
+    - path: calibration/hermes_desk/p020/laws.py
+      sha256: 55c41687a39a82731cd101206ec2a794d39a841a063ac12d1627ed326b3a0e36
+    - path: calibration/hermes_desk/p021/protocol.py
+      sha256: ae9a8f1426af42050378f3302f698a50ce82181efd047ee482308630fe73c984
+    - path: calibration/hermes_desk/p024/protocol.py
+      sha256: 615cdc2998747fa15796628c7e2d06269d9a282c7bc20c31ecc9da90551a5465
+    - path: calibration/hermes_desk/p025/lab.py
+      sha256: ba124dc1a8707dfcb51c9b39e3cb04aab299740d9fbf7608031cddf39af14582
+    - path: calibration/hermes_desk/p026/lab.py
+      sha256: c82e698cbefe4f2476209cf23301cd76ecf33bed2611a4f9b4ad88e693e3d43a
+    - path: calibration/hermes_desk/p026/benchmark.py
+      sha256: 38f9da3a8a6aac72d2f6375690b2e3de3bac1b2720114501b526edb9bc80e7c5
+    - path: calibration/hermes_desk/p026/protocol.py
+      sha256: 7eaf189003cb16e4f7f1c34040133f8b6e676834dfc17aa540f5aa1968d91b0e
+    - path: calibration/hermes_desk/p026/certificate.py
+      sha256: 5dd88349504e694cc555587aaef8c8b16bb36508b85d1d802bb53c8151abc76f
+    - path: calibration/hermes_desk/p027/lab.py
+      sha256: 79dddf2f8c426ab7059a3079b6eb0b7183e8c474e6096f290d79a581ab59edce
+    - path: calibration/hermes_desk/p028/lab.py
+      sha256: e2f71e116d65b1dbe9f71e768aaba98263fa5fd48aeb655158ef093e2221c7f0
+    - path: calibration/hermes_desk/p028/Invariance.lean
+      sha256: e1d28cf1909f2064306dadffb4f57346f308d41eb8fa3093b1f94d127fe96f3a
+    - path: calibration/hermes_desk/p029/Fairness.lean
+      sha256: f03f1ecde3ce9d3f3d1f907b3edd72f568bb0c4d392b0309915eb22f898faeb2
+    - path: calibration/hermes_desk/p029/lab.py
+      sha256: 4dc418a502dba5e10f61c87c1f424ffd86a7894c47f2cd7a5e6ee55c538ebd51
+    - path: calibration/hermes_desk/p029/protocol.py
+      sha256: fd4a4f07540e49c020887cf4f17aa54e4fe99def727bac443043baae41ac4981
+    - path: calibration/hermes_desk/p029/benchmark.py
+      sha256: a14317e795b12b10db79f6ae804da1c1a054fced6fcbe34ff8200a24c23f67ed
+    - path: calibration/hermes_desk/p029/certificate.py
+      sha256: dde6e7853b72a12e18147ca08b1b6d55d409bcee39952fcc4c0374b25c78c92e
+    - path: calibration/hermes_desk/p030/Canonical.lean
+      sha256: 8b1a2fee8bb88422baba3dea57eab087f16fb558dbc947a68c0d0919b0eff407
+    - path: calibration/hermes_desk/p030/README.md
+      sha256: b435413eb0b7907dce1d61ff9ed184c65411855b4a29a6580bb33cb67aa5dc8b
+    - path: calibration/hermes_desk/p030/__init__.py
+      sha256: 555b2a6ee4203740e5450e8b4982cbc1d232eb1914c7752d999ebefeb1f7369e
+    - path: calibration/hermes_desk/p030/benchmark.py
+      sha256: 5cfc953d38899cadc015204909223657fd50b747e595fa14ce8f3a488161d3ae
+    - path: calibration/hermes_desk/p030/calls.jsonl
+      sha256: 10ca03808a4cab87bffd1aaf4ad8601c8a8c542da5c7a7fcb9619079b19d57c3
+    - path: calibration/hermes_desk/p030/certificate.py
+      sha256: 3e690316e2668c0bc678424858d65d55bf08983b322a5c75145f0be0977824e3
+    - path: calibration/hermes_desk/p030/collect.py
+      sha256: 427575d5ebcb7ef671f18013e8664a5900c1f9e68711b7a916d88efdca591fde
+    - path: calibration/hermes_desk/p030/lab.py
+      sha256: cb0ae98a752bf9d6a97431da0c060208e7b616fb37bb5c5c09984e013b6b89cb
+    - path: calibration/hermes_desk/p030/panel.py
+      sha256: e6f75fa70d03d7aa7890a92fd950658db29d7b0b66fbc4dba74e7546739283ac
+    - path: calibration/hermes_desk/p030/protocol.py
+      sha256: eba2db89693d3539b0a23571277e2247fd549262e49999b440d0d3d9e88b2146
+    - path: calibration/hermes_desk/p030/view.py
+      sha256: 29751fa5b874730f46fdaa47b770538cf53a4c45f237a0cf25edfa62a693edd4
+    - path: calibration/hermes_desk/p030/viewer.html
+      sha256: 04bb79183ff70ffaae516dca439cc0a4e176445f9b5eaf29c2c41013c3809e7d
+    - path: playground/parallax/stars.js
+      sha256: 61074ca77e4142392355581cab7f46ceb8a77c390b783aabfdcc757429891f84
+    - path: tests/test_parallax_030.py
+      sha256: cf8d23cea757532d0dfa09bea695ed0c9f81f3ad063253eab5f16c23254cc387
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown
+  notes: One uninterrupted author-run panel. No independent reproduction yet.

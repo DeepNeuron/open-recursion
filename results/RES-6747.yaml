@@ -1,0 +1,61 @@
+id: RES-6747
+prereg: PRE-6747
+status: reported
+outcome: refutes
+summary: Listeners solved 6/24 pairs with the explanation written using the prior draft
+  and coaching, 5 with the reset explanation, 5 with no lesson and 6 with the direct rule.
+  This refutes H-6747. Retained gained one pair and lost none versus reset. Retained and
+  reset texts differed in 6/6 roles. Draft and reset differed in 4/6. Of 18 teaching outputs,
+  10 reached the token cap and 0 were empty after cleaning. The run used 210 calls and
+  34058 tokens. Public margins are in calibration/hermes_desk/p047/teachback/pooled.json.
+reproduction:
+  command: Run bash calibration/hermes_desk/p047/teachback/check.sh and python -m pytest
+    tests/test_parallax_047_teachback.py -q. Collection workflow at ef1faa5faf10f2d42020b6d946b503f9e995513b.
+    A new collection needs its own recipient certificate. Public replay checks the aggregate
+    decision only.
+  environment: GitHub Actions ubuntu-24.04, Python 3.12, direct loopback chat requests
+    to llama.cpp b6062 CPU, four threads, one slot, context 2048, batch and microbatch
+    256, greedy decoding with seed 73. Qwen2.5 0.5B Q4_K_M, Qwen3 0.6B Q8_0 and SmolLM2
+    360M Q8_0. Lean 4.19.0 with Std.
+  artifacts:
+  - path: .github/workflows/parallax-047-teachback-lean.yml
+    sha256: f2d525eff631126cde4a86cfd5478150d19aa1988d66c365e21a3782543a9050
+  - path: calibration/hermes_desk/benchmark.py
+    sha256: 3c9d1eb103501b263b1326c5537c4036d994134a5d2ccb269b44d271bc60770e
+  - path: calibration/hermes_desk/collect.py
+    sha256: 171b26913f11d7c519748a546e1f0c271cde0820f5da9f422f8e98062255cce2
+  - path: calibration/hermes_desk/p047/Memory.lean
+    sha256: b80c2a04c6c3c95b40c9c4eea3a53d994fb9293de27021dc02d093b6707abaa2
+  - path: calibration/hermes_desk/p047/protocol.py
+    sha256: 2559f679c45b57cbcbdeb30895ed549fd5a8c9c573a003d8cf1a1c24b158320b
+  - path: calibration/hermes_desk/p047/teachback/README.md
+    sha256: 13c8fe24b40b243acd131d289deea33e902f13e2e721f486261d598e01dbebeb
+  - path: calibration/hermes_desk/p047/teachback/Teach.lean
+    sha256: cf2bc3a34b63d5d61cc2aa385f058a135c120be54bc575c0e0badf96dd5e2685
+  - path: calibration/hermes_desk/p047/teachback/__init__.py
+    sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  - path: calibration/hermes_desk/p047/teachback/check.sh
+    sha256: 0263deba3825a6382b7db1bbfe86747d9ac5a107dafa58943687a36e0a891ca7
+  - path: calibration/hermes_desk/p047/teachback/collect.py
+    sha256: 0edea3f5da656a5b9f1ce4e8766a60f1b91591ccbfb2ba9e918bc934c434bf9c
+  - path: calibration/hermes_desk/p047/teachback/panel.py
+    sha256: bc3f24df11b0202cf62561ce708a5c45d7e6f126034910772522400e635d67a0
+  - path: calibration/hermes_desk/p047/teachback/pooled.json
+    sha256: ab20dd800ee80557b669a1de064e8795db501769cf923716e9736cde18dc83cf
+  - path: calibration/hermes_desk/p047/teachback/published.py
+    sha256: 314d45b64f565ff93bbf1b51681b978d6676a6bc25662cc732adb282ddf65e5a
+  - path: hypotheses/H-6747.yaml
+    sha256: 08c31ecbe72c26b75155072ada427d458d320d813fdca40c08a880e9608cb13c
+  - path: prereg/PRE-6747.yaml
+    sha256: f3c9df8891bea9a2ee543d2a33301cae563fb3faa7937a90a2a9ed93a9680a18
+  - path: tests/test_parallax_047_teachback.py
+    sha256: e571d6b024786f08ceb1f3d38a6bcfb5cb768b7115240dafd5cdfbeeae2b17aa
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-27'
+  limitation_origin: unknown
+  notes: Follow-up designed after PRE-4747. Scripted feedback with a human-designed teaching
+    criterion. No live human study, ratings or independent reproduction. Hosted run 52200609092.

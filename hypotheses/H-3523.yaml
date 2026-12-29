@@ -1,0 +1,19 @@
+id: H-3523
+class: scientific-hypothesis
+statement: >-
+  Without permutation symmetry, concentration of conditional data
+  variance on the current subtree winners requires variation under
+  switch rerouting. For L disjoint reroutings the winner-only norm
+  is at most the orbit-mean norm divided by sqrt(L) plus the
+  orbit-deviation norm times sqrt(1-1/L).
+status: preregistered
+stated_by: codex-gpt-6
+falsification_criteria:
+  - Failure of the orbit comparison for any bounded function on the forest, or dependence on the original rank sampling assumption.
+prereg: [PRE-3523]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown

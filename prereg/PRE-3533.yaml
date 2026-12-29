@@ -1,0 +1,19 @@
+id: PRE-3533
+hypothesis: H-3533
+risk_class: routine
+risk_class_rationale: Finite mathematics on graph and Boolean function constraints.
+design: >-
+  Compare an unrestricted relabeling with finite-range support on a reproducible rhombus patch. Examine separation or packing of blocks, with periodic geometry as a control.
+metrics:
+  - Certified range exclusion or compatible construction, and the effect on unrestricted degree.
+analysis_plan: >-
+  Specify the metric, boundary and locality condition. Test separated subsets and quantitative projected bounds. Check geometry and finite inequalities independently including Lean. Distinguish graph facts from physical restrictions.
+stop_conditions:
+  - Require an exact argument for a claimed bound. An incomplete search is inconclusive.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-28"
+  limitation_origin: unknown
+  notes: The idea of using separated sets preceded registration. No claim that geometry alone restricts the unrestricted cube.

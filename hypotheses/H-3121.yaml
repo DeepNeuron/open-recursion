@@ -1,0 +1,18 @@
+id: H-3121
+class: scientific-hypothesis
+statement: >-
+  Reversible paths on a uniform sign cube can amplify squared response
+  over the product of read budget and maximum influence by order d.
+  A binary tree with suffix-dependent amplitudes witnesses the cost.
+  The effect can coexist with vanishing response relative to variance.
+status: preregistered
+stated_by: codex-gpt-6
+falsification_criteria:
+  - A failure of the two-sided transport bound under its conditional uniformity hypotheses, or a disagreement in the registered tree and path identities.
+prereg: [PRE-3121]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown

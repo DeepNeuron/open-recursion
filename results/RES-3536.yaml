@@ -1,0 +1,49 @@
+id: RES-3536
+prereg: PRE-3536
+status: reported
+outcome: supports
+summary: >-
+  Read before shifting to average nine independent inputs at unchanged
+  degree. A single Boolean register has sharp nine-step alignment
+  341/256 and stays below 4/3 at any finite length. At physical cap 81
+  monotone mean decoded response gives alignment below 4.60131.
+  Any solution of the 441-block fixed wave at that cap needs expected
+  downward variation above 7.02925. Monotonicity forces degree at
+  least 240 with arbitrary physical access and exactly 315 as the
+  minimum on decoded signs alone. Separate phase prices were too
+  loose at 239. Four shared measurements use one squared budget.
+  Added a direct ratio check after initial PR review by the author.
+  Linear memory gives R at least 81/2 and a deterministic fold on
+  k essential signs gives R at least 81k/2.
+  A degree-99 variation control does not attain 81. The unrestricted
+  interval stays 81–89. No general Song–Yue conclusion.
+reproduction:
+  command: python3 research/parallax/math036/audit.py
+  environment: Python 3.12 with assertions enabled and Lean 4.19.0 for check-lean.sh.
+  artifacts:
+    - path: research/parallax/math036/Layers.lean
+      sha256: b55e8dde9cc9d3ae47f09df1408161931ed1d19bad164a0e3952f39a9f42e4a4
+    - path: research/parallax/math036/Memory.lean
+      sha256: c96160b251d8f85632a7c66983e3c54d38aad621e4f610d66908903569f66e16
+    - path: research/parallax/math036/Phase.lean
+      sha256: 5a2314072cee5002b01f7b5f76f11ef6fa6a5e861257c1f4c2804e16bd1b754e
+    - path: research/parallax/math036/Ratio.lean
+      sha256: 32641aaaf3fdf97e803d97f80dbd44eb7c5f2678f42e03b52d74d2aafea1789a
+    - path: research/parallax/math036/audit.py
+      sha256: 55df36bb9bde6fd0513c191b26e0faf00e14fd6a8b5bba4d73b42fc8644bcd1d
+    - path: research/parallax/math036/biases.json
+      sha256: 2bf87c93dead71b56503879c156a480b25e801a3bf6cded85275b9a0ca124101
+    - path: research/parallax/math036/check-lean.sh
+      sha256: 5bb5b3bbe57ba347390d6f54037f7cd7cc05132569a4de1de3f52de5b51a5d90
+    - path: research/parallax/math036/emit.py
+      sha256: 225d8c3a2082cad04a36ff4a35cdc55f1afcaaed35ee0ed0b8d5258c532b4eac
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-28"
+  limitation_origin: unknown
+  notes: >-
+    Exploratory sharp envelope, layer contacts and high-order extension.
+    Same-author calculations. Analytical steps are documented separately.

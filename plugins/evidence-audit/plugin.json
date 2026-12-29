@@ -1,0 +1,10 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "evidence-audit",
+  "version": "1.0.1",
+  "description": "Trace shared evidence across reviews and check benchmark claims against the original counts and scoring rules.",
+  "author": { "name": "Open Recursion contributors" },
+  "repository": "https://github.com/DeepNeuron/open-recursion",
+  "license": "Apache-2.0",
+  "keywords": ["evidence", "benchmarks", "reproducibility"]
+}

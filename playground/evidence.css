@@ -1,0 +1,37 @@
+.wrap {max-width: 980px}
+.tag, code {font: .84rem var(--mono); color: var(--mint)}
+.tag {text-transform: uppercase; letter-spacing: .08em}
+h1 {margin-top: 8px}
+.intro {flex-wrap: wrap}
+.row {display: flex; align-items: center; flex-wrap: wrap; gap: 10px}
+.tabs {gap: 4px}
+.cards {display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px}
+article, .quiz {padding: 24px}
+article {display: grid; gap: 16px; align-content: space-between}
+article .row {justify-content: space-between}
+article strong {margin: 0}
+article span, article p, #next, #calc {color: #bcc7d5}
+article b, #calc b {color: #f1f5fc}
+.strip {display: grid; grid-template-columns: repeat(25, 1fr); gap: 3px}
+.strip i {aspect-ratio: 1}
+aside {background: #261f1c; color: #f6dcc5; padding: 14px 20px; margin: 16px 0; border-radius: 12px}
+aside b {color: var(--amber)}
+.quiz .row {margin-top: 16px}
+button:not(.primary) {border: 1px solid #455264; border-radius: 8px; padding: 12px 15px}
+button:not(.primary):hover {border-color: var(--mint)}
+button[aria-pressed=true] {background: #153730; border-color: var(--mint); color: var(--mint)}
+#result {margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--line)}
+#feedback {color: var(--mint)}
+#feedback.retry {color: var(--amber)}
+#result p {margin-top: 8px}
+#calc {padding: 10px 0; font-size: .94rem}
+#calc b {font-family: var(--mono)}
+footer {flex-wrap: wrap; gap: 12px}
+@media (max-width: 670px) {
+  .cards {grid-template-columns: 1fr; gap: 10px}
+  article, .quiz, aside {padding: 16px}
+  article {gap: 10px}
+  #choices button {width: 100%}
+  .strip {gap: 2px}
+  button:not(.primary) {padding: 12px 10px}
+}

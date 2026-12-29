@@ -1,0 +1,52 @@
+# Incomplete proposal. Never file without the actual grant and a frozen protocol.
+id: PRE-0006
+hypothesis: H-0007
+risk_class: consequential
+risk_class_rationale: The treatment can change the capability of a fixed model through new tools and prompts.
+# authorization intentionally absent. No valid AUTH record is available.
+design: >
+  One proposal, one generation. Freeze exact player and improver revisions,
+  inference settings, environment, code and budget before registration. The
+  current mock and zero spend cap permit only engineering checks. Require
+  a separate preregistration revision before any adaptive run. Use full Craftax
+  1.7.0 with glyphs, terminal state preserved. Treat eval/protocol.json
+  (SHA-256 4c3b28b3195b86c7a26b4e5035a11ab9a0dab4e0015636ec31bef571d473d7f8)
+  as a draft. Development uses the four public seeds. An independent custodian
+  commits separate salted seed lists and a public opaque slot roster before
+  trials, checks disjointness and keeps seeds and logs inaccessible to the
+  improver until lock. No development targeting of transfer goals. Human
+  approval of every candidate diff precedes execution. On 16 fresh gate seeds
+  compare the single frozen candidate with B2. Request human review only for
+  a strictly positive lower bound and no increase in failed episodes. Record
+  the decision and both hashes. If rejected, retain B2 as T. Freeze T before
+  testing all arms once on 32 further seeds, paired by seed. B0 uniform random,
+  B1 minimal prompt without memory, B2 frozen initial harness, T selected player.
+  Disable retrieval, use fixed curriculum order or disable repair separately
+  in three ablations. The shadow selector scores the choice that development
+  performance would have made under the same numeric rule, without adopting it.
+  Predeclare equal maximum allowances for each arm (1024 steps, 128 calls,
+  131072 combined tokens per episode, batches up to eight). Record proposal,
+  screening and selection costs separately from evaluation costs.
+metrics:
+  - Primary mean of per-seed differences in distinct achievement flags, T minus B2.
+  - Reward percentage of 226, deepest zero-based floor, damage and defeat flags, transfer goals reached, lost flags by seed, failures, resource use, proposal decisions.
+analysis_plan: >
+  Score crashes, timeouts and invalid final answers at last observed progress,
+  zero before reset. Keep all slots. Unrun or missing slots invalidate the
+  comparison. Use 10000 paired bootstrap means, Python Random(20261225),
+  sorted indices 249 and 9749. A strictly positive interval supports the
+  prediction, a strictly negative one refutes it, otherwise inconclusive.
+  This is descriptive, with one primary comparison. Record all other arms
+  as exploratory. Lock raw artifacts before reveal. Report positive, negative,
+  null and aborted outcomes with coverage, environment, hashes, reproduction
+  command, costs and deviations. Require separate reproduction for a finding.
+stop_conditions:
+  - Stop the study on exposure, unauthorized access or change, hash or version drift, loss of oversight, exhausted total budget, operator stop or expired grant.
+  - Stop individual episodes on terminal state or any episode cap. Log every attempt. No selective retries.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  date: "2026-12-25"
+  model_version: GPT-6 (Codex)
+  limitation_origin: unknown
+  notes: Incomplete draft outside prereg. No authorization, private seeds, model pins, study roster or evidence.

@@ -1,0 +1,36 @@
+id: PRE-3111
+hypothesis: H-3111
+risk_class: routine
+risk_class_rationale: Exact finite Boolean cubes, signed permutations and integer arithmetic.
+design: >-
+  Two disjoint stars with two leaves each, six bits in total. On four
+  edge products with every choice of edge signs use S3(u)=3u-4u^3,
+  u the sum of signed products divided by eight. Recover the forest
+  and relative signs from Fourier pairs without giving the algorithm
+  the planted edges. Verify full latent variance after calibration.
+  Exhaust every partition of six bits into parity blocks and every
+  sign calibration of the resulting variables, averaging all retained
+  variables as one orbit. Compare the best retained variance to the
+  overlapping construction. Independently recompute a maximizing
+  disjoint score and the recovered score using conditional averages
+  on vertices. Also exhaust all ternary-valued tables on three bits
+  and signed triangles of negative product. Compare the two parallel
+  swap errors with double-flip loss, check transport composition and
+  the path bound in squared norm. Include a signed negative cycle as
+  an inconsistent calibration control.
+metrics:
+  - Counts of tables, transports and partitions, variance and best disjoint and overlapping capture fractions, loop violations and equality cases.
+analysis_plan: >-
+  Require exact recovery, strict disjoint loss on every star case and
+  zero loop violations. Report ties of the squared path bound including
+  zero loss. Small cubes test the identities only. The large group
+  hypothesis of MATH-010 is not imposed on these small controls.
+stop_conditions:
+  - Retain the failing case and stop on any discrepancy. Mark interrupted runs inconclusive.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown
+  notes: Predicted analytically before evaluation. Same-author independent calculations.

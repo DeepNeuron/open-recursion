@@ -1,0 +1,17 @@
+id: H-5751
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  In this fixed panel, more complete two-bit tables will be correct
+  with an explicit bracket cue than with a conditional flag selecting
+  the same bit at the same position.
+falsification_criteria:
+  - More flag-only than bracket-only successes refutes this directional claim.
+  - Equal counts leave the comparison inconclusive, including a tie at zero.
+prereg: [PRE-5751]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown

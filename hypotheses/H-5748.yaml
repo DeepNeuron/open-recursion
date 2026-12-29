@@ -1,0 +1,17 @@
+id: H-5748
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  On the frozen PARALLAX-048B panel, the six roles jointly clear 12 of 24
+  complete blocks in each of the two strata, strictly. A block requires
+  both mechanisms in all three representations with all three answers
+  exactly right.
+falsification_criteria:
+  - At most 12 complete blocks in either stratum refutes this conjunction.
+prereg: [PRE-5748]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-27'
+  limitation_origin: unknown

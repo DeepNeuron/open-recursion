@@ -1,0 +1,22 @@
+id: RES-5747
+prereg: PRE-5747
+status: reported
+outcome: failed-execution
+summary: Hosted run 52199482381 stopped inside collection or private verification
+  before any release. The original diagnostic did not distinguish causes. No score,
+  teaching cards or listener margins are available. No scientific verdict.
+reproduction:
+  command: Use the teachback workflow at 20fde4ff54f334e992139894e725f160dc97b651
+    with a fresh recipient certificate.
+  environment: Ubuntu 24.04, Python 3.12, Hermes Agent 0.19.0, llama.cpp b6062, CPU
+    four threads, 2048 context, batch 256. Lean 4.19.0.
+  artifacts:
+  - path: calibration/hermes_desk/p047/teachback/panel.py
+    sha256: bc3f24df11b0202cf62561ce708a5c45d7e6f126034910772522400e635d67a0
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-27'
+  limitation_origin: unknown

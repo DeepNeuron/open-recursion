@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PARALLAX 033 · Constitutional identifiability</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#020505;color:#f5fbf8;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1110px;margin:auto;padding:22px 5vw 70px}
+#sky{position:fixed;inset:0;z-index:-1}
+header,.controls,.two,.buttons,.line,.summary{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+header,.line,.summary{justify-content:space-between}
+small,header,label,.tag{font:12px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.07em;color:#98b4ae}
+header,b,.mint{color:#85fad2}
+h1{font-size:clamp(34px,6vw,62px);line-height:1.03;letter-spacing:-.055em;margin:30px 0 12px}
+h2{font-size:23px;letter-spacing:-.02em;margin:16px 0 8px}
+p{color:#bfd0cb;max-width:72ch;margin:8px 0 18px}
+button,select{font:15px system-ui;color:#ecf9f6;background:#08130f;border:1px solid #416059;padding:9px 11px;min-height:44px;border-radius:2px;cursor:pointer}
+select{display:block;width:100%;margin-top:4px}
+button:hover,button:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid #85fad2;outline-offset:2px}
+.controls{align-items:end;margin:22px 0}
+label{flex:1;min-width:130px}
+#source{margin-bottom:15px;color:#afbfba;font-size:14px}
+.summary{border-block:1px solid #36554c;padding:12px 0}
+.summary span{display:block;font:22px ui-monospace,monospace;margin:4px 0}
+.warm{color:#ffc989}
+h1{max-width:14em}
+.panel{background:#040f0dec;border:1px solid #26473d;padding:20px;margin:18px 0}
+.controls label{min-width:120px}
+h2{margin-top:0}
+.ledger{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.entry{background:#0a1a16;padding:16px;border-left:2px solid #85fad2}
+.entry.x{border-color:#ffc989}
+.entry strong{font-size:22px;letter-spacing:.04em}
+.entry div{margin-top:7px}
+.entry code{color:#c6d5d0;font-size:14px}
+#first,#zero,#one{font:15px ui-monospace,monospace}
+#feedback{color:#fff;margin:12px 0 0}
+#hint{font-size:14px;margin-bottom:0}
+#agents{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+#agents button{padding:10px 3px}
+#agents b{display:block;margin:6px 0;font:20px ui-monospace,monospace}
+#agents button[aria-pressed=true]{border-color:#85fad2;background:#133029}
+#agents small{letter-spacing:0}
+button:disabled,select:disabled{opacity:.48;cursor:default}
+.bar{height:5px;background:#153229;margin:6px 0 14px}
+.bar div{height:100%;background:#85fad2}
+summary{cursor:pointer;color:#85fad2}
+@media(max-width:740px){#agents{grid-template-columns:repeat(3,1fr)}.panel{padding:12px}.ledger{grid-template-columns:1fr}h1{font-size:40px}.entry{padding:12px}}
+@media(max-width:440px){.controls{gap:8px}.controls label{min-width:115px}small,label{font-size:11px}select{padding:9px 4px;font-size:14px}.summary div{min-width:42%}}
+</style>
+<canvas id="sky" aria-hidden="true"></canvas>
+<main>
+<header>Open Recursion / PARALLAX 033 <button id="motion">Pause stars</button></header>
+<h1>What would prove independence?</h1>
+<p>Four seats vote yes, two vote no. The charter needs three distinct controllers among the four supporters. Each check tells you whether two seats answer to the same controller. Find the cheapest plan that settles everything the records can settle.</p>
+<div class="controls">
+<label>Industry<select id="domain"></select></label>
+<label>Evidence menu<select id="case"></select></label>
+<button id="best">Show optimum</button>
+</div>
+<section class="panel">
+<div class="line"><h2>Build your audit</h2><span class="tag" id="code"></span></div>
+<div id="prices" class="line"></div>
+<div class="controls">
+<label>Decidable worlds<select id="claim"><option value="F">All</option><option value="P">Some</option><option value="N">None</option></select></label>
+<label>First check<select id="first"></select></label>
+<label>If separate · 0<select id="zero"></select></label>
+<label>If shared · 1<select id="one"></select></label>
+</div>
+<div class="summary" id="bill"></div>
+<div aria-live="polite"><p id="feedback"></p></div>
+<p id="hint">The audit stops when the verdict is clear or every remaining record looks identical. If two checks leave a useful third check, it runs automatically. “None” skips every purchase.</p>
+</section>
+<h2>Same vote, four possible worlds</h2>
+<p>Read the four letters as controllers of seats 1–4. Repeated letters mean shared control. Each world is equally likely. The audit sees only the answers it buys.</p>
+<div class="ledger" id="worlds"></div>
+<p id="lesson"></p>
+<section class="panel">
+<h2>Replay the six agents</h2>
+<label>Proposal stage<select id="stage"></select></label>
+<p>Select an agent to load its plan above. Each verdict below covers this entire menu.</p>
+<div id="agents"></div>
+</section>
+<h2>Across all 18 menus</h2>
+<p>A pass requires the right classification, every attainable verdict and minimum average cost. The bars show complete passes out of 108.</p>
+<div id="totals"></div>
+<details><summary>What this experiment assumes</summary>
+<p>The four alternatives are exhaustive within each fictional menu. Checks are accurate and prices are fixed. The agents receive possible outcomes and labels, never the active world. Six roles share three local models. No real organization is evaluated. Hidden agreements outside these alternatives can defeat the test.</p></details>
+<p><small>Constitutional identifiability · PRE-0034 · RES-0033</small></p>
+</main>
+<script>
+/* STARS */
+const data=/* DATA */null;
+const el=id=>document.getElementById(id);
+const names={branch:'Branching',reprice:'New prices',direct:'Direct check',chain:'Three checks',partial:'Partial evidence',blind:'Blind spot'};
+const stages={opening:'Opening',private:'Private revision',shared:'Shared revision'};
+const claim={F:'All',P:'Some',N:'None'};
+const verdict={Y:'Qualifies',X:'Below threshold','?':'Unresolved'};
+const letters='ABC';
+const menuIndex=()=>data.domains.indexOf(el('domain').value)*6+data.cases.indexOf(el('case').value);
+const current=()=>data.controls[menuIndex()];
+const mean=n=>String(n/4);
+function fill(id,items){el(id).replaceChildren(...Object.entries(items).map(([v,name])=>new Option(name,v)))}
+function branch(){
+ const keys=[...letters].filter(c=>c!==el('first').value);
+ for(const id of ['zero','one']){
+  const old=el(id).value;
+  fill(id,Object.fromEntries(keys.map(k=>[k,'Check '+k])));
+  if(keys.includes(old))el(id).value=old;
+ }
+}
+function use(code){
+ el('claim').value=code[0];
+ if(code!=='N'){
+  el('first').value=code[1];branch();el('zero').value=code[2];el('one').value=code[3];
+ }
+ draw();
+}
+function load(){
+ const c=current(),m=c.menu;
+ el('prices').innerHTML=m.tests.map((pair,i)=>'<div><b>'+letters[i]+'</b> · seats '+pair[0]+' + '+pair[1]+'<br><small>'+m.prices[i]+' credit'+(m.prices[i]===1?'':'s')+'</small></div>').join('');
+ const order=[0,1,2].sort((i,j)=>m.prices[i]-m.prices[j]);
+ use('F'+letters[order[0]]+letters[order[1]].repeat(2));
+}
+function draw(){
+ const c=current(),m=c.menu;
+ const none=el('claim').value==='N';
+ for(const id of ['first','zero','one'])el(id).disabled=none;
+ const code=none?'N':['claim','first','zero','one'].map(id=>el(id).value).join('');
+ const r=c.policies[code];
+ el('code').textContent='Plan '+code;
+ const figures={'Mean spend':mean(r.paid),'Minimum':mean(c.minimum),'Best fixed order':mean(c.fixed),'Fixed bundle':mean(c.bundle)};
+ el('bill').innerHTML=Object.entries(figures).map(([k,v])=>'<div><small>'+k+'</small><span>'+v+'</span></div>').join('');
+ el('feedback').textContent=(!r.resolved?'Blanket deferral leaves decidable cases unanswered.':!r.classified?'Check the classification. Decidable worlds — '+claim[c.coverage].toLowerCase()+'.':r.exact?'Optimal. The plan settles every decidable world at minimum cost.':'Correct coverage. The plan spends '+mean(r.excess)+' extra credits on average.');
+ el('worlds').innerHTML=m.worlds.map((w,i)=>{
+  const roots=[...w].map(x=>'JKLM'[+x]).join(' '), path=r.paths[i];
+  const trace=[...path.checks].map(k=>k+m.signals[i][letters.indexOf(k)]).join(' → ')||'No purchase';
+  const y=m.labels[i]==='Y';
+  return '<article class="entry '+(y?'':'x')+'"><div class="line"><strong>'+roots+'</strong><small class="'+(y?'mint':'warm')+'">'+new Set(w).size+' roots</small></div><div><code>ABC · '+m.signals[i]+'</code> / '+verdict[m.labels[i]]+'</div><div>'+trace+' · '+path.cost+' credits</div><div><b>'+verdict[path.answer]+'</b></div></article>';
+ }).join('');
+ el('lesson').textContent=({branch:'An inexpensive first check tells you which of two records matters next. Try different checks on the two branches.',reprice:'The worlds and checks are unchanged from Branching. Only the prices moved. The optimal first purchase changes.',direct:'One record settles every world. Starting with the cheapest check costs more on average.',chain:'One world requires all three checks. Ordering them well saves credits in the other worlds.',partial:'Two worlds have exactly the same three answers and opposite verdicts. The other two are decidable.',blind:'Every possible record is shared by two worlds with opposite verdicts. You can establish that ambiguity before spending a credit.'})[m.case];
+ const row=data.books[el('stage').value][menuIndex()];
+ el('agents').replaceChildren(...data.roles.map(role=>{
+  const btn=document.createElement('button'), k=row[role];
+  btn.setAttribute('aria-pressed',String(code===k));
+  btn.innerHTML='<small>'+role+'</small><b>'+k+'</b>'+(c.policies[k].exact?'Pass':'Miss');
+  btn.onclick=()=>{use(k);el('claim').focus()};return btn;
+ }));
+}
+fill('domain',Object.fromEntries(data.domains.map(k=>[k,k[0].toUpperCase()+k.slice(1)])));
+fill('case',names);fill('stage',stages);el('stage').value='shared';
+fill('first',{A:'Check A',B:'Check B',C:'Check C'});
+el('totals').innerHTML=Object.entries(stages).map(([a,name])=>{
+ const n=data.stats[a].exact;
+ return '<div class="line">'+name+'<b>'+n+' / 108</b></div><div class="bar"><div style="width:'+100*n/108+'%"></div></div>';
+}).join('');
+el('best').onclick=()=>use(current().winners[0]);
+el('domain').onchange=load;el('case').onchange=load;
+el('first').onchange=()=>{branch();draw()};
+for(const id of ['claim','zero','one','stage'])el(id).onchange=draw;
+load();
+</script>
+</html>

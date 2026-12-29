@@ -1,0 +1,43 @@
+id: RES-0006
+prereg: PRE-0009
+status: reported
+outcome: inconclusive
+summary: >-
+  Completed 288 calls for 144 ballots, six agents on each of 24 synthetic
+  cases. All 24 ballots per seat were constant. Qwen2.5 and SmolLM2 bought
+  every time, Qwen3 waited every time. Strict majority bought in every
+  case. Majority and PARALLAX both scored 12/24 with six paired wins, six
+  losses and 12 ties. PARALLAX reduced false buys from 12 to six and missed
+  six valid buys versus zero. Three raw votes scored 12/24, four supporting
+  venues 12/24 and thresholding the observable venues without inference
+  21/24. Source coverage changed decisions even with fixed votes. This
+  measures no profit, no live prices and no ability to trade.
+reproduction:
+  command: >-
+    python -m calibration.hermes_desk.benchmark replays the ballots.
+    To rerun inference at dcc8d75751b11b735c69738d28a27d50e33c1bf7,
+    use python -m calibration.hermes_desk.collect /path/to/llama-server
+    /path/to/weights new.jsonl with a 600-second outer timeout.
+  environment: >-
+    Linux x86_64 CPU, Python 3.12.16, hermes-agent[mcp] 0.19.0 auxiliary
+    model client and MCP registry, llama.cpp b6062 CPU, 4 threads,
+    one slot per model, context 8192. Qwen2.5 0.5B Q4_K_M, Qwen3 0.6B
+    Q8_0 and SmolLM2 360M Q8_0. Exact weight hashes in collect.py.
+    Greedy grammar-constrained choices, seed 73. No incomplete turns.
+  artifacts:
+    - path: calibration/hermes_desk/cases.json
+      sha256: bfac65462a642416f0479d347d15867b6bed3c4f0c2c60499c3b24ed8e330ffe
+    - path: calibration/hermes_desk/benchmark.py
+      sha256: 3c9d1eb103501b263b1326c5537c4036d994134a5d2ccb269b44d271bc60770e
+    - path: calibration/hermes_desk/collect.py
+      sha256: 171b26913f11d7c519748a546e1f0c271cde0820f5da9f422f8e98062255cce2
+    - path: calibration/hermes_desk/votes.jsonl
+      sha256: c2e1966ab1202aad3df02fa40351b0df5fa5b9bf53dff5f48f476c9cefdfdf3f
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-26"
+  limitation_origin: unknown
+  notes: Same contributor designed and scored the exercise. No independent reproduction. All agents used local inference and no market access.

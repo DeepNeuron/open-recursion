@@ -1,0 +1,38 @@
+id: PRE-0041
+hypothesis: H-0040
+risk_class: routine
+risk_class_rationale: >-
+  Supervised synthetic panel with frozen models, no external model tools,
+  real subjects, training, self-modification or deployment.
+evaluation_data_sha256: 3d3bd7c27493f0d9817e50860e6dee6d16d1a72dcf87b74fff771bc843c1521a
+design: >-
+  Pin p040/probe.py. Use the constant proposals from 039 as supplied priors.
+  Each of six roles sees eight three-reading cases for each of three banks.
+  Include one confirmation, three swaps, two cycles, one ambiguous case
+  admitting the prior and one inconsistent case per role and bank. Share
+  the first answer across two branches. Repeat the readings or show the
+  compatible mappings alongside them on pass two. Supply only the readings
+  and preceding proposal on pass three. Alternate branch order. Six mappings
+  and abstention always legal. Greedy grammar and seed 73. The separate
+  retrospective 036 and 039 analyses are outside this prospective comparison.
+metrics:
+  - Primary total correct on the final pass across 54 swaps and 36 cycles per branch.
+  - For each update kind and branch pool target matches by pass, final correct suffix starts, unresolved at deadline, losses after pass two, final abstentions and conflicts with readings.
+  - Pool median response milliseconds and token sums by kind, branch and pass. Count the common first pass once for total usage.
+analysis_plan: >-
+  Support requires a strictly higher primary total with the list. On ambiguous
+  and inconsistent evidence the specified target is abstention. A compatible
+  assertion in an ambiguous case misses the target without contradicting the
+  evidence. A correct final proposal may be copied. No claim of learning or
+  internal mental state. The six roles share three models. Publish only fixed
+  pooled summaries. Recompute behavioral counts in Lean before releasing
+  them and discard the temporary individual observations. No per-role logs,
+  individual costs, partial output or raw transcripts.
+stop_conditions:
+  - Exactly 720 completed calls for a valid panel within 1200 seconds of starting collection. Setup failures may be repaired before inference. Stop without releasing measurements on interruption, incomplete data, invalid responses or verification failure. No score-based retries.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-27"
+  limitation_origin: unknown

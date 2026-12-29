@@ -1,0 +1,33 @@
+id: PRE-6810
+hypothesis: H-6810
+risk_class: routine
+risk_class_rationale: >-
+  Offline arithmetic and fictional traces only. No people, live agents,
+  personalized content, training, or deployment.
+design: >-
+  Each block offers A and B once each in either order. Each earns one
+  credit, the second earns w extra, and a private move earns its chosen
+  track one more. Gap is A minus B. Only schedule and fixed acknowledgments
+  are visible. Compare both constant orders at w=2 and zero initial gap.
+  Test w=0, tie boundary w=1, alternating orders, leaking the private move,
+  and an unchanged full inner trajectory with an external outcome.
+  Separate confidentiality from literal equality of internal states.
+  For every length 0 through 6, every schedule and every private binary
+  sequence of that length, w in 0,1,2 and starting gap -2 through 2,
+  compare a Python credit ledger with Lean gap arithmetic. Retain ties.
+metrics:
+  - Per-row final gap, per-schedule extrema, reachability of both strict signs, and forced strict sign or neither.
+  - Mismatches, total rows and schedule cells by classification. Controls for privacy and for restoration of choice.
+analysis_plan: >-
+  Prove noninterference, strict forcing, the exact reachability threshold
+  and limits of full-state equality in Lean. Check all rows and aggregate
+  classifications. Distinguish formal consequences from assumptions and
+  normative judgments. The two implementations share an author.
+stop_conditions:
+  - Preserve discrepancies and failures. No change to existing evaluations and no live interventions.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-28"
+  limitation_origin: unknown

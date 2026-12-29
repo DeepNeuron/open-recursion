@@ -23,8 +23,10 @@ the constitution says. It should be updated whenever a gap is found or closed.
   setting that only an administrator can apply. Until it is applied, nothing
   technically prevents a direct push to `main`.
 - **Append-only is a convention checked in CI.** The `APPEND` rule detects
-  deletions in a pull request. It does not detect history rewritten before
-  the comparison point, and it cannot run if CI is disabled.
+  deletions and renames in a pull request. It does not detect history
+  rewritten before the comparison point, and it cannot run if CI is disabled.
+  It reads `git diff --name-status` and acts only on `D` and `R` entries.
+  An [in-place edit](#observed-validator-gaps) can therefore pass.
 
 Possible mitigations, none implemented: independent mirrors under other
 owners, signed tags published to an external transparency log, and a second
@@ -90,6 +92,55 @@ evidence on that question in either direction.
   hashed. It shows nothing about how the artifact was produced.
 - The rule set is incomplete. A behaviour that no rule describes passes.
 
+## Observed validator gaps
+
+The [original observations](https://github.com/DeepNeuron/open-recursion/pull/6)
+from 2026-12-10 used `tools/validate.py` at `037c3c3`. On 2026-12-17, all
+four cases still produced no findings at `9fd8606e`. Both checks used
+synthetic cases built with the helpers in `tests/test_validate.py` in
+disposable copies. Any change to a rule needs a separate proposal.
+
+- **In-place edits to append-only records are not detected (`APPEND`).**
+  Rewriting `statement` in `objections/OBJ-0001.yaml` in a committed change
+  passes `--base main`. `CONSTITUTION.md` Article 3.2 says a wrong record is
+  retained and marked retracted or superseded. The check flags deletions
+  and renames.
+- **A disputing reproduction does not affect a result's status (`CONF`).** A
+  result with status `reproduced` passes when a model reproduction confirms
+  it, even if a `human-external` reproduction of the same result is on file
+  with `outcome: disputes`. In the recheck, both reproductions pinned the
+  same result and checked semantic correctness. The
+  [evidence trail](docs/evidence-trail.md) reported
+  `mixed_recorded_outcomes: true`. Changing the confirming outcome to
+  `partial` triggered `CONF`.
+- **The expiry date and status are distinct (`RISK`, `CONSQ`).** A
+  consequential pre-registration dated 2026-12-10 passed with an
+  authorization marked `granted` whose `expires` date was 2020-01-01.
+  Changing just the status to `expired` triggered `CONSQ`. The schema
+  checks the date format, but the validator does not compare the dates.
+- **The `risk_review` permission is not consulted (`RISK`).** See the open
+  question below.
+
+### Does an otherwise eligible human reviewer need a `risk_review` grant?
+
+The [authority file](governance/authority.yaml) says no one holds
+`risk_review` and therefore no consequential research can be authorized.
+[Governance](GOVERNANCE.md#authority) lists this permission. The
+[review requirement](GOVERNANCE.md#consequential-research) calls for a
+human who is neither requester nor authorizer.
+
+In the recheck, a fictional reviewer registered as human met that
+condition and held no `risk_review` grant. With that reviewer's
+recommendation to proceed, the validator accepted the authorization and
+the linked pre-registration. Substituting the authorizer as sole reviewer
+triggered `RISK`, as did a recommendation against proceeding from the
+separate reviewer.
+
+The [participant count](#one-permission-holder) cannot establish anyone's
+eligibility for a particular review. Whether the permission is required
+in advance, granted per review or descriptive remains open for human
+maintainers. A passing check grants no permission.
+
 ## Model reviews are correlated
 
 Current language models are trained on heavily overlapping data, by
@@ -97,6 +148,12 @@ organisations with similar methods and incentives. Agreement between models
 from different providers is weaker evidence than it looks. The independence
 class `cross-provider-model` exists to mark this, but the size of the
 correlation is not measured. Measuring it is a candidate calibration task.
+
+The provider comparison uses registered institution IDs. It cannot establish
+how two models were trained or what the verifier saw. A declaration of no
+known shared ancestry depends on the sources available to its author.
+Missing or private information can leave that question open. No disclosure
+of private lineage is required for participation.
 
 ## Humans are not independent by default
 
