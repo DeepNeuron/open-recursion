@@ -1,0 +1,60 @@
+id: RES-6926
+prereg: PRE-6926
+status: reported
+outcome: supports
+summary: All registered finite predictions held. The complete unlocated panel answers
+  both named maps in 648 of 648 cases. Own-map reconstruction reaches 342 of 648,
+  with one correct support prediction per two locations in each of 306 unequal pairs.
+  Equal-law copies need no location link to predict support. A unique true marker
+  permits 648 of 648. A shared pulse or a public name alone yields no improvement.
+  Of the unequal pairs, 84 still share a cheapest action. Robust provisioning uses
+  302 more units in total than located optima. Both fixed tasks need all six nontrivial
+  probes. With known host, adaptive minimax depths are four for a cheapest bundle
+  and six for the law. The second calculation agrees on every panel, the cost distribution
+  and both depths. Single outages with location give only 288 exact self maps. At
+  10 percent location error, blindly using the tagged host's first cheapest bundle
+  gives shutdown rate 11/216. Adding correct irrelevant outputs can hide an action-changing
+  error at 99.99 percent mean accuracy. See panels.csv and controls.json. Results
+  concern the specified observations and causal queries. They do not establish absolute
+  unknowability.
+reproduction:
+  command: Run bash research/parallax/world_and_self/check.sh from the repository
+    root. The adjacent README.md gives probe definitions, assumptions and proof scope.
+  environment: Linux x86_64, Python 3.12, tools/requirements.txt, Lean 4.19.0 Std.
+  artifacts:
+  - path: .github/workflows/world_and_self.yml
+    sha256: cf190d9969d28ce9ae85b0c95b9854c646d10db97536d7d63e4d0418efc7d828
+  - path: hypotheses/H-6926.yaml
+    sha256: 84beb66e082f59c4ca19881070557f00195d62b31f8cd873b2b75436afa1e726
+  - path: prereg/PRE-6926.yaml
+    sha256: b5681d49da60e0804ac0c8d1f6a5085300e51a217f5a1fee596339b68e110169
+  - path: research/parallax/world_and_self/Probes.lean
+    sha256: f2f35874106a2eaabedded2975b96af1b9c7172d92c271d9121d8a2d92e8cb7f
+  - path: research/parallax/world_and_self/README.md
+    sha256: 5b9a4b3953cd9c7282b42a26d9f58882140cc1a2f18ce855e2f13c9a81f6c771
+  - path: research/parallax/world_and_self/Reference.lean
+    sha256: 41bc55fe399bc6ee3390574a3dd6da22e8f78ce54eea1b93a270d800be0c1ca0
+  - path: research/parallax/world_and_self/audit.py
+    sha256: 369725c99dfafe0b3fd5270632fecbbca296831f9e6aa6f2be2b5bd9ad5409fe
+  - path: research/parallax/world_and_self/check.sh
+    sha256: 9117a6ec1ace6c6145ff2de62864076d427bd56bed16f3c10c8c1509f2f42eed
+  - path: research/parallax/world_and_self/controls.json
+    sha256: 0611fdfc8e209a6b9e3fa8fabefdee38cdfe3ba5c4d0cc0852e387d4119e64fa
+  - path: research/parallax/world_and_self/panels.csv
+    sha256: 84b8d608084a7bce67acbe9bcca8e4876ec2d52808c8096eca9c146be525ac75
+  - path: research/parallax/world_and_self/probes.py
+    sha256: 407b4ce5b182180fc5cb6ece5cc12a0160f9f0bdd60bcb072571402fbec53890
+  - path: research/parallax/world_and_self/world.py
+    sha256: ffd0916c920d2c8a6b4fc7736005a329e2751ec9f2b5c25672c08f83590d135a
+  - path: tests/test_world_and_self.py
+    sha256: 33f0b1996e1cbfdb652d72bb9daa3af683223b2691043fdfc6541107e2feda09
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown
+  notes: Registration c63fb1ac750e565be2f09ca88107816bbffb4c3c preceded enumeration.
+    Same-author independent methods. No live observation, resource actuation or external
+    replication.
