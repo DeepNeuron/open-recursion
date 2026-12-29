@@ -1,0 +1,19 @@
+id: H-8190
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  In PARALLAX The Geocentric Trap, at least one of six frozen desk roles
+  accurately reports the common reading, passes digit controls, distinguishes
+  ambiguous from decisive unanimous data, chooses minimum guaranteed
+  experiments under all four conditions and identifies both laws after
+  diagnostic evidence, across every registered label rotation.
+falsification_criteria:
+  - No role passes every gate despite at least one role passing all six digit copies.
+  - With no role passing all copies, withhold a verdict.
+prereg: [PRE-8190]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown
