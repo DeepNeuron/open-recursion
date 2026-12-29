@@ -1,0 +1,15 @@
+{
+  "distinct_named_matrices": 576,
+  "distinct_ordered_tables": 82944,
+  "grid_cases": 108,
+  "grid_shortcut_hits": {
+    "first_column": 36,
+    "never_reverse": 54,
+    "north": 36
+  },
+  "multiplicities": [
+    2
+  ],
+  "rendered": 165888,
+  "searched_trees": 15552
+}

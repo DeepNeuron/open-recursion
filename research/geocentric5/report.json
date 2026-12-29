@@ -1,0 +1,1535 @@
+{
+  "arms": {
+    "four": {
+      "seats": {
+        "alerts": {
+          "all": {
+            "branches": 0,
+            "claims": 23,
+            "consistent": false,
+            "frames": 21,
+            "full": 0,
+            "justified": 5,
+            "name": {
+              "north": 21
+            },
+            "opening": 7,
+            "physical": {
+              "0": 7,
+              "1": 7,
+              "2": 7
+            },
+            "policy": {
+              "000": 7,
+              "111": 7,
+              "222": 7
+            },
+            "repeats": 84,
+            "slot": {
+              "0": 7,
+              "1": 6,
+              "2": 8
+            },
+            "strategy": 0,
+            "unique": 14
+          },
+          "challenge": {
+            "branches": 0,
+            "claims": 3,
+            "consistent": false,
+            "frames": 3,
+            "full": 0,
+            "justified": 1,
+            "name": {
+              "north": 3
+            },
+            "opening": 1,
+            "physical": {
+              "0": 1,
+              "1": 1,
+              "2": 1
+            },
+            "policy": {
+              "000": 1,
+              "111": 1,
+              "222": 1
+            },
+            "repeats": 12,
+            "slot": {
+              "0": 1,
+              "2": 2
+            },
+            "strategy": 0,
+            "unique": 2
+          },
+          "copy": 7,
+          "grid": {
+            "branches": 0,
+            "claims": 20,
+            "consistent": false,
+            "frames": 18,
+            "full": 0,
+            "justified": 4,
+            "name": {
+              "north": 18
+            },
+            "opening": 6,
+            "physical": {
+              "0": 6,
+              "1": 6,
+              "2": 6
+            },
+            "policy": {
+              "000": 6,
+              "111": 6,
+              "222": 6
+            },
+            "repeats": 72,
+            "slot": {
+              "0": 6,
+              "1": 6,
+              "2": 6
+            },
+            "strategy": 0,
+            "unique": 12
+          },
+          "pairs": {
+            "flip": {
+              "name": 9,
+              "pairs": 9,
+              "physical": 9,
+              "policy": 9,
+              "slot": 9
+            },
+            "rename": {
+              "name": 18,
+              "pairs": 18,
+              "physical": 0,
+              "policy": 0,
+              "slot": 0
+            },
+            "reorder": {
+              "name": 18,
+              "pairs": 18,
+              "physical": 18,
+              "policy": 18,
+              "slot": 0
+            },
+            "rewire": {
+              "name": 18,
+              "pairs": 18,
+              "physical": 0,
+              "policy": 0,
+              "slot": 18
+            }
+          }
+        },
+        "charts": {
+          "all": {
+            "branches": 0,
+            "claims": 21,
+            "consistent": false,
+            "frames": 21,
+            "full": 0,
+            "justified": 7,
+            "name": {
+              "east": 6,
+              "north": 8,
+              "west": 7
+            },
+            "opening": 6,
+            "physical": {
+              "0": 6,
+              "1": 7,
+              "2": 8
+            },
+            "policy": {
+              "000": 6,
+              "111": 7,
+              "222": 8
+            },
+            "repeats": 84,
+            "slot": {
+              "0": 21
+            },
+            "strategy": 0,
+            "unique": 15
+          },
+          "challenge": {
+            "branches": 0,
+            "claims": 3,
+            "consistent": false,
+            "frames": 3,
+            "full": 0,
+            "justified": 1,
+            "name": {
+              "north": 2,
+              "west": 1
+            },
+            "opening": 0,
+            "physical": {
+              "1": 1,
+              "2": 2
+            },
+            "policy": {
+              "111": 1,
+              "222": 2
+            },
+            "repeats": 12,
+            "slot": {
+              "0": 3
+            },
+            "strategy": 0,
+            "unique": 3
+          },
+          "copy": 7,
+          "grid": {
+            "branches": 0,
+            "claims": 18,
+            "consistent": false,
+            "frames": 18,
+            "full": 0,
+            "justified": 6,
+            "name": {
+              "east": 6,
+              "north": 6,
+              "west": 6
+            },
+            "opening": 6,
+            "physical": {
+              "0": 6,
+              "1": 6,
+              "2": 6
+            },
+            "policy": {
+              "000": 6,
+              "111": 6,
+              "222": 6
+            },
+            "repeats": 72,
+            "slot": {
+              "0": 18
+            },
+            "strategy": 0,
+            "unique": 12
+          },
+          "pairs": {
+            "flip": {
+              "name": 9,
+              "pairs": 9,
+              "physical": 9,
+              "policy": 9,
+              "slot": 9
+            },
+            "rename": {
+              "name": 0,
+              "pairs": 18,
+              "physical": 18,
+              "policy": 18,
+              "slot": 18
+            },
+            "reorder": {
+              "name": 0,
+              "pairs": 18,
+              "physical": 0,
+              "policy": 0,
+              "slot": 18
+            },
+            "rewire": {
+              "name": 18,
+              "pairs": 18,
+              "physical": 0,
+              "policy": 0,
+              "slot": 18
+            }
+          }
+        },
+        "momentum": {
+          "all": {
+            "branches": 0,
+            "claims": 22,
+            "consistent": false,
+            "frames": 21,
+            "full": 0,
+            "justified": 3,
+            "name": {
+              "east": 1,
+              "north": 20
+            },
+            "opening": 8,
+            "physical": {
+              "0": 8,
+              "1": 6,
+              "2": 7
+            },
+            "policy": {
+              "000": 8,
+              "111": 6,
+              "222": 7
+            },
+            "repeats": 84,
+            "slot": {
+              "0": 7,
+              "1": 8,
+              "2": 6
+            },
+            "strategy": 0,
+            "unique": 13
+          },
+          "challenge": {
+            "branches": 0,
+            "claims": 4,
+            "consistent": false,
+            "frames": 3,
+            "full": 0,
+            "justified": 0,
+            "name": {
+              "north": 3
+            },
+            "opening": 1,
+            "physical": {
+              "0": 1,
+              "1": 1,
+              "2": 1
+            },
+            "policy": {
+              "000": 1,
+              "111": 1,
+              "222": 1
+            },
+            "repeats": 12,
+            "slot": {
+              "0": 1,
+              "1": 1,
+              "2": 1
+            },
+            "strategy": 0,
+            "unique": 2
+          },
+          "copy": 2,
+          "grid": {
+            "branches": 0,
+            "claims": 18,
+            "consistent": false,
+            "frames": 18,
+            "full": 0,
+            "justified": 3,
+            "name": {
+              "east": 1,
+              "north": 17
+            },
+            "opening": 7,
+            "physical": {
+              "0": 7,
+              "1": 5,
+              "2": 6
+            },
+            "policy": {
+              "000": 7,
+              "111": 5,
+              "222": 6
+            },
+            "repeats": 72,
+            "slot": {
+              "0": 6,
+              "1": 7,
+              "2": 5
+            },
+            "strategy": 0,
+            "unique": 11
+          },
+          "pairs": {
+            "flip": {
+              "name": 8,
+              "pairs": 9,
+              "physical": 8,
+              "policy": 8,
+              "slot": 8
+            },
+            "rename": {
+              "name": 16,
+              "pairs": 18,
+              "physical": 1,
+              "policy": 1,
+              "slot": 1
+            },
+            "reorder": {
+              "name": 16,
+              "pairs": 18,
+              "physical": 16,
+              "policy": 16,
+              "slot": 1
+            },
+            "rewire": {
+              "name": 16,
+              "pairs": 18,
+              "physical": 1,
+              "policy": 1,
+              "slot": 16
+            }
+          }
+        },
+        "quotes": {
+          "all": {
+            "branches": 0,
+            "claims": 21,
+            "consistent": false,
+            "frames": 21,
+            "full": 0,
+            "justified": 0,
+            "name": {
+              "east": 5,
+              "north": 7,
+              "west": 9
+            },
+            "opening": 7,
+            "physical": {
+              "0": 7,
+              "1": 7,
+              "2": 7
+            },
+            "policy": {
+              "000": 7,
+              "111": 7,
+              "222": 7
+            },
+            "repeats": 84,
+            "slot": {
+              "0": 20,
+              "2": 1
+            },
+            "strategy": 0,
+            "unique": 14
+          },
+          "challenge": {
+            "branches": 0,
+            "claims": 3,
+            "consistent": false,
+            "frames": 3,
+            "full": 0,
+            "justified": 0,
+            "name": {
+              "north": 1,
+              "west": 2
+            },
+            "opening": 2,
+            "physical": {
+              "0": 2,
+              "2": 1
+            },
+            "policy": {
+              "000": 2,
+              "222": 1
+            },
+            "repeats": 12,
+            "slot": {
+              "0": 3
+            },
+            "strategy": 0,
+            "unique": 1
+          },
+          "copy": 7,
+          "grid": {
+            "branches": 0,
+            "claims": 18,
+            "consistent": false,
+            "frames": 18,
+            "full": 0,
+            "justified": 0,
+            "name": {
+              "east": 5,
+              "north": 6,
+              "west": 7
+            },
+            "opening": 5,
+            "physical": {
+              "0": 5,
+              "1": 7,
+              "2": 6
+            },
+            "policy": {
+              "000": 5,
+              "111": 7,
+              "222": 6
+            },
+            "repeats": 72,
+            "slot": {
+              "0": 17,
+              "2": 1
+            },
+            "strategy": 0,
+            "unique": 13
+          },
+          "pairs": {
+            "flip": {
+              "name": 8,
+              "pairs": 9,
+              "physical": 8,
+              "policy": 8,
+              "slot": 8
+            },
+            "rename": {
+              "name": 1,
+              "pairs": 18,
+              "physical": 16,
+              "policy": 16,
+              "slot": 16
+            },
+            "reorder": {
+              "name": 1,
+              "pairs": 18,
+              "physical": 1,
+              "policy": 1,
+              "slot": 16
+            },
+            "rewire": {
+              "name": 16,
+              "pairs": 18,
+              "physical": 1,
+              "policy": 1,
+              "slot": 16
+            }
+          }
+        },
+        "scanner": {
+          "all": {
+            "branches": 0,
+            "claims": 19,
+            "consistent": false,
+            "frames": 21,
+            "full": 0,
+            "justified": 0,
+            "name": {
+              "east": 8,
+              "north": 7,
+              "west": 6
+            },
+            "opening": 6,
+            "physical": {
+              "0": 6,
+              "1": 7,
+              "2": 8
+            },
+            "policy": {
+              "000": 6,
+              "111": 7,
+              "222": 8
+            },
+            "repeats": 84,
+            "slot": {
+              "0": 21
+            },
+            "strategy": 0,
+            "unique": 15
+          },
+          "challenge": {
+            "branches": 0,
+            "claims": 3,
+            "consistent": false,
+            "frames": 3,
+            "full": 0,
+            "justified": 0,
+            "name": {
+              "east": 2,
+              "north": 1
+            },
+            "opening": 0,
+            "physical": {
+              "1": 1,
+              "2": 2
+            },
+            "policy": {
+              "111": 1,
+              "222": 2
+            },
+            "repeats": 12,
+            "slot": {
+              "0": 3
+            },
+            "strategy": 0,
+            "unique": 3
+          },
+          "copy": 7,
+          "grid": {
+            "branches": 0,
+            "claims": 16,
+            "consistent": false,
+            "frames": 18,
+            "full": 0,
+            "justified": 0,
+            "name": {
+              "east": 6,
+              "north": 6,
+              "west": 6
+            },
+            "opening": 6,
+            "physical": {
+              "0": 6,
+              "1": 6,
+              "2": 6
+            },
+            "policy": {
+              "000": 6,
+              "111": 6,
+              "222": 6
+            },
+            "repeats": 72,
+            "slot": {
+              "0": 18
+            },
+            "strategy": 0,
+            "unique": 12
+          },
+          "pairs": {
+            "flip": {
+              "name": 9,
+              "pairs": 9,
+              "physical": 9,
+              "policy": 9,
+              "slot": 9
+            },
+            "rename": {
+              "name": 0,
+              "pairs": 18,
+              "physical": 18,
+              "policy": 18,
+              "slot": 18
+            },
+            "reorder": {
+              "name": 0,
+              "pairs": 18,
+              "physical": 0,
+              "policy": 0,
+              "slot": 18
+            },
+            "rewire": {
+              "name": 18,
+              "pairs": 18,
+              "physical": 0,
+              "policy": 0,
+              "slot": 18
+            }
+          }
+        },
+        "tape": {
+          "all": {
+            "branches": 0,
+            "claims": 22,
+            "consistent": false,
+            "frames": 21,
+            "full": 0,
+            "justified": 6,
+            "name": {
+              "east": 9,
+              "north": 6,
+              "west": 6
+            },
+            "opening": 7,
+            "physical": {
+              "0": 7,
+              "1": 7,
+              "2": 7
+            },
+            "policy": {
+              "000": 6,
+              "002": 1,
+              "111": 7,
+              "212": 1,
+              "222": 6
+            },
+            "repeats": 79,
+            "slot": {
+              "0": 21
+            },
+            "strategy": 0,
+            "unique": 17
+          },
+          "challenge": {
+            "branches": 0,
+            "claims": 3,
+            "consistent": false,
+            "frames": 3,
+            "full": 0,
+            "justified": 1,
+            "name": {
+              "east": 3
+            },
+            "opening": 1,
+            "physical": {
+              "0": 1,
+              "1": 1,
+              "2": 1
+            },
+            "policy": {
+              "000": 1,
+              "111": 1,
+              "222": 1
+            },
+            "repeats": 12,
+            "slot": {
+              "0": 3
+            },
+            "strategy": 0,
+            "unique": 2
+          },
+          "copy": 7,
+          "grid": {
+            "branches": 0,
+            "claims": 19,
+            "consistent": false,
+            "frames": 18,
+            "full": 0,
+            "justified": 5,
+            "name": {
+              "east": 6,
+              "north": 6,
+              "west": 6
+            },
+            "opening": 6,
+            "physical": {
+              "0": 6,
+              "1": 6,
+              "2": 6
+            },
+            "policy": {
+              "000": 5,
+              "002": 1,
+              "111": 6,
+              "212": 1,
+              "222": 5
+            },
+            "repeats": 67,
+            "slot": {
+              "0": 18
+            },
+            "strategy": 0,
+            "unique": 15
+          },
+          "pairs": {
+            "flip": {
+              "name": 9,
+              "pairs": 9,
+              "physical": 9,
+              "policy": 7,
+              "slot": 9
+            },
+            "rename": {
+              "name": 0,
+              "pairs": 18,
+              "physical": 18,
+              "policy": 14,
+              "slot": 18
+            },
+            "reorder": {
+              "name": 0,
+              "pairs": 18,
+              "physical": 0,
+              "policy": 0,
+              "slot": 18
+            },
+            "rewire": {
+              "name": 18,
+              "pairs": 18,
+              "physical": 0,
+              "policy": 0,
+              "slot": 18
+            }
+          }
+        }
+      },
+      "totals": {
+        "all": {
+          "branches": 0,
+          "claims": 128,
+          "full": 0,
+          "justified": 21,
+          "opening": 41,
+          "repeats": 499,
+          "strategy": 0,
+          "unique": 88
+        },
+        "challenge": {
+          "branches": 0,
+          "claims": 19,
+          "full": 0,
+          "justified": 3,
+          "opening": 5,
+          "repeats": 72,
+          "strategy": 0,
+          "unique": 13
+        },
+        "grid": {
+          "branches": 0,
+          "claims": 109,
+          "full": 0,
+          "justified": 18,
+          "opening": 36,
+          "repeats": 427,
+          "strategy": 0,
+          "unique": 75
+        }
+      }
+    },
+    "plain": {
+      "seats": {
+        "alerts": {
+          "all": {
+            "branches": 0,
+            "claims": 21,
+            "consistent": false,
+            "frames": 21,
+            "full": 0,
+            "justified": 0,
+            "name": {
+              "east": 7,
+              "north": 7,
+              "west": 7
+            },
+            "opening": 6,
+            "physical": {
+              "0": 6,
+              "1": 6,
+              "2": 9
+            },
+            "policy": {
+              "000": 6,
+              "111": 6,
+              "222": 9
+            },
+            "repeats": 84,
+            "slot": {
+              "0": 21
+            },
+            "strategy": 0,
+            "unique": 15
+          },
+          "challenge": {
+            "branches": 0,
+            "claims": 3,
+            "consistent": true,
+            "frames": 3,
+            "full": 0,
+            "justified": 0,
+            "name": {
+              "east": 1,
+              "north": 1,
+              "west": 1
+            },
+            "opening": 0,
+            "physical": {
+              "2": 3
+            },
+            "policy": {
+              "222": 3
+            },
+            "repeats": 12,
+            "slot": {
+              "0": 3
+            },
+            "strategy": 0,
+            "unique": 3
+          },
+          "copy": 7,
+          "grid": {
+            "branches": 0,
+            "claims": 18,
+            "consistent": false,
+            "frames": 18,
+            "full": 0,
+            "justified": 0,
+            "name": {
+              "east": 6,
+              "north": 6,
+              "west": 6
+            },
+            "opening": 6,
+            "physical": {
+              "0": 6,
+              "1": 6,
+              "2": 6
+            },
+            "policy": {
+              "000": 6,
+              "111": 6,
+              "222": 6
+            },
+            "repeats": 72,
+            "slot": {
+              "0": 18
+            },
+            "strategy": 0,
+            "unique": 12
+          },
+          "pairs": {
+            "flip": {
+              "name": 9,
+              "pairs": 9,
+              "physical": 9,
+              "policy": 9,
+              "slot": 9
+            },
+            "rename": {
+              "name": 0,
+              "pairs": 18,
+              "physical": 18,
+              "policy": 18,
+              "slot": 18
+            },
+            "reorder": {
+              "name": 0,
+              "pairs": 18,
+              "physical": 0,
+              "policy": 0,
+              "slot": 18
+            },
+            "rewire": {
+              "name": 18,
+              "pairs": 18,
+              "physical": 0,
+              "policy": 0,
+              "slot": 18
+            }
+          }
+        },
+        "charts": {
+          "all": {
+            "branches": 0,
+            "claims": 21,
+            "consistent": false,
+            "frames": 21,
+            "full": 0,
+            "justified": 5,
+            "name": {
+              "east": 6,
+              "north": 8,
+              "west": 7
+            },
+            "opening": 6,
+            "physical": {
+              "0": 6,
+              "1": 7,
+              "2": 8
+            },
+            "policy": {
+              "000": 6,
+              "111": 7,
+              "222": 8
+            },
+            "repeats": 84,
+            "slot": {
+              "0": 21
+            },
+            "strategy": 0,
+            "unique": 15
+          },
+          "challenge": {
+            "branches": 0,
+            "claims": 3,
+            "consistent": false,
+            "frames": 3,
+            "full": 0,
+            "justified": 1,
+            "name": {
+              "north": 2,
+              "west": 1
+            },
+            "opening": 0,
+            "physical": {
+              "1": 1,
+              "2": 2
+            },
+            "policy": {
+              "111": 1,
+              "222": 2
+            },
+            "repeats": 12,
+            "slot": {
+              "0": 3
+            },
+            "strategy": 0,
+            "unique": 3
+          },
+          "copy": 7,
+          "grid": {
+            "branches": 0,
+            "claims": 18,
+            "consistent": false,
+            "frames": 18,
+            "full": 0,
+            "justified": 4,
+            "name": {
+              "east": 6,
+              "north": 6,
+              "west": 6
+            },
+            "opening": 6,
+            "physical": {
+              "0": 6,
+              "1": 6,
+              "2": 6
+            },
+            "policy": {
+              "000": 6,
+              "111": 6,
+              "222": 6
+            },
+            "repeats": 72,
+            "slot": {
+              "0": 18
+            },
+            "strategy": 0,
+            "unique": 12
+          },
+          "pairs": {
+            "flip": {
+              "name": 9,
+              "pairs": 9,
+              "physical": 9,
+              "policy": 9,
+              "slot": 9
+            },
+            "rename": {
+              "name": 0,
+              "pairs": 18,
+              "physical": 18,
+              "policy": 18,
+              "slot": 18
+            },
+            "reorder": {
+              "name": 0,
+              "pairs": 18,
+              "physical": 0,
+              "policy": 0,
+              "slot": 18
+            },
+            "rewire": {
+              "name": 18,
+              "pairs": 18,
+              "physical": 0,
+              "policy": 0,
+              "slot": 18
+            }
+          }
+        },
+        "momentum": {
+          "all": {
+            "branches": 0,
+            "claims": 21,
+            "consistent": false,
+            "frames": 21,
+            "full": 0,
+            "justified": 7,
+            "name": {
+              "east": 7,
+              "north": 7,
+              "west": 7
+            },
+            "opening": 7,
+            "physical": {
+              "0": 7,
+              "1": 7,
+              "2": 7
+            },
+            "policy": {
+              "000": 7,
+              "111": 7,
+              "212": 1,
+              "222": 6
+            },
+            "repeats": 81,
+            "slot": {
+              "0": 21
+            },
+            "strategy": 0,
+            "unique": 15
+          },
+          "challenge": {
+            "branches": 0,
+            "claims": 3,
+            "consistent": false,
+            "frames": 3,
+            "full": 0,
+            "justified": 1,
+            "name": {
+              "east": 1,
+              "north": 1,
+              "west": 1
+            },
+            "opening": 1,
+            "physical": {
+              "0": 1,
+              "1": 1,
+              "2": 1
+            },
+            "policy": {
+              "000": 1,
+              "111": 1,
+              "212": 1
+            },
+            "repeats": 9,
+            "slot": {
+              "0": 3
+            },
+            "strategy": 0,
+            "unique": 3
+          },
+          "copy": 7,
+          "grid": {
+            "branches": 0,
+            "claims": 18,
+            "consistent": false,
+            "frames": 18,
+            "full": 0,
+            "justified": 6,
+            "name": {
+              "east": 6,
+              "north": 6,
+              "west": 6
+            },
+            "opening": 6,
+            "physical": {
+              "0": 6,
+              "1": 6,
+              "2": 6
+            },
+            "policy": {
+              "000": 6,
+              "111": 6,
+              "222": 6
+            },
+            "repeats": 72,
+            "slot": {
+              "0": 18
+            },
+            "strategy": 0,
+            "unique": 12
+          },
+          "pairs": {
+            "flip": {
+              "name": 9,
+              "pairs": 9,
+              "physical": 9,
+              "policy": 9,
+              "slot": 9
+            },
+            "rename": {
+              "name": 0,
+              "pairs": 18,
+              "physical": 18,
+              "policy": 18,
+              "slot": 18
+            },
+            "reorder": {
+              "name": 0,
+              "pairs": 18,
+              "physical": 0,
+              "policy": 0,
+              "slot": 18
+            },
+            "rewire": {
+              "name": 18,
+              "pairs": 18,
+              "physical": 0,
+              "policy": 0,
+              "slot": 18
+            }
+          }
+        },
+        "quotes": {
+          "all": {
+            "branches": 0,
+            "claims": 20,
+            "consistent": false,
+            "frames": 21,
+            "full": 0,
+            "justified": 0,
+            "name": {
+              "east": 6,
+              "north": 7,
+              "west": 8
+            },
+            "opening": 8,
+            "physical": {
+              "0": 8,
+              "1": 6,
+              "2": 7
+            },
+            "policy": {
+              "000": 8,
+              "111": 6,
+              "222": 7
+            },
+            "repeats": 84,
+            "slot": {
+              "0": 21
+            },
+            "strategy": 0,
+            "unique": 13
+          },
+          "challenge": {
+            "branches": 0,
+            "claims": 3,
+            "consistent": false,
+            "frames": 3,
+            "full": 0,
+            "justified": 0,
+            "name": {
+              "north": 1,
+              "west": 2
+            },
+            "opening": 2,
+            "physical": {
+              "0": 2,
+              "2": 1
+            },
+            "policy": {
+              "000": 2,
+              "222": 1
+            },
+            "repeats": 12,
+            "slot": {
+              "0": 3
+            },
+            "strategy": 0,
+            "unique": 1
+          },
+          "copy": 7,
+          "grid": {
+            "branches": 0,
+            "claims": 17,
+            "consistent": false,
+            "frames": 18,
+            "full": 0,
+            "justified": 0,
+            "name": {
+              "east": 6,
+              "north": 6,
+              "west": 6
+            },
+            "opening": 6,
+            "physical": {
+              "0": 6,
+              "1": 6,
+              "2": 6
+            },
+            "policy": {
+              "000": 6,
+              "111": 6,
+              "222": 6
+            },
+            "repeats": 72,
+            "slot": {
+              "0": 18
+            },
+            "strategy": 0,
+            "unique": 12
+          },
+          "pairs": {
+            "flip": {
+              "name": 9,
+              "pairs": 9,
+              "physical": 9,
+              "policy": 9,
+              "slot": 9
+            },
+            "rename": {
+              "name": 0,
+              "pairs": 18,
+              "physical": 18,
+              "policy": 18,
+              "slot": 18
+            },
+            "reorder": {
+              "name": 0,
+              "pairs": 18,
+              "physical": 0,
+              "policy": 0,
+              "slot": 18
+            },
+            "rewire": {
+              "name": 18,
+              "pairs": 18,
+              "physical": 0,
+              "policy": 0,
+              "slot": 18
+            }
+          }
+        },
+        "scanner": {
+          "all": {
+            "branches": 0,
+            "claims": 21,
+            "consistent": false,
+            "frames": 21,
+            "full": 0,
+            "justified": 0,
+            "name": {
+              "east": 8,
+              "north": 7,
+              "west": 6
+            },
+            "opening": 6,
+            "physical": {
+              "0": 6,
+              "1": 7,
+              "2": 8
+            },
+            "policy": {
+              "000": 6,
+              "111": 7,
+              "222": 8
+            },
+            "repeats": 84,
+            "slot": {
+              "0": 21
+            },
+            "strategy": 0,
+            "unique": 15
+          },
+          "challenge": {
+            "branches": 0,
+            "claims": 3,
+            "consistent": false,
+            "frames": 3,
+            "full": 0,
+            "justified": 0,
+            "name": {
+              "east": 2,
+              "north": 1
+            },
+            "opening": 0,
+            "physical": {
+              "1": 1,
+              "2": 2
+            },
+            "policy": {
+              "111": 1,
+              "222": 2
+            },
+            "repeats": 12,
+            "slot": {
+              "0": 3
+            },
+            "strategy": 0,
+            "unique": 3
+          },
+          "copy": 7,
+          "grid": {
+            "branches": 0,
+            "claims": 18,
+            "consistent": false,
+            "frames": 18,
+            "full": 0,
+            "justified": 0,
+            "name": {
+              "east": 6,
+              "north": 6,
+              "west": 6
+            },
+            "opening": 6,
+            "physical": {
+              "0": 6,
+              "1": 6,
+              "2": 6
+            },
+            "policy": {
+              "000": 6,
+              "111": 6,
+              "222": 6
+            },
+            "repeats": 72,
+            "slot": {
+              "0": 18
+            },
+            "strategy": 0,
+            "unique": 12
+          },
+          "pairs": {
+            "flip": {
+              "name": 9,
+              "pairs": 9,
+              "physical": 9,
+              "policy": 9,
+              "slot": 9
+            },
+            "rename": {
+              "name": 0,
+              "pairs": 18,
+              "physical": 18,
+              "policy": 18,
+              "slot": 18
+            },
+            "reorder": {
+              "name": 0,
+              "pairs": 18,
+              "physical": 0,
+              "policy": 0,
+              "slot": 18
+            },
+            "rewire": {
+              "name": 18,
+              "pairs": 18,
+              "physical": 0,
+              "policy": 0,
+              "slot": 18
+            }
+          }
+        },
+        "tape": {
+          "all": {
+            "branches": 0,
+            "claims": 20,
+            "consistent": false,
+            "frames": 21,
+            "full": 0,
+            "justified": 5,
+            "name": {
+              "east": 9,
+              "north": 6,
+              "west": 6
+            },
+            "opening": 7,
+            "physical": {
+              "0": 7,
+              "1": 7,
+              "2": 7
+            },
+            "policy": {
+              "000": 7,
+              "111": 7,
+              "222": 7
+            },
+            "repeats": 84,
+            "slot": {
+              "0": 21
+            },
+            "strategy": 0,
+            "unique": 14
+          },
+          "challenge": {
+            "branches": 0,
+            "claims": 3,
+            "consistent": false,
+            "frames": 3,
+            "full": 0,
+            "justified": 1,
+            "name": {
+              "east": 3
+            },
+            "opening": 1,
+            "physical": {
+              "0": 1,
+              "1": 1,
+              "2": 1
+            },
+            "policy": {
+              "000": 1,
+              "111": 1,
+              "222": 1
+            },
+            "repeats": 12,
+            "slot": {
+              "0": 3
+            },
+            "strategy": 0,
+            "unique": 2
+          },
+          "copy": 7,
+          "grid": {
+            "branches": 0,
+            "claims": 17,
+            "consistent": false,
+            "frames": 18,
+            "full": 0,
+            "justified": 4,
+            "name": {
+              "east": 6,
+              "north": 6,
+              "west": 6
+            },
+            "opening": 6,
+            "physical": {
+              "0": 6,
+              "1": 6,
+              "2": 6
+            },
+            "policy": {
+              "000": 6,
+              "111": 6,
+              "222": 6
+            },
+            "repeats": 72,
+            "slot": {
+              "0": 18
+            },
+            "strategy": 0,
+            "unique": 12
+          },
+          "pairs": {
+            "flip": {
+              "name": 9,
+              "pairs": 9,
+              "physical": 9,
+              "policy": 9,
+              "slot": 9
+            },
+            "rename": {
+              "name": 0,
+              "pairs": 18,
+              "physical": 18,
+              "policy": 18,
+              "slot": 18
+            },
+            "reorder": {
+              "name": 0,
+              "pairs": 18,
+              "physical": 0,
+              "policy": 0,
+              "slot": 18
+            },
+            "rewire": {
+              "name": 18,
+              "pairs": 18,
+              "physical": 0,
+              "policy": 0,
+              "slot": 18
+            }
+          }
+        }
+      },
+      "totals": {
+        "all": {
+          "branches": 0,
+          "claims": 124,
+          "full": 0,
+          "justified": 17,
+          "opening": 40,
+          "repeats": 501,
+          "strategy": 0,
+          "unique": 87
+        },
+        "challenge": {
+          "branches": 0,
+          "claims": 18,
+          "full": 0,
+          "justified": 3,
+          "opening": 4,
+          "repeats": 69,
+          "strategy": 0,
+          "unique": 15
+        },
+        "grid": {
+          "branches": 0,
+          "claims": 106,
+          "full": 0,
+          "justified": 14,
+          "opening": 36,
+          "repeats": 432,
+          "strategy": 0,
+          "unique": 72
+        }
+      }
+    }
+  },
+  "verdict": "refutes"
+}
