@@ -1,0 +1,169 @@
+{
+  "timestamp_utc": "2026-12-29T00:43:32.575740+00:00",
+  "prereg_id": "PRE-NANO-019",
+  "elapsed_sec": 351.71,
+  "maze_surgery_v2": {
+    "checkpoint": "runs/pre_nano_004_looped.safetensors",
+    "baseline": {
+      "id": 1.0,
+      "probe100": 0.55,
+      "held400": 0.615,
+      "ood_hard_k128": 0.0
+    },
+    "head_sensitivity_spectrum": {
+      "head_0": {
+        "probe100_delta_pp": -2.0,
+        "hard_exact": 0.0
+      },
+      "head_1": {
+        "probe100_delta_pp": -18.0,
+        "hard_exact": 0.0
+      },
+      "head_2": {
+        "probe100_delta_pp": -48.0,
+        "hard_exact": 0.0
+      },
+      "head_3": {
+        "probe100_delta_pp": 21.0,
+        "hard_exact": 0.066
+      },
+      "head_4": {
+        "probe100_delta_pp": -55.0,
+        "hard_exact": 0.0
+      },
+      "head_5": {
+        "probe100_delta_pp": -8.0,
+        "hard_exact": 0.0
+      },
+      "head_6": {
+        "probe100_delta_pp": -41.0,
+        "hard_exact": 0.0
+      },
+      "head_7": {
+        "probe100_delta_pp": -34.0,
+        "hard_exact": 0.0
+      }
+    },
+    "learned_11_knobs": {
+      "head_0": 1.25,
+      "head_1": 1.0,
+      "head_2": 1.25,
+      "head_3": 0.25,
+      "head_4": 1.0,
+      "head_5": 1.0,
+      "head_6": 1.0,
+      "head_7": 1.0,
+      "dwconv": 1.0,
+      "fc2": 0.95,
+      "recall": 1.0
+    },
+    "probe100_final": {
+      "exact": 1.0,
+      "bce": 1e-05
+    },
+    "untouched_eval_by_k": {
+      "64": {
+        "id": 0.942,
+        "id_held400": 0.94,
+        "held400_ood_med": 0.975,
+        "ood_hard": 0.778
+      },
+      "96": {
+        "id": 0.99,
+        "id_held400": 0.9875,
+        "held400_ood_med": 0.985,
+        "ood_hard": 0.78
+      },
+      "128": {
+        "id": 0.99,
+        "id_held400": 0.9875,
+        "held400_ood_med": 0.985,
+        "ood_hard": 0.78
+      },
+      "160": {
+        "id": 0.99,
+        "id_held400": 0.9875,
+        "held400_ood_med": 0.985,
+        "ood_hard": 0.78
+      }
+    },
+    "untouched_129w_twins_k128": {
+      "held400_med": {
+        "n_pairs": 400,
+        "auroc": 0.9909,
+        "pair_win_rate": 0.99
+      },
+      "ood_hard": {
+        "n_pairs": 500,
+        "auroc": 0.8755,
+        "pair_win_rate": 0.79
+      }
+    }
+  },
+  "sudoku_v2_surgery_v2": {
+    "checkpoint": "runs/pre_nano_009_sudoku_arloop_v2.safetensors",
+    "baseline": {
+      "id": 0.976,
+      "probe100": 0.46,
+      "held400": 0.4025
+    },
+    "head_sensitivity_spectrum": {
+      "head_0": {
+        "probe100_zero_delta_pp": -46.0
+      },
+      "head_1": {
+        "probe100_zero_delta_pp": -46.0
+      },
+      "head_2": {
+        "probe100_zero_delta_pp": -46.0
+      },
+      "head_3": {
+        "probe100_zero_delta_pp": -45.0
+      },
+      "head_4": {
+        "probe100_zero_delta_pp": -46.0
+      },
+      "head_5": {
+        "probe100_zero_delta_pp": -46.0
+      },
+      "head_6": {
+        "probe100_zero_delta_pp": -46.0
+      },
+      "head_7": {
+        "probe100_zero_delta_pp": -46.0
+      }
+    },
+    "learned_11_knobs": {
+      "head_0": 1.075,
+      "head_1": 1.0,
+      "head_2": 1.075,
+      "head_3": 1.075,
+      "head_4": 1.45,
+      "head_5": 1.0,
+      "head_6": 1.0,
+      "head_7": 1.0,
+      "v_anchor": 0.92,
+      "fc2": 0.96,
+      "depth_mix": 1.0
+    },
+    "probe100_final": {
+      "exact": 0.56,
+      "ce": 0.27056
+    },
+    "untouched_eval": {
+      "id_k48": 0.97,
+      "held400_k48": 0.46,
+      "held400_k64": 0.465,
+      "held400_delta_pp": 6.25
+    }
+  },
+  "gates": {
+    "best_maze_ood_hard": 0.78,
+    "best_maze_id": 0.99,
+    "maze_hard_129w_auroc": 0.8755,
+    "best_sudoku_held400": 0.465,
+    "gate1_maze_hard_breakthrough": false,
+    "gate2_maze_twins_hard": false,
+    "gate3_sudoku_held400_gain": true
+  }
+}

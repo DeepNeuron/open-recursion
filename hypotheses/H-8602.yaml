@@ -1,0 +1,29 @@
+id: H-8602
+class: scientific-hypothesis
+statement: >-
+  On the frozen pure-learned 2.50M Looped Maze checkpoint from PR #270 (RES-0049,
+  trained strictly on solvable mazes L <= 16 with 0.0% baseline OOD-Hard L=30..50),
+  leak-free zero-retraining scalar weight surgery (optimizing <= 11 module/head
+  multipliers strictly on Probe100 with zero gradient updates) can expose a latent
+  general-horizon wavefront algorithm achieving >= 85.0% exact accuracy on untouched
+  OOD-Hard (500 mazes, L=30..50) and >= 0.900 AUROC on untouched matched 129-wall
+  paired twin controls (wall-count AUROC = 0.500), while also yielding a positive
+  held-out gain on frozen 2.72M Looped Sudoku v2 (untouched Held400 > 46.0%).
+stated_by: ryan-bethencourt
+status: preregistered
+falsification_criteria:
+  - No zero-retraining scalar head/module edit improves untouched OOD-Hard above 74.6% or fails to separate matched 129-wall OOD-Hard twins above 0.900 AUROC.
+  - Leak-free scalar surgery on frozen 2.72M Sudoku v2 fails to improve untouched Held400 above 46.0% while retaining ID >= 96.5%.
+open_questions:
+  - Do horizon-cutoff heads emerge consistently across multiple random training seeds, and can training-time head dropout prevent them without hurting ID convergence?
+  - Why does Maze isolate horizon cutoff into a single head (head_3) while Sudoku v2 distributes computation across all 8 heads?
+prereg: [PRE-8602]
+provenance:
+  author: ryan-bethencourt
+  requested_by: ryan-bethencourt
+  model_version: Antigravity (Gemini)
+  date: "2026-12-29"
+  limitation_origin: declared-constraint
+  notes: >-
+    Follow-up to PR #270 (H-0046 / RES-0049), implementing @DeepNeuron's matched
+    129-wall twin control and extending wsp_surgeon to continuous scalar surgery.
