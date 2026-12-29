@@ -1,0 +1,19 @@
+id: H-8275
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  In a finite search for a recovery certificate, preserving one actionable
+  probe, maximizing expected net payoff and meeting a conditional recovery
+  target can require strictly different reserves. Even random stopping may
+  fail to reconcile the target with nonnegative expected payoff.
+falsification_criteria:
+  - A smaller feasible reserve, a superior expected-value rule, a violation of the proposed mixture bound or failure of its attaining witness under PRE-8275.
+  - A discrepancy between the registered enumerations and analytic predictions.
+prereg: [PRE-8275]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown
+  notes: Same-author analytic design.
