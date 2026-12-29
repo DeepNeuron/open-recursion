@@ -1,0 +1,40 @@
+id: PRE-6985
+hypothesis: H-6985
+risk_class: routine
+risk_class_rationale: >-
+  Offline finite tables, proofs and synthetic instrument observations only.
+  No training, live agents, autonomous modification or physical control.
+design: >-
+  Old predicted counts for A,B,C,D are (10,10,20,22). A replacement
+  instrument reads (11,11,19,21) in slots 1 to 4. Possible alignments
+  are bijections from slots to old channels. Compare every nonempty
+  family of at most four distinct alignments among the 24, once each.
+  A rational weight vector is currently true if its old predicted value
+  matches the new reading under every surviving alignment. Reuse requires
+  one fixed decoder on slots, correct for all future nonnegative count
+  vectors under every such alignment. Single events are allowed.
+  The focal family independently swaps A with B and C with D. A probe
+  marks one named old channel and reveals its slot. Select the next probe
+  from previous answers only. No other calibration information is supplied.
+metrics:
+  - Joint histogram of current, replayable and intersection dimensions. Check all 81 signed unit-cube weight vectors per family including zero.
+  - For the focal family report channel errors, surviving forms and optimal worst-case probe counts to recover the actual current truth space versus that space with common decoders for all its members.
+analysis_plan: >-
+  Compute connected components, component changes and exact linear ranks.
+  Cross-check dimensions by independent equation elimination and membership
+  by explicit evaluations and slot assignments. Require exact cellwise
+  agreement. Compare adaptive decision search with fixed probe panels
+  in the paired example. Attack with a tied reading, an omitted possible
+  alignment, one altered reading, no ambiguity, a zero component-change
+  case and a matched future reading with conflicting required answers.
+  Count a relation as surviving only on the stated evidence. Make no
+  statistical or psychological inference.
+stop_conditions:
+  - Finish all families, both decision tasks and controls or mark incomplete. Retain contrary outcomes and ties. Mark exploratory work separately.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-29'
+  limitation_origin: unknown
+  notes: The paired construction and predicted separation were reasoned through before enumeration.

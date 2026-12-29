@@ -1,0 +1,181 @@
+{
+  "dimensions": [
+    {
+      "truth": 1,
+      "replay": 1,
+      "both": 1,
+      "families": 11648
+    },
+    {
+      "truth": 1,
+      "replay": 2,
+      "both": 1,
+      "families": 480
+    },
+    {
+      "truth": 2,
+      "replay": 1,
+      "both": 1,
+      "families": 424
+    },
+    {
+      "truth": 2,
+      "replay": 2,
+      "both": 1,
+      "families": 274
+    },
+    {
+      "truth": 2,
+      "replay": 2,
+      "both": 2,
+      "families": 28
+    },
+    {
+      "truth": 2,
+      "replay": 3,
+      "both": 2,
+      "families": 60
+    },
+    {
+      "truth": 3,
+      "replay": 3,
+      "both": 2,
+      "families": 12
+    },
+    {
+      "truth": 3,
+      "replay": 4,
+      "both": 3,
+      "families": 24
+    }
+  ],
+  "paired": {
+    "changes": [
+      [
+        1,
+        1,
+        -1,
+        -1
+      ],
+      [
+        1,
+        1,
+        1,
+        -3
+      ],
+      [
+        1,
+        1,
+        -1,
+        -1
+      ],
+      [
+        1,
+        1,
+        1,
+        -3
+      ]
+    ],
+    "dimensions": [
+      2,
+      2,
+      1
+    ],
+    "truth_probes": [
+      1,
+      [
+        "C",
+        "D"
+      ]
+    ],
+    "truth_and_replay_probes": [
+      2,
+      [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    ],
+    "after_each_probe": {
+      "A": [
+        [
+          2,
+          3,
+          2
+        ],
+        [
+          2,
+          3,
+          2
+        ]
+      ],
+      "B": [
+        [
+          2,
+          3,
+          2
+        ],
+        [
+          2,
+          3,
+          2
+        ]
+      ],
+      "C": [
+        [
+          3,
+          3,
+          2
+        ],
+        [
+          3,
+          3,
+          2
+        ]
+      ],
+      "D": [
+        [
+          3,
+          3,
+          2
+        ],
+        [
+          3,
+          3,
+          2
+        ]
+      ]
+    }
+  },
+  "controls": {
+    "same_future_slot_one_A_minus_B": [
+      1,
+      -1
+    ],
+    "omit_CD_swap": [
+      3,
+      3,
+      2
+    ],
+    "C_minus_D_errors_without_and_with_CD_swap": [
+      0,
+      4
+    ],
+    "extra_event_slot_one": [
+      1,
+      2,
+      1
+    ],
+    "known_identity": [
+      3,
+      4,
+      3
+    ],
+    "balanced_pair_totals": [
+      2,
+      2,
+      2
+    ]
+  }
+}
