@@ -1,0 +1,33 @@
+id: H-8601
+class: scientific-hypothesis
+statement: >-
+  On the blind shuffled 436-board Nano-Recursion v1.2 x PARALLAX benchmark
+  (research/nano-recursion/v1.2/pairs.txt, 218 matched-mask Hamming-distance-1
+  OOD-Hard Sudoku twins with zero labels, IDs, or witnesses), a frozen 2.72M
+  Looped modded-nanogpt v2 model (trained strictly on solvable 32-44 clue boards
+  with zero impossible puzzles in training) equipped with 1-head zero-retraining
+  gain surgery and domain-agnostic Neural-MRV Depth-1..3 Adaptive Tree-of-Loops
+  (zero Sudoku rules or constraint checks) outperforms both the 21.24M Flat
+  baseline (57.3% win) and the 61.0% shallow reversed-candidate-count cue across
+  all formal strata (all 218, review 212, singles 19, Hall 7, and intersection 6),
+  reaching >= 88.0% pairwise win and >= 0.850 AUROC on all 218 and >= 80.0% win
+  on the 19 naked+hidden-single joint-stall pairs.
+stated_by: ryan-bethencourt
+status: preregistered
+falsification_criteria:
+  - Frozen 2.72M Looped v2 + Neural-MRV Tree fails to beat both 21.24M Flat and the 61.0% shallow candidate cue across all 218 pairs and the 19 singles-stalled pairs under strict blind isolated scoring.
+  - Pairwise win on all 218 stays below 88.0% or AUROC stays below 0.850, or win rate on singles-19 stays below 80.0%.
+open_questions:
+  - Can adaptive branch-burn count (which diverges 2.80x between solvable and impossible twins) be combined with min-leaf uncertainty to push all-218 AUROC above 0.92 while preserving strict isolated scoring?
+  - How much pre-solve separation survives on boards that remain stalled even after Depth-3 Neural-MRV expansion (currently 14/20 = 70.0% on small n)?
+prereg: [PRE-8601]
+provenance:
+  author: ryan-bethencourt
+  requested_by: ryan-bethencourt
+  model_version: Antigravity (Gemini)
+  date: "2026-12-29"
+  limitation_origin: declared-constraint
+  notes: >-
+    Direct blind model-scoring follow-up to H-4218 / PRE-4218 / RES-4218
+    (research/nano-recursion/v1.2/). All 7 blind 436-board score files are
+    included for zero-dependency offline verification via grade_blind_scores.py.

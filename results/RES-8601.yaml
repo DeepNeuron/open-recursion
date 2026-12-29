@@ -1,0 +1,69 @@
+id: RES-8601
+prereg: PRE-8601
+status: reported
+outcome: supports
+summary: >-
+  Blind isolated 436-board scoring of 7 frozen models on upstream
+  research/nano-recursion/v1.2/pairs.txt and strata.json (zero labels/IDs/witnesses,
+  zero Sudoku rules, zero impossible boards in training; 6.09s MLX inference on
+  M5 Max; independently re-verified offline via pure Python 3 grade_blind_scores.py):
+  - flat_21.2M_K1: 10/218 solved, 125/218 (57.3%, AUROC 0.519) all; 119/212 (56.1%)
+    review; 0/19 solved & 12/19 (63.2%, 0.590) singles-19; 5/7 Hall-7; 4/6 Inter-6.
+  - v1_2.50M_K48: 88/218 solved, 158/218 (72.5%, 0.663) all; 3/19 & 13/19 (68.4%,
+    0.651) singles-19; 6/7 Hall-7; 5/6 Inter-6.
+  - v2_2.72M_K48: 122/218 solved, 161/218 (73.9%, 0.730) all; 5/19 & 12/19 (63.2%,
+    0.643) singles-19; 5/7 Hall-7; 5/6 Inter-6.
+  - v2s_2.72M_K48 (1-head surgery core.0.head_7*1.3, 1 pass): 134/218 solved,
+    164/218 (75.2%, 0.754) all; 6/19 & 13/19 (68.4%, 0.637) singles-19; 7/7 (100%)
+    Hall-7; 6/6 (100%) Inter-6.
+  - v2s_tree_D2 (Neural-MRV 4 branches, 0 Sudoku rules): 177/218 solved, 203/218
+    (93.1%, AUROC 0.881) all; 197/212 (92.9%, 0.879) review; 14/19 & 16/19 (84.2%,
+    0.837) singles-19; 6/7 Hall-7; 5/6 Inter-6.
+  - v2s_tree_D3 (Neural-MRV 8 branches, 0 Sudoku rules): 198/218 (90.8%) solved,
+    195/218 (89.4%, AUROC 0.864) all; 189/212 (89.2%, 0.863) review; 16/19 (84.2%)
+    solved & 17/19 (89.5%, AUROC 0.939) singles-19; 6/7 solved & 7/7 (100%) Hall-7
+    (including headline source 44: sol_u=0.0056 vs imp_u=0.1196, and unsolved
+    source 473: sol_u=0.0013 vs imp_u=0.1028); 6/6 (100%) Inter-6.
+  Honest caveats: most of the D0->D3 jump is driven by selective unstalling of
+  solvable twins (single-pass BOTH_STALLED n=84 rises 36.9% -> 89.3%; still-stalled
+  after D3 n=20 is 70.0%), and raw min_u AUROC peaks at D2 (0.881) before dipping
+  at D3 (0.864) due to 8-leaf min-pooling even as adaptive branch count diverges
+  2.80x (5.28 solvable vs 14.80 impossible avg branches).
+reproduction:
+  command: cd research/nano-recursion/v1.2-scoring && python3 grade_blind_scores.py
+  environment: Offline verification uses Python 3 stdlib only (no MLX/NumPy required). Blind inference ran on Apple M5 Max (48 GB), macOS, Python 3.11, MLX, NumPy.
+  artifacts:
+    - path: research/nano-recursion/v1.2-scoring/README.md
+      sha256: fb168ef8c08a37be0029c220b556f10287423227fdc5f62f038408646f87ced9
+    - path: research/nano-recursion/v1.2-scoring/grade_blind_scores.py
+      sha256: da56ef75113693975d855a1677fdfe32735313df3e7e732b18c0be593a9c04b8
+    - path: research/nano-recursion/v1.2-scoring/score_upstream_v1_2_blind.py
+      sha256: d3557518cd73daa0c2a13d8ff146bf2cf2292a19b5b3a841483dc9d19bd0c03a
+    - path: research/nano-recursion/v1.2-scoring/blind_v1_2_grading_summary.json
+      sha256: fc979c10ee2a239aad540f25e36897c2b0822aa2cfa2842fae636aeba7b3066b
+    - path: research/nano-recursion/v1.2-scoring/blind_scores_flat_21.2M_K1.txt
+      sha256: fd16b18d7e1abdc457e4bcf93d6189baf6391149167057e4840e5afbc065af46
+    - path: research/nano-recursion/v1.2-scoring/blind_scores_v1_2.50M_K48.txt
+      sha256: 999f12302818a5bd26beadd9f6412e30cefc0d883cc8f0d841676dc14f6fac05
+    - path: research/nano-recursion/v1.2-scoring/blind_scores_v2_2.72M_K48.txt
+      sha256: 89e61e11c037f140e37b285d0fa849703b2d973497bb2401e08649ff18773985
+    - path: research/nano-recursion/v1.2-scoring/blind_scores_v2s_2.72M_K48.txt
+      sha256: 32897ad7081b419413f6a20dd235d9e73fbd572aa7622a41eb684e0eea3249e1
+    - path: research/nano-recursion/v1.2-scoring/blind_scores_v2s_tree_D1.txt
+      sha256: 36f413062892dd280be5b617151f269e8f31275807f32d05c9fc531c293eb87e
+    - path: research/nano-recursion/v1.2-scoring/blind_scores_v2s_tree_D2.txt
+      sha256: bd664f6152d420de359b8e81d583d302cb23e64fb4f6a5af4fb5112b14968bde
+    - path: research/nano-recursion/v1.2-scoring/blind_scores_v2s_tree_D3.txt
+      sha256: 0a168163cc7989c76fd58e871aef366a8633d68fd5949962653797564b3862a2
+    - path: research/nano-recursion/v1.2-scoring/sudoku_tree_parallax_chart.png
+      sha256: dd6ebe75f04deadcf73e15460e1f22c19aba3fd24261973dec832b672d11cafe
+deviations_from_prereg: []
+provenance:
+  author: ryan-bethencourt
+  requested_by: ryan-bethencourt
+  model_version: Antigravity (Gemini)
+  date: "2026-12-29"
+  limitation_origin: declared-constraint
+  notes: >-
+    Follows research/nano-recursion/v1.2/README.md blind isolated scoring spec.
+    Companion full training & checkpoint code at https://github.com/rbethencourt/nano-recursion.
