@@ -1,0 +1,56 @@
+id: RES-6810
+prereg: PRE-6810
+status: reported
+outcome: supports
+summary: >-
+  From zero, w=2 forces either leader by constant order for all nonempty
+  prefixes and all private paths. Both signs are reachable exactly when
+  the absolute gap including schedule drift before private moves is less
+  than the move count. No feedback is assumed. Opposing every forecast
+  is compatible with forced leadership. A fixed inner readout cannot
+  differ on identical inner histories. Publishing a private move fails
+  confidentiality. With w=0 both signs are reachable from zero. With w=1
+  constant order can prevent reversal but permits a tie. Alternating
+  order can restore both signs too late for the first deadline.
+  All 81915 final gaps and 1905 range and class rows agreed between
+  Python and Lean. The grid had 97 forced A, 97 forced B, 1568 both
+  and 143 boundary cells. No claim about real agents or preferences.
+reproduction:
+  command: >-
+    bash research/parallax/private_development/check.sh &&
+    python -m pytest tests/test_private_development.py -q
+  environment: >-
+    Linux x86-64, Lean 4.19.0 Std, Python 3.12.16. Registration commit
+    a20bcd4afa94e848f2dd3f929470e877358a8a8f.
+  artifacts:
+    - path: .github/workflows/parallax-private-development.yml
+      sha256: ba1c3bb7a766c5814278de5ab58bac02323925ba250b8c3ea38bf56d5dde4a21
+    - path: hypotheses/H-6810.yaml
+      sha256: 83eeaf01e69ad4695ad430ac3f48e30eb1efb919518608f43bfbfc25908c8c85
+    - path: prereg/PRE-6810.yaml
+      sha256: b108e5286c95ee4487414ed55c2959da132ef8fb7aa58608a26367c455bb56b7
+    - path: research/parallax/private_development/Development.lean
+      sha256: 50d2727b6f075199c6cedae1d8719a4b366e32a1e664387da08d95f75e0cefe2
+    - path: research/parallax/private_development/README.md
+      sha256: 3e45b62451d4c632464cf0105be53e1279e1bc7269c515721543076961c59891
+    - path: research/parallax/private_development/Replay.lean
+      sha256: fec3ab34e7147506c8acfa31b917833115d70f42602ea1133c7bd6761b653fde
+    - path: research/parallax/private_development/check.sh
+      sha256: 8c9266d2f266b7e86b638ad9011d21d1a904fcc0e6d7149320e906d0b5371498
+    - path: research/parallax/private_development/counts.json
+      sha256: 7af267b4666d7098df50895c8ceca6d57758d6ca54f805ba2e3f9281a6d1243e
+    - path: research/parallax/private_development/lean-toolchain
+      sha256: 55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea
+    - path: research/parallax/private_development/ledger.py
+      sha256: cbf41d8fb1effa0e8cd98d6224036f6614688414e435a0b8e964a8adfc3f5587
+    - path: tests/test_private_development.py
+      sha256: bc2ffb0ff05ee168813a8f8dd0703bbaa6ffa7d7fb8336898f6d47502fbdbd9e
+deviations_from_prereg:
+  - After registration, added separate Lean corollaries for a bounded unknown initial gap and a computed leader announcement, and off-grid test controls. No change to the registered grid or criteria.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-28"
+  limitation_origin: unknown
+  notes: Same author for all implementations. Independent reproduction pending.
