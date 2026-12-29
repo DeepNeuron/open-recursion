@@ -1,0 +1,47 @@
+id: PRE-6924
+hypothesis: H-6924
+risk_class: routine
+risk_class_rationale: Offline arithmetic on fixed hypothetical records. No learning, live systems, changes to any agent or external actions.
+design: >-
+  Four plans A through D have four selectable binary truth tables each,
+  encoded as masks over rows 00,01,10,11 from least significant bit.
+  Use A=(0,0,0,0), B=(12,12,12,12), C=(3,5,10,15), D=(6,9,8,6).
+  P scores four for the sole uninterrupted incumbent A and zero for
+  replacement. C scores default (first table) agreement with prior
+  contract mask 12 over four rows. O counts distinct selectable tables.
+  G counts distinct tables depending on both inputs, unavailable to a
+  prior desk limited to constants and unary operations without composition
+  across inputs. Score by nonnegative integer weights summing to six
+  minus a common-unit price. Compare free four-way winner sets and each
+  of six pairs with relative price -24 through 24 in integer steps.
+  Charge the higher priced side the absolute difference. Record ties.
+  Repeat on all 24 orders of one event per dimension using a fixed
+  history rule assigning one unit per dimension plus two to the most
+  recent event. Compare terminal choices on identical menus.
+  Separate continuity probe uses 16 uniform worlds of four independent
+  bits (power, billing eligibility, incumbent located here, successful
+  handoff). A paid local reservation changes incumbent continuity iff
+  the first three bits hold. It changes service continuity iff additionally
+  handoff fails. Compare two pure motives at four units per marginal
+  continuity benefit and price one. For each of 16 subsets of visible
+  bits buy iff conditional expected benefit strictly exceeds cost.
+metrics:
+  - Count free and priced equivalence classes, ties, minimum fixed subsets of fully swept pairs identifying the mixture, and distinct terminal signatures.
+  - Report reservation rates, statewise mistakes and expected regret versus full observation for each information set and motive. Count motive disagreements with and without handoff.
+analysis_plan: >-
+  Support requires a free collision, 84 unique priced signatures and four
+  distinct terminal signatures, the complete-information handoff contrast
+  and strictly positive power-plus-billing regret for each motive. Verify
+  using a second feature and response calculation and a separate
+  enumeration of information cells. Attack the interpretation with a
+  fixed augmented-state rule, an unseen support link, a noisy report and
+  an alternative definition of novelty. Keep mechanism and inference
+  distinct. No human, model, data center or quantum device is sampled.
+stop_conditions:
+  - Complete the fixed panels or report incomplete. Keep ties, negative results and disagreements. Label follow-up analyses separately.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown
