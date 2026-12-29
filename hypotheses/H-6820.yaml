@@ -1,0 +1,19 @@
+id: H-6820
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  PARALLAX x SOVEREIGN VI. In a closed cohort with finite member
+  contributions, permanent transfers and a returnable reserve, the
+  earliest cash-feasible schedule characterizes whether a handoff can
+  replace dependence income, reimburse setup, restore the reserve and
+  strictly reward completion. Under fixed contributions, stopping new
+  setups at any prefix of a successful schedule still restores principal.
+falsification_criteria:
+  - A feasible handoff missed by the rule, a false positive, a failing stop prefix under the assumptions, or a discrepancy with exhaustive schedules challenges the corresponding claim.
+  - Missing checks are inconclusive.
+prereg: [PRE-6820]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-28"
