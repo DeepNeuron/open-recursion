@@ -1,0 +1,39 @@
+id: PRE-6831
+hypothesis: H-6831
+risk_class: routine
+risk_class_rationale: >-
+  Offline synthetic decision tables and mathematical proofs. No human
+  data, model training, live agent, self-modification or policy change.
+design: >-
+  Use every subset of three binary grounds a,b,c ordered by inclusion.
+  Inherited vocabulary retains only a,b. All evaluators initially have
+  the same record restricted to c absent. Hold the proposed reason F and
+  verbal endorsement fixed. Enumerate all monotone binary proposals F and
+  all worlds made of a freely varying monotone reference J and monotone
+  behavioral responses L (costly) and U (convenient) with L <= U.
+  One measurement is one bit of J, L or U at one input. The binding
+  target is J=L=U=F, qualified as novel only if F splits an inherited
+  pair. Compare every proposal with every world and retain all failures.
+  Derive the unique minimum set of point checks on the matching transcript
+  by comparing single-bit rivals to the order boundary. Count the remaining
+  checks after seeing all c-absent cells. Separately reconstruct the possible
+  reference rules on every partial ternary panel of unknown, no and yes
+  answers, by enumeration and monotone closure.
+metrics:
+  - Counts of proposals, worlds, novel proposals, full and blind matches by proposal, and blind matches by warrant and action fidelity.
+  - Compare disagreement masks, one-bit rivals, boundary masks, exact certificate sizes and marginal costs.
+  - Count inconsistent, ambiguous and uniquely recoverable partial panels and compare their possible rules.
+analysis_plan: >-
+  Prove separation and its limits in Lean. For the two-of-three proposal
+  test an incentive-sensitive mimic, a rival reference with identical
+  behavior, a motive twin, and ablations removing incentive order or
+  monotonicity. Check whether paraphrases of the shared record add
+  information. Distinguish behavioral evidence from legitimacy and intent.
+stop_conditions:
+  - Exhaust both grids. No empirical inference about evaluators, no recognition of normative authority and no release authorization.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-29"
+  limitation_origin: unknown
