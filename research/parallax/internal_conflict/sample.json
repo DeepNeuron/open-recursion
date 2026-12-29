@@ -1,0 +1,6 @@
+{
+  "tick_ms": 500,
+  "through_lock": [0, 1, 0, null, null, 1, 0, 0, 0],
+  "blocked_ticks": 2,
+  "after_lock": [1, 0]
+}

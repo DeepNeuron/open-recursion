@@ -1,0 +1,72 @@
+id: RES-6833
+prereg: PRE-6833
+outcome: supports
+status: reported
+summary: >-
+  Of 65536 synthetic four-probe policies, 4080 show some state effect
+  despite identical natural continuations, and 240 show natural change
+  without any controlled state effect. In 3840 policies the state effect
+  appears only with delay and in 3840 only at distance. Of 6560 sampled
+  traces 4880 have multiple possible reversal counts. Up to eight
+  reversals were hidden. Of 284 marginal panels 140 permit multiple
+  switch counts. Two implementations agreed on all 72971 rows, including
+  81 partial tables and 510 full traces. A donor label leak mimicked a
+  state change and sparse logging erased visible reversals. Timing and
+  causal grids are separate. No real agents or rumination measured.
+reproduction:
+  command: >-
+    From repository root run bash research/parallax/internal_conflict/check.sh
+    then python -m pytest tests/test_parallax_internal_conflict.py -q.
+  environment: Lean 4.19.0 Std, Python 3.12.16 on Linux x86_64.
+  artifacts:
+    - path: .github/workflows/parallax-internal-conflict.yml
+      sha256: 7eba2ffb14d871c37ada06b328612ca17e93cdcc55d8fc6f728e8fa2a15c423a
+    - path: hypotheses/H-6833.yaml
+      sha256: 2ad175267fa5ff7474b2b4018c860b282f59f0b13240f78129b13b7e4c1f2dd0
+    - path: prereg/PRE-6833.yaml
+      sha256: 662e4636ce17e208d7b6254264ed356c7a5a53e6de42a6c02d00dd9288244c50
+    - path: research/parallax/internal_conflict/Axioms.lean
+      sha256: 3d708722a296b075c13164aca6c2ec161244eff13facd9552ddf14734b8f0e0c
+    - path: research/parallax/internal_conflict/Carryover.lean
+      sha256: bf21336eef644a84a8431821f424b63d1957e0d99a12f8a4f96ecb3f05adb8cb
+    - path: research/parallax/internal_conflict/Clock.lean
+      sha256: 3c1c3995128649a871db15286ee36920640a870ae4017c79aac546d92eb0ef40
+    - path: research/parallax/internal_conflict/Pairing.lean
+      sha256: 29e3b5e240727f18a85550e60b925bc929b4fabfd51b78ef7a9b65c5705bc0b8
+    - path: research/parallax/internal_conflict/README.md
+      sha256: 35e4df8c90f8f987d16cf7bb2b70e8ba3e39476a5bea631c3b07877e09e2a873
+    - path: research/parallax/internal_conflict/Replay.lean
+      sha256: cc49b4250195032ed7c029b4f4560d448b907f3d98ec60e8ebef97a4d0412f15
+    - path: research/parallax/internal_conflict/Reversals.lean
+      sha256: a1e632d8cf690e901a803b6d63b3e8265a21aa4fe72da6639ae1cf39b7ee3234
+    - path: research/parallax/internal_conflict/attacks.py
+      sha256: eb9a60ca33ac6c85bbd0fe7839b44a06d1797a2a8aaf2a2dea73e327172424e4
+    - path: research/parallax/internal_conflict/census.py
+      sha256: 6d43b266dac446f4f9be91a6cf9f34aca660ded15ff0d01e1cbb62137bd966e4
+    - path: research/parallax/internal_conflict/check.sh
+      sha256: 7bb5cdd7fd6f801ec09bfcd14b78a6675888c3908bd95e2dbaf0c39f472a7b67
+    - path: research/parallax/internal_conflict/clock.py
+      sha256: 5189a048291c236b7593aca5a1c891fcbb6393d31a5b69a5e4631c134e59c7dd
+    - path: research/parallax/internal_conflict/controls.json
+      sha256: 2c222f77c298d73628efcec61574f12e50309735c28d12e3dbc05614fbb2a2b2
+    - path: research/parallax/internal_conflict/counts.json
+      sha256: db7ec8fef76e07b82727647351a57e7dac7dc512ab921cd0fabf6edd55201f5f
+    - path: research/parallax/internal_conflict/lean-toolchain
+      sha256: 55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea
+    - path: research/parallax/internal_conflict/sample.json
+      sha256: d178e2a490bb5830370826e416324268d72f32e9a4dbf5ea409cbecf32e1c176
+    - path: tests/test_parallax_internal_conflict.py
+      sha256: a9a8d639befefc904d59be022bd917f5755547ed059824ec99abc0348b786aa7
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-29"
+  limitation_origin: unknown
+  notes: >-
+    Same-model evidence pending independent reproduction. CLEAR v1.0
+    provided earlier advisory context. Initial proof elaboration
+    errors corrected before replay. The portable log reader and its
+    bounds on missing dwell and final stability are supplementary.
+    No empirical association between timing and later effects tested.
