@@ -1,0 +1,70 @@
+id: RES-6830
+prereg: PRE-6830
+outcome: supports
+status: reported
+summary: >-
+  In 1054 distinct bounded laws, the partition on seven histories was
+  forced zero, one, two or three probes before law identification in
+  534, 356, 156 and 8 cases. In 5832 labeled machines there were 2056
+  immediate-bit insufficiencies. On 1306368 mapped predictions there
+  were zero errors. Ignoring the swap caused 364032 errors on 3128
+  machines. The delayed alternative caused 186624 errors on all 5832.
+  Full-information congruences agreed on every task and joint partition.
+  Task-only grouping lost protection in 10784 of 46656 combinations.
+  Zero mixed cases. A subsequent proof explains the three-state limit
+  and supplies a four-state witness outside the registered census.
+  All distributions are in counts.json. These checks assume an imposed
+  machine family, exact resets and an externally specified objection.
+reproduction:
+  command: >-
+    From repository root run bash research/parallax/emergence/check.sh
+    then python -m pytest tests/test_parallax_emergence.py -q.
+  environment: Lean 4.19.0 Std, Python 3.12.16, Linux x86_64.
+  artifacts:
+    - path: .github/workflows/parallax-emergence.yml
+      sha256: 12726020f4febc397012de4708e7adf8bb2e3e878b51fa10b79cb5a6ad815f6f
+    - path: hypotheses/H-6830.yaml
+      sha256: 459220da369fd182a592f348129734502f91a76e0080af8578a75f2760c1e0e9
+    - path: prereg/PRE-6830.yaml
+      sha256: 3aeb06fdf6b0545f379112d1d1180a9a8cf720ec7b43bce7ebe31eb4e23637ed
+    - path: research/parallax/emergence/Axioms.lean
+      sha256: 7a63da8c9bad50c8185c08770a095478a6ef87d6d75f879fe63d10679875b3d4
+    - path: research/parallax/emergence/Emergence.lean
+      sha256: e9508341ad90c9b356cd5d7a958c3cd7fe620b7dc30a8cec918e1b54aa70b6ac
+    - path: research/parallax/emergence/Limits.lean
+      sha256: e17e968fb0e2b9cc41a09f0b01ca808d7708f627e3acf6deae5de6b9ccaa5382
+    - path: research/parallax/emergence/README.md
+      sha256: 704e3a7df709c210b2d924cb01367e7092a2c560a5585d74a24671af0f5eed81
+    - path: research/parallax/emergence/Recovery.lean
+      sha256: 51381766fba29d9e2f26d4d03a1beea4994fbbe1e8a6139da04ac0d01a991b10
+    - path: research/parallax/emergence/Replay.lean
+      sha256: bc1c35ec314ce5ce231020d5589ba3f1f3b0099502d08af7301c862263c5a4c8
+    - path: research/parallax/emergence/audit.py
+      sha256: 03ec2f1a94ed6301f0cc96ed39d5b7709e45a1a5e87559cbdb73da48a4be97eb
+    - path: research/parallax/emergence/check.sh
+      sha256: 0ac0c9908707b0d9061f50ce4a47b81758342b14f8cf5ae923f65b477d6c9c73
+    - path: research/parallax/emergence/counts.json
+      sha256: 6d2552756ef4bd8992dc80cba054c050c829194317cc26624c66d417bb7b8009
+    - path: research/parallax/emergence/decisions.txt
+      sha256: 1d669cdce5b7e5f7d82ebb4ba04cbf11f83315a0eba0215d37c0c2fb905f90d2
+    - path: research/parallax/emergence/experiment.py
+      sha256: 06c4fba5604c5786e330f5b0cbc385fd13b10251eb12b6c205b7edfdaf60c771
+    - path: research/parallax/emergence/lean-toolchain
+      sha256: 55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea
+    - path: tests/test_parallax_emergence.py
+      sha256: 860e29d95ddccb6e079ddaa26df704a41a1eec8fb12b657e74e39aef6ed34506
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-29"
+  limitation_origin: unknown
+  notes: >-
+    Same-model evidence pending independent reproduction. CLEAR v1.0
+    motivated retrospective review only. Probe paths and quotient
+    predictions fixed in commit 534693223ab22371f91c3a19efbbdfb12a349784.
+    No external sampling or evaluator calibration performed. Initial Lean
+    elaboration errors corrected, all 14 declarations checked. Four
+    existing full-history tests failed locally on the shallow snapshot
+    in test_revision_identity.py and test_rejected_submissions.py.

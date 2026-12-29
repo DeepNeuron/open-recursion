@@ -1,0 +1,42 @@
+id: PRE-6830
+hypothesis: H-6830
+risk_class: routine
+risk_class_rationale: >-
+  Finite synthetic tables, offline mathematical checks and proofs.
+  No model training, live agents, self-modification or release decision.
+design: >-
+  Enumerate all 3^6 ordered transition tables on states 0,1,2 with
+  reset 0, two buttons a,b and eight binary task readouts. Include
+  unreachable states. The investigator may query only final task bits
+  from reset through length four, including the empty word. Enumerate
+  possible answer tables from the size bound and deduplicate. At each
+  node choose a question minimizing the larger surviving table count,
+  breaking ties by length then lexicographically. Stop at one table.
+  Track first unanimity on the equality partition of histories through
+  length two by continuation profiles through length two. Compare with
+  the inherited current answer. Construct a quotient predictor from
+  the recovered table. Freeze before scoring every length five through
+  seven word in a lab with known swapped buttons. Attack by ignoring
+  the swap and by an out-of-class twin flipping the answer at length
+  five only. Cross each machine with all eight protected binary readouts
+  on the same states. Recover the second channel separately with the
+  same procedure and intersect the two equivalences.
+metrics:
+  - Distinct tables, distribution of stop depths and first partition unanimity, and frequency of strict leads on the deduplicated grid.
+  - Per labeled machine compare history partitions for task and joint answers with a separate full-information calculation in Lean. Count immediate-bit insufficiency and protected losses including mixed cases.
+  - Exact held-out errors by condition on the labeled grid. Retain all failures and freeze a replayable decision record for later third-party sampling.
+analysis_plan: >-
+  Prove a stability criterion for continuation predictions and an
+  identification boundary in Lean. Distinguish partition identification
+  from readout recovery. Check whether the four-step horizon can be
+  shortened, whether challenge information was lost versus ignored,
+  and whether an incorrect state bound can evade the probe policy.
+  Use no external labels to choose a split or intervention.
+stop_conditions:
+  - Exhaust the fixed grid. Report mismatches, missing checks and negative controls. No inference of psychological novelty, legitimacy or evaluator calibration.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-29"
+  limitation_origin: unknown

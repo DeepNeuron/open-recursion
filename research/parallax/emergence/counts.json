@@ -1,0 +1,29 @@
+{
+  "delayed_errors": 186624,
+  "delayed_failed_machines": 5832,
+  "forced": {
+    "8": 108,
+    "9": 412,
+    "10": 490,
+    "11": 44
+  },
+  "ignored_errors": 364032,
+  "ignored_failed_machines": 3128,
+  "immediate_insufficient": 2056,
+  "lead": {
+    "0": 534,
+    "1": 356,
+    "2": 156,
+    "3": 8
+  },
+  "mapped_errors": 0,
+  "mapped_failed_machines": 0,
+  "mixed": 0,
+  "protected_loss": 10784,
+  "stop": {
+    "9": 48,
+    "10": 850,
+    "11": 156
+  },
+  "tables": 1054
+}
