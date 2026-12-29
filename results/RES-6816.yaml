@@ -1,0 +1,64 @@
+id: RES-6816
+prereg: PRE-6816
+status: reported
+outcome: supports
+summary: >-
+  A fixed-target handoff is feasible exactly when the population,
+  conversion rate, terminal seat count and cumulative budget
+  conditions hold under an upfront stock and fungible seats.
+  Early conversion attains the minimum cost. One shared fallback can
+  pass every isolated test yet fail concurrent demand. Identical
+  emergency service and spending can precede opposite exit outcomes.
+  Common control, revocation, inadequate uncommitted funds and early
+  withdrawal can negate a nominal guarantee. All 20160 target rows
+  and 4032 global rows agreed. Among 2574 feasible instances, 452
+  strictly benefited from converting beyond the minimum shortfall.
+  These are synthetic grid counts. No empirical or intent claim.
+reproduction:
+  command: >-
+    bash research/parallax/benevolent_monopoly/check.sh &&
+    python -m pytest tests/test_benevolent_monopoly.py -q
+  environment: >-
+    Linux x86-64, Lean 4.19.0 Std and Python 3.12.16. Registration
+    commit c614f36380c40cc102479fa12040df28abec7710.
+  artifacts:
+    - path: .github/workflows/parallax-benevolent-monopoly.yml
+      sha256: e63d7310ba5493f56f42be10935b9cc36b3d2fe9401eaaa6b297457e6b5b464c
+    - path: hypotheses/H-6816.yaml
+      sha256: 9e7f96ecf982bc6f719335af9338bbcba7e905db20302029516c9813ada6031e
+    - path: prereg/PRE-6816.yaml
+      sha256: 5dd6c83570008faca514348676bd36e04f6303c542f5d48d888b5f1b30fe7181
+    - path: research/parallax/benevolent_monopoly/Bridge.lean
+      sha256: 25f887b357e778a7d6c80e64dd4f0dbbba10d608c10b16fb01ad6e108061867e
+    - path: research/parallax/benevolent_monopoly/Dependence.lean
+      sha256: 1dfdd7b017d6e5afd11868592f8a4d9e627084bdc677dc33d0cb7e561d85947a
+    - path: research/parallax/benevolent_monopoly/Exit.lean
+      sha256: cae73bf101470d13fb3c5553e56f5ba985fdacc4c61ea7cfd97cda99d5afd037
+    - path: research/parallax/benevolent_monopoly/Marginal.lean
+      sha256: bc1f57892cb9ec6b7761205ca8d727657608a1d2048ddc1da16b13ec504d6b3f
+    - path: research/parallax/benevolent_monopoly/README.md
+      sha256: e69dd62dce59802bb5cd0c44e586b96e1ff4f18cdc0e21885dc715aa279fe10e
+    - path: research/parallax/benevolent_monopoly/Replay.lean
+      sha256: 9cafed3a1478c2c838cb058441c9359baeefb05e82868fa86bffb4c14b785550
+    - path: research/parallax/benevolent_monopoly/check.sh
+      sha256: c72a9e3a6309aa9ea8bd071c9b1a5a4ab68ec1f269910a4259d8f04ffa5a772e
+    - path: research/parallax/benevolent_monopoly/counts.json
+      sha256: 9bf3c347bd75247e222a1c109325b98166cb749b468f1b74688c52f50d687e74
+    - path: research/parallax/benevolent_monopoly/lean-toolchain
+      sha256: 55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea
+    - path: research/parallax/benevolent_monopoly/ledger.py
+      sha256: bc3ffececc9535bb08762d946a5b24aef291ea610422c8033551bd4716bef4a5
+    - path: results/RES-6817.yaml
+      sha256: 1934a5639dc6067c44fff928f6b9d503145cac01c026645fe271891e35c22b7e
+    - path: tests/test_benevolent_monopoly.py
+      sha256: db2576b2310743687647bb94383243e242eb91abc14175fa5c5609d54644e4d4
+deviations_from_prereg:
+  - Added supplementary proofs of the marginal savings rule, withdrawal at any date and a counterfactual distinction between created and inherited dependency, plus an early-exit grid. No changes to registered endpoints.
+  - The preliminary tie expectation was corrected as recorded in RES-6817.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-28"
+  limitation_origin: unknown
+  notes: Same author for both implementations. Independent reproduction pending.
