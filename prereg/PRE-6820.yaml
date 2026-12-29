@@ -1,0 +1,39 @@
+id: PRE-6820
+hypothesis: H-6820
+risk_class: routine
+risk_class_rationale: >-
+  Offline synthetic cohort arithmetic only. No transactions, live
+  agents, participant interventions or institutional changes.
+design: >-
+  Initially n dependent members are served under a funded baseline.
+  Each independent member contributes b from real savings in every
+  subsequent period through H. Replace the provider's lost margin r
+  per period, then pool the remainder. At period end reimburse k per
+  verified new setup, at most c setups per period. No borrowing beyond
+  initial member reserve W. Return W by H and pay a completion premium
+  exceeding tolerance e in integer units. For b at most r a positive
+  premium cannot be funded. Otherwise maximize conversions at every
+  step subject to cash, capacity and remaining need. Compare minimum
+  W for full success and for the unconstrained earliest schedule.
+  Use n=1..5, H=0..6, c=0..3, r=0..2, b=0..5, k=0..3 and e=0..1.
+  Lean searches W from 0 through k*n. Python enumerates legal paths
+  and computes peak deficits from receipts and disbursements. For
+  every terminally successful path check permanent stops at every
+  prefix with existing commitments continuing to H.
+metrics:
+  - Paired minimum reserves, impossibility, zero reserve, strict saving over the fastest schedule, eligible paths and halted-prefix failures.
+analysis_plan: >-
+  Prove the feasibility rule, finite return of principal under
+  interrupted deployment and incentive margin in Lean. Attack with
+  insufficient surplus, zero seed, ties, partial rollout and broken
+  commitments. Distinguish cash availability from net value and
+  completion incentives from repayment. Both implementations have
+  one author. Preserve failures and avoid empirical extrapolation.
+stop_conditions:
+  - Synthetic tests and proofs only. No live funding, allocation or governance change.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-28"
+  limitation_origin: unknown

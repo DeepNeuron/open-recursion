@@ -1,0 +1,66 @@
+id: RES-6820
+prereg: PRE-6820
+status: reported
+outcome: supports
+summary: >-
+  Earliest affordable reinvestment characterizes a closed handoff with
+  returnable principal. All 20160 reserve pairs agreed. Of these,
+  14538 were impossible and 1620 needed zero reserve. In 2164 cases
+  the least seed was strictly below the reserve needed for the fastest
+  physical schedule. Across 115779 qualifying schedule instances,
+  736759 permanent stops had no liquidity or repayment failures.
+  Existing commitments must continue through the deadline. Default
+  and arbitrary late spending can break repayment. Additional theory
+  gives existence for some finite agreed horizon, even with a fixed
+  success fee, exactly when capacity is positive, member receipts
+  exceed replacement margin and seed covers one setup for positive n.
+  These synthetic results assume already funded baseline service.
+reproduction:
+  command: >-
+    bash research/parallax/rescue_pool/check.sh &&
+    python -m pytest tests/test_rescue_pool.py -q
+  environment: >-
+    Linux x86-64, Lean 4.19.0 Std and Python 3.12.16.
+    Registration commit abbc02bc903f8fd664485e6b8fc94f30a6d5a31f.
+  artifacts:
+    - path: .github/workflows/parallax-rescue-pool.yml
+      sha256: 31c52de3aa0d1f7c2edf1a74f86a465109edd5b23914ad53c41892534540f08d
+    - path: hypotheses/H-6820.yaml
+      sha256: 5376189717147ba7ca05c84056f70788514a118533d5770c45feb2d030d5f5a9
+    - path: prereg/PRE-6820.yaml
+      sha256: 4efe1aece596cbec34d4c24592ddd4ee60a46ad0d47ed73786fe75ed1c29606f
+    - path: research/parallax/benevolent_monopoly/Bridge.lean
+      sha256: 25f887b357e778a7d6c80e64dd4f0dbbba10d608c10b16fb01ad6e108061867e
+    - path: research/parallax/rescue_pool/Contract.lean
+      sha256: 6be7a3d10abd9d97be5f24be6abafdbb976581bf2928a49859248d110d40d21d
+    - path: research/parallax/rescue_pool/Horizon.lean
+      sha256: 737e531245f6b5dd43024812c41964d274f00fe4ae3c8b7548b77060cb7127cf
+    - path: research/parallax/rescue_pool/Pool.lean
+      sha256: f718b0cd77f98c7b18abd5d8dfc084c82d7ee7753cd50c0331b2d37cea28d5a7
+    - path: research/parallax/rescue_pool/README.md
+      sha256: e1223d123205e977f30ff92e7e3c7224d064e4539f43557b6302f625bbbef11c
+    - path: research/parallax/rescue_pool/Replay.lean
+      sha256: 53cf90bcad20d023998285f6e180768c62cf089fa9e6d05fa9801eced0493182
+    - path: research/parallax/rescue_pool/check.sh
+      sha256: 2c447bbe595e25effa94f8bc5fb0c44f7a9acb7a2564d9792a15c9a602f0c05d
+    - path: research/parallax/rescue_pool/counts.json
+      sha256: 7001d89b612f636d6b3ca66162c2bb79a45ed06cc06da498197c96fbcf6dcd66
+    - path: research/parallax/rescue_pool/lean-toolchain
+      sha256: 55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea
+    - path: research/parallax/rescue_pool/ledger.py
+      sha256: a6341d6db97e43ce9711d3c3cf8c686ed0941ce0355416abeecc996215d12e68
+    - path: tests/test_rescue_pool.py
+      sha256: c5aa6b439777768bbc5ce8cad6663c70c5f0b9e4739fe2ea155ebc104375eebf
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-28"
+  limitation_origin: unknown
+  notes: >-
+    Proofs and both calculations share one author. Independent
+    reproduction pending. Horizon.lean adds post-registration theory
+    without altering the fixed-horizon study or metrics.
+    Validation found missing limitation_origin metadata in H-6820.
+    The result commit adds this field only. PRE-6820 is unchanged.
