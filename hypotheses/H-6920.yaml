@@ -1,0 +1,21 @@
+id: H-6920
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  In the specified mixture of future capabilities, a one-bit encoder
+  inferred from 28 noisy past pair observations will beat both no memory
+  and the uniform balanced one-bit control by more than one net credit
+  per case on average. On the exact panel of crossing triples it will
+  lose to the same balanced control. Separately, a nontrivial epistemic
+  loop and surprise relative to two predictors can coexist with zero
+  revealed willingness to pay in either direction.
+falsification_criteria:
+  - Refute the transfer conjunction if either margin is at most one or the strict reversal fails.
+  - Refute the separate constructed dissociation if no registered neutral witness exists.
+prereg: [PRE-6920]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown
