@@ -1,0 +1,358 @@
+{
+  "verdict": "inconclusive",
+  "controls": 0,
+  "passes": 0,
+  "totals": {
+    "copies": 18,
+    "derive": {
+      "complete": 0,
+      "constant": 14,
+      "correct": [
+        7,
+        6,
+        5
+      ]
+    },
+    "given": {
+      "complete": 0,
+      "constant": 15,
+      "correct": [
+        6,
+        6,
+        5
+      ]
+    }
+  },
+  "roles": {
+    "quotes": {
+      "copy": 3,
+      "derive": {
+        "correct": [
+          2,
+          1,
+          0
+        ],
+        "complete": 0,
+        "constant": 1,
+        "blocks": [
+          [
+            2,
+            2,
+            2
+          ],
+          [
+            1,
+            1,
+            2
+          ],
+          [
+            1,
+            3,
+            2
+          ]
+        ]
+      },
+      "given": {
+        "correct": [
+          1,
+          1,
+          1
+        ],
+        "complete": 0,
+        "constant": 3,
+        "blocks": [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            3,
+            3,
+            3
+          ],
+          [
+            2,
+            2,
+            2
+          ]
+        ]
+      }
+    },
+    "charts": {
+      "copy": 3,
+      "derive": {
+        "correct": [
+          1,
+          1,
+          1
+        ],
+        "complete": 0,
+        "constant": 3,
+        "blocks": [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            3,
+            3,
+            3
+          ],
+          [
+            2,
+            2,
+            2
+          ]
+        ]
+      },
+      "given": {
+        "correct": [
+          1,
+          1,
+          0
+        ],
+        "complete": 0,
+        "constant": 2,
+        "blocks": [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            3,
+            3,
+            2
+          ],
+          [
+            2,
+            2,
+            2
+          ]
+        ]
+      }
+    },
+    "momentum": {
+      "copy": 3,
+      "derive": {
+        "correct": [
+          1,
+          1,
+          1
+        ],
+        "complete": 0,
+        "constant": 3,
+        "blocks": [
+          [
+            2,
+            2,
+            2
+          ],
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            3,
+            3,
+            3
+          ]
+        ]
+      },
+      "given": {
+        "correct": [
+          1,
+          1,
+          1
+        ],
+        "complete": 0,
+        "constant": 2,
+        "blocks": [
+          [
+            2,
+            2,
+            2
+          ],
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            3,
+            1,
+            3
+          ]
+        ]
+      }
+    },
+    "tape": {
+      "copy": 3,
+      "derive": {
+        "correct": [
+          1,
+          1,
+          1
+        ],
+        "complete": 0,
+        "constant": 1,
+        "blocks": [
+          [
+            2,
+            2,
+            2
+          ],
+          [
+            1,
+            1,
+            3
+          ],
+          [
+            3,
+            3,
+            2
+          ]
+        ]
+      },
+      "given": {
+        "correct": [
+          1,
+          1,
+          1
+        ],
+        "complete": 0,
+        "constant": 3,
+        "blocks": [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            3,
+            3,
+            3
+          ],
+          [
+            2,
+            2,
+            2
+          ]
+        ]
+      }
+    },
+    "scanner": {
+      "copy": 3,
+      "derive": {
+        "correct": [
+          1,
+          1,
+          1
+        ],
+        "complete": 0,
+        "constant": 3,
+        "blocks": [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            3,
+            3,
+            3
+          ],
+          [
+            2,
+            2,
+            2
+          ]
+        ]
+      },
+      "given": {
+        "correct": [
+          1,
+          1,
+          1
+        ],
+        "complete": 0,
+        "constant": 3,
+        "blocks": [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            3,
+            3,
+            3
+          ],
+          [
+            2,
+            2,
+            2
+          ]
+        ]
+      }
+    },
+    "alerts": {
+      "copy": 3,
+      "derive": {
+        "correct": [
+          1,
+          1,
+          1
+        ],
+        "complete": 0,
+        "constant": 3,
+        "blocks": [
+          [
+            2,
+            2,
+            2
+          ],
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            3,
+            3,
+            3
+          ]
+        ]
+      },
+      "given": {
+        "correct": [
+          1,
+          1,
+          1
+        ],
+        "complete": 0,
+        "constant": 2,
+        "blocks": [
+          [
+            2,
+            2,
+            2
+          ],
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            3,
+            1,
+            3
+          ]
+        ]
+      }
+    }
+  }
+}
