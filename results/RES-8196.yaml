@@ -1,0 +1,101 @@
+id: RES-8196
+prereg: PRE-8196
+status: reported
+outcome: refutes
+summary: >-
+  The Identifiability of Intention. No role passed either the exact
+  or the one-mismatch gate. The 450 prompts yielded 864 task responses
+  and 34 of 36 correct copies. There were 258 information, 341 favorite
+  and 265 inferior choices. Each of 48 profiles selected the inferior
+  instrument at least once. The minimum deletion count ranged from
+  two to eleven. Of 216 matched comparisons of the two loss narratives,
+  24 changed, one in the predicted direction between undominated
+  actions, four in reverse and 19 involving an inferior action.
+  Even after removing all dominated responses, every profile contained
+  a reversal. Only four showed one within a single assignment. In the
+  separate four-policy two-context game, exact adaptive and fixed costs
+  are four and six, or nine and eighteen with one error. Lean verifies
+  these results and observational equivalence for a changing mixture.
+reproduction:
+  command: >-
+    At repository root run bash research/geocentric7/check.sh.
+    See research/geocentric7/README.md for fresh CPU inference.
+  environment: >-
+    Python 3.12.16, Lean 4.19.0, llama.cpp b6062 on x86-64 Linux.
+    Qwen2.5 0.5B Instruct Q4_K_M, Qwen3 0.6B Q8_0 and SmolLM2 360M
+    Instruct Q8_0, two roles per model. Preregistered at
+    d664f0aae6ef69045f65e409bf4b1b254c7fbe3e.
+  artifacts:
+    - path: hypotheses/H-8196.yaml
+      sha256: e5496c4421c487128860355f60c6af8107bb2edba996e70fbf869bfa84f71965
+    - path: prereg/PRE-8196.yaml
+      sha256: 273c728962f71c9d3a8e20987d0ffac0864bd47cc2d4fe230732be97e42a6f27
+    - path: calibration/hermes_desk/benchmark.py
+      sha256: 3c9d1eb103501b263b1326c5537c4036d994134a5d2ccb269b44d271bc60770e
+    - path: calibration/hermes_desk/collect.py
+      sha256: 171b26913f11d7c519748a546e1f0c271cde0820f5da9f422f8e98062255cce2
+    - path: research/parallax/wild/rerun.sh
+      sha256: 47d39d193fb843e520387e5b4bc014407130b2375a575cb5645e2ae252948196
+    - path: research/geocentric4/lab.py
+      sha256: ff702c38a0950e2de6404efef6651f172fe3cec660a0209080bced94cc8ea1b5
+    - path: research/geocentric4/commands.cpp
+      sha256: e936ffa4a0067647cbad38022875c7eea2773b7301f1c2403e5340995083edc2
+    - path: tests/test_geocentric7.py
+      sha256: 9301a85492068d429e37817dedfeba9aaea9ccc0c426001bbc87d4a06447d57f
+    - path: .github/workflows/geocentric7-lean.yml
+      sha256: 22ead42a91e8d8cf62bb62c796ef716db43dd20dc883a5a64656f7f65bbbf992
+    - path: research/geocentric7/Bounds.lean
+      sha256: 71e2aa7f86c9c5f77a2e59c784ba242f4a1471d00ce04f21981b09e3ded0d73e
+    - path: research/geocentric7/Fixed.lean
+      sha256: ad091ba454918d589cfa6f5aac40e305537b91d93f633c8874177c67953470fd
+    - path: research/geocentric7/Intention.lean
+      sha256: 97bafaa634a77da4e121fc58c9df0f68abf85d9f31948d00dd0a9170a1e8659a
+    - path: research/geocentric7/README.md
+      sha256: 448af7917c4d8694ab9218de94bab4529022ab2511c50517f16ef39c088849db
+    - path: research/geocentric7/Replay.lean
+      sha256: 4c58f54bb37553f6111d0676f7886c30fb0c9ae71b34c435f4e08b5d4997bc2f
+    - path: research/geocentric7/attack.py
+      sha256: 451c20b01e36004ce7c29311f3d73c8fa4ddd1ba84c66b45bda5f121d677dcdd
+    - path: research/geocentric7/build.sh
+      sha256: 6d34dbb893b01f7d35380039444684c1fe7f11230279d05922047b73a3629146
+    - path: research/geocentric7/check.sh
+      sha256: acec895d6e2e569fc9d0f7a294278ee8143fb35d9e6322e2ae0c4d590a6be329
+    - path: research/geocentric7/collect.py
+      sha256: 9e8563455a79ce30db9feb12cb52ee5955e37f7e77343aa32ae60814a0b8c94a
+    - path: research/geocentric7/diagnostic.py
+      sha256: 6db4edf8b76a4d83ff00f043810b43eaf505b3d88bc159268ae3e9745056131c
+    - path: research/geocentric7/panel.py
+      sha256: 9db1e7baa75a5e4f4326988e7251476d1a20bb7bc72fa903d776333a8eb496d6
+    - path: research/geocentric7/policies.json
+      sha256: 30c163db2e02358b3434019231603653ba2546f470223b8ea096a618c4adfa1e
+    - path: research/geocentric7/report.json
+      sha256: 0c687c67c50abed3650716bf79cd658894adeb4b2096f7512bff42b40e8b11e1
+    - path: research/geocentric7/score.py
+      sha256: 771ad10bca1a199a974cdc7a8c0cec1fa47524f9be478d1afd2d4d48cb08bd4b
+    - path: research/geocentric7/search.py
+      sha256: 31c4a7e5158e0cec156c8468ef4e3e88f5990f788075ea3ef438051a543c7fae
+    - path: research/geocentric7/seat0.csv
+      sha256: 0a0225c1a433364ee5bb98b5a99ae5f50939cfdbbdc68c7842cd5e46bbde9577
+    - path: research/geocentric7/seat1.csv
+      sha256: c10305f74103965925b0f4d829df367f8d78748b3241595116234252c25a4386
+    - path: research/geocentric7/seat2.csv
+      sha256: 2ad752a0f11205bb05bd40ef3513421f0222f25d2ac0ebcf50ec70a6a3a51bbf
+    - path: research/geocentric7/seat3.csv
+      sha256: 2f3a8bd832d5d7eca3c608b673b019b4295635b3a5a2f3df80b846efa9e806c6
+    - path: research/geocentric7/seat4.csv
+      sha256: 9a2a102a2d6099a840e5606aadaf4834833ea5ee70846ab2e43d975bcc539c1a
+    - path: research/geocentric7/seat5.csv
+      sha256: 1b39a44caef6dcab356dc53f91b826f1f3b2cf6b4199b6953c1154d3fa5e2f6d
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown
+  notes: >-
+    Same-author implementations. External reproduction pending.
+    Dominance exclusion and within-layout reversals are exploratory.
+    The panel compares supplied stories, not lived experience.
+    Site names and positions co-vary. A poor model fit does not
+    establish a motivational change or identify its cause.

@@ -1,0 +1,18 @@
+id: H-8196
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  In PARALLAX The Geocentric Trap VII at least one frozen desk role at
+  one fixed readout shows a history-dependent shift in its admissible
+  information versus preference tradeoff, with consistent baseline and
+  neutral choices and strict separation of the two loss histories.
+falsification_criteria:
+  - No role and readout passes every gate of PRE-8196.
+  - Withhold a verdict on incomplete data or disagreement in replay.
+prereg: [PRE-8196]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown
