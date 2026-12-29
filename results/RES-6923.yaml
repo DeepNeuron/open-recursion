@@ -1,0 +1,67 @@
+id: RES-6923
+prereg: PRE-6923
+status: reported
+outcome: refutes
+summary: The joint prediction fails under the received-message criterion. Across the
+  cycle, six-rhombus patch and complete graph, no messages gave 3-3 on every run.
+  Both signs archived yielded equal means of 1/2 with unanimity in 15%, 15.9722% and
+  18%. Hearing only P raised full-cohort P shares to 1273/1920, 68939/103680 and 671/1000
+  respectively, with exactly reflected E-only histograms. Conditioning on a surviving
+  port gave 100% P when defined even without contact. Immediate majority feedback
+  gave equal mass to both extremes and nothing else. Every decision followed the first.
+  No strict reversal at fixed received sign was reachable on any graph, even across
+  starts and orders. Reversals at fixed silence were reachable on all three. The two
+  algorithms agreed on all 300 conditional histograms. See census.json for all counts,
+  imbalances and undefined runs. Exploratory delayed feedback produced reversals at
+  fixed received sign on all three graphs, also explained by a fixed score on augmented
+  state. A separate exploratory sweep of 27449 simple undirected six-vertex graphs
+  without isolates bounded the P-only share between 65% and 67.1%. See attacks.json,
+  geometry.json and README.md for witnesses and limits.
+reproduction:
+  command: From the repository root run bash research/parallax/why_care/check.sh.
+    See the adjacent README.md for definitions and proof scope.
+  environment: Linux x86_64, Python 3.12, tools/requirements.txt, Lean 4.19.0 Std.
+  artifacts:
+  - path: .github/workflows/why_care.yml
+    sha256: ed6df747e5d7061cf97ba6da24afc27d863529fd48d5a9773f95a0c22f22c4ee
+  - path: hypotheses/H-6923.yaml
+    sha256: 5869eef7fbfe328441e9c1f8cea3586f07e5d971eef395126c41032b5cf11a8e
+  - path: prereg/PRE-6923.yaml
+    sha256: 6cc0688693e09c42cf2278f0c891aa01571c178246d37807b14e52902b1b93e7
+  - path: research/parallax/why_care/README.md
+    sha256: 0479e4c3545948469fa86005a56d09afe3f86c7548920fd0ca9844469a7713b0
+  - path: research/parallax/why_care/WhyCare.lean
+    sha256: 90e3b5687d5ad38e230ec68e4c8f4eb3001f86683c4588717713b02369803f69
+  - path: research/parallax/why_care/attacks.json
+    sha256: 8b2599035af16362da628b5dc7c518bb03e46775576817fe3681cbb0d613df90
+  - path: research/parallax/why_care/attacks.py
+    sha256: 03f101e6da9e6ad4a0483fd012feb9afb9a43b1d695617b103c23c5ab9161497
+  - path: research/parallax/why_care/census.json
+    sha256: a39bf79f8aa8605c6293841927af43668e32c15d539aac9325335450a75bc328
+  - path: research/parallax/why_care/census.py
+    sha256: 0bf768ddb8e44ff737e06c17a41a07c8094010c63f88661433abccacac92be77
+  - path: research/parallax/why_care/check.sh
+    sha256: 5127b894e50cec5b84337cbc70aacd9d08eca046617d48177b63f70fc9911349
+  - path: research/parallax/why_care/geometry.json
+    sha256: c19b34c77a8f9c477dcca6b78efabf0be9531f37377e4036ef0ba0c7a6006aff
+  - path: research/parallax/why_care/geometry.py
+    sha256: 07b0379c1aa6dfd212bde8875b5d82e27c1ddc7496ca1ef9df414b4f201dfb44
+  - path: research/parallax/why_care/patch.py
+    sha256: 27e4579d3ec929f138bd8f7153a9a77cd42e762098ec476821f4576a8e957235
+  - path: research/parallax/why_care/verify_geometry.py
+    sha256: 55eb1daea2890056cb5b1589fac40394280ecbb6622aaee3fcabf03f7c92b1d0
+  - path: tests/test_why_care.py
+    sha256: a99ad27025df9789b678ac50a05d480e5bedcdbb0b17c1d6308b0c3c1452eba9
+deviations_from_prereg:
+- The term observed peer was ambiguous about silence. The primary reversal test requires
+  a received sign. The fixed-silence alternative is also reported. Delayed feedback
+  and the graph sweep were added after the initial failure and are exploratory.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown
+  notes: Registered in f31f1395c7be7151fef63483eafe3936b2086ba4 before enumeration.
+    Author-run methods with shared assumptions. No external replication or claim of
+    felt experience.
