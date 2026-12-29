@@ -1,0 +1,40 @@
+id: PRE-6811
+hypothesis: H-6811
+risk_class: routine
+risk_class_rationale: >-
+  Synthetic Boolean tables and exact arithmetic only. No training, real
+  subjects, external agents, deployment or changes to prior studies.
+design: >-
+  A world is fixed before play. The agent sees a signal and its own
+  actions, with no further world information before commitment. For n
+  binary moves, require each single-coordinate flip with other moves fixed
+  to reverse the terminal bit in each world. Prove the parity classification
+  on each length and compare with robust target enforcement using a single
+  signal-dependent plan of length n across all worlds. Test two orientations
+  under hidden and revealed signals, the zero horizon, a late signal, a
+  pre-deadline correction and randomized play against a fair hidden bit.
+  Enumerate every Boolean truth table on n=0 through 4 moves. Compare
+  edge tests to the two parity orientations. For n=1 through 6 compare
+  all four maps from two worlds to two signals, every pair of n-bit plans
+  indexed by signal and both worlds. Compute both terminal bits and
+  classify each policy as forcing 0, forcing 1 or neither.
+  Separately take the running count of ones in the first n actions
+  divided by (n+1)^2. Test the effect of one flip on every later finite
+  prefix and the uniform zero limit. Contrast a non-vanishing effect.
+metrics:
+  - Counts of tables satisfying universal flipping by dimension and mismatched rows.
+  - Counts of policy pairs by forced target or neither and mismatched rows.
+  - Exact finite influence, guaranteed target feasibility and the scaled convergence bound.
+analysis_plan: >-
+  Use Lean for general statements and a separate Python enumeration compared
+  row for row to Lean on both finite grids. Distinguish controllability
+  from reachability and a limiting statistic from any finite endpoint.
+  Preserve failures. Both implementations share an author.
+stop_conditions:
+  - Stop at offline proofs and synthetic checks. No claims of independent human reproduction.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-28"
+  limitation_origin: unknown

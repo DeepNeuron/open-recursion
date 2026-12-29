@@ -1,0 +1,21 @@
+id: H-6811
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  In a binary decision sequence, changing any one action can flip the
+  actual terminal bit in every context and every fixed world, while no
+  policy using the available observations guarantees either bit across
+  compatible worlds. Universal flipping forces parity up to an orientation.
+  At positive horizon both targets are enforceable exactly when orientation
+  is constant within each observation class. Separately, effects can
+  persist at every finite time yet vanish in the limit in one known world.
+falsification_criteria:
+  - A counterexample under the specified information, intervention or convergence semantics refutes the affected assertion.
+  - Any disagreement between exhaustive calculations requires investigation. Missing checks are inconclusive.
+prereg: [PRE-6811]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-28"
+  limitation_origin: unknown
