@@ -1,0 +1,22 @@
+{
+  "ambiguous_pairs": 140,
+  "full_traces": 510,
+  "marginal_pairs": 284,
+  "max_hidden": 8,
+  "partial_tables": 81,
+  "policies": {
+    "any_interaction": 64240,
+    "natural_change": 61440,
+    "natural_only_external": 240,
+    "only_when_context_carried": 3840,
+    "opposed_state_signs": 27120,
+    "state_no_external": 240,
+    "state_only_far": 3840,
+    "state_only_later": 3840,
+    "state_without_natural": 4080,
+    "total": 65536,
+    "unchanged_everywhere": 16
+  },
+  "reversal_count_ambiguous": 4880,
+  "sampled_traces": 6560
+}

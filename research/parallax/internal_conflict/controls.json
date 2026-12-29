@@ -1,0 +1,70 @@
+{
+  "cells": {
+    "cancellation": [
+      0,
+      1,
+      1,
+      0
+    ],
+    "donor_tag_leak": [
+      0,
+      1,
+      0,
+      1
+    ],
+    "external": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "ignored": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "joint_gate": [
+      0,
+      0,
+      0,
+      1
+    ],
+    "retained": [
+      0,
+      1,
+      0,
+      1
+    ]
+  },
+  "reader_checks": 6560,
+  "sample": {
+    "blocked_ms": 1000,
+    "elapsed_ms": 4000,
+    "entries_range": [
+      2,
+      3
+    ],
+    "final_stable_ms": [
+      1000,
+      1000
+    ],
+    "losing_dwell_ms": [
+      1000,
+      2000
+    ],
+    "missing": 2,
+    "observed_switches": 4,
+    "post_lock_observed_edits": 2,
+    "returns_range": [
+      2,
+      3
+    ],
+    "switches_min_max_step": [
+      4,
+      6,
+      2
+    ],
+    "unblocked_ms": 3000
+  }
+}

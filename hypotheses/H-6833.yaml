@@ -1,0 +1,21 @@
+id: H-6833
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  PARALLAX XIII. A rejected reason can alter future choices through
+  retained state while the initial action is identical. Paired natural
+  continuations alone cannot locate that effect. Swapping retained
+  state and external context separates the controlled effects under
+  explicit isolation assumptions. Latency and provisional reversals
+  need not identify them. Missing samples admit sharp reversal bounds,
+  and unpaired marginal counts can hide individual switching.
+falsification_criteria:
+  - Any counterexample within the stated assumptions, missed attainable count or comparison discrepancy refutes the affected claim.
+  - Incomplete comparisons leave that part inconclusive.
+prereg: [PRE-6833]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-29"
+  limitation_origin: unknown
