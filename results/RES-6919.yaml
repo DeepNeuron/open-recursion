@@ -1,0 +1,68 @@
+id: RES-6919
+prereg: PRE-6919
+status: reported
+outcome: supports
+summary: Both predictions held on the sole logged calibration, rank 10968 in run 52443897313.
+  Full, present, option and dormant achieved zero initial gross regret. Their new
+  gross regrets were 0, 16, 12 and 0 per case. Net utilities were 4, -3, -2 and 5.
+  Dormant read in all 32 cases and beats full by construction at these prices. Free,
+  late and unavailable reads give dormant 10, -6 and -6. The equal-cost ab control
+  earned 2. All 64350 direct vs cell comparisons agreed. Across 12870 balanced laws
+  the primary held 11172 times and the option prediction held 5268 times. Option wins,
+  ties and losses against ab were 3020, 6830 and 3020. Option's mean net fell below
+  present. A useless signal and a universally winning action each eliminated gross
+  differences. The README and report preserve the other controls. Exploratory checks
+  distinguish blind gambling from guaranteed routing, price the probability of arrival,
+  and find that a 3+5 split within each route maximizes mean gross among fixed route-preserving
+  two-bit partitions. No empirical claim about physical instruments.
+reproduction:
+  command: From the root run bash research/parallax/irreversibility/check.sh. See
+    the adjacent README.md for the original external draw and proof scope.
+  environment: Linux x86_64, Python 3.12, tools/requirements.txt, Lean 4.19.0 Std.
+  artifacts:
+  - path: .github/workflows/irreversibility.yml
+    sha256: e3fa69c7f4f6a316ce74d7fa6e4357eb26e1aa2bd38524082b48866537f54346
+  - path: hypotheses/H-6919.yaml
+    sha256: c12f4028e2ae8c6b17f9c2ed5bd828f997df926562a60808183ee4c7000923f1
+  - path: prereg/PRE-6919.yaml
+    sha256: d3f95e3a35aafb250b71ee9ebaae2323023a2df3fce70dd550e8b643e4a73d0a
+  - path: research/parallax/irreversibility/Draw.lean
+    sha256: 06e6446aab403993fb2e024a869c90007fbf3fc075d1efc8624b5fa9b7e8fc06
+  - path: research/parallax/irreversibility/Irreversibility.lean
+    sha256: 0345fbe40ebe8c0d3045fec355585b85bd723a18d1dace8259a81e1fc8e17065
+  - path: research/parallax/irreversibility/README.md
+    sha256: 571bc5674ddea33f35845b45dea2a2a43deacfebbd9b649173c33a6fd0ac6c55
+  - path: research/parallax/irreversibility/check.sh
+    sha256: 05fa4734741c8ede38d7ecff19a2c4e8dc3b17b1bb7b8f9825b311167c7f9d8a
+  - path: research/parallax/irreversibility/direct.py
+    sha256: 7387213e424b5c40b662a11d8b340205bccc9555ccefe5b750b0e398e20ab770
+  - path: research/parallax/irreversibility/draw.json
+    sha256: 73f936b50d5a2c565fecf3be7a2117b1f4f61b67e3e5756c8a1105dd06648f17
+  - path: research/parallax/irreversibility/economy.py
+    sha256: 11fd6ee76cba13c131f1c1fe6bfbac802aa69ed4e53edf20b25319ba5716f2b6
+  - path: research/parallax/irreversibility/freeze.py
+    sha256: 1215e1d5d88563cf0ddcf9811a90a4ab81b775c5be73fc21094bd1b1e03724a9
+  - path: research/parallax/irreversibility/frozen.json
+    sha256: 664d0483598b42961012e9b32f2022e9308367ecfd71df424726258fb1939a42
+  - path: research/parallax/irreversibility/geometry.py
+    sha256: b3b0d99196da50365dbc58e73afc54edc23cc542ae6ec3b633db5ed5251ec4db
+  - path: research/parallax/irreversibility/geometry.txt
+    sha256: 1aa13b7db3bd654f8e866ac801569c2d86ba91be4ba439900ea74ff87157e9b3
+  - path: research/parallax/irreversibility/report.json
+    sha256: b648997c25d310fb8ffe1a518203f4177ae6240012fa09e6854225de92414bc6
+  - path: research/parallax/irreversibility/reveal.py
+    sha256: 9232f91ffa0f82f2737af11a97c4ad69476622cdffa63c6b3f215b607b50d79d
+  - path: research/parallax/irreversibility/stress.py
+    sha256: c0b1718a1dfb5a633089c09f9c3399e5546c69a389ac132413deda4a840201e3
+  - path: tests/test_irreversibility.py
+    sha256: f893e83c3a937255ab25ed032baa1512b5965acdca2af43508aa6d7df5bc619a
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown
+  notes: Author-run cross-checks. No independent reproduction asserted. Registration
+    f64c01b5af82ecad476dde74846cd7d2e7432935, freeze a213af87cff58622e511b87143aee655890eaa72,
+    runner job 162233413449. The evaluator and proofs were written after the draw.

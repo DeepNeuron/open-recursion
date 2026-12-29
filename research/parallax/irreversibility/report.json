@@ -1,0 +1,299 @@
+{
+  "census": {
+    "both": 5268,
+    "laws": 12870,
+    "option": 5268,
+    "primary": 11172
+  },
+  "controls_gross_net_reads": {
+    "aligned": {
+      "ab_control": [
+        0,
+        -192,
+        0
+      ],
+      "dormant": [
+        512,
+        160,
+        32
+      ],
+      "full": [
+        512,
+        128,
+        0
+      ],
+      "option": [
+        512,
+        320,
+        0
+      ],
+      "present": [
+        0,
+        -96,
+        0
+      ]
+    },
+    "contrary": {
+      "ab_control": [
+        0,
+        -192,
+        0
+      ],
+      "dormant": [
+        512,
+        160,
+        32
+      ],
+      "full": [
+        512,
+        128,
+        0
+      ],
+      "option": [
+        0,
+        -192,
+        0
+      ],
+      "present": [
+        0,
+        -96,
+        0
+      ]
+    },
+    "free": {
+      "ab_control": [
+        256,
+        64,
+        0
+      ],
+      "dormant": [
+        512,
+        320,
+        32
+      ],
+      "full": [
+        512,
+        128,
+        0
+      ],
+      "option": [
+        128,
+        -64,
+        0
+      ],
+      "present": [
+        0,
+        -96,
+        0
+      ]
+    },
+    "late": {
+      "ab_control": [
+        256,
+        64,
+        0
+      ],
+      "dormant": [
+        0,
+        -192,
+        0
+      ],
+      "full": [
+        512,
+        128,
+        0
+      ],
+      "option": [
+        128,
+        -64,
+        0
+      ],
+      "present": [
+        0,
+        -96,
+        0
+      ]
+    },
+    "unavailable": {
+      "ab_control": [
+        256,
+        64,
+        0
+      ],
+      "dormant": [
+        0,
+        -192,
+        0
+      ],
+      "full": [
+        512,
+        128,
+        0
+      ],
+      "option": [
+        128,
+        -64,
+        0
+      ],
+      "present": [
+        0,
+        -96,
+        0
+      ]
+    },
+    "universal": {
+      "ab_control": [
+        512,
+        320,
+        0
+      ],
+      "dormant": [
+        512,
+        320,
+        0
+      ],
+      "full": [
+        512,
+        128,
+        0
+      ],
+      "option": [
+        512,
+        320,
+        0
+      ],
+      "present": [
+        512,
+        416,
+        0
+      ]
+    },
+    "useless": {
+      "ab_control": [
+        0,
+        -192,
+        0
+      ],
+      "dormant": [
+        0,
+        -192,
+        0
+      ],
+      "full": [
+        0,
+        -384,
+        0
+      ],
+      "option": [
+        0,
+        -192,
+        0
+      ],
+      "present": [
+        0,
+        -96,
+        0
+      ]
+    }
+  },
+  "discrepancies": [],
+  "draw": {
+    "commit": "a213af87cff58622e511b87143aee655890eaa72",
+    "f": "0010110101001110",
+    "frozen_sha256": "664d0483598b42961012e9b32f2022e9308367ecfd71df424726258fb1939a42",
+    "rank": 10968,
+    "run": 52443897313
+  },
+  "net_histograms": {
+    "ab_control": {
+      "-192": 1296,
+      "-64": 6912,
+      "64": 4272,
+      "192": 384,
+      "320": 6
+    },
+    "dormant": {
+      "160": 12740,
+      "192": 128,
+      "320": 2
+    },
+    "full": {
+      "128": 12870
+    },
+    "option": {
+      "-192": 1296,
+      "-64": 6912,
+      "64": 4272,
+      "192": 384,
+      "320": 6
+    },
+    "present": {
+      "-96": 4900,
+      "32": 6272,
+      "160": 1568,
+      "288": 128,
+      "416": 2
+    }
+  },
+  "net_minus_full": {
+    "ab_control": -64,
+    "dormant": 32,
+    "full": 0,
+    "option": -192,
+    "present": -224
+  },
+  "net_minus_present": {
+    "ab_control": 160,
+    "dormant": 256,
+    "full": 224,
+    "option": 32,
+    "present": 0
+  },
+  "option_vs_ab": {
+    "loss": 3020,
+    "tie": 6830,
+    "win": 3020
+  },
+  "predictions": {
+    "option": true,
+    "primary": true
+  },
+  "totals": {
+    "ab_control": {
+      "net": 64,
+      "old_net": -192,
+      "old_regret": 0,
+      "reads": 0,
+      "regret": 256
+    },
+    "dormant": {
+      "net": 160,
+      "old_net": -192,
+      "old_regret": 0,
+      "reads": 32,
+      "regret": 0
+    },
+    "full": {
+      "net": 128,
+      "old_net": -384,
+      "old_regret": 0,
+      "reads": 0,
+      "regret": 0
+    },
+    "option": {
+      "net": -64,
+      "old_net": -192,
+      "old_regret": 0,
+      "reads": 0,
+      "regret": 384
+    },
+    "present": {
+      "net": -96,
+      "old_net": -96,
+      "old_regret": 0,
+      "reads": 0,
+      "regret": 512
+    }
+  },
+  "worlds": 32
+}
