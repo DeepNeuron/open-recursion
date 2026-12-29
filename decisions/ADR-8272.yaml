@@ -1,0 +1,33 @@
+id: ADR-8272
+title: Preserve the five-point margin while testing a second route for consistent paired gains
+class: scientific
+status: proposed
+context: >-
+  Open Recursion PR 363 at dd457e7 sets an observed threshold of 199 net
+  corrections on 1600 independent clusters. At a low rate of discordance
+  this can leave a meaningful population advantage difficult to detect.
+decision: >-
+  Propose the fixed union in research/parallax/skepticism as a candidate
+  for a separately recorded pre-collection analysis amendment. Preserve the
+  original as the official analysis until a human decision and new frozen
+  registration. Keep the original cohorts, endpoint, pairing, missingness,
+  margins, directionality, release screens, four contrasts and family budget.
+  No participant inference, holdout access, product claim or authorization.
+alternatives_considered:
+  - Retain the existing Hoeffding decision alone.
+  - Use only the four-stake mixture at threshold 80, sacrificing some high-discordance decisions.
+  - A test against zero change cannot establish superiority by more than five points.
+choices_beyond_instructions:
+  - Allocate 0.012 to the existing threshold and 0.0005 to the supplemental mixture per direction.
+  - Use equal weights at stakes 1/16, 1/8, 1/4 and 1/2. This choice has no optimality guarantee.
+known_limitations:
+  - Fixed N and independent clusters. Unobserved dependence can invalidate both routes.
+  - The opposite directional analysis has a separate error statement. No joint two-sided guarantee.
+  - The alternative is a threshold decision. No new confidence interval or empirical effect is claimed.
+  - Synthetic design calculations and formal checks by the same author have no external independence.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown
