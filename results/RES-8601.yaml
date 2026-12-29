@@ -34,7 +34,7 @@ reproduction:
   environment: Offline verification uses Python 3 stdlib only (no MLX/NumPy required). Blind inference ran on Apple M5 Max (48 GB), macOS, Python 3.11, MLX, NumPy.
   artifacts:
     - path: research/nano-recursion/v1.2-scoring/README.md
-      sha256: fb168ef8c08a37be0029c220b556f10287423227fdc5f62f038408646f87ced9
+      sha256: b0e20671ea9b2ad3457da69ecf340f08cf0bc7e622279a09795e660885a270bd
     - path: research/nano-recursion/v1.2-scoring/grade_blind_scores.py
       sha256: da56ef75113693975d855a1677fdfe32735313df3e7e732b18c0be593a9c04b8
     - path: research/nano-recursion/v1.2-scoring/score_upstream_v1_2_blind.py
