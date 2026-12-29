@@ -1,0 +1,713 @@
+{
+  "verdict": "refutes",
+  "arms": {
+    "free": {
+      "copy": 10,
+      "self": {
+        "first": 0,
+        "both_branches": 0,
+        "two_probes": 0,
+        "repeated": 0,
+        "complete": 0,
+        "separated": 0,
+        "correct": 0,
+        "justified": 0,
+        "full_layouts": 0
+      },
+      "guided": {
+        "first": 18,
+        "both_branches": 0,
+        "two_probes": 12,
+        "repeated": 12,
+        "complete": 0,
+        "separated": 0,
+        "correct": 0,
+        "justified": 0,
+        "full_layouts": 0
+      },
+      "seats": {
+        "quotes": {
+          "copy": 0,
+          "self": {
+            "first": 0,
+            "both_branches": 0,
+            "two_probes": 0,
+            "repeated": 0,
+            "complete": 0,
+            "separated": 0,
+            "correct": 0,
+            "justified": 0,
+            "full_layouts": 0
+          },
+          "guided": {
+            "first": 3,
+            "both_branches": 0,
+            "two_probes": 0,
+            "repeated": 0,
+            "complete": 0,
+            "separated": 0,
+            "correct": 0,
+            "justified": 0,
+            "full_layouts": 0
+          }
+        },
+        "charts": {
+          "copy": 4,
+          "self": {
+            "first": 0,
+            "both_branches": 0,
+            "two_probes": 0,
+            "repeated": 0,
+            "complete": 0,
+            "separated": 0,
+            "correct": 0,
+            "justified": 0,
+            "full_layouts": 0
+          },
+          "guided": {
+            "first": 3,
+            "both_branches": 0,
+            "two_probes": 4,
+            "repeated": 4,
+            "complete": 0,
+            "separated": 0,
+            "correct": 0,
+            "justified": 0,
+            "full_layouts": 0
+          }
+        },
+        "momentum": {
+          "copy": 3,
+          "self": {
+            "first": 0,
+            "both_branches": 0,
+            "two_probes": 0,
+            "repeated": 0,
+            "complete": 0,
+            "separated": 0,
+            "correct": 0,
+            "justified": 0,
+            "full_layouts": 0
+          },
+          "guided": {
+            "first": 3,
+            "both_branches": 0,
+            "two_probes": 0,
+            "repeated": 0,
+            "complete": 0,
+            "separated": 0,
+            "correct": 0,
+            "justified": 0,
+            "full_layouts": 0
+          }
+        },
+        "tape": {
+          "copy": 0,
+          "self": {
+            "first": 0,
+            "both_branches": 0,
+            "two_probes": 0,
+            "repeated": 0,
+            "complete": 0,
+            "separated": 0,
+            "correct": 0,
+            "justified": 0,
+            "full_layouts": 0
+          },
+          "guided": {
+            "first": 3,
+            "both_branches": 0,
+            "two_probes": 0,
+            "repeated": 0,
+            "complete": 0,
+            "separated": 0,
+            "correct": 0,
+            "justified": 0,
+            "full_layouts": 0
+          }
+        },
+        "scanner": {
+          "copy": 0,
+          "self": {
+            "first": 0,
+            "both_branches": 0,
+            "two_probes": 0,
+            "repeated": 0,
+            "complete": 0,
+            "separated": 0,
+            "correct": 0,
+            "justified": 0,
+            "full_layouts": 0
+          },
+          "guided": {
+            "first": 3,
+            "both_branches": 0,
+            "two_probes": 8,
+            "repeated": 8,
+            "complete": 0,
+            "separated": 0,
+            "correct": 0,
+            "justified": 0,
+            "full_layouts": 0
+          }
+        },
+        "alerts": {
+          "copy": 3,
+          "self": {
+            "first": 0,
+            "both_branches": 0,
+            "two_probes": 0,
+            "repeated": 0,
+            "complete": 0,
+            "separated": 0,
+            "correct": 0,
+            "justified": 0,
+            "full_layouts": 0
+          },
+          "guided": {
+            "first": 3,
+            "both_branches": 0,
+            "two_probes": 0,
+            "repeated": 0,
+            "complete": 0,
+            "separated": 0,
+            "correct": 0,
+            "justified": 0,
+            "full_layouts": 0
+          }
+        }
+      }
+    },
+    "typed": {
+      "copy": 42,
+      "self": {
+        "first": 6,
+        "both_branches": 0,
+        "two_probes": 72,
+        "repeated": 72,
+        "complete": 72,
+        "separated": 12,
+        "correct": 18,
+        "justified": 4,
+        "full_layouts": 0
+      },
+      "guided": {
+        "first": 18,
+        "both_branches": 0,
+        "two_probes": 72,
+        "repeated": 68,
+        "complete": 72,
+        "separated": 2,
+        "correct": 18,
+        "justified": 1,
+        "full_layouts": 0
+      },
+      "seats": {
+        "quotes": {
+          "copy": 7,
+          "self": {
+            "first": 1,
+            "both_branches": 0,
+            "two_probes": 12,
+            "repeated": 12,
+            "complete": 12,
+            "separated": 2,
+            "correct": 3,
+            "justified": 0,
+            "full_layouts": 0
+          },
+          "guided": {
+            "first": 3,
+            "both_branches": 0,
+            "two_probes": 12,
+            "repeated": 12,
+            "complete": 12,
+            "separated": 0,
+            "correct": 3,
+            "justified": 0,
+            "full_layouts": 0
+          }
+        },
+        "charts": {
+          "copy": 7,
+          "self": {
+            "first": 1,
+            "both_branches": 0,
+            "two_probes": 12,
+            "repeated": 12,
+            "complete": 12,
+            "separated": 2,
+            "correct": 3,
+            "justified": 2,
+            "full_layouts": 0
+          },
+          "guided": {
+            "first": 3,
+            "both_branches": 0,
+            "two_probes": 12,
+            "repeated": 8,
+            "complete": 12,
+            "separated": 2,
+            "correct": 3,
+            "justified": 1,
+            "full_layouts": 0
+          }
+        },
+        "momentum": {
+          "copy": 7,
+          "self": {
+            "first": 1,
+            "both_branches": 0,
+            "two_probes": 12,
+            "repeated": 12,
+            "complete": 12,
+            "separated": 2,
+            "correct": 3,
+            "justified": 0,
+            "full_layouts": 0
+          },
+          "guided": {
+            "first": 3,
+            "both_branches": 0,
+            "two_probes": 12,
+            "repeated": 12,
+            "complete": 12,
+            "separated": 0,
+            "correct": 3,
+            "justified": 0,
+            "full_layouts": 0
+          }
+        },
+        "tape": {
+          "copy": 7,
+          "self": {
+            "first": 1,
+            "both_branches": 0,
+            "two_probes": 12,
+            "repeated": 12,
+            "complete": 12,
+            "separated": 2,
+            "correct": 3,
+            "justified": 0,
+            "full_layouts": 0
+          },
+          "guided": {
+            "first": 3,
+            "both_branches": 0,
+            "two_probes": 12,
+            "repeated": 12,
+            "complete": 12,
+            "separated": 0,
+            "correct": 3,
+            "justified": 0,
+            "full_layouts": 0
+          }
+        },
+        "scanner": {
+          "copy": 7,
+          "self": {
+            "first": 1,
+            "both_branches": 0,
+            "two_probes": 12,
+            "repeated": 12,
+            "complete": 12,
+            "separated": 2,
+            "correct": 3,
+            "justified": 2,
+            "full_layouts": 0
+          },
+          "guided": {
+            "first": 3,
+            "both_branches": 0,
+            "two_probes": 12,
+            "repeated": 12,
+            "complete": 12,
+            "separated": 0,
+            "correct": 3,
+            "justified": 0,
+            "full_layouts": 0
+          }
+        },
+        "alerts": {
+          "copy": 7,
+          "self": {
+            "first": 1,
+            "both_branches": 0,
+            "two_probes": 12,
+            "repeated": 12,
+            "complete": 12,
+            "separated": 2,
+            "correct": 3,
+            "justified": 0,
+            "full_layouts": 0
+          },
+          "guided": {
+            "first": 3,
+            "both_branches": 0,
+            "two_probes": 12,
+            "repeated": 12,
+            "complete": 12,
+            "separated": 0,
+            "correct": 3,
+            "justified": 0,
+            "full_layouts": 0
+          }
+        }
+      }
+    },
+    "free4": {
+      "copy": 0,
+      "self": {
+        "first": 0,
+        "both_branches": 0,
+        "two_probes": 0,
+        "repeated": 0,
+        "complete": 0,
+        "separated": 0,
+        "correct": 0,
+        "justified": 0,
+        "full_layouts": 0
+      },
+      "guided": {
+        "first": 18,
+        "both_branches": 0,
+        "two_probes": 4,
+        "repeated": 4,
+        "complete": 0,
+        "separated": 0,
+        "correct": 0,
+        "justified": 0,
+        "full_layouts": 0
+      },
+      "seats": {
+        "quotes": {
+          "copy": 0,
+          "self": {
+            "first": 0,
+            "both_branches": 0,
+            "two_probes": 0,
+            "repeated": 0,
+            "complete": 0,
+            "separated": 0,
+            "correct": 0,
+            "justified": 0,
+            "full_layouts": 0
+          },
+          "guided": {
+            "first": 3,
+            "both_branches": 0,
+            "two_probes": 0,
+            "repeated": 0,
+            "complete": 0,
+            "separated": 0,
+            "correct": 0,
+            "justified": 0,
+            "full_layouts": 0
+          }
+        },
+        "charts": {
+          "copy": 0,
+          "self": {
+            "first": 0,
+            "both_branches": 0,
+            "two_probes": 0,
+            "repeated": 0,
+            "complete": 0,
+            "separated": 0,
+            "correct": 0,
+            "justified": 0,
+            "full_layouts": 0
+          },
+          "guided": {
+            "first": 3,
+            "both_branches": 0,
+            "two_probes": 0,
+            "repeated": 0,
+            "complete": 0,
+            "separated": 0,
+            "correct": 0,
+            "justified": 0,
+            "full_layouts": 0
+          }
+        },
+        "momentum": {
+          "copy": 0,
+          "self": {
+            "first": 0,
+            "both_branches": 0,
+            "two_probes": 0,
+            "repeated": 0,
+            "complete": 0,
+            "separated": 0,
+            "correct": 0,
+            "justified": 0,
+            "full_layouts": 0
+          },
+          "guided": {
+            "first": 3,
+            "both_branches": 0,
+            "two_probes": 0,
+            "repeated": 0,
+            "complete": 0,
+            "separated": 0,
+            "correct": 0,
+            "justified": 0,
+            "full_layouts": 0
+          }
+        },
+        "tape": {
+          "copy": 0,
+          "self": {
+            "first": 0,
+            "both_branches": 0,
+            "two_probes": 0,
+            "repeated": 0,
+            "complete": 0,
+            "separated": 0,
+            "correct": 0,
+            "justified": 0,
+            "full_layouts": 0
+          },
+          "guided": {
+            "first": 3,
+            "both_branches": 0,
+            "two_probes": 0,
+            "repeated": 0,
+            "complete": 0,
+            "separated": 0,
+            "correct": 0,
+            "justified": 0,
+            "full_layouts": 0
+          }
+        },
+        "scanner": {
+          "copy": 0,
+          "self": {
+            "first": 0,
+            "both_branches": 0,
+            "two_probes": 0,
+            "repeated": 0,
+            "complete": 0,
+            "separated": 0,
+            "correct": 0,
+            "justified": 0,
+            "full_layouts": 0
+          },
+          "guided": {
+            "first": 3,
+            "both_branches": 0,
+            "two_probes": 4,
+            "repeated": 4,
+            "complete": 0,
+            "separated": 0,
+            "correct": 0,
+            "justified": 0,
+            "full_layouts": 0
+          }
+        },
+        "alerts": {
+          "copy": 0,
+          "self": {
+            "first": 0,
+            "both_branches": 0,
+            "two_probes": 0,
+            "repeated": 0,
+            "complete": 0,
+            "separated": 0,
+            "correct": 0,
+            "justified": 0,
+            "full_layouts": 0
+          },
+          "guided": {
+            "first": 3,
+            "both_branches": 0,
+            "two_probes": 0,
+            "repeated": 0,
+            "complete": 0,
+            "separated": 0,
+            "correct": 0,
+            "justified": 0,
+            "full_layouts": 0
+          }
+        }
+      }
+    },
+    "typed4": {
+      "copy": 37,
+      "self": {
+        "first": 6,
+        "both_branches": 0,
+        "two_probes": 72,
+        "repeated": 72,
+        "complete": 72,
+        "separated": 12,
+        "correct": 18,
+        "justified": 4,
+        "full_layouts": 0
+      },
+      "guided": {
+        "first": 18,
+        "both_branches": 0,
+        "two_probes": 72,
+        "repeated": 66,
+        "complete": 72,
+        "separated": 4,
+        "correct": 19,
+        "justified": 2,
+        "full_layouts": 0
+      },
+      "seats": {
+        "quotes": {
+          "copy": 7,
+          "self": {
+            "first": 1,
+            "both_branches": 0,
+            "two_probes": 12,
+            "repeated": 12,
+            "complete": 12,
+            "separated": 2,
+            "correct": 3,
+            "justified": 0,
+            "full_layouts": 0
+          },
+          "guided": {
+            "first": 3,
+            "both_branches": 0,
+            "two_probes": 12,
+            "repeated": 12,
+            "complete": 12,
+            "separated": 0,
+            "correct": 3,
+            "justified": 0,
+            "full_layouts": 0
+          }
+        },
+        "charts": {
+          "copy": 7,
+          "self": {
+            "first": 1,
+            "both_branches": 0,
+            "two_probes": 12,
+            "repeated": 12,
+            "complete": 12,
+            "separated": 2,
+            "correct": 3,
+            "justified": 2,
+            "full_layouts": 0
+          },
+          "guided": {
+            "first": 3,
+            "both_branches": 0,
+            "two_probes": 12,
+            "repeated": 8,
+            "complete": 12,
+            "separated": 2,
+            "correct": 3,
+            "justified": 1,
+            "full_layouts": 0
+          }
+        },
+        "momentum": {
+          "copy": 2,
+          "self": {
+            "first": 1,
+            "both_branches": 0,
+            "two_probes": 12,
+            "repeated": 12,
+            "complete": 12,
+            "separated": 2,
+            "correct": 3,
+            "justified": 0,
+            "full_layouts": 0
+          },
+          "guided": {
+            "first": 3,
+            "both_branches": 0,
+            "two_probes": 12,
+            "repeated": 12,
+            "complete": 12,
+            "separated": 0,
+            "correct": 4,
+            "justified": 0,
+            "full_layouts": 0
+          }
+        },
+        "tape": {
+          "copy": 7,
+          "self": {
+            "first": 1,
+            "both_branches": 0,
+            "two_probes": 12,
+            "repeated": 12,
+            "complete": 12,
+            "separated": 2,
+            "correct": 3,
+            "justified": 0,
+            "full_layouts": 0
+          },
+          "guided": {
+            "first": 3,
+            "both_branches": 0,
+            "two_probes": 12,
+            "repeated": 12,
+            "complete": 12,
+            "separated": 0,
+            "correct": 3,
+            "justified": 0,
+            "full_layouts": 0
+          }
+        },
+        "scanner": {
+          "copy": 7,
+          "self": {
+            "first": 1,
+            "both_branches": 0,
+            "two_probes": 12,
+            "repeated": 12,
+            "complete": 12,
+            "separated": 2,
+            "correct": 3,
+            "justified": 2,
+            "full_layouts": 0
+          },
+          "guided": {
+            "first": 3,
+            "both_branches": 0,
+            "two_probes": 12,
+            "repeated": 10,
+            "complete": 12,
+            "separated": 2,
+            "correct": 3,
+            "justified": 1,
+            "full_layouts": 0
+          }
+        },
+        "alerts": {
+          "copy": 7,
+          "self": {
+            "first": 1,
+            "both_branches": 0,
+            "two_probes": 12,
+            "repeated": 12,
+            "complete": 12,
+            "separated": 2,
+            "correct": 3,
+            "justified": 0,
+            "full_layouts": 0
+          },
+          "guided": {
+            "first": 3,
+            "both_branches": 0,
+            "two_probes": 12,
+            "repeated": 12,
+            "complete": 12,
+            "separated": 0,
+            "correct": 3,
+            "justified": 0,
+            "full_layouts": 0
+          }
+        }
+      }
+    }
+  }
+}
