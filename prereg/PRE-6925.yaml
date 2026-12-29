@@ -1,0 +1,41 @@
+id: PRE-6925
+hypothesis: H-6925
+risk_class: routine
+risk_class_rationale: Exhaustive arithmetic on fictional binary desks. No live systems, autonomous changes or training.
+design: >-
+  Two independent uniform triples (x,y,z) of main supply, charged reserve
+  and switch give 64 equally weighted paired worlds. A desk runs iff
+  x or (y and z). Both observers see both current running flags. Each
+  sees one bit S about itself and one bit T about the other, with the
+  same role assignment on both sides. Enumerate all balanced binary
+  partitions of eight states, fixing the bit at 000 to zero to quotient
+  complements. Include identical pairs. Match S and T when their sorted
+  cell sizes within each running status agree. Instruments observe the
+  pre-failure state only. For each triple the signature flags which
+  individual forced losses of x,y,z would take a running desk down.
+  Score all worlds including initial outages. Before one uniformly
+  selected failure, protect one component so it stays at its original
+  value. The oracle knows the triple but not the future fault.
+metrics:
+  - Sum Bayes-optimal incorrect signature bits, incorrect complete signatures (joint mode), and preventable shutdowns versus oracle across eight triples and all three faults. Report normalized denominators separately.
+  - Count ordered matched wins, reverse wins, ties and mixed results, exact pooled recoveries and signed differences. Confirm a joint witness on all 64 paired worlds.
+analysis_plan: >-
+  Use the uniform conditional distribution in each observable cell.
+  Minimize each loss separately, breaking prediction ties toward smaller
+  binary codes and action ties x then y then z. Strict win requires all
+  three totals smaller. Among strict partner wins with exact pooling
+  present the lexicographically first pair by unsigned sensor masks,
+  truth values at state 4x+2y+z stored in the bit of that index.
+  Require at least one such pair, reversal on swapping and zero summed
+  differences for support. Check by independent loss minimization.
+  Test raw-coordinate and parity-only restrictions, equal views, loss
+  of a shared signal, a shuffled or noisy message and the effect of
+  changing the support law. Label additional analyses exploratory.
+stop_conditions:
+  - Complete all 35 by 35 ordered assignments including mismatched controls or report incomplete. Preserve nulls, reversals and counterexamples.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown

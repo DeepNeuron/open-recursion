@@ -1,0 +1,20 @@
+id: H-6925
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  In the declared two-desk model, some matched one-bit views let each
+  observer predict the other desk's dependencies strictly better than
+  its own under both prediction losses and a protection decision.
+  At least one such assignment also permits exact recovery of both
+  dependency signatures after exchanging one bit each. There is no
+  average directional advantage over all matched orientations.
+falsification_criteria:
+  - Refute if there is no matched ordered pair with a strict partner advantage on all three metrics and exact joint recovery.
+  - Refute if swapping the two instruments fails to reverse the differences or the signed census does not sum to zero.
+prereg: [PRE-6925]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown
