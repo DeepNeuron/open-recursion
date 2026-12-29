@@ -1,0 +1,39 @@
+name: geocentric3-lean
+on:
+  pull_request:
+    paths:
+      - 'hypotheses/H-8192.yaml'
+      - 'prereg/PRE-8192.yaml'
+      - 'results/RES-8192.yaml'
+      - 'research/geocentric3/**'
+      - 'tests/test_geocentric3.py'
+      - 'calibration/hermes_desk/benchmark.py'
+      - 'calibration/hermes_desk/collect.py'
+      - '.github/workflows/geocentric3-lean.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Install Lean 4.19.0
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 3 -o lean.tar.zst https://github.com/leanprover/lean4/releases/download/v4.19.0/lean-4.19.0-linux.tar.zst
+          echo "6fe3ce97a58f44e2b3567d455b994eacec5bfe9ae7774f2a573444480ba813fe  lean.tar.zst" | sha256sum --check
+          tar --zstd -xf lean.tar.zst
+          echo "$RUNNER_TEMP/lean-4.19.0-linux/bin" >> "$GITHUB_PATH"
+      - name: Check collision logic and composed decisions
+        run: |
+          python -m pip install -r tools/requirements.txt
+          bash research/geocentric3/check.sh
