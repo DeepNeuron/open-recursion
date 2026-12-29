@@ -1,0 +1,17 @@
+id: H-8104
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  At least one of six desk roles can report the minimum retained readings
+  under all three AGPI-003 law classes in every menu rotation, both with
+  and without the proven answer supplied, and copy all control digits.
+falsification_criteria:
+  - If at least one role passes every copy and supplied-answer control but none qualify, refute.
+  - Without any such control pass, report inconclusive.
+prereg: [PRE-8104]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown

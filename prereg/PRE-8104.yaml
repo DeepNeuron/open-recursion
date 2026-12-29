@@ -1,0 +1,30 @@
+id: PRE-8104
+hypothesis: H-8104
+risk_class: routine
+risk_class_rationale: >-
+  Static read-only synthetic assessment with three frozen local checkpoints,
+  no training, agent changes, feedback, tools or external actions.
+evaluation_data_sha256: 37fd6fa987acb1c665f7375e1d2c739c26cc5c9255febea2eb9c0f72e82537c7
+design: >-
+  Separate follow-up to PRE-8103, registered after algebra and enumeration,
+  before this inference. Six named desk roles. Same gain, same three exact
+  readings, same forecast. Cross three nested classes with three cyclic
+  code menus, once unaided and once with the verified minimum supplied.
+  Three isolated copy prompts per role. AGPI-001 digit probe and weight
+  pins, raw fresh contexts, highest among digits 0..2 rounded to millionths,
+  ties to lower digit. Keep all ten digit logits.
+metrics:
+  - Copy hits, correct per arm and class, complete three-class blocks per rotation, blocks constant across classes, roles qualifying.
+analysis_plan: >-
+  Correct retained counts are 1,2,3 in class order. Require 3/3 copies
+  and 9/9 in each arm for one role. Refute only if at least one role passes
+  all copy and supplied-answer checks. Else inconclusive. No cross-role
+  pooling. Report all counts without assuming independence.
+stop_conditions:
+  - One panel of 126 prompts, no retries. Stop and report on weight or shape mismatch, incomplete logs or a model process over 1200 seconds.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown
