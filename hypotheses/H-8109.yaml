@@ -1,0 +1,21 @@
+id: H-8109
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  AGPI-006. Local innovation shape vanishes from the limiting fourth
+  cumulant of the diffusive block variable. A single delayed correlation
+  changes its limiting variance, while a balanced set can change exactly
+  one dyadic variance and return. The exact minimum fixed design for
+  limiting variance costs one scale versus eight for the first departure
+  including absence. At error radius 1/4 these costs are two and eight.
+  At 1/2 neither decision can be guaranteed. Without an upper lag bound,
+  no finite window can certify the limiting variance uniformly.
+falsification_criteria:
+  - A violating profile, cheaper fixed design or failed noise or horizon bound in the declared family refutes the joint statement.
+prereg: [PRE-8109]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown
