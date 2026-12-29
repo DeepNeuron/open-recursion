@@ -1,0 +1,58 @@
+id: RES-6985
+prereg: PRE-6985
+status: reported
+outcome: supports
+summary: >-
+  Among all 12950 families of one through four alignments, the direct
+  equation audit agreed on all three dimensions per family and all
+  1048950 family and weight combinations. The histogram in report.json
+  includes 274 cases with two dimensions each of agreement and reuse
+  but only one in common. In the paired example every individual
+  prediction fails in every world. A minus B agrees currently but a
+  future event in the same slot requires opposite answers. Only multiples
+  of the total satisfy both requirements. Marking C or D identifies all
+  current truths. Measuring all of them again needs two markers, one
+  per pair. Every cross-pair panel works. The worst-case adaptive and
+  fixed costs agree. Omitting a swap hides a four-unit error. One
+  extra event falsifies the total yet leaves the joint dimension at one.
+  With balanced pair changes both readable dimensions fit. A known
+  identity map allows all four measurements, three fitting the data.
+  An additional algebraic control shows that two readable totals
+  always allow a nonzero retrospective fit. This is a statement about
+  specified observables and permissible dictionaries, with no inference
+  about conservation beyond the measured counts.
+reproduction:
+  command: Run bash research/parallax/self_revision_ii/check.sh from repository root.
+  environment: Linux x86_64, Python 3.12, tools/requirements.txt, Lean 4.19.0 Std.
+  artifacts:
+  - path: .github/workflows/self_revision_ii.yml
+    sha256: e28e1360dce200f440ae7093be6e1d216c8beded955f2e14a0b8d8d848709a2f
+  - path: hypotheses/H-6985.yaml
+    sha256: 8318e5340bee83d0d1843ba9cadb5716acc78c45ed1826e3de72028fd6d98b28
+  - path: prereg/PRE-6985.yaml
+    sha256: 80854e811b6afb7f5dcb691ca0e21fc5c0587b47e9e8eb9a4ac9dab5341e8bf9
+  - path: research/parallax/self_revision_ii/README.md
+    sha256: 6200163386fac763cc6104605e1d4cb248798356fe97b8c1d6eafab5d5ff961a
+  - path: research/parallax/self_revision_ii/Survival.lean
+    sha256: 93b20457bc112ba7f912cf9efed9c91f9cf3117954853d4beba2cb7a63010f67
+  - path: research/parallax/self_revision_ii/audit.py
+    sha256: 30b20c621e39f80e3228fa3be796825accd3922abb660368df3340945a163ad4
+  - path: research/parallax/self_revision_ii/check.sh
+    sha256: 787634657270201e03e413f03fba5e931f2d8b628fc23234e5441d8e0e8778fe
+  - path: research/parallax/self_revision_ii/report.json
+    sha256: 0c28ce4af75a5039078048ee20fbb1a3e01feb4b792d6a7c04384b50947a307b
+  - path: research/parallax/self_revision_ii/survival.py
+    sha256: 42bd2f6c3b4053003cb9299f6627cd7728f3b72f04943be159c4bc41ea3f4cb3
+  - path: tests/test_self_revision_ii.py
+    sha256: 23a7cf5b9447d75c2355cac149d58fbd9a47f179c2d3b827c90740241828416d
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-29'
+  limitation_origin: unknown
+  notes: >-
+    Registration 00988bfea295d5cdf5d345a8619afe8209e994a6 preceded the
+    census. Both methods are by the same author. No independent replication.
+    The general post hoc fit theorem is an exploratory extension.
