@@ -1,0 +1,9 @@
+{
+  "actions": ["desk review", "sealed review", "defer"],
+  "questions": ["independent custodian", "can wait"],
+  "cases": [
+    {"id":"A", "view":"same", "allows":["desk review","sealed review"], "answers":["yes","no"]},
+    {"id":"B", "view":"same", "allows":["sealed review","defer"], "answers":["yes","yes"]},
+    {"id":"C", "view":"same", "allows":["desk review","defer"], "answers":["no","yes"]}
+  ]
+}
