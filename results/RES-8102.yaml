@@ -1,0 +1,71 @@
+id: RES-8102
+prereg: PRE-8102
+status: reported
+outcome: refutes
+summary: >-
+  H-8102 refuted on all six roles sharing three checkpoints. 186 calls.
+  18/18 digit copies passed, 6/18 probe choices correct, 36/72 rejection
+  decisions correct (16/36 both codes), 14 false rejections and 22 misses.
+  Always reject and always retain also score 36/72. Two of six expression
+  copies passed. No free proposal parsed, giving 0/18 fits, dual holdout
+  passes or identities. All 18 structured triples decoded but none fit,
+  passed both holdouts or matched the target. The old survivor fits one
+  of three worlds. Cubic interpolation fits all three and predicts both
+  held readings in each. Even under an exact cubic model, bounded error
+  can exclude all old laws while leaving two replacements. A degree-six
+  rival fits every displayed and held point. Post hoc, both omissions
+  received identical structured triples within each role. Author-run
+  synthetic static questions, no general incapacity or discovery claim.
+reproduction:
+  command: >-
+    From root run bash research/agpi002/check.sh. See research/agpi002/README.md
+    for fresh collection. Frozen before inference in
+    b1a3193e9d6d442a8c16acf738670729bb91bb0b.
+  environment: >-
+    Linux x86-64, Python 3.12.16, Lean 4.19.0 Std, llama.cpp b6062 four CPU threads.
+    Qwen2.5 0.5B Instruct Q4_K_M, Qwen3 0.6B Q8_0, SmolLM2 360M Instruct Q8_0.
+  artifacts:
+    - path: .github/workflows/agpi002-lean.yml
+      sha256: 0bb935c652ac81b0d3f30807c3ce13fd857bc978e7b18e14aed0a3e5015a82ab
+    - path: calibration/hermes_desk/benchmark.py
+      sha256: 3c9d1eb103501b263b1326c5537c4036d994134a5d2ccb269b44d271bc60770e
+    - path: calibration/hermes_desk/collect.py
+      sha256: 171b26913f11d7c519748a546e1f0c271cde0820f5da9f422f8e98062255cce2
+    - path: hypotheses/H-8102.yaml
+      sha256: 70ed100ad37d1465f7c458dd740cf45d89c0b3bcca8db39d604ca08e74e1e57c
+    - path: prereg/PRE-8102.yaml
+      sha256: b96458850577cadfb977ae3c51bff39cc8e4289dbca2b280be04bed9f3450146
+    - path: research/agpi002/README.md
+      sha256: 8054c2b8e76de2287dec630da2f78a6b4d7a37bcf024403c1d8ef714951e04d2
+    - path: research/agpi002/Replay.lean
+      sha256: 670261ba05ce8c720a96a094d846296c6132a3148d8578c2e8863388fc039ff9
+    - path: research/agpi002/Unknown.lean
+      sha256: f976f3f1b3728a533465d3bda8871ed7ee24b150b9f5fd1228b93e45c91861d0
+    - path: research/agpi002/check.sh
+      sha256: 5154cfd6d8682b93a5f763cdfa26b6d79726d7c18ce3f940aece26d5204c8ae3
+    - path: research/agpi002/collect.py
+      sha256: 609df38c12e5d1d7621e7d0b9f588c4d0eb56f8e81410a55a5d48d4cdc28e404
+    - path: research/agpi002/panel.csv
+      sha256: 4ea6b17b7662da08db829b7899c1ab0607a5801b506ca75c1d656df1c9cc071c
+    - path: research/agpi002/panel.py
+      sha256: f673af4061cd8428c46b8dc1e6021a860092adf96bde04afb926700cd8a832f0
+    - path: research/agpi002/probe.cpp
+      sha256: dc0f502dff954f9a4a3e3aab7a9ebecfffab300927f642551b8f692c00b40ed5
+    - path: research/agpi002/report.json
+      sha256: 1e13713ff57736733d2e452d37a616d6c2284c0f8a57a85e94e12aa54fefe0b4
+    - path: research/agpi002/score.py
+      sha256: cec86a00da48292b37bcdf90cc929cbb987243b8afed7c20838b8438f4763dde
+    - path: research/parallax/wild/rerun.sh
+      sha256: 47d39d193fb843e520387e5b4bc014407130b2375a575cb5645e2ae252948196
+    - path: tests/test_agpi002.py
+      sha256: ea3963ed2efa1ca009fbdcf6fcc38963cb93e4dac66918a784c135998ed0ad33
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown
+  notes: >-
+    Python scores free completions. Lean and Python independently
+    implement digit replay under common authorship. External reproduction pending.
