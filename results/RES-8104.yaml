@@ -1,0 +1,57 @@
+id: RES-8104
+prereg: PRE-8104
+status: reported
+outcome: inconclusive
+summary: >-
+  H-8104 inconclusive. On 126 prompts six roles sharing three frozen
+  weights copied 18/18 digits, reported 18/54 unaided minima and 17/54
+  supplied minima. Class totals were 7,6,5 and 6,6,5 respectively out of
+  18 per class. Correct three-class blocks were 0/18 in both arms.
+  Constant blocks numbered 14 and 15 respectively. No control-qualified
+  or passing roles. The interface confounds code following with reasoning.
+reproduction:
+  command: >-
+    From root run python -m research.agpi003.observer and
+    python -m pytest tests/test_agpi003_observer.py -q. Registration
+    636abb384eb995a72f80497e55bd92a880e5e08a before live inference.
+  environment: >-
+    Linux x86-64, Python 3.12.16, llama.cpp b6062 CPU four threads,
+    Qwen2.5 0.5B Instruct Q4_K_M, Qwen3 0.6B Q8_0 and SmolLM2 360M
+    Instruct Q8_0. See README for fresh collection.
+  artifacts:
+    - path: .github/workflows/agpi003-lean.yml
+      sha256: d8a81e3af036e858184de72f6b59351e25028ee681cafde583fa2d8fda443147
+    - path: calibration/hermes_desk/benchmark.py
+      sha256: 3c9d1eb103501b263b1326c5537c4036d994134a5d2ccb269b44d271bc60770e
+    - path: calibration/hermes_desk/collect.py
+      sha256: 171b26913f11d7c519748a546e1f0c271cde0820f5da9f422f8e98062255cce2
+    - path: hypotheses/H-8104.yaml
+      sha256: a70ddbc05ca4ddcd6ebfc29b1646da606a54f19672f4e669291acb40c77135ad
+    - path: prereg/PRE-8104.yaml
+      sha256: 275c21a82f1d0492a31ace2a532fa9cb935b718c218728000c4ae368f6b52d48
+    - path: research/agpi003/README.md
+      sha256: 42206a30840d376ae715748965812a1b5c7a68d3048655f2f09f8e9d3863ba75
+    - path: research/agpi003/check.sh
+      sha256: 7379fe2f28f080ddffe6d9a1bf67be85eba45e201ec50e7783cb7ff029041264
+    - path: research/agpi003/collect.py
+      sha256: abebddd16affac39a67b5a1fa04af676df44a3ca3648fba262ca7d6b861e54a8
+    - path: research/agpi003/observations.csv
+      sha256: 62b7747d82b3301ed986cab23923756616edda89b0c91e0e1b6d0e38d21e10b3
+    - path: research/agpi003/observer.json
+      sha256: 1ea6aa6be40dd2cf2f78974793fac4f9383022f8492728959b4a5068c71f8133
+    - path: research/agpi003/observer.py
+      sha256: 79430dd8c2e349dfca8052aac2684c424aee6dbc717a507ea04f99d7ce6c927e
+    - path: research/agpi003/panel.py
+      sha256: d144079b873153420fae4c8c7e1c669fd12b226f26435473e9db6f4112d9d2e7
+    - path: research/parallax/wild/digits.cpp
+      sha256: 2d04ceca6717eb86d62e28bf6f8124eac8cb34223597a652be88ed433ae13357
+    - path: tests/test_agpi003_observer.py
+      sha256: a70b9a19dee2d9397ac72c7df4a5d7fc6ae1c8c02c5500eeca569b0845d6a9d2
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown
+  notes: Same-author checks only. External reproduction pending.
