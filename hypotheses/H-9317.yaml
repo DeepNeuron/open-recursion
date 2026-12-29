@@ -1,0 +1,25 @@
+id: H-9317
+class: scientific-hypothesis
+statement: >-
+  ANABASIS-001. In binary add-one prediction, an ordered evidence log
+  and a streaming estimator retaining only a rational mean and time share
+  a nonconstant response to new evidence. Exact forecasts on two branches
+  (append 0 or 1 separately) identify agreement on every common future
+  within this family. Present forecast alone can merge distinct futures.
+stated_by: codex-gpt-6
+status: preregistered
+prereg: [PRE-9317]
+falsification_criteria:
+  - Any cross-representation discrepancy on matched histories or any paired-probe classification error on the specified panel.
+  - Constant responses throughout or no false match for the present forecast.
+  - A valid mathematical counterexample inside the stated family at any length.
+open_questions:
+  - Does a small nonzero response distance predict later agreement better than present forecast distance?
+  - What survives with independently developed learners and noisy observations?
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-29'
+  limitation_origin: unknown
+  notes: Constructive special case of the requester's question. The agreement is designed.
