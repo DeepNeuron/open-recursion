@@ -1,0 +1,498 @@
+{
+  "bijections": 21,
+  "digit_streams_per_rule": 4096,
+  "optimizer_checks": 672,
+  "prices": {
+    "1": {
+      "any_signed": 576,
+      "digits": {
+        "?": 2021760,
+        "A": 979776,
+        "B": 979776
+      },
+      "first": {
+        "streams": [
+          {
+            "digits": 18,
+            "observed": [
+              "A",
+              "?",
+              "A"
+            ],
+            "trace": [
+              3,
+              2,
+              1,
+              0,
+              1,
+              1,
+              1
+            ],
+            "word": "AAABBB"
+          },
+          {
+            "digits": 18,
+            "observed": [
+              "B",
+              "?",
+              "B"
+            ],
+            "trace": [
+              3,
+              4,
+              5,
+              5,
+              5,
+              5,
+              6
+            ],
+            "word": "BBAAAB"
+          }
+        ],
+        "table": [
+          0,
+          0,
+          1,
+          2,
+          3,
+          5,
+          5
+        ]
+      },
+      "first_reversible": {
+        "streams": [
+          {
+            "digits": 108,
+            "observed": [
+              "B",
+              "?",
+              "B"
+            ],
+            "trace": [
+              3,
+              4,
+              3,
+              4,
+              4,
+              4,
+              4
+            ],
+            "word": "AAABBB"
+          },
+          {
+            "digits": 24,
+            "observed": [
+              "A",
+              "?",
+              "A"
+            ],
+            "trace": [
+              3,
+              4,
+              3,
+              2,
+              2,
+              3,
+              2
+            ],
+            "word": "AABABB"
+          }
+        ],
+        "table": [
+          0,
+          1,
+          2,
+          4,
+          3,
+          5,
+          6
+        ]
+      },
+      "reversals": 472,
+      "reversible_reversals": 12,
+      "words": {
+        "?": 30816,
+        "A": 15696,
+        "B": 15696
+      }
+    },
+    "2": {
+      "any_signed": 360,
+      "digits": {
+        "?": 2916864,
+        "A": 532224,
+        "B": 532224
+      },
+      "first": {
+        "streams": [
+          {
+            "digits": 18,
+            "observed": [
+              "A",
+              "?",
+              "A"
+            ],
+            "trace": [
+              3,
+              2,
+              1,
+              0,
+              1,
+              1,
+              1
+            ],
+            "word": "AAABBB"
+          },
+          {
+            "digits": 18,
+            "observed": [
+              "B",
+              "?",
+              "B"
+            ],
+            "trace": [
+              3,
+              4,
+              5,
+              5,
+              5,
+              5,
+              6
+            ],
+            "word": "BBAAAB"
+          }
+        ],
+        "table": [
+          0,
+          0,
+          1,
+          2,
+          3,
+          5,
+          5
+        ]
+      },
+      "first_reversible": {
+        "streams": [
+          {
+            "digits": 12,
+            "observed": [
+              "A",
+              "?",
+              "A"
+            ],
+            "trace": [
+              3,
+              2,
+              3,
+              2,
+              1,
+              2,
+              1
+            ],
+            "word": "AAABBB"
+          },
+          {
+            "digits": 108,
+            "observed": [
+              "B",
+              "?",
+              "B"
+            ],
+            "trace": [
+              3,
+              2,
+              3,
+              4,
+              5,
+              5,
+              5
+            ],
+            "word": "AABABB"
+          }
+        ],
+        "table": [
+          0,
+          1,
+          3,
+          2,
+          5,
+          4,
+          6
+        ]
+      },
+      "reversals": 280,
+      "reversible_reversals": 4,
+      "words": {
+        "?": 44800,
+        "A": 8704,
+        "B": 8704
+      }
+    },
+    "3": {
+      "any_signed": 360,
+      "digits": {
+        "?": 2916864,
+        "A": 532224,
+        "B": 532224
+      },
+      "first": {
+        "streams": [
+          {
+            "digits": 18,
+            "observed": [
+              "A",
+              "?",
+              "A"
+            ],
+            "trace": [
+              3,
+              2,
+              1,
+              0,
+              1,
+              1,
+              1
+            ],
+            "word": "AAABBB"
+          },
+          {
+            "digits": 18,
+            "observed": [
+              "B",
+              "?",
+              "B"
+            ],
+            "trace": [
+              3,
+              4,
+              5,
+              5,
+              5,
+              5,
+              6
+            ],
+            "word": "BBAAAB"
+          }
+        ],
+        "table": [
+          0,
+          0,
+          1,
+          2,
+          3,
+          5,
+          5
+        ]
+      },
+      "first_reversible": {
+        "streams": [
+          {
+            "digits": 12,
+            "observed": [
+              "A",
+              "?",
+              "A"
+            ],
+            "trace": [
+              3,
+              2,
+              3,
+              2,
+              1,
+              2,
+              1
+            ],
+            "word": "AAABBB"
+          },
+          {
+            "digits": 108,
+            "observed": [
+              "B",
+              "?",
+              "B"
+            ],
+            "trace": [
+              3,
+              2,
+              3,
+              4,
+              5,
+              5,
+              5
+            ],
+            "word": "AABABB"
+          }
+        ],
+        "table": [
+          0,
+          1,
+          3,
+          2,
+          5,
+          4,
+          6
+        ]
+      },
+      "reversals": 280,
+      "reversible_reversals": 4,
+      "words": {
+        "?": 44800,
+        "A": 8704,
+        "B": 8704
+      }
+    },
+    "4": {
+      "any_signed": 182,
+      "digits": {
+        "?": 3681792,
+        "A": 149760,
+        "B": 149760
+      },
+      "first": {
+        "streams": [
+          {
+            "digits": 18,
+            "observed": [
+              "A",
+              "?",
+              "A"
+            ],
+            "trace": [
+              3,
+              2,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "word": "AAABBB"
+          },
+          {
+            "digits": 18,
+            "observed": [
+              "B",
+              "?",
+              "B"
+            ],
+            "trace": [
+              3,
+              4,
+              5,
+              5,
+              5,
+              5,
+              6
+            ],
+            "word": "BBAAAB"
+          }
+        ],
+        "table": [
+          0,
+          0,
+          1,
+          2,
+          3,
+          5,
+          6
+        ]
+      },
+      "first_reversible": null,
+      "reversals": 96,
+      "reversible_reversals": 0,
+      "words": {
+        "?": 56928,
+        "A": 2640,
+        "B": 2640
+      }
+    },
+    "5": {
+      "any_signed": 182,
+      "digits": {
+        "?": 3681792,
+        "A": 149760,
+        "B": 149760
+      },
+      "first": {
+        "streams": [
+          {
+            "digits": 18,
+            "observed": [
+              "A",
+              "?",
+              "A"
+            ],
+            "trace": [
+              3,
+              2,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "word": "AAABBB"
+          },
+          {
+            "digits": 18,
+            "observed": [
+              "B",
+              "?",
+              "B"
+            ],
+            "trace": [
+              3,
+              4,
+              5,
+              5,
+              5,
+              5,
+              6
+            ],
+            "word": "BBAAAB"
+          }
+        ],
+        "table": [
+          0,
+          0,
+          1,
+          2,
+          3,
+          5,
+          6
+        ]
+      },
+      "first_reversible": null,
+      "reversals": 96,
+      "reversible_reversals": 0,
+      "words": {
+        "?": 56928,
+        "A": 2640,
+        "B": 2640
+      }
+    },
+    "6": {
+      "any_signed": 0,
+      "digits": {
+        "?": 3981312,
+        "A": 0,
+        "B": 0
+      },
+      "first": null,
+      "first_reversible": null,
+      "reversals": 0,
+      "reversible_reversals": 0,
+      "words": {
+        "?": 62208,
+        "A": 0,
+        "B": 0
+      }
+    }
+  },
+  "probe_failures": 0,
+  "propagation_mismatches": 0,
+  "supports": true,
+  "tables": 972,
+  "words_per_rule": 64
+}

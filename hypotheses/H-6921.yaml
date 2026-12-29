@@ -1,0 +1,21 @@
+id: H-6921
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  In the declared symmetric two-route family, some single rules generate
+  opposite costly functional signs at price one on reachable six-step
+  histories with identical visit counts and identical final visit. At
+  least one such rule retains both signs through price three. The
+  autonomous ensemble has exactly zero signed bias under each rule.
+  Equalizing channel delays erases all strict payments at positive
+  prices. These predictions concern behavior under a race mechanism.
+falsification_criteria:
+  - Refute the order claim if either required within-rule reversal is absent.
+  - Refute the symmetry or equalization claim on any counterexample.
+prereg: [PRE-6921]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown
