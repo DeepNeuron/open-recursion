@@ -1,0 +1,60 @@
+{
+  "orders": {
+    "first_adjacent": {
+      "rule": [
+        0,
+        0,
+        2,
+        4,
+        3,
+        4,
+        5
+      ],
+      "time": 25,
+      "traces": [
+        [
+          3,
+          4,
+          3,
+          2,
+          2,
+          3,
+          2
+        ],
+        [
+          3,
+          4,
+          3,
+          2,
+          3,
+          4,
+          4
+        ]
+      ],
+      "weight": 24,
+      "words": [
+        "AABABB",
+        "AABBAB"
+      ]
+    },
+    "nested": {
+      "adjacent_swap": 72,
+      "commute": 76,
+      "registered": 472,
+      "same_first_and_total_time": 72,
+      "same_probability": 464
+    },
+    "short_test": {
+      "AB_BA_differ=False,reversal=False": 492,
+      "AB_BA_differ=False,reversal=True": 48,
+      "AB_BA_differ=True,reversal=False": 8,
+      "AB_BA_differ=True,reversal=True": 424
+    }
+  },
+  "prices": {
+    "cases": 504,
+    "payments": 108,
+    "token_sensitive_out_of_84": 0,
+    "unavailable_followups": 108
+  }
+}

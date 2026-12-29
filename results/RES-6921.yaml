@@ -1,0 +1,61 @@
+id: RES-6921
+prereg: PRE-6921
+status: reported
+outcome: supports
+summary: Matched reversals occurred for 472, 280, 280, 96, 96 and 0 of 972 rules at
+  tolls 1 through 6 respectively, including 12, 4, 4, 0, 0 and 0 of 21 bijections.
+  Every rule had zero signed ensemble bias. No initial direction, remap, sham, reset,
+  equalization or propagation failures. The explicit negative-time optimizer and pulse
+  race agreed on all 672 comparisons. The first registered price-three pair was AAABBB
+  and BBAAAB. See census.json for all weighted and unweighted counts and first witnesses.
+  Exploratory attacks found 72 rules with an adjacent-swap reversal after matching
+  first visit, probability and elapsed time. There were zero token-sensitive choices
+  out of 84 fixed-time contrasts. An initial exploratory assertion conflated free
+  receipt with paid switching and was corrected against the original trial. Full details
+  in README.md and attacks.json. These results support trajectory-dependent direction
+  under a speed criterion. They cannot establish emergence of a criterion itself.
+reproduction:
+  command: From the root run bash research/parallax/endogenous_valence/check.sh. See
+    README.md in that directory for assumptions and proof scope.
+  environment: Linux x86_64, Python 3.12, tools/requirements.txt, Lean 4.19.0 Std.
+  artifacts:
+  - path: .github/workflows/endogenous_valence.yml
+    sha256: 85723dda166a6233dff712ed6ed2e24d2b42e88029afc1366765bee55f717ab5
+  - path: hypotheses/H-6921.yaml
+    sha256: 529d261cc9c336f73e9057d7c7ddb6e905b90e2757e1541eb645d62757af15a4
+  - path: prereg/PRE-6921.yaml
+    sha256: 6e99e230204ed4a3578746a8e1b3e5abeac25f0f0e11bc08715754e3674f8791
+  - path: research/parallax/endogenous_valence/Count.lean
+    sha256: b5480eb2db1b2557854fc168298482637eb4a85b7ec873eacd9eead79782fbde
+  - path: research/parallax/endogenous_valence/README.md
+    sha256: fdad23ca1e059b0bba98948d227a937a226acfd07c7eeacc0a72f9bd8b7f0a2e
+  - path: research/parallax/endogenous_valence/Race.lean
+    sha256: 333573c61b5c8004799e15b33b7c83acc61c97b2a0887f302534ccead58bf9bb
+  - path: research/parallax/endogenous_valence/attacks.json
+    sha256: 5467ab445c2d95d16df06e1af5611ab932ae8f404b19ffa622001a7ece39fcdd
+  - path: research/parallax/endogenous_valence/attacks.py
+    sha256: fe01ac9f4c43e0384cd181ba0f16d0d124e7d7ffb5a891f5c1bf8df32d44e912
+  - path: research/parallax/endogenous_valence/census.json
+    sha256: 833745d598178f7535a8744b19f3e129f848f7516a374350bf15c3491dc87b24
+  - path: research/parallax/endogenous_valence/census.py
+    sha256: 8baafb4c40c4a94a7b7e184fa28b210b4b853915f9c341682cf8ebd0f227372a
+  - path: research/parallax/endogenous_valence/check.sh
+    sha256: ccc15a845f4664a4450993ac20bc9dab4a3674bcd2ab8bf73ddf202c2e95d6b3
+  - path: research/parallax/endogenous_valence/independent.py
+    sha256: 792c98ee77c09c086dfdf280fc589aa08b0c40d723feeda2cd3a292141cfed8d
+  - path: research/parallax/endogenous_valence/kernel.py
+    sha256: e9675d5227d987f603aab9e08e1551885ec881e32f966d5ef45cc761bc3ce406
+  - path: research/parallax/endogenous_valence/mechanism.py
+    sha256: 0035e48be9773e652def153b7b11f372c3a258e5fab0260f13b74ef88a8b7410
+  - path: tests/test_endogenous_valence.py
+    sha256: 361979e4c9167e49beb808fbd2b87134b2a8a35c3320a6167775dfdb6d6484cb
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown
+  notes: Author-run methods with shared specification. Registration and mechanism
+    250a4df5e78697b4f79f76f73be6a58ef0f272e6 preceded enumeration. No independent
+    reproduction or claim of felt valence.
