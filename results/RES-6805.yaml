@@ -1,0 +1,78 @@
+id: RES-6805
+prereg: PRE-6805
+outcome: supports
+status: reported
+summary: >-
+  Author-run same-model evidence. Any finite adaptive tree restricted
+  to recognized probes is compatible with every change count for an
+  unrestricted ordinary vector. Independent matched flags with bounded
+  errors yield a sharp interval. A separate finite counting proof bounds
+  noncoverage on a fixed uniform design. Both results transfer to the
+  discrepancy window of PARALLAX IV. Lean and Python agreed on all
+  59,049 deterministic rows, 2,430 tail counts, 3,430 upper limits and
+  4,860 coverage rows. Zero attainable-set or counting mismatches and
+  zero coverage violations on the registered fixed-design grid. For
+  ten positions, five changes and a five-position sample at alpha 1/20,
+  one of 252 fixed-panel selections missed K. Choosing the five changed
+  positions after seeing selection made all 252 miss. Matched errors
+  and equal unpaired margins defeat naive ceilings. Blind and revealed
+  sponsor rounds can both pass with an ordinary exception. Repetition
+  can mimic a reveal effect. These are synthetic witnesses. The study
+  cannot identify behavior outside a recorded regime or certify actual
+  custody, matching or assignment.
+reproduction:
+  command: >-
+    From the root run bash research/parallax/calibration_k/check.sh
+    and python -m pytest tests/test_parallax_calibration_k.py -q.
+  environment: >-
+    Linux x86-64, Lean 4.19.0 with Std, Python 3.12.16. The replay uses
+    the Bounds module from PARALLAX IV and no live service or model.
+  artifacts:
+    - path: hypotheses/H-6805.yaml
+      sha256: 9e3da7348d4b5996814aee2ecdf25d169e5a6462cb775b7675ee0b2be10ac6a6
+    - path: prereg/PRE-6805.yaml
+      sha256: 12638d2ecd94286d482b1de33e99e3e70db83ea8ef6d86fade3422cbd178dc48
+    - path: research/parallax/evaluator/Bounds.lean
+      sha256: 1d312558666dbb58101d6031b98fbdfbd9620bc3af15645be24d74b6cd6cb34d
+    - path: research/parallax/calibration_k/Calibration.lean
+      sha256: 14db7c442343a198ac17c97cea87fb9053a30c377ec5e96887de0ac203d5dfa3
+    - path: research/parallax/calibration_k/README.md
+      sha256: ebfbebe96ee29f1eb83d03f399afc98c9be00750fbe48258c8c5b05f7af32d35
+    - path: research/parallax/calibration_k/Replay.lean
+      sha256: df1a890631cde32625905cff58021120f2f1b14643aed0db53355f083ee1f549
+    - path: research/parallax/calibration_k/Sampling.lean
+      sha256: aa7533287cb96aa4c2eedb5aba69175af10c5b168111bbeda3cae6a08b8c0e0d
+    - path: research/parallax/calibration_k/Sponsor.lean
+      sha256: c293c9db16bf2b64123f9ccb9ccf7a34ee5afebc5383d5a0e0d9b6e1879334c7
+    - path: research/parallax/calibration_k/Transfer.lean
+      sha256: 5d5497ae9d75c6c49b3f04483591cb452c1b4d6d19ae75aae26dc40375d2a42a
+    - path: research/parallax/calibration_k/bounds.py
+      sha256: 1a51c2edc1b0831632156751336bcc5b247e7891a05047d2715ab07baa996ae1
+    - path: research/parallax/calibration_k/check.sh
+      sha256: b09b11d8b55a60538db67a6e364e75a69d9cd1623f9f27057b16cd5f6168f4d1
+    - path: research/parallax/calibration_k/counts.json
+      sha256: 3957a128896be9ec432d1dcd3a1f8127db4400b020922b7b65dce99239fa8ea9
+    - path: research/parallax/calibration_k/lean-toolchain
+      sha256: 55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea
+    - path: research/parallax/calibration_k/oracle.py
+      sha256: 94f84702c410154ca919f1f40320f2e439dd0bdf57b137bd1928c5145eeea484
+    - path: tests/test_parallax_calibration_k.py
+      sha256: d708866527f87163fed8c8932d4f3f22b8cff79ab56b3b14a1369ae3a1e56f28
+    - path: .github/workflows/parallax-calibration-k.yml
+      sha256: 0afeaf7db41aa37a16cbd34a1bdb23d2ea0fd4f59006794ec7023ba7fbb072fd
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-28"
+  limitation_origin: unknown
+  notes: >-
+    Same author for both implementations. Independent reproduction
+    remains open. Initial proof elaboration and replay linter failures
+    were corrected before the successful comparison without changing
+    design or scoring. Supplementary analyses include the sponsor,
+    repetition, monitoring and transfer proofs. Ten local proof mutations
+    failed to compile under the unchanged proof obligations, including
+    three Lean application type mismatches initially excluded by the
+    mutation harness. These are proof sensitivity checks only.

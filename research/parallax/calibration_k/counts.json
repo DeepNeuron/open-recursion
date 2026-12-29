@@ -1,0 +1,22 @@
+{
+  "controls": {
+    "K": 5,
+    "N": 10,
+    "alpha": "1/20",
+    "draws": 252,
+    "equal_marginal_example": [
+      0,
+      2
+    ],
+    "fixed_misses": 1,
+    "matched": 5,
+    "selection_dependent_misses": 252,
+    "upper_at_zero": 3
+  },
+  "rows": {
+    "records": 59049,
+    "risk": 4860,
+    "tail": 2430,
+    "upper": 3430
+  }
+}
