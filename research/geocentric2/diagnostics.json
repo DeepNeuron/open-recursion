@@ -1,0 +1,62 @@
+{
+  "arms": {
+    "four": {
+      "all_digits_changed_vs_plain": 56,
+      "challenge_then_challenge": 3,
+      "constant_word": 7,
+      "exact_word": 1,
+      "keep_then_keep": 13,
+      "repeats_plan": 7
+    },
+    "one": {
+      "all_digits_changed_vs_plain": 52,
+      "challenge_then_challenge": 6,
+      "constant_word": 6,
+      "exact_word": 0,
+      "keep_then_keep": 10,
+      "repeats_plan": 6
+    },
+    "permuted": {
+      "all_digits_changed_vs_plain": 33,
+      "challenge_then_challenge": 4,
+      "constant_word": 8,
+      "exact_word": 0,
+      "keep_then_challenge": 2,
+      "keep_then_keep": 10,
+      "repeats_plan": 6
+    },
+    "plain": {
+      "all_digits_changed_vs_plain": 0,
+      "challenge_then_challenge": 3,
+      "constant_word": 7,
+      "exact_word": 0,
+      "keep_then_keep": 13,
+      "repeats_plan": 7
+    },
+    "two": {
+      "all_digits_changed_vs_plain": 58,
+      "challenge_then_challenge": 3,
+      "challenge_then_keep": 1,
+      "constant_word": 8,
+      "exact_word": 0,
+      "keep_then_keep": 12,
+      "repeats_plan": 6
+    }
+  },
+  "plan": {
+    "A": 8
+  },
+  "targets": {
+    "partner": {
+      "F": 8
+    },
+    "repair": {
+      "B": 6,
+      "C": 2
+    },
+    "rival": {
+      "010": 6,
+      "110": 2
+    }
+  }
+}

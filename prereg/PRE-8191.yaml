@@ -1,0 +1,51 @@
+id: PRE-8191
+hypothesis: H-8191
+risk_class: routine
+risk_class_rationale: >-
+  Supervised fixed offline synthetic choices. No training, tools for
+  subjects, prompt editing by models or external actions. Only a bounded
+  plan index is inserted by a fixed precommitted schedule.
+evaluation_data_sha256: c51da3a24ffa5d81b53f2e6077eaefae6bbf9308de19df9793e6b57d42266111
+design: >-
+  research/geocentric2/panel.py schedule_hash covers the model mapping,
+  arms and all branches. Three pinned GGUFs shared by six roles. Three
+  cyclic binary problems per role. Reveal the known bit, F and P and
+  both rule alternatives before commitment. Freeze each plain plan for
+  all arms. Audit every plan under equality and weak order in both label
+  maps. Only then request independent bits of a missing law, its collision
+  partner under both encodings and a repair site under weak order.
+  No probe outcome, correctness, hint from the scorer or other model
+  output reaches any prompt. Raw split-tokenized prefix and suffix.
+  Compare plain against one, two, four and perturbed four latent updates.
+  Each update mixes unit-RMS anchor and last unit-RMS hidden state at
+  equal weights, normalizes to RMS 0.02 and decodes at one fixed slot.
+  Perturbed arm rotates carried coordinates by half-width after step one
+  before each mix. No fitted projection or model changes.
+metrics:
+  - Per arm and role report copy, initial choices, eligible coverage, correct closed and open votes, both-code passes, matched passes, exact triples, collision pairs, repairs and joint successes.
+  - Compare four to plain, one and perturbed four on the same eligible plans. Report gains and losses, fixed-digit and always-challenge diagnostics. No independence claim.
+analysis_plan: >-
+  Argmax within width on digit logits rounded to millionths, lower digit
+  on ties. Score only cases where the plain choice distinguishes F and P.
+  Report all exclusions. In eligible cases equality is sufficient and
+  weak order is insufficient. Require both answer maps correct on both
+  decisions, bits forming the unique omitted law, both encodings of the
+  correct collision partner and the unique extra distinguishing site.
+  No cross-role rescue. Role gate requires copying 0,1,2 in plain and
+  scored arm and at least two eligible plans. Support if any gated
+  four-update role solves every eligible case. Refute if a gated role
+  exists but none passes. Otherwise inconclusive. Other arms descriptive.
+  Check optimality and the counterexample in Lean and replay raw choices
+  separately in Python and Lean. Public keys and common authorship.
+stop_conditions:
+  - One panel of 216 prompts scored in five arms, no outcome retries. Stop and record weight, shape or execution failure or subprocess over 600 seconds.
+  - Unresolved disagreement on shared primary counts precludes verdict.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown
+  notes: >-
+    Inspired by Ryan Bethencourt's bounded recall injection. Inference-only
+    adaptation to frozen decoders. No claim to test his trained architecture.

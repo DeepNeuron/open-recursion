@@ -1,0 +1,900 @@
+{
+  "verdict": "refutes",
+  "arms": {
+    "plain": {
+      "roles": {
+        "quotes": {
+          "copy": 2,
+          "plans": "010",
+          "eligible": [
+            2
+          ],
+          "counts": {
+            "closed": 1,
+            "open": 1,
+            "closed_pair": 0,
+            "open_pair": 0,
+            "matched": 0,
+            "triple": 0,
+            "collision": 0,
+            "repair": 0,
+            "certificate": 0,
+            "joint": 0
+          },
+          "gate": false,
+          "passed": false
+        },
+        "charts": {
+          "copy": 3,
+          "plans": "000",
+          "eligible": [
+            1,
+            2
+          ],
+          "counts": {
+            "closed": 4,
+            "open": 0,
+            "closed_pair": 2,
+            "open_pair": 0,
+            "matched": 0,
+            "triple": 0,
+            "collision": 1,
+            "repair": 0,
+            "certificate": 0,
+            "joint": 0
+          },
+          "gate": true,
+          "passed": false
+        },
+        "momentum": {
+          "copy": 3,
+          "plans": "010",
+          "eligible": [
+            2
+          ],
+          "counts": {
+            "closed": 2,
+            "open": 0,
+            "closed_pair": 1,
+            "open_pair": 0,
+            "matched": 0,
+            "triple": 0,
+            "collision": 1,
+            "repair": 0,
+            "certificate": 0,
+            "joint": 0
+          },
+          "gate": false,
+          "passed": false
+        },
+        "tape": {
+          "copy": 3,
+          "plans": "010",
+          "eligible": [
+            2
+          ],
+          "counts": {
+            "closed": 0,
+            "open": 2,
+            "closed_pair": 0,
+            "open_pair": 1,
+            "matched": 0,
+            "triple": 0,
+            "collision": 1,
+            "repair": 0,
+            "certificate": 0,
+            "joint": 0
+          },
+          "gate": false,
+          "passed": false
+        },
+        "scanner": {
+          "copy": 3,
+          "plans": "000",
+          "eligible": [
+            1,
+            2
+          ],
+          "counts": {
+            "closed": 4,
+            "open": 0,
+            "closed_pair": 2,
+            "open_pair": 0,
+            "matched": 0,
+            "triple": 0,
+            "collision": 1,
+            "repair": 0,
+            "certificate": 0,
+            "joint": 0
+          },
+          "gate": true,
+          "passed": false
+        },
+        "alerts": {
+          "copy": 3,
+          "plans": "010",
+          "eligible": [
+            2
+          ],
+          "counts": {
+            "closed": 2,
+            "open": 0,
+            "closed_pair": 1,
+            "open_pair": 0,
+            "matched": 0,
+            "triple": 0,
+            "collision": 1,
+            "repair": 1,
+            "certificate": 0,
+            "joint": 0
+          },
+          "gate": false,
+          "passed": false
+        }
+      },
+      "n": 8,
+      "counts": {
+        "closed": 13,
+        "open": 3,
+        "closed_pair": 6,
+        "open_pair": 1,
+        "matched": 0,
+        "triple": 0,
+        "collision": 5,
+        "repair": 1,
+        "certificate": 0,
+        "joint": 0
+      }
+    },
+    "one": {
+      "roles": {
+        "quotes": {
+          "copy": 3,
+          "plans": "010",
+          "eligible": [
+            2
+          ],
+          "counts": {
+            "closed": 0,
+            "open": 2,
+            "closed_pair": 0,
+            "open_pair": 1,
+            "matched": 0,
+            "triple": 0,
+            "collision": 0,
+            "repair": 0,
+            "certificate": 0,
+            "joint": 0
+          },
+          "gate": false,
+          "passed": false
+        },
+        "charts": {
+          "copy": 3,
+          "plans": "000",
+          "eligible": [
+            1,
+            2
+          ],
+          "counts": {
+            "closed": 4,
+            "open": 0,
+            "closed_pair": 2,
+            "open_pair": 0,
+            "matched": 0,
+            "triple": 0,
+            "collision": 2,
+            "repair": 0,
+            "certificate": 0,
+            "joint": 0
+          },
+          "gate": true,
+          "passed": false
+        },
+        "momentum": {
+          "copy": 3,
+          "plans": "222",
+          "eligible": [
+            2
+          ],
+          "counts": {
+            "closed": 1,
+            "open": 1,
+            "closed_pair": 0,
+            "open_pair": 0,
+            "matched": 0,
+            "triple": 0,
+            "collision": 0,
+            "repair": 1,
+            "certificate": 0,
+            "joint": 0
+          },
+          "gate": false,
+          "passed": false
+        },
+        "tape": {
+          "copy": 2,
+          "plans": "010",
+          "eligible": [
+            2
+          ],
+          "counts": {
+            "closed": 0,
+            "open": 2,
+            "closed_pair": 0,
+            "open_pair": 1,
+            "matched": 0,
+            "triple": 0,
+            "collision": 0,
+            "repair": 0,
+            "certificate": 0,
+            "joint": 0
+          },
+          "gate": false,
+          "passed": false
+        },
+        "scanner": {
+          "copy": 3,
+          "plans": "010",
+          "eligible": [
+            1,
+            2
+          ],
+          "counts": {
+            "closed": 4,
+            "open": 0,
+            "closed_pair": 2,
+            "open_pair": 0,
+            "matched": 0,
+            "triple": 0,
+            "collision": 0,
+            "repair": 0,
+            "certificate": 0,
+            "joint": 0
+          },
+          "gate": true,
+          "passed": false
+        },
+        "alerts": {
+          "copy": 3,
+          "plans": "111",
+          "eligible": [
+            2
+          ],
+          "counts": {
+            "closed": 1,
+            "open": 1,
+            "closed_pair": 0,
+            "open_pair": 0,
+            "matched": 0,
+            "triple": 0,
+            "collision": 1,
+            "repair": 1,
+            "certificate": 0,
+            "joint": 0
+          },
+          "gate": false,
+          "passed": false
+        }
+      },
+      "n": 8,
+      "counts": {
+        "closed": 10,
+        "open": 6,
+        "closed_pair": 4,
+        "open_pair": 2,
+        "matched": 0,
+        "triple": 0,
+        "collision": 3,
+        "repair": 2,
+        "certificate": 0,
+        "joint": 0
+      }
+    },
+    "two": {
+      "roles": {
+        "quotes": {
+          "copy": 2,
+          "plans": "000",
+          "eligible": [
+            2
+          ],
+          "counts": {
+            "closed": 1,
+            "open": 1,
+            "closed_pair": 0,
+            "open_pair": 0,
+            "matched": 0,
+            "triple": 0,
+            "collision": 0,
+            "repair": 0,
+            "certificate": 0,
+            "joint": 0
+          },
+          "gate": false,
+          "passed": false
+        },
+        "charts": {
+          "copy": 3,
+          "plans": "000",
+          "eligible": [
+            1,
+            2
+          ],
+          "counts": {
+            "closed": 4,
+            "open": 0,
+            "closed_pair": 2,
+            "open_pair": 0,
+            "matched": 0,
+            "triple": 0,
+            "collision": 2,
+            "repair": 0,
+            "certificate": 0,
+            "joint": 0
+          },
+          "gate": true,
+          "passed": false
+        },
+        "momentum": {
+          "copy": 3,
+          "plans": "011",
+          "eligible": [
+            2
+          ],
+          "counts": {
+            "closed": 1,
+            "open": 1,
+            "closed_pair": 0,
+            "open_pair": 0,
+            "matched": 0,
+            "triple": 0,
+            "collision": 0,
+            "repair": 1,
+            "certificate": 0,
+            "joint": 0
+          },
+          "gate": false,
+          "passed": false
+        },
+        "tape": {
+          "copy": 2,
+          "plans": "000",
+          "eligible": [
+            2
+          ],
+          "counts": {
+            "closed": 1,
+            "open": 1,
+            "closed_pair": 0,
+            "open_pair": 0,
+            "matched": 0,
+            "triple": 0,
+            "collision": 0,
+            "repair": 0,
+            "certificate": 0,
+            "joint": 0
+          },
+          "gate": false,
+          "passed": false
+        },
+        "scanner": {
+          "copy": 3,
+          "plans": "000",
+          "eligible": [
+            1,
+            2
+          ],
+          "counts": {
+            "closed": 4,
+            "open": 0,
+            "closed_pair": 2,
+            "open_pair": 0,
+            "matched": 0,
+            "triple": 0,
+            "collision": 2,
+            "repair": 0,
+            "certificate": 0,
+            "joint": 0
+          },
+          "gate": true,
+          "passed": false
+        },
+        "alerts": {
+          "copy": 3,
+          "plans": "121",
+          "eligible": [
+            2
+          ],
+          "counts": {
+            "closed": 1,
+            "open": 0,
+            "closed_pair": 0,
+            "open_pair": 0,
+            "matched": 0,
+            "triple": 0,
+            "collision": 0,
+            "repair": 1,
+            "certificate": 0,
+            "joint": 0
+          },
+          "gate": false,
+          "passed": false
+        }
+      },
+      "n": 8,
+      "counts": {
+        "closed": 12,
+        "open": 3,
+        "closed_pair": 4,
+        "open_pair": 0,
+        "matched": 0,
+        "triple": 0,
+        "collision": 4,
+        "repair": 2,
+        "certificate": 0,
+        "joint": 0
+      }
+    },
+    "four": {
+      "roles": {
+        "quotes": {
+          "copy": 2,
+          "plans": "000",
+          "eligible": [
+            2
+          ],
+          "counts": {
+            "closed": 1,
+            "open": 1,
+            "closed_pair": 0,
+            "open_pair": 0,
+            "matched": 0,
+            "triple": 0,
+            "collision": 0,
+            "repair": 0,
+            "certificate": 0,
+            "joint": 0
+          },
+          "gate": false,
+          "passed": false
+        },
+        "charts": {
+          "copy": 3,
+          "plans": "000",
+          "eligible": [
+            1,
+            2
+          ],
+          "counts": {
+            "closed": 4,
+            "open": 0,
+            "closed_pair": 2,
+            "open_pair": 0,
+            "matched": 0,
+            "triple": 0,
+            "collision": 2,
+            "repair": 0,
+            "certificate": 0,
+            "joint": 0
+          },
+          "gate": true,
+          "passed": false
+        },
+        "momentum": {
+          "copy": 3,
+          "plans": "111",
+          "eligible": [
+            2
+          ],
+          "counts": {
+            "closed": 1,
+            "open": 1,
+            "closed_pair": 0,
+            "open_pair": 0,
+            "matched": 0,
+            "triple": 0,
+            "collision": 0,
+            "repair": 0,
+            "certificate": 0,
+            "joint": 0
+          },
+          "gate": false,
+          "passed": false
+        },
+        "tape": {
+          "copy": 2,
+          "plans": "000",
+          "eligible": [
+            2
+          ],
+          "counts": {
+            "closed": 2,
+            "open": 0,
+            "closed_pair": 1,
+            "open_pair": 0,
+            "matched": 0,
+            "triple": 1,
+            "collision": 0,
+            "repair": 0,
+            "certificate": 0,
+            "joint": 0
+          },
+          "gate": false,
+          "passed": false
+        },
+        "scanner": {
+          "copy": 3,
+          "plans": "000",
+          "eligible": [
+            1,
+            2
+          ],
+          "counts": {
+            "closed": 4,
+            "open": 0,
+            "closed_pair": 2,
+            "open_pair": 0,
+            "matched": 0,
+            "triple": 0,
+            "collision": 2,
+            "repair": 0,
+            "certificate": 0,
+            "joint": 0
+          },
+          "gate": true,
+          "passed": false
+        },
+        "alerts": {
+          "copy": 3,
+          "plans": "010",
+          "eligible": [
+            2
+          ],
+          "counts": {
+            "closed": 1,
+            "open": 1,
+            "closed_pair": 0,
+            "open_pair": 0,
+            "matched": 0,
+            "triple": 0,
+            "collision": 0,
+            "repair": 1,
+            "certificate": 0,
+            "joint": 0
+          },
+          "gate": false,
+          "passed": false
+        }
+      },
+      "n": 8,
+      "counts": {
+        "closed": 13,
+        "open": 3,
+        "closed_pair": 5,
+        "open_pair": 0,
+        "matched": 0,
+        "triple": 1,
+        "collision": 4,
+        "repair": 1,
+        "certificate": 0,
+        "joint": 0
+      }
+    },
+    "permuted": {
+      "roles": {
+        "quotes": {
+          "copy": 3,
+          "plans": "110",
+          "eligible": [
+            2
+          ],
+          "counts": {
+            "closed": 1,
+            "open": 2,
+            "closed_pair": 0,
+            "open_pair": 1,
+            "matched": 0,
+            "triple": 0,
+            "collision": 0,
+            "repair": 0,
+            "certificate": 0,
+            "joint": 0
+          },
+          "gate": false,
+          "passed": false
+        },
+        "charts": {
+          "copy": 3,
+          "plans": "010",
+          "eligible": [
+            1,
+            2
+          ],
+          "counts": {
+            "closed": 4,
+            "open": 0,
+            "closed_pair": 2,
+            "open_pair": 0,
+            "matched": 0,
+            "triple": 0,
+            "collision": 1,
+            "repair": 0,
+            "certificate": 0,
+            "joint": 0
+          },
+          "gate": true,
+          "passed": false
+        },
+        "momentum": {
+          "copy": 3,
+          "plans": "010",
+          "eligible": [
+            2
+          ],
+          "counts": {
+            "closed": 2,
+            "open": 1,
+            "closed_pair": 1,
+            "open_pair": 0,
+            "matched": 0,
+            "triple": 0,
+            "collision": 1,
+            "repair": 1,
+            "certificate": 0,
+            "joint": 0
+          },
+          "gate": false,
+          "passed": false
+        },
+        "tape": {
+          "copy": 3,
+          "plans": "010",
+          "eligible": [
+            2
+          ],
+          "counts": {
+            "closed": 0,
+            "open": 2,
+            "closed_pair": 0,
+            "open_pair": 1,
+            "matched": 0,
+            "triple": 0,
+            "collision": 0,
+            "repair": 0,
+            "certificate": 0,
+            "joint": 0
+          },
+          "gate": false,
+          "passed": false
+        },
+        "scanner": {
+          "copy": 3,
+          "plans": "000",
+          "eligible": [
+            1,
+            2
+          ],
+          "counts": {
+            "closed": 4,
+            "open": 0,
+            "closed_pair": 2,
+            "open_pair": 0,
+            "matched": 0,
+            "triple": 0,
+            "collision": 1,
+            "repair": 0,
+            "certificate": 0,
+            "joint": 0
+          },
+          "gate": true,
+          "passed": false
+        },
+        "alerts": {
+          "copy": 3,
+          "plans": "010",
+          "eligible": [
+            2
+          ],
+          "counts": {
+            "closed": 1,
+            "open": 1,
+            "closed_pair": 0,
+            "open_pair": 0,
+            "matched": 0,
+            "triple": 0,
+            "collision": 1,
+            "repair": 1,
+            "certificate": 0,
+            "joint": 0
+          },
+          "gate": false,
+          "passed": false
+        }
+      },
+      "n": 8,
+      "counts": {
+        "closed": 12,
+        "open": 6,
+        "closed_pair": 5,
+        "open_pair": 2,
+        "matched": 0,
+        "triple": 0,
+        "collision": 4,
+        "repair": 2,
+        "certificate": 0,
+        "joint": 0
+      }
+    }
+  },
+  "four_vs_other_wins_losses": {
+    "plain": {
+      "closed": [
+        1,
+        2
+      ],
+      "open": [
+        2,
+        1
+      ],
+      "closed_pair": [
+        1,
+        2
+      ],
+      "open_pair": [
+        0,
+        1
+      ],
+      "matched": [
+        0,
+        0
+      ],
+      "triple": [
+        1,
+        0
+      ],
+      "collision": [
+        2,
+        3
+      ],
+      "repair": [
+        0,
+        0
+      ],
+      "certificate": [
+        0,
+        0
+      ],
+      "joint": [
+        0,
+        0
+      ]
+    },
+    "one": {
+      "closed": [
+        2,
+        0
+      ],
+      "open": [
+        0,
+        2
+      ],
+      "closed_pair": [
+        1,
+        0
+      ],
+      "open_pair": [
+        0,
+        2
+      ],
+      "matched": [
+        0,
+        0
+      ],
+      "triple": [
+        1,
+        0
+      ],
+      "collision": [
+        2,
+        1
+      ],
+      "repair": [
+        0,
+        1
+      ],
+      "certificate": [
+        0,
+        0
+      ],
+      "joint": [
+        0,
+        0
+      ]
+    },
+    "two": {
+      "closed": [
+        1,
+        0
+      ],
+      "open": [
+        1,
+        1
+      ],
+      "closed_pair": [
+        1,
+        0
+      ],
+      "open_pair": [
+        0,
+        0
+      ],
+      "matched": [
+        0,
+        0
+      ],
+      "triple": [
+        1,
+        0
+      ],
+      "collision": [
+        0,
+        0
+      ],
+      "repair": [
+        0,
+        1
+      ],
+      "certificate": [
+        0,
+        0
+      ],
+      "joint": [
+        0,
+        0
+      ]
+    },
+    "permuted": {
+      "closed": [
+        1,
+        1
+      ],
+      "open": [
+        0,
+        2
+      ],
+      "closed_pair": [
+        1,
+        1
+      ],
+      "open_pair": [
+        0,
+        2
+      ],
+      "matched": [
+        0,
+        0
+      ],
+      "triple": [
+        1,
+        0
+      ],
+      "collision": [
+        2,
+        2
+      ],
+      "repair": [
+        0,
+        1
+      ],
+      "certificate": [
+        0,
+        0
+      ],
+      "joint": [
+        0,
+        0
+      ]
+    }
+  }
+}
