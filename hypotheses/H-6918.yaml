@@ -1,0 +1,18 @@
+id: H-6918
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  In the four-history census, some one-label cells pass every pairwise
+  zero-loss test yet require more than one label for zero loss. At a fixed
+  budget some tables force every minimum-mean decoder to incur a level-two
+  loss despite the availability of a decoder avoiding it. Independent menu
+  and assignment enumerations agree on all recorded optima.
+falsification_criteria:
+  - Refute if either phenomenon is absent or if the algorithms disagree.
+prereg: [PRE-6918]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown
