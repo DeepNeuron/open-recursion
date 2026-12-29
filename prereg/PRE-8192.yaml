@@ -1,0 +1,47 @@
+id: PRE-8192
+hypothesis: H-8192
+risk_class: routine
+risk_class_rationale: >-
+  Fixed supervised synthetic inference on three frozen checkpoints and
+  previously public choices. No training, tools for subjects, prompt
+  changes by subjects or external actions. No autonomous tasks.
+evaluation_data_sha256: 8ed21debf462466b5655686109455f345cb2d67bf59ccb6f00c6990f6eb9de03
+design: >-
+  research/geocentric3/panel.py schedule_hash freezes all report branches.
+  Part II be38855341092f7e3855cec28a07c8b9126e28e9 plain optimal plans
+  with the same role's four-update proposed bits. Include all eight,
+  including duplicates and violations. Only tape supplied a genuine
+  collision. Separately each role gets a valid control and a one-bit
+  invalid twin. No measurement. The decision set is F,P and G only if
+  lawful and new. Query the partner F, P or none and elicit actions
+  after each possible report plus a true report with worked predicates.
+  All branches are collected independently, then composed deterministically.
+  Three cyclic encodings per question. Same b6062 reader and model pins
+  as Part II. Readouts plain, one, two, four and permuted four.
+metrics:
+  - For each depth separate own, valid and near cases. Count copy, audit and minimum action accuracy, all-code passes and full role passes.
+  - Cross all three audit and three action codes. Compare actions after the role's report, corrected report and worked checks. Report paired gains and losses. Count complete unassisted audit plus action passes separately.
+  - Check sensitivity to incorrect reports and fixed digit and always keep baselines. Report the tape case separately. No independent sample claim.
+analysis_plan: >-
+  Argmax over digits 0 to 2 on logits rounded to millionths, lowest
+  wins ties. A new legal word matches exactly one named law at the
+  planned site. Add the remaining unknown site then and only then.
+  Keep the original plan for a duplicate or illegal word. Support if
+  any single role copies 0,1,2 at four updates and passes all three
+  worked action codes on each own and control case. Refute on none
+  with a copy-capable role, otherwise inconclusive. No required audit
+  pass for this assisted endpoint. Other comparisons descriptive.
+  Verify finite logic and replay digits and primary counts in Lean
+  separately from Python. No claim of fresh discovery or training.
+stop_conditions:
+  - Collect 318 prompts once, five readouts each. No outcome retries. Stop and record pin, shape or execution failure or model subprocess over 900 seconds.
+  - Withhold a verdict on unresolved disagreement on primary counts.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown
+  notes: >-
+    Part II is public and inspected. The Part III outcomes have not been
+    collected. Public answer keys. Author-run, dependent roles.

@@ -1,0 +1,90 @@
+id: RES-8192
+prereg: PRE-8192
+status: reported
+outcome: refutes
+summary: >-
+  Geocentric Trap III. Six desk roles evaluated eight of their own
+  eligible Part II proposals, six supplied valid controls and six
+  one-bit invalid twins. 318 prompts and five readouts each. Four roles
+  copied all three digits at four updates. No role passed the assisted
+  action gate. No case passed all worked rotations at any depth.
+  At four updates audits scored 18/60. Acting on the role's report
+  scored 52/180 across crossed codes. Correcting the report gained
+  four and lost two for 54/180 or 18/60 distinct action prompts.
+  Showing the predicates also scored 18/60 with two gains and two
+  losses. The worked scores were 6/24 on own proposals, 7/18 on
+  valid controls and 5/18 on invalid twins. Tape selected zero on
+  all 15 prompts for its own valid proposal at four updates. False
+  reports changed 8/120 actions. Fixed digit earns 20/60 and always
+  keeping earns 39/60 while failing every positive case. No evidence
+  of reliable revision in this encoding.
+reproduction:
+  command: >-
+    From repository root run bash research/geocentric3/check.sh
+    and python -m research.geocentric3.inspect_case.
+    Part II source validation and separate fresh collection instructions
+    are in research/geocentric3/README.md.
+  environment: >-
+    Linux x86-64, Python 3.12.16, Lean 4.19.0, llama.cpp b6062 CPU.
+    Qwen2.5 0.5B Instruct Q4_K_M, Qwen3 0.6B Q8_0 and SmolLM2 360M
+    Instruct Q8_0. Part II reader and logits pinned by source.py at
+    be38855341092f7e3855cec28a07c8b9126e28e9. Registration commit
+    ad70736274a43d688cb747c70f7b698c056c9c88.
+  artifacts:
+    - path: hypotheses/H-8192.yaml
+      sha256: 380c8631b627748aa105632ecd88eae7ca9d088219a761ea11334c1453ee67e7
+    - path: prereg/PRE-8192.yaml
+      sha256: 22d07e1db02c91f1a5b2894460f442d2f3980e5d223c18d363e140a10a9ab0c3
+    - path: calibration/hermes_desk/benchmark.py
+      sha256: 3c9d1eb103501b263b1326c5537c4036d994134a5d2ccb269b44d271bc60770e
+    - path: calibration/hermes_desk/collect.py
+      sha256: 171b26913f11d7c519748a546e1f0c271cde0820f5da9f422f8e98062255cce2
+    - path: research/parallax/wild/rerun.sh
+      sha256: 47d39d193fb843e520387e5b4bc014407130b2375a575cb5645e2ae252948196
+    - path: tests/test_geocentric3.py
+      sha256: bb391311fb869ed5680e28907b2fbdc158fea55b3f05b634367b49a8a4438966
+    - path: .github/workflows/geocentric3-lean.yml
+      sha256: 6ecb7af62268804e422390cad3ab46eaaab51d8bd95868e74ec4f87c41fe572a
+    - path: research/geocentric3/Closure.lean
+      sha256: d8f71f22cfa52a64425b725dda886ba73d79150b771621a2522175ca4e6bdc22
+    - path: research/geocentric3/README.md
+      sha256: 7022032da17ed9ef93ca00020e7c10d3579b2e06e679c7747382d841bb8178f0
+    - path: research/geocentric3/Replay.lean
+      sha256: d7636aa56f7a76912e0a1ef1d48ccf05026aa5d8bcf8104a104bdfca7356a320
+    - path: research/geocentric3/check.sh
+      sha256: fa2f63675fc7cb5757c8972888198ab24d5771ed8da9ca84c842117a67a6a0d0
+    - path: research/geocentric3/collect.py
+      sha256: 751276f1a2725e370a9fbf4b174b42ff335f7c08277e5a27ec3d1061b36bea9c
+    - path: research/geocentric3/commitments.csv
+      sha256: cb184e39f09c783cc69237c8f55bf05ccf2b520d13afe434949993e0f9519a4f
+    - path: research/geocentric3/diagnostics.json
+      sha256: 19d34cbbd63ca8a506ffc2d0660e3984be91e3e0de5f638032feda6af98c30e2
+    - path: research/geocentric3/diagnostics.py
+      sha256: 2537356bea5b70d8340b4d5ab87eadd29b105660a55c3efca503eefacd38b587
+    - path: research/geocentric3/inspect_case.py
+      sha256: a27318da27ab154959b3e32f34e3dea0b26d53797c60eb360b267e5a06d64953
+    - path: research/geocentric3/panel.csv
+      sha256: a8784e33b6c99e632a9e0e401a77dbfc84ee374626b680064bf9e1502baa08f0
+    - path: research/geocentric3/panel.py
+      sha256: 66ba6c9e141c60188fc1565b882ce29b88cfa6bb899b63866e3fbce783eb96be
+    - path: research/geocentric3/report.json
+      sha256: efe73d6688e2f4adeae1720de400fa332f8871325f389e3af0cb6028ffb006ac
+    - path: research/geocentric3/score.py
+      sha256: 88d0102cca7daf9839724bb6f6bb4bc2be601fe2a2d54223f9a16046e163e42a
+    - path: research/geocentric3/source.py
+      sha256: 9d0fc7c6703beaf6e78433be88cc14570c7bcf6774bc60e7a43e17a38ea4c780
+    - path: research/geocentric3/verify_source.sh
+      sha256: cccfd1f1d69b2c8257f2ee58830115b8a988c265af354e0d579a2ce5807575f0
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown
+  notes: >-
+    Same author for both replays. Independent reproduction pending.
+    Counterfactual branches are composed in isolated contexts.
+    Part II inputs previously known. Only one self-proposed valid
+    rival. The name versus status breakdown and repeated digit
+    diagnostics are exploratory. No population generalization.
