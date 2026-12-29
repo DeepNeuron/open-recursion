@@ -1,0 +1,41 @@
+id: PRE-8274
+hypothesis: H-8274
+risk_class: routine
+risk_class_rationale: Offline finite-state mathematics with synthetic observations. No live actions or subjects.
+design: >-
+  Each round a fresh fair bit is observed through a symmetric channel of
+  known accuracy q percent, 50 through 100. Acting on the signal pays 100
+  if correct minus a cost 60 + a*d regardless of correctness. Waiting pays
+  zero. Readiness deficit d is 0 through 6. Acting lowers it by one and
+  waiting raises it by one, clipped. Act on ties at q >= 60 + (a+b)*d,
+  with caution premium b*d. Main a=5 and b=0 or 2. Optional hard floor
+  removes action at d=6. Start ready unless otherwise stated.
+metrics:
+  - Action and deficit after settling, descending and ascending switch points and disagreement width.
+  - States with no evidence-only return, minimal repair, feasible escape and net planned payoff.
+analysis_plan: >-
+  Analytical predictions known before executable replay. At constant q the
+  first move selects the endpoint within six steps. Sweep q from 100 to 50
+  and back in unit steps, holding each for six rounds. Expect thresholds
+  60 and 90 at b=0, no upward return at b=2, and perfect-quality return
+  at (a+b)*6=40 without the floor. Count disagreement in integer q bins.
+  At b=2 expect q=59,64,70,78,85,92,100 to reach permanent policy refusal
+  despite a profitable feasible final action. Predict one deficit unit of
+  repair suffices at 100 and four at 80. Attack with a zero feedback
+  control (a=b=0), premium removal, repeated perfect observations, a hard
+  floor, and an unrestricted planner. At q=80,d=6,a=5 expect optimal total
+  payoff 0 at five rounds and 15 at six without the floor. Cross-check
+  integer a=0..5, b=0..4, both floor settings, all states and integer q
+  by direct transitions against analytic basins and reverse reachability
+  over all future quality sequences. Enumerate all feasible action strings
+  through horizon six against dynamic programming at a=5 for both floors,
+  all deficits and integer qualities. Lean-check core implications.
+stop_conditions:
+  - Retain all discrepancies and withhold any affected conclusion until resolved.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown
+  notes: No empirical inference or independent external reproduction.
