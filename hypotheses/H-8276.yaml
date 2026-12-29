@@ -1,0 +1,19 @@
+id: H-8276
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  A forecast can trigger actions that make the forecast accurate, or only
+  make its reported score accurate. Even adaptive experiments on the action
+  alone can give identical reports under beneficial, mixed, null and harmful
+  effects. A separate bounded-error outcome measurement limits the ambiguity.
+falsification_criteria:
+  - Any separating ordinary transcript under the specified coupling or a mismatched outcome, fixed point or payoff.
+  - An attainable causal effect outside the proposed audit interval, an unattainable claimed endpoint or a failed adversarial witness.
+prereg: [PRE-8276]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown
+  notes: Same-author analytic design.
