@@ -1,0 +1,54 @@
+id: RES-8452
+prereg: PRE-8452
+status: reported
+outcome: supports
+summary: >-
+  On 152 previously exported fits (107 distinct tables, 118 faulty
+  runs), the unrestricted single consistency edit increased the number
+  of correct three-bit sums on 90, lost correct sums on 19 and abstained
+  on 36. Preserving every passed equation gave 39 improvements, 12
+  regressions and 93 abstentions. Both repaired 25 faulty fits fully.
+  For seed 0 at 24 columns an edit passed 246 additional checks and
+  lost 13 sums. The truthful prefix diagnostic ended exact on all 152
+  with 758 changes, no local or sum losses, 62 to 73 calls and at most
+  18 edits per fit. Inverting one verdict immediately broke 22 sums.
+  The constant-zero control passes all checks and gets one sum right.
+  Full per-case results, nulls and controls are in report.json. This
+  tests external diagnostic rules on frozen copies. Prefix verdicts
+  are supervision. No attribution of agency to the network.
+reproduction:
+  command: bash research/agpi_zero_002/check.sh
+  environment: Python 3.12.16, standard library and repository public instruments, Linux x86-64, Lean 4.19.0 Std
+  artifacts:
+    - path: research/agpi_zero_002/Agency.lean
+      sha256: 1b24a0adf8f03a278f75802c66d9b28f4089cb57eba628f52fe0bb6becc17d54
+    - path: research/agpi_zero_002/Canary.lean
+      sha256: 2a13d7818df3a6c9d080d2cc01715f9db8441e99d166cf4c13ef79b4866765a9
+    - path: research/agpi_zero_002/README.md
+      sha256: 219fd6a8c59331a79cd2c35a67a36cd4cf22bbb1e5ac10fcd7b0d1ca5bd61370
+    - path: research/agpi_zero_002/check.sh
+      sha256: 7e4e53a425f4b10d5fe94ec70eb5d25634fa5b6509237bd920b61bea2ed10f85
+    - path: research/agpi_zero_002/diagnose.py
+      sha256: ae1f758222c73dbcd9a3a00273afe3c2a805b14eb82f61943dc7cf1972f6eb5e
+    - path: research/agpi_zero_002/explorer.html
+      sha256: 10157ac2d0e5af01945059c53676762ee6b88707ec85e25ffd2b48f3e5374700
+    - path: research/agpi_zero_002/frozen.csv
+      sha256: fdd504e613016bd1897108ea282718c6e4b3d115e32adcc81b9e04c98ab9aa76
+    - path: research/agpi_zero_002/independent.py
+      sha256: e720489160e4ea29be94b6fd6bd93fc4d94da36769dd6c0749e3b5f4bce26573
+    - path: research/agpi_zero_002/report.json
+      sha256: 55776d89fe3fa271d6b924ced3efd10d209cdf219741029454124510a44230e2
+    - path: research/agpi_zero_002/score.py
+      sha256: 34881decd688f75c554faf31779699044e1941d2a95bd04dcb005319a66420ec
+    - path: tests/test_agpi_zero_002.py
+      sha256: ea5031c155d4ecbbc2be2aa6cc9a5d3d56178740a416e4616c89dbc4f11e7aab
+    - path: docs/public-instruments/instruments.py
+      sha256: c344e5ac1f54fb62c745bfd44704726571371684c0f080eb533c7eb088b7b53e
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-29'
+  limitation_origin: unknown
+  notes: Same-author cross-check. The historical inputs and initial accuracy counts were already known. External reproduction pending.
