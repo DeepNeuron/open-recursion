@@ -32,7 +32,7 @@ reproduction:
   environment: Offline audit requires Python 3 + NumPy + SciPy (HiGHS LP). MLX training ran on Apple M5 Max (48 GB), macOS, Python 3.11, MLX.
   artifacts:
     - path: research/nano-recursion/v2-rocket-mpc/README.md
-      sha256: bde7014f053df86c8af6c9e7da49d6dfb7e75fdb28c51726bca7932518688b75
+      sha256: 2857c5624f047facc94ab8c41d08f8e2ae16f1f0871e62326dd76f0956f1252d
     - path: research/nano-recursion/v2-rocket-mpc/verify_rocket_artifacts.py
       sha256: cd75a9a4716aa6914f3f49f2a2e018ad0c93b49ce5efd3763c4b80d096b6ff5e
     - path: research/nano-recursion/v2-rocket-mpc/rocket_physics.py
