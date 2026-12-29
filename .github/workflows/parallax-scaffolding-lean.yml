@@ -16,7 +16,7 @@ jobs:
           persist-credentials: false
       - name: Test synthetic controls
         working-directory: research/parallax/scaffolding
-        run: python3 -m unittest -v test_gate
+        run: python3 -m unittest -v test_gate test_custody
       - name: Install pinned Lean
         run: |
           set -euo pipefail

@@ -54,3 +54,35 @@ theorem arithmetic_not_semantics :
 #print axioms equal_score_opposite_cases
 #print axioms arithmetic_not_semantics
 end Scaffolding
+
+namespace Scaffolding
+
+-- The Python boundary tests supply the discrete cutoffs. This arithmetic
+-- argument is conditional on those cutoffs and does not prove Hoeffding.
+theorem attainable_iff (n baseline gap : Nat) :
+    (∃ candidate : Nat, candidate ≤ n ∧ baseline + gap ≤ candidate) ↔
+    baseline + gap ≤ n := by
+  constructor
+  · rintro ⟨_, bounded, improves⟩
+    exact Nat.le_trans improves bounded
+  · intro h
+    exact ⟨n, Nat.le_refl n, h⟩
+
+theorem primary_ceiling (b : Nat) :
+    (∃ d : Nat, d ≤ 1600 ∧ b + 199 ≤ d) ↔ b ≤ 1401 := by
+  rw [attainable_iff]
+  omega
+
+theorem joint_ceiling (a b c : Nat) :
+    (∃ d : Nat, d ≤ 1600 ∧ a + 199 ≤ d ∧ b + 199 ≤ d ∧ c + 119 ≤ d) ↔
+    a ≤ 1401 ∧ b ≤ 1401 ∧ c ≤ 1481 := by
+  constructor
+  · rintro ⟨d, hd, ha, hb, hc⟩
+    omega
+  · intro h
+    exact ⟨1600, by omega⟩
+
+#print axioms attainable_iff
+#print axioms primary_ceiling
+#print axioms joint_ceiling
+end Scaffolding
