@@ -1,0 +1,334 @@
+{
+  "two_pair_collisions": {
+    "AB AC": {
+      "mass": 17,
+      "first": [
+        3,
+        6,
+        8,
+        0
+      ],
+      "second": [
+        0,
+        0,
+        0,
+        17
+      ]
+    },
+    "AB AD": {
+      "mass": 13,
+      "first": [
+        0,
+        0,
+        13,
+        0
+      ],
+      "second": [
+        1,
+        2,
+        0,
+        10
+      ]
+    },
+    "AB BC": {
+      "mass": 17,
+      "first": [
+        3,
+        6,
+        8,
+        0
+      ],
+      "second": [
+        0,
+        0,
+        0,
+        17
+      ]
+    },
+    "AB BD": {
+      "mass": 13,
+      "first": [
+        0,
+        0,
+        13,
+        0
+      ],
+      "second": [
+        1,
+        2,
+        0,
+        10
+      ]
+    },
+    "AB CD": {
+      "mass": 12,
+      "first": [
+        0,
+        0,
+        5,
+        7
+      ],
+      "second": [
+        4,
+        8,
+        0,
+        0
+      ]
+    },
+    "AC AD": {
+      "mass": 27,
+      "first": [
+        11,
+        0,
+        0,
+        16
+      ],
+      "second": [
+        0,
+        25,
+        2,
+        0
+      ]
+    },
+    "AC BC": {
+      "mass": 17,
+      "first": [
+        3,
+        6,
+        8,
+        0
+      ],
+      "second": [
+        0,
+        0,
+        0,
+        17
+      ]
+    },
+    "AC BD": {
+      "mass": 31,
+      "first": [
+        17,
+        0,
+        14,
+        0
+      ],
+      "second": [
+        0,
+        13,
+        0,
+        18
+      ]
+    },
+    "AC CD": {
+      "mass": 27,
+      "first": [
+        11,
+        0,
+        0,
+        16
+      ],
+      "second": [
+        0,
+        25,
+        2,
+        0
+      ]
+    },
+    "AD BC": {
+      "mass": 49,
+      "first": [
+        0,
+        21,
+        28,
+        0
+      ],
+      "second": [
+        13,
+        0,
+        0,
+        36
+      ]
+    },
+    "AD BD": {
+      "mass": 13,
+      "first": [
+        0,
+        0,
+        13,
+        0
+      ],
+      "second": [
+        1,
+        2,
+        0,
+        10
+      ]
+    },
+    "AD CD": {
+      "mass": 27,
+      "first": [
+        11,
+        0,
+        0,
+        16
+      ],
+      "second": [
+        0,
+        25,
+        2,
+        0
+      ]
+    },
+    "BC BD": {
+      "mass": 21,
+      "first": [
+        19,
+        0,
+        0,
+        2
+      ],
+      "second": [
+        0,
+        9,
+        12,
+        0
+      ]
+    },
+    "BC CD": {
+      "mass": 21,
+      "first": [
+        19,
+        0,
+        0,
+        2
+      ],
+      "second": [
+        0,
+        9,
+        12,
+        0
+      ]
+    },
+    "BD CD": {
+      "mass": 21,
+      "first": [
+        19,
+        0,
+        0,
+        2
+      ],
+      "second": [
+        0,
+        9,
+        12,
+        0
+      ]
+    }
+  },
+  "recency_winners": {
+    "0": "ABDD",
+    "1": "ABDD",
+    "2": "AB?D",
+    "3": "ABCD",
+    "4": "ABCD",
+    "5": "ABCD",
+    "6": "ABCD",
+    "7": "ABC?",
+    "8": "ABCA",
+    "9": "ABCA",
+    "10": "ABCA",
+    "11": "ABCA",
+    "12": "ABCA",
+    "13": "ABCA",
+    "14": "ABCA",
+    "15": "ABCA",
+    "16": "ABCA",
+    "17": "ABCA",
+    "18": "ABCA",
+    "19": "ABCA",
+    "20": "ABCA",
+    "21": "ABCA",
+    "22": "ABCA",
+    "23": "ABCA",
+    "24": "ABCA"
+  },
+  "separating_D_tolls": [
+    3,
+    4,
+    5,
+    6
+  ],
+  "expanded_library": {
+    "0": {
+      "free": "ABDD",
+      "toll3": "ABCD",
+      "classes": 84
+    },
+    "1": {
+      "free": "ABDD",
+      "toll3": "ABCD",
+      "classes": 84
+    },
+    "2": {
+      "free": "AB?D",
+      "toll3": "ABCA",
+      "classes": 84
+    },
+    "3": {
+      "free": "ABCA",
+      "toll3": "ABCA",
+      "classes": 84
+    }
+  },
+  "report_error": {
+    "0": {
+      "buy_on_failure_success": [
+        true,
+        false
+      ],
+      "buy_rate": "1/2",
+      "regret": "0"
+    },
+    "1/10": {
+      "buy_on_failure_success": [
+        true,
+        false
+      ],
+      "buy_rate": "1/2",
+      "regret": "1/5"
+    },
+    "1/4": {
+      "buy_on_failure_success": [
+        true,
+        false
+      ],
+      "buy_rate": "1/2",
+      "regret": "1/2"
+    },
+    "1/3": {
+      "buy_on_failure_success": [
+        true,
+        true
+      ],
+      "buy_rate": "1",
+      "regret": "1/2"
+    },
+    "1/2": {
+      "buy_on_failure_success": [
+        true,
+        true
+      ],
+      "buy_rate": "1",
+      "regret": "1/2"
+    }
+  },
+  "illustrative_measurement": {
+    "buy_on_failure_success": [
+      true,
+      false
+    ],
+    "buy_rate": "17/25",
+    "regret": "9/50"
+  }
+}

@@ -1,0 +1,21 @@
+id: H-6924
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  In the declared four-plan desk, free choices can hide distinct value
+  mixtures. Pairwise price responses identify every normalized integer
+  mixture and distinguish all four terminal recency states. In the
+  separate continuity test, process and commitment motives agree when
+  handoff is unavailable. Successful handoff separates them when local
+  support matters. Perfect information about power and billing alone
+  still leaves positive decision regret for both motives.
+falsification_criteria:
+  - Refute if no free-choice collision exists, any two mixtures share all priced responses, or two terminal recency states have identical price responses.
+  - Refute if complete-information behavior differs with failed handoff or agrees with successful handoff when local support matters, or either motive has zero expected regret with only power and billing visible.
+prereg: [PRE-6924]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown
