@@ -1,0 +1,64 @@
+id: RES-8322
+prereg: PRE-8322
+status: reported
+outcome: inconclusive
+summary: >-
+  The fixed retrospective feasibility pilot on PRs 348 through 377 found 72
+  candidate revisions and 34 visible record checks, all successful. One
+  unrelated workflow failed on a revision that passed record validation.
+  All 30 PRs merged. The observed failed-step denominator was zero, so
+  exposure was vacuous. All 38 changed result versions lacked repeated
+  paths. No prospective result or prevention rate can be inferred.
+  In six synthetic interventions, adding the rule changed acceptance only
+  for an otherwise clean conflict. Attribution controls and explicit
+  missing-label enumeration agreed. A prevented merge remains unidentified.
+reproduction:
+  command: >-
+    python -m pytest -q tests/test_rejected_submissions.py &&
+    python -m calibration.rejected_submissions.pilot &&
+    python -m calibration.rejected_submissions.challenge
+  environment: >-
+    Full Git clone including d16334ac74d7564221a0396cf005fb877db47009,
+    Python 3.12.16, PyYAML 6.0.3, jsonschema 4.26.0, pytest 9.2.0.
+    Saved GitHub PR and job metadata. Prospective collection pending.
+  artifacts:
+    - path: hypotheses/H-8322.yaml
+      sha256: 79eff4901047404afb22ac2057a8ea538819f1fbf196c054e283f3a281300388
+    - path: prereg/PRE-8322.yaml
+      sha256: df65d6e2c4d7aa7935262ee02b98203b6cacc9e52a8491f70dcde5836f0bea06
+    - path: tests/test_rejected_submissions.py
+      sha256: bbe7805fc651dfcbeb6dd23f2c894bc982e2df7ce290499415228dca09886caa
+    - path: .github/workflows/shadowrule-step4.yml
+      sha256: 268c100fd6e69532c5de31201800e15dd8301ce8e99e12ecd362e1c0bceb9708
+    - path: calibration/rejected_submissions/README.md
+      sha256: 719d8fac12d20b059a49cf530b40b726cbe7daa954f8ef5481d37c2ada064d4d
+    - path: calibration/rejected_submissions/challenge.py
+      sha256: 1a86f912bcbcc55954f0cf038a218753bfd2a994b67bf4f34e7259b0d4895609
+    - path: calibration/rejected_submissions/collect.py
+      sha256: 285d6a7eb42479033cb76bc1d5f5599123485d7ee3f609628b02c0f807b65428
+    - path: calibration/rejected_submissions/controls.json
+      sha256: 5e8179c51a1e1b6da6e7b50e1c9be53293214a1d7315d220d0d2464fa5f1f9e3
+    - path: calibration/rejected_submissions/evidence.py
+      sha256: 447ae511af3ad7f5380d58dd176712a4a9d1aa6fc582d14c1534d0d2c75f4254
+    - path: calibration/rejected_submissions/pilot.py
+      sha256: 8eefdaaf3e94e051b72e30fe2501cf39c25fbcf89aaf724fe0cd6094e5009d18
+    - path: calibration/rejected_submissions/pilot_inputs.json
+      sha256: 36b1a7bd86a2ebaf56eef7940f47f72d6a828a706f2ff32b48a3b8fee21f43e8
+    - path: calibration/rejected_submissions/pilot_result.json
+      sha256: bcb8b32bbd7c6243f474862926716ccfa048ce0f75e4d127e09133c3082df77a
+    - path: calibration/rejected_submissions/protocol.md
+      sha256: 2c935550b2cb89a903bab8ba8879604a2971cc5a6318bd8cf1577ac3874f71d5
+    - path: calibration/rejected_submissions/study.py
+      sha256: c77e5421e71e037c0f5d3f36e6bf56b1875f2df468923685bd392b40cbc48912
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown
+  notes: >-
+    Same author for analysis and synthetic challenges. Independent computational
+    cross-checks only. Some earlier work on these PRs was known. Historical
+    lookups by SHA do not establish complete first-attempt coverage. Keep this
+    pilot separate from the future study and PRE-8321.
