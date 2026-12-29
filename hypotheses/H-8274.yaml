@@ -1,0 +1,19 @@
+id: H-8274
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  Lost readiness can sustain two stable actions at the same signal quality.
+  A finite caution premium can make abstention permanent under every allowed
+  future signal quality while profitable action remains feasible. A distinct
+  resource constraint can instead exclude action under every internal policy.
+falsification_criteria:
+  - A contrary reachable state, transition, switch, boundary tie or feasible escape within the specified class.
+  - Failure of the improving-signal witness, rescue controls or finite-horizon comparison in PRE-8274.
+prereg: [PRE-8274]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown
+  notes: Same-author analytic design and adversarial checks.

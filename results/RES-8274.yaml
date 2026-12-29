@@ -1,0 +1,33 @@
+id: RES-8274
+prereg: PRE-8274
+outcome: supports
+status: reported
+summary: The settled loop spans 30 percentage points at slope 5. At slope 7 the improving
+  sequence reaches an evidence-only lock that still pays +10 to override at perfect
+  quality. A hard floor separately prevents every internal escape. Unconstrained planning
+  at quality 80 gives 0 at five rounds and 15 at six. All registered comparisons agreed.
+  Synthetic only.
+reproduction:
+  command: cd research/parallax/return && python hysteresis.py && python -m unittest
+    -v test_hysteresis && lean Return.lean
+  environment: Python 3.12.16 standard library, Lean 4.19.0 on Linux
+  artifacts:
+  - path: research/parallax/return/hysteresis.py
+    sha256: f7da2c7cc266cc3e20bde40b2d0da390c02ccc3805f7c96cde0485e9c5ea0c95
+  - path: research/parallax/return/test_hysteresis.py
+    sha256: 42ea18860cd091c4c8b4820d8ba96d6e45ead88d071ba54ff3a6f92f7663249a
+  - path: research/parallax/return/Return.lean
+    sha256: 81a657343f074c1449e073078501fbadb4cf305131869b3dae3cf63071b4d8fb
+  - path: research/parallax/return/hysteresis.svg
+    sha256: 956ff37bee0a02fc64a3f66b1a7b7ae746989c4ce206d66291d504c7cb098f76
+  - path: research/parallax/return/README.md
+    sha256: 31c653796abcf63089c869dbf2b3901e8ac8cd5928052914a5beafa510a8ec2a
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown
+  notes: Same-author mathematical and exhaustive checks. Observational equivalence
+    and rare external repair are supplementary diagnostics. No external reproduction.

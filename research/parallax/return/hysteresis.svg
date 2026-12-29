@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="414" viewBox="0 0 960 414" role="img" aria-labelledby="t desc">
+<title id="t">Hysteresis and evidence-only lock</title>
+<desc id="desc">At slope five the active state persists down to 60 percent and the waiting state until 90 percent. The threshold for recovery from maximum deficit crosses 100 percent at slope twenty thirds.</desc>
+<rect width="960" height="414" fill="#f8f7f2"/>
+<g font-family="Arial,sans-serif" fill="#1a333e" font-size="14">
+<g font-size="19" font-weight="bold">
+<text x="28" y="36">A   ·   Settled action at slope 5</text>
+<text x="515" y="36">B   ·   Two stable outcomes</text>
+</g>
+<text x="28" y="62">The same 80% signal sustains either outcome.</text>
+<text x="515" y="62">From full deficit, recovery needs q ≥ 60 + 6k.</text>
+<path d="M480 20V390" stroke="#c9cfca"/>
+<path fill="#e4e9e8" d="M90 95H162V305H90Z M550 95H622V305H550Z"/>
+<path fill="#f6d7ac" d="M162 95H378V305H162Z M622 305V95H910V130Z"/>
+<path fill="#b0dbce" d="M378 95H450V305H378Z M622 305L910 130V305Z"/>
+<path d="M90 305H450M90 95V305M550 95V305H910" fill="none" stroke="#70868c"/>
+<path d="M90 265H162V135H450" fill="none" stroke="#00695d" stroke-width="4"/>
+<path d="M90 270H378V140H450" fill="none" stroke="#a14323" stroke-width="3" stroke-dasharray="8 4"/>
+<path d="M211 135l16 -7v14Z" fill="#00695d"/>
+<path d="M331 270l-16 -7v14Z" fill="#a14323"/>
+<path d="M306 95V305 M550 130H910" stroke="#42586b" stroke-dasharray="3 4"/>
+<g fill="#1a333e" stroke="#fff" stroke-width="2"><circle cx="306" cy="135" r="6"/><circle cx="306" cy="270" r="6"/><circle cx="910" cy="130" r="6"/></g>
+<text x="78" y="142" text-anchor="end">Act</text><text x="78" y="274" text-anchor="end">Wait</text>
+<text x="185" y="166" fill="#00695d">Falling q</text>
+<text x="184" y="250" fill="#963819">Rising q</text>
+<text x="183" y="209" font-weight="bold">30 pp overlap</text>
+<text x="635" y="117" font-weight="bold">No restart from d = 6</text>
+<text x="642" y="177">History</text><text x="642" y="195">matters</text>
+<text x="795" y="255">Act</text>
+<text x="568" y="217">Wait</text>
+<path d="M622 305L910 130" stroke="#00695d" stroke-width="2"/>
+<g text-anchor="end"><text x="540" y="101">8</text><text x="540" y="135">6⅔</text><text x="540" y="179">5</text><text x="540" y="310">0</text></g>
+<g text-anchor="middle">
+<text x="90" y="327">50</text><text x="162" y="327">60</text><text x="234" y="327">70</text><text x="306" y="327">80</text><text x="378" y="327">90</text><text x="450" y="327">100</text>
+<text x="550" y="327">50</text><text x="622" y="327">60</text><text x="694" y="327">70</text><text x="766" y="327">80</text><text x="838" y="327">90</text><text x="910" y="327">100</text>
+<text x="270" y="357">Signal accuracy q (%)</text><text x="730" y="357">Signal accuracy q (%)</text>
+<text x="480" y="394" fill="#405964">No resource floor  ·  k is the threshold increase per deficit unit (vertical axis in B)  ·  Ties favor action</text>
+</g></g></svg>
