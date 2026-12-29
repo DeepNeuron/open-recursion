@@ -1,0 +1,18 @@
+id: H-8105
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  AGPI-004. In the specified reset experiment a common unknown shear can
+  be recovered from one system and reused. The sharp worst-case costs for
+  m positive systems are 3m with independent shears, m+2 with a common
+  unknown shear, and m with a known shear. An invertible re-encoding of
+  fixed readings alone cannot reduce these costs.
+falsification_criteria:
+  - A cheaper uniformly correct strategy, a failed upper bound or a failed exact recovery in the declared family refutes the joint prediction.
+prereg: [PRE-8105]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown

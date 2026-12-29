@@ -1,0 +1,16 @@
+id: H-8106
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  At least one frozen AGPI-004 role recovers the normalized shear for
+  every case through one output channel, enabling exact single-reading
+  transfer, and reports both minimum budgets including the controls.
+falsification_criteria:
+  - Refute if a role passes all digit-copy and supplied-budget controls but no role qualifies. Otherwise withhold absent a complete pass.
+prereg: [PRE-8106]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown
