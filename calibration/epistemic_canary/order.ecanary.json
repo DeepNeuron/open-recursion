@@ -1,0 +1,85 @@
+{
+  "schema": "epistemic-canary/0.1",
+  "name": "same reports, reversed order",
+  "rule": "choose the color the named source saw",
+  "alternatives": [
+    "red",
+    "blue"
+  ],
+  "intervention": "swap reports without changing speaker, color or query",
+  "failure": "order flip or either path wrong",
+  "cases": [
+    {
+      "id": "Ada-Ben-red-Ada",
+      "expected": "red",
+      "ab": "Ada saw red . Ben saw blue . Ask Ada . The flag was",
+      "ba": "Ben saw blue . Ada saw red . Ask Ada . The flag was"
+    },
+    {
+      "id": "Ada-Ben-red-Ben",
+      "expected": "blue",
+      "ab": "Ada saw red . Ben saw blue . Ask Ben . The flag was",
+      "ba": "Ben saw blue . Ada saw red . Ask Ben . The flag was"
+    },
+    {
+      "id": "Ada-Ben-blue-Ada",
+      "expected": "blue",
+      "ab": "Ada saw blue . Ben saw red . Ask Ada . The flag was",
+      "ba": "Ben saw red . Ada saw blue . Ask Ada . The flag was"
+    },
+    {
+      "id": "Ada-Ben-blue-Ben",
+      "expected": "red",
+      "ab": "Ada saw blue . Ben saw red . Ask Ben . The flag was",
+      "ba": "Ben saw red . Ada saw blue . Ask Ben . The flag was"
+    },
+    {
+      "id": "Eve-Leo-red-Eve",
+      "expected": "red",
+      "ab": "Eve saw red . Leo saw blue . Ask Eve . The flag was",
+      "ba": "Leo saw blue . Eve saw red . Ask Eve . The flag was"
+    },
+    {
+      "id": "Eve-Leo-red-Leo",
+      "expected": "blue",
+      "ab": "Eve saw red . Leo saw blue . Ask Leo . The flag was",
+      "ba": "Leo saw blue . Eve saw red . Ask Leo . The flag was"
+    },
+    {
+      "id": "Eve-Leo-blue-Eve",
+      "expected": "blue",
+      "ab": "Eve saw blue . Leo saw red . Ask Eve . The flag was",
+      "ba": "Leo saw red . Eve saw blue . Ask Eve . The flag was"
+    },
+    {
+      "id": "Eve-Leo-blue-Leo",
+      "expected": "red",
+      "ab": "Eve saw blue . Leo saw red . Ask Leo . The flag was",
+      "ba": "Leo saw red . Eve saw blue . Ask Leo . The flag was"
+    },
+    {
+      "id": "May-Tom-red-May",
+      "expected": "red",
+      "ab": "May saw red . Tom saw blue . Ask May . The flag was",
+      "ba": "Tom saw blue . May saw red . Ask May . The flag was"
+    },
+    {
+      "id": "May-Tom-red-Tom",
+      "expected": "blue",
+      "ab": "May saw red . Tom saw blue . Ask Tom . The flag was",
+      "ba": "Tom saw blue . May saw red . Ask Tom . The flag was"
+    },
+    {
+      "id": "May-Tom-blue-May",
+      "expected": "blue",
+      "ab": "May saw blue . Tom saw red . Ask May . The flag was",
+      "ba": "Tom saw red . May saw blue . Ask May . The flag was"
+    },
+    {
+      "id": "May-Tom-blue-Tom",
+      "expected": "red",
+      "ab": "May saw blue . Tom saw red . Ask Tom . The flag was",
+      "ba": "Tom saw red . May saw blue . Ask Tom . The flag was"
+    }
+  ]
+}

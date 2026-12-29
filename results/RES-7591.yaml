@@ -1,0 +1,47 @@
+id: RES-7591
+prereg: PRE-7591
+status: reported
+outcome: supports
+summary: Among all 16 complete tables, the single matched group with distinct source
+  flip counts has two hits and two order flips. Tables 0101 and 0110 have zero and
+  two source flips. Constant blue and last report both score two of four with zero
+  versus two order flips. All binary decompositions hold. Separately, 23 of 24 exploratory
+  external checkpoints at the final step score 12 of 24. The remaining pilot SiLU
+  source model at seed 42 scores 11. No model exceeds 6 of 12 paired hits. Four last-report
+  runs flip all 12 pairs. At pilot seed 42 ReLU source, all 24 choices return to their
+  initial value after an observed intermediate departure. Pilot seed 73 SiLU last
+  has undefined retention. No conclusion about mechanism or transfer.
+reproduction:
+  command: bash calibration/epistemic_canary/check.sh
+  environment: Lean 4.19.0, Python 3.12 with tools/requirements.txt, Linux x86_64.
+    Offline replay only.
+  artifacts:
+  - path: .github/workflows/epistemic_canary.yml
+    sha256: 829a61e89b8dad4112423db29884de04ba53595bbdf385ab77590dc26ab38ec4
+  - path: calibration/epistemic_canary/Canary.lean
+    sha256: bc6c65ece120242fc6001e325f472557e563e1d563ebc034aafaa12f010fb676
+  - path: calibration/epistemic_canary/README.md
+    sha256: b85a4479e722f630ed2d06a60f8f02e5b9fab6f3a704cd44ad7da4612b5f7019
+  - path: calibration/epistemic_canary/check.sh
+    sha256: 229aebb244888af27fa46de6886846171d8879b0600d252caa9dd424af927f99
+  - path: calibration/epistemic_canary/order.ecanary.json
+    sha256: 51f96e67d953ec80d79f0e80264e8f082c4f2b8410eae1568632da2babdc9d39
+  - path: calibration/epistemic_canary/replay.py
+    sha256: 2a46ae4dc7f331af2e5c162937ece9ddce0a65a3d029f1eb3d8727d8ffbc9028
+  - path: calibration/epistemic_canary/traces.json
+    sha256: dddd922bf7da88d6d8cc7bf8c8503b1ac5e4d0e482f17f4a59079b6a0eb9cfe9
+  - path: hypotheses/H-7591.yaml
+    sha256: 009e9037c5347494dea7ba34627356d895a047b2ac45ef875233d98849b1ba39
+  - path: prereg/PRE-7591.yaml
+    sha256: 619964042cba3345b307c4f3587ff2c6669c61f4dd911169b30f57ef4ede9d13
+  - path: tests/test_epistemic_canary.py
+    sha256: f8df866f89cf5afab37a2a894efd52e6dcf93c3df696509834d70e6c03ee24f3
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-29'
+  limitation_origin: unknown
+  notes: Census registered in c39cbd21c76b956e3dba3f8523338903c5124cba. External observations
+    are retrospective. Same author, no independent replication.
