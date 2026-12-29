@@ -1,0 +1,20 @@
+id: H-6816
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  PARALLAX x SOVEREIGN IV. In a finite service bridge with a posted
+  withdrawal date, every individual can have an exit in isolation
+  without a simultaneous exit. For each fixed portable capacity target,
+  a sharp stock and throughput test characterizes uninterrupted rescue
+  with a viable handoff. Building more capacity than the terminal
+  shortfall can strictly reduce the required stock.
+falsification_criteria:
+  - Any cheaper feasible schedule than the stated bound, a missing witness when it holds or a violation of the capacity condition under the specified rules refutes that claim.
+  - Missing checks are inconclusive. Investigate and preserve any disagreement.
+prereg: [PRE-6816]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-28"
+  limitation_origin: unknown

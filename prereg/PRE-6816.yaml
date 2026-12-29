@@ -1,0 +1,38 @@
+id: PRE-6816
+hypothesis: H-6816
+risk_class: routine
+risk_class_rationale: >-
+  Offline synthetic schedules and ordinary arithmetic. No real resource
+  allocation, provider actions, agents, training or operational changes.
+design: >-
+  For n recipients and H periods, all start without portable seats.
+  Each unconverted person costs one unit of bridge service per period.
+  After each service, at most c new permanent, independently usable
+  seats can be built at cost p each. The original provider leaves
+  after H. Then s reliable pooled external seats become available.
+  A single stock net of protected obligations funds all bridge and
+  setup costs. For exactly q conversions check q at most n, q at most
+  c*H, n at most q+s, and stock at least p*q plus the sum over t from
+  zero to H-1 of n minus min(q,c*t). Compare minimum costs over q.
+  Enumerate n=0..6, H=0..5, c=0..3, p=0..5, s=0..n, q=0..n.
+  Compare every exact target minimum or impossibility and the global
+  minimum with least-q tie breaking, across Lean and Python. Python
+  enumerates all schedules within throughput and population bounds.
+metrics:
+  - Exact cost or infeasibility, global optimum and least optimal conversion count, strict savings over minimum required conversion, disagreement counts.
+  - Counterexamples involving isolated exit tests, a shared upstream, revoked portability, early departure, an unfunded promise and concurrent demand.
+analysis_plan: >-
+  Prove the fixed-target feasibility equivalence in Lean for arbitrary
+  natural parameters and the individual versus simultaneous capacity
+  gap. Compare the formula to an exhaustive schedule implementation.
+  Attack the guarantee's assumptions. Separate temporary last-provider
+  exposure from ongoing dependency. No imputation of intent, authority
+  or indefinite duties. Both checks have the same author.
+stop_conditions:
+  - Retain failures. Do not change existing studies, governance or authority. No live trials.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-28"
+  limitation_origin: unknown
