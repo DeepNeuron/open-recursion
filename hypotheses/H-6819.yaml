@@ -1,0 +1,21 @@
+id: H-6819
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  PARALLAX x SOVEREIGN V. With bounded nonnegative bonuses based on
+  observable evidence, a rescue institution can be induced to complete
+  a handoff exactly when some successful plan can beat every failure
+  within budget and already beats every failure sharing its evidence.
+  In a finite bridge with dependency rents, rewarding only final
+  independence can implement completion while leaving prompt transfer
+  impossible to guarantee, regardless of bonus size.
+falsification_criteria:
+  - A menu disagreement with exhaustive contracts or a bridge price disagreement with exhaustive schedules challenges the corresponding result.
+  - A counterexample under the stated assumptions refutes the relevant claim. Missing checks are inconclusive.
+prereg: [PRE-6819]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-28"
+  limitation_origin: unknown
