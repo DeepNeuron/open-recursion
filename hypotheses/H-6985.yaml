@@ -1,0 +1,22 @@
+id: H-6985
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  Under uncertain channel permutations a linear prediction can still hold
+  under every admissible alignment yet lack a single decoder for future
+  measurements. Reusable true predictions are exactly the weights constant
+  on connected components of the possible channel correspondences whose
+  weighted component changes sum to zero. In the paired four-channel model
+  every individual prediction fails, a nonzero prediction survives and can
+  be replayed, and identifying the full set of currently true predictions
+  requires fewer named channel probes than replaying all of them.
+falsification_criteria:
+  - Any disagreement between the component criterion and direct truth and decoder constraints, including rank or membership.
+  - An individually correct channel, zero portable dimension, no true but untranslatable contrast, or no strict probe depth gap in the paired example.
+prereg: [PRE-6985]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-29'
+  limitation_origin: unknown
