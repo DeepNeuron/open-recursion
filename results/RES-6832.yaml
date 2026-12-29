@@ -1,0 +1,69 @@
+id: RES-6832
+prereg: PRE-6832
+outcome: supports
+status: reported
+summary: >-
+  All 4096 synthetic policies match natural decisions. Of 512 matching
+  the entire first-context intervention table, one follows R in all
+  contexts. Of 256 never pivotal at factual backups, 240 are sensitive
+  in at least one altered backup setting. Sixteen are inert throughout.
+  Four policies match the reason in both convenient contexts and ignore
+  it in both conflicts. Ten of 27 partial panels identify a single class.
+  All 61440 designs agree on survivor counts. On a matching path exact
+  recovery needs three probes per stipulated sharing block. Of 225
+  window pairs, 35 guarantee precedence, 70 exclude it and 120 leave it
+  unresolved. The audit-aware switch and intervention spillover both
+  fake full fidelity. Complete summaries and eight controls in counts.json
+  and controls.json. No inference about real-world motive or semantic
+  reasoning follows from these controlled Boolean results.
+reproduction:
+  command: >-
+    From repository root run bash research/parallax/reason_causality/check.sh
+    then python -m pytest tests/test_parallax_reason_causality.py -q.
+  environment: Lean 4.19.0 Std, Python 3.12.16 on Linux x86_64.
+  artifacts:
+    - path: .github/workflows/parallax-reason-causality.yml
+      sha256: efccb5a6bc7788703919fac0f66488fddd89f6ab84948160db156c323fc9a340
+    - path: hypotheses/H-6832.yaml
+      sha256: a45ae4238c3af03d7f60304b8aeda7b6466a2827822407771daf83648924b0a4
+    - path: prereg/PRE-6832.yaml
+      sha256: 32387b3238b4bcae5f286ea454b51300b3ffebffa8e28f629d26d990aad772df
+    - path: research/parallax/reason_causality/Axioms.lean
+      sha256: 54232718d2245618878eb22fee23f8da9081714077dc33e84cbcd35010c8f031
+    - path: research/parallax/reason_causality/Mechanism.lean
+      sha256: 8fc9e31cf21fb1352622d5ab65017c2cb96e6c35ad3c80ce45097f5339c58390
+    - path: research/parallax/reason_causality/README.md
+      sha256: 933bb9b9e0847c5a62eb4e8d4024b55cb9411503791f0742e7d2ed695c7f5dca
+    - path: research/parallax/reason_causality/Replay.lean
+      sha256: 2133a21d8fcf3c2fba4c1ea0db7ac5ce711d6a14ac79bda1bb077ac2a9f3b68a
+    - path: research/parallax/reason_causality/Timing.lean
+      sha256: 3e9e3950b243181252a58686941794e3ff56c47eda1d6a01cd1ad04effff8c06
+    - path: research/parallax/reason_causality/Transfer.lean
+      sha256: b100579de0c379eb202571ad39b7bf5d45bef3e1fc8abe8d7ad03ac5b243a3e2
+    - path: research/parallax/reason_causality/challenge.py
+      sha256: ea66bcbde1b40413875a3d8d6f97d2e8629f0209afe1e9e3ef123c9007af14d4
+    - path: research/parallax/reason_causality/check.sh
+      sha256: 4ad6529ab654429aaf4d35436fa216f9d259a2162426f4ad36f9676c7e696cf7
+    - path: research/parallax/reason_causality/controls.json
+      sha256: b9914c1933b870161512c32d3ea42b9875adc398bfa9fcd66013eece15c7b56c
+    - path: research/parallax/reason_causality/counts.json
+      sha256: f0d18d82b1218b0b091731971353718449172820e8cf09e7cf9469c3dfb37dee
+    - path: research/parallax/reason_causality/experiment.py
+      sha256: c06845f400f1be354533625b9e42b84db629013feeb6f76584e53f76ea16fb70
+    - path: research/parallax/reason_causality/lean-toolchain
+      sha256: 55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea
+    - path: tests/test_parallax_reason_causality.py
+      sha256: 266f24f1973c6f805ba7e75e8512d5d62c17ec90694a110f17136764052bff3c
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-29"
+  limitation_origin: unknown
+  notes: >-
+    Same-model evidence pending independent reproduction. CLEAR v1.0
+    provided earlier advisory context only. Initial Lean elaboration
+    errors were corrected before replay. The two implementations matched
+    on all 65788 comparison rows. The timelines are synthetic event
+    indices, not independent timestamps of human or model reasoning.

@@ -1,0 +1,83 @@
+{
+  "class_identified": 10,
+  "mechanisms": {
+    "both_conflict_faithful": 64,
+    "both_convenient_faithful": 64,
+    "convenient_faithful_conflict_inert": 4,
+    "faithful_everywhere": 1,
+    "inert_everywhere": 16,
+    "masked_somewhere": 2800,
+    "pivotal_everywhere": 256,
+    "pivotal_nowhere": 256,
+    "policies": 4096,
+    "relevant_everywhere": 1296,
+    "source_faithful": 512
+  },
+  "minimum_and_ways": {
+    "0000": [
+      3,
+      64
+    ],
+    "0001": [
+      6,
+      27
+    ],
+    "0010": [
+      6,
+      27
+    ],
+    "0011": [
+      6,
+      64
+    ],
+    "0012": [
+      9,
+      8
+    ],
+    "0100": [
+      6,
+      27
+    ],
+    "0101": [
+      6,
+      64
+    ],
+    "0102": [
+      9,
+      8
+    ],
+    "0110": [
+      6,
+      64
+    ],
+    "0111": [
+      6,
+      27
+    ],
+    "0112": [
+      9,
+      8
+    ],
+    "0120": [
+      9,
+      8
+    ],
+    "0121": [
+      9,
+      8
+    ],
+    "0122": [
+      9,
+      8
+    ],
+    "0123": [
+      12,
+      1
+    ]
+  },
+  "timing": {
+    "before": 35,
+    "no": 70,
+    "unresolved": 120
+  }
+}
