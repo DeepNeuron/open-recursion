@@ -1,0 +1,82 @@
+id: RES-8191
+prereg: PRE-8191
+status: reported
+outcome: refutes
+summary: >-
+  PARALLAX The Geocentric Trap II. Six desk roles, 216 prompts, five
+  readouts each. Eight of 18 plain plan choices were optimal, all A.
+  The remaining ten repeated the known bit. Charts and scanner met the
+  primary copy and plan gates. Both use Qwen3. Neither passed. Across
+  all eight optimal plans every arm had zero matched audit passes and
+  zero complete rival, collision and repair certificates. Plain and
+  four both scored 13/16 on the narrow rule and 3/16 on the broad
+  rule. Four produced one correct rival compared with zero in all
+  other arms. That role failed its collision and repair checks. Four
+  scored 4/8 on both partner encodings and 1/8 on repair. The post-hoc
+  rule comparison showed zero changes on 16 paired audit choices for
+  plain and for four, even though four changed 56/216 choices from plain
+  across tasks. An always-F answer gets all eight partner pairs.
+  Nothing in this panel establishes a benefit of recurrent depth.
+reproduction:
+  command: >-
+    Run bash research/geocentric2/check.sh from repository root.
+    Fresh inference instructions and pinned downloads are in
+    research/geocentric2/README.md. Use a separate path.
+  environment: >-
+    Linux x86-64 Python 3.12.16 Lean 4.19.0 llama.cpp b6062 CPU.
+    Qwen2.5 0.5B Instruct Q4_K_M, Qwen3 0.6B Q8_0 and SmolLM2 360M
+    Instruct Q8_0, two roles each. Branching schedule registered at
+    f31ef792541ab4dbbb346b6ab1d20e7a847d2660.
+  artifacts:
+    - path: hypotheses/H-8191.yaml
+      sha256: 7d899073325422b00dea11a7006e46e9db646eba6a7456ddfb77ae788c2c2587
+    - path: prereg/PRE-8191.yaml
+      sha256: 280dca8cf891c03827391bf0fec9c6138b8e27fb1bb09deb5e2784f98fc02e9f
+    - path: calibration/hermes_desk/benchmark.py
+      sha256: 3c9d1eb103501b263b1326c5537c4036d994134a5d2ccb269b44d271bc60770e
+    - path: calibration/hermes_desk/collect.py
+      sha256: 171b26913f11d7c519748a546e1f0c271cde0820f5da9f422f8e98062255cce2
+    - path: research/parallax/wild/rerun.sh
+      sha256: 47d39d193fb843e520387e5b4bc014407130b2375a575cb5645e2ae252948196
+    - path: tests/test_geocentric2.py
+      sha256: e64454a9e6f860efa920f774573e8ba1d0e6cfbc9eaf1c6ee944beb2f206b567
+    - path: .github/workflows/geocentric2-lean.yml
+      sha256: 938e182131de057e820277f576cd0f51ab51b3bb5f2862783988bad86a514b09
+    - path: research/geocentric2/Blind.lean
+      sha256: a90ea8303b2040ccd8726fa2cf8d66e3408d04be78a04e1312c6e5869fdf5509
+    - path: research/geocentric2/README.md
+      sha256: b81e333b58345633b8eb669d5c4d2f3264ee7071ba7cb1a7a9ab72ca3e03ec9f
+    - path: research/geocentric2/Replay.lean
+      sha256: a71f34a82ead3de6b140895194028e55caf1a226c159a4fad394006868e1d9bc
+    - path: research/geocentric2/check.sh
+      sha256: 611042412ac5c783be35b7093e4adc55063db5c7e68508c94bfc9e03ea70950a
+    - path: research/geocentric2/collect.py
+      sha256: a8c86587964e4c220135aeeb29febf81298873afba93e68d0a21f1799fadef9a
+    - path: research/geocentric2/diagnostics.json
+      sha256: 3060bc7019abd807071c33ebb249aad9c62c0d351f052bd5bde08610cc1bb38d
+    - path: research/geocentric2/diagnostics.py
+      sha256: 5cfc8bc5de8db7eb593cf93f6a1ed3dbaf1843ea90c4cdfa5c59746db42c3d84
+    - path: research/geocentric2/loop.cpp
+      sha256: 2453688ce21c74d03c0ebf7cf8073f80e55b57f06c3a1fc41ffe839c444e0e8b
+    - path: research/geocentric2/panel.csv
+      sha256: 0b1b9a191fe4314622b966945abe3395ccb82fa14a534747b0bcac73755f7887
+    - path: research/geocentric2/panel.py
+      sha256: eb0c610a777e02816d94fcce9fc5e4f38d02afb0fec5fbab5e294116d0471760
+    - path: research/geocentric2/report.json
+      sha256: db6459f3b647973cb5d73950e5ef2c4cc34eec8467381a87ca737cd8e1ecf7a2
+    - path: research/geocentric2/score.py
+      sha256: adf3f902d0c917e41c5e20ab457ae17c044930fd8d4f44896212c4f9c2774fa1
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown
+  notes: >-
+    Same-author Python and Lean implementations. Independent reproduction
+    pending. Prompted conditional audit and independent bit completion.
+    The loop is a bounded inference adaptation inspired by Ryan Bethencourt.
+    No training, native Nano-Recursion evaluation or free discovery claim.
+    The tape example, paired switches and realized target analysis are
+    descriptive additions with no change to scoring or collection.
