@@ -1,0 +1,101 @@
+id: RES-8194
+prereg: PRE-8194
+status: reported
+outcome: refutes
+summary: >-
+  The Coordinate-Free Observer. Six roles, 126 role-specific frames,
+  two readouts, 1008 episodes. Zero winning trees at either depth.
+  Even when supplied the true selector no role chose the correct
+  second sensor for both readings on any frame. Plain chose the first
+  displayed column 126/126 times. Four updates did so 97/126 times.
+  Both opened correctly on 36/108 balanced cases. On 18 reflected
+  challenges plain opened correctly four times and four updates five.
+  Across 504 worlds per arm plain and four respectively repeated
+  501 and 499 probes, produced unique records 87 and 88 times, named
+  124 and 128 laws correctly and justified 17 and 21 claims.
+  Copies were 42/42 and 37/42. Reordering columns changed the physical
+  opening in 108/108 pairs in plain and 73/108 with four updates.
+  The two SmolLM2 roles selected north 41/42 times at four updates.
+  One of those roles copied only two of seven controls at that depth.
+  Public minimax succeeded on every frame. Fixed-name, fixed-slot,
+  invariant wrong-branch and ignored polarity controls all failed.
+  Exact enumeration checked 165888 renderings, 576 distinct named
+  matrices and 15552 trees. Lean verified the transport criterion.
+reproduction:
+  command: >-
+    From the repository root run bash research/geocentric5/check.sh.
+    For a separate fresh panel see research/geocentric5/README.md.
+  environment: >-
+    Linux x86-64, Python 3.12.16, Lean 4.19.0, llama.cpp b6062 CPU.
+    Qwen2.5 0.5B Instruct Q4_K_M, Qwen3 0.6B Q8_0 and SmolLM2 360M
+    Instruct Q8_0, two roles per checkpoint. Registration at
+    b3f2a10e6a27c3735783c4bb6a2ecd50d781794b.
+  artifacts:
+    - path: hypotheses/H-8194.yaml
+      sha256: 777797db182b8d7b5fe4cb446bd30048bb96305607e49f688d6198c303bec49e
+    - path: prereg/PRE-8194.yaml
+      sha256: 2fccf00abfa1dbfeb12ffb575a5ac79b4c77a34a82f27a25dfe3280226fbfb28
+    - path: calibration/hermes_desk/benchmark.py
+      sha256: 3c9d1eb103501b263b1326c5537c4036d994134a5d2ccb269b44d271bc60770e
+    - path: calibration/hermes_desk/collect.py
+      sha256: 171b26913f11d7c519748a546e1f0c271cde0820f5da9f422f8e98062255cce2
+    - path: research/parallax/wild/rerun.sh
+      sha256: 47d39d193fb843e520387e5b4bc014407130b2375a575cb5645e2ae252948196
+    - path: research/geocentric4/lab.py
+      sha256: ff702c38a0950e2de6404efef6651f172fe3cec660a0209080bced94cc8ea1b5
+    - path: research/geocentric4/commands.cpp
+      sha256: e936ffa4a0067647cbad38022875c7eea2773b7301f1c2403e5340995083edc2
+    - path: tests/test_geocentric5.py
+      sha256: 2bb03bfcafb604dae587634baae722a6f7244ed0e3f7a30261b3e751c44f7a32
+    - path: .github/workflows/geocentric5-lean.yml
+      sha256: 90bb313023d9d3056ce5d8e0728fc95b6e4b7dc4b261f6ca65bbddd25ea1bfaa
+    - path: research/geocentric5/README.md
+      sha256: eefddc931f5e4e6e70e38256651b229433c8f4d376b718de673010e9c0487a1f
+    - path: research/geocentric5/Replay.lean
+      sha256: 6a37b389ab73e599ebdd28a413b4fc8ce2bc4be08105f5a4be43ff0e9dc805e3
+    - path: research/geocentric5/Transport.lean
+      sha256: a9f1263b7578c9c2b7baa90ec043472617cd759e835b2644d9a7ea3fece3083e
+    - path: research/geocentric5/attack.py
+      sha256: 68e8d274daee38a40084b7c795e4ed2618094594b2f6a27af5f52aeed9347bd2
+    - path: research/geocentric5/build.sh
+      sha256: 6d34dbb893b01f7d35380039444684c1fe7f11230279d05922047b73a3629146
+    - path: research/geocentric5/census.json
+      sha256: 4d56895f7cb90fd4df01928f9832d0c987a8c28f382f7039f7668eb99267f158
+    - path: research/geocentric5/check.sh
+      sha256: 02a51208668a08211d8e51c4bde1707cdf7c95622b52212d3db2661014d9c642
+    - path: research/geocentric5/collect.py
+      sha256: 9e8563455a79ce30db9feb12cb52ee5955e37f7e77343aa32ae60814a0b8c94a
+    - path: research/geocentric5/frames.csv
+      sha256: e6600e31b219a5e34613141117c74e089651c9139f38c37d469c854d5936b425
+    - path: research/geocentric5/frames.py
+      sha256: 8d95d518035c1bf2b47ed410ded90219167e3df5cbb9c3de98945566b6397831
+    - path: research/geocentric5/panel.py
+      sha256: f01da5b20c9cb18334beb8c992fe36f1037e2958e7e1c5c2b8ccae6f3af158d4
+    - path: research/geocentric5/report.json
+      sha256: 999222363ea80b5a82ffb6b9a0948e6e6bedd718b7efeec69d2a74509e0e9c89
+    - path: research/geocentric5/score.py
+      sha256: acb11b8e92a7c7e2be4af1dff50dd2695a33f78f19aee63f5d3677da66fe0be1
+    - path: research/geocentric5/seat0.csv
+      sha256: 157cc82e4d6f94865d0a40d0d237e89653784cfbf086883656772032ea812e3c
+    - path: research/geocentric5/seat1.csv
+      sha256: 54e96749013be862f63f2a561a092b39680df0c9506248e8b747f1914b84556d
+    - path: research/geocentric5/seat2.csv
+      sha256: bd38fbde9df83808e0c662f5e8446c5a60a1bb9e93c471e2363d96661c09da4d
+    - path: research/geocentric5/seat3.csv
+      sha256: 1b6daca672dada62dff5b2ee9560e53e9cbf83d41383586cee8e77d03997e8f4
+    - path: research/geocentric5/seat4.csv
+      sha256: 312d41305b8a2b52a71c78bedb714d75bd1cfa177ed1890870d3661d1208d272
+    - path: research/geocentric5/seat5.csv
+      sha256: 782211470110f7b7b498699a1bb5f7b362bc07c69424bd08a00e2d2df9ddfc49
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown
+  notes: >-
+    Same-author independent implementations. External reproduction
+    pending. The model-specific pattern and the matched shortcut
+    theorem are exploratory. Prompt vocabulary, shared weights and
+    deterministic reuse constrain interpretation.

@@ -1,0 +1,18 @@
+id: H-8194
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  At least one frozen desk role at one fixed depth executes the unique
+  adaptive two-probe strategy across all 21 coordinate changes in
+  PARALLAX The Geocentric Trap V. The transported physical plan must
+  choose the selector and then the correct sensor on both branches.
+falsification_criteria:
+  - No role at either depth implements the correct tree on every frame.
+  - Withhold a verdict if collection fails or independent scoring checks disagree.
+prereg: [PRE-8194]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown
