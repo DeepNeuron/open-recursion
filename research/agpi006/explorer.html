@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AGPI-006 · A missing scale</title>
+<style>
+:root{--ink:#132e34;--paper:#f7f6ee;--a:#00675e;--b:#b84a23;--rule:#c7d1c9;--muted:#476268}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.48 system-ui,sans-serif}
+main{max-width:1040px;margin:0 auto;padding:26px 5% 32px}header,.tools,.legend,.foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding-bottom:15px;border-bottom:1px solid var(--rule)}.mono,header,button,select,svg text{font:600 12px ui-monospace,monospace;letter-spacing:.035em}
+header{letter-spacing:.12em;color:var(--a)}h1{font:normal clamp(32px,5vw,60px)/1.07 Georgia,serif;letter-spacing:-.04em;margin:26px 0 10px}
+p{margin:0 0 18px;color:var(--muted)}.tools{margin:20px 0}select,button{font-size:13px;border:1px solid #95ada7;border-radius:5px;color:var(--ink);background:transparent;cursor:pointer;padding:9px}
+button:hover,select:hover{border-color:var(--a)}button:focus-visible,select:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+select{max-width:100%;background:#fff}label{display:grid;gap:5px;color:var(--muted);font-size:13px}
+.panel{background:white;border:1px solid var(--rule);border-radius:12px;padding:20px 24px}
+.legend{justify-content:flex-start;color:var(--muted);font-size:13px}.legend b{color:var(--a)}.legend span{color:var(--b)}
+svg{width:100%;height:clamp(215px,28vw,290px);display:block;overflow:visible}svg text{fill:var(--muted)}
+#probes{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;margin-left:35px;margin-right:5px}
+#probes button{padding:9px 0;letter-spacing:0;min-width:0}#probes button[aria-pressed=true]{background:var(--a);color:white;border-color:var(--a)}
+#probes button[aria-pressed=false]{border:1px dashed var(--b);color:var(--b);background:#fff5ee}
+#axis{font-size:12px;text-align:center;margin:10px 0 0}#metrics{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--rule);margin:20px 0 12px}
+#metrics div{padding:14px 0;color:var(--muted);font-size:13px}strong{display:block;font:normal 32px Georgia,serif;color:var(--ink)}
+#finding{font-size:17px;color:var(--ink);margin:0}#actions{display:flex;gap:6px;flex-wrap:wrap;align-self:end}
+.foot{align-items:flex-start;font-size:13px;margin-top:20px}#extra{border-top:1px solid var(--rule);padding:16px 0;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+#extra p{font-size:14px;flex:1 1 285px;margin:0}#extra button{color:var(--a);background:white}
+details{border-top:1px solid var(--rule);padding-top:15px}summary{cursor:pointer;color:var(--a);font-weight:600}
+details p{margin:10px 0}.badge{background:#ddece6;border-radius:4px;padding:4px 7px}
+@media(max-width:600px){main{padding:16px 12px}header{font-size:10px;gap:6px}.panel{padding:15px 8px}#probes{gap:2px;margin-left:28px;margin-right:0}#probes button{font-size:11px}.legend{gap:9px;font-size:11px}
+#metrics div{font-size:11px}strong{font-size:24px}#finding{font-size:15px}.tools{gap:10px}label{width:100%}#actions button{padding:8px}p{font-size:14px}}
+</style>
+<main>
+<header><span>OPEN RECURSION &nbsp; / &nbsp; AGPI-006</span><span class="badge">SCALE EXPERIMENT</span></header>
+<h1>What does one missing scale hide?</h1>
+<p>Each reading measures the variance of a block sum divided by its length. Toggle the block sizes below to see which microscopic models still fit.</p>
+<div class="tools">
+<label>Simulated system<select id="world"></select></label>
+<div id="actions"><button id="all">All scales</button><button id="last">Last only</button><button id="reset">Reset</button></div>
+</div>
+<section class="panel" aria-label="Scale experiment">
+<div class="legend"><b>● Measured variance</b><span>┄ Compatible curves</span> <div>Baseline 12</div></div>
+<svg id="plot" role="img" aria-label="Variance at each block size for compatible models"></svg>
+<div id="probes"></div>
+<p id="axis">Block length n · green buttons are measured</p>
+<div aria-live="polite">
+<div id="metrics"><div>Readings<strong id="count"></strong></div><div>Profiles left<strong id="left"></strong></div><div>Possible limits<strong id="limits"></strong></div></div>
+<p id="finding"></p>
+</div>
+</section>
+<div class="foot"><p id="data" class="mono"></p></div>
+<div id="extra"><button id="meter">Try the fourth cumulant</button>
+<p id="explain">Replace the variance readings with one exact fourth cumulant at n = 256. This follow-up uses the sparse innovation law.</p></div>
+<details><summary>How to interpret the curves</summary>
+<p>The catalog contains a baseline plus sixteen persistent and sixteen temporary changes. One profile can arise from two innovation distributions. This variance meter cannot separate those distributions.</p>
+<p>All data are exact population values. The orange lines connect the model predictions at dyadic block lengths as a visual guide. The first change is the first measured-grid departure from 12 when all eight scales are visible. The largest allowed base lag is 128.</p>
+<p>Try <b>Last only</b> on a temporary rise at 256. A reading of 14 predicts a return to 12, while 13.9921875 would predict a limit of 14. Sensor uncertainty makes these forecasts harder to distinguish.</p>
+</details>
+</main>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const ns=[2,4,8,16,32,64,128,256];
+const models=[{name:"Uncorrelated baseline",first:0,limit:12,v:ns.map(()=>12)}];
+for(const n of ns) for(const s of [-1,1]) for(const transient of [false,true]){
+ const bump=transient?"Temporary":"Persistent";
+ models.push({name:bump+(s>0?" rise":" dip")+" at "+n,first:n,limit:transient?12:12+2*s,
+ v:ns.map(x=>12+s*(transient?(x===n?2:0):Math.max(0,2-n/x)))});
+}
+const select=el("world"),chart=el("plot");
+models.forEach((m,i)=>select.add(new Option(m.name,i)));
+let mask=255, fourth=false;
+function numerator(m){
+ const L=m.first/2;
+ if(!L)return 3072;
+ if(m.limit===14)return 6656-14*L;
+ if(m.limit===10)return 2560+2*L;
+ return L===128?(m.v[7]>12?6656:2560):12288-72*L;
+}
+function variance(){fourth=false}
+
+const buttons=ns.map((n,i)=>{
+ const b=document.createElement("button");b.textContent=n;
+ b.onclick=()=>{variance();mask^=1<<i;render()};el("probes").append(b);return b;
+});
+function svg(tag,attrs,text){
+ const node=document.createElementNS("http://www.w3.org/2000/svg",tag);
+ Object.entries(attrs).forEach(([k,v])=>node.setAttribute(k,v));
+ if(text!==undefined)node.textContent=text;
+ chart.append(node);
+}
+function render(){
+ const m=models[Number(select.value)],active=i=>!fourth&&Boolean(mask&(1<<i));
+ const candidates=models.filter(p=>fourth?numerator(p)===numerator(m):p.v.every((v,i)=>!active(i)||v===m.v[i]));
+ const options=k=>[...new Set(candidates.map(p=>p[k]))].sort((a,b)=>a-b);
+ const first=options("first"),limits=options("limit");
+ const W=chart.clientWidth,H=chart.clientHeight,y=v=>24+(14-v)*(H-48)/4;
+ const x=buttons.map((b,i)=>{
+   b.setAttribute("aria-pressed",active(i));
+   b.setAttribute("aria-label","Block length "+ns[i]+(active(i)?", variance "+m.v[i]:", hidden"));
+   return b.getBoundingClientRect().left-chart.getBoundingClientRect().left+b.offsetWidth/2;
+ });
+ chart.replaceChildren();
+ for(const v of [10,11,12,13,14]){
+   svg("line",{x1:25,y1:y(v),x2:W-2,y2:y(v),stroke:v===12?"#72938c":"#e3e9e6"});
+   svg("text",{x:2,y:y(v)+4},v);
+ }
+ candidates.forEach(p=>svg("polyline",{points:p.v.map((v,i)=>x[i]+","+y(v)).join(" "),
+  fill:"none",stroke:"#b84a23","stroke-width":2,"stroke-dasharray":"5 4",opacity:candidates.length > 4 ? 0.32 : 0.85}));
+ m.v.forEach((v,i)=>{if(active(i))svg("circle",{cx:x[i],cy:y(v),r:5.5,fill:"#00675e",stroke:"white","stroke-width":1.8})});
+ el("left").textContent=candidates.length;
+ el("count").textContent=fourth?"1 K":ns.filter((_,i)=>active(i)).length+" / 8";
+ el("limits").textContent=limits.join(", ");
+ el("meter").textContent=fourth?"Return to variance":"Try the fourth cumulant";
+ el("explain").textContent=fourth?"K identifies the first break and limit. Opposite temporary shifts can still share its value. Toggle a block to resume variance measurements.":"Replace the variance readings with one exact fourth cumulant at n = 256. This follow-up uses the sparse innovation law.";
+ el("data").textContent=fourth?"K(256) = "+numerator(m)+" / 65536":"V(n)   "+m.v.map((v,i)=>active(i)?v:"?").join("  ·  ");
+ const a=first.length===1?(first[0]?"The first departure is at n = "+first[0]+".":"No departure occurs in this catalog."):
+   "The onset is unresolved. "+(first.includes(0)?"A flat profile still fits.":"Several onset scales fit.");
+ el("finding").textContent=a+(limits.length===1?" Every compatible profile converges to variance "+limits[0]+".":" More than one long-run variance remains possible.");
+}
+el("meter").onclick=()=>{fourth=!fourth;render()};
+function reset(){variance();select.value="20";mask=255^16;render()}
+select.onchange=render;el("all").onclick=()=>{variance();mask=255;render()};
+el("last").onclick=()=>{variance();mask=128;render()};el("reset").onclick=reset;
+window.addEventListener("resize",render);reset();
+</script>
+</html>

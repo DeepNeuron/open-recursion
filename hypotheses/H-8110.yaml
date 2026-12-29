@@ -1,0 +1,17 @@
+id: H-8110
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  In AGPI-006 at least one frozen reader locates every variance departure,
+  distinguishes transient from surviving differences both from the
+  candidate equations and with the jump rule supplied, and answers the
+  horizon, limit and control questions correctly.
+falsification_criteria:
+  - Refute if some reader passes the copy and supplied-answer controls but none qualify. Otherwise withhold absent a pass.
+prereg: [PRE-8110]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown

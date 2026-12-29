@@ -1,0 +1,36 @@
+id: PRE-8109
+hypothesis: H-8109
+risk_class: routine
+risk_class_rationale: >-
+  Static synthetic random walks, moment algebra and finite enumeration.
+  No learning systems, training, real actuators or operational changes.
+design: >-
+  Six independent stationary channels on the integers. Each step in
+  one channel is U_i+W_i (independent streams) or U_i+s U_(i-L).
+  IID innovations are equiprobable ±1 or sparse ±2 each with probability
+  1/8 and otherwise 0, same law throughout a world. Profiles are null
+  (six independent channels), single (one echo, five independent) or
+  balanced (two echoes at L with sign s, three at 2L with sign -s,
+  one at 4L with sign s). Signs ±1 and L=2^(j-1), j=1..8. For the sum
+  over n steps divided by sqrt(n), consider variance V and fourth
+  cumulant K. One query returns population V at n=2^t, t=1..8,
+  with adversarial absolute error at most r. Design does not use K.
+metrics:
+  - First differing dyadic index relative to 12 (0 if none), limiting variance and K, survival of innovation information under rescaling.
+  - Exhaustive fixed-subset minima for first index, limit and profile at r=0,1/4,1/2. Sharp margins for the full set and last scale.
+  - Unbounded lag attack and a same-variance control across innovation laws. Cross-check by direct microscopic coefficient accumulation, moment identities and Lean.
+analysis_plan: >-
+  Enumerate all 33 profiles under both innovation laws. Compare two
+  exact approaches for t=0..10, plus off-grid sizes 3,7,13,31,65.
+  Check observation-box overlap for different targets, accounting
+  for both worlds' errors. Confirm support only if every H-8109
+  prediction holds. Refute on a counterexample and withhold if checks
+  disagree. Restrict universality claims to named observables.
+stop_conditions:
+  - Fixed signs, lags, scale and error menus. Do not retune after execution.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown

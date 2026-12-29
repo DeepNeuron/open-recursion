@@ -1,0 +1,46 @@
+{
+  "n": 256,
+  "worlds": 66,
+  "distinct_K": 52,
+  "target_failure_radius": "1/65536",
+  "ties": 14,
+  "witnesses": [
+    [
+      [
+        [
+          "single",
+          1,
+          -1
+        ],
+        "sparse"
+      ],
+      [
+        [
+          "single",
+          2,
+          -1
+        ],
+        "sparse"
+      ]
+    ],
+    [
+      [
+        [
+          "single",
+          1,
+          -1
+        ],
+        "sparse"
+      ],
+      [
+        [
+          "balanced",
+          8,
+          -1
+        ],
+        "sparse"
+      ]
+    ]
+  ],
+  "only_early_balanced_sign_ties": true
+}

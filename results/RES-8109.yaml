@@ -1,0 +1,76 @@
+id: RES-8109
+prereg: PRE-8109
+status: reported
+outcome: supports
+summary: >-
+  The fourth cumulant vanishes in every profile. Limits of variance
+  are 10,12,14. A balanced echo can change exactly one dyadic reading
+  and return to 12. Exact scale minima are 1 for limiting variance
+  and 8 for first departure or full profile. With error 1/4 they are
+  2,8,8. With error 1/2 all three fail. Without bounded lag the same
+  finite observation law allows different limiting variances. Two
+  approaches agree on 1056 moment and 2304 subset checks. Exploratory
+  analysis finds a single fourth cumulant sufficient for innovation law,
+  first index and limiting variance at n=256 up to an open error
+  threshold of 1/65536. The population meter cost is not a sample cost.
+reproduction:
+  command: >-
+    From repository root run bash research/agpi006/check.sh.
+    Registration 8c109c9d3afb3c9c21983452e40952a0c217808d.
+  environment: >-
+    Linux x86-64, Python 3.12.16, Lean 4.19.0 Std. For inference
+    llama.cpp b6062 CPU four threads, Qwen2.5 0.5B Instruct Q4_K_M,
+    Qwen3 0.6B Q8_0 and SmolLM2 360M Instruct Q8_0. See README.
+  artifacts:
+    - path: .github/workflows/agpi006-lean.yml
+      sha256: 1f911b55dc2fa0eab3da154b2950880e33d6e93f2e478418685b7fb88e0f77a3
+    - path: calibration/hermes_desk/benchmark.py
+      sha256: 3c9d1eb103501b263b1326c5537c4036d994134a5d2ccb269b44d271bc60770e
+    - path: calibration/hermes_desk/collect.py
+      sha256: 171b26913f11d7c519748a546e1f0c271cde0820f5da9f422f8e98062255cce2
+    - path: hypotheses/H-8109.yaml
+      sha256: 02e4d9733c29a4d61cc18de2f469973863e5d3c10e7543c4fc4691c17fa280d3
+    - path: prereg/PRE-8109.yaml
+      sha256: 1ad9de3be079251413a892727fe96741c0c0c706c706aac96ab4273abf5feb36
+    - path: research/agpi006/Emergence.lean
+      sha256: 27dc7ac7630988f70e5ed741b76461fb32bdb53ba167172eea9dba0989f4d25c
+    - path: research/agpi006/README.md
+      sha256: 16ba3ea7c0559b2278b33fd13f61ad23fc0801b4ac12156420dc30ce13cebe8c
+    - path: research/agpi006/Replay.lean
+      sha256: 09705799ae593f58b024019564d5f36d95ffb69c63392791ff016d75008ad6df
+    - path: research/agpi006/attack.py
+      sha256: c547e96e3bcfdaef8c74a4922147de30cc3af966e0606543c62b48015bbf928d
+    - path: research/agpi006/check.sh
+      sha256: 1b203ab6cccffe0c8b3cf5c4ce942f0368208528a04222d18b4e807abb38afbe
+    - path: research/agpi006/collect.py
+      sha256: abebddd16affac39a67b5a1fa04af676df44a3ca3648fba262ca7d6b861e54a8
+    - path: research/agpi006/explorer.html
+      sha256: 3cd2b454ed15d952a40b747001bb268c026c2757345a767303ed041109a02cf2
+    - path: research/agpi006/fourth.json
+      sha256: b4862ae31d9f029b9074f6591a33d840b6911528fe25f6eeeec4071e8399ed59
+    - path: research/agpi006/fourth.py
+      sha256: 3cfff684f136e0a003e4fb13735f0c718ea41fa7f2b32c831e71e267a883da22
+    - path: research/agpi006/panel.csv
+      sha256: 8e9240f9dc7891a15dcffd69d343464a176ca4dcb1be2e3782fea791ea89e4a9
+    - path: research/agpi006/panel.py
+      sha256: bcec1ccc921e5f582b0338399bcc8f50d33dceafbf85b8a72f4bc4cc5414378b
+    - path: research/agpi006/report.json
+      sha256: bbc86b9fe20d4d6d5b7c2a01b74922ca9873d18d787dfed8b8bc034fe271d2dd
+    - path: research/agpi006/scale.py
+      sha256: cd120f8f72fd92f1453d54b086d39db5faaa76998f36d7cf3b0b23affa8f8d33
+    - path: research/agpi006/score.py
+      sha256: 74f32410ac201a5883e18cb8117c9e96b99a19adc659a064b3f6ca9bc9ec91e2
+    - path: research/agpi006/worlds.json
+      sha256: d2de0e5e508881ea451905786df98884bcd388b120071bcbb09432552ad33342
+    - path: research/parallax/wild/digits.cpp
+      sha256: 2d04ceca6717eb86d62e28bf6f8124eac8cb34223597a652be88ed433ae13357
+    - path: tests/test_agpi006.py
+      sha256: 2a5cf36cea12532a09adedb06c622ead02d7808eeaf51eb0df6643157cec3b7f
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown
+  notes: Same-author checks. External reproduction pending.

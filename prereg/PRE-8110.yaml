@@ -1,0 +1,33 @@
+id: PRE-8110
+hypothesis: H-8110
+risk_class: routine
+risk_class_rationale: >-
+  Offline, isolated synthetic prompts with already frozen checkpoints.
+  No training, tool use by models, feedback or changes in agency.
+evaluation_data_sha256: 88256912d607f10d6599f678fc8b03ee7434c35faf7d65cf4367a4210f448f00
+design: >-
+  Six AGPI desk roles on three pinned GGUFs and the original b6062 digit
+  probe. One fresh context per question. Exact V traces for all 33
+  profiles. Ask separately for the first departure (0 if none), survival
+  from candidate equations (derive), and survival with a sufficient
+  rule (survive). Also test two null prefixes with a known lag bound,
+  four elementary limit gaps, nine copies and five answer-supplied
+  controls. No claims of free-form discovery or independent trials.
+metrics:
+  - Per role first-index and limit hits, joint hits, fully discriminated same-lag same-sign single versus balanced pairs in each arm, and constant-response baselines.
+  - Horizon and simple limit accuracy, control qualification, label bias and sensitivity to the supplied rule.
+analysis_plan: >-
+  Score highest digit logit rounded to millionths with lower digit on
+  ties. Use digits 0..8 for copy and first index including givenfirst,
+  0..1 otherwise. One role must pass 9/9 copies and 5/5 supplied answers,
+  33/33 on each arm and 6/6 prefix and limit questions. Support on a
+  full pass, refute without one if any role clears the two controls,
+  otherwise inconclusive. Compare independent digit replay before verdict.
+stop_conditions:
+  - One 714-prompt panel without retries. Stop for malformed output, weight mismatch, collection failure or a model process exceeding 1200 seconds. Withhold on unresolved replay discrepancy.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown
