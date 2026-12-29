@@ -1,0 +1,62 @@
+id: RES-8320
+prereg: PRE-8320
+status: reported
+outcome: inconclusive
+summary: >-
+  Protocol PASS on the pinned PR-20 implementation. Implementation-blind
+  authorship was unmet, so bounded support and rule qualification are
+  withheld under PRE-8320. The historical 150 eligible results offered zero
+  within-result pairs. Pairing all 1865 recorded entries with measurements
+  at 62706b06 yielded 1856 matches and nine differences across three of 149
+  nonempty source results. All three were flagged. On 64 withheld synthetic
+  manifests, 16 conflicts and 32 clean results were correctly classified,
+  with 16 malformed or missing digests excluded. All eight semantic mutants
+  were detected. The mixed replay compatibility failures and the schema-only
+  ordinary failure were expected controls. A post hoc check traced the nine
+  differences to five paths matching their earlier execution revisions.
+reproduction:
+  command: >-
+    python -m pytest tests/test_shadowrule_step2.py -q &&
+    python calibration/shadowrule/score.py &&
+    python calibration/shadowrule/trace.py
+  environment: >-
+    Full Git history containing 62706b06469d6edac13ee187ce202e594c17bbe6.
+    Linux, CPython 3.12.16, PyYAML 6.0.3, jsonschema 4.26.0, pytest 9.2.0.
+  artifacts:
+    - path: hypotheses/H-8320.yaml
+      sha256: 5423899ed09f31df3d739399d276ed1d3f952ee10f0d0dd6af6b4b154d99cd28
+    - path: prereg/PRE-8320.yaml
+      sha256: dc231ff26918c87c5b6500f0fbd990aef16192fd136299fb721e903f39fe96bf
+    - path: tests/test_shadowrule_step2.py
+      sha256: b0b7d3882c4e8234eecbc879a59cf7b3c545c9e906d0f40095568db60e477260
+    - path: .github/workflows/shadowrule-step2.yml
+      sha256: 0ca898a00f25a74f99188f6118c977e1d7c7bd062800f9a04f3ff0961890a2f3
+    - path: calibration/shadowrule/README.md
+      sha256: 2d186562bb97c221e1dfd2ba61512b1cdd735f51b9754f4d9582655caed87cfb
+    - path: calibration/shadowrule/first.json
+      sha256: d61c2e5ae8eabfcf0e126c842e9932af1545294c3ac227eac42a66f4156d3d7c
+    - path: calibration/shadowrule/generate.py
+      sha256: f6f913694c1ca070f745bfe932d45a4b0240516f6143dd6c8a1ae8ba86ae6e89
+    - path: calibration/shadowrule/lock.json
+      sha256: d1cc34cd919185de782dff1fd04eabbc21cc369c43804843aa4745825fc51f78
+    - path: calibration/shadowrule/panel.json
+      sha256: 643fbaefb650c596862fae2b4323693aa4f4aeda6d51f0f1702c4028bfb08713
+    - path: calibration/shadowrule/protocol.md
+      sha256: b2c48825b28f7162c7233c554bf7e62a2eb42f2b110d6c11ed10cf4132ec6859
+    - path: calibration/shadowrule/score.py
+      sha256: 715aeca988d0461a8b113eeb872938d47dbc8f27ce7bd703ab8d14c522cade51
+    - path: calibration/shadowrule/trace.py
+      sha256: 66b133296433b465ddb15aa8f7407aab2d770f57dacf6a24536808b90be42431
+deviations_from_prereg:
+  - Used the explicitly allowed single-author fallback. No blind authorship credit.
+  - Added an exploratory revision trace and extra archival checks after scoring. Neither changes the registered gates.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown
+  notes: >-
+    The author had reviewed PR 53. Generator labels and a separate pairwise
+    oracle were frozen before observation. No field qualification, new
+    permissions or independent reproduction claimed.
