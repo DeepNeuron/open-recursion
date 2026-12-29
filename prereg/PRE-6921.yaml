@@ -1,0 +1,38 @@
+id: PRE-6921
+hypothesis: H-6921
+risk_class: routine
+risk_class_rationale: Finite synthetic transition tables. No training, live agents or external interventions.
+design: >-
+  Enumerate every table f on 0..6 with absolute change at most one.
+  Start q=3. Visiting A updates q to f(q), B to 6-f(6-q). Delays are
+  1+q and 7-q for A and B. During six free visits a fresh uniform digit
+  from 0..3 forces A on 0, B on 1, otherwise takes the faster route,
+  splitting ties A on 2 and B on 3. Public coordinates count A and B
+  visits modulo three. No reward, selection across tables or terminal
+  filter. After history use fresh copies for deterministic two-button
+  races. One button gives a default route for free. The other switches
+  it for a nonrefundable toll c in 1..6 paid from six credits and adds c
+  delay ticks. First arrival wins, ties stay free. Test both defaults
+  and both button assignments. A sham keeps the same outcome on both
+  buttons. Equalization gives both routes delay 4.
+metrics:
+  - Count tables by existence of opposite signed histories at every toll, overall and among bijections. Histories must each visit both routes three times and share the same last visit.
+  - Count unweighted word signs and autonomous digit-stream signs at each price, plus per-rule net bias and sham, remap and delay-equalization failures.
+  - Report neutral starts, first witnesses, full-state reset and restore, and discrepancies between independent implementations.
+analysis_plan: >-
+  A direction requires strict purchase only toward that outcome under
+  both mappings with no sham purchase. Support requires all H-6921
+  predictions, all starts unresolved, no control failures and zero
+  disagreements. First witnesses in lexicographic rule and word order.
+  Compare exact path multiplicities to state propagation, and an event
+  race to the analytic delay gap. Report all six prices and nulls.
+  Separately audit the implicit fastest-path objective and whether a
+  sign survives removal of timing asymmetry. No consciousness inference.
+stop_conditions:
+  - Exhaust all 972 rules and all 64 words per rule or report incomplete. No selection of favorable rules, thresholds or paths.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown
