@@ -1,0 +1,20 @@
+id: H-8452
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  AGPI-Zero 002. On the archived binary transducers, a strict improvement
+  in internal algebraic consistency can erase a correct whole sum.
+  A separate diagnostic using truthful prefix verdicts on selected
+  three-bit problems can repair every archived table while preserving
+  every previously correct local decision and every exact whole sum
+  at every step.
+falsification_criteria:
+  - No observed loss of a correct three-bit sum under the specified unrestricted consistency proposal.
+  - Any non-exact endpoint, intermediate regression or exceeded query bound in the truthful prefix arm.
+prereg: [PRE-8452]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-29'
+  limitation_origin: unknown
