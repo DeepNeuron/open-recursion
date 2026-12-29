@@ -1,0 +1,42 @@
+id: PRE-6833
+hypothesis: H-6833
+risk_class: routine
+risk_class_rationale: >-
+  Offline synthetic Boolean schedules and mathematical proofs.
+  No live agent, private reasoning data, model training or self-modification.
+design: >-
+  From a common start, expose a reason for action one versus a neutral
+  control. Both lock action zero by design. Cross retained state S and
+  external context E from each branch on independent future probes.
+  Use four probes in order near-now, near-later, far-now, far-later.
+  Enumerate every binary table Y00,Y10,Y01,Y11 per probe (S first)
+  and every four-probe combination. Compare the natural diagonal,
+  both state contrasts, both environment contrasts, signs, interaction,
+  delay, transfer and masking. On one probe enumerate all partial
+  records over missing, zero, one and their compatible completions.
+  Separately enumerate every binary provisional trace ending in zero
+  at lock tick T from one through eight inclusive. One value per
+  integer tick from zero, piecewise constant until the next tick.
+  Retain endpoints and independently hide any interior observations.
+  Enumerate all compatible reversal counts. Separately compare the
+  attainable numbers of changed units for all unpaired binary marginal
+  counts at panel sizes one through eight against exhaustive pairings.
+metrics:
+  - Per-policy masks for natural, retained and external contrasts, signs and interaction. Report observed change without state effect and state effect without observed change, delayed and distant effects.
+  - Per full trace elapsed ticks, switches, entries into and returns from the losing option, losing dwell and final uninterrupted dwell. Per partial trace compare reversal-count sets and bounds.
+  - Per marginal pair compare attainable switch-count sets and sharp endpoints. Preserve equal-rate examples.
+analysis_plan: >-
+  Prove the route ambiguity, controlled contrasts, and bounds in Lean.
+  Compare direct enumeration in Python against structural Lean calculations.
+  Test matched timelines, waiting versus active reconsideration, post-lock
+  edits, coarse sampling, hidden external reminders, offsetting routes,
+  delayed expression and violations of transplant isolation. Keep grids
+  separate. Do not treat elapsed time as a measurement of subjective thought.
+stop_conditions:
+  - Exhaust all grids. Preserve failures. No inference of motive, durable learning, actual human rumination or authorization.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-29"
+  limitation_origin: unknown
