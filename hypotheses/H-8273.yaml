@@ -1,0 +1,20 @@
+id: H-8273
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  Under independent expiry, nested experiments can strictly improve
+  fixed-cohort prediction accuracy at every finite step while strictly
+  reducing the chance of a timely correct action. A separate binary
+  decision task has a finite region where purchasing a signal is optimal.
+  That region can disappear under delay, and access to a second signal can
+  reverse a one-step recommendation.
+falsification_criteria:
+  - A violation of the strict order in the specified reveal process, a failed symbolic argument, or a mismatch in the claimed one-step regions.
+  - Failure of the prescribed two-step sign reversal or disagreement with exhaustive policy evaluation.
+prereg: [PRE-8273]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown

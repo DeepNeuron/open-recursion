@@ -1,0 +1,29 @@
+id: RES-8273
+prereg: PRE-8273
+outcome: supports
+status: reported
+summary: The fixed-count reveal model improves accuracy and loses timely success at
+  every finite step. The binary one-probe band, collapse and two-step reversal match
+  the predictions. Synthetic mathematical examples only.
+reproduction:
+  command: cd research/parallax/certainty && python -m unittest -v test_decision &&
+    python decision.py --check && lean Certainty.lean
+  environment: Python 3.12.16 standard library, Lean 4.19.0 on Linux
+  artifacts:
+  - path: research/parallax/certainty/decision.py
+    sha256: 6abb5b99e3f98ef27e934f6dc7e9dd0a773668cb865c53aa38f280e1f794921f
+  - path: research/parallax/certainty/test_decision.py
+    sha256: 5d6a0b5b63487e7912c21f7fd4650d4526a7ccc7edf62379e91ce0c058a7ce03
+  - path: research/parallax/certainty/Certainty.lean
+    sha256: 149e050af57ccd9f25ed78cef0d94c021dab706584d307c74565ee635537c50a
+  - path: research/parallax/certainty/phases.svg
+    sha256: 6a4b9d461c82f0de8803dc652cfa2a4e13831910fe89210f5e0a8fc2ba8752bd
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown
+  notes: Author self-check. No live subject, independent reproduction, or operational
+    approval.
