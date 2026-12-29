@@ -9,7 +9,8 @@ for module in Control Limit; do
   lean -DwarningAsError=true -o "$build/$module.olean" "$module.lean" | tee "$build/$module"
   if grep -Eq 'sorryAx|ofReduceBool|native_decide' "$build/$module"; then exit 1; fi
 done
-lean -DwarningAsError=true --run Replay.lean > "$build/formal"
+lean -DwarningAsError=true Replay.lean
+lean -DwarningAsError=true --run Replay.lean > "$build/formal" || { head -30 "$build/formal" >&2; exit 1; }
 python oracle.py rows > "$build/edge"
 cmp "$build/formal" "$build/edge"
 test "$(grep -c '^T,' "$build/formal")" -eq 65814

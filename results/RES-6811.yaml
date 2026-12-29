@@ -1,6 +1,11 @@
 id: RES-6811
 prereg: PRE-6811
-status: reported
+status: retracted
+retraction_reason: >-
+  The author claimed row agreement before Replay.lean compiled at
+  6e94c288e8a9b34ade66c142d3c088d46862e944. A later shell command
+  masked the failing exit status. See RES-6812 for the failure at
+  that revision and RES-6813 for the corrected run.
 outcome: supports
 summary: >-
   Every single flip reverses the terminal bit exactly for parity and

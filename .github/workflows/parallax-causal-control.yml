@@ -6,6 +6,8 @@ on:
       - 'hypotheses/H-6811.yaml'
       - 'prereg/PRE-6811.yaml'
       - 'results/RES-6811.yaml'
+      - 'results/RES-6812.yaml'
+      - 'results/RES-6813.yaml'
       - 'research/parallax/causal_control/**'
       - 'tests/test_causal_control.py'
       - '.github/workflows/parallax-causal-control.yml'

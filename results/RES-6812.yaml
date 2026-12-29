@@ -1,0 +1,49 @@
+id: RES-6812
+prereg: PRE-6811
+status: reported
+outcome: failed-execution
+summary: >-
+  Both proof modules passed. Replay.lean at lines 8 and 15 used the
+  reserved token matches. Compilation exited 1 before the row comparison.
+  Redirected diagnostics and the status of a later shell command hid
+  the local failure from the author. GitHub Actions run 52434882573
+  failed, prompting direct local reproduction and retraction of RES-6811.
+reproduction:
+  command: >-
+    At commit 6e94c288e8a9b34ade66c142d3c088d46862e944 run
+    bash research/parallax/causal_control/check.sh
+  environment: Linux x86-64, Lean 4.19.0 Std, Python 3.12.16.
+  artifacts:
+    - path: .github/workflows/parallax-causal-control.yml
+      sha256: ef968b989531e5686ba9dbbc15d80454d32ae38f42e47a0cce2c2d4149954804
+    - path: hypotheses/H-6811.yaml
+      sha256: 95d35e529489778e55f5bff453e521581abab7474111d48a5db5077ff6edbb27
+    - path: prereg/PRE-6811.yaml
+      sha256: eaa45b546ebdaa7efcd41e35b3169c698781acf526ba53b66a6697a51e29fdd4
+    - path: research/parallax/causal_control/Control.lean
+      sha256: 048d6a5dcdd35a92b34989b32c75c9cff2560bed495189d27df45780924caa08
+    - path: research/parallax/causal_control/Limit.lean
+      sha256: df1c71ee9f2c42abcc98bb533f37badf0cd8de16b4c0be6416c31d59ae6edea1
+    - path: research/parallax/causal_control/README.md
+      sha256: 53c37a1624318a068245afc7d112ee948b064393bc3668906d4931a8df2a48b4
+    - path: research/parallax/causal_control/Replay.lean
+      sha256: a0e1c1620545f6215408c2994abbf9ff4120a8adf3b80ea49add8422967485ab
+    - path: research/parallax/causal_control/check.sh
+      sha256: c804c9c874eda8a161e93ec86ccbfeddda8aa7a86790a8bcae0b2ee891b09e42
+    - path: research/parallax/causal_control/counts.json
+      sha256: 924e917ea9e6d9a3edac6599a9ccc023482025460c175d8469a62b7d6fba4e1d
+    - path: research/parallax/causal_control/lean-toolchain
+      sha256: 55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea
+    - path: research/parallax/causal_control/oracle.py
+      sha256: 9b955f90344ec6f0ebc4d27230aa848af32e6516b53b3d8daa95d60d7257515f
+    - path: tests/test_causal_control.py
+      sha256: bfa752ab3c7d8d856cb3c1d88b93737247f17b5cb56a07e1a52c65220c6c5de3
+deviations_from_prereg:
+  - No row comparison completed on this revision.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-28"
+  limitation_origin: unknown
+  notes: Artifact hashes refer to the failed revision specified above.

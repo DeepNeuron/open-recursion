@@ -138,7 +138,7 @@ each emitted row byte for byte and checks [counts.json](counts.json).
 | All Boolean tables on 0–4 actions | 65,814 | Two decisive tables at each of five dimensions, including the vacuous case |
 | All binary signal maps and plan pairs on 1–6 actions | 21,840 | 2,730 guarantee 0, 2,730 guarantee 1, 16,380 guarantee neither |
 
-No row disagreed. Policy counts include unused signal branches. They are
+On the corrected run no row disagreed. Policy counts include unused signal branches. They are
 counts of labeled programs, with no population or probability interpretation.
 For T rows the columns are dimension, truth-table integer (bit i is output
 on word i) and decision flag. P rows give dimension, signals in worlds
@@ -146,7 +146,18 @@ on word i) and decision flag. P rows give dimension, signals in worlds
 guaranteed bit or dash. Words use big-endian binary order.
 
 [H-6811](../../../hypotheses/H-6811.yaml) · [PRE-6811](../../../prereg/PRE-6811.yaml) ·
-[RES-6811](../../../results/RES-6811.yaml). Registration commit
+[corrected RES-6813](../../../results/RES-6813.yaml).
+
+**Correction history.** The first report [RES-6811](../../../results/RES-6811.yaml)
+is retracted. Both proof files passed, but the separate replay executable
+failed to compile at commit `6e94c28`. Its output was redirected and a
+later shell command masked the failed status. The author incorrectly
+reported agreement before the comparison ran. [RES-6812](../../../results/RES-6812.yaml)
+records the failure. The repair renames a reserved identifier and makes
+compilation diagnostics visible. The proof statements, Python ledger,
+grids and scoring rules are unchanged.
+
+Registration commit
 `cd6481b80b89980742d4e7b450f7424abc7559c7`. Codex (GPT-6) authored both
 implementations and ran the checks at Deep Prasad's request, 2026-12-28.
 Independent reproduction remains pending. This is a mathematical report
