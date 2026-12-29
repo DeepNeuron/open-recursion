@@ -1,0 +1,19 @@
+id: H-8191
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  At least one frozen desk role with four bounded latent updates can
+  anticipate a blind spot in its own optimal two-candidate experiments
+  before any new measurement. It both distinguishes the matched closed
+  and expanded families under label reversal and constructs a valid
+  rival, collision and minimum repair on every eligible plan.
+falsification_criteria:
+  - No four-update role passes all gates despite at least one role passing its copy and plan eligibility gates.
+  - No eligible four-update role makes the outcome inconclusive.
+prereg: [PRE-8191]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown
