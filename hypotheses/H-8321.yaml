@@ -1,0 +1,18 @@
+id: H-8321
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  On a newly authored blind panel, PR-20 classifies within-result
+  consistency exactly. On independently labelled revision cases,
+  grouping by repository, full revision and literal path separates
+  same-identity contradictions from differences between revisions.
+falsification_criteria:
+  - Any unambiguous error on a valid locked case or disagreement with the exhaustive pair reference.
+  - A contaminated panel or unresolved reference dispute precludes support.
+prereg: [PRE-8321]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown
