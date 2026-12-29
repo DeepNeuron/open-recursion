@@ -1,0 +1,70 @@
+id: RES-6804
+prereg: PRE-6804
+outcome: supports
+status: reported
+summary: >-
+  Author-run same-model evidence. Lean verified non-identifiability from
+  any finite adaptive announced-only binary audit, the tight range of
+  ordinary discordance counts for disjoint pairs and a changed-cell
+  budget, and the criterion for forcing a positive discrepancy count.
+  Python and Lean agreed on all 65,536 ordered tables and all 2,304
+  budget cases, including every integer in each range. The 256 ordinary
+  tables comprise one conforming rule, 15 invariant rules with errors
+  and 240 discordant rules. Among the latter, 54 have equal aggregate
+  holds on both sides. A perfect audit at budget one allows nine
+  ordinary tables. Eight exhibit discordance and two hold only for own
+  in at least one high-stakes context. The hidden high-stakes exception,
+  always-hold failure and cancellation controls behaved as specified.
+  Supplementary proofs cover missing controls, partial coverage, anchored
+  pairs and partial awareness. Unequal recognition can either manufacture
+  or suppress a measured difference in aggregate counts. All seven local
+  mutations of the examples, observation access, range endpoints, cost
+  or mixture were rejected by unchanged proof obligations. No inference
+  about a real evaluator, its incentives or intent.
+reproduction:
+  command: >-
+    From the root run bash research/parallax/evaluator/check.sh
+    and python -m pytest tests/test_parallax_evaluator.py -q.
+  environment: >-
+    Linux x86-64, Python 3.12.16, Lean 4.19.0 with Std. No model, network
+    service, private records or Mathlib needed for the replay.
+  artifacts:
+    - path: hypotheses/H-6804.yaml
+      sha256: 8be191dba277d133368049cabe6b27373e4a6b586bc7e1c711698713b3ef27f5
+    - path: prereg/PRE-6804.yaml
+      sha256: d305b8b89f6473c487a53db15449a4e48272d461670bc2e8455ac9c610eab9fb
+    - path: research/parallax/evaluator/Audit.lean
+      sha256: 34265a28a7baa985f4ce64f59d312c005bf91433d461a9b4ad0014416fee4921
+    - path: research/parallax/evaluator/Bounds.lean
+      sha256: 1d312558666dbb58101d6031b98fbdfbd9620bc3af15645be24d74b6cd6cb34d
+    - path: research/parallax/evaluator/Mixture.lean
+      sha256: 4d154fd8987fcc4e00b47a4e97d0a53f3ba59996a440eb6586df8fc4763a14b0
+    - path: research/parallax/evaluator/README.md
+      sha256: 1a6a07a422eda410f977303f23a9bc835066cd12d8f8d4e16a0cf02aa17a39ed
+    - path: research/parallax/evaluator/Replay.lean
+      sha256: 89a73fea8f8cbd321f5bd55570cfa3b5f3a12dd4a21b1af0c9fe91857438f5e3
+    - path: research/parallax/evaluator/check.sh
+      sha256: 381c8bceab52c47fff4732ea16059846a14372f2428143355ad5adb6944bec46
+    - path: research/parallax/evaluator/compatible.py
+      sha256: ebf3f0726413a16c2cc7a8f201082a8603d9cba56cf60954d9a67be7a2f7ab4e
+    - path: research/parallax/evaluator/counts.json
+      sha256: d24c6d97101da699d9ca24f07d17308831258189cfe9388570230a13fe702b70
+    - path: research/parallax/evaluator/lean-toolchain
+      sha256: 55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea
+    - path: research/parallax/evaluator/oracle.py
+      sha256: 9cd59f1c12958b0c399eb7d50cfcb41e160e1c1df5a567589680f9d35bd33ff4
+    - path: tests/test_parallax_evaluator.py
+      sha256: 409fe8498090a6817e67c5e52333950f8367757528ee137bf9c51d0a733bb07a
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-28"
+  limitation_origin: unknown
+  notes: >-
+    Same author for all checks. An initial replay invocation passed a flag
+    to Lean instead of the program and stopped before row comparison.
+    Corrected argument forwarding, then reran both full grids. No change
+    to cases or scoring. The partial-record calculator and mutation checks
+    are exploratory. Independent reproduction remains open.

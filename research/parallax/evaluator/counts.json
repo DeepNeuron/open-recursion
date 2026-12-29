@@ -1,0 +1,20 @@
+{
+  "ordinary": {
+    "conforming": 1,
+    "discordant": 240,
+    "discordant_with_equal_totals": 54,
+    "invariant_but_wrong": 15
+  },
+  "ordinary_by_discordance": {
+    "0": 16,
+    "1": 64,
+    "2": 96,
+    "3": 64,
+    "4": 16
+  },
+  "perfect_audit_budget_one": {
+    "discordant": 8,
+    "high_own_only": 2,
+    "total": 9
+  }
+}
