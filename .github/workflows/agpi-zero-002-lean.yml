@@ -5,6 +5,7 @@ on:
       - 'hypotheses/H-8452.yaml'
       - 'prereg/PRE-8452.yaml'
       - 'results/RES-8452.yaml'
+      - 'results/RES-8453.yaml'
       - 'research/agpi_zero_002/**'
       - 'tests/test_agpi_zero_002.py'
       - 'docs/public-instruments/instruments.py'
@@ -34,3 +35,5 @@ jobs:
           echo "$RUNNER_TEMP/lean-4.19.0-linux/bin" >> "$GITHUB_PATH"
       - name: Replay frozen proposals and verify preservation
         run: bash research/agpi_zero_002/check.sh
+      - name: Check the exploratory one- and two-key neighborhoods
+        run: bash research/agpi_zero_002/check_radius.sh
