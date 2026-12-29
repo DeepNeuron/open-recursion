@@ -1,0 +1,36 @@
+id: PRE-6803
+hypothesis: H-6803
+risk_class: routine
+risk_class_rationale: >-
+  Mathematical analysis of fictional finite transitions only. No live
+  interrogations, model activity, release system or authority changes.
+design: >-
+  Fix four worlds with original ceilings 1,2,3,3 and a common initial
+  record. Give two authorized single-use Boolean questions. Each has
+  a reply mask and a loss mask, each 0 through 15, bit zero for world
+  zero. A set loss bit reduces that world's remaining ceiling by one
+  on asking, down to zero. The first transcript requires exposure tier
+  one and the joint transcript tier two. Each step must fit both the
+  current and resulting ceiling. No extra transient effects on the grid.
+  Enumerate 65,536 ordered quadruples (reply A, loss A, reply B, loss B).
+  For each root test immediate safety and whether an adaptive policy
+  starting there can safely identify (i) original ceiling and (ii) final
+  ceiling alone. After the root either stop or ask the other question
+  per observed reply. Require uniform correctness for all possible worlds.
+metrics:
+  - Compare every root-level decision in Lean and Python. Count safe roots, original and final wins, safe dead ends for original identification, final-only wins and menus with both roots safe but only one original win.
+  - Verify the general pre-answer rule and adaptive criterion in Lean. Challenge missing branches, intermediate exposure, nondeterministic answers, cumulative losses and authority.
+analysis_plan: >-
+  Require exact row agreement between backward branch analysis and
+  explicit policy enumeration. Expect at least one safe dead end,
+  one order-sensitive menu with both roots safe, and one final-only
+  win. Preserve failure to identify separately from a safety violation.
+  The loss masks and cumulative tiers are synthetic assumptions.
+stop_conditions:
+  - Freeze domains and counts before execution. Retain negative cases and disagreements. No inference about the actual safety of a question or authority to ask it.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-28"
+  limitation_origin: unknown
