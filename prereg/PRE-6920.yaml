@@ -1,0 +1,48 @@
+id: PRE-6920
+hypothesis: H-6920
+risk_class: routine
+risk_class_rationale: Synthetic offline tables and finite decision rules. No live agents, training or physical experiments.
+design: >-
+  Eight equally likely historical types. Run all 35 unordered balanced
+  partitions as latent structures with eight deterministic noise panels
+  each. Old observations are shuffled pairwise same-class bits with
+  independent nominal 1/4 flips from a fixed pseudorandom generator.
+  Encode before reveal using only the first 0, 7, 14 or 28 observations.
+  Minimize disagreements among balanced partitions with smallest integer
+  mask containing type 0 breaking ties. One bit of memory costs 1 per
+  case and the public codebook is free. Compare no bit, fixed, uniform
+  balanced, transposed evidence across structures, latent partition
+  and hindsight. Each context receives a new instrument and eligible
+  triple after freezing. A fair coin selects a selective action (+16
+  for eligible, -16 otherwise, skip for zero) or a diagnostic (read a
+  fresh fair fault XOR eligibility then guess fault for +/-16).
+  Choose a triple uniformly within one latent cell with probability
+  3/5 and uniformly among crossing triples otherwise. Reveal the
+  instrument and triple but no per-case history or lookup key.
+metrics:
+  - Mean net and paired lift over no bit and the uniform balanced mixture, disaggregated by interface. Report all prefix lengths and recovery rates.
+  - For all triples on both interfaces report within, crossing and uniform laws, and all one-bit size classes as blind controls.
+  - Separate synthetic valence panel. Record counts under surprise plus holonomy and under an additional signed intervention criterion.
+analysis_plan: >-
+  Publish code and plan, then separately commit frozen summaries.
+  First hosted push job on the freeze draws a single 256-bit seed for
+  all future contexts. Score the entire draw. Test the transfer
+  conjunction at depth 28 only. Compare direct action payoffs with
+  a separate count formula, exhaustive on all one-bit partitions
+  and both interfaces. For the valence panel cross a loop change
+  (0/1), a response bit (0/1), a hidden predictor (0/1) against a
+  fixed physical forecast of 0, approach/neutral/avoid, and effective
+  versus sham choice. Use positive cost 1, magnitude 2, reversed
+  button mappings and strict preference. Surprise requires both
+  predictors to miss. Report the neutral witness and dissociations
+  outside this gate. This is a sufficiency challenge, not a test of
+  experience. Report supports iff both hypotheses hold with no
+  unresolved discrepancies. Give separate verdicts.
+stop_conditions:
+  - No resampling or changes to encoders. Record a missing draw as failed execution. Report discrepancies, negative results and all controls.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown
