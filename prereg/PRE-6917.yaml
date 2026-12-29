@@ -1,0 +1,28 @@
+id: PRE-6917
+hypothesis: H-6917
+risk_class: routine
+risk_class_rationale: Offline finite tables, no training, external actions or changes to agents.
+design: >-
+  Enumerate every labelled three-state two-action total deterministic machine
+  with binary transition outputs. All states are possible histories, with
+  constant present observation. Include disconnected and redundant states.
+  Compare immediate output rows with the stable successor partition.
+  Separately breadth-first search each unordered pair for a shortest
+  distinguishing word, including exhaustion on equivalent pairs.
+metrics:
+  - Joint histogram of immediate and ongoing class counts and strict gaps.
+  - Pair disagreements and shortest witness length distribution including ties.
+  - Replay every returned witness and check no shorter word separates the pair.
+analysis_plan: >-
+  Support iff at least one strict gap and zero disagreements including replay
+  and minimality checks. Report the entire census. No sampling inference.
+  Lean arguments, constructed families, free observation and upstream
+  examples are separate mathematical or exploratory work.
+stop_conditions:
+  - Complete all 46656 tables and 139968 pairs or report incomplete execution. Keep all discrepancies.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown
