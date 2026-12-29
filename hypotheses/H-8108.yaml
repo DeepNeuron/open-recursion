@@ -1,0 +1,17 @@
+id: H-8108
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  In AGPI-005 at least one frozen role distinguishes possible from
+  necessary sharing, retracts global unification exactly when forced,
+  recovers all local shears and classifies every transfer and decoy in
+  both binary encodings, with complete control performance.
+falsification_criteria:
+  - Refute if some role qualifies on controls but none pass all gates. Withhold if no control-qualified role or replay fails.
+prereg: [PRE-8108]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown
