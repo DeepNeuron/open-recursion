@@ -1,0 +1,18 @@
+id: H-8320
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  On the fixed Step 2 panel, the PR-20 rule separates conflicting from
+  consistent literal paths within each eligible result, with exact agreement
+  between the rule, replay and a pairwise reference. The panel discriminates
+  all eight specified faulty rules.
+falsification_criteria:
+  - One eligible misclassification, one eligibility or isolation error, or a surviving specified mutant on a valid panel.
+  - Insufficient exposure, a broken harness or a label dispute withholds support.
+prereg: [PRE-8320]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown

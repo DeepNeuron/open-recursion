@@ -1,0 +1,26 @@
+id: PRE-8320
+hypothesis: H-8320
+risk_class: routine
+risk_class_rationale: Offline validation on temporary copies, with no change to binding rules, records under evaluation or operational authority.
+design: >-
+  Freeze calibration/shadowrule/protocol.md on a separate commit before
+  case creation. Pin candidate, schemas and records to Open Recursion
+  62706b06469d6edac13ee187ce202e594c17bbe6. Keep historical, remeasured
+  and withheld synthetic panels separate. Freeze the scorer and fixture
+  bytes before first evaluation. No tuning or replacement.
+metrics:
+  - Per-result conflict confusion counts, malformed exclusions, matching and conflicting same-path pair counts, source coverage and cross-result controls.
+  - Kill all eight semantic mutants, preserve other findings, check CLI status and structured reports as specified.
+analysis_plan: >-
+  Apply all gates in protocol.md conjunctively. Separate bounded functional
+  performance, implementation-blind authorship, natural historical exposure
+  and qualification. Never promote a rule or infer field rates from this run.
+stop_conditions:
+  - One locked panel. Preserve the first outcome, including missing data, invalid controls, failed execution and deviations. Replays test repeatability only.
+  - No qualification if authorship, provenance, integration or exposure gates are unmet. No outcome-dependent top-ups.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown
