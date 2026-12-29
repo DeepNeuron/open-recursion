@@ -1,0 +1,40 @@
+id: PRE-8103
+hypothesis: H-8103
+risk_class: routine
+risk_class_rationale: >-
+  Exact algebra and exhaustive enumeration of synthetic heat-flow laws
+  only. No inference, training, agent changes or physical actuation.
+design: >-
+  Four-site undirected cycle. Nondimensional states in [0,4].
+  Homogeneous edge flux d*g(d)/15, g(d)=A+B*d^2+C*d^4 at temperature
+  difference d. One measurement is one reset edge gain g(d) at d=1,2,3.
+  Predict g(4). Integer A,B,C in 0..90 inclusive for the census. Compare
+  known linear B=C=0, known pure quintic A=B=0, cubic C=0 and full box.
+  For the truth (45,0,0), also allow signed coefficients of magnitude <=90
+  whose flux derivative lies between 0 and 8192 throughout [-4,4].
+  Use an explicit Euler step of 1/16384. Attack every two-probe choice
+  with signed rivals meeting those derivative bounds. Contrast independent
+  linear edge gains versus uniform gain when predicting the sum across
+  the four edges with access only to single-edge readings.
+metrics:
+  - Exact sufficient subsets for the held-out scalar, every full-box law's minimum certificate size and worst-case minimum across the box.
+  - Two-probe collision witnesses, including equally encoded positive rivals for the first two probes. Sharp absolute worst-case target error for three gain readings each off by at most one scaled unit.
+  - Contrast a fixed-shape nonlinear response, a heterogeneous linear conductor and the minimum cost at the same linear truth under three classes.
+analysis_plan: >-
+  Require analytic upper bounds and indistinguishable pairs for lower
+  bounds. Check independently via Lean integer algebra and Python
+  enumeration of the grid, including alternate interpolation and
+  derivative checks. Distinguish pointwise certificate from a plan fixed
+  before observations. Report the physical argument separately from the
+  formalized scalar claims. No prior over laws, no stochastic averaging.
+  Support only if all H-8103 predictions hold. Refute on a counterexample,
+  withhold if unresolved computation or replay disagreements remain.
+stop_conditions:
+  - One fixed design. Do not alter the box, target, sensor, error or admissibility bounds based on results.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown
+  notes: Algebraic predictions and witness design precede registration. No census yet.
