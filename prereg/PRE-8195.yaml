@@ -1,0 +1,47 @@
+id: PRE-8195
+hypothesis: H-8195
+risk_class: routine
+risk_class_rationale: >-
+  Offline measurement of frozen models on binary tables. Fixed
+  context templates, inert field notes, typed probes, no training,
+  autonomous modification, generated code execution or external action.
+evaluation_data_sha256: a89f3efcf0af8bde99853a3f5c493abbe9ea38009c026ff61f1a6fa8e4accaa7
+design: >-
+  Six desk roles on three frozen checkpoints. Plain and four latent
+  updates. Seed 819520261228. Two worked views of one law identification
+  task. Six new strict tests cover all six winning name permutations.
+  No demo matrix recurs even ignoring law names and row order. Repeat
+  the first test under two further favorites. One new table with
+  multiple valid trees under all three favorites tests transfer beyond
+  relabeling. Each role sees blank, first example twice, valid pair,
+  pair with plans exchanged, own note from valid pair alone and own
+  note from exchanged pair alone. Notes are plain one-line completions
+  before test, capped at 48 tokens then sanitized to 160 ASCII characters,
+  shared by both readouts. Reset context every call. panel.freeze binds
+  tables, conditions and all prompt templates with placeholder ABC for
+  notes. Commit binds substitution code. Part IV syntax masks only.
+metrics:
+  - Per role, depth and arm score six strict openings, complete trees, uniquely identified worlds, repeats, first-column and favorite openings. Record probe copy checks and both raw notes.
+  - Paired minus each direct control, note minus blank and crossed note, count both gains and losses. Report perfect runs and joint gates without pooling.
+  - On each matched triplet report changes in opening with preference alone, winning trees and preference compliance when compatible. On all eleven tasks intersect all nonnegative information and preference weights, excluding both zero, that rationalize observed plans maximizing weighted separated law pairs plus favorite opening. Retain all ties, pure endpoints and empty sets.
+analysis_plan: >-
+  For every chosen first site elicit both possible second probes.
+  Execute these decisions in all four laws. A tree wins exactly when
+  its transcripts uniquely identify all four. No final naming task.
+  Primary support requires one role and depth with six paired wins
+  beating blank, repeat and crossed, AND six note wins beating blank
+  and crossnote. Otherwise refute for this panel. Secondary preference
+  diagnostics never rescue the primary. Test against exhaustive public
+  search, fixed and memorized answers, a preference-sensitive solver
+  and Lean replay. Do not infer intent, consciousness, durable learning
+  or population effects.
+stop_conditions:
+  - One panel of 792 trees, 3168 world executions, 12 notes and 36 copy readouts. No outcome retries.
+  - Stop on weight mismatch, invalid data, decoder failure, 120 second request timeout or 30 second exit timeout. No verdict if checks disagree.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown
+  notes: Prior Part IV and V results known. No Part VI panel before registration.
