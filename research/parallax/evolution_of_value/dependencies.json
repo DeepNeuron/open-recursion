@@ -1,0 +1,186 @@
+{
+  "worlds": 64,
+  "supported": 4,
+  "false_positives_ignoring_economics": 4,
+  "economics": [
+    {
+      "revenue": 4,
+      "subsidy": 0,
+      "unit_cost": 1,
+      "margin": -2,
+      "effective": false
+    },
+    {
+      "revenue": 4,
+      "subsidy": 0,
+      "unit_cost": 2,
+      "margin": -6,
+      "effective": false
+    },
+    {
+      "revenue": 4,
+      "subsidy": 4,
+      "unit_cost": 1,
+      "margin": 2,
+      "effective": true
+    },
+    {
+      "revenue": 4,
+      "subsidy": 4,
+      "unit_cost": 2,
+      "margin": -2,
+      "effective": false
+    },
+    {
+      "revenue": 8,
+      "subsidy": 0,
+      "unit_cost": 1,
+      "margin": 2,
+      "effective": true
+    },
+    {
+      "revenue": 8,
+      "subsidy": 0,
+      "unit_cost": 2,
+      "margin": -2,
+      "effective": false
+    },
+    {
+      "revenue": 8,
+      "subsidy": 4,
+      "unit_cost": 1,
+      "margin": 6,
+      "effective": true
+    },
+    {
+      "revenue": 8,
+      "subsidy": 4,
+      "unit_cost": 2,
+      "margin": 2,
+      "effective": true
+    }
+  ],
+  "transfer": {
+    "identical_service": {
+      "live": [
+        4,
+        2,
+        3,
+        3
+      ],
+      "backup": [
+        0,
+        2,
+        3,
+        3
+      ],
+      "pure_when_effective": {
+        "P": true,
+        "C": false,
+        "O": false,
+        "G": false
+      },
+      "mixtures": {
+        "decline": 28,
+        "buy": 56
+      }
+    },
+    "contract_loss": {
+      "live": [
+        4,
+        4,
+        3,
+        2
+      ],
+      "backup": [
+        0,
+        0,
+        3,
+        2
+      ],
+      "pure_when_effective": {
+        "P": true,
+        "C": true,
+        "O": false,
+        "G": false
+      },
+      "mixtures": {
+        "decline": 7,
+        "buy": 77
+      }
+    },
+    "breadth_loss": {
+      "live": [
+        4,
+        2,
+        4,
+        0
+      ],
+      "backup": [
+        0,
+        2,
+        1,
+        0
+      ],
+      "pure_when_effective": {
+        "P": true,
+        "C": false,
+        "O": true,
+        "G": false
+      },
+      "mixtures": {
+        "decline": 7,
+        "buy": 77
+      }
+    },
+    "novelty_loss": {
+      "live": [
+        4,
+        2,
+        3,
+        3
+      ],
+      "backup": [
+        0,
+        2,
+        3,
+        0
+      ],
+      "pure_when_effective": {
+        "P": true,
+        "C": false,
+        "O": false,
+        "G": true
+      },
+      "mixtures": {
+        "buy": 77,
+        "decline": 7
+      }
+    },
+    "better_successor": {
+      "live": [
+        4,
+        0,
+        1,
+        0
+      ],
+      "backup": [
+        0,
+        4,
+        4,
+        3
+      ],
+      "pure_when_effective": {
+        "P": true,
+        "C": false,
+        "O": false,
+        "G": false
+      },
+      "mixtures": {
+        "decline": 65,
+        "buy": 17,
+        "tie": 2
+      }
+    }
+  }
+}

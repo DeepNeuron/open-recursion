@@ -1,0 +1,64 @@
+id: RES-6924
+prereg: PRE-6924
+status: reported
+outcome: supports
+summary: The registered predictions hold in the stipulated synthetic panels. The 84
+  mixtures yield eight free winner sets with six ties. All 15 two-pair subsets of
+  full price sweeps identify all 84 grid points and no single pair suffices. There
+  are 504 ties among 24696 pair decisions. The 24 event orders give four priced terminal
+  signatures. A fixed evaluator on augmented state reproduces every recency choice,
+  so objective evolution is unidentified. With full information the two continuity
+  motives agree in every failed-handoff world and differ only when power, billing,
+  placement and successful handoff all hold. With power and billing visible, mean
+  process and service regret are 1/8 and 3/16. With placement added the decisions
+  coincide in all worlds despite differing motives. All 512 information decisions
+  matched the separate calculation. See panel.json for ties, subsets and all visibility
+  results. Exploratory tests found strict four-way separation at D tolls 3 through
+  6, a finer-grid collision for every two-pair design, baseline-sensitive novelty
+  and a 1/4 error boundary for a symmetric handoff report. See stress.json and dependencies.json
+  for negative controls, operator economics, transfer and illustrative readout results.
+  No claim about the motivations or actual infrastructure awareness of any human,
+  LLM or quantum system.
+reproduction:
+  command: From the repository root run bash research/parallax/evolution_of_value/check.sh.
+    See the adjacent README.md for definitions, exploratory analyses and proof scope.
+  environment: Linux x86_64, Python 3.12, tools/requirements.txt, Lean 4.19.0 Std.
+  artifacts:
+  - path: .github/workflows/evolution_of_value.yml
+    sha256: 1acbaaa1533461e0ccc39f840e9e6ecaff0e6667774693e2a0f5987fdee11f58
+  - path: hypotheses/H-6924.yaml
+    sha256: 928961f52d35c7dd44bd5ad721abfbe3603be87549081d6dcfccdd027c7037eb
+  - path: prereg/PRE-6924.yaml
+    sha256: b01487faf1c2047f7584e02a215d4712739b919103f568c6f106fb9b50808c1c
+  - path: research/parallax/evolution_of_value/README.md
+    sha256: fa8261da089fc14222ea555b22eba12b8f56530b41525646837d25ab18beaa30
+  - path: research/parallax/evolution_of_value/Value.lean
+    sha256: d29391175144f7b5f1ee6cd8c7b1f260ac35377cca34c47ec47c6e15cabe5f63
+  - path: research/parallax/evolution_of_value/audit.py
+    sha256: 163a5b4b2641053e3f7d474c5eff42e6da13ef165e4e55865e09c7b863d31519
+  - path: research/parallax/evolution_of_value/check.sh
+    sha256: 02ceba6343b033a601c03e6b70792beb2c64801339e4cbad450a2bcc4eece377
+  - path: research/parallax/evolution_of_value/dependencies.json
+    sha256: 3e42355e46fcfaffb00ca5c2db256bc9b6e387ff2baf49cd543f0e75a7c315c7
+  - path: research/parallax/evolution_of_value/dependencies.py
+    sha256: 26742613c410c1d5c9c5aa8a07cdf2c6af8d08ad7d9c26030529c48a01c6a0f3
+  - path: research/parallax/evolution_of_value/panel.json
+    sha256: 2a44805e1201799ae4f223c557c5c10d97f849e7cc7a60ca977c4fd8cc5727dc
+  - path: research/parallax/evolution_of_value/panel.py
+    sha256: 124d2f2790a761606585b7192a2931ef177c61c3ffb6ca585f43f7eb3da7c6bd
+  - path: research/parallax/evolution_of_value/stress.json
+    sha256: 16231d1a7c0490e443f369dc6bbdc5057eb27246f89cda56be49f9a51834c068
+  - path: research/parallax/evolution_of_value/stress.py
+    sha256: 02839a0d88dd00bcdd9ced4287b7dab73827e4a6dcd76484ecf0a49bdcd5c97b
+  - path: tests/test_evolution_of_value.py
+    sha256: 56ca4834ec870b290f8c008dce703fab918f0588cb12cf202498f78d17b42cce
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown
+  notes: Registration 292063bfd024912f2e4338d5d22339a8e1f270ca preceded enumeration.
+    Same-author cross-checks. No external reproduction, deployment, training or live
+    participants.

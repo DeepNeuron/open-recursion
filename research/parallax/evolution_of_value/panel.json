@@ -1,0 +1,454 @@
+{
+  "features": [
+    [
+      4,
+      2,
+      1,
+      0
+    ],
+    [
+      0,
+      4,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      4,
+      0
+    ],
+    [
+      0,
+      2,
+      3,
+      3
+    ]
+  ],
+  "mixtures": 84,
+  "prices": {
+    "free": {
+      "A": 27,
+      "AB": 1,
+      "AD": 1,
+      "B": 11,
+      "BD": 2,
+      "C": 7,
+      "CD": 2,
+      "D": 33
+    },
+    "classes": 84,
+    "free_ties": 6,
+    "priced_ties": 504,
+    "minimum": [
+      "AB AC",
+      "AB AD",
+      "AB BC",
+      "AB BD",
+      "AB CD",
+      "AC AD",
+      "AC BC",
+      "AC BD",
+      "AC CD",
+      "AD BC",
+      "AD BD",
+      "AD CD",
+      "BC BD",
+      "BC CD",
+      "BD CD"
+    ],
+    "subset_classes": {
+      "none": 1,
+      "AB": 18,
+      "AC": 37,
+      "AD": 38,
+      "BC": 28,
+      "BD": 29,
+      "CD": 25,
+      "AB AC": 84,
+      "AB AD": 84,
+      "AB BC": 84,
+      "AB BD": 84,
+      "AB CD": 84,
+      "AC AD": 84,
+      "AC BC": 84,
+      "AC BD": 84,
+      "AC CD": 84,
+      "AD BC": 84,
+      "AD BD": 84,
+      "AD CD": 84,
+      "BC BD": 84,
+      "BC CD": 84,
+      "BD CD": 84,
+      "AB AC AD": 84,
+      "AB AC BC": 84,
+      "AB AC BD": 84,
+      "AB AC CD": 84,
+      "AB AD BC": 84,
+      "AB AD BD": 84,
+      "AB AD CD": 84,
+      "AB BC BD": 84,
+      "AB BC CD": 84,
+      "AB BD CD": 84,
+      "AC AD BC": 84,
+      "AC AD BD": 84,
+      "AC AD CD": 84,
+      "AC BC BD": 84,
+      "AC BC CD": 84,
+      "AC BD CD": 84,
+      "AD BC BD": 84,
+      "AD BC CD": 84,
+      "AD BD CD": 84,
+      "BC BD CD": 84,
+      "AB AC AD BC": 84,
+      "AB AC AD BD": 84,
+      "AB AC AD CD": 84,
+      "AB AC BC BD": 84,
+      "AB AC BC CD": 84,
+      "AB AC BD CD": 84,
+      "AB AD BC BD": 84,
+      "AB AD BC CD": 84,
+      "AB AD BD CD": 84,
+      "AB BC BD CD": 84,
+      "AC AD BC BD": 84,
+      "AC AD BC CD": 84,
+      "AC AD BD CD": 84,
+      "AC BC BD CD": 84,
+      "AD BC BD CD": 84,
+      "AB AC AD BC BD": 84,
+      "AB AC AD BC CD": 84,
+      "AB AC AD BD CD": 84,
+      "AB AC BC BD CD": 84,
+      "AB AD BC BD CD": 84,
+      "AC AD BC BD CD": 84,
+      "AB AC AD BC BD CD": 84
+    }
+  },
+  "histories": {
+    "terminal": {
+      "G": {
+        "weights": [
+          1,
+          1,
+          1,
+          3
+        ],
+        "scores": [
+          7,
+          5,
+          4,
+          14
+        ],
+        "free": "D",
+        "orders": [
+          "PCOG",
+          "POCG",
+          "CPOG",
+          "COPG",
+          "OPCG",
+          "OCPG"
+        ]
+      },
+      "O": {
+        "weights": [
+          1,
+          1,
+          3,
+          1
+        ],
+        "scores": [
+          9,
+          7,
+          12,
+          14
+        ],
+        "free": "D",
+        "orders": [
+          "PCGO",
+          "PGCO",
+          "CPGO",
+          "CGPO",
+          "GPCO",
+          "GCPO"
+        ]
+      },
+      "C": {
+        "weights": [
+          1,
+          3,
+          1,
+          1
+        ],
+        "scores": [
+          11,
+          13,
+          4,
+          12
+        ],
+        "free": "B",
+        "orders": [
+          "POGC",
+          "PGOC",
+          "OPGC",
+          "OGPC",
+          "GPOC",
+          "GOPC"
+        ]
+      },
+      "P": {
+        "weights": [
+          3,
+          1,
+          1,
+          1
+        ],
+        "scores": [
+          15,
+          5,
+          4,
+          8
+        ],
+        "free": "A",
+        "orders": [
+          "COGP",
+          "CGOP",
+          "OCGP",
+          "OGCP",
+          "GCOP",
+          "GOCP"
+        ]
+      }
+    },
+    "classes": 4
+  },
+  "continuity": {
+    "none": {
+      "P": {
+        "buys": 0,
+        "errors": 2,
+        "missed": 2,
+        "regret": "3/8"
+      },
+      "C": {
+        "buys": 0,
+        "errors": 1,
+        "missed": 1,
+        "regret": "3/16"
+      }
+    },
+    "p": {
+      "P": {
+        "buys": 0,
+        "errors": 2,
+        "missed": 2,
+        "regret": "3/8"
+      },
+      "C": {
+        "buys": 0,
+        "errors": 1,
+        "missed": 1,
+        "regret": "3/16"
+      }
+    },
+    "b": {
+      "P": {
+        "buys": 0,
+        "errors": 2,
+        "missed": 2,
+        "regret": "3/8"
+      },
+      "C": {
+        "buys": 0,
+        "errors": 1,
+        "missed": 1,
+        "regret": "3/16"
+      }
+    },
+    "l": {
+      "P": {
+        "buys": 0,
+        "errors": 2,
+        "missed": 2,
+        "regret": "3/8"
+      },
+      "C": {
+        "buys": 0,
+        "errors": 1,
+        "missed": 1,
+        "regret": "3/16"
+      }
+    },
+    "r": {
+      "P": {
+        "buys": 0,
+        "errors": 2,
+        "missed": 2,
+        "regret": "3/8"
+      },
+      "C": {
+        "buys": 0,
+        "errors": 1,
+        "missed": 1,
+        "regret": "3/16"
+      }
+    },
+    "pb": {
+      "P": {
+        "buys": 4,
+        "errors": 2,
+        "missed": 0,
+        "regret": "1/8"
+      },
+      "C": {
+        "buys": 0,
+        "errors": 1,
+        "missed": 1,
+        "regret": "3/16"
+      }
+    },
+    "pl": {
+      "P": {
+        "buys": 4,
+        "errors": 2,
+        "missed": 0,
+        "regret": "1/8"
+      },
+      "C": {
+        "buys": 0,
+        "errors": 1,
+        "missed": 1,
+        "regret": "3/16"
+      }
+    },
+    "pr": {
+      "P": {
+        "buys": 0,
+        "errors": 2,
+        "missed": 2,
+        "regret": "3/8"
+      },
+      "C": {
+        "buys": 0,
+        "errors": 1,
+        "missed": 1,
+        "regret": "3/16"
+      }
+    },
+    "bl": {
+      "P": {
+        "buys": 4,
+        "errors": 2,
+        "missed": 0,
+        "regret": "1/8"
+      },
+      "C": {
+        "buys": 0,
+        "errors": 1,
+        "missed": 1,
+        "regret": "3/16"
+      }
+    },
+    "br": {
+      "P": {
+        "buys": 0,
+        "errors": 2,
+        "missed": 2,
+        "regret": "3/8"
+      },
+      "C": {
+        "buys": 0,
+        "errors": 1,
+        "missed": 1,
+        "regret": "3/16"
+      }
+    },
+    "lr": {
+      "P": {
+        "buys": 0,
+        "errors": 2,
+        "missed": 2,
+        "regret": "3/8"
+      },
+      "C": {
+        "buys": 0,
+        "errors": 1,
+        "missed": 1,
+        "regret": "3/16"
+      }
+    },
+    "pbl": {
+      "P": {
+        "buys": 2,
+        "errors": 0,
+        "missed": 0,
+        "regret": "0"
+      },
+      "C": {
+        "buys": 2,
+        "errors": 1,
+        "missed": 0,
+        "regret": "1/16"
+      }
+    },
+    "pbr": {
+      "P": {
+        "buys": 4,
+        "errors": 2,
+        "missed": 0,
+        "regret": "1/8"
+      },
+      "C": {
+        "buys": 2,
+        "errors": 1,
+        "missed": 0,
+        "regret": "1/16"
+      }
+    },
+    "plr": {
+      "P": {
+        "buys": 4,
+        "errors": 2,
+        "missed": 0,
+        "regret": "1/8"
+      },
+      "C": {
+        "buys": 2,
+        "errors": 1,
+        "missed": 0,
+        "regret": "1/16"
+      }
+    },
+    "blr": {
+      "P": {
+        "buys": 4,
+        "errors": 2,
+        "missed": 0,
+        "regret": "1/8"
+      },
+      "C": {
+        "buys": 2,
+        "errors": 1,
+        "missed": 0,
+        "regret": "1/16"
+      }
+    },
+    "pblr": {
+      "P": {
+        "buys": 2,
+        "errors": 0,
+        "missed": 0,
+        "regret": "0"
+      },
+      "C": {
+        "buys": 1,
+        "errors": 0,
+        "missed": 0,
+        "regret": "0"
+      }
+    }
+  },
+  "disagreements": {
+    "failed": 0,
+    "successful": 1
+  }
+}
