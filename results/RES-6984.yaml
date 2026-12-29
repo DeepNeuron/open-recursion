@@ -1,0 +1,58 @@
+id: RES-6984
+prereg: PRE-6984
+status: reported
+outcome: supports
+summary: >-
+  All registered contrasts held in this finite binary model. For lengths
+  one through five the counts requiring a violation were 0/1, 0/3, 2/15,
+  96/255 and 32198/65535. Direct comparison, intersection and counting
+  by least member agreed. Both switch branches repair two errors after A,
+  break one check and recover fully after C without spoiling a correct bit.
+  For all-on, preserving prior truths gives peaks 1,1,1,0,0 at budgets one
+  through five. Allowing temporary losses gives 1,1,0,0,0 even with strict
+  improvement. The latter vector also applies to every left-only condition.
+  Allowing arbitrary walks changed no minimum. Both path methods agreed on
+  all 40 cells. At budget two the all-on preserved route has two tied
+  shortest intermediates after identification. An initial test required
+  only 11000 and failed on 00110. The regression now accepts both.
+  The immediate A response still uniquely selects 11000 at peak one.
+  Waiting and atomic replacement avoid conflict. A false reading loses
+  two truths. Omitting the actual left-only world loses two despite
+  unchanged error count. An equally incoherent edit increases left-only
+  errors from three to four. An all-on net gain of three can lose the flag.
+  These are formal and enumerated reports about stipulated worlds.
+reproduction:
+  command: Run bash research/parallax/self_revision/check.sh from repository root.
+  environment: Linux x86_64, Python 3.12, tools/requirements.txt, Lean 4.19.0 Std.
+  artifacts:
+  - path: .github/workflows/self_revision.yml
+    sha256: 0be1566da5cc11248b54353955c7d7e1452b7f066627bdbd039f3e60ccbc0a7d
+  - path: hypotheses/H-6984.yaml
+    sha256: 738390900dbe1cb78a943cd95c31b56a5ff64e6123e7e2ddf0a12bf7e89a4af3
+  - path: prereg/PRE-6984.yaml
+    sha256: 87bfd25c5aaa95be8ea2600f45debc5ff54e7ee648c33e513ac17b81c9ad9fe8
+  - path: research/parallax/self_revision/README.md
+    sha256: f3fcf2d17ca98466a86de78c313f7575f0630369cf3bc0977b2556d12f4d61d8
+  - path: research/parallax/self_revision/Revision.lean
+    sha256: d413c45ad198f87b3efde7e7c725812ce50c26d143a8a6d26feb67338c7c3b64
+  - path: research/parallax/self_revision/audit.py
+    sha256: 4408f3e31e3f00408c7efb9916b6c171e9f320784f43ab21bc03153c1aa2db62
+  - path: research/parallax/self_revision/check.sh
+    sha256: c0550cc02a1665b2ef9d7242fa78d76b72e7dd9e764a3180530333629b5422b4
+  - path: research/parallax/self_revision/report.json
+    sha256: b269299e8ed4ec826c4fd9064fa8458075158cd299dc92e6034867de8c29860f
+  - path: research/parallax/self_revision/revision.py
+    sha256: 23d30f8a2e4af07cdf91a55b87cf29d71a1faf3ef26dbba49a13a36196488f17
+  - path: tests/test_self_revision.py
+    sha256: 0a3f3e13fabfb1b4945cefdea4d3757d984cbe61f1a121c6c8ac8ddcb96e18fd
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-29'
+  limitation_origin: unknown
+  notes: >-
+    Registration 76f2efe26030a1c4a6cf6150766d53e5322f81ee preceded execution.
+    Separate algorithms by the same author. No external reproduction.
+    The gain-with-loss control is an additional illustrative example.

@@ -1,0 +1,257 @@
+{
+  "branches": {
+    "11001": {
+      "peaks_by_budget": {
+        "strict": [
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        "strict_keep": [
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        "walk": [
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        "walk_keep_prior": [
+          1,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "staged": {
+        "errors": [
+          3,
+          1,
+          0
+        ],
+        "lost_prior_truths": [
+          0,
+          0,
+          0
+        ],
+        "reports": [
+          "00000",
+          "11000",
+          "11001"
+        ],
+        "violations": [
+          0,
+          1,
+          0
+        ]
+      }
+    },
+    "11110": {
+      "peaks_by_budget": {
+        "strict": [
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        "strict_keep": [
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "walk": [
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        "walk_keep_prior": [
+          1,
+          1,
+          1,
+          0,
+          0
+        ]
+      },
+      "staged": {
+        "errors": [
+          4,
+          2,
+          0
+        ],
+        "lost_prior_truths": [
+          0,
+          0,
+          0
+        ],
+        "reports": [
+          "00000",
+          "11000",
+          "11110"
+        ],
+        "violations": [
+          0,
+          1,
+          0
+        ]
+      }
+    }
+  },
+  "census": {
+    "1": {
+      "coherent": 1,
+      "families": 1,
+      "forced_violation": 0
+    },
+    "2": {
+      "coherent": 3,
+      "families": 3,
+      "forced_violation": 0
+    },
+    "3": {
+      "coherent": 13,
+      "families": 15,
+      "forced_violation": 2
+    },
+    "4": {
+      "coherent": 159,
+      "families": 255,
+      "forced_violation": 96
+    },
+    "5": {
+      "coherent": 33337,
+      "families": 65535,
+      "forced_violation": 32198
+    }
+  },
+  "controls": {
+    "false_A": {
+      "errors": [
+        0,
+        2
+      ],
+      "lost_prior_truths": [
+        0,
+        2
+      ],
+      "reports": [
+        "00000",
+        "11000"
+      ],
+      "violations": [
+        0,
+        1
+      ]
+    },
+    "gain_with_loss": {
+      "errors": [
+        4,
+        1
+      ],
+      "lost_prior_truths": [
+        0,
+        1
+      ],
+      "reports": [
+        "00000",
+        "11111"
+      ],
+      "violations": [
+        0,
+        1
+      ]
+    },
+    "harmful_same_debt": {
+      "errors": [
+        3,
+        4
+      ],
+      "lost_prior_truths": [
+        0,
+        2
+      ],
+      "reports": [
+        "00000",
+        "10110"
+      ],
+      "violations": [
+        0,
+        1
+      ]
+    },
+    "omitted_left": {
+      "errors": [
+        3,
+        3
+      ],
+      "lost_prior_truths": [
+        0,
+        2
+      ],
+      "reports": [
+        "00000",
+        "11110"
+      ],
+      "violations": [
+        0,
+        0
+      ]
+    },
+    "shortcut": {
+      "errors": [
+        4,
+        3,
+        0
+      ],
+      "lost_prior_truths": [
+        0,
+        1,
+        0
+      ],
+      "reports": [
+        "00000",
+        "00111",
+        "11110"
+      ],
+      "violations": [
+        0,
+        0,
+        0
+      ]
+    },
+    "wait_then_replace": {
+      "errors": [
+        4,
+        4,
+        0
+      ],
+      "lost_prior_truths": [
+        0,
+        0,
+        0
+      ],
+      "reports": [
+        "00000",
+        "00000",
+        "11110"
+      ],
+      "violations": [
+        0,
+        0,
+        0
+      ]
+    }
+  }
+}
