@@ -1191,14 +1191,23 @@ def test_replay_never_writes_through_a_linked_input_directory(tmp_path, director
 def test_replay_dangling_symlink_on_a_fixture_path_is_structured(tmp_path):
     root = controlled_corpus(tmp_path)
     _plant_link(root / "results" / "RES-9001.yaml", tmp_path / "missing.yaml")
-    # The occupied check must see the dangling link: following it with
-    # .exists() misses it and the exclusive create used to raise an
-    # unhandled FileExistsError instead of returning a failed replay.
+    # Round 4 changed this verdict shape, deliberately: RES-9001.yaml
+    # is a record file — a path the validator itself opens — before it
+    # is a fixture target, so the snapshot now rejects its dangling
+    # link unconditionally (see the round-4 section below) and the
+    # replay fails its snapshot leg, structured, instead of scoring
+    # the occupied-path failure. The occupied check itself is
+    # unchanged: _run_fixture still counts a dangling link as
+    # occupying its planting path (pinned at that layer by
+    # test_a_dangling_link_still_occupies_its_fixture_path below).
     result = run_replay("PR-20", root)
     assert result.verdict == "FAIL"
-    assert [f.path for f in result.fixture_problems] == ["results/RES-9001.yaml"]
-    assert "occupied" in result.fixture_problems[0].message
-    assert result.failed_legs == ["fixture-validity", "catch"]
+    assert result.failed_legs == ["snapshot"]
+    assert any(p.startswith("results/RES-9001.yaml:")
+               for p in result.snapshot_problems)
+    assert result.fixture_problems == []
+    assert set(result.not_run_legs) == {
+        "fixture-validity", "catch", "compatibility", "corpus-with-counts"}
 
 
 def test_snapshot_does_not_traverse_unexpected_directories(tmp_path):
@@ -1425,6 +1434,128 @@ def test_a_fixture_groups_incomplete_snapshot_leaves_its_leg_unscored(
     report = format_replay_report(result)
     assert "Leg 1 — catch: NOT RUN — UNSCORED" in report
     assert "Leg 2 — compatibility: PASS" in report
+
+
+# --- snapshot isolation, unconditional (PR #53 review, fourth round) ---------
+
+def test_dangling_record_link_live_after_relocation_is_never_read(
+        tmp_path, monkeypatch):
+    import os
+    import validate as validator
+
+    # The reviewer's exact case: the record link dangles at capture
+    # time, but its relative target resolves differently inside the
+    # snapshot, where it is live. The corpus sits deep (a/b/corpus) so
+    # "../../external-r4.yaml" dangles there; the snapshot sits at
+    # tmp_path/historical, where the same target string resolves to
+    # the external file at tmp_path/external-r4.yaml.
+    root = controlled_corpus(tmp_path / "a" / "b" / "corpus")
+    add_result(root)
+    external = tmp_path / "external-r4.yaml"
+    shutil.copy2(root / "results" / "RES-0001.yaml", external)
+    before = external.read_bytes()
+    (root / "results" / "RES-0001.yaml").unlink()
+    _plant_link(root / "results" / "RES-0001.yaml", "../../external-r4.yaml")
+    link = root / "results" / "RES-0001.yaml"
+    assert os.path.lexists(link) and not os.path.exists(link)
+
+    opened = []
+    load_yaml = validator.load_yaml
+
+    def spying_load_yaml(path):
+        opened.append(os.path.realpath(path))
+        return load_yaml(path)
+
+    monkeypatch.setattr(validator, "load_yaml", spying_load_yaml)
+    dest = tmp_path / "historical"
+    problems = validator._snapshot(root, dest)
+    # Rejected at capture, dangling or not: the link is not recreated,
+    # so nothing inside the snapshot can resolve to the external file.
+    assert any(p.startswith("results/RES-0001.yaml:") for p in problems)
+    assert not os.path.lexists(dest / "results" / "RES-0001.yaml")
+    result = run_replay("PR-20", root)
+    assert result.verdict == "FAIL"
+    assert result.failed_legs == ["snapshot"]
+    assert any(p.startswith("results/RES-0001.yaml:")
+               for p in result.snapshot_problems)
+    # The external target was never opened, and is byte-unchanged.
+    assert str(external) not in opened
+    assert external.read_bytes() == before
+
+
+def test_dangling_authority_link_live_after_relocation_is_never_read(
+        tmp_path, monkeypatch):
+    import os
+    import validate as validator
+
+    # Same relocation geometry as the record case, for the authority
+    # record: no existence exception for governance/authority.yaml.
+    root = controlled_corpus(tmp_path / "a" / "b" / "corpus")
+    external = tmp_path / "external-authority-r4.yaml"
+    shutil.copy2(root / "governance" / "authority.yaml", external)
+    before = external.read_bytes()
+    (root / "governance" / "authority.yaml").unlink()
+    _plant_link(root / "governance" / "authority.yaml",
+                "../../external-authority-r4.yaml")
+    link = root / "governance" / "authority.yaml"
+    assert os.path.lexists(link) and not os.path.exists(link)
+
+    opened = []
+    load_yaml = validator.load_yaml
+
+    def spying_load_yaml(path):
+        opened.append(os.path.realpath(path))
+        return load_yaml(path)
+
+    monkeypatch.setattr(validator, "load_yaml", spying_load_yaml)
+    dest = tmp_path / "historical"
+    problems = validator._snapshot(root, dest)
+    assert any(p.startswith("governance/authority.yaml:") for p in problems)
+    assert not os.path.lexists(dest / "governance" / "authority.yaml")
+    result = run_replay("PR-20", root)
+    assert result.verdict == "FAIL"
+    assert result.failed_legs == ["snapshot"]
+    assert str(external) not in opened
+    assert external.read_bytes() == before
+
+
+def test_snapshot_rejects_a_plain_dangling_record_link(tmp_path):
+    import os
+    import validate as validator
+
+    root = controlled_corpus(tmp_path)
+    add_result(root)
+    (root / "results" / "RES-0001.yaml").unlink()
+    _plant_link(root / "results" / "RES-0001.yaml", tmp_path / "missing.yaml")
+    dest = tmp_path / "snapshot"
+    problems = validator._snapshot(root, dest)
+    assert any(p.startswith("results/RES-0001.yaml:") for p in problems)
+    assert not os.path.lexists(dest / "results" / "RES-0001.yaml")
+    result = run_replay("PR-20", root)
+    assert result.verdict == "FAIL"
+    assert result.failed_legs == ["snapshot"]
+
+
+def test_a_dangling_link_still_occupies_its_fixture_path(tmp_path):
+    import validate as validator
+
+    # The planting layer is unchanged by the unconditional capture
+    # rule: fixture paths are planting targets, and _run_fixture's
+    # occupancy check uses lexists, so a dangling link at a fixture
+    # path in the historical snapshot counts as occupying it — a
+    # structured fixture failure, never a crash in the exclusive
+    # create and never a plant through the link.
+    hist = controlled_corpus(tmp_path / "hist")
+    _plant_link(hist / "results" / "RES-9001.yaml", tmp_path / "missing.yaml")
+    dest = tmp_path / "catch"
+    incumbent, binding, shadow, problems, snapshot_problems = \
+        validator._run_fixture(
+            hist, dest, {"author": "x", "hypothesis": "y"}, [],
+            [("PRE-9001", "RES-9001", [])])
+    assert [f.path for f in problems] == ["results/RES-9001.yaml"]
+    assert "occupied" in problems[0].message
+    assert snapshot_problems == []
+    assert not dest.exists()
 
 
 # --- replay review regressions (PR #53) -------------------------------------

@@ -658,14 +658,26 @@ def _snapshot(root, dest):
       contents are never traversed or materialised;
     - a symlink at a path the validator itself opens — a schema file,
       governance/authority.yaml, or a record file — is not captured
-      either: recreating it would leave the replay reading whatever
-      the link points at, outside the captured corpus. A schema link
-      is rejected even when dangling, because load_schemas opens
-      every schema file and the failure would escape the comparison
-      as a crash; a record or authority link is rejected when its
-      target exists, while a dangling one cannot be read through —
-      the validator reports it as a finding — so it is recreated
-      inert, preserving that finding.
+      either, and is rejected unconditionally, whether or not its
+      target exists: recreating it would leave the replay reading
+      whatever the link points at, outside the captured corpus, and a
+      link that dangles at capture time can stop dangling after
+      relocation, because a relative target resolves differently
+      inside the snapshot — at which point the validator would open
+      the external target before any finding could reject it. For an
+      isolation guarantee a read that happens at all is a failure, so
+      no existence exception is made for any consumed path. Links at
+      paths the validator only diagnoses by name or type (an
+      unexpected entry inside a record directory, say) are not
+      consumed inputs and are still recreated as links. Fixture paths
+      are likewise a different thing from consumed inputs: they are
+      planting targets, and their occupancy is checked separately in
+      _run_fixture with lexists, so a dangling link there still
+      counts as occupying its path rather than crashing the plant;
+      but a fixture path that is also a record file (results/
+      RES-9001.yaml, say) is a consumed path first, and the
+      unconditional rejection above is what its dangling link earns
+      at capture time.
     """
     root = Path(root)
     dest = Path(dest)
@@ -696,15 +708,6 @@ def _snapshot(root, dest):
             return name == "authority.yaml"
         return head in RECORD_DIRS and name.endswith(".yaml")
 
-    def link_resolves(src):
-        # Whether the link's target chain ends at an existing entry.
-        # Only the target's existence is checked; its contents are
-        # never opened or traversed.
-        target = os.readlink(src)
-        if not os.path.isabs(target):
-            target = os.path.normpath(os.path.join(src.parent, target))
-        return os.path.exists(target)
-
     def copy_entry(src, dst, parts):
         rel = "/".join(parts)
         try:
@@ -714,9 +717,12 @@ def _snapshot(root, dest):
                         f"{rel}: canonical input is a symbolic link; "
                         f"not captured")
                     return
-                if validator_reads(parts) and (
-                        parts[0].casefold() == "schemas"
-                        or link_resolves(src)):
+                if validator_reads(parts):
+                    # Unconditional: the target's existence is never
+                    # even checked, let alone opened. A dangling link
+                    # at a consumed path is rejected on the same terms
+                    # as a live one, because relocation can make it
+                    # live inside the snapshot.
                     problems.append(
                         f"{rel}: symbolic link at a path the validator "
                         f"reads; not captured")
