@@ -1,0 +1,35 @@
+id: PRE-8603
+hypothesis: H-8603
+risk_class: routine
+risk_class_rationale: >-
+  Bounded synthetic 2D rocket trajectory simulation and HiGHS LP optimization on
+  local Apple Silicon hardware with zero external actions.
+design: >-
+  Generate deterministic HiGHS LP optimal trajectories for variable training
+  horizons T in {10, 12, 14, 16} (4,000 solvable flights, zero impossible flights)
+  and unseen evaluation horizons ID (T=16, n=400), OOD-Med (T=22, n=400), and
+  OOD-Hard (T=28, n=400). Compare 21.29M Flat Neural-MPC (2,400 steps) against
+  2.50M Dimensionally-Invariant Recursive Physics-Feedback Looped MPC (1,600 steps,
+  feeding m/s^2 scaled terminal errors x_T/(0.5*T_sec^2) and vx_T/T_sec + normalized
+  phase t/(T-1)) across K in {1, 2, 4, 8, 12, 16, 24}. Evaluate Exact Box-Matched
+  Physical PARALLAX (identical launch state & wind, 1.12 vs 0.85 F_min_box computed
+  under exact verifier touchdown tolerances so 0.85*F_min_box has 0.0% feasible landings).
+metrics:
+  - Exact deterministic rollout soft-landing rate (|x|<=0.60, |y|<=0.35, |vx|<=0.45,
+    |vy|<=0.55, no early crash, real fuel flameout) across K in {1..24}.
+  - Mean pad error (m) and touchdown speed (m/s).
+  - Physical PARALLAX AUROC and pairwise win rate decomposed into pure dh_last,
+    pure du_last, rollout terminal_miss, and composite abort_score.
+analysis_plan: >-
+  Preserve all 4 sequential runs (020, 020b, 020c, 020d), report strict monotonicity
+  honestly even if OOD-Hard settles slightly after K=2, and decompose composite
+  abort_score vs pure internal latent dh_last transparently.
+stop_conditions:
+  - Stop on any LP solver failure or non-zero feasible landing rate on 0.85*F_min_box twins.
+provenance:
+  author: ryan-bethencourt
+  requested_by: ryan-bethencourt
+  model_version: Antigravity (Gemini)
+  date: "2026-12-29"
+  limitation_origin: declared-constraint
+  notes: Mirrors local lab series PRE-NANO-020..020d.

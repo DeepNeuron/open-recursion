@@ -1,0 +1,32 @@
+id: H-8603
+class: scientific-hypothesis
+statement: >-
+  On continuous 2D powered-descent rocket control with reversing crosswind shear,
+  engine slew-rate limits, ground clearance, and real fuel flameout physics, a
+  2.50M Dimensionally-Invariant Recursive Physics-Feedback Looped Neural-MPC
+  trained strictly on short solvable flights (T in {10, 12, 14, 16}, zero
+  impossible flights in training) outperforms an 8.51x larger 21.29M Flat
+  Neural-MPC by >= +50 pp on unseen OOD-Med (T=22) and >= +40 pp on unseen
+  OOD-Hard (T=28) exact soft landings, scales monotonically across K=1..16, and
+  detects exact box-matched LP-impossible low-fuel flights (0.85 vs 1.12 F_min_box,
+  0.0% feasible landings) zero-shot at >= 0.95 AUROC across all 3 horizons.
+stated_by: ryan-bethencourt
+status: preregistered
+falsification_criteria:
+  - 2.50M Looped Neural-MPC fails to beat 21.29M Flat by >= +50 pp on OOD-Med (T=22) or >= +40 pp on OOD-Hard (T=28).
+  - Exact soft-landing rate fails to improve monotonically across K=1..16 on OOD-Med and OOD-Hard.
+  - Zero-shot Physical PARALLAX abort AUROC falls below 0.95 on ID, OOD-Med, or OOD-Hard.
+open_questions:
+  - How does a multi-pass (re-fed rollout) Flat baseline compare against weight-tied Looped refinement at equal compute?
+  - Can training-time loop regularization lift pure internal latent non-convergence (dh_last_only, currently 0.749 ID / 0.603 OOD-Hard) above 0.90 without reading rollout terminal_miss?
+prereg: [PRE-8603]
+provenance:
+  author: ryan-bethencourt
+  requested_by: ryan-bethencourt
+  model_version: Antigravity (Gemini)
+  date: "2026-12-29"
+  limitation_origin: declared-constraint
+  notes: >-
+    Continuous-control transfer companion to H-0046 (Mazes) and H-8601 (Sudoku).
+    Preserves all 4 sequential runs (020, 020b, 020c, 020d) including earlier
+    open-loop and Nyquist-overshoot failures.
