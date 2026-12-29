@@ -1,0 +1,87 @@
+id: RES-6807
+prereg: PRE-6807
+outcome: supports
+status: reported
+summary: >-
+  For a retained candidate, truthful omission can create a pass exactly
+  by hiding all blocked worlds and covering all adverse world-rival
+  edges, subject to the retained-world and protection requirements.
+  The residual neighbors after row deletion are precisely the required
+  rival deletions. Lean and Python agreed on all 562500 displays and
+  8192 budget rows. Of the displays, 221001 changed at least one
+  verdict. For world-only, rival-only and mixed omissions respectively,
+  false passes numbered 15000, 0, 45000 for permission, 23424, 30261,
+  120522 for Pareto survival and 21996, 35469, 132738 for optimality.
+  Of 5552 feasible budget cases, 960 required joint omissions, spanning
+  462 matrices. Minimum total omissions matched maximum matching sizes
+  in all 512 optional graphs. A separate neutral anchor prevents empty
+  displays. A hidden cell survived both one-axis restorations. Independent
+  coverage must hit every admissible nonempty failure pattern. The
+  supplementary implication check agreed on 232 panels over 29 preorders
+  with 101 sufficient panels, 72 proper subsets. No claim of actual bias
+  or completeness outside a specified reference.
+reproduction:
+  command: >-
+    From the repository root run bash research/parallax/agenda/check.sh
+    and python -m pytest tests/test_parallax_agenda.py -q.
+  environment: >-
+    Linux x86-64, Python 3.12.16, Lean 4.19.0 with Std and VI's
+    Standards module, menu judge and input validation. No live models.
+  artifacts:
+    - path: hypotheses/H-6807.yaml
+      sha256: aeea20e658075074beb164f29f7f02734bfb8bc07295439a4dbadca3d0fe8279
+    - path: prereg/PRE-6807.yaml
+      sha256: df35e901f13496f77c815c8a6cc824de464094e8f326cbe5fda7d2efaef4380d
+    - path: research/parallax/evaluator_governance/Standards.lean
+      sha256: a650d520358119fbe1977fc3ff005040f67b86bfd1a6e786e558f38000dc71c9
+    - path: research/parallax/evaluator_governance/oracle.py
+      sha256: 9241085b497536e263d6654104dab5a18801937cf94f46f7b5b3e8cc7132db52
+    - path: research/parallax/evaluator_governance/assess.py
+      sha256: d2fcec181aca267e888fcb3bddeda7238895fd1dd1fb2739daf759a23dee1532
+    - path: research/parallax/agenda/Agenda.lean
+      sha256: dee145e631fad1c30f15720c69bf951b698bc23f4f2f602bcc186c2f98332de2
+    - path: research/parallax/agenda/Attacks.lean
+      sha256: 1418aa62fd59f69caa3a136b9318234a9f8ae11314d1f99960548cd7e41ddf90
+    - path: research/parallax/agenda/Compression.lean
+      sha256: bd5f692499fbcd5ad6d3b5ade19a0e6d5ab52975b10a00370f98331fb36038f3
+    - path: research/parallax/agenda/Coverage.lean
+      sha256: abf07bac3feab35cc9c0793517d54b67021217e55934264259fc226683afc797
+    - path: research/parallax/agenda/Matching.lean
+      sha256: 33b8cb946c4f97e5b804157a7185b9cc696d9d3f2a48a4cbb10a9f2f7dde4709
+    - path: research/parallax/agenda/README.md
+      sha256: e6ecd893e1d08d6a65914399dd1d4018b1dcc7d12aadbdaeafac985ee96306cf
+    - path: research/parallax/agenda/Replay.lean
+      sha256: c47a40045ae64baa13ab86862eb7cbff4bf8b7a07dddf2f361773c52714e6953
+    - path: research/parallax/agenda/audit.py
+      sha256: b85c376dc1109dd8c721146c18637321c830d11358ab9f53dae9fdfdeec9ee9c
+    - path: research/parallax/agenda/check.sh
+      sha256: 89cd90e9ded880b867759a8f776172cee9c17a8e2df2fb2e3c11168444611db9
+    - path: research/parallax/agenda/compression.py
+      sha256: c95fb76657f22ddb4192aab6aa49d7852be9f4c959c80eb9e32f4484073cae88
+    - path: research/parallax/agenda/corner.json
+      sha256: 0f5b32f8a34b940e8385994d0cd9aa193a274d388f23b505543a2f43934e0ac8
+    - path: research/parallax/agenda/counts.json
+      sha256: 3efe0bcc8c4a1e9696697d6a5dce523fb88da08cec1d38d75520d2ddbe2f707a
+    - path: research/parallax/agenda/lean-toolchain
+      sha256: 55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea
+    - path: research/parallax/agenda/oracle.py
+      sha256: c6b2713155c0e7f0275953fc4db03d513b1f3fa027e44ce4c8b65c63aa4e0aa5
+    - path: tests/test_parallax_agenda.py
+      sha256: 9378f2ae057fc41681b004f870f79c191ae066b8cd1055a6a2b8fdb9edd27d24
+    - path: .github/workflows/parallax-agenda.yml
+      sha256: c737497ca6044a2c605abd5d871c4ead4d023a90a24aa73323f8441b72574bcb
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-28"
+  limitation_origin: unknown
+  notes: >-
+    Author-run same-model evidence. Independent reproduction remains open.
+    Initial proof elaboration errors and a reserved identifier in the replay
+    were fixed before the successful comparison without changing cases or
+    scoring. Supplementary checks include a Lean formalization
+    of the classical bipartite matching theorem, proxy implications and
+    eight local executable mutations. The oracle detected all eight.
+    CLEAR v1.0 contributed earlier context only.
