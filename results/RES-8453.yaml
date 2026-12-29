@@ -1,0 +1,46 @@
+id: RES-8453
+prereg: PRE-8452
+status: reported
+outcome: inconclusive
+summary: >-
+  Exploratory sensitivity check following RES-8452, outside the registered
+  corpus. Both policies recover every one of 32 single key corruptions.
+  At two corruptions the unrestricted policy corrects one key on 478 of
+  496 tables and damages a correct key on 18. Preserving passed equations
+  corrects one on 141, abstains on 353 and damages a correct key on 2.
+  This finite neighborhood establishes no general error correction
+  capability or further confirmatory evidence on the archived fits.
+reproduction:
+  command: bash research/agpi_zero_002/check_radius.sh
+  environment: Python 3.12.16, repository public instruments, Linux x86-64 and Lean 4.19.0 Std
+  artifacts:
+    - path: research/agpi_zero_002/radius.csv
+      sha256: 91c62d7ea7b943f50d107b60c13a1706068ea7c777954b3fc1ece15f26b1f970
+    - path: research/agpi_zero_002/radius.py
+      sha256: 91f769725f4fd01c949742dde1621fbd4453b9b40479128d3ee9026ace1ed81c
+    - path: research/agpi_zero_002/Radius.md
+      sha256: 322802152d19742ea64264ee2196238c127202b25a741c18aa8a4c428e67df31
+    - path: research/agpi_zero_002/Radius.lean
+      sha256: 220f2d469507283c9fcb7b51b651461f5ea88c409976f6f19fc31ec91ac4f400
+    - path: research/agpi_zero_002/check_radius.sh
+      sha256: a0dc8ee2651b00101ae647cbbf76e69745cf13c4f3f94e6124ab42f29bacd03e
+    - path: research/agpi_zero_002/Canary.lean
+      sha256: 2a13d7818df3a6c9d080d2cc01715f9db8441e99d166cf4c13ef79b4866765a9
+    - path: research/agpi_zero_002/Agency.lean
+      sha256: 1b24a0adf8f03a278f75802c66d9b28f4089cb57eba628f52fe0bb6becc17d54
+    - path: research/agpi_zero_002/diagnose.py
+      sha256: ae1f758222c73dbcd9a3a00273afe3c2a805b14eb82f61943dc7cf1972f6eb5e
+    - path: research/agpi_zero_002/score.py
+      sha256: 34881decd688f75c554faf31779699044e1941d2a95bd04dcb005319a66420ec
+    - path: research/agpi_zero_002/independent.py
+      sha256: e720489160e4ea29be94b6fd6bd93fc4d94da36769dd6c0749e3b5f4bce26573
+deviations_from_prereg:
+  - The complete one- and two-key perturbation sets were chosen after observing the primary outcomes. This is a separate exploratory check.
+  - The compact equation witness list was selected after enumeration. It is used in the proof only.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-29'
+  limitation_origin: unknown
+  notes: Same-author follow-up to RES-8452. No independent reproduction.

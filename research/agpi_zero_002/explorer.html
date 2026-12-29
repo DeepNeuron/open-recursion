@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AGPI-Zero 002 · The cost of consistency</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f6f0;color:#162f30;font:16px/1.55 system-ui,sans-serif}
+main{max-width:970px;margin:auto;padding:30px 5%}header,nav,.line{display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+header{border-bottom:1px solid #b3c5c0;padding-bottom:13px;font:600 12px monospace;letter-spacing:.08em;text-transform:uppercase}
+h1{font:normal clamp(38px,6vw,65px)/1.05 Georgia,serif;letter-spacing:-.045em;margin:26px 0 12px}
+h2{font-size:18px;margin:0}p{margin:8px 0 18px;max-width:73ch}
+nav{justify-content:flex-start;margin:22px 0 14px}
+button{font:inherit;background:#fffef9;border:1px solid #90aba0;color:inherit;cursor:pointer;border-radius:7px;padding:9px 12px}
+button[aria-pressed=true]{background:#173f41;color:white}section{border-top:1px solid #b3c5c0;padding:16px 0}
+.panels{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+#board{display:grid;grid-template-columns:repeat(9,1fr);gap:3px}
+span.cell{display:grid;place-items:center;aspect-ratio:1;font:600 14px monospace;border-radius:3px}
+.ok{background:#cde2da}.lost{background:#f8b29e;color:#732713}.gained{background:#165f61;color:white}.wrong{background:#e5e3da;color:#5c6360}
+#stats{font:normal 32px/1.2 Georgia,serif;margin:10px 0}small,footer{color:#3d5959}#key{display:flex;gap:5px;flex-wrap:wrap;margin-top:10px}
+#key span{font-size:12px;padding:2px 6px;border-radius:3px}#note{min-height:6em}
+input{width:100%;accent-color:#165f61}footer{border-top:1px solid #b3c5c0;padding-top:14px;font-size:14px}
+@media(max-width:640px){.panels{grid-template-columns:1fr;gap:6px}button{font-size:14px;padding:7px}#note{min-height:0}span.cell{font-size:13px}}
+</style>
+<main>
+<header><span>Open Recursion</span><span>AGPI-Zero / 002</span></header>
+<h1>The cost of consistency</h1>
+<p>Seed 0 learned from 24 labeled columns. One edit fixes 246 algebraic checks and breaks 13 sums. Compare that edit with four corrections guided by yes-or-no evidence.</p>
+<nav><button id="base">Original</button><button id="law">Preserve passed laws</button><button id="truth">Check low bits</button></nav>
+<section class="panels">
+<div>
+<h2>64 sums · predicted outputs</h2>
+<div id="board"></div>
+<div id="key"><span class="ok">Still right</span><span class="wrong">Still wrong</span><span class="lost">Lost</span><span class="gained">Repaired</span></div>
+</div>
+<div aria-live="polite">
+<h2 id="label"></h2>
+<div id="stats"></div>
+<p id="checks"></p>
+<div id="stepper"><label for="step">Verified edits applied <b id="count"></b></label>
+<input id="step" type="range" min="0" max="4" value="4"></div>
+<p id="note"></p>
+<small>Each cell shows the four-bit answer in decimal. Algebraic checks use the low three bits, which represent the answer modulo eight.</small>
+</div>
+</section>
+<footer>Frozen example from PRE-8452. The original Transformer supplied the 32 decisions. A separate diagnostic proposes edits to copies. The evidence arm checks the low bits in order and flips the first disagreement. A truthful reply then determines the correct binary choice. No model weights change.</footer>
+</main>
+<script>
+const initial="11001110100101101001011110011001";
+const el=id=>document.getElementById(id);
+const flip=(t,k)=>t.slice(0,k)+(1-Number(t[k]))+t.slice(k+1);
+function predict(t,a,b){
+ let v=0,h=0;
+ for(let i=0;i<4;i++){
+   const p=2*((a>>i)&1)+((b>>i)&1), z=Number(t[4*h+p]);
+   v|=z<<i; h=2*p+z;
+ }
+ return v;
+}
+function passes(t){
+ const f=(x,y)=>predict(t,x,y)&7;
+ let count=0;
+ for(let i=0;i<8;i++)for(let j=0;j<8;j++){
+  count+=Number(f(i,j)===f(j,i));
+  for(let k=0;k<8;k++)count+=Number(f(f(i,j),k)===f(i,f(j,k)));
+ }
+ return count;
+}
+function render(mode){
+ for(const b of ['base','law','truth'])el(b).setAttribute('aria-pressed',String(mode===b));
+ el('stepper').hidden=mode!=='truth';
+ let t=initial;
+ const n=Number(el('step').value);
+ if(mode==='law')t=flip(t,3);
+ if(mode==='truth')for(const k of edits.slice(0,n))t=flip(t,k);
+ let total=0,lost=0,gained=0;
+ const grid=el('board');
+ grid.replaceChildren();
+ for(let a=-1;a<8;a++)for(let b=-1;b<8;b++){
+  const cell=document.createElement('span');cell.className='cell';
+  if(a<0||b<0)cell.textContent=a<0&&b<0?'+':Math.max(a,b);
+  else{
+   const v=predict(t,a,b), before=predict(initial,a,b)===a+b, ok=v===a+b;
+   total+=Number(ok);lost+=Number(before&&!ok);gained+=Number(!before&&ok);
+   cell.classList.add(ok?(before?'ok':'gained'):(before?'lost':'wrong'));
+   cell.textContent=v;cell.title=a+' + '+b+' → '+v+' (expected '+(a+b)+')';
+  }
+  grid.appendChild(cell);
+ }
+ el('label').textContent={base:'Frozen decisions',law:'One edit at key 3',truth:'Truthful prefix feedback'}[mode];
+ el('stats').textContent=total+' / 64 sums correct';
+ el('checks').textContent=passes(t)+' / 576 algebraic checks pass. '+lost+' sums lost, '+gained+' repaired.';
+ el('count').textContent=n+' of 4';
+ el('note').textContent=mode==='law'?'Every previously passed law still passes. But 1 + 5 now gives 7. Internal agreement alone cannot distinguish all arithmetic operations.':mode==='truth'?'The diagnostic needed 67 yes-or-no replies to check all keys, including rounds without any edit. Move the slider to follow only the changes.':'The original gets 1 + 5 right. Switch to the law-preserving edit to see which correct answers disappear.';
+}
+const edits=[0, 2, 4, 23];
+for(const id of ['base','law','truth'])el(id).onclick=()=>render(id);
+el('step').oninput=()=>render('truth');
+render('law');
+</script>
+</html>

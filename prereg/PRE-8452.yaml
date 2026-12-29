@@ -1,0 +1,45 @@
+id: PRE-8452
+hypothesis: H-8452
+risk_class: routine
+risk_class_rationale: >-
+  Retrospective finite diagnostic of immutable exported bit strings.
+  All alternatives are counterfactual copies. No training, live agents,
+  persistent model updates, external actions or governance changes.
+design: >-
+  Freeze 152 earlier AGPI-Zero 001 tables including controls and repeats.
+  Prior exactness counts and canary known. Register this new analysis
+  before scoring. Five-bit key = previous two inputs and output (start
+  000), then current two inputs. Process low bits first. Score all 64
+  three-bit inputs with one extra zero pair retaining all four outputs.
+  On the low three outputs alone count failed commutativity (64) and
+  associativity (512) equations. Internal arm proposes one bit toggle
+  maximizing strict decrease in combined failures, ties lowest key,
+  else abstain. Protected variant also forbids losing any previously
+  passed law instance. No answer labels for either proposal. Compare
+  to no edit and every one-bit toggle. Separately, starting fresh,
+  choose the input pair whose current four-step trace visits the most
+  distinct uncertified keys (ties lexicographic). Ask if its output
+  matches through each successive bit, shortest prefix first, ending at
+  first rejection. Mark agreed keys and flip only the first rejected
+  key, certifying it too. Repeat up to 128 rounds or full certification.
+  No key or target bit returned by the environment. Each verdict is
+  informative supervision. Perturb by inverting the first reply on an
+  exact table and test a wrong but consistent operation.
+evaluation_data_sha256: fdd504e613016bd1897108ea282718c6e4b3d115e32adcc81b9e04c98ab9aa76
+metrics:
+  - Counts of exact, improved, regressed and abstaining fits, with per-step local and whole-sum losses. Preserve failed and null rows.
+  - Prefix calls and edits per fit. Bound 512 calls and 32 edits. Report the counts for originally incorrect fits and unique tables separately.
+analysis_plan: >-
+  Require both predictions for support. Withhold on implementation
+  disagreement. Cross-check all steps with a separate implementation,
+  attack false feedback and check generic finite-state claims in Lean.
+  No iid or statistical claims. No attribution of the supplied policies
+  to the original neural network. Analysis-only registration on known data.
+stop_conditions:
+  - Freeze arms and corpus. Retain failures. No replacement runs or retuning.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-29'
+  limitation_origin: unknown
