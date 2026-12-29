@@ -1,0 +1,22 @@
+id: H-6926
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  For the two-copy support ensemble, exact predictions for every named
+  resource intervention leave irreducible uncertainty about the observer's
+  own response map whenever the two maps differ and no observation links
+  the observer to a name. A unique local marker removes this ambiguity.
+  There are also unequal maps with a common cheapest sufficient bundle.
+  Given a known host, every fixed exact panel needs all six nontrivial
+  probes, while adaptive choice requires fewer probes for an optimal
+  bundle than for the full response map in the worst case.
+falsification_criteria:
+  - Refute if a different-map pair permits certain self reconstruction without a link, or the full panel with a true unique marker leaves any ambiguity.
+  - Refute if no unequal pair shares a cheapest sufficient bundle, a fixed proper panel always identifies the map, or adaptive worst-case depth for an optimal bundle is at least that for the map.
+prereg: [PRE-6926]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown

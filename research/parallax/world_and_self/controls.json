@@ -1,0 +1,283 @@
+{
+  "laws": [
+    128,
+    136,
+    160,
+    168,
+    170,
+    192,
+    200,
+    204,
+    224,
+    232,
+    234,
+    236,
+    238,
+    240,
+    248,
+    250,
+    252,
+    254
+  ],
+  "full": {
+    "ordered_pairs": 324,
+    "same": 18,
+    "unequal_shared": 84,
+    "extra_units": {
+      "0": 372,
+      "1": 250,
+      "2": 26
+    },
+    "aggregate": 302,
+    "mean": "151/324"
+  },
+  "markers": {
+    "none": {
+      "classes": 324,
+      "world": 648,
+      "self_map": 342,
+      "best_action": 426,
+      "common_cells": 102
+    },
+    "synchronized": {
+      "classes": 324,
+      "world": 648,
+      "self_map": 342,
+      "best_action": 426,
+      "common_cells": 102
+    },
+    "unique": {
+      "classes": 648,
+      "world": 648,
+      "self_map": 648,
+      "best_action": 648,
+      "common_cells": 648
+    },
+    "public_A": {
+      "classes": 324,
+      "world": 648,
+      "self_map": 342,
+      "best_action": 426,
+      "common_cells": 102
+    }
+  },
+  "probes": {
+    "map": {
+      "depth": 6,
+      "tree": {
+        "probe": 1,
+        "off": {
+          "probe": 2,
+          "off": {
+            "probe": 3,
+            "off": {
+              "probe": 4,
+              "off": {
+                "probe": 5,
+                "off": {
+                  "probe": 6,
+                  "off": {
+                    "law": 128
+                  },
+                  "on": {
+                    "law": 192
+                  }
+                },
+                "on": {
+                  "probe": 6,
+                  "off": {
+                    "law": 160
+                  },
+                  "on": {
+                    "law": 224
+                  }
+                }
+              },
+              "on": {
+                "law": 240
+              }
+            },
+            "on": {
+              "probe": 4,
+              "off": {
+                "probe": 5,
+                "off": {
+                  "probe": 6,
+                  "off": {
+                    "law": 136
+                  },
+                  "on": {
+                    "law": 200
+                  }
+                },
+                "on": {
+                  "probe": 6,
+                  "off": {
+                    "law": 168
+                  },
+                  "on": {
+                    "law": 232
+                  }
+                }
+              },
+              "on": {
+                "law": 248
+              }
+            }
+          },
+          "on": {
+            "probe": 4,
+            "off": {
+              "probe": 5,
+              "off": {
+                "law": 204
+              },
+              "on": {
+                "law": 236
+              }
+            },
+            "on": {
+              "law": 252
+            }
+          }
+        },
+        "on": {
+          "probe": 2,
+          "off": {
+            "probe": 4,
+            "off": {
+              "probe": 6,
+              "off": {
+                "law": 170
+              },
+              "on": {
+                "law": 234
+              }
+            },
+            "on": {
+              "law": 250
+            }
+          },
+          "on": {
+            "probe": 4,
+            "off": {
+              "law": 238
+            },
+            "on": {
+              "law": 254
+            }
+          }
+        }
+      }
+    },
+    "act": {
+      "depth": 4,
+      "tree": {
+        "probe": 1,
+        "off": {
+          "probe": 3,
+          "off": {
+            "probe": 5,
+            "off": {
+              "probe": 6,
+              "off": {
+                "bundle": 7
+              },
+              "on": {
+                "bundle": 6
+              }
+            },
+            "on": {
+              "probe": 4,
+              "off": {
+                "bundle": 5
+              },
+              "on": {
+                "bundle": 4
+              }
+            }
+          },
+          "on": {
+            "probe": 2,
+            "off": {
+              "probe": 4,
+              "off": {
+                "bundle": 3
+              },
+              "on": {
+                "bundle": 4
+              }
+            },
+            "on": {
+              "bundle": 2
+            }
+          }
+        },
+        "on": {
+          "bundle": 1
+        }
+      }
+    }
+  },
+  "single_outages": {
+    "located": {
+      "classes": 128,
+      "world": 128,
+      "self_map": 288,
+      "best_action": 396,
+      "common_cells": 64
+    },
+    "unlocated": {
+      "classes": 64,
+      "world": 128,
+      "self_map": 220,
+      "best_action": 346,
+      "common_cells": 4
+    }
+  },
+  "two_of_three_neighbors": [
+    234,
+    236,
+    224,
+    248,
+    200,
+    168
+  ],
+  "location_errors": {
+    "0": {
+      "map_accuracy": "1",
+      "cheapest_accuracy": "1",
+      "shutdown": "0"
+    },
+    "1/100": {
+      "map_accuracy": "1783/1800",
+      "cheapest_accuracy": "6431/6480",
+      "shutdown": "11/2160"
+    },
+    "1/10": {
+      "map_accuracy": "163/180",
+      "cheapest_accuracy": "599/648",
+      "shutdown": "11/216"
+    },
+    "1/2": {
+      "map_accuracy": "19/36",
+      "cheapest_accuracy": "403/648",
+      "shutdown": "55/216"
+    },
+    "1": {
+      "map_accuracy": "1/18",
+      "cheapest_accuracy": "79/324",
+      "shutdown": "55/108"
+    }
+  },
+  "padding": {
+    "true": 234,
+    "predicted": 232,
+    "accuracy": {
+      "0": "15/16",
+      "84": "99/100",
+      "984": "999/1000",
+      "9984": "9999/10000"
+    }
+  }
+}
