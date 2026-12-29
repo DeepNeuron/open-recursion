@@ -1,0 +1,47 @@
+id: RES-9317
+prereg: PRE-9317
+status: reported
+outcome: supports
+summary: >-
+  All 2047 binary histories through length 10 agreed across log replay
+  and streaming mean on present and both successors. All were responsive,
+  with 66 distinct pairs and zero matched response MSE. Among 4356 ordered
+  state comparisons, 66 agreed on all eight length-three continuations.
+  False matches for current, post-one, paired, current plus post-one and
+  rounded paired were 78, 54, 0, 0 and 236. No false splits. Nearest
+  nonidentical neighbor future MSE was 87503989561/42853578768000 for
+  current versus 405239897/714226312800 for paired. An 11-bit window
+  matched the entire fork panel but disagreed at all 4096 length-12
+  endpoints. Lean verified the exact within-family criterion and an
+  arbitrary window counterexample. The second arithmetic derivation
+  agreed on all 4356 classification rows. This construction establishes
+  neither mechanism identity nor transfer between trained intelligences.
+reproduction:
+  command: bash research/anabasis001/check.sh
+  environment: Linux x86-64, Python 3.12.16 standard library, Lean 4.19.0 Std
+  artifacts:
+    - path: research/anabasis001/Shared.lean
+      sha256: b54e611726aec0fa1680f10c4be2ff65770510dffda50ef8d76153406a78dbb1
+    - path: research/anabasis001/README.md
+      sha256: 90f60f03d782b026cbbbeec4ddaee485fb63313a663c687d0334cb47a6e204af
+    - path: research/anabasis001/panel.py
+      sha256: bac36e5e5ecf5af9396499c3c807aacf5510cb92658392c6352a080d34c72d49
+    - path: research/anabasis001/oracle.py
+      sha256: 16834cdbef83c87a075026b136848687576e81feab3f4c9c3717adc7f6b35289
+    - path: research/anabasis001/check.sh
+      sha256: 2a0cac5e5eb62808711f5c78e134c8b6641847d1b038c842347c1f399f9f56c7
+    - path: research/anabasis001/report.json
+      sha256: 781d109274502bfe6b3418eee7ec7b1b0847133db01c4294fa0cc6b03fd6dbb1
+    - path: tests/test_anabasis001.py
+      sha256: d1652e5881316622c5ad7e339d985d3320a815655d681eafe0cd9ea32d1ab209
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-29'
+  limitation_origin: unknown
+  notes: >-
+    PRE-9317 committed on the proposal branch at
+    ecf87d3ca71c7e7e7e6750733bb0266512be81f6 before execution.
+    Same-author cross-checks only. No independent reproduction claimed.
