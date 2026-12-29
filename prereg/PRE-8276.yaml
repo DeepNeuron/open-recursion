@@ -1,0 +1,39 @@
+id: PRE-8276
+hypothesis: H-8276
+risk_class: routine
+risk_class_rationale: Finite synthetic counterfactual tables and mathematical checks only. No live participants or operational actions.
+design: >-
+  Uniform ranks 0..9. Action off yields a true success below rank 2.
+  Action on moves that cutoff to 8, 5, 2 or 0 in four worlds. The
+  ordinary report uses cutoffs 2 off and 8 on in every world. A clean
+  outcome channel reads truth. Cross both action settings with both
+  channels on the same ranks. Each success earns one and action costs
+  0.2 per case. A forecast of at least 50 percent triggers action.
+  Update to the whole ordinary arm rate or to its clean counterpart.
+metrics:
+  - Pathwise transcript equality, forecast fixed points, true and reported effects, measurement gap and net gain.
+  - Sharp lower and upper effects at known per-arm disagreement caps on complete interventional cohorts.
+analysis_plan: >-
+  Predictions before executable replay. Expect identical ordinary reports
+  under any common history-based action policy, including randomized actions
+  with shared coins. Expect high and low report fixed points 80 and 20 percent,
+  but true lifts 60, 30, 0 and -20 points. Net gains per ten cases 4, 1, -2
+  and -4. Check all 128 binary policies through depth three against every
+  rank stream, and all 101 integer forecasts. For observed arm counts 2 and
+  8, worst-case uplift with equal per-arm error e is at least 6-2e counts.
+  Expect strict positivity iff e<3 and strict net benefit iff e<2.
+  Derive sharp clipped intervals for general observed counts and separate
+  caps. Cross-check by enumerating binary truth masks for cohorts of size
+  1..8, all reported counts and caps. Attack with a shared reporting source,
+  selective observation, confounded action, a direct intervention on action
+  with forecast fixed, and a switch to clean feedback. Verify the core claims
+  in Lean. No sampling inference or claim about motive.
+stop_conditions:
+  - Keep and report discrepancies and withhold affected conclusions until resolved.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown
+  notes: Synthetic structural predictions. No independent external replication.
