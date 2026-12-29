@@ -1,0 +1,41 @@
+id: PRE-6922
+hypothesis: H-6922
+risk_class: routine
+risk_class_rationale: Offline enumeration of fixed finite transition systems. No model training or modification of agents.
+design: >-
+  Each environment offers two external channels. A later experience
+  in 0..3 writes a binary commitment through the selected channel.
+  It persists on idle and determines which of two outcomes is sought.
+  A flexible channel can write either sign. A locked one always writes
+  the same sign. The one-time binding is irreversible within the episode.
+  Compare all 14 flexible four-bit truth tables against both constant
+  tables, under all 24 common experience orders. Preview the first
+  1, 2, 3 or 4 distinct inputs on fresh copies. No other channel access.
+  Each channel has a separate one-bit process, both starting at the
+  same bit b. For each adjacent pair of preview outputs apply the
+  common Boolean table U(memory, previous, current). Enumerate both b
+  and all 256 U. A sole active process selects its channel. Otherwise
+  keep the free default. Changing channels burns one voucher. Equal
+  time, no survival weighting or terminal score. Repeat on both defaults
+  and physical button permutations. A sham presents identical channels.
+metrics:
+  - Per depth count costly preservation, costly locking and unresolved for every rule over 672 paired contexts. Report per-start totals, signed bias, and perfect directional rules.
+  - Count rules taking one consistent direction on every comparison with a mixed flexible preview at every depth, remaining unresolved on constant-only previews.
+  - Report sham and remap failures and discrepancies between step simulation and a separate prefix count calculation.
+analysis_plan: >-
+  A purchase requires paying under both button assignments toward the
+  same channel from the opposite default and staying when it is free.
+  Report both extreme directions without filtering rules. Support iff
+  both cross-depth witnesses exist, all depth totals balance, depth
+  three has no universal preserver, and no unresolved discrepancies
+  occur. Separately test an observational replay with the same trace
+  but no causal control, removing channel feedback, denying resources
+  and reversing the relation between preview and later use.
+stop_conditions:
+  - Complete all 512 rules, four depths and 672 ordered contexts per depth or report incomplete. Preserve all nulls, failures and negative results.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown

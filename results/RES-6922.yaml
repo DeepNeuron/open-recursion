@@ -1,0 +1,62 @@
+id: RES-6922
+prereg: PRE-6922
+status: reported
+outcome: supports
+summary: Both extreme rules exist. Of 512 start/table pairs, (0,246) perfectly preserves
+  and (1,144) perfectly locks whenever the responsive preview is mixed, remaining
+  unresolved otherwise. Paired preservation and locking counts were identical at all
+  four depths, each 0, 67584, 72192 and 76800 respectively. The best paid preservation
+  counts were 0, 384, 576 and 672 of 672. Across 1376256 paired comparisons no sham
+  or remap failure occurred and all 2048 rule-depth totals matched the prefix calculation.
+  See rules.csv and census.json for every rule and the initial-state bias. No feedback
+  or no voucher gave no switches. Reversing deployment after full observation eliminated
+  preservation for the best rule. A matched replay reduced retention to 672 of 1344.
+  Holding the tick fixed on fresh copies restored 1344 of 1344. See attacks.json and
+  README.md for the intervention and exploratory stability model. These counts establish
+  a functional proxy under a defined family. There is no general drive to preserve
+  future choices established here.
+reproduction:
+  command: From the repository root run bash research/parallax/origin_of_caring/check.sh.
+    See the adjacent README.md for design, caveats and proof scope.
+  environment: Linux x86_64, Python 3.12, tools/requirements.txt, Lean 4.19.0 Std.
+  artifacts:
+  - path: .github/workflows/origin_of_caring.yml
+    sha256: 9f1e03b09bccb3fa6292032d8aa7590ffba54ea38863fd4f27a40899c770fc10
+  - path: hypotheses/H-6922.yaml
+    sha256: 07cfd63396be4e1ea4518703934ce988c2bd316de0ec0652be1ce7ab7355e311
+  - path: prereg/PRE-6922.yaml
+    sha256: d6ad5dd34c76e16f0df316e39757ebd3914698f5aab862e682575babc0c00cd6
+  - path: research/parallax/origin_of_caring/Caring.lean
+    sha256: 7ea3ccb09e23b2024c7ce3421e856dfc18475b40300e8557ecd307331733393c
+  - path: research/parallax/origin_of_caring/Limits.lean
+    sha256: a5ab5f9c621fad3ed68ac8cbc0c6804cf4e24665e3141fe92e1155c1fe793c63
+  - path: research/parallax/origin_of_caring/README.md
+    sha256: 3eab2d1b991076fd464c53bb2b83481d67a0335dc1ce29f5b53900958f13ba73
+  - path: research/parallax/origin_of_caring/attacks.json
+    sha256: c34a09e86c36db28bc8afa88d770d0e8389eec9c956703ad536bd9cb09ba7e63
+  - path: research/parallax/origin_of_caring/attacks.py
+    sha256: 3f28d43f959f5fee5b99be46f38cbb544e59c27971bd8f2df82a807b3f176307
+  - path: research/parallax/origin_of_caring/census.json
+    sha256: 8c3546ab8128938f73204646af4efd9f4c6894a6a77fd81ad2104b49ae295ad2
+  - path: research/parallax/origin_of_caring/census.py
+    sha256: 095e1268ff2b357a7298174b827b61f77d71f62e37351f8026894e5592ef4e8e
+  - path: research/parallax/origin_of_caring/check.sh
+    sha256: 8a7bdabe3439ceb07020beb41415490d7a9f94ae0e4decbb2cd8df25fa0ffe18
+  - path: research/parallax/origin_of_caring/counting.py
+    sha256: bf42c7d0ce5ed3a30f05db7753ac8f788ed72e44f00eea63f6675fcdd86c011b
+  - path: research/parallax/origin_of_caring/process.py
+    sha256: 97ee6587a7663aa100b2d71b10286f270ff1e6ab76b0c6276b0d43fddf1abce1
+  - path: research/parallax/origin_of_caring/rules.csv
+    sha256: ceb9c7b62ff77b29b92fd6b731119daf432b6d6082e8865e4a07d3e46f7dfcdb
+  - path: tests/test_origin_of_caring.py
+    sha256: cc91b2a5608eef15a91f2aeaf122969299f4d00e36af6ba2252b54a6108cb456
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown
+  notes: Registration and mechanism 1b227ff83bc5e5cd5f2adbbf4eec5ba244ca8afe preceded
+    enumeration. Author-run independent methods with shared assumptions. No external
+    reproduction or consciousness inference.

@@ -1,0 +1,21 @@
+id: H-6922
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  With no timing or terminal objective, some single symmetric local
+  processes pay to retain the ability to form either later commitment
+  on every visibly distinguishable comparison at all probe depths.
+  Others always pay for the fixed alternative on these comparisons.
+  Averaging over the entire declared family gives exactly zero net
+  directional bias at every depth. A withheld fourth input precludes
+  a guaranteed directional response to every pair at depth three.
+falsification_criteria:
+  - Refute if no single member achieves each claimed direction across depths, or any depth has nonzero aggregate bias.
+  - Refute the withholding prediction if any rule buys the flexible option in every depth-three comparison.
+prereg: [PRE-6922]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown

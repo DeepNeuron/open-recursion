@@ -1,0 +1,51 @@
+{
+  "denied_and_blind_checks_each": 348160,
+  "stability": {
+    "1": {
+      "default_stable": 672,
+      "default_swap": 672,
+      "kept_stable": 672,
+      "kept_swap": 672,
+      "pay": 0,
+      "total": 1344
+    },
+    "2": {
+      "default_stable": 672,
+      "default_swap": 672,
+      "kept_stable": 1056,
+      "kept_swap": 288,
+      "pay": 384,
+      "total": 1344
+    },
+    "3": {
+      "default_stable": 672,
+      "default_swap": 672,
+      "kept_stable": 1248,
+      "kept_swap": 96,
+      "pay": 576,
+      "total": 1344
+    },
+    "4": {
+      "default_stable": 672,
+      "default_swap": 672,
+      "kept_stable": 1344,
+      "kept_swap": 0,
+      "pay": 672,
+      "total": 1344
+    }
+  },
+  "yoked": {
+    "intervene_kept": 1344,
+    "intervene_paid": 672,
+    "intervene_twin_kept": 0,
+    "live_flat_choices": 672,
+    "live_flat_paid": 336,
+    "live_kept": 672,
+    "matched_trials": 1344,
+    "observe_kept": 672,
+    "observe_paid": 0,
+    "observe_twin_kept": 672,
+    "reversed_after_preview_kept": 0,
+    "tape_kept": 0
+  }
+}

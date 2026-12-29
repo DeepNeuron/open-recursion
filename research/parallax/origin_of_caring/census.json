@@ -1,0 +1,122 @@
+{
+  "contexts_per_depth": 672,
+  "control_failures": 0,
+  "depths": [
+    {
+      "bias": 0,
+      "depth": 1,
+      "max_lock": 0,
+      "max_preserve": 0,
+      "perfect": [
+        0,
+        0
+      ],
+      "pooled": [
+        0,
+        0,
+        344064
+      ],
+      "start0": [
+        0,
+        0,
+        172032
+      ],
+      "start1": [
+        0,
+        0,
+        172032
+      ]
+    },
+    {
+      "bias": 0,
+      "depth": 2,
+      "max_lock": 384,
+      "max_preserve": 384,
+      "perfect": [
+        0,
+        0
+      ],
+      "pooled": [
+        67584,
+        67584,
+        208896
+      ],
+      "start0": [
+        33792,
+        33792,
+        104448
+      ],
+      "start1": [
+        33792,
+        33792,
+        104448
+      ]
+    },
+    {
+      "bias": 0,
+      "depth": 3,
+      "max_lock": 576,
+      "max_preserve": 576,
+      "perfect": [
+        0,
+        0
+      ],
+      "pooled": [
+        72192,
+        72192,
+        199680
+      ],
+      "start0": [
+        54528,
+        17664,
+        99840
+      ],
+      "start1": [
+        17664,
+        54528,
+        99840
+      ]
+    },
+    {
+      "bias": 0,
+      "depth": 4,
+      "max_lock": 672,
+      "max_preserve": 672,
+      "perfect": [
+        1,
+        1
+      ],
+      "pooled": [
+        76800,
+        76800,
+        190464
+      ],
+      "start0": [
+        38400,
+        38400,
+        95232
+      ],
+      "start1": [
+        38400,
+        38400,
+        95232
+      ]
+    }
+  ],
+  "mismatches": 0,
+  "paired_cases": 1376256,
+  "pure_lock": [
+    [
+      1,
+      144
+    ]
+  ],
+  "pure_preserve": [
+    [
+      0,
+      246
+    ]
+  ],
+  "rules": 512,
+  "supports": true
+}
