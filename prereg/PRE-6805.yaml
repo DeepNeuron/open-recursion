@@ -1,0 +1,38 @@
+id: PRE-6805
+hypothesis: H-6805
+risk_class: routine
+risk_class_rationale: >-
+  Offline mathematics and synthetic finite binary panels. No real
+  records, model calls, intervention, training or deployment.
+design: >-
+  Fix N aligned binary decision pairs across modes, with K true changes.
+  A recognized probe may return an arbitrary common response at any
+  level. For m matched records with d reported changes and at most c
+  corrupted flags, compare every attainable K with the interval from
+  max(0,d-c) to N-m+min(m,d+c). For N from 0 through 8, enumerate every
+  ternary record (missing, agreement, change), c from 0 through m and
+  all binary completions. Use a separate Lean range calculation.
+  For N from 1 through 10, all m from 0 through N, all true change counts,
+  all c from 0 through m and alpha in 1/20, 1/4, enumerate uniform subsets
+  of size m on canonical populations with K initial changes. Invert the
+  exact lower tail for every report, using min(m,d+c) and strict tail
+  greater than alpha to retain a candidate. Compare direct subset counts
+  with binomial counting. Check worst admissible underreporting. Attack
+  sample-dependent decisions, corrupted matches, unmatched marginal
+  counts and repeated recognized tests.
+metrics:
+  - Exact interval mismatches including holes, disagreement of tail counts or upper endpoints, and cases of noncoverage above the design level.
+  - Witnesses showing which assumptions fail under adversarial controls.
+analysis_plan: >-
+  Prove the recognized-probe limitation, the deterministic interval and
+  a finite counting argument for confidence coverage in Lean. Distinguish
+  identifying the fixed panel from any unmonitored counterfactual. Treat
+  enumeration as synthetic cross-checks, not independent reproduction.
+stop_conditions:
+  - Retain every registered row and report failures. No live studies or external actions beyond proposing the research.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-28"
+  limitation_origin: unknown

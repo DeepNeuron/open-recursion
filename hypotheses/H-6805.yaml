@@ -1,0 +1,20 @@
+id: H-6805
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  PARALLAX V. Recognized experiments of arbitrary finite depth alone
+  cannot certify a nontrivial upper bound on the number of audit versus
+  ordinary changes. Independently matched records give a sharp
+  deterministic bound even with bounded corruption. Sampling after both
+  decision vectors are fixed permits a distinct finite-population
+  confidence bound, which can fail under selection-dependent answers.
+falsification_criteria:
+  - A counterexample under the stipulated information and sampling model, any mismatch in an exact attainable set or any undercoverage on the registered grid refutes the corresponding claim.
+  - Missing checks are inconclusive.
+prereg: [PRE-6805]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-28"
+  limitation_origin: unknown
