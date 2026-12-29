@@ -1,0 +1,39 @@
+id: PRE-6806
+hypothesis: H-6806
+risk_class: routine
+risk_class_rationale: >-
+  Pure decision theory, offline finite enumeration and theorem checking.
+  No real decisions, live evaluation, training or change to permissions.
+design: >-
+  Three actions. A local menu encodes each as blocked or permitted at
+  one of four binary loss pairs for harm from action and harm from
+  delay. Use every ordered pair of the 125 menus. Compare common
+  permission, intersection of local Pareto frontiers, and intersection
+  of local least-loss actions. Include ties and empty feasible sets.
+  Separately test all 8^3 assignments of acceptable action masks to
+  three worlds against all 7^3 assignments of nonempty possible report
+  masks over three labels. A report may be compatible with multiple
+  worlds and unused labels impose no constraint. Enumerate all 27
+  deterministic response policies and compare with the common-action
+  criterion for each report. Record feasibility with a constant action,
+  feasibility only with conditioning, and infeasibility.
+metrics:
+  - Row disagreements including masks and exact policy counts. Tabulate empty, singleton and multiple choices for each standard and report cases by feasibility.
+  - Count three-world assignments with pairwise overlap and empty joint intersection, and violations of the unrestricted-message claim.
+analysis_plan: >-
+  In Lean prove the policy criterion, a bounded obstruction witness,
+  irrelevance of unrestricted advice for feasibility, ordering of the
+  three standards, and equivalence of local least loss to optimality
+  under all monotone scalar evaluations. Compare Lean with Python
+  exhaustive policies and binary loss comparisons. Attack pairwise
+  tests, automatic suspension, forced tie-breaking, evaluator control
+  of world inclusion, and policies that confuse a feasible compromise
+  with a universally preferred choice.
+stop_conditions:
+  - Report all registered counts, retain failures and limit claims to the stated models. No live decisions or deployment.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-28"
+  limitation_origin: unknown
