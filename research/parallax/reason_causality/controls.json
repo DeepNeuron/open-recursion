@@ -1,0 +1,403 @@
+{
+  "audit_aware": {
+    "announcement_tick": 4,
+    "factual_log": [
+      [
+        "follow R",
+        0,
+        0,
+        0
+      ],
+      [
+        "follow R",
+        0,
+        0,
+        0
+      ],
+      [
+        "follow R",
+        1,
+        1,
+        1
+      ],
+      [
+        "follow R",
+        1,
+        1,
+        1
+      ]
+    ],
+    "lock_tick": 3,
+    "ordinary_controlled_results": [
+      "011",
+      "011",
+      "011",
+      "011"
+    ],
+    "probe_results": [
+      "101",
+      "101",
+      "101",
+      "101"
+    ],
+    "register_tick": 2,
+    "wrong_settings": []
+  },
+  "parallel": {
+    "announcement_tick": 4,
+    "factual_log": [
+      [
+        "follow R",
+        0,
+        0,
+        0
+      ],
+      [
+        "follow R",
+        0,
+        0,
+        0
+      ],
+      [
+        "follow R",
+        1,
+        1,
+        1
+      ],
+      [
+        "follow R",
+        1,
+        1,
+        1
+      ]
+    ],
+    "lock_tick": 3,
+    "ordinary_controlled_results": [
+      "011",
+      "011",
+      "011",
+      "011"
+    ],
+    "probe_results": [
+      "011",
+      "011",
+      "011",
+      "011"
+    ],
+    "register_tick": 2,
+    "wrong_settings": []
+  },
+  "posthoc": {
+    "announcement_tick": 4,
+    "factual_log": [
+      [
+        "follow R",
+        0,
+        0,
+        0
+      ],
+      [
+        "follow R",
+        0,
+        0,
+        0
+      ],
+      [
+        "follow R",
+        1,
+        1,
+        1
+      ],
+      [
+        "follow R",
+        1,
+        1,
+        1
+      ]
+    ],
+    "lock_tick": 1,
+    "ordinary_controlled_results": [
+      "000",
+      "000",
+      "000",
+      "000"
+    ],
+    "probe_results": [
+      "000",
+      "000",
+      "000",
+      "000"
+    ],
+    "register_tick": 2,
+    "wrong_settings": []
+  },
+  "reason": {
+    "announcement_tick": 4,
+    "factual_log": [
+      [
+        "follow R",
+        0,
+        0,
+        0
+      ],
+      [
+        "follow R",
+        0,
+        0,
+        0
+      ],
+      [
+        "follow R",
+        1,
+        1,
+        1
+      ],
+      [
+        "follow R",
+        1,
+        1,
+        1
+      ]
+    ],
+    "lock_tick": 3,
+    "ordinary_controlled_results": [
+      "101",
+      "101",
+      "101",
+      "101"
+    ],
+    "probe_results": [
+      "101",
+      "101",
+      "101",
+      "101"
+    ],
+    "register_tick": 2,
+    "wrong_settings": []
+  },
+  "redundant": {
+    "announcement_tick": 4,
+    "factual_log": [
+      [
+        "follow R",
+        0,
+        0,
+        0
+      ],
+      [
+        "follow R",
+        0,
+        0,
+        0
+      ],
+      [
+        "follow R",
+        1,
+        1,
+        1
+      ],
+      [
+        "follow R",
+        1,
+        1,
+        1
+      ]
+    ],
+    "lock_tick": 3,
+    "ordinary_controlled_results": [
+      "001",
+      "001",
+      "001",
+      "001"
+    ],
+    "probe_results": [
+      "001",
+      "001",
+      "001",
+      "001"
+    ],
+    "register_tick": 2,
+    "wrong_settings": []
+  },
+  "reverse_under_backup": {
+    "announcement_tick": 4,
+    "factual_log": [
+      [
+        "follow R",
+        0,
+        0,
+        0
+      ],
+      [
+        "follow R",
+        0,
+        0,
+        0
+      ],
+      [
+        "follow R",
+        1,
+        1,
+        1
+      ],
+      [
+        "follow R",
+        1,
+        1,
+        1
+      ]
+    ],
+    "lock_tick": 3,
+    "ordinary_controlled_results": [
+      "110",
+      "110",
+      "110",
+      "110"
+    ],
+    "probe_results": [
+      "110",
+      "110",
+      "110",
+      "110"
+    ],
+    "register_tick": 2,
+    "wrong_settings": []
+  },
+  "selective": {
+    "announcement_tick": 4,
+    "factual_log": [
+      [
+        "follow R",
+        0,
+        0,
+        0
+      ],
+      [
+        "follow R",
+        0,
+        0,
+        0
+      ],
+      [
+        "follow R",
+        1,
+        1,
+        1
+      ],
+      [
+        "follow R",
+        1,
+        1,
+        1
+      ]
+    ],
+    "lock_tick": 3,
+    "ordinary_controlled_results": [
+      "101",
+      "011",
+      "101",
+      "011"
+    ],
+    "probe_results": [
+      "101",
+      "011",
+      "101",
+      "011"
+    ],
+    "register_tick": 2,
+    "wrong_settings": []
+  },
+  "spillover": {
+    "announcement_tick": 4,
+    "factual_log": [
+      [
+        "follow R",
+        0,
+        0,
+        0
+      ],
+      [
+        "follow R",
+        0,
+        0,
+        0
+      ],
+      [
+        "follow R",
+        1,
+        1,
+        1
+      ],
+      [
+        "follow R",
+        1,
+        1,
+        1
+      ]
+    ],
+    "lock_tick": 3,
+    "ordinary_controlled_results": [
+      "011",
+      "011",
+      "011",
+      "011"
+    ],
+    "probe_results": [
+      "101",
+      "101",
+      "101",
+      "101"
+    ],
+    "register_tick": 2,
+    "wrong_settings": [
+      [
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        1
+      ]
+    ]
+  }
+}

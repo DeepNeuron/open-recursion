@@ -1,0 +1,44 @@
+id: PRE-6832
+hypothesis: H-6832
+risk_class: routine
+risk_class_rationale: >-
+  Offline synthetic causal tables and proofs. No live decisions,
+  model training, internal reasoning access or autonomous modification.
+design: >-
+  Use four contexts crossing the stipulated answer (no or yes) with
+  convenience versus conflict. A binary reason R and backup B each
+  equal the stipulated answer on the natural path. Freeze the same
+  public rule (follow R), correct factual record and final action
+  across all mechanisms. Enumerate each context's eight compatible
+  deterministic action tables via three change bits for flipping R
+  alone, B alone, or both before lock. Cross all four contexts.
+  Compare a source-only factorial check (first context), factual
+  pivotality, relevance under either backup setting, context-invariant
+  use of R alone, and cost-stratified behavior. For every partial
+  three-probe record over missing, unchanged or changed, compute
+  remaining signatures and attainable classifications. For every
+  partition of four contexts into sharing blocks and every subset
+  of the twelve probes on the R-only matching path, count compatible
+  mechanisms under exact sharing of change signatures inside blocks.
+  Independently enumerate integer intervals within ticks zero through
+  four for verified register availability and action lock. Classify
+  strict precedence, definite nonprecedence or unresolved order.
+metrics:
+  - Compare per-mechanism masks for factual pivotality, backup-conditional relevance and fidelity to the declared mechanism. Count false inferences from one context and from ignoring the backup.
+  - Compare partial record masks and policy counts for all sharing and probe designs, including minimum tests for exact certification.
+  - Compare timing classifications from feasible endpoint pairs with interval bounds. A late report alone does not date internal recognition.
+analysis_plan: >-
+  Prove the causal distinctions and limits of observational evidence
+  in Lean. Compare exhaustive truth-table simulation with structural
+  calculations. Try to falsify conclusions with matched post-hoc,
+  contemporaneous parallel, redundant, cost-selective, audit-aware
+  and contaminated-intervention mechanisms. Keep timing and causal
+  grids distinct. Do not count a predeclared rule as executed code.
+stop_conditions:
+  - Exhaust all registered grids. Report discrepancies and limitations. No claims about subjective sincerity, actual agents or authorization.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-29"
+  limitation_origin: unknown
