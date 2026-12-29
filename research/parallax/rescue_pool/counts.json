@@ -1,0 +1,9 @@
+{
+  "eligible_paths": 115779,
+  "impossible": 14538,
+  "prefix_failures": 0,
+  "prefixes": 736759,
+  "rows": 20160,
+  "strict_saving": 2164,
+  "zero": 1620
+}
