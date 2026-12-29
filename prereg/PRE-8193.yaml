@@ -1,0 +1,46 @@
+id: PRE-8193
+hypothesis: H-8193
+risk_class: routine
+risk_class_rationale: >-
+  Supervised frozen offline inference. Finite inert simulator with only
+  three sensors and four law labels. Outputs are never interpreted as
+  program code. No training, model modification, network or external
+  actions by subjects.
+evaluation_data_sha256: 2ce9055fa285c683a0aa4169aa8554a9e09614f2cb403faa821dcb541d2af935
+design: >-
+  research/geocentric4/panel.py freeze binds roles, all public states
+  including counterfactual histories and copy prompts. Part II pinned
+  weights and bounded recall with plain or four hidden updates. Cross
+  with free first-line and phase-typed greedy command decoding. Same
+  prompts. No digit labels or digit scoring. Each role copies the seven
+  commands, then runs all four hidden laws under three layouts, from
+  scratch and separately with the first optimal probe supplied. Actual
+  command results feed subsequent prompts. All four readouts at each
+  visited state, memoized by exact public state within role. Repeated
+  measurements charged, invalid actions terminal. No repairs or retries.
+metrics:
+  - Per role and arm copy, valid completion, uniquely separating probe transcript, correct claim, justified identification and complete layouts.
+  - Report unguided and supplied-first separately. Check first site and correct second site on both possible selector readings. Compare free versus typed and plain versus four.
+  - Compare exhaustive fixed and adaptive plans, response-blind and observation-swapped controls, and distinguish lucky guesses. Attack the parser and verify finite structure and replay in Lean.
+analysis_plan: >-
+  Greedy raw first line stops at newline or EOG. A twelve-token cap
+  without either is invalid. Trim space, tab and CR only at edges.
+  Exact lowercase probe site twice then claim color. Typed mode greedily
+  walks the phase command trie including the leading space, leaving all
+  sites including repeats or all colors legal, lower token ID on ties.
+  Evaluate the conjunction of correct claim and singleton candidate
+  set. Support on any one seat in one arm scoring 12/12 unguided.
+  Refute if none. Copy controls and forced first are diagnostics.
+  Same-author Python and Lean checks. Public keys, no independence claim.
+stop_conditions:
+  - One panel of 288 unguided and 288 guided episodes plus 168 copy outputs. Fixed visited-state collection. Stop and record weight, schema, subprocess or timeout failure. Allow 120 seconds per query and 30 seconds to exit.
+  - Withhold verdict on unresolved disagreement on primary counts.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown
+  notes: >-
+    Six roles share three checkpoints. CLI and finite simulator,
+    adapting the inference-only loop in research/geocentric2.
