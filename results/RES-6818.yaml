@@ -1,0 +1,55 @@
+id: RES-6818
+prereg: PRE-6818
+status: reported
+outcome: supports
+summary: >-
+  When one possible pair at a time may share a single compatible
+  place, each pair must contain a preselected portable recipient.
+  The criterion is exact. A known affected pair needs one conversion.
+  With every pair possible and n at least two, a fixed plan needs
+  n minus one. A star needs just its center, while the wrong one-person
+  plan can fail. A separate three-for-two control defeats extension
+  to general compatibility. All 33864 subset rows and 1098 family
+  minima matched. 13222 subsets were safe. In 1000 labeled families
+  early commitment cost more setups, with maximum difference three.
+  These synthetic counts are not frequency estimates.
+reproduction:
+  command: >-
+    bash research/parallax/compatible_exits/check.sh &&
+    python -m pytest tests/test_compatible_exits.py -q
+  environment: >-
+    Linux x86-64, Lean 4.19.0 Std and Python 3.12.16.
+    Registration commit 1ab8c46d39f30be5271d004db36fbd75b0088431.
+  artifacts:
+    - path: .github/workflows/parallax-compatible-exits.yml
+      sha256: 24cf95cdd6ecbf83d2925d0506f83c297e6504ee1136efa8fd08381163e3353d
+    - path: hypotheses/H-6818.yaml
+      sha256: edd32117c7624fa25ba49c9d86ec79ac2d888cc6a2364b7c2b8d2d72cd24a358
+    - path: prereg/PRE-6818.yaml
+      sha256: a3a2c7c22f9a2646696e1c8fc590ac4b0b6fb4e631339d40028ca28ba68bd3f6
+    - path: research/parallax/benevolent_monopoly/Bridge.lean
+      sha256: 25f887b357e778a7d6c80e64dd4f0dbbba10d608c10b16fb01ad6e108061867e
+    - path: research/parallax/compatible_exits/ExitCover.lean
+      sha256: 1d100f5430a7c0038b32a2cff60634caa6bd39c6b861c16ff28dd903ed30c015
+    - path: research/parallax/compatible_exits/README.md
+      sha256: 51cf682fe8089801969fc89a41f58d0673ae63e924ccbc7144942c8796c437ea
+    - path: research/parallax/compatible_exits/Replay.lean
+      sha256: 57c8abf68a60584ccf890d7b50b1a0aec673cdf636884bd20a4403bcd0b08bf1
+    - path: research/parallax/compatible_exits/assignments.py
+      sha256: 7fc3da95093019cee94b8bc8f08ae0798a0fada84580c92b7b9cb5561a6237ed
+    - path: research/parallax/compatible_exits/check.sh
+      sha256: 0aac9f5fb729b5144f8b756cd80cb3882015db7bbd45cb0a433a86433486e05d
+    - path: research/parallax/compatible_exits/counts.json
+      sha256: 080e6a22c11b84ce55f0e74a2c3b294a2fbb9960b98d65e5c2d9d6289fc0b9df
+    - path: research/parallax/compatible_exits/lean-toolchain
+      sha256: 55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea
+    - path: tests/test_compatible_exits.py
+      sha256: 1af7b545f43d3749ab1234f384c95e61c86e6f25fdfa1885acb3d270cf0e7b41
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-28"
+  limitation_origin: unknown
+  notes: One author for both implementations and proofs. Independent reproduction pending.
