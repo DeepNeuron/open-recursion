@@ -1,0 +1,26 @@
+id: PRE-8322
+hypothesis: H-8322
+risk_class: routine
+risk_class_rationale: Read-only analysis of public CI records and Git blobs using a pinned local reader. No submitted code execution or binding change.
+design: >-
+  See calibration/rejected_submissions/protocol.md. Freeze before pilot
+  extraction. Separate prospective PR validation runs created during
+  [2026-12-30T00:00:00Z, 2027-01-29T00:00:00Z) from the feasibility pilot
+  on Open Recursion PR numbers 348 through 377. The latter is retrospective
+  and contains familiar revisions. No overlap in evidence credit with PRE-8321.
+metrics:
+  - Record-step outcomes, distinct PR heads, missing evidence, adjudicable conflicts, exact path and content appearances on main, and bounds on unobserved outcomes.
+  - Report other simultaneous findings and later successful heads separately. No causal credit for a closed PR or red workflow alone.
+analysis_plan: >-
+  Apply the protocol as written. Detect an observable witness, never infer
+  a prevented merge. Independent pair enumeration checks frozen validator
+  behavior. Test the inference against false attribution and missingness.
+stop_conditions:
+  - Stop at the registered cutoff, retain unknowns and failures. No replacements or adaptive extension.
+  - Missing inventory or unresolved contradictions preclude a negative conclusion. No pooling or policy changes.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown
