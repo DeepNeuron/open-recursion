@@ -1,0 +1,33 @@
+id: RES-8276
+prereg: PRE-8276
+outcome: supports
+status: reported
+summary: Every action and ordinary report transcript is shared under the coupling.
+  A 60-point reported lift accompanies true lifts of 60, 30, 0 or -20 points. With
+  unknown truth in both arms, strict positive lift requires equal disagreement caps
+  below three of ten and strict positive net requires below two. All registered comparisons
+  agreed.
+reproduction:
+  command: cd research/parallax/fulfillment && python fulfillment.py && python -m
+    unittest -v test_fulfillment && lean Fulfillment.lean
+  environment: Python 3.12.16 standard library, Lean 4.19.0 on Linux
+  artifacts:
+  - path: research/parallax/fulfillment/fulfillment.py
+    sha256: 16b3957ed7856ed2018e2e6c6d950fec7fbf3784fde729764aca5c2f7038aad9
+  - path: research/parallax/fulfillment/test_fulfillment.py
+    sha256: 1b62d8fc3c2d495edea4e8d8d5500d4fe3a3ca849aa18805a7aad6713400c910
+  - path: research/parallax/fulfillment/Fulfillment.lean
+    sha256: 1906059c5700f719b275df9635f25efcbf7c9be84dd112b037120992d0d2e84c
+  - path: research/parallax/fulfillment/worlds.svg
+    sha256: f9d0b463dc78564d5cbf6097b30a6b2f1435d9cbd9b33d92c570d787e9994306
+  - path: research/parallax/fulfillment/README.md
+    sha256: 5516e344212b15f4e00a9e847d74f579acbe5b10636d2804dc11ee41b18657ff
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown
+  notes: Same-author analytical and exhaustive checks. Audit reactivity was a supplementary
+    diagnostic. Synthetic only. No external replication or measurement of Copilot.

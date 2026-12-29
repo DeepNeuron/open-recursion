@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="438" viewBox="0 0 940 438" role="img" aria-labelledby="title desc">
+<title id="title">Four identical dashboards, four different interventions</title>
+<desc id="desc">Out of ten identical cases the dashboard always rises from two to eight. Actual successes become eight, five, two or zero. Net improvements after two units of cost are four, one, negative two and negative four.</desc>
+<defs>
+<pattern id="ink" width="23" height="30" patternUnits="userSpaceOnUse"><rect x="1" y="1" width="19" height="27" rx="3" fill="#427783"/></pattern>
+<pattern id="ok" width="23" height="30" patternUnits="userSpaceOnUse"><rect x="1" y="1" width="19" height="27" rx="3" fill="#086d59"/></pattern>
+<pattern id="empty" width="23" height="30" patternUnits="userSpaceOnUse"><rect x="1" y="1" width="19" height="27" rx="3" fill="#dee5e1"/></pattern>
+<pattern id="gap" width="23" height="30" patternUnits="userSpaceOnUse"><rect x="1" y="1" width="19" height="27" rx="3" fill="#f4c5a6"/><path d="M4 22L17 7" stroke="#aa4222" stroke-width="2"/></pattern>
+<g id="pair"><path fill="url(#empty)" d="M184 0h230v30H184z M460 0h230v30H460z"/><rect x="184" width="184" height="30" fill="url(#ink)"/></g>
+</defs>
+<rect width="940" height="438" fill="#faf9f4"/>
+<g font-family="Arial,sans-serif" fill="#16363c" font-size="16">
+<text x="26" y="36" font-weight="bold" font-size="22">The report rewards every intervention equally</text>
+<text x="26" y="63">Ten fixed cases · One unit per success · Two units to act on all ten</text>
+<g font-weight="bold"><text x="26" y="99">World</text><text x="184" y="99">Reported successes</text><text x="460" y="99">Actual successes</text><text x="739" y="99">Lift</text><text x="838" y="99">Net</text></g>
+<g transform="translate(0 113)"><text x="26" y="20">Action off</text><path fill="url(#empty)" d="M184 0h230v30H184z M460 0h230v30H460z"/><rect x="184" width="46" height="30" fill="url(#ink)"/><rect x="460" width="46" height="30" fill="url(#ok)"/></g>
+<path d="M26 157H910" stroke="#bdcbc4"/>
+<g transform="translate(0 173)"><use href="#pair"/><rect x="460" width="184" height="30" fill="url(#ok)"/><text x="26" y="20">Creation</text><text x="739" y="20">+60 pp</text><text x="838" y="20">+4</text></g>
+<g transform="translate(0 225)"><use href="#pair"/><rect x="460" width="115" height="30" fill="url(#ok)"/><rect x="575" width="69" height="30" fill="url(#gap)"/><text x="26" y="20">Mixed</text><text x="739" y="20">+30 pp</text><text x="838" y="20">+1</text></g>
+<g transform="translate(0 277)"><use href="#pair"/><rect x="460" width="46" height="30" fill="url(#ok)"/><rect x="506" width="138" height="30" fill="url(#gap)"/><text x="26" y="20">Report only</text><text x="739" y="20">0 pp</text><text x="838" y="20">−2</text></g>
+<g transform="translate(0 329)"><use href="#pair"/><rect x="460" width="184" height="30" fill="url(#gap)"/><text x="26" y="20">Harm</text><text x="739" y="20">−20 pp</text><text x="838" y="20">−4</text></g>
+<text x="26" y="404" font-size="15">Each block represents one case. Slashes mark reported successes that failed the independent outcome check.</text>
+</g></svg>
