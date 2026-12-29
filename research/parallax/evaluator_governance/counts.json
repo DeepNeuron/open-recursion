@@ -1,0 +1,26 @@
+{
+  "channels": {
+    "conditional_only": 10800,
+    "constant": 57967,
+    "impossible": 106849
+  },
+  "menus": {
+    "optimal": [
+      9489,
+      5661,
+      475
+    ],
+    "permitted": [
+      729,
+      3888,
+      11008
+    ],
+    "undominated": [
+      5949,
+      8289,
+      1387
+    ]
+  },
+  "pairwise_traps": 6,
+  "unrestricted_count_mismatches": 0
+}

@@ -1,0 +1,22 @@
+id: H-6806
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  PARALLAX VI. Even without identifying an evaluator's bias or
+  assigning tradeoff weights, a report-contingent choice can meet a
+  declared standard exactly when each reachable report admits a common
+  acceptable action across its compatible worlds. Failure has a witness
+  with at most one world per action. Pairwise agreement can miss a joint
+  conflict. Unrestricted messages cannot expand what is certified.
+  Permission, absence of a worldwise Pareto defeat, and universal
+  optimality are distinct standards.
+falsification_criteria:
+  - A counterexample under these definitions, failure of a registered witness or disagreement of the complete enumerations refutes the affected claim.
+  - Incomplete enumeration or verification is inconclusive.
+prereg: [PRE-6806]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-28"
+  limitation_origin: unknown
