@@ -1,0 +1,20 @@
+id: H-6818
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  SOVEREIGN IV follow-up. In a family of handoffs where each possible
+  outage leaves just one pair sharing a single compatible place,
+  a fixed set of portable recipients protects every outage exactly
+  when it meets every such pair. Even if every person can exit alone
+  and one conversion suffices after learning the outage, unannounced
+  outages can require all but one recipient to be portable in advance.
+falsification_criteria:
+  - A counterexample under the registered compatibility and timing rules or disagreement between matching and the cover test challenges the claim.
+  - Missing checks are inconclusive.
+prereg: [PRE-6818]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-28"
+  limitation_origin: unknown
