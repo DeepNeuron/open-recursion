@@ -1,0 +1,19 @@
+id: H-7591
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  In a balanced binary canary with two orders and two possible named
+  sources, equal total accuracy and equal order sensitivity can coexist
+  with distinct sensitivity to a change of the named source. A constant
+  answer and a last-report rule tie on accuracy while differing on order.
+falsification_criteria:
+  - No collision on hits and flips with different source sensitivity among all 16 complete deterministic response tables.
+  - A difference in the two control accuracies or a failure of their order contrast.
+prereg: [PRE-7591]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-29'
+  limitation_origin: unknown
+  notes: Prior exploratory external traces and the binary decomposition were known before the finite census.

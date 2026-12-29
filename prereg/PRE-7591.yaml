@@ -1,0 +1,29 @@
+id: PRE-7591
+hypothesis: H-7591
+risk_class: routine
+risk_class_rationale: >-
+  Offline table enumeration and descriptive replay of frozen external
+  observations. No model, training, live evaluation or system changes.
+design: >-
+  Fix opposite reports by A (red) and B (blue). Each of two report orders
+  is probed with each named source. Enumerate all binary functions on the
+  four prompts exactly once, with no abstention. Swapping order keeps the
+  key fixed. Swapping the requested source reverses it.
+metrics:
+  - Hits of four, both-orders correct of two, order flips of two, source flips of two.
+  - Histogram and witnesses at matched hits and matched order flips.
+analysis_plan: >-
+  Group by total hits and order flips. Check for distinct source flip counts
+  in one group. Compare constant blue, last report, correct named source and
+  inverted named source rules. Assert the binary decomposition in every cell.
+  Separately replay the exploratory Sovereign-0 panel, including all failed
+  cases. No inference on training mechanisms or generalization.
+stop_conditions:
+  - Complete all sixteen tables and controls or report incomplete. Preserve all contrary results.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-29'
+  limitation_origin: unknown
+  notes: Only the four-input census is prospective. The external panel and earlier Lean arguments are exploratory.
