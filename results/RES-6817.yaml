@@ -1,0 +1,26 @@
+id: RES-6817
+prereg: PRE-6816
+status: reported
+outcome: failed-execution
+summary: >-
+  Preliminary targeted pytest run gave four passes and one failure.
+  The hand-written expectation selected two setups at cost eight for
+  n=3, H=3, c=1, p=1, s=2. One setup also costs eight and wins the
+  registered least-q tie break. The expected optimum was corrected to
+  (8, 1) and all four exact costs are now checked as [9, 8, 8, 9].
+  Neither the oracle nor the registered tie rule changed.
+reproduction:
+  command: >-
+    In a disposable copy of tests/test_benevolent_monopoly.py change
+    the expected solution for the tied vector from (8, 1) to (8, 2)
+    and run python -m pytest tests/test_benevolent_monopoly.py -k tie_break -q
+  environment: Linux x86-64, Python 3.12.16. Preliminary local run.
+  artifacts: []
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-28"
+  limitation_origin: unknown
+  notes: Test expectation error before the final paired replay.
