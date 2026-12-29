@@ -1,0 +1,41 @@
+id: PRE-6919
+hypothesis: H-6919
+risk_class: routine
+risk_class_rationale: Offline synthetic decision tables and a public random draw. No live agents or training.
+design: >-
+  One record has uniform history abcd (four bits, a most significant) and an
+  independent fair hidden fault X. Old routes 0 and 1 earn 0 for matching a,
+  -16 otherwise. A repair guessing X earns +16 if correct and -16 otherwise.
+  No old fault signal. Freeze four encoders before generating a calibration.
+  Full stores abcd active. Present stores a. Option stores a and b XOR c
+  (a fixed prior for an interaction). Dormant stores a active and bcd cold.
+  Common ceilings per record are four stored bits total, four accessible
+  bits after retrieval, twelve spend credits, one free assay and one
+  optional whole-archive read. Active bits cost 3 each, cold bits 1 each
+  and reading costs 5. No other state, handle, index, repeated trials or
+  free lookup. A new assay produces Y = X XOR f(abcd), where f is public
+  only at reveal and has eight ones. Score all 32 equiprobable cases.
+metrics:
+  - Old and new gross regret against full information available at that stage, net payoff after storage and reads, read count.
+  - Paired net differences and the two registered decisions. Enumerate all 12870 balanced laws as a separate sensitivity census.
+analysis_plan: >-
+  Publish this plan, freeze.py, reveal.py and workflow. Commit only frozen.json
+  next. The first push run for that commit samples one OS-random uniform
+  combination rank on GitHub and emits it to the log with the run ID and SHA.
+  Use that draw only. Lexicographic 8-subsets of 0..15 specify positive f.
+  Maximize conditional expected payoff per active label and reading, preferring
+  old route at ties. Read iff expected regret within that cell exceeds 5.
+  Use integer totals over 32. Report supports only if both predictions hold,
+  otherwise refutes with component verdicts. Cross-check against direct
+  payoff enumeration per observation on every law. Compare option to keeping
+  a,b at equal cost. Stress free, late and unavailable reads, a known
+  interaction, a contrary one, a useless assay and a universal fallback.
+  No population or significance claims.
+stop_conditions:
+  - No resampling or encoder edits. If no logged draw can be obtained report failed execution. Disclose discrepancies and withhold support if unresolved.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown

@@ -1,0 +1,20 @@
+id: H-6919
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  On one future calibration, four memories tie at zero gross old regret.
+  Present-only memory incurs positive new regret, and dormant memory
+  earns strictly more net value than both present-only and full memory.
+  Separately we predict that retaining one option bit strictly improves
+  net value over present-only. Both predictions are conditional on the
+  registered synthetic economy.
+falsification_criteria:
+  - Any old mismatch, zero present regret or failed strict dormant comparison refutes the primary prediction.
+  - A tie or loss refutes the separate option prediction. Report both independently.
+prereg: [PRE-6919]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown
