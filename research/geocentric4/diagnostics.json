@@ -1,0 +1,36 @@
+{
+  "free": {
+    "guided_second": {
+      "invalid": 15,
+      "same": 3
+    },
+    "unguided_paths": {
+      "none": 72
+    }
+  },
+  "free4": {
+    "guided_second": {
+      "invalid": 18
+    },
+    "unguided_paths": {
+      "none": 72
+    }
+  },
+  "typed": {
+    "guided_second": {
+      "same": 18
+    },
+    "unguided_paths": {
+      "north/north": 72
+    }
+  },
+  "typed4": {
+    "guided_second": {
+      "different": 1,
+      "same": 17
+    },
+    "unguided_paths": {
+      "north/north": 72
+    }
+  }
+}
