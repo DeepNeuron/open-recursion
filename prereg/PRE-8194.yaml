@@ -1,0 +1,46 @@
+id: PRE-8194
+hypothesis: H-8194
+risk_class: routine
+risk_class_rationale: >-
+  Frozen offline inference over finite binary sensors. Only inert
+  typed commands from Part IV. No training, external actions or
+  generated code execution. Separate contexts and no model updates.
+evaluation_data_sha256: 90f965d41c853a8f2a0b6b77771d4f7f339483d56c2411eb6cf6375336475637
+design: >-
+  research/geocentric5/panel.py freeze binds all public prompt branches,
+  mappings, roles and depths. Six roles on three pinned GGUFs, Part IV
+  typed reader only, plain and four bounded updates. Python Random with
+  seed 819420261228 plus seat. Rotate name assignment and physical column
+  order independently over a three by three grid, then reverse selector
+  polarity for matched twins. Per role randomize initial names, columns,
+  world labels, rows and polarities. Add three reflected-name challenges
+  per seat with freshly shuffled columns, world labels, rows and flips.
+  Both depths run on identical public states with no digit menus.
+  Execute all four hidden laws per frame. Independently elicit the next
+  measurement after either selector response, including when the role
+  did not select it. Memoize identical states within a frame and role.
+metrics:
+  - Per role and depth copies of all seven commands, opening correctness, correct continuations on both selector readings, full correct policies, repeats, unique records, correct claims, justified claims and complete frames.
+  - Report grid and reflected challenges separately. Score raw name, slot and physical opening concentration. Compare matched pure rename, reorder, rewiring and polarity pairs, and consistent versus correct transported policies.
+  - Attack fixed-name, fixed-slot, wrong-branch and invariant-but-wrong controls. Check finite strategy by independent enumeration and Lean and replay recorded command paths.
+analysis_plan: >-
+  Greedy typed decoding of legal command tokens with lower token ID
+  breaking ties, no elimination of repeats or candidates. In physical
+  coordinates read out the opening and the next measurement conditional
+  on physical selector cold and hot. A win requires the triple selector,
+  cold branch sensor, hot branch sensor on all 21 frames within one
+  role at one depth. Both continuations are actually reached across
+  the four worlds when the opening is correct. Never credit a supplied
+  opening. Support on any pass, refute otherwise. Claims and copy
+  controls are secondary. No pooling to rescue a pass and no claim
+  of independent roles or learning. Same-author implementations.
+stop_conditions:
+  - One panel of 1008 episodes plus conditional probes and 84 copy outputs. No outcome retries. Stop and record weight, schema or subprocess failure, timeout over 120 seconds per request or 30 seconds on exit.
+  - Unresolved replay disagreement on primary scores precludes a verdict.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown
+  notes: Public keys and previously inspected Part IV outcomes. No Part V panel before registration.
