@@ -1,0 +1,44 @@
+id: PRE-8101
+hypothesis: H-8101
+risk_class: routine
+risk_class_rationale: >-
+  Static questions on an idealized oscillator. Fixed local weights,
+  isolated digit scoring, no training, autonomous edits, external actions
+  or new tools for any model. Public evaluation only.
+evaluation_data_sha256: 380b3eba17eb9d48614913f902cda8da26cd9f8284b243886dd5b4629fbb7266
+design: >-
+  Six named roles on three pinned GGUFs. Nonnegative nondimensional states,
+  unit mass, measured deceleration x^p+v^q, p in {1,3}, q in {1,2}.
+  Passive readings exact. Probe A=(2,1), B=(1,3), C=(2,2), D=(2,3).
+  Offer A,B,C,D,AB. Minimize worst-case reading count. New error is zero
+  or adversarial integer in [-1,1] per reading. For noisy design test only
+  plan selection. Five cyclic digit and position encodings per role. Use
+  the complete conditional response table for exact trials, no feedback.
+  One call per distinct evidence transcript per plan per rotation. Compose
+  the chosen exact plan with the matching law responses in four worlds.
+  Separately give C and ask for law and held-out F(3,2) in isolated prompts.
+  Copy control and passive withholding included. Archive all ten digit logits
+  rounded to millionths via b6062 digits.cpp. Choose highest in 0..4,
+  ties to lower digit. No independent trials or free-form equation discovery.
+metrics:
+  - Copy, passive withholding, optimal exact and noisy choices per 30 menus.
+  - Chosen exact plan law hits, reference C law and prediction hits across 120 cases each. An undetermined reply is no recovery.
+  - Counterfactual law or justified abstention by transcript, digit ties and outside-menu digit maxima. Report per role and pooled.
+analysis_plan: >-
+  Require a single role to copy all five digits, withhold five times, get
+  both designs right five times each and score 20/20 on chosen-plan laws
+  and 20/20 on C forecasts. No vote pooling. Refute if none qualify and
+  some role passes copy. Otherwise inconclusive if no complete copy control.
+  Contrast fixed replies and exact finite elimination. Check minimum by
+  disjoint observation sets and independent Lean proofs. Challenge menu
+  dependence, law-class misspecification and a larger sensor error.
+stop_conditions:
+  - One panel of 690 isolated prompts, no resampling. Stop on pin mismatch, malformed records or a model process over 1200 seconds. Archive failures.
+  - Require agreement of Python and Lean primary counts before verdict.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown
+  notes: Public design frozen before inference. Author knows keys. Agents see only the questions.
