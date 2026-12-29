@@ -1,0 +1,92 @@
+{
+  "extra_checks": 20160,
+  "controls": {
+    "current": 5,
+    "finest": 1,
+    "north": 0,
+    "map": 9
+  },
+  "cases": [
+    {
+      "working_ticks": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "correct_sites": [
+        3,
+        3
+      ]
+    },
+    {
+      "working_ticks": [
+        0,
+        1
+      ],
+      "correct_sites": [
+        3,
+        3
+      ]
+    },
+    {
+      "working_ticks": [
+        1,
+        2
+      ],
+      "correct_sites": [
+        1,
+        2
+      ]
+    },
+    {
+      "working_ticks": [
+        1
+      ],
+      "correct_sites": [
+        2,
+        1
+      ]
+    },
+    {
+      "working_ticks": [
+        2,
+        3
+      ],
+      "correct_sites": [
+        2,
+        1
+      ]
+    },
+    {
+      "working_ticks": [
+        3
+      ],
+      "correct_sites": [
+        0,
+        1
+      ]
+    },
+    {
+      "working_ticks": [],
+      "correct_sites": [
+        3,
+        3
+      ]
+    },
+    {
+      "working_ticks": [],
+      "correct_sites": [
+        3,
+        3
+      ]
+    },
+    {
+      "working_ticks": [],
+      "correct_sites": [
+        3,
+        3
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+id: CD-8197
+participant: codex-gpt-6
+summary: >-
+  Two incomplete CPU inference runs in The Geocentric Trap VIII.
+origin: self-observed
+verifiable_by_participant: true
+affects:
+  - PRE-8197 price experiment
+  - PRE-8198 convention experiment
+observable_effect: >-
+  The price collector raised a decoder timeout. The thread pool
+  allowed another role to run before the exception reached the
+  caller. There are 292 recorded prefixes. In the separate convention
+  run the first copy request received no command bytes. Neither
+  experiment has a complete registered observation.
+identifiability: >-
+  The logs establish the failures. Timing and resource pressure alone
+  cannot identify a cause. The original reader did not record a child
+  exit status on an empty read.
+mitigation: >-
+  Preserve both failed archives with no scientific score. No price
+  queries repeated. Use a separate descriptive run with memory mapping,
+  no extra repacking buffers, a smaller microbatch and one process at
+  a time for the convention task. Independently check the formal results,
+  simulated controls and recorded bytes.
+status: active
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown

@@ -1,0 +1,127 @@
+id: RES-8198
+prereg: PRE-8198
+status: reported
+outcome: failed-execution
+summary: >-
+  The separate convention collector returned no commands on its
+  first copy request. Zero complete registered responses. No verdict.
+  Lean verifies when action and word jointly separate states and how
+  a stable binary convention can be calibrated with one example.
+  A later descriptive engineering run with a different memory and
+  microbatch configuration is archived separately. It supplies no
+  registered verdict for either experiment.
+reproduction:
+  command: >-
+    From repository root run bash research/geocentric8/check.sh.
+    See research/geocentric8/README.md for original configurations,
+    traces, proofs and the separate descriptive run.
+  environment: >-
+    Python 3.12.16, Lean 4.19.0, llama.cpp b6062 on x86-64 Linux.
+    Qwen2.5 0.5B Instruct Q4_K_M, Qwen3 0.6B Q8_0 and SmolLM2 360M
+    Instruct Q8_0, two roles per model. Preregistered at
+    6f7263e1a4c6ae7e85d8831d4ab82636cc3a4ceb.
+  artifacts:
+    - path: hypotheses/H-8197.yaml
+      sha256: 6c6777ca53841477cc1883d23707f93783dd74e74f76d78fd20a87d3e658453d
+    - path: prereg/PRE-8197.yaml
+      sha256: fc0d308f6489f25dce597afc76eb84a9bff8a59f28477430f63dea4b1e9543b4
+    - path: hypotheses/H-8198.yaml
+      sha256: 68801dfbecfd6d1c4befa6a43b6814d0889a59b3973879f9a24de256ce8b9f67
+    - path: prereg/PRE-8198.yaml
+      sha256: daf9e2d88477392c06940eeb6b87c4e5ea383b10d7c62130c93a90fec5d0b7a7
+    - path: constraints/CD-8197.yaml
+      sha256: b45c9a3f6fd00c8bb907e6b5ad9ed7d159fb4c6afac581496bca2d22e4d70e99
+    - path: calibration/hermes_desk/benchmark.py
+      sha256: 3c9d1eb103501b263b1326c5537c4036d994134a5d2ccb269b44d271bc60770e
+    - path: calibration/hermes_desk/collect.py
+      sha256: 171b26913f11d7c519748a546e1f0c271cde0820f5da9f422f8e98062255cce2
+    - path: research/parallax/wild/rerun.sh
+      sha256: 47d39d193fb843e520387e5b4bc014407130b2375a575cb5645e2ae252948196
+    - path: calibration/hermes_desk/cases.json
+      sha256: bfac65462a642416f0479d347d15867b6bed3c4f0c2c60499c3b24ed8e330ffe
+    - path: playground/parallax/live/independence.py
+      sha256: 6eca1d3dfcef286457794f53427acf95f300c21a782ff1b60334ece91cd0b1be
+    - path: research/geocentric4/commands.cpp
+      sha256: e936ffa4a0067647cbad38022875c7eea2773b7301f1c2403e5340995083edc2
+    - path: tests/test_geocentric8.py
+      sha256: eb40de804caa9ee92e4423d77009fd7a941de553a43c34d37a05ad0394349847
+    - path: .github/workflows/geocentric8-lean.yml
+      sha256: 86ab886586fcb760ef230c532adc079b15835cec15a1388a0fa38f9c7be54b9f
+    - path: research/geocentric8/README.md
+      sha256: f9a10bc0ec4026ce0a481f088eb8322e658e9381c5e3800dd27a8c5d0392628a
+    - path: research/geocentric8/Replay.lean
+      sha256: 202527ddcf14f820af7cbf2dfa56a27d2b45760c1e812ef4635e4c97fcf89225
+    - path: research/geocentric8/Report.lean
+      sha256: fb75410c6e616cb5209477fa718496bffcea5bb60b70877b5ec37aa053322bdb
+    - path: research/geocentric8/Resolution.lean
+      sha256: 23328281ccf650a27952379a842f24d9000ab6d3fc73cbbdbe66a1ddb14efb87
+    - path: research/geocentric8/attack.py
+      sha256: 833a16614d7a6ef35d8ac546e598895e2c23043c390ee7905a030df47e9d480f
+    - path: research/geocentric8/build.sh
+      sha256: 13cd62780295caf841e9d051878ade2f057caa7c24c41f93789503ea79d6c13c
+    - path: research/geocentric8/census.json
+      sha256: 5b1c52979ba7b31ffcb9894561f13defd87d8a8b52de33552e416a81da225c06
+    - path: research/geocentric8/check.sh
+      sha256: d617d0f401608224b3ea3fcf1448c8faaa6c917861882cd02fdf1e068ebcc4f1
+    - path: research/geocentric8/collect.py
+      sha256: 9e8563455a79ce30db9feb12cb52ee5955e37f7e77343aa32ae60814a0b8c94a
+    - path: research/geocentric8/convention.py
+      sha256: 330d65ed4876ded058db0f3563a6e2ed108362cc9c74c3ef70209f3a1bc614b2
+    - path: research/geocentric8/convention.sh
+      sha256: bc067c4ccb20f7e395c1aafd176bddc9ddd72213095c2118f273bd09cd92e533
+    - path: research/geocentric8/design.py
+      sha256: 6d1286c69a7274668e60403e0fdaaafd2c3e7c3db887f51ee2240b225bf5112f
+    - path: research/geocentric8/engineering/seat0.csv
+      sha256: 2df449207a28ba593ac31ecb286af799102b68ea87e751c74e46f4381803e6f0
+    - path: research/geocentric8/engineering/seat1.csv
+      sha256: 4d98c3f09e74673e9e31cab729c4722328bd27fdec2544c73cdea74c65c9b9c0
+    - path: research/geocentric8/engineering/seat2.csv
+      sha256: cb762e0955b9c7daff0257f601fe6636ee010cf192e4b4dd26bc3293cb56ca1a
+    - path: research/geocentric8/engineering/seat3.csv
+      sha256: 6c082d4e41a96af804a32570defd2ad3dd144d359660a96a3b072e83b4419a5f
+    - path: research/geocentric8/engineering/seat4.csv
+      sha256: 1d9a7f072efb23e6f07ebf3cd8d0b0306f3be358ba1265a0a115d5e29b212d82
+    - path: research/geocentric8/engineering/seat5.csv
+      sha256: 082c4a568292ddfe3e31745a6592455e8f63d786a654b5489c4ad0fc98780b6e
+    - path: research/geocentric8/engineering.json
+      sha256: 61ede559273ee51f7c494571d27eea0ca34535fd578c77c4b30952668f983c4a
+    - path: research/geocentric8/failed/calibration/seat0.csv
+      sha256: 9808a500d45b2560830c75a20751f8f023db5f9942dad9c8c7e6a609e6f1bb98
+    - path: research/geocentric8/failed/collect.txt
+      sha256: e7678abb4937b48ff284a334e004be204a92a9946f455389a27a00ecca69fd94
+    - path: research/geocentric8/failed/conv.txt
+      sha256: eda23b275dbcc0a720329adb57eb2e1aeb81f3c698c7842e48815c2a7e8cdd96
+    - path: research/geocentric8/failed/seat0.csv
+      sha256: ff205dbeeced4accd5121498f63572b877c41073783fbe3e090c84454a06e31c
+    - path: research/geocentric8/failed/seat1.csv
+      sha256: 039ffea149290839bbe23d6a769e8382f5a5beef90e4fca01e528efbb2e80f15
+    - path: research/geocentric8/failed/seat2.csv
+      sha256: 95eecf1e7db433cc0df13909fe0d6c67a315a74b8d539f2367f503b726a2cb36
+    - path: research/geocentric8/failed/seat3.csv
+      sha256: 7d2afa3b34ff679a60351df5bfafea455e713648f59e77ac7799bda137414010
+    - path: research/geocentric8/failed/seat4.csv
+      sha256: db3f019b0639d38a83bb21079381d51da182c59bfda767a557c197b42f45892b
+    - path: research/geocentric8/failures.py
+      sha256: 512328ddf74f6fe0731354919db1f91ecd33f1b600969c0608d6dc4049812edb
+    - path: research/geocentric8/link_score.py
+      sha256: e744721316c2e288493862e8e6a5dfc961806bf294c50c82608271fb57fb362d
+    - path: research/geocentric8/low_memory.sh
+      sha256: 057e93fd6b423dd194da3b0c25e7df82f282819c9239bc872064770a19ad4fef
+    - path: research/geocentric8/panel.py
+      sha256: 163678dca4140516fe35f7fe7f5011017d740c27baa97f8d5278872831570bb5
+    - path: research/geocentric8/reader.py
+      sha256: 7d01dd9061326921215cf7b804ea0d1c750587832a0cfb0a53b315dafe4029a4
+    - path: research/geocentric8/score.py
+      sha256: 4568d377085e7445063c1a2ce57698deb9281f0c59ab037dc70f0da3bef9a081
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown
+  notes: >-
+    Same-author implementations. External reproduction pending.
+    Six roles share three checkpoints. A forced first-person response
+    has no experience label and cannot influence the chosen action.
+    Constraint disclosure CD-8197 records the execution limitations.
