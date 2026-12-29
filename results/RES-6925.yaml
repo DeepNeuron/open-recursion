@@ -1,0 +1,61 @@
+id: RES-6925
+prereg: PRE-6925
+status: reported
+outcome: supports
+summary: The registered existential and symmetry predictions hold. Of 1225 ordered
+  balanced instrument assignments, 925 match within public status. All three losses
+  strictly favor the partner in 84 and self in 84, with 425 ties and 332 mixed results.
+  Every swap reverses the signed differences and all net differences vanish. In 54
+  partner wins, exchange enables exact joint recovery. For the first witness (30,114),
+  both observer directions over 64 worlds have own versus partner bit error 1/6 versus
+  1/12, joint error 1/4 versus 1/8 and excess shutdown 1/24 versus 0. One bit each
+  removes all own errors. Independent minimization agreed on every assignment. No
+  matched strict advantage survived raw-only or parity-only restrictions, two-of-three
+  or series laws. Shared physical state removed the asymmetry. All 54 exact wins use
+  the same live partner partition up to polarity. In an exploratory calibrated symmetric
+  channel the pooled joint prediction beats the unaided partner only below 20% message
+  error. A fixed noiseless decoder with a random bit does worse than no message. See
+  census.json, stress.json and README.md for all counts and qualifications. The effect
+  depends on which failures the signals distinguish. No intrinsic partner superiority
+  is established.
+reproduction:
+  command: From the repository root run bash research/parallax/self_knowledge/check.sh.
+    The adjacent README.md gives denominators, controls and proof scope.
+  environment: Linux x86_64, Python 3.12, tools/requirements.txt, Lean 4.19.0 Std.
+  artifacts:
+  - path: .github/workflows/self_knowledge.yml
+    sha256: fb9adf15799c22985874076b8c451593a578947ee68e7699c67a0fccf8c57cad
+  - path: hypotheses/H-6925.yaml
+    sha256: bc6599d4484184550e05f0fe596d4b19d868ca6aa6b82981b04f752c848578ba
+  - path: prereg/PRE-6925.yaml
+    sha256: f7cf43c8a0b999b924000b0bf8a5bd795d55caaa05c8853dcbc9570d7b437a95
+  - path: research/parallax/self_knowledge/README.md
+    sha256: 2e7a2da6dcb75d864eeee9610fa4776758b9479e5dcd8febc382296d312d30fa
+  - path: research/parallax/self_knowledge/SelfKnowledge.lean
+    sha256: 8f344fa2c1ec0b918458b02539e76bfd818e59788832f3da7c27ee5969e4da9f
+  - path: research/parallax/self_knowledge/audit.py
+    sha256: 338e0063c898eb56bf42ffc7bc0072640fba8cc5463f8c61ff1bfc5ca7752b3c
+  - path: research/parallax/self_knowledge/census.json
+    sha256: 3c81f4aedb3854dfa60d6aba8a593249f276b79610f4c4e6fc7c601cadd5c839
+  - path: research/parallax/self_knowledge/check.sh
+    sha256: 6861864f674ad57dfd9998a29301c95bc56abfc5588ad1cfa32e09c9b96db241
+  - path: research/parallax/self_knowledge/desk.py
+    sha256: c7c23f9bf9bd49d8f7af8f7e117487cc7d0ffef976d0f6935fc8f4880afe7a7d
+  - path: research/parallax/self_knowledge/paired.py
+    sha256: a2b84109095f0a725facaed99d8a457e2883cbec2660a8635f46b63f26129e4f
+  - path: research/parallax/self_knowledge/stress.json
+    sha256: f29733e501095596f1092b5a3ae8e2e9d1afdae79c7ebbb7cd9af095fc2a704a
+  - path: research/parallax/self_knowledge/stress.py
+    sha256: 23ba304e925a2ad6950f578dedb7b6894ff156043de2272fb2aa72c158d93b47
+  - path: tests/test_self_knowledge.py
+    sha256: e1a2359e3142dd33a45e06d2d0cb08518a65d9681aad9fb4bade7f6b027de9a9
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown
+  notes: Registration 875be8d8e423e35667af3bdfc713a65a09786317 preceded enumeration.
+    Two author-run methods with shared assumptions. No external replication or live
+    agents.
