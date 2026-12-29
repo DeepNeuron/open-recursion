@@ -1,0 +1,40 @@
+id: PRE-6814
+hypothesis: H-6814
+risk_class: routine
+risk_class_rationale: >-
+  Only deterministic arithmetic and fictitious calendars. No real
+  people, institutional decisions, model calls or external experiments.
+design: >-
+  Over 2m days each participant gets m scheduled slots. A day consumes
+  one unit and an awarded slot adds two before the end-of-day test.
+  First negative balance is terminal. The calendar includes bookings
+  after failure. A nonempty finite ticket list gives each participant
+  equal ex ante odds of a slot on each day. Compare pairs receiving one
+  slot per pair per day with independent fair initial swaps. One pair
+  alternates, the other follows k misses, 2k slots and k misses or its
+  complement, k=b+1 for starting reserve b. Reverse group assignments.
+  Compare to uniform balanced calendars, zero reserve, an extra unit,
+  a late remedy and a nonbinding review.
+  For m=0 through 8 enumerate all balanced binary words and every b
+  from 0 through m. Compare prefix arithmetic in Lean to a Python
+  balance simulation for both orientations. Count uniform failures and
+  check them by reflection counting. For k=1 through 8 enumerate all
+  four tickets in each group assignment and compare daily joint
+  snapshots, final scheduled totals, first failures and viability.
+metrics:
+  - Minimum possible horizon for sure exclusion, peak deficit, earliest failure day or zero and minimum additional starting reserve.
+  - Counts and disagreements over calendars, reserve levels, reversed cohorts, and controls.
+analysis_plan: >-
+  Prove the arbitrary finite lottery lower bound, sharp construction and
+  budget criterion in Lean. Distinguish daily marginal fairness from
+  conditional or whole-calendar fairness. State whether a fully funded
+  timely remedy protects the path. Keep loss of viability separate from
+  evidence of intent. Use independent calculations by one author.
+stop_conditions:
+  - Retain failures. No live subjects or operational decisions.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-28"
+  limitation_origin: unknown

@@ -1,0 +1,32 @@
+id: RES-6815
+prereg: PRE-6814
+status: reported
+outcome: failed-execution
+summary: >-
+  Two preliminary local checks failed before a full row comparison.
+  The first Python panel assertion wrongly expected both alternating
+  schedules to fail with zero reserve. The slot-first one survives
+  and the miss-first one fails on day one. The test now distinguishes
+  them. A single loop over 2^(2m) candidates exceeded the Lean
+  interpreter stack. Splitting the code into high and low m-bit words
+  bounded each loop without changing order or the grid. These failures
+  produced no complete evidence files. See RES-6814 for the rerun.
+reproduction:
+  command: >-
+    In a disposable copy of research/parallax/institutional_capture
+    run python calendar_oracle.py with the alternating expected vector
+    set to [k == 1, k == 1]. Separately, in Replay.lean replace the
+    two m-bit loops and code assignment by one loop over code from
+    zero inclusive to 2^(2*m) exclusive and run bash check.sh.
+  environment: >-
+    Python 3.12.16 and Lean 4.19.0 interpreter, Linux x86-64.
+    Stack sensitivity depends on the environment.
+  artifacts: []
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-28"
+  limitation_origin: unknown
+  notes: Initial implementation failures. Neither failure changes the registered claims.
