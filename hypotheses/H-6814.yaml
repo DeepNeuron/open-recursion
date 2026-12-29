@@ -1,0 +1,21 @@
+id: H-6814
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  With a fair ex ante chance of service on each day and an exact half
+  quota for every recipient, temporal correlation alone can eliminate
+  one group's viable paths while preserving another group's paths.
+  Starting at integer reserve b, certain failure of an individual
+  under any finite fair lottery requires at least 4(b+1) days and
+  that length is attainable. For b at least one a matched safe group
+  can be supplied at the same time.
+falsification_criteria:
+  - A shorter balanced ex ante fair lottery with certain failure, an invalid witness, or a failed bound refutes the corresponding assertion.
+  - Any replay mismatch requires investigation. Missing checks are inconclusive.
+prereg: [PRE-6814]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-28"
+  limitation_origin: unknown
