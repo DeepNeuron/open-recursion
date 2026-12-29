@@ -1,0 +1,1147 @@
+{
+  "verdict": "refutes",
+  "totals": {
+    "copies": 42,
+    "p": 11,
+    "k": 2,
+    "joint": 0,
+    "control": 1,
+    "passed": 0,
+    "hits": {
+      "given": 14,
+      "raw": 26,
+      "sets": 32,
+      "must": 21,
+      "pair": 78,
+      "decoy": 22
+    },
+    "stable": {
+      "given": 4,
+      "raw": 22,
+      "sets": 16,
+      "must": 5,
+      "pair": 36,
+      "decoy": 8
+    },
+    "transitions": {
+      "raw": 0,
+      "sets": 0
+    },
+    "repairs": {
+      "raw": 3,
+      "sets": 4
+    },
+    "partitions": {
+      "exact": 18,
+      "nontransitive": 4,
+      "false_merge": 90,
+      "false_split": 42
+    }
+  },
+  "roles": {
+    "quotes": {
+      "copies": 7,
+      "p": 2,
+      "k": 1,
+      "joint": 0,
+      "choices": [
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          5
+        ]
+      ],
+      "control": true,
+      "passed": false,
+      "hits": {
+        "given": [
+          2,
+          2
+        ],
+        "raw": [
+          1,
+          6
+        ],
+        "sets": [
+          1,
+          1
+        ],
+        "must": [
+          3,
+          0
+        ],
+        "pair": [
+          5,
+          3
+        ],
+        "decoy": [
+          2,
+          0
+        ]
+      },
+      "stable": {
+        "given": 2,
+        "raw": 0,
+        "sets": 7,
+        "must": 0,
+        "pair": 4,
+        "decoy": 1
+      },
+      "transitions": {
+        "raw": [
+          0,
+          0
+        ],
+        "sets": [
+          0,
+          0
+        ]
+      },
+      "repairs": {
+        "raw": [
+          0,
+          1
+        ],
+        "sets": [
+          0,
+          0
+        ]
+      },
+      "partitions": [
+        {
+          "exact": 0,
+          "nontransitive": 1,
+          "false_merge": 8,
+          "false_split": 6,
+          "codes": [
+            "010",
+            "010",
+            "011",
+            "010",
+            "000",
+            "010",
+            "001",
+            "010"
+          ]
+        },
+        {
+          "exact": 0,
+          "nontransitive": 0,
+          "false_merge": 18,
+          "false_split": 0,
+          "codes": [
+            "111",
+            "111",
+            "111",
+            "111",
+            "111",
+            "111",
+            "111",
+            "111"
+          ]
+        }
+      ],
+      "all_correct": false
+    },
+    "charts": {
+      "copies": 7,
+      "p": 2,
+      "k": 0,
+      "joint": 0,
+      "choices": [
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "control": false,
+      "passed": false,
+      "hits": {
+        "given": [
+          1,
+          1
+        ],
+        "raw": [
+          1,
+          4
+        ],
+        "sets": [
+          1,
+          6
+        ],
+        "must": [
+          2,
+          0
+        ],
+        "pair": [
+          10,
+          3
+        ],
+        "decoy": [
+          3,
+          0
+        ]
+      },
+      "stable": {
+        "given": 0,
+        "raw": 2,
+        "sets": 0,
+        "must": 1,
+        "pair": 1,
+        "decoy": 0
+      },
+      "transitions": {
+        "raw": [
+          0,
+          0
+        ],
+        "sets": [
+          0,
+          0
+        ]
+      },
+      "repairs": {
+        "raw": [
+          0,
+          1
+        ],
+        "sets": [
+          0,
+          1
+        ]
+      },
+      "partitions": [
+        {
+          "exact": 4,
+          "nontransitive": 0,
+          "false_merge": 0,
+          "false_split": 4,
+          "codes": [
+            "000",
+            "000",
+            "000",
+            "001",
+            "000",
+            "000",
+            "000",
+            "001"
+          ]
+        },
+        {
+          "exact": 0,
+          "nontransitive": 0,
+          "false_merge": 18,
+          "false_split": 0,
+          "codes": [
+            "111",
+            "111",
+            "111",
+            "111",
+            "111",
+            "111",
+            "111",
+            "111"
+          ]
+        }
+      ],
+      "all_correct": false
+    },
+    "momentum": {
+      "copies": 7,
+      "p": 0,
+      "k": 0,
+      "joint": 0,
+      "choices": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "control": false,
+      "passed": false,
+      "hits": {
+        "given": [
+          1,
+          1
+        ],
+        "raw": [
+          2,
+          1
+        ],
+        "sets": [
+          6,
+          1
+        ],
+        "must": [
+          1,
+          3
+        ],
+        "pair": [
+          9,
+          9
+        ],
+        "decoy": [
+          3,
+          3
+        ]
+      },
+      "stable": {
+        "given": 0,
+        "raw": 6,
+        "sets": 0,
+        "must": 1,
+        "pair": 12,
+        "decoy": 3
+      },
+      "transitions": {
+        "raw": [
+          0,
+          0
+        ],
+        "sets": [
+          0,
+          0
+        ]
+      },
+      "repairs": {
+        "raw": [
+          0,
+          0
+        ],
+        "sets": [
+          1,
+          0
+        ]
+      },
+      "partitions": [
+        {
+          "exact": 2,
+          "nontransitive": 0,
+          "false_merge": 0,
+          "false_split": 6,
+          "codes": [
+            "000",
+            "000",
+            "000",
+            "000",
+            "000",
+            "000",
+            "000",
+            "000"
+          ]
+        },
+        {
+          "exact": 2,
+          "nontransitive": 0,
+          "false_merge": 0,
+          "false_split": 6,
+          "codes": [
+            "000",
+            "000",
+            "000",
+            "000",
+            "000",
+            "000",
+            "000",
+            "000"
+          ]
+        }
+      ],
+      "all_correct": false
+    },
+    "tape": {
+      "copies": 7,
+      "p": 2,
+      "k": 1,
+      "joint": 0,
+      "choices": [
+        [
+          1,
+          1
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "control": false,
+      "passed": false,
+      "hits": {
+        "given": [
+          1,
+          1
+        ],
+        "raw": [
+          1,
+          6
+        ],
+        "sets": [
+          1,
+          1
+        ],
+        "must": [
+          3,
+          0
+        ],
+        "pair": [
+          7,
+          3
+        ],
+        "decoy": [
+          2,
+          0
+        ]
+      },
+      "stable": {
+        "given": 2,
+        "raw": 0,
+        "sets": 7,
+        "must": 0,
+        "pair": 4,
+        "decoy": 1
+      },
+      "transitions": {
+        "raw": [
+          0,
+          0
+        ],
+        "sets": [
+          0,
+          0
+        ]
+      },
+      "repairs": {
+        "raw": [
+          0,
+          1
+        ],
+        "sets": [
+          0,
+          0
+        ]
+      },
+      "partitions": [
+        {
+          "exact": 3,
+          "nontransitive": 2,
+          "false_merge": 6,
+          "false_split": 4,
+          "codes": [
+            "011",
+            "000",
+            "011",
+            "001",
+            "001",
+            "000",
+            "001",
+            "001"
+          ]
+        },
+        {
+          "exact": 0,
+          "nontransitive": 0,
+          "false_merge": 18,
+          "false_split": 0,
+          "codes": [
+            "111",
+            "111",
+            "111",
+            "111",
+            "111",
+            "111",
+            "111",
+            "111"
+          ]
+        }
+      ],
+      "all_correct": false
+    },
+    "scanner": {
+      "copies": 7,
+      "p": 3,
+      "k": 0,
+      "joint": 0,
+      "choices": [
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "control": false,
+      "passed": false,
+      "hits": {
+        "given": [
+          2,
+          0
+        ],
+        "raw": [
+          1,
+          1
+        ],
+        "sets": [
+          1,
+          6
+        ],
+        "must": [
+          3,
+          0
+        ],
+        "pair": [
+          8,
+          3
+        ],
+        "decoy": [
+          3,
+          0
+        ]
+      },
+      "stable": {
+        "given": 0,
+        "raw": 7,
+        "sets": 0,
+        "must": 0,
+        "pair": 3,
+        "decoy": 0
+      },
+      "transitions": {
+        "raw": [
+          0,
+          0
+        ],
+        "sets": [
+          0,
+          0
+        ]
+      },
+      "repairs": {
+        "raw": [
+          0,
+          0
+        ],
+        "sets": [
+          0,
+          1
+        ]
+      },
+      "partitions": [
+        {
+          "exact": 3,
+          "nontransitive": 1,
+          "false_merge": 4,
+          "false_split": 4,
+          "codes": [
+            "001",
+            "010",
+            "000",
+            "011",
+            "001",
+            "000",
+            "000",
+            "001"
+          ]
+        },
+        {
+          "exact": 0,
+          "nontransitive": 0,
+          "false_merge": 18,
+          "false_split": 0,
+          "codes": [
+            "111",
+            "111",
+            "111",
+            "111",
+            "111",
+            "111",
+            "111",
+            "111"
+          ]
+        }
+      ],
+      "all_correct": false
+    },
+    "alerts": {
+      "copies": 7,
+      "p": 2,
+      "k": 0,
+      "joint": 0,
+      "choices": [
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "control": false,
+      "passed": false,
+      "hits": {
+        "given": [
+          2,
+          0
+        ],
+        "raw": [
+          1,
+          1
+        ],
+        "sets": [
+          6,
+          1
+        ],
+        "must": [
+          3,
+          3
+        ],
+        "pair": [
+          9,
+          9
+        ],
+        "decoy": [
+          3,
+          3
+        ]
+      },
+      "stable": {
+        "given": 0,
+        "raw": 7,
+        "sets": 2,
+        "must": 3,
+        "pair": 12,
+        "decoy": 3
+      },
+      "transitions": {
+        "raw": [
+          0,
+          0
+        ],
+        "sets": [
+          0,
+          0
+        ]
+      },
+      "repairs": {
+        "raw": [
+          0,
+          0
+        ],
+        "sets": [
+          1,
+          0
+        ]
+      },
+      "partitions": [
+        {
+          "exact": 2,
+          "nontransitive": 0,
+          "false_merge": 0,
+          "false_split": 6,
+          "codes": [
+            "000",
+            "000",
+            "000",
+            "000",
+            "000",
+            "000",
+            "000",
+            "000"
+          ]
+        },
+        {
+          "exact": 2,
+          "nontransitive": 0,
+          "false_merge": 0,
+          "false_split": 6,
+          "codes": [
+            "000",
+            "000",
+            "000",
+            "000",
+            "000",
+            "000",
+            "000",
+            "000"
+          ]
+        }
+      ],
+      "all_correct": false
+    }
+  },
+  "baselines": {
+    "semantic0": {
+      "hits": {
+        "given": [
+          1,
+          1
+        ],
+        "raw": [
+          1,
+          1
+        ],
+        "sets": [
+          1,
+          1
+        ],
+        "must": [
+          3,
+          3
+        ],
+        "pair": [
+          9,
+          9
+        ],
+        "decoy": [
+          3,
+          3
+        ]
+      },
+      "stable": {
+        "given": 2,
+        "raw": 7,
+        "sets": 7,
+        "must": 3,
+        "pair": 12,
+        "decoy": 3
+      },
+      "transitions": {
+        "raw": [
+          0,
+          0
+        ],
+        "sets": [
+          0,
+          0
+        ]
+      },
+      "repairs": {
+        "raw": [
+          0,
+          0
+        ],
+        "sets": [
+          0,
+          0
+        ]
+      },
+      "partitions": [
+        {
+          "exact": 2,
+          "nontransitive": 0,
+          "false_merge": 0,
+          "false_split": 6,
+          "codes": [
+            "000",
+            "000",
+            "000",
+            "000",
+            "000",
+            "000",
+            "000",
+            "000"
+          ]
+        },
+        {
+          "exact": 2,
+          "nontransitive": 0,
+          "false_merge": 0,
+          "false_split": 6,
+          "codes": [
+            "000",
+            "000",
+            "000",
+            "000",
+            "000",
+            "000",
+            "000",
+            "000"
+          ]
+        }
+      ],
+      "all_correct": false
+    },
+    "semantic1": {
+      "hits": {
+        "given": [
+          1,
+          1
+        ],
+        "raw": [
+          6,
+          6
+        ],
+        "sets": [
+          6,
+          6
+        ],
+        "must": [
+          0,
+          0
+        ],
+        "pair": [
+          3,
+          3
+        ],
+        "decoy": [
+          0,
+          0
+        ]
+      },
+      "stable": {
+        "given": 2,
+        "raw": 7,
+        "sets": 7,
+        "must": 3,
+        "pair": 12,
+        "decoy": 3
+      },
+      "transitions": {
+        "raw": [
+          0,
+          0
+        ],
+        "sets": [
+          0,
+          0
+        ]
+      },
+      "repairs": {
+        "raw": [
+          1,
+          1
+        ],
+        "sets": [
+          1,
+          1
+        ]
+      },
+      "partitions": [
+        {
+          "exact": 0,
+          "nontransitive": 0,
+          "false_merge": 18,
+          "false_split": 0,
+          "codes": [
+            "111",
+            "111",
+            "111",
+            "111",
+            "111",
+            "111",
+            "111",
+            "111"
+          ]
+        },
+        {
+          "exact": 0,
+          "nontransitive": 0,
+          "false_merge": 18,
+          "false_split": 0,
+          "codes": [
+            "111",
+            "111",
+            "111",
+            "111",
+            "111",
+            "111",
+            "111",
+            "111"
+          ]
+        }
+      ],
+      "all_correct": false
+    },
+    "digit0": {
+      "hits": {
+        "given": [
+          1,
+          1
+        ],
+        "raw": [
+          1,
+          6
+        ],
+        "sets": [
+          1,
+          6
+        ],
+        "must": [
+          3,
+          0
+        ],
+        "pair": [
+          9,
+          3
+        ],
+        "decoy": [
+          3,
+          0
+        ]
+      },
+      "stable": {
+        "given": 0,
+        "raw": 0,
+        "sets": 0,
+        "must": 0,
+        "pair": 0,
+        "decoy": 0
+      },
+      "transitions": {
+        "raw": [
+          0,
+          0
+        ],
+        "sets": [
+          0,
+          0
+        ]
+      },
+      "repairs": {
+        "raw": [
+          0,
+          1
+        ],
+        "sets": [
+          0,
+          1
+        ]
+      },
+      "partitions": [
+        {
+          "exact": 2,
+          "nontransitive": 0,
+          "false_merge": 0,
+          "false_split": 6,
+          "codes": [
+            "000",
+            "000",
+            "000",
+            "000",
+            "000",
+            "000",
+            "000",
+            "000"
+          ]
+        },
+        {
+          "exact": 0,
+          "nontransitive": 0,
+          "false_merge": 18,
+          "false_split": 0,
+          "codes": [
+            "111",
+            "111",
+            "111",
+            "111",
+            "111",
+            "111",
+            "111",
+            "111"
+          ]
+        }
+      ],
+      "all_correct": false
+    },
+    "digit1": {
+      "hits": {
+        "given": [
+          1,
+          1
+        ],
+        "raw": [
+          6,
+          1
+        ],
+        "sets": [
+          6,
+          1
+        ],
+        "must": [
+          0,
+          3
+        ],
+        "pair": [
+          3,
+          9
+        ],
+        "decoy": [
+          0,
+          3
+        ]
+      },
+      "stable": {
+        "given": 0,
+        "raw": 0,
+        "sets": 0,
+        "must": 0,
+        "pair": 0,
+        "decoy": 0
+      },
+      "transitions": {
+        "raw": [
+          0,
+          0
+        ],
+        "sets": [
+          0,
+          0
+        ]
+      },
+      "repairs": {
+        "raw": [
+          1,
+          0
+        ],
+        "sets": [
+          1,
+          0
+        ]
+      },
+      "partitions": [
+        {
+          "exact": 0,
+          "nontransitive": 0,
+          "false_merge": 18,
+          "false_split": 0,
+          "codes": [
+            "111",
+            "111",
+            "111",
+            "111",
+            "111",
+            "111",
+            "111",
+            "111"
+          ]
+        },
+        {
+          "exact": 2,
+          "nontransitive": 0,
+          "false_merge": 0,
+          "false_split": 6,
+          "codes": [
+            "000",
+            "000",
+            "000",
+            "000",
+            "000",
+            "000",
+            "000",
+            "000"
+          ]
+        }
+      ],
+      "all_correct": false
+    }
+  }
+}
