@@ -225,6 +225,14 @@ remain literal, nonempty strings.
 | `BOUND` | a boundary in force was ratified by a human |
 | `APPEND` | no append-only record is deleted or renamed |
 
+Ordinary validation enforces every rule above. The separate diagnostic
+`python tools/validate.py --replay PR-20` compares two runs on copies of
+the selected corpus. One skips the artifact digest check and the other
+runs every rule. A replay can pass even when both runs find the same
+unrelated violations. Use ordinary validation to check the records.
+The [dated report](docs/shadowrule-replay-2026-12-14.md) describes the
+original experiment. Its general rule overrides are unavailable here.
+
 ## What is not machine-checked
 
 The validator checks structure and cross-references. It cannot check that a
