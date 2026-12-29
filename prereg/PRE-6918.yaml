@@ -1,0 +1,32 @@
+id: PRE-6918
+hypothesis: H-6918
+risk_class: routine
+risk_class_rationale: Offline synthetic loss tables. No model updates, live actions or external experiments.
+design: >-
+  All ordered four-row tables. Each row represents one equally likely
+  history with the same present view. Three columns are available
+  deterministic continuation policies. Each entry is 0, 1 or 2 with at
+  least one zero per row. All histories are known before compression.
+  At budgets of one, two and three labels, enumerate subsets of columns
+  with per-row best choices. Separately enumerate every assignment of a
+  column per history, charging its distinct column count. Compare the
+  minimum sum, minimum peak and smallest peak among sum minimizers.
+metrics:
+  - Count tables by smallest zero-loss label count and by budget and three optima.
+  - Count pairwise zero intersections without a common zero policy and strict mean versus peak conflicts per budget.
+  - Record all mismatches between the two enumerations.
+analysis_plan: >-
+  Support iff the 19^4 table census has both a pairwise trap and a
+  strict conflict (minimum peak below 2 but best peak at minimum sum
+  equal to 2) at some budget with zero algorithm discrepancies. Report
+  every budget including zeros. No sampling or real-world prevalence
+  inference. Formal results, hazard, display, intervention, time and
+  application examples are separate constructed checks.
+stop_conditions:
+  - Complete all 130321 tables or report incomplete. Preserve discrepancies and null outcomes.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown
