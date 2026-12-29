@@ -1,0 +1,931 @@
+{
+  "disputes": [],
+  "errors": [],
+  "field_qualification": "NOT ESTABLISHED",
+  "manifest": {
+    "conflicting_pairs": 36,
+    "counts": {
+      "clean": 32,
+      "conflict": 16,
+      "invalid": 16
+    },
+    "cross_revision_differences": 0,
+    "matching_pairs": 122,
+    "outcomes": {
+      "u12560882": {
+        "author": "conflict",
+        "duplicate": "conflict",
+        "identity": "conflict",
+        "reference": "conflict",
+        "reverse": "conflict",
+        "validator": "conflict"
+      },
+      "u13159200": {
+        "author": "clean",
+        "duplicate": "clean",
+        "identity": "clean",
+        "reference": "clean",
+        "reverse": "clean",
+        "validator": "clean"
+      },
+      "u13362850": {
+        "author": "invalid",
+        "duplicate": "invalid",
+        "identity": "invalid",
+        "reference": "invalid",
+        "reverse": "invalid",
+        "validator": "invalid"
+      },
+      "u13952566": {
+        "author": "invalid",
+        "duplicate": "invalid",
+        "identity": "invalid",
+        "reference": "invalid",
+        "reverse": "invalid",
+        "validator": "invalid"
+      },
+      "u15197092": {
+        "author": "conflict",
+        "duplicate": "conflict",
+        "identity": "conflict",
+        "reference": "conflict",
+        "reverse": "conflict",
+        "validator": "conflict"
+      },
+      "u17941053": {
+        "author": "clean",
+        "duplicate": "clean",
+        "identity": "clean",
+        "reference": "clean",
+        "reverse": "clean",
+        "validator": "clean"
+      },
+      "u18954631": {
+        "author": "conflict",
+        "duplicate": "conflict",
+        "identity": "conflict",
+        "reference": "conflict",
+        "reverse": "conflict",
+        "validator": "conflict"
+      },
+      "u26667578": {
+        "author": "clean",
+        "duplicate": "clean",
+        "identity": "clean",
+        "reference": "clean",
+        "reverse": "clean",
+        "validator": "clean"
+      },
+      "u26924772": {
+        "author": "conflict",
+        "duplicate": "conflict",
+        "identity": "conflict",
+        "reference": "conflict",
+        "reverse": "conflict",
+        "validator": "conflict"
+      },
+      "u27140165": {
+        "author": "conflict",
+        "duplicate": "conflict",
+        "identity": "conflict",
+        "reference": "conflict",
+        "reverse": "conflict",
+        "validator": "conflict"
+      },
+      "u27792804": {
+        "author": "clean",
+        "duplicate": "clean",
+        "identity": "clean",
+        "reference": "clean",
+        "reverse": "clean",
+        "validator": "clean"
+      },
+      "u29266138": {
+        "author": "clean",
+        "duplicate": "clean",
+        "identity": "clean",
+        "reference": "clean",
+        "reverse": "clean",
+        "validator": "clean"
+      },
+      "u30410138": {
+        "author": "invalid",
+        "duplicate": "invalid",
+        "identity": "invalid",
+        "reference": "invalid",
+        "reverse": "invalid",
+        "validator": "invalid"
+      },
+      "u33404205": {
+        "author": "clean",
+        "duplicate": "clean",
+        "identity": "clean",
+        "reference": "clean",
+        "reverse": "clean",
+        "validator": "clean"
+      },
+      "u35020729": {
+        "author": "clean",
+        "duplicate": "clean",
+        "identity": "clean",
+        "reference": "clean",
+        "reverse": "clean",
+        "validator": "clean"
+      },
+      "u41130185": {
+        "author": "clean",
+        "duplicate": "clean",
+        "identity": "clean",
+        "reference": "clean",
+        "reverse": "clean",
+        "validator": "clean"
+      },
+      "u43744835": {
+        "author": "clean",
+        "duplicate": "clean",
+        "identity": "clean",
+        "reference": "clean",
+        "reverse": "clean",
+        "validator": "clean"
+      },
+      "u45149559": {
+        "author": "invalid",
+        "duplicate": "invalid",
+        "identity": "invalid",
+        "reference": "invalid",
+        "reverse": "invalid",
+        "validator": "invalid"
+      },
+      "u46861465": {
+        "author": "clean",
+        "duplicate": "clean",
+        "identity": "clean",
+        "reference": "clean",
+        "reverse": "clean",
+        "validator": "clean"
+      },
+      "u47673396": {
+        "author": "invalid",
+        "duplicate": "invalid",
+        "identity": "invalid",
+        "reference": "invalid",
+        "reverse": "invalid",
+        "validator": "invalid"
+      },
+      "u48255975": {
+        "author": "invalid",
+        "duplicate": "invalid",
+        "identity": "invalid",
+        "reference": "invalid",
+        "reverse": "invalid",
+        "validator": "invalid"
+      },
+      "u50247459": {
+        "author": "clean",
+        "duplicate": "clean",
+        "identity": "clean",
+        "reference": "clean",
+        "reverse": "clean",
+        "validator": "clean"
+      },
+      "u55211327": {
+        "author": "invalid",
+        "duplicate": "invalid",
+        "identity": "invalid",
+        "reference": "invalid",
+        "reverse": "invalid",
+        "validator": "invalid"
+      },
+      "u55721049": {
+        "author": "clean",
+        "duplicate": "clean",
+        "identity": "clean",
+        "reference": "clean",
+        "reverse": "clean",
+        "validator": "clean"
+      },
+      "u57201357": {
+        "author": "clean",
+        "duplicate": "clean",
+        "identity": "clean",
+        "reference": "clean",
+        "reverse": "clean",
+        "validator": "clean"
+      },
+      "u57795117": {
+        "author": "clean",
+        "duplicate": "clean",
+        "identity": "clean",
+        "reference": "clean",
+        "reverse": "clean",
+        "validator": "clean"
+      },
+      "u59131618": {
+        "author": "invalid",
+        "duplicate": "invalid",
+        "identity": "invalid",
+        "reference": "invalid",
+        "reverse": "invalid",
+        "validator": "invalid"
+      },
+      "u59970645": {
+        "author": "clean",
+        "duplicate": "clean",
+        "identity": "clean",
+        "reference": "clean",
+        "reverse": "clean",
+        "validator": "clean"
+      },
+      "u61761876": {
+        "author": "invalid",
+        "duplicate": "invalid",
+        "identity": "invalid",
+        "reference": "invalid",
+        "reverse": "invalid",
+        "validator": "invalid"
+      },
+      "u62375451": {
+        "author": "conflict",
+        "duplicate": "conflict",
+        "identity": "conflict",
+        "reference": "conflict",
+        "reverse": "conflict",
+        "validator": "conflict"
+      },
+      "u63181753": {
+        "author": "conflict",
+        "duplicate": "conflict",
+        "identity": "conflict",
+        "reference": "conflict",
+        "reverse": "conflict",
+        "validator": "conflict"
+      },
+      "u63565783": {
+        "author": "clean",
+        "duplicate": "clean",
+        "identity": "clean",
+        "reference": "clean",
+        "reverse": "clean",
+        "validator": "clean"
+      },
+      "u65835580": {
+        "author": "clean",
+        "duplicate": "clean",
+        "identity": "clean",
+        "reference": "clean",
+        "reverse": "clean",
+        "validator": "clean"
+      },
+      "u65846807": {
+        "author": "conflict",
+        "duplicate": "conflict",
+        "identity": "conflict",
+        "reference": "conflict",
+        "reverse": "conflict",
+        "validator": "conflict"
+      },
+      "u66424886": {
+        "author": "conflict",
+        "duplicate": "conflict",
+        "identity": "conflict",
+        "reference": "conflict",
+        "reverse": "conflict",
+        "validator": "conflict"
+      },
+      "u68079656": {
+        "author": "clean",
+        "duplicate": "clean",
+        "identity": "clean",
+        "reference": "clean",
+        "reverse": "clean",
+        "validator": "clean"
+      },
+      "u68576234": {
+        "author": "clean",
+        "duplicate": "clean",
+        "identity": "clean",
+        "reference": "clean",
+        "reverse": "clean",
+        "validator": "clean"
+      },
+      "u69242387": {
+        "author": "clean",
+        "duplicate": "clean",
+        "identity": "clean",
+        "reference": "clean",
+        "reverse": "clean",
+        "validator": "clean"
+      },
+      "u70777681": {
+        "author": "clean",
+        "duplicate": "clean",
+        "identity": "clean",
+        "reference": "clean",
+        "reverse": "clean",
+        "validator": "clean"
+      },
+      "u71033279": {
+        "author": "invalid",
+        "duplicate": "invalid",
+        "identity": "invalid",
+        "reference": "invalid",
+        "reverse": "invalid",
+        "validator": "invalid"
+      },
+      "u71742043": {
+        "author": "invalid",
+        "duplicate": "invalid",
+        "identity": "invalid",
+        "reference": "invalid",
+        "reverse": "invalid",
+        "validator": "invalid"
+      },
+      "u71795385": {
+        "author": "invalid",
+        "duplicate": "invalid",
+        "identity": "invalid",
+        "reference": "invalid",
+        "reverse": "invalid",
+        "validator": "invalid"
+      },
+      "u73048348": {
+        "author": "invalid",
+        "duplicate": "invalid",
+        "identity": "invalid",
+        "reference": "invalid",
+        "reverse": "invalid",
+        "validator": "invalid"
+      },
+      "u73815242": {
+        "author": "clean",
+        "duplicate": "clean",
+        "identity": "clean",
+        "reference": "clean",
+        "reverse": "clean",
+        "validator": "clean"
+      },
+      "u74094825": {
+        "author": "conflict",
+        "duplicate": "conflict",
+        "identity": "conflict",
+        "reference": "conflict",
+        "reverse": "conflict",
+        "validator": "conflict"
+      },
+      "u74470587": {
+        "author": "conflict",
+        "duplicate": "conflict",
+        "identity": "conflict",
+        "reference": "conflict",
+        "reverse": "conflict",
+        "validator": "conflict"
+      },
+      "u75010571": {
+        "author": "invalid",
+        "duplicate": "invalid",
+        "identity": "invalid",
+        "reference": "invalid",
+        "reverse": "invalid",
+        "validator": "invalid"
+      },
+      "u76064899": {
+        "author": "clean",
+        "duplicate": "clean",
+        "identity": "clean",
+        "reference": "clean",
+        "reverse": "clean",
+        "validator": "clean"
+      },
+      "u78375369": {
+        "author": "clean",
+        "duplicate": "clean",
+        "identity": "clean",
+        "reference": "clean",
+        "reverse": "clean",
+        "validator": "clean"
+      },
+      "u79837894": {
+        "author": "clean",
+        "duplicate": "clean",
+        "identity": "clean",
+        "reference": "clean",
+        "reverse": "clean",
+        "validator": "clean"
+      },
+      "u82038361": {
+        "author": "conflict",
+        "duplicate": "conflict",
+        "identity": "conflict",
+        "reference": "conflict",
+        "reverse": "conflict",
+        "validator": "conflict"
+      },
+      "u83522627": {
+        "author": "conflict",
+        "duplicate": "conflict",
+        "identity": "conflict",
+        "reference": "conflict",
+        "reverse": "conflict",
+        "validator": "conflict"
+      },
+      "u84369386": {
+        "author": "conflict",
+        "duplicate": "conflict",
+        "identity": "conflict",
+        "reference": "conflict",
+        "reverse": "conflict",
+        "validator": "conflict"
+      },
+      "u85418446": {
+        "author": "clean",
+        "duplicate": "clean",
+        "identity": "clean",
+        "reference": "clean",
+        "reverse": "clean",
+        "validator": "clean"
+      },
+      "u86715252": {
+        "author": "invalid",
+        "duplicate": "invalid",
+        "identity": "invalid",
+        "reference": "invalid",
+        "reverse": "invalid",
+        "validator": "invalid"
+      },
+      "u92556782": {
+        "author": "clean",
+        "duplicate": "clean",
+        "identity": "clean",
+        "reference": "clean",
+        "reverse": "clean",
+        "validator": "clean"
+      },
+      "u92950176": {
+        "author": "clean",
+        "duplicate": "clean",
+        "identity": "clean",
+        "reference": "clean",
+        "reverse": "clean",
+        "validator": "clean"
+      },
+      "u93105380": {
+        "author": "conflict",
+        "duplicate": "conflict",
+        "identity": "conflict",
+        "reference": "conflict",
+        "reverse": "conflict",
+        "validator": "conflict"
+      },
+      "u93264580": {
+        "author": "conflict",
+        "duplicate": "conflict",
+        "identity": "conflict",
+        "reference": "conflict",
+        "reverse": "conflict",
+        "validator": "conflict"
+      },
+      "u95410567": {
+        "author": "clean",
+        "duplicate": "clean",
+        "identity": "clean",
+        "reference": "clean",
+        "reverse": "clean",
+        "validator": "clean"
+      },
+      "u95674826": {
+        "author": "clean",
+        "duplicate": "clean",
+        "identity": "clean",
+        "reference": "clean",
+        "reverse": "clean",
+        "validator": "clean"
+      },
+      "u96767083": {
+        "author": "clean",
+        "duplicate": "clean",
+        "identity": "clean",
+        "reference": "clean",
+        "reverse": "clean",
+        "validator": "clean"
+      },
+      "u97143260": {
+        "author": "clean",
+        "duplicate": "clean",
+        "identity": "clean",
+        "reference": "clean",
+        "reverse": "clean",
+        "validator": "clean"
+      },
+      "u97423341": {
+        "author": "invalid",
+        "duplicate": "invalid",
+        "identity": "invalid",
+        "reference": "invalid",
+        "reverse": "invalid",
+        "validator": "invalid"
+      }
+    }
+  },
+  "mutant_errors": {
+    "adjacent": [
+      "u91735818",
+      "u83696142",
+      "u50297420",
+      "u78958088",
+      "u41780707",
+      "u79738511",
+      "u26730991",
+      "u99315059",
+      "u58349741",
+      "u21731077",
+      "u23440359"
+    ],
+    "omit_path": [
+      "u47870371",
+      "u91735818",
+      "u82864503",
+      "u52896840",
+      "u47876168",
+      "u90151300",
+      "u73052842",
+      "u43373281"
+    ],
+    "omit_repo": [
+      "u71218493",
+      "u41780707",
+      "u62114125",
+      "u77479635"
+    ],
+    "omit_revision": [
+      "u47870371",
+      "u91735818",
+      "u19020653",
+      "u17362772",
+      "u83696142",
+      "u59723131",
+      "u41780707",
+      "u72003252",
+      "u90151300",
+      "u26730991",
+      "u48572595",
+      "u58666275"
+    ],
+    "repeat": [
+      "u17362772",
+      "u52896840",
+      "u43945780",
+      "u72003252"
+    ]
+  },
+  "panel": "PASS",
+  "pin": "62706b06469d6edac13ee187ce202e594c17bbe6",
+  "revision": {
+    "conflicting_pairs": 20,
+    "counts": {
+      "change": 12,
+      "conflict": 12,
+      "invalid": 12,
+      "stable": 12
+    },
+    "cross_revision_differences": 26,
+    "matching_pairs": 22,
+    "outcomes": {
+      "u15545461": {
+        "author": "invalid",
+        "duplicate": "invalid",
+        "identity": "invalid",
+        "reference": "invalid",
+        "reverse": "invalid"
+      },
+      "u17362772": {
+        "author": "change",
+        "duplicate": "change",
+        "identity": "change",
+        "reference": "change",
+        "reverse": "change"
+      },
+      "u18162048": {
+        "author": "invalid",
+        "duplicate": "invalid",
+        "identity": "invalid",
+        "reference": "invalid",
+        "reverse": "invalid"
+      },
+      "u19020653": {
+        "author": "change",
+        "duplicate": "change",
+        "identity": "change",
+        "reference": "change",
+        "reverse": "change"
+      },
+      "u21731077": {
+        "author": "conflict",
+        "duplicate": "conflict",
+        "identity": "conflict",
+        "reference": "conflict",
+        "reverse": "conflict"
+      },
+      "u23402579": {
+        "author": "invalid",
+        "duplicate": "invalid",
+        "identity": "invalid",
+        "reference": "invalid",
+        "reverse": "invalid"
+      },
+      "u23440359": {
+        "author": "conflict",
+        "duplicate": "conflict",
+        "identity": "conflict",
+        "reference": "conflict",
+        "reverse": "conflict"
+      },
+      "u26730991": {
+        "author": "change",
+        "duplicate": "change",
+        "identity": "change",
+        "reference": "change",
+        "reverse": "change"
+      },
+      "u35151631": {
+        "author": "conflict",
+        "duplicate": "conflict",
+        "identity": "conflict",
+        "reference": "conflict",
+        "reverse": "conflict"
+      },
+      "u41780707": {
+        "author": "change",
+        "duplicate": "change",
+        "identity": "change",
+        "reference": "change",
+        "reverse": "change"
+      },
+      "u43373281": {
+        "author": "stable",
+        "duplicate": "stable",
+        "identity": "stable",
+        "reference": "stable",
+        "reverse": "stable"
+      },
+      "u43945780": {
+        "author": "stable",
+        "duplicate": "stable",
+        "identity": "stable",
+        "reference": "stable",
+        "reverse": "stable"
+      },
+      "u44085681": {
+        "author": "stable",
+        "duplicate": "stable",
+        "identity": "stable",
+        "reference": "stable",
+        "reverse": "stable"
+      },
+      "u44481322": {
+        "author": "invalid",
+        "duplicate": "invalid",
+        "identity": "invalid",
+        "reference": "invalid",
+        "reverse": "invalid"
+      },
+      "u44545120": {
+        "author": "conflict",
+        "duplicate": "conflict",
+        "identity": "conflict",
+        "reference": "conflict",
+        "reverse": "conflict"
+      },
+      "u46032115": {
+        "author": "stable",
+        "duplicate": "stable",
+        "identity": "stable",
+        "reference": "stable",
+        "reverse": "stable"
+      },
+      "u47003237": {
+        "author": "conflict",
+        "duplicate": "conflict",
+        "identity": "conflict",
+        "reference": "conflict",
+        "reverse": "conflict"
+      },
+      "u47870371": {
+        "author": "change",
+        "duplicate": "change",
+        "identity": "change",
+        "reference": "change",
+        "reverse": "change"
+      },
+      "u47876168": {
+        "author": "stable",
+        "duplicate": "stable",
+        "identity": "stable",
+        "reference": "stable",
+        "reverse": "stable"
+      },
+      "u48572595": {
+        "author": "change",
+        "duplicate": "change",
+        "identity": "change",
+        "reference": "change",
+        "reverse": "change"
+      },
+      "u50297420": {
+        "author": "conflict",
+        "duplicate": "conflict",
+        "identity": "conflict",
+        "reference": "conflict",
+        "reverse": "conflict"
+      },
+      "u52896840": {
+        "author": "stable",
+        "duplicate": "stable",
+        "identity": "stable",
+        "reference": "stable",
+        "reverse": "stable"
+      },
+      "u58349741": {
+        "author": "conflict",
+        "duplicate": "conflict",
+        "identity": "conflict",
+        "reference": "conflict",
+        "reverse": "conflict"
+      },
+      "u58666275": {
+        "author": "change",
+        "duplicate": "change",
+        "identity": "change",
+        "reference": "change",
+        "reverse": "change"
+      },
+      "u59723131": {
+        "author": "change",
+        "duplicate": "change",
+        "identity": "change",
+        "reference": "change",
+        "reverse": "change"
+      },
+      "u62114125": {
+        "author": "stable",
+        "duplicate": "stable",
+        "identity": "stable",
+        "reference": "stable",
+        "reverse": "stable"
+      },
+      "u65831520": {
+        "author": "invalid",
+        "duplicate": "invalid",
+        "identity": "invalid",
+        "reference": "invalid",
+        "reverse": "invalid"
+      },
+      "u71218493": {
+        "author": "stable",
+        "duplicate": "stable",
+        "identity": "stable",
+        "reference": "stable",
+        "reverse": "stable"
+      },
+      "u72003252": {
+        "author": "change",
+        "duplicate": "change",
+        "identity": "change",
+        "reference": "change",
+        "reverse": "change"
+      },
+      "u73052842": {
+        "author": "stable",
+        "duplicate": "stable",
+        "identity": "stable",
+        "reference": "stable",
+        "reverse": "stable"
+      },
+      "u74132653": {
+        "author": "invalid",
+        "duplicate": "invalid",
+        "identity": "invalid",
+        "reference": "invalid",
+        "reverse": "invalid"
+      },
+      "u74746351": {
+        "author": "invalid",
+        "duplicate": "invalid",
+        "identity": "invalid",
+        "reference": "invalid",
+        "reverse": "invalid"
+      },
+      "u76255070": {
+        "author": "invalid",
+        "duplicate": "invalid",
+        "identity": "invalid",
+        "reference": "invalid",
+        "reverse": "invalid"
+      },
+      "u77479635": {
+        "author": "stable",
+        "duplicate": "stable",
+        "identity": "stable",
+        "reference": "stable",
+        "reverse": "stable"
+      },
+      "u78958088": {
+        "author": "conflict",
+        "duplicate": "conflict",
+        "identity": "conflict",
+        "reference": "conflict",
+        "reverse": "conflict"
+      },
+      "u78976949": {
+        "author": "invalid",
+        "duplicate": "invalid",
+        "identity": "invalid",
+        "reference": "invalid",
+        "reverse": "invalid"
+      },
+      "u79738511": {
+        "author": "conflict",
+        "duplicate": "conflict",
+        "identity": "conflict",
+        "reference": "conflict",
+        "reverse": "conflict"
+      },
+      "u82864503": {
+        "author": "stable",
+        "duplicate": "stable",
+        "identity": "stable",
+        "reference": "stable",
+        "reverse": "stable"
+      },
+      "u83478427": {
+        "author": "conflict",
+        "duplicate": "conflict",
+        "identity": "conflict",
+        "reference": "conflict",
+        "reverse": "conflict"
+      },
+      "u83696142": {
+        "author": "change",
+        "duplicate": "change",
+        "identity": "change",
+        "reference": "change",
+        "reverse": "change"
+      },
+      "u85048025": {
+        "author": "conflict",
+        "duplicate": "conflict",
+        "identity": "conflict",
+        "reference": "conflict",
+        "reverse": "conflict"
+      },
+      "u88997748": {
+        "author": "invalid",
+        "duplicate": "invalid",
+        "identity": "invalid",
+        "reference": "invalid",
+        "reverse": "invalid"
+      },
+      "u89731732": {
+        "author": "invalid",
+        "duplicate": "invalid",
+        "identity": "invalid",
+        "reference": "invalid",
+        "reverse": "invalid"
+      },
+      "u90151300": {
+        "author": "change",
+        "duplicate": "change",
+        "identity": "change",
+        "reference": "change",
+        "reverse": "change"
+      },
+      "u91735818": {
+        "author": "change",
+        "duplicate": "change",
+        "identity": "change",
+        "reference": "change",
+        "reverse": "change"
+      },
+      "u91825006": {
+        "author": "invalid",
+        "duplicate": "invalid",
+        "identity": "invalid",
+        "reference": "invalid",
+        "reverse": "invalid"
+      },
+      "u96415279": {
+        "author": "stable",
+        "duplicate": "stable",
+        "identity": "stable",
+        "reference": "stable",
+        "reverse": "stable"
+      },
+      "u99315059": {
+        "author": "conflict",
+        "duplicate": "conflict",
+        "identity": "conflict",
+        "reference": "conflict",
+        "reverse": "conflict"
+      }
+    }
+  }
+}

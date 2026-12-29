@@ -1,0 +1,31 @@
+name: shadowrule-step3
+on:
+  pull_request:
+    paths:
+      - 'calibration/revision_identity/**'
+      - 'hypotheses/H-8321.yaml'
+      - 'prereg/PRE-8321.yaml'
+      - 'results/RES-8321.yaml'
+      - 'tests/test_revision_identity.py'
+      - '.github/workflows/shadowrule-step3.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  blind-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r tools/requirements.txt
+      - run: python -m pytest -q tests/test_revision_identity.py
+      - run: python -m calibration.revision_identity.score
+      - run: python -m calibration.revision_identity.attack
+      - run: python tools/verify_artifacts.py results/RES-8321.yaml --artifact-root .

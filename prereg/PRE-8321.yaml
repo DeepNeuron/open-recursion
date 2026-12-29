@@ -1,0 +1,31 @@
+id: PRE-8321
+hypothesis: H-8321
+risk_class: routine
+risk_class_rationale: Offline read-only record diagnostics and fixed synthetic fixtures. No change to binding validation or permissions.
+design: >-
+  See calibration/revision_identity/protocol.md. A fresh-context agent
+  authors the panel from a contract without seeing the implementation.
+  Freeze before the evaluator opens the panel. Observe newly introduced
+  main records from 2026-12-30T00:00:00Z inclusive through
+  2027-01-29T00:00:00Z exclusive using first-parent commit times.
+  Pin PR-20 and result schemas to 62706b06469d6edac13ee187ce202e594c17bbe6.
+metrics:
+  - Exact labels, manifest eligibility, same-path pair counts, order invariance, mutant detection, independent relational cross-check and revision lookup controls.
+  - Prospective result counts, schema exclusions, comparison opportunities, rule disagreements and independent adjudication coverage.
+analysis_plan: >-
+  Require agreement on every case for panel support. Separate blind panel
+  performance, retrospective diagnostics and prospective observation.
+  No pooling. No field inference from a zero denominator. Use the fixed
+  prospective support thresholds in the protocol. No automatic promotion.
+stop_conditions:
+  - Freeze once and preserve the first outcome. No label edits, retries for credit or sample increases.
+  - Stop at the fixed cutoff even under low exposure. Missing history, disputed labels and incomplete reference evidence withhold a positive conclusion.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-28'
+  limitation_origin: unknown
+  notes: >-
+    Authorship requested before this commit. Criteria committed before the
+    evaluator opened the fixtures and before prospective observation.
