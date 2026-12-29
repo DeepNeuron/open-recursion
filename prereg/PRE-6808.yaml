@@ -1,0 +1,34 @@
+id: PRE-6808
+hypothesis: H-6808
+risk_class: routine
+risk_class_rationale: >-
+  Offline synthetic decision tables and mathematical verification only.
+  No live models, personal records, training or operational authority.
+design: >-
+  Four indexed cases each allow a nonempty subset of three actions.
+  Cross all 7^4 ordered panels with all 15 partitions of the cases.
+  Compare the minimum number of exceptions for k = 1, 2, 3 reusable
+  labels per class. Check minimum k at global exception budgets 0 and 1.
+  Separately start with one shared class and cross every panel with
+  every sublibrary of the seven nonconstant binary cuts up to complement.
+  Record the minimum number of nonadaptive questions restoring zero-error
+  deterministic choice or impossibility. Count pairwise false reassurance.
+metrics:
+  - Exact disagreements per row, class-capacity histograms and changes under one exception.
+  - Minimum question histogram including impossible, and panels with all pairs compatible but empty joint intersection.
+analysis_plan: >-
+  Compare direct assignments with per-class maximum coverage, then
+  compare direct partition refinement with splitting inclusion-minimal
+  conflicting subsets. Prove the criteria in Lean, attack unanimous
+  transcripts, pairwise consistency, arbitrary-size obstructions,
+  wrong labels, redundant questions and unmeasurable repairs. Keep
+  label capacity distinct from available information. Treat a clean
+  panel as compatibility only. No empirical frequency inference.
+stop_conditions:
+  - Keep failed and null checks. No change of objectives after starting or inference about real sponsors or evaluators.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-28"
+  limitation_origin: unknown

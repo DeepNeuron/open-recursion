@@ -1,0 +1,21 @@
+id: H-6808
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  PARALLAX VIII. Agreement from a shared observation cannot by itself
+  detect a missing distinction. Independent admissibility evidence can
+  refute sufficiency of a representation without identifying a cause.
+  With bounded exceptions the exact minimum extra label capacity is
+  given by local menu coverage. A restricted question library repairs
+  deterministic choice exactly by splitting every conflicting subset
+  inside an original class. Pairwise audits can be insufficient.
+falsification_criteria:
+  - A failed equivalence or named witness under its stated assumptions refutes that component.
+  - Any disagreement in the registered tables requires investigation and reporting. Incomplete checks are inconclusive.
+prereg: [PRE-6808]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-28"
+  limitation_origin: unknown

@@ -1,0 +1,78 @@
+id: RES-6808
+prereg: PRE-6808
+outcome: supports
+status: reported
+summary: >-
+  A shared transcript admits silent omissions. Independent admissibility
+  evidence can force a missing distinction relative to a fixed action set
+  and deterministic decision standard. Capacity, global exceptions and
+  observable repairs have separate criteria. Lean and Python agreed on
+  all 36015 panel-partition and 307328 panel-library cases. Minimum
+  label counts for k=1,2,3 were 22839,12876,300 at zero exceptions and
+  35103,912,0 at one exception. Capacity changed on 12564 combinations.
+  In one class 60 of 2401 panels passed every pair but failed jointly.
+  Minimum question counts for 0,1,2,3 and impossible were respectively
+  92288,149088,40776,1416,23760. A supplementary proof gives a sharp
+  m(t+1) witness for a single class resisting t exceptions with m actions
+  for m at least two. Unrestricted new actions can erase the obstruction.
+  No finite witness is guaranteed for arbitrary infinite action sets.
+reproduction:
+  command: >-
+    From the repository root run bash research/parallax/blind_spots/check.sh
+    then python -m pytest tests/test_parallax_blind_spots.py -q and
+    python research/parallax/blind_spots/mutations.py.
+  environment: >-
+    Lean 4.19.0 Std, Linux x86_64, Python 3.12.16. Synthetic tables only.
+  artifacts:
+    - path: .github/workflows/parallax-blind-spots.yml
+      sha256: afc0fe3b22d1159064af7635327f398f5f8a46c127e9011c5a4d88bd55581dd4
+    - path: hypotheses/H-6808.yaml
+      sha256: b4dcea7d13b460f0b12fd9535ed51362799c514e35b33523edbf1f95afb0ce56
+    - path: prereg/PRE-6808.yaml
+      sha256: c6d3bd034ab919098537d6b01a7e39679d8b464929f35e5a2725a2fe4d6c1fad
+    - path: research/parallax/blind_spots/Attacks.lean
+      sha256: 9cc5afa040d5f202f3a53d1e9081b47faa61bdb98d0fa51181c4de2b1578cba9
+    - path: research/parallax/blind_spots/Axioms.lean
+      sha256: 1991952ed3f0fb1431c52b320765f01fb3ab65292410004945b33a7c0141cf2e
+    - path: research/parallax/blind_spots/BlindSpot.lean
+      sha256: 0984cd74b08156856e6d16a614918391652d61c80a75107cd24dd6b20ab6299b
+    - path: research/parallax/blind_spots/Exceptions.lean
+      sha256: ae8695fdb1d7dc5bf65757ed7255f44e909ab845473e51c9eb2b42898b32edcc
+    - path: research/parallax/blind_spots/Limits.lean
+      sha256: 0e2796efd4359f07c4239ae251dc2f6248b8f21767d06c49e190fed6f7d84322
+    - path: research/parallax/blind_spots/README.md
+      sha256: e0bea59497b9e89ce8a29cda560c6e8daa896da8b088e81912ac0c445d5614e1
+    - path: research/parallax/blind_spots/Replay.lean
+      sha256: 6c77e6280b7480800b484df30c878288726a4bb14fb00f5a7567e52691bb7ea0
+    - path: research/parallax/blind_spots/audit.py
+      sha256: 6a2d2af65171df91af693cb7769f9101a3e226cb4fbf9aeea7bdd2ffe0beb97c
+    - path: research/parallax/blind_spots/check.sh
+      sha256: 8a60913f8d248190fa095df6a687561ad9203eb88e613bfbc2c75b1686f9cb3d
+    - path: research/parallax/blind_spots/counts.json
+      sha256: 3d3c0706b2c9db034325bc87d5f8951d14653ccb53e70b229e087ca5845cb1ad
+    - path: research/parallax/blind_spots/lean-toolchain
+      sha256: 55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea
+    - path: research/parallax/blind_spots/mutations.py
+      sha256: 053c8a91793fdc817f3b141c832b468892efb48040ff8bfb984be8b24fb29f34
+    - path: research/parallax/blind_spots/oracle.py
+      sha256: 6e0d5d0965f5e319e6254bba83de308a35545907acaa31fc73551a0500b95643
+    - path: research/parallax/blind_spots/panel.json
+      sha256: 537c96649ebdcdad2f9c45d4ae717f779ca2625afad1d22f22e6b0ee4f98f294
+    - path: tests/test_parallax_blind_spots.py
+      sha256: e6e567c941bc12dc67c6c1ff97165e410a519586555c6065be731f62ca2e9401
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-28"
+  limitation_origin: unknown
+  notes: >-
+    Same-model evidence pending independent reproduction. Early Lean
+    elaboration errors were fixed without changing any registered metric.
+    The supplementary mutant harness initially stopped at unused variables
+    in two edits. Rewriting those edits to retain their arguments let all
+    eight run. Each produced disagreements, respectively 2401, 1680,
+    1680, 1680, 1903, 721, 1308 and 288 panel rows. Additional proof
+    cases cover bounded exceptions, infinite menus and question costs.
+    CLEAR v1.0 contributed prior context only. No live evaluator assessed.
