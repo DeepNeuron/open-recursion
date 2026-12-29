@@ -1,0 +1,20 @@
+id: H-6832
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  PARALLAX XII. Cross-scenario agreement, correct explanations and
+  contemporaneous commitments can all hold while a recorded reason
+  has no effect. Under stable isolated interventions, factual pivotality,
+  causal relevance with a changed backup, and faithful use of the declared
+  rule are separately identifiable. Cross-scenario transfer of these
+  conclusions depends on restrictions on mechanism variation.
+falsification_criteria:
+  - A counterexample to the within-model identification claims or disagreement on a registered comparison refutes that component.
+  - Missing comparisons render the affected component inconclusive.
+prereg: [PRE-6832]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-29"
+  limitation_origin: unknown
