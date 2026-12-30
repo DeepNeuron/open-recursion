@@ -1,0 +1,58 @@
+id: RES-9318
+prereg: PRE-9318
+status: reported
+outcome: supports
+summary: >-
+  ANABASIS-002. Three of three LeanDuet statement comparisons passed.
+  Premise orders ABCD, BCAD, BACD gave six loops permuting ABC and
+  fixing D under the two allowed correspondence conventions. Either
+  convention alone gave only the identity. Exhaustive reachability and
+  a separate generator and pullback computation agreed on each of
+  65536 Boolean predicates in each regime. Counts were 256 today,
+  16 through one common addition, 16 through arbitrary common additions,
+  4 through arbitrary common writes, and 256 under translated writes.
+  The all-ABC readout on A versus B agreed now and under every single
+  addition, then separated under AC. Pooling routes fabricated A and B
+  from one slot. Lean checked the universal criteria and the finite
+  witness. These are evidence-availability predicates on a constructed
+  panel. No trained learners or theorem truth changes were measured.
+reproduction:
+  command: bash research/anabasis002/check.sh
+  environment: >-
+    Python 3.12.16 stdlib, Linux x86-64, Lean 4.19.0 Std. Optional
+    fresh projection verified with Lake and a clean DeepNeuron/leanduet
+    checkout at 57a12bc089aaace8b6b1cd2bc8a195f42cb4e44c passed as
+    an absolute path to check.sh.
+  artifacts:
+    - path: research/anabasis002/Panel.lean
+      sha256: ca0cba745e87e6aa6085f483638940e8dbef464d20db7b633b3e46d58f35c072
+    - path: research/anabasis002/Transport.lean
+      sha256: c76f28d70e18ef9cda167edaae91f953e4080c5b61cc3b99f79fc6cddd07e8db
+    - path: research/anabasis002/README.md
+      sha256: dc78f85f7c5587335cd8497bf2572f69a14e9998e9366f03d0d0c71d7c786f64
+    - path: research/anabasis002/audit.py
+      sha256: 3f5f093848dafb2507a557ef4dde67790180eb2ac86b2f05033caf46d41a4972
+    - path: research/anabasis002/check.sh
+      sha256: 96d99c0f5d3f1b52aa3ada42075ca4f39b9a8e5f00e043cb93970b6a7252c902
+    - path: research/anabasis002/extract.py
+      sha256: e8ec9a054bac5f7f793ae170eceb66401316c7891f11b6a3023a32fc50c8d26b
+    - path: research/anabasis002/projection.json
+      sha256: 58868dd9bed3f99ebe439a5743f0aa1d15d965e04e52c6d6c6717cb0bace83d9
+    - path: research/anabasis002/report.json
+      sha256: 480630c49e13124587d15155255def89d44e7c72301684300f290e7b2963889e
+    - path: research/anabasis002/transport.py
+      sha256: b623c08ae8f69cb99d96b496cbe98410bd68a6d71a50bb078437c5f10cf1df84
+    - path: tests/test_anabasis002.py
+      sha256: 2ea8a4a5cae0d8edc985108e0885733d43b4762b484648b9a30119a3557b44e2
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-29'
+  limitation_origin: unknown
+  notes: >-
+    Proposal branch preregistration be1f9add60d1199c435db08ad30d12a6987e5b87
+    preceded panel execution. Cross-checks by the author, external
+    reproduction pending. The additional moving-D test is a regression
+    control outside the registered census.
