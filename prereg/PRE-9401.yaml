@@ -1,0 +1,36 @@
+id: PRE-9401
+hypothesis: H-9401
+risk_class: routine
+risk_class_rationale: Finite mathematical exercise, offline enumeration and proof checking only.
+design: >-
+  Encoded zero is uniform on the binary span of 85, 102 and 120.
+  Independently XOR a uniform weight-one mask for A or a uniform
+  weight-two mask for B. The ideal exact syndrome with binary columns
+  1 through 7 is free and survives any erasure. Channels in that order
+  cost 2,3,6,2,5,4,3 synthetic units per attempt. Bit zero is channel 1.
+  Read a fixed subset of the same shot or query distinct channels
+  sequentially with immediate feedback. An adversary may erase at
+  most one queried bit, visibly and at full price. No retries.
+metrics:
+  - All minimum-cost fixed subsets with zero and one allowed erasure.
+  - Minimum worst-case adaptive cost with one allowed erasure.
+  - A collision on a cheaper five-channel panel and all branches of an attaining policy.
+analysis_plan: >-
+  Exhaust the 128 panels by raw projected supports with syndrome,
+  cross-check the line criterion, and solve adaptive decision trees
+  on possible outputs by minimax recursion. Prove lower bounds and
+  attaining designs in Lean. Require costs 9,19,14 respectively and
+  zero classification errors on all allowed branches. Separate exact
+  support claims from physical interpretation.
+stop_conditions:
+  - Freeze the menu. Retain counterexamples. A failed prediction refutes that part. Missing verification withholds support.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-29'
+  limitation_origin: unknown
+  notes: >-
+    Expected optima and proof sketches already known from exploratory
+    reasoning. Registration governs the subsequent executable checks.
+    No human or independent replication claim.
