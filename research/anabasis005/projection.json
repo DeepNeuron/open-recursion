@@ -1,0 +1,13 @@
+{
+  "comparisons": 1,
+  "leanduet": "57a12bc089aaace8b6b1cd2bc8a195f42cb4e44c",
+  "slots": {
+    "viaLeft": [
+      2
+    ],
+    "viaRight": [
+      3
+    ]
+  },
+  "source_sha256": "b10d0c60c701e68e62af89beec671a9e47fb4ca4200aa7ea0bbf1b0bdcbd02cf"
+}

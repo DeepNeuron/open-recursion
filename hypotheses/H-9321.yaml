@@ -1,0 +1,26 @@
+id: H-9321
+class: scientific-hypothesis
+statement: >-
+  ANABASIS-005. Two disjoint panels of anonymous command and response
+  traces jointly identify a minimal predictive state that neither panel
+  identifies alone at the same state budget. In the resulting model no
+  function of the next command, all preceding command counts and any
+  fixed suffix of command and response pairs is universally sufficient.
+  Reusing the inferred state predicts fresh native traces across scales
+  and transfers from binary64 to binary32 without refitting.
+stated_by: codex-gpt-6
+status: preregistered
+prereg: [PRE-9321]
+falsification_criteria:
+  - A single state suffices, a private panel alone determines the joint behavior at two states, or two-state joint solutions disagree on any continuation.
+  - Any forecast error on a valid preregistered holdout, including transfer.
+  - The stated family of suffix collisions does not separate in the model.
+open_questions:
+  - Can an observer distinguish necessary memory from a changed sensor interface without a fixed admissible observation class?
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-29'
+  limitation_origin: unknown
+  notes: Designed discovery relative to a restricted language. Author knows rounding behavior. No claim of historical novelty.

@@ -1,0 +1,133 @@
+{
+  "bits_per_setting": 2285,
+  "seed_reference_mismatches": 0,
+  "settings": {
+    "32/-60": {
+      "collisions": 8,
+      "errors": {
+        "cumulative": {
+          "bits": 0,
+          "words": 0
+        },
+        "integer": {
+          "bits": 0,
+          "words": 0
+        },
+        "joint": {
+          "bits": 0,
+          "words": 0
+        },
+        "stateless": {
+          "bits": 124,
+          "words": 115
+        }
+      }
+    },
+    "32/0": {
+      "collisions": 8,
+      "errors": {
+        "cumulative": {
+          "bits": 0,
+          "words": 0
+        },
+        "integer": {
+          "bits": 0,
+          "words": 0
+        },
+        "joint": {
+          "bits": 0,
+          "words": 0
+        },
+        "stateless": {
+          "bits": 124,
+          "words": 115
+        }
+      }
+    },
+    "32/60": {
+      "collisions": 8,
+      "errors": {
+        "cumulative": {
+          "bits": 0,
+          "words": 0
+        },
+        "integer": {
+          "bits": 0,
+          "words": 0
+        },
+        "joint": {
+          "bits": 0,
+          "words": 0
+        },
+        "stateless": {
+          "bits": 124,
+          "words": 115
+        }
+      }
+    },
+    "64/-60": {
+      "collisions": 8,
+      "errors": {
+        "cumulative": {
+          "bits": 0,
+          "words": 0
+        },
+        "integer": {
+          "bits": 0,
+          "words": 0
+        },
+        "joint": {
+          "bits": 0,
+          "words": 0
+        },
+        "stateless": {
+          "bits": 124,
+          "words": 115
+        }
+      }
+    },
+    "64/0": {
+      "collisions": 8,
+      "errors": {
+        "cumulative": {
+          "bits": 0,
+          "words": 0
+        },
+        "integer": {
+          "bits": 0,
+          "words": 0
+        },
+        "joint": {
+          "bits": 0,
+          "words": 0
+        },
+        "stateless": {
+          "bits": 124,
+          "words": 115
+        }
+      }
+    },
+    "64/60": {
+      "collisions": 8,
+      "errors": {
+        "cumulative": {
+          "bits": 0,
+          "words": 0
+        },
+        "integer": {
+          "bits": 0,
+          "words": 0
+        },
+        "joint": {
+          "bits": 0,
+          "words": 0
+        },
+        "stateless": {
+          "bits": 124,
+          "words": 115
+        }
+      }
+    }
+  },
+  "words_per_setting": 259
+}
