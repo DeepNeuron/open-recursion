@@ -1,0 +1,45 @@
+id: PRE-9320
+hypothesis: H-9320
+risk_class: routine
+risk_class_rationale: Local arithmetic, fixed finite hypothesis enumeration and Lean proofs. No model training or autonomous action.
+design: >-
+  Observe the output bit-pattern increment from adding d quarters of
+  one spacing unit to binary64 2^e plus n spacing units, with spacing
+  2^(e-52). Use a native volatile C double addition at runtime in
+  nearest mode. No exponent boundary crossings. Assume an unknown
+  binary increment table indexed by k mod 8, k=4n+d. All 256 tables
+  allowed. A enumerates Boolean multilinear forms over three input bits
+  modulo two. B uses direct truth tables. Prefer d>=2 (half up) when
+  consistent. Seed e=0. A receives (n,d)=(0,0),(0,3),(1,1). B gets
+  (0,1),(1,0),(1,2),(1,3). Exchange compatible tables. Choose one
+  public query at e=0 from n=2..5 and d=0..3 minimizing largest
+  surviving branch, then lexicographic order. Search all reflections
+  i -> (b-i) mod 8 for b=0..7 reversing E(i)=4*increment-(i mod 4)
+  on all eight inputs. Select the least universally supported b.
+  Freeze predictions in a branch commit before measuring the holdout
+  e=-500,-53,0,52,500 crossed with n=6..37 and d=0..3.
+metrics:
+  - Candidate cardinalities, shared preference, query branch sizes, selected reflection, universal local and joint support before and after the same observation.
+  - Exact held-out errors and default errors by exponent. Compare separately to nearest lattice point with even tie by exact integer distances.
+  - Replace the single shared probe answer with the default. Count resulting errors and law change. Demonstrate a rule outside the grammar agreeing on all measured inputs yet disagreeing elsewhere.
+analysis_plan: >-
+  Require shared consistent default before, its falsification by the
+  selected query, a unique joint table and a new signed reflection
+  guaranteed by neither local posterior. Require exact prediction on
+  all 640 holdouts, both representations and the integer reference.
+  Prove the recovered mathematical law beyond the sample in Lean and
+  separate this from the physical observations. A valid contradiction
+  refutes. Missing data or a broken instrument makes the report
+  inconclusive. No claims of historical novelty or external reproduction.
+stop_conditions:
+  - One fixed run in stages. Retain first outputs including failures. No selection using holdout answers or reruns for credit.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-29'
+  limitation_origin: unknown
+  notes: >-
+    Known target, fixed disjoint split, common alphabet and restricted
+    grammar. The solver sees only supplied observations. The experiment
+    tests complementarity at a fixed budget, not necessity of two minds.
