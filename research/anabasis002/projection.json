@@ -1,0 +1,25 @@
+{
+  "comparisons": 3,
+  "leanduet": "57a12bc089aaace8b6b1cd2bc8a195f42cb4e44c",
+  "orders": {
+    "home": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "mirror": [
+      1,
+      0,
+      2,
+      3
+    ],
+    "turn": [
+      1,
+      2,
+      0,
+      3
+    ]
+  },
+  "panel_sha256": "ca0cba745e87e6aa6085f483638940e8dbef464d20db7b633b3e46d58f35c072"
+}

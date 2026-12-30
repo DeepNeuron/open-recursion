@@ -1,0 +1,38 @@
+id: PRE-9318
+hypothesis: H-9318
+risk_class: routine
+risk_class_rationale: Fixed proof terms and finite state diagnostics only. No training, external actions or self-modification.
+design: >-
+  Generate three equal-statement Lean proofs. Four repeated-type premises
+  feed four ordered result positions as ABCD, BCAD, BACD. Extract with
+  DeepNeuron/leanduet 57a12bc089aaace8b6b1cd2bc8a195f42cb4e44c.
+  Between distinct proofs allow either matching premise slots or matching
+  result positions, including inverses. Close paths back to the first proof.
+  Each learner state is a subset of the four enabled slots. Compare every
+  Boolean predicate on the 16 states under every resulting loop. Compare
+  today, after up to one common addition, all common additions, all common
+  additions and deletions, and additions/deletions whose labels follow
+  the loop. Updates set one slot on or off, including idempotent writes.
+metrics:
+  - Statement comparisons, extracted bijections, loop group and state partitions.
+  - Number of invariant Boolean predicates per regime including constants.
+  - Shortest common addition witness for all of ABC enabled, starting with A versus B.
+analysis_plan: >-
+  Require the three statement comparisons, the intended incidence and all
+  six permutations of ABC fixing D. Compare equality components from
+  reachable pairs against a separate exhaustive truth-table test via
+  pullbacks for every predicate. Require present equivalence by ABC count
+  and D, the three characterizations in H-9318, and shortest witness
+  length two. Check generic path independence and concrete arbitrary-time
+  results in Lean. Record missing evidence or inconsistent implementations
+  as inconclusive, a sound counterexample as refutation. Test the single
+  alignment convention and the effect of pooling routes as controls.
+stop_conditions:
+  - One fixed panel. No replacing a failed fixture or adjusting the predicate universe after inspection.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-29'
+  limitation_origin: unknown
+  notes: Expected algebra known before measurement. Alternate implementations share an author. No external replication.
