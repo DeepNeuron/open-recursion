@@ -1,0 +1,67 @@
+id: RES-9321
+prereg: PRE-9321
+status: reported
+outcome: supports
+summary: >-
+  ANABASIS-005. Neither seed panel fit any one-state table. The left
+  had eight two-state fits disagreeing on BAC, the right four disagreeing
+  on AC. Their intersection, pooled search and response partition agreed
+  on one table. Across all six precision and exponent settings the frozen
+  model, integer reference and richer cumulative observer each missed
+  zero of 1554 words and 13710 bits. Stateless majority missed 115 words
+  and 124 bits per setting. Eight suffix collisions per setting persisted.
+  Lean proves the separation for any lag, minimality, identification at
+  two states and equivalence to ideal uniform-grid rounding. A machine
+  inverting response 260 agrees on all recorded words. No uniqueness
+  beyond the budget or necessity of two separate solvers follows.
+reproduction:
+  command: bash research/anabasis005/check.sh
+  environment: >-
+    Linux x86-64, Python 3.12.16 standard library, Lean 4.19.0 Std.
+    Native collection with GCC 14.2.0 C11 at -O2 with -fno-fast-math
+    and -frounding-math. See README for separate native runs and
+    the supplementary LeanDuet comparison.
+  artifacts:
+    - path: research/anabasis005/README.md
+      sha256: e54ec3b560b848ed59863df0648dc62357acb129d5b5431ac1f6ee5d5cf15c4a
+    - path: research/anabasis005/State.lean
+      sha256: b10d0c60c701e68e62af89beec671a9e47fb4ca4200aa7ea0bbf1b0bdcbd02cf
+    - path: research/anabasis005/audit.py
+      sha256: e9217f25775447c6fdb3d3109dd7bebff8c8e32f0fbca961e0662e3475cff057
+    - path: research/anabasis005/check.sh
+      sha256: c12792e2be238b91ea1e55a108501eb429b05c64fd051128e99b6e7f90e0609a
+    - path: research/anabasis005/experiment.py
+      sha256: d43f7770541ecd95aba5d5df372db19e44c9aad251f26a06177729a51dccc017
+    - path: research/anabasis005/forecast.json
+      sha256: b968007c09273bf2d0de49f0d42845df97c7f3eaaedf5026cebf0656ba37d11f
+    - path: research/anabasis005/infer.py
+      sha256: d30bc295cc10d95261a7475323967ffa61afd96e78c674aff4e9058b329ee410
+    - path: research/anabasis005/meter.c
+      sha256: faf6434fdc0aa815dec32a6516cf33d67df6e82838901ac2a21e0a6ca0e7d7e0
+    - path: research/anabasis005/observed.json
+      sha256: c957415030a5805faa6c51589c2cead914f2da6e1bf72b16a782b32bb20a1ee5
+    - path: research/anabasis005/project.py
+      sha256: 22545efa458e94145a828417dae148e2620dbd6646f4a324c241144e0b75abe1
+    - path: research/anabasis005/projection.json
+      sha256: 3f54a98eb624584871a384f2e3e5fd68cf0b2629acebcd103e3ceea1e449a210
+    - path: research/anabasis005/replicate.sh
+      sha256: 2266f9a096231d09058063a516cc4e3bf32fc5b33586048e17b389f6583a6dfa
+    - path: research/anabasis005/report.json
+      sha256: e48cef3f11f9a759c1108dfd62809b665cccf0aff9943df05534a3f57de1d9d2
+    - path: research/anabasis005/seed.json
+      sha256: f5a0410a240b978f92b90c0cf0ae6fc64f160bec08b4239e200e8cebe1b426c3
+    - path: tests/test_anabasis005.py
+      sha256: e9bf9e01114481598ee41a898414d923484b563f02fc544c014ef886a8dfa11d
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-29'
+  limitation_origin: unknown
+  notes: >-
+    Preregistration 13cfb00526daf00832026e4fc529a98307d3a959.
+    Commit 4303d19bd9697bc7cee038a885d321e193be6a1b fixed the
+    forecasts before holdout collection. LeanDuet dependency
+    comparison and a same-host repeat were supplemental. Same
+    author throughout. Independent replication remains open.
