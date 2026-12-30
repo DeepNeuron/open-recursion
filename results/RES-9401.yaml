@@ -1,0 +1,53 @@
+id: RES-9401
+prereg: PRE-9401
+status: reported
+outcome: supports
+summary: >-
+  HEPHAESTUS-001. Among 128 panels, 64 separate and eight tolerate a
+  single identified loss. Sites 145, 246 and 167 each minimize ordinary
+  cost at 9. Omitting only site 3 uniquely minimizes protected fixed cost
+  at 19. Feedback attains 14, optimal even for answer-dependent queries.
+  Query 1,6,7. Charges are 9 without loss, or 11,13,14 losing 1,6,7
+  respectively. Every raw-support minimax optimum was 14 with loss and
+  9 without, across all seven possible syndromes. Losing site 6 defeats
+  the fixed five cheapest sites. No decoder errors across 224 injections
+  with multiplicity and four policy branches. Ideal model only.
+reproduction:
+  command: bash research/hephaestus001/check.sh && python -m pytest tests/test_hephaestus001.py -q
+  environment: Linux x86-64, Lean 4.19.0 Std, Python 3.12.16 and pytest 9.2.0.
+  artifacts:
+    - path: research/hephaestus001/README.md
+      sha256: 1122d5e10f404682d0b71ab197fff0d2c4ef6df4784d5529cdab17d51a2cc608
+    - path: research/hephaestus001/Separation.lean
+      sha256: 590aebb8a6fd2a77dec05091414b072168b813d4b4aae5849abc4a095ee797f7
+    - path: research/hephaestus001/check.sh
+      sha256: c1dad25fec425256fc89687b796a2b34b1fa70f39f6a2dce724d2a3113f1d957
+    - path: research/hephaestus001/experiment.py
+      sha256: 1e39fb3404990befb977786723798f9c9e959d4e3d1ab57a1421daf2bdf0d2a5
+    - path: research/hephaestus001/report.json
+      sha256: 67163b7b65c4caf97bc04ef08eea1d5d0a92997b57b3b83ffa7e4e29491fbc9b
+    - path: research/hephaestus001/tariff.py
+      sha256: 3096cf5fab867d71138d2df28ce064c660e05efa4e14aa4279744ec4189bfb2f
+    - path: tests/test_hephaestus001.py
+      sha256: c2b0b5b0278f9ea01214291303dafa30db08057961ccf52ac47d2a9ca46775b0
+deviations_from_prereg:
+  - >-
+    No change to the registered design. Lean rejected an initial
+    auxiliary inequality that failed to exclude retries after loss.
+    With mask 6 and query mask 1, reusing the lost site would finish
+    a line for two extra units. The proof now tracks the lost site.
+    Two resource-limited proof builds stopped before the final split
+    into seven kernel checks. The first Python census was retained.
+  - >-
+    Additional exploratory repricing calculator and five price-vector
+    comparisons are separate from the registered test.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-29'
+  limitation_origin: unknown
+  notes: >-
+    Registration commit 8c27b612adf8589e49cc639026bf1946ca1567d7
+    followed same-model exploration and preceded executable checks.
+    Same-author report. Independent reproduction pending.
