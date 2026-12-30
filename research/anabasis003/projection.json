@@ -1,0 +1,19 @@
+{
+  "comparisons": 3,
+  "leanduet": "57a12bc089aaace8b6b1cd2bc8a195f42cb4e44c",
+  "routes_sha256": "5fdc28896c7b223b8f2282ade9bb3f90054c588aa6cfcc7699c4229165e3f00c",
+  "slots": {
+    "alpha": [
+      4,
+      7
+    ],
+    "beta": [
+      5,
+      8
+    ],
+    "gamma": [
+      6,
+      9
+    ]
+  }
+}

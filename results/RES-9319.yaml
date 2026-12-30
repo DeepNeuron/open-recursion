@@ -1,0 +1,66 @@
+id: RES-9319
+prereg: PRE-9319
+status: reported
+outcome: supports
+summary: >-
+  ANABASIS-003. With zero, one and two truthful distinct calibration
+  pulses, the six, two and one remaining dictionaries induce 16, 16
+  and 20 global anonymous blocks (65536, 65536 and 1048576 Boolean
+  predicates). Of 2304 cases per depth, 972, 432 and 0 were ambiguous.
+  Every first slot left ambiguity somewhere. Of 792, 1116 and 1332
+  affirmative cases, 0, 576 and 1332 admitted a single fixed pair.
+  There were no wrong determinate answers, direction disagreements
+  or inverse enumeration mismatches. Repeating a pulse left two maps.
+  Ten of 16 pooled features succeeded. The lowest code, 1, counts
+  slots empty on both sides. Under consistent wrong replies, 216
+  false yes and 216 false no occurred among 1920 cases. The evaluator
+  verified three definitionally equal statements, distinct proof
+  dependencies and only three matching applications of nine. Lean
+  proved the stated structural results. The numbers concern a designed
+  finite model, not observed learning in trained agents.
+reproduction:
+  command: bash research/anabasis003/check.sh
+  environment: >-
+    Linux x86-64, Python 3.12.16 standard library, Lean 4.19.0 Std.
+    Also checked with Lake and a clean DeepNeuron/leanduet checkout
+    at 57a12bc089aaace8b6b1cd2bc8a195f42cb4e44c as the script argument.
+  artifacts:
+    - path: research/anabasis003/Language.lean
+      sha256: bb070a9f1fffe45c33611d0f63e2832bb089f062a7c7a7f6e2266f02bc0a136e
+    - path: research/anabasis003/Routes.lean
+      sha256: 5fdc28896c7b223b8f2282ade9bb3f90054c588aa6cfcc7699c4229165e3f00c
+    - path: research/anabasis003/README.md
+      sha256: b89df1ed34e6fa689889c1c0d392740bb93a7a92aee555a630cb0698f02c0b88
+    - path: research/anabasis003/check.sh
+      sha256: 2c34959ab8937054622cec59e3504d7ff541801285de0aff0429450927d6744c
+    - path: research/anabasis003/evaluate.py
+      sha256: f3c4c8167130da32defbe47712265f276427f76ce879988dbd79261f54e2d511
+    - path: research/anabasis003/inverse.py
+      sha256: 0704a0cc59bbcc6a4f70811bd381c7e7e27ff6688937cd931568a66f8ec513c9
+    - path: research/anabasis003/panel.py
+      sha256: c678a091552bde1603741fdc594d66b7de0d7f04cc51a89bff6e498960c6b5b7
+    - path: research/anabasis003/projection.json
+      sha256: fcceb9385bf91ba7b8b2584afba97233b86b53c5c27ef7a27bd01d11d503ae4e
+    - path: research/anabasis003/relay.py
+      sha256: 1c7aa83e0c2753aabf79bfda64a75acabd493cd0db2a43302d4feb55773aa2b9
+    - path: research/anabasis003/report.json
+      sha256: dec899246534632b26228cc6e39816c4a0c872351a9652a668aaa49314344f91
+    - path: tests/test_anabasis003.py
+      sha256: b42d83b974f793716b378666433cf993984279d8be78ea541bc9c58400a69740
+deviations_from_prereg:
+  - >-
+    Before the panel run, the typed-application harness stopped on its
+    first positive example because unused Q and R binders emitted two
+    linter warnings. Removed unused binders only and checked all nine
+    applications. The tested applications and selection rules did not
+    change. The first full panel outcome is preserved in report.json.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-29'
+  limitation_origin: unknown
+  notes: >-
+    Branch registration 864beaa6b48e688c51e5820f6ca601f9a29f0971
+    preceded execution. The expected algebra was known. Same-author
+    implementations. Independent reproduction pending.

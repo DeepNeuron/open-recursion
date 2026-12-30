@@ -1,0 +1,73 @@
+{
+  "corrupt": {
+    "correct": 1488,
+    "false_no": 216,
+    "false_yes": 216
+  },
+  "depths": [
+    {
+      "ambiguous_first_slots": [
+        0,
+        1,
+        2
+      ],
+      "blocks": 16,
+      "counts": {
+        "fixed": 0,
+        "no": 540,
+        "unknown": 972,
+        "wrong": 0,
+        "yes": 792,
+        "yes_without_fixed": 792
+      },
+      "dictionaries": 6,
+      "predicates": 65536
+    },
+    {
+      "ambiguous_first_slots": [
+        0,
+        1,
+        2
+      ],
+      "blocks": 16,
+      "counts": {
+        "fixed": 576,
+        "no": 756,
+        "unknown": 432,
+        "wrong": 0,
+        "yes": 1116,
+        "yes_without_fixed": 540
+      },
+      "dictionaries": 2,
+      "predicates": 65536
+    },
+    {
+      "ambiguous_first_slots": [],
+      "blocks": 20,
+      "counts": {
+        "fixed": 1332,
+        "no": 972,
+        "unknown": 0,
+        "wrong": 0,
+        "yes": 1332,
+        "yes_without_fixed": 0
+      },
+      "dictionaries": 1,
+      "predicates": 1048576
+    }
+  ],
+  "features": [
+    1,
+    2,
+    4,
+    6,
+    7,
+    8,
+    9,
+    11,
+    13,
+    14
+  ],
+  "repeated_probe": 2,
+  "selected": 1
+}
