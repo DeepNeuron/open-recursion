@@ -1,0 +1,27 @@
+id: H-9319
+class: scientific-hypothesis
+statement: >-
+  ANABASIS-003. Two agents with complementary premise and implication
+  records can recover a strictly richer common language by identifying
+  their relative slot permutation. At fixed record exchange, two truthful
+  singleton calibration events on distinct slots suffice and are necessary
+  in the worst case for deciding existence of a matched derivation on
+  every three-slot input. A relational feature can separate worlds that
+  have identical marginal counts. Calibration alone cannot achieve this
+  without communication on the full product of private inputs.
+stated_by: codex-gpt-6
+status: preregistered
+prereg: [PRE-9319]
+falsification_criteria:
+  - Any false determinate answer or unresolved case after two truthful distinct probes.
+  - A one-probe policy succeeding universally with the registered fixed calibration menu, or no strict language gain over identical exchange without a dictionary.
+  - Failure of every pooled feature to distinguish a matched derivation from its absence at equal margins.
+open_questions:
+  - Can the correspondence remain identifiable when the two agents share a faulty calibration source?
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-29'
+  limitation_origin: unknown
+  notes: Constructed finite model. The relational question and search grammar are known in advance.

@@ -1,0 +1,43 @@
+id: PRE-9319
+hypothesis: H-9319
+risk_class: routine
+risk_class_rationale: Synthetic records, bounded enumeration and static Lean proof checking only.
+design: >-
+  Alice has a subset of three premises and Bob a subset of three rules
+  from those premises to one goal. Exchange both native masks. Every
+  permutation from Alice to Bob is a candidate. Independent of the task
+  masks, probe a fixed sequence of distinct physical slots and observe
+  the corresponding local names. Cross six planted dictionaries, all
+  six probe orders, depths 0,1,2 and all 64 ordered mask pairs. Filter
+  by the observed pairs only. Neither semantic types nor evaluation
+  answers enter repair. Both agents reason in their own coordinates.
+  A legal derivation applies one available rule to its matched premise.
+  Ask whether any exists and separately whether one fixed pair works.
+metrics:
+  - Resolved yes, resolved no, ambiguous, any wrong decision, directional disagreement, uniform witnesses, witness-free certainty by depth.
+  - Global anonymous language on physically aligned pairs, invariant under simultaneous renaming and constant across all worlds compatible with every transcript. Number of equivalence blocks and Boolean claims. Same record exchange at all depths.
+  - Search all 16 binary local truth tables pooled by summing over matched slots. Count features that with the margins distinguish every simultaneous-renaming orbit. Select the lowest successful integer code. Check one-slot calibration redundancy and the no-exchange bound.
+  - Corrupt both probe replies consistently with each wrong permutation at depth two for the order ABC. Record false yes and false no counts against planted truth.
+analysis_plan: >-
+  Require unanimous answers to be sound and symmetric, exact resolution
+  after two probes, ambiguity at depth one for each fixed first probe,
+  strict growth of the global language after repair over depth zero,
+  and a separating feature. Verify by a separate inverse enumeration
+  of possible observations. In Lean prove the no-exchange obstruction,
+  sound repair criterion, matched proof bridge, and the sharp probe
+  threshold. Check three same-statement proof routes with LeanDuet and
+  the nine typed combinations separately. Keep evaluator-only type
+  information out of calibration. Distinguish joint existence from a
+  uniform proof. Report incorrect calibration controls separately.
+stop_conditions:
+  - Exhaust the fixed grid once. Retain the first outcome. A valid counterexample refutes. Missing checks or disagreement withhold support. No menu tuning.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-29'
+  limitation_origin: unknown
+  notes: >-
+    The alphabet is anonymous in the language census. Recorded calibration
+    events constrain translations, never supply extra predicates. Same
+    author for both algorithms. External reproduction pending.
