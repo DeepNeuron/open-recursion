@@ -1,0 +1,67 @@
+id: RES-9320
+prereg: PRE-9320
+status: reported
+outcome: supports
+summary: >-
+  ANABASIS-004. The two seed version spaces had 32 and 16 functions,
+  with two common explanations including half-up. Of 16 queries, (2,2)
+  and (4,2) at exponent zero achieved a 1:1 split. The selected (2,2)
+  produced increment zero, contradicting the shared default. With that
+  observation the private spaces had 16 and 8 functions, each allowing
+  alternatives without the reflection. Only one common table survived,
+  00010011, with unique signed reflection parameter zero. Frozen
+  predictions matched all 640 new binary64 additions, as did the
+  integer reference. Half-up missed 16 of 128 at every exponent.
+  Replacing the shared reading with the default would select half-up
+  uniquely. A nonperiodic countermodel fits every recorded input.
+  Lean checks the symmetry and countermodels for the mathematical
+  grammar. This is a designed rediscovery with eight repeated contexts.
+reproduction:
+  command: bash research/anabasis004/check.sh
+  environment: >-
+    Linux x86-64, Python 3.12.16 standard library, Lean 4.19.0 Std.
+    First native run GCC 14.2.0, C11 at -O2 with -fno-fast-math
+    and -frounding-math. Fresh measurements use replicate.sh with a new
+    absolute output directory. See README for optional LeanDuet check.
+  artifacts:
+    - path: research/anabasis004/README.md
+      sha256: 8ca847a1736b7b038073d82dd1b948bc842c4d55bc3c11bd1bc7384fac34f76b
+    - path: research/anabasis004/Reflection.lean
+      sha256: e8dc73116c5c61ee2d362dbb6e1426d11e263ae284a37fe081d474adab098650
+    - path: research/anabasis004/audit.py
+      sha256: 6b9527f0eeb6dcef8b3b0953a5482ad3901eece1ba47d69cbbb449e0ac1d66d1
+    - path: research/anabasis004/check.sh
+      sha256: 2eca0e6fc4c55f1d0823d2dbfe5f36756597b55967983d0a7ff5cc8084782c25
+    - path: research/anabasis004/discovery.py
+      sha256: a4ee01242eb3f7020bca6debd78616ee9be9bde7b659f160603a175a7a2f2bfb
+    - path: research/anabasis004/experiment.py
+      sha256: 0f3ed5755718420ebbb5f0e08b66cc2c0e02cc5ce00ecf6ec9f41a3224ef2ee0
+    - path: research/anabasis004/forecast.json
+      sha256: c9045398b239cee1753c6b1d096b5bcd623119195737d3af3a6e943cf260d7a9
+    - path: research/anabasis004/meter.c
+      sha256: 572849e9bdde79c1d7010790cd344dd9acb25831a00455137c84f5da7ce41e07
+    - path: research/anabasis004/observed.json
+      sha256: 9cfc9b740a31aa25d083196c0194f17bbc34089541850161f38e77cc525cb3f0
+    - path: research/anabasis004/project.py
+      sha256: 1c4922b2d6aba61e5fd79fb78645d9e28c5dd7c217c4f356c21c86ff69c6c200
+    - path: research/anabasis004/projection.json
+      sha256: f312be5f25cb6b22f3ff76be71d22a59146e66604ca1657f12826da2b2b02a7f
+    - path: research/anabasis004/replicate.sh
+      sha256: 2266f9a096231d09058063a516cc4e3bf32fc5b33586048e17b389f6583a6dfa
+    - path: research/anabasis004/report.json
+      sha256: da104e5fbfdc8fa17eff25783c1bab78dd285cef18f79a41e549d730d38cb3be
+    - path: tests/test_anabasis004.py
+      sha256: f74569597f82a4046888e9d6b68a9a7fd0dde4206d7781aa50fca0d46080a4c0
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-29'
+  limitation_origin: unknown
+  notes: >-
+    Branch preregistration 39feb08495a29f93bcdeb8c56a6c6c73ad450701.
+    Forecast d7da803f489c68b83240604a4a49e19988b39034 preceded the
+    first holdout measurement. The supplementary LeanDuet comparison
+    is outside the score. One author for solvers, instrument, proofs
+    and controls. Independent reproduction pending.

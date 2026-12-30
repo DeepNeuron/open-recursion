@@ -1,0 +1,26 @@
+id: H-9320
+class: scientific-hypothesis
+statement: >-
+  ANABASIS-004. Two bounded solvers accessing disjoint observations of
+  native binary64 addition can jointly identify a reflection that
+  reverses signed rounding error. Neither local record plus the same
+  public probe forces the reflection. A probe selected by worst-case
+  elimination separates their shared half-up default from the recovered
+  table, which predicts every registered fresh input.
+stated_by: codex-gpt-6
+status: preregistered
+prereg: [PRE-9320]
+falsification_criteria:
+  - No identifiable signed reflection, or an individual record plus the selected query already forces the selected law.
+  - Joint ambiguity after the selected experiment, a surviving shared default or any frozen prediction error on a valid held-out measurement.
+open_questions:
+  - Which gains survive less structured model classes or learners that can request more than one observation?
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-29'
+  limitation_origin: unknown
+  notes: >-
+    A designed rediscovery task. The author knows the usual arithmetic
+    rule and deliberately withholds one informative context.
