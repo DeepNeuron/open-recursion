@@ -1,0 +1,16 @@
+{
+  "comparisons": 1,
+  "leanduet": "57a12bc089aaace8b6b1cd2bc8a195f42cb4e44c",
+  "slots": {
+    "viaData": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "viaSpec": [
+      5
+    ]
+  },
+  "source_sha256": "e8dc73116c5c61ee2d362dbb6e1426d11e263ae284a37fe081d474adab098650"
+}

@@ -1,0 +1,38 @@
+{
+  "corrupt_laws": [],
+  "corrupt_probe_forces_half_up": true,
+  "errors_by_exponent": {
+    "-500": {
+      "half_up": 16,
+      "integer_reference": 0,
+      "joint": 0
+    },
+    "-53": {
+      "half_up": 16,
+      "integer_reference": 0,
+      "joint": 0
+    },
+    "0": {
+      "half_up": 16,
+      "integer_reference": 0,
+      "joint": 0
+    },
+    "500": {
+      "half_up": 16,
+      "integer_reference": 0,
+      "joint": 0
+    },
+    "52": {
+      "half_up": 16,
+      "integer_reference": 0,
+      "joint": 0
+    }
+  },
+  "measured": 640,
+  "seed_and_probe_reference_errors": 0,
+  "totals": {
+    "half_up": 80,
+    "integer_reference": 0,
+    "joint": 0
+  }
+}
