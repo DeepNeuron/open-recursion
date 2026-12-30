@@ -1,0 +1,39 @@
+id: PRE-9317
+hypothesis: H-9317
+risk_class: routine
+risk_class_rationale: >-
+  Pure arithmetic on fixed synthetic strings. No model training, external
+  action, autonomous modification or change to an existing evaluation.
+design: >-
+  Enumerate every ordered binary string of lengths 0 through 10. Compare
+  add-one replay (ones+1)/(length+2) to a streaming mean starting at 1/2
+  with gain 1/(old length+3). Fork each prefix separately on 0 and 1.
+  Check current and both successor forecasts exactly. Then cross all 66
+  count states on each side (log zeros first, stream ones first), including
+  the diagonal. Define future equivalence by identical final forecasts on
+  each of the eight common length-three suffixes. No fitting or sampling.
+metrics:
+  - Matched mismatches, distinct paired responses and mean squared response distance (uniform over the two branches).
+  - False matches and false splits against the future panel for current, post-1 alone, paired, current plus post-1 and nearest-tenth paired (ties to even).
+  - Descriptive nearest-neighbor error. For each log state exclude the matching count state. Average future mean squared forecast discrepancy uniformly over all minimum-distance stream ties, then equally over queries. Compare present versus paired squared distance.
+  - Outside-family control. Compare an add-one log limited to the last 11 bits with full replay through the fork panel, then all length-12 endpoints.
+analysis_plan: >-
+  Support requires zero matched discrepancies, multiple distinct responding
+  pairs, zero exact paired errors and at least one present false match.
+  Require a Lean proof of the within-family criterion for arbitrary histories
+  and an independent arithmetic cross-check of all classification cells.
+  A valid contradiction refutes. Missing checks or oracle disagreement
+  withhold support. Other metrics are descriptive, including unfavorable
+  outcomes. No inference to acquisition, mechanism identity, strategy
+  transfer, natural intelligence or statistical generalization.
+stop_conditions:
+  - One exhaustive panel with the fixed limits. Preserve first outcome including failures. No tuning or extension for credit.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-29'
+  limitation_origin: unknown
+  notes: >-
+    Designed examples and expected algebra known in advance. Same-author
+    alternate derivation is a check, not independent reproduction.

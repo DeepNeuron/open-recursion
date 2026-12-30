@@ -1,0 +1,39 @@
+{
+  "comparisons": 4356,
+  "errors": {
+    "current": {
+      "false_matches": 78,
+      "false_splits": 0
+    },
+    "current_plus_one": {
+      "false_matches": 0,
+      "false_splits": 0
+    },
+    "paired": {
+      "false_matches": 0,
+      "false_splits": 0
+    },
+    "post_one": {
+      "false_matches": 54,
+      "false_splits": 0
+    },
+    "tenths": {
+      "false_matches": 236,
+      "false_splits": 0
+    }
+  },
+  "future_matches": 66,
+  "matched": {
+    "disagreements": 0,
+    "distinct_pairs": 66,
+    "histories": 2047,
+    "response_mse": "0",
+    "responsive": 2047,
+    "window_disagreements": 0,
+    "window_disagreements_at_12": 4096
+  },
+  "nearest_future_mse": {
+    "current": "87503989561/42853578768000",
+    "paired": "405239897/714226312800"
+  }
+}
