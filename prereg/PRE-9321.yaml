@@ -1,0 +1,46 @@
+id: PRE-9321
+hypothesis: H-9321
+risk_class: routine
+risk_class_rationale: Offline fixed arithmetic observations and finite inference only. No training, self-modification or external actions.
+design: >-
+  Reset a native accumulator to 2^e. A,B,C add 1,3,2 quarters of
+  one initial spacing respectively. Force target precision after each
+  command in nearest mode. Reveal to solvers only words and the one-bit
+  moves per command. Collect nine binary64 e=0 traces for all length-two
+  words in ABC order and separately the nine words obtained by prefixing
+  B. Enumerate deterministic complete machines with fixed start 0,
+  one then two states, retaining all exact fits. Separately partition
+  histories by observed one-command continuations and infer transitions
+  from representatives. Exchange evidence. No arithmetic features and
+  no seed or probe answers from ANABASIS-004 enter the solver. Freeze
+  model and all predictions in a GitHub branch commit before testing.
+  Test all length-five words in ABC order followed by BC A^m C and
+  CB A^m C for m in 3,4,8,16,32,64,128,256. Run the same panel from
+  reset at e=-60,0,60 in binary64 and binary32. No feedback or refit.
+metrics:
+  - Private and joint solution counts at each state bound, separating private continuations and agreement of the two joint constructions.
+  - Exact trace and bit errors per precision and exponent, versus a best stateless per-command fit by pooled seed frequency, ties to zero.
+  - Collisions of command counts plus last m paired inputs and outputs, including the final answer split. Check against independent integer nearest rounding.
+  - Pooled single solver control, one delayed alternative outside the selected bound and a richer observer with cumulative move history.
+analysis_plan: >-
+  Require multiple behaviorally different two-state completions per
+  private panel, no joint one-state solution, unique joint two-state
+  behavior, exact transfer on every holdout command, and a strict
+  reduction in error against the stateless control. Require Lean
+  proofs of unbounded suffix insufficiency in the model, state
+  sufficiency and minimality and the relation to ideal rounding.
+  A valid failed condition refutes. Missing data or an instrument
+  disagreement is inconclusive. Controls are descriptive. Do not
+  infer that a single pooled solver cannot also recover the rule.
+stop_conditions:
+  - One seed panel and one holdout panel. Preserve first outcomes even on failure. No changing splits, labels or model budget after inspection.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-29'
+  limitation_origin: unknown
+  notes: >-
+    Generic state-machine grammar supplied. The intended challenge
+    is to synthesize its state distinction and transition equations.
+    Same-author implementations. External reproduction pending.
