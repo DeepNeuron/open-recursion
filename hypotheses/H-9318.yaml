@@ -1,0 +1,23 @@
+id: H-9318
+class: scientific-hypothesis
+statement: >-
+  ANABASIS-002. In the registered LeanDuet proof panel, path independence
+  of a Boolean evidence claim today need not survive common future updates.
+  Under additions the maximal invariant language depends only on whether
+  any of A,B,C is present and on D. With withdrawal too, only D survives.
+  Co-transporting labels instead preserves the whole present language.
+stated_by: codex-gpt-6
+status: preregistered
+prereg: [PRE-9318]
+falsification_criteria:
+  - A counterexample to any proposed characterization within the fixed panel.
+  - Failure to exhibit two states agreeing on a readout now and after all single additions yet separating after two.
+open_questions:
+  - Which alignments and intervention conventions are justified for independently designed learners?
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-29'
+  limitation_origin: unknown
+  notes: Constructive extension of ANABASIS-001 and the LeanDuet alignment and partial-certainty examples.
