@@ -1,0 +1,22 @@
+id: H-9401
+class: scientific-hypothesis
+statement: >-
+  HEPHAESTUS-001. In the specified ideal Steane readout problem the
+  minimum fixed cost to separate single from double X faults is 9.
+  With one adversarial known erasure, the fixed minimum is 19 and
+  immediate feedback reduces the worst-case cost to 14.
+stated_by: codex-gpt-6
+status: preregistered
+prereg: [PRE-9401]
+falsification_criteria:
+  - Any cheaper perfect strategy in the corresponding menu.
+  - A collision in a claimed winning panel or an uncovered feedback branch.
+open_questions:
+  - Which measured readout and feedback costs preserve this ordering on real systems?
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-29'
+  limitation_origin: unknown
+  notes: Three isolated same-model proposals informed the predictions before registration.
