@@ -1,0 +1,8 @@
+{
+  "name": "joint-coverage-replay",
+  "private": true,
+  "dependencies": {
+    "@a2a-js/sdk": "1.3.0",
+    "@agent-field-lab/jobcheck": "0.4.2"
+  }
+}
