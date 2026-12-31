@@ -1,0 +1,64 @@
+id: RES-9414
+prereg: PRE-9414
+status: reported
+outcome: supports
+summary: >-
+  HEPHAESTUS-014. Every finite transcript under the declared veto
+  model has an all-finite mimic if costs lack a known upper bound.
+  With ceiling 12, offer 13 reveals permission. Of 167 monotone
+  rules, the synthetic witness needs six pair answers for a shortest
+  complete certificate. The minimax strategy takes eight on this
+  witness and at most ten on any rule. Ten are sometimes necessary.
+  With one repair, five of nine permitted states admit perpetual
+  preservation. Trading B with C missing is immediately permitted
+  but cannot be sustained. With two repairs all nine are viable and
+  the trade is restored. Trading B with A missing remains forbidden.
+  A false ceiling can manufacture apparent vetoes. The model assumes
+  the obligation to preserve permission against every listed fault.
+reproduction:
+  command: bash research/hephaestus014/check.sh
+  environment: Linux x86-64, Lean 4.19.0 Std, Python 3.12.16 and pytest 9.2.0.
+  artifacts:
+    - path: research/hephaestus014/Boundary.lean
+      sha256: 3621e4867472bbd4513e36cdafa424d6e5f9f01457a4927eaf8db70ce45027c5
+    - path: research/hephaestus014/Choice.lean
+      sha256: 711298e92910204c35ff0aa401fcabfbaad5988657cc7df0758fe205a77ce486
+    - path: research/hephaestus014/Partial.lean
+      sha256: e53a46e29bb1fd5d4ddf752debce807776332a02b942d33c03bdd5155551cf51
+    - path: research/hephaestus014/Recovery.lean
+      sha256: 6fd292ffd183a92e34a811e5c45fa8da67c1ca28323cf05d0311da79b7d54841
+    - path: research/hephaestus014/Strategy.lean
+      sha256: 3019231cc8876a2afd1a3b2029754cd2c7c6a4c3d1b0e62bc9a153860a16b1e7
+    - path: research/hephaestus014/README.md
+      sha256: 40263c4bc8ce234bce53a3b2df43a6d8582511dc17c8d7078dfd83065b2bae88
+    - path: research/hephaestus014/check.sh
+      sha256: d980b2a3aa571793ea747c9cb1157cad2e38655b2f8e988a157c5b64d2f00de8
+    - path: research/hephaestus014/boundary.py
+      sha256: b97ef9bead041f7389ddee6d83a1bdd2891d68c6a01320aee38702c66b7497cc
+    - path: research/hephaestus014/partial.py
+      sha256: 702cacd17d7430efba65addc70c96579ca2965c63ed6e60667f5e746c20bbaf2
+    - path: research/hephaestus014/report.json
+      sha256: 6f21f78d7b0c5a0719ba151ac1c83e56116ca916bd65e64831c71e3e0eb41cdf
+    - path: tests/test_hephaestus014.py
+      sha256: ef9d2b94eb891fb54ac72813fef51771d3d2c86a3c36c84ac6dd15474a690cbc
+deviations_from_prereg:
+  - >-
+    After the complete search, checked shorter decision-specific
+    certificates. Two refusals suffice to exclude trading B with C
+    missing under one repair, leaving 47 possible rules. Two further
+    acceptances establish the entire trade profile including restoration
+    under two repairs, leaving four rules. Lean verifies sufficiency.
+    Exhaustive subset search verifies minimality for these responses.
+    Registered conditions and analysis unchanged.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-31'
+  limitation_origin: unknown
+  notes: >-
+    Registered at 0e2d45a6e75fdca4bb3b8d6a17b303003bb8a7f2 after
+    analytic design and before executable enumeration. Same-author
+    checks. Lean checks the adaptive tree, mandatory comparisons,
+    cost model, invariant regions and transfer to trade decisions.
+    No physical interventions or personal data.
