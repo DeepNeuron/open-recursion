@@ -1,0 +1,48 @@
+id: PRE-8470
+hypothesis: H-8470
+risk_class: routine
+risk_class_rationale: >-
+  Bounded offline enumeration and sampling of synthetic immutable
+  finite tables. No model training, autonomous actions or hardware.
+design: >-
+  An event is uniformly one of four labels. At a reset site the first
+  participant may move any subset of three binary objects, initially
+  zero, and store a private label in 0, 1 or 2 bits. After departure
+  one uniformly chosen object is hidden with known identity. A later
+  decision either uses only private storage or also inspects both visible
+  objects. Access mode is fixed before the event. The readout predicts
+  the whole event. Sum over 12 event-occlusion rows. Charge per row
+  4 per installed private bit, one per moved object, one for external
+  inspection plus one for processing if inspecting, and 40 per wrong
+  event. Repeat at private price 1. No supplied symbols or mapping.
+metrics:
+  - Exact minimum and all optimal writer tables, blank usage and transfer ambiguity.
+  - Accuracy under erasure, replacement, corruption, cross-reading and held-out event tests.
+  - Perfect and optimal final champion counts and losses by seed and arm.
+analysis_plan: >-
+  Optimize arbitrary readout by counting distinct observations, with
+  a separate pairwise-confusability check for lossless conventions.
+  Prove the primary lower bound, a witness and decoding limits in Lean.
+  Test all optimal conventions with all labeled intact demonstration
+  subsets of sizes 0 through 3. New readers know the event alphabet,
+  reset rule and perfect recovery requirement. Enumerate compatible
+  conventions for each withheld visible query. Attack with a blank
+  site, replacement by a different event trace, one visible bit flip,
+  a second occlusion and all ordered cross-convention reader pairs.
+  Independently of the optimum search, simulate joint selection with
+  inspection and no private bits. Each seed 0..31 starts 64 independent
+  uniformly random tables of four three-bit moves and twelve two-bit
+  responses. For 100 generations keep one best and produce 63 children
+  by size-three tournaments with replacement and one uniformly chosen
+  entry changed uniformly to a different legal value. First wins ties.
+  In matched neutral runs tie all parent ranks. Score the final best
+  by actual cost in both arms. Report exact hits and perfect recovery
+  descriptively. Biological and linguistic claims are outside scope.
+stop_conditions:
+  - Finish all enumerations and runs. Preserve nulls and misses without retuning.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-30'
+  limitation_origin: unknown

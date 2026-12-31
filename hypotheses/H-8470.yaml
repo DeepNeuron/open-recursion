@@ -1,0 +1,21 @@
+id: H-8470
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  AGPI-Zero 011. With costly private storage in the specified ecology,
+  all optimal policies use a durable external convention that uniquely
+  recovers each of four events after any one known occlusion. A separate
+  reader with three labeled examples can recover the withheld event by
+  exclusion, while two cannot guarantee it. Joint selection finds a
+  perfect writer and reader in more final champions than neutral drift.
+falsification_criteria:
+  - Any primary optimum fails external-only exact recovery or cheaper private storage fails to displace it.
+  - Three demonstrations leave ambiguity or two always identify an unseen event.
+  - Selected perfect final champions do not outnumber neutral perfect final champions.
+prereg: [PRE-8470]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-30'
+  limitation_origin: unknown
