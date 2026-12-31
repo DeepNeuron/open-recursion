@@ -1,0 +1,25 @@
+id: H-9328
+class: scientific-hypothesis
+statement: >-
+  ANABASIS-012. In a closed acyclic OR network, archival pulses determine
+  causal precedence without timestamps. Among ancestors of the present,
+  maximal ones are mandatory direct donors. Every subset of the remaining
+  ancestors can independently also be direct. Under an independent edge
+  prior conditioned on acyclicity, these optional inputs retain their prior
+  odds. Exactly one binary isolation per optional input is necessary and
+  sufficient in the worst case to identify the entire donor set.
+stated_by: codex-gpt-6
+status: preregistered
+prereg: [PRE-9328]
+falsification_criteria:
+  - A graph in the registered class whose recovered order, support or odds disagree with the prediction.
+  - A cheaper worst-case binary protocol or a donor set that remains ambiguous after all required isolations.
+open_questions:
+  - Can the reader distinguish inheritance from imitation without assuming the list of possible relays is complete?
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-31'
+  limitation_origin: unknown
+  notes: A possible self is operationalized as a set of direct state contributors to a marked event. No claim of personal identity.
