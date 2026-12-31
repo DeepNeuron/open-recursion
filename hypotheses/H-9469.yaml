@@ -1,0 +1,26 @@
+id: H-9469
+class: scientific-hypothesis
+statement: >-
+  LeanDuet IX. In the simultaneous three-command model two personally
+  enforceable distinct outcomes and one contingent new outcome require
+  a third command. Among 3^9 local outcome tables, 108 give both personal
+  guarantees and a contingent third future. Among their ordered pairs
+  2,304 allow both innovations on one move, 576 require mutual invitation
+  for either innovation, and 36 also restore the original state on an
+  unmatched invitation. In the two-stage continuation family some apparent
+  guarantees depend on choosing a plan after seeing the response.
+stated_by: codex-gpt-6
+status: preregistered
+prereg: [PRE-9469]
+falsification_criteria:
+  - Different static counts or a smaller command alphabet satisfying the stated simultaneous guarantees.
+  - Disagreement of the continuation kernel with fixed policy search, or no strict gap from hindsight choice.
+open_questions:
+  - Which future capabilities should each participant be entitled to name, revise and audit?
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-30'
+  limitation_origin: unknown
+  notes: Analytic static counts and small illustrative cases preceded registration. No human or trained-agent experiment.
