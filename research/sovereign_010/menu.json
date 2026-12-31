@@ -1,0 +1,12 @@
+{
+  "ports": 7,
+  "switches": 4,
+  "signatures": [1, 2, 3, 4, 5, 6, 8, 9, 10, 12],
+  "panels": "All nondecreasing length-seven multisets of signatures with union 15. Relabel ports by a deterministic permutation per panel.",
+  "permutation_seed": 10042,
+  "truth": [0, 1],
+  "faults": "Every subset of the four reversible disturbances, including none",
+  "model": "Each reading equals the truth XOR the parity of its active disturbances.",
+  "probe": "Compare a stable baseline with each single-switch reading. Return to baseline between interventions.",
+  "negative_controls": ["hidden global flip", "nonlinear interaction", "stale calibration", "missing reading", "one corrupt pulse", "passive agreement"]
+}

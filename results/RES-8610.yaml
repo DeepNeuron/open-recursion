@@ -1,0 +1,49 @@
+id: RES-8610
+prereg: PRE-8610
+status: reported
+outcome: supports
+summary: >-
+  All 178164 pair classifications matched the four-switch response model.
+  Exactly 4256 of 8484 panels allowed cancellation, 4076 with three ports
+  and 180 with five. Of these 1794 had no disjoint trio. The other 4228
+  admitted opposite-truth collisions, including 1214 with a disjoint trio.
+  Across 271488 trials, cancellation was right 136192 times with 135296
+  abstentions. Majority was wrong 140928 times. Disjoint triple voting
+  missed 58816 under combined settings but none under one fault, where
+  it abstained 38464 times. Full counts are in report.json. A hidden
+  source, joint interaction, stale wiring and a spurious calibration
+  response produced wrong answers outside the contract. A missing
+  reading caused abstention. An initial corrupted pulse changed the
+  subset without changing the truth. Passive observations did not
+  identify the wiring. Python checked the finite enumeration, Lean the
+  conditional invariants. No physical or learned reliability claim.
+reproduction:
+  command: bash research/sovereign_010/check.sh
+  environment: Python 3.12, repository tools requirements, Lean 4.19.0 Std
+  artifacts:
+    - path: research/sovereign_010/Independence.lean
+      sha256: fc99a166bd8e7e61b74ca776db62ba83cf1bc9c65d7b56b0eed1a186a22cedd4
+    - path: research/sovereign_010/README.md
+      sha256: 5cc0fb154ee13cff36bd827a68eaa1b4077d831efcae712a589ca3ea25850811
+    - path: research/sovereign_010/check.sh
+      sha256: ee1cab1326e1714fce9338ea8a4cc3ce2f0f6d365bf7339edcfd0ccb6d54de42
+    - path: research/sovereign_010/experiment.py
+      sha256: e16c7be70b7bff9c76bfcd0524d585bf14ea744949eb6f3856822dcca0797801
+    - path: research/sovereign_010/independence.ecanary.json
+      sha256: d967e1a24656aa61dcbea502402f94f129a407498b22a5d281014a1073c53689
+    - path: research/sovereign_010/instrument.py
+      sha256: b87e9e97e6ace747d089f9c58e7ccf0091f8e865691e174602b426f3e6380eff
+    - path: research/sovereign_010/menu.json
+      sha256: a42975f81d4b8a42134a1eb956c4126b4f1c2e324999e91f22419bb240e965a9
+    - path: research/sovereign_010/report.json
+      sha256: 28d7ac679b392d44effdd61c3c44d7f18ceee3bb43cc22bb43045ae3000162b6
+    - path: tests/test_sovereign_010.py
+      sha256: 69dcb6dff6eefacde17a798f53adbaeee7242ef1f4025abb3c52a9e92475a1db
+deviations_from_prereg:
+  - Added a second one-corrupt-pulse fixture after the first changed the selection without producing a wrong answer. Both are retained. Registered census unchanged.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-30'
+  limitation_origin: unknown

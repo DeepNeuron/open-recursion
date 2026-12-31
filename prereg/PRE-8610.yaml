@@ -1,0 +1,35 @@
+id: PRE-8610
+hypothesis: H-8610
+risk_class: routine
+risk_class_rationale: >-
+  Offline mathematical calibration of fixed synthetic Boolean instruments.
+  No weight updates, training code, autonomous alteration, real instruments
+  or external actions. No change to a deployed system.
+design: >-
+  Freeze research/sovereign_010/menu.json. Use all seven-port multisets of
+  one- or two-switch signatures covering four switches. Only isolated
+  reversible baseline differences are given to the estimator. Hide the
+  wiring and live truth. Search for a smallest odd cancelling subset, or
+  exhibit a subset of disturbances that flips all seven. Evaluate both
+  truths and all 16 joint states. Compare ordinary majority and the first
+  disjoint triple under a single fault and arbitrary faults. Include all
+  six out-of-assumption or information-loss controls listed in the menu.
+  A preliminary count of topology types and disjoint triples informed
+  the choice of seven ports before registration.
+evaluation_data_sha256: a42975f81d4b8a42134a1eb956c4126b4f1c2e324999e91f22419bb240e965a9
+metrics:
+  - Panel and trial counts, exact pair recovery, selected width, resolved and incorrect decisions, ties by indistinguishability and exact cases without disjoint triples.
+analysis_plan: >-
+  Exhaust each panel equally. Check the certificates with a separate
+  enumeration of possible reports and an independent minimum-width
+  calculation. Validate the cancellation and ambiguity arguments in Lean.
+  Require every assertion of H-8610. Report attacks separately even if
+  the fixed menu succeeds. No inference to real sources or neural learning.
+stop_conditions:
+  - Finish the finite menu once without tuning or changing criteria. Preserve counterexamples.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-30'
+  limitation_origin: unknown
