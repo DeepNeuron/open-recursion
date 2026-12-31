@@ -1,0 +1,32 @@
+id: PRE-8611
+hypothesis: H-8611
+risk_class: routine
+risk_class_rationale: >-
+  Fixed offline finite mathematics over synthetic Boolean response tables.
+  No training, system changes, live instruments or action outside this study.
+design: >-
+  Freeze research/sovereign_011/menu.json before the census. Sample 256
+  eight-world panels and try every hidden world. Supply the finite rival
+  trigger descriptions and activation law, withhold the actual world.
+  Compose exposures from switches. Minimize worst-case depth until all
+  survivors agree about A, independently minimize a nonadaptive schedule,
+  and compare a greedy split maximizing the number of cross-class pairs
+  separated at the current step. Break ties by probe order. Classify
+  only on unanimity, withhold on exhaustion or invalid observations.
+evaluation_data_sha256: 1b76b50475fd24f827925ee8f0492208084e5ef4156bbe8d8dba445eab07adb6
+metrics:
+  - Depth histograms, strict savings and greedy losses, correct and incorrect calls, abstentions at full and reduced budgets, canary outcomes.
+analysis_plan: >-
+  Compare adaptive depth to separate bounded feasibility over explicit
+  survivor sets and fixed depth to opposite-pair covering. Verify the
+  general decision-tree reasoning in Lean. Keep every control separate,
+  including failures from violating the candidate list or trusted readout.
+  No inference to real devices or learned policies.
+stop_conditions:
+  - Finish the fixed census without retuning. Report failures and any subsequent exploration separately.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-30'
+  limitation_origin: unknown

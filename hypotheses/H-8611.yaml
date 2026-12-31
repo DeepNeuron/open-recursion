@@ -1,0 +1,17 @@
+id: H-8611
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  In the Sovereign-11 menu, all ordinary probes are uninformative.
+  Under the four-port cap each panel admits an exact adaptive experiment
+  for deciding whether A is required. At least one panel admits a lower
+  worst-case exposure count than every fixed schedule. Removing one
+  exposure from an optimal worst-case budget always loses the guarantee.
+falsification_criteria:
+  - Any informative ordinary probe, unsolved full-cap panel, wrong in-model decision, sufficient shorter budget or absence of a strict adaptive saving.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-30'
+  limitation_origin: unknown
