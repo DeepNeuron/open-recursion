@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Geometry of Self-Discovered Physics</title>
+<style>
+:root{color-scheme:dark;--ink:#f1efe6;--muted:#b1c5c7;--teal:#72edcd;--gold:#ffba72;--edge:#2a4045}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 72% 0,#163439,transparent 45%),#081318;color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{width:min(960px,92%);margin:30px auto 70px}
+header,footer,.bar,nav,.controls{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header,footer{font:12px ui-monospace,monospace;letter-spacing:.07em}
+a{color:var(--teal);text-underline-offset:4px}
+h1,h2{font-family:Georgia,serif;line-height:1.05;font-weight:400}
+h1{font-size:clamp(37px,6vw,70px);margin:36px 0 18px;letter-spacing:-.035em}
+h2{font-size:clamp(28px,4vw,38px);margin:8px 0 14px}
+p{color:var(--muted);margin:10px 0 18px;max-width:680px}
+nav{margin:28px 0 12px;gap:6px}
+button{cursor:pointer;border:1px solid var(--edge);border-radius:9px;padding:12px 15px;color:var(--ink);background:#13252b;font:inherit;font-size:14px}
+button:hover{border-color:var(--teal)}
+nav button{flex:1}
+button[aria-pressed=true],.primary{color:#0b1e20;background:var(--teal);font-weight:650}
+article,details{background:#0d1c21;border:1px solid var(--edge);border-radius:18px;padding:clamp(15px,3vw,30px)}
+.box{display:grid;grid-template-columns:1.45fr 1fr;gap:26px}
+.stage{border:1px solid var(--edge);border-radius:12px;background:#08151a;overflow:hidden}
+svg{display:block;width:100%;height:auto}
+svg text{fill:var(--muted);font:15px ui-monospace,monospace}
+small,.tag{color:var(--teal);font:12px ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}
+strong{color:var(--ink)}
+.metric{font:38px Georgia,serif;color:var(--teal);margin:8px 0}
+.controls{justify-content:start}
+label{display:block;flex:1}
+input{width:100%;accent-color:var(--teal)}
+output{color:var(--teal)}
+.controls, .bar{margin-top:14px}
+#log{color:var(--muted);font:14px/1.7 ui-monospace,monospace;overflow-wrap:anywhere}
+.hot{color:var(--gold)}
+.rule{font:22px/1.4 Georgia,serif;color:var(--teal)}
+details{margin:12px 0;padding:17px 22px}
+summary{cursor:pointer}
+footer{margin-top:25px}
+@media(max-width:720px){.box{grid-template-columns:1fr;gap:16px}nav button{flex:1 1 42%}main{margin-top:22px}.controls button{flex:auto}h1{margin-top:26px}}
+</style>
+<main>
+<header><span>OPEN RECURSION &nbsp; / &nbsp; CAVE LAB</span><a href="https://deepprasad.substack.com/p/what-if-we-had-never-invented-mathematics">Read the essay ↗</a></header>
+<h1>The Geometry of<br>Self-Discovered Physics</h1>
+<p>What can you discover from inside a cave? Give an observer two recordings, one for each walk from home. Ask it to predict the trip between them.</p>
+<nav aria-label="Experiments"></nav>
+<article>
+<div id="tapes">
+<small>01 &nbsp; / &nbsp; Choose a trip</small>
+<h2>What happens if you turn around?</h2>
+<div class="box">
+<div>
+<div class="stage"><svg id="tapeView" viewBox="0 0 460 218" role="img" aria-label="Click tapes for the two home walks and the requested trip"></svg></div>
+<div class="controls">
+<label>First tape &nbsp;<output id="left"></output><input type="range" id="a" min="0" max="10" value="1"></label>
+<label>Second tape &nbsp;<output id="right"></output><input type="range" id="b" min="0" max="10" value="3"></label>
+</div>
+<div class="controls"><button class="primary" id="try">Make trip</button><button id="swap">Reverse and try</button><button id="reset">Reset</button></div>
+</div>
+<div aria-live="polite"><small>Surviving controllers</small>
+<div class="metric" id="count"></div>
+<div id="matrix"></div>
+<p id="hint"></p><div id="log"></div></div>
+</div>
+</div>
+<div id="optics" hidden>
+<small id="label"></small>
+<h2 id="title"></h2>
+<div class="box">
+<div>
+<div class="stage"><svg id="scene" viewBox="0 0 460 250" role="img" aria-label="Predicted and observed paths"></svg></div>
+<div class="bar"><span class="hot">– – Early guess</span><span style="color:var(--teal)">━ Observation</span></div>
+<div class="controls"><button class="primary" id="reveal">Reveal the reading</button><button id="restart">Replay</button></div>
+</div>
+<div aria-live="polite"><small id="probe"></small><p id="story"></p>
+<div id="answer" hidden><div class="rule" id="law"></div><p id="why"></p>
+<small>Exact held-out hits</small><div class="metric" id="score"></div>
+<span id="legend"></span></div></div>
+</div>
+</div>
+</article>
+<details><summary>How can the first observer do this without counting?</summary>
+<p>The observer sees whether each tape has a click left. It can remove one head or both and emit a click or stay silent. There are 24 possible tables. Each recorded trip eliminates every table that predicted the wrong tape. The numbers on the sliders are for you.</p>
+<p>The surviving rule silently consumes pairs and copies any leftover clicks. Lean proves this works for all finite unary tapes. One trip always leaves a solo action untested. The trips (1, 3) and (3, 1) together identify the rule. Move the ports onto separate branches and the same home recordings can require four clicks instead of two.</p></details>
+<details><summary>What was supplied to the second observer?</summary>
+<p>The numerical observer gets exact readings, designated inputs and outputs, and products up to degree four. It tries increasingly complex equations. The first display is a live simulation of the tape search. The remaining displays illustrate fixed readings from the Python replay. Each reveal shows the final rule after all calibration trips, including any later failures.</p>
+<p>In the distance experiment an outward-only rule gets 38 of 71 unseen trips. After reversals the numerical rule d² = (a − b)² gets 71 of 71. The tape observer gets those same 71. Perfect agreement leaves open how the cave produced the readings.</p></details>
+<footer><span>SYNTHETIC EXPERIMENT &nbsp; / &nbsp; LEAN 4.19</span><a href="https://github.com/DeepNeuron/open-recursion">Proofs &amp; code ↗</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id)
+const teal='#72edcd',gold='#ffba72',grey='#4c666e'
+const line=(a,b,c,d,color=grey,dash=false)=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${color}" stroke-width="${dash?2.5:3}" stroke-dasharray="${dash?'7 6':'none'}"/>`
+const dot=(x,y,color=teal,r=6)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${color}"/>`
+const text=(x,y,s)=>`<text x="${x}" y="${y}">${s}</text>`
+let pool, historyRows, tab=0
+function reset(){
+ pool=[]; historyRows=[]
+ for(let l of [false,true])for(let r of [false,true])for(let m of [1,2,3])for(let e of [false,true])pool.push({l,r,m,e})
+ $('a').value=1;$('b').value=3;draw()
+}
+function play({l,r,m,e},a,b){
+ let s=''
+ while(a&&b){if(m&1)a=a.slice(1);if(m&2)b=b.slice(1);if(e)s+='•'}
+ return s+(l?a:'')+(r?b:'')
+}
+function draw(){
+ const a=+$('a').value,b=+$('b').value
+ $('left').value=a;$('right').value=b
+ const key=a+' → '+b
+ const known=historyRows.includes(key)
+ const row=(n,y,t,c)=>text(16,y+5,t)+line(136,y,430,y)+Array.from({length:n},(_,i)=>dot(146+i*30,y,c,8)).join('')
+ $('tapeView').innerHTML=row(a,52,'Home → A',teal)+row(b,109,'Home → B',teal)+(known?row(Math.abs(a-b),166,'A → B',gold):text(16,171,'A → B          ?'))
+ $('count').textContent=pool.length+' / 24'
+ $('matrix').innerHTML=Array.from({length:24},(_,i)=>'<span style="color:'+(i<pool.length?teal:grey)+'">● </span>').join('')
+ $('hint').textContent=pool.length===1?'One rule survives. Drop paired clicks, then copy the rest.':historyRows.length===0?'Try one click and three clicks, then reverse the trip.':known?'That trip is recorded. Can you make the remaining rules disagree?':'Make the trip to test the surviving rules.'
+ $('log').textContent=historyRows.map(k=>k+'  ['+Math.abs(k.split(' → ')[0]-k.split(' → ')[1])+']').join(' · ')
+}
+function probe(){
+ const a=+$('a').value,b=+$('b').value,key=a+' → '+b
+ pool=pool.filter(t=>play(t,'•'.repeat(a),'•'.repeat(b))==='•'.repeat(Math.abs(a-b)))
+ if(!historyRows.includes(key))historyRows.unshift(key)
+ draw()
+}
+$('a').oninput=$('b').oninput=draw;$('reset').onclick=reset;$('try').onclick=probe
+$('swap').onclick=()=>{const a=$('a').value;$('a').value=$('b').value;$('b').value=a;probe()}
+const cases=[
+ null,
+ ['Turn up the dial','Trial 4 of 10','Five steps separate the ports. At the first setting, the pulse needed one tick per step. The old rule still predicts five ticks when the dial doubles.','v t = d','The pulse arrives after 2½ ticks. A further miss rules out the revised linear explanation. The product of dial and elapsed time predicts the distance.',10,88],
+ ['Move one end of the mirror path','Trial 4 of 18','The first three pairs had equal heights. The observer predicts a bounce halfway along a span of 3. Raise the receiver to twice the source height.','(h + k) p = b h','Contact shifts from the predicted 1½ to 1. The final rule gives equal angles on either side of the normal.',60,494],
+ ['Bend the path','Trial 3 of 12','Two readings fit a straight line. At offset 20/21 it predicts 340/1799. Watch the magnified screen readout below the interface.','(225 + 16x²) y² = 9x²','The screen reads 12/65. Further readings expose curvature. The final equation describes this fixed material pair and geometry.',0,48]
+]
+function render(show){
+ const [title,label,story,law,why,k,n]=cases[tab]
+ $('title').textContent=title;$('label').textContent='0'+(tab+1)+'  /  Numerical replay'
+ $('probe').textContent=label;$('story').textContent=story;$('law').textContent=law;$('why').textContent=why
+ $('answer').hidden=!show;$('reveal').disabled=show
+ $('score').textContent=k+' → '+n;$('legend').textContent='Early rule → final rule, out of '+n
+ let s=''
+ if(tab===1){
+  for(let i=0;i<=5;i++)s+=line(40+i*76,48,40+i*76,198)+text(36+i*76,225,i)
+  s+=text(35,30,'Time in ticks')+line(40,88,420,88,gold,true)+dot(420,88,gold)
+  if(show)s+=line(40,157,230,157,teal)+dot(230,157)+text(244,162,'2.5')
+ }else if(tab===2){
+  s+=line(20,194,440,194)+text(30,106,'A')+text(403,31,'B')+dot(50,117)+dot(410,40)
+  for(const [p,c,d] of [[230,gold,true],...(show?[[170,teal,false]]:[])])s+=line(50,117,p,194,c,d)+line(p,194,410,40,c,d)+dot(p,194,c)+text(p-9,222,d?'1.5':'1')
+ }else{
+  s+=line(20,86,440,86)+line(186,16,210,86,teal)+line(210,86,224.2,161,gold,true)+text(246,72,'Interface')+line(20,161,440,161)+text(25,148,'Screen')+text(25,196,'Shift × 100 against a local scale')+line(32,221,424,221)+dot(335,221,gold,7)+text(350,226,'18.90')
+  if(show)s+=line(210,86,223.85,161,teal)+dot(138,221,teal,7)+text(64,226,'18.46')
+ }
+ $('scene').innerHTML=s
+}
+$('reveal').onclick=()=>render(true);$('restart').onclick=()=>render(false)
+for(const [i,title] of ['Distance','Propagation','Reflection','Refraction'].entries()){
+ const btn=document.createElement('button');btn.textContent=title
+ btn.onclick=()=>{tab=i;document.querySelectorAll('nav button').forEach((x,j)=>x.setAttribute('aria-pressed',i===j));$('tapes').hidden=i!==0;$('optics').hidden=i===0;if(i)render(false)}
+ document.querySelector('nav').append(btn)
+}
+reset();document.querySelector('nav button').click()
+</script>
+</html>
