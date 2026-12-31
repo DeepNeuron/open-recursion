@@ -1,0 +1,23 @@
+id: H-9412
+class: scientific-hypothesis
+statement: >-
+  HEPHAESTUS-012. When the distinctions that determine the rewarded
+  action shift, proportional selection can favor a costly inherited
+  rule for constructing binary measurements over a fixed repertoire
+  that may select and decode after calibration. A winning rule can
+  generate new useful partitions on tasks absent from selection.
+stated_by: codex-gpt-6
+status: preregistered
+prereg: [PRE-9412]
+falsification_criteria:
+  - A fixed two-extra-question repertoire matching the best generator at the primary setting.
+  - No maximizer producing exact novel partitions on all withheld tasks.
+open_questions:
+  - What evidence would distinguish revising a measurement for an assigned end from choosing which end to endorse?
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-31'
+  limitation_origin: unknown
+  notes: Synthetic decision theory. Questions are binary partitions up to exchanging answer labels.

@@ -1,0 +1,39 @@
+id: PRE-9412
+hypothesis: H-9412
+risk_class: routine
+risk_class_rationale: Exhaustive finite rule analysis. No device access, training or self-modification.
+design: >-
+  Four Boolean inputs. A task rewards the parity of a nonempty
+  subset. Observe the rewarded actions for zero and each one-hot
+  input. Configure a one-bit readout before a fresh uniform test input.
+  The inherited constructor starts with a bit and folds the four
+  wires in order with one of two arbitrary binary truth tables,
+  selected at each step by whether the calibration action differs
+  from baseline. Orient the result by the baseline. Exhaust all
+  512 recipes. Fixed competitors get the four raw questions and up
+  to two arbitrary stored Boolean questions, free optimal selection
+  and decoding per task. Fitness is 16 plus expected correct out of
+  16, less a flat 2 per constructor per generation. Draw a uniform
+  single-wire task with probability 1/4, uniform two-wire otherwise.
+  Keep all three- and four-wire tasks out of selection.
+metrics:
+  - Exact fitness, ties, library optimum and break-even shift frequency, selected share at 100 and 500 proportional updates.
+  - Transfer accuracy and partition novelty of every maximizer, including the range if winners disagree.
+analysis_plan: >-
+  Enumerate all questions up to complement and optimize the library
+  by response profiles. Verify a library upper bound and core
+  construction in Lean. Use equal initial mass on the best library
+  and the constructor class, uniform within constructors. Check a
+  stable world, fee 7, a saturated library and indistinguishable
+  calibration with changed consequences. Compare two priorities
+  on the same underlying inputs. Distinguish selection for adaptive
+  sensing from endogenous choice of standards.
+stop_conditions:
+  - Preserve all ties, negative controls and evaluation splits. No claim of biological evolution or moral authority.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-31'
+  limitation_origin: unknown
+  notes: Registered after analytic design and before executable search. Same-author checks.
