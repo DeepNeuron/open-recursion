@@ -1,0 +1,34 @@
+id: PRE-6838
+hypothesis: H-6838
+risk_class: routine
+risk_class_rationale: >-
+  Offline mathematics on hypothetical records only. No real interventions,
+  inference, training, autonomous actions or changes to external decisions.
+design: >-
+  Synthetic binary loss by a fixed horizon. A higher load or removal
+  of more protections cannot lower loss. Index removed sets as none,
+  A, B, both. Historical loss with both installed is known false.
+  Counterfactuals share the same load, response law and source exclusions.
+  At loads 1 then 3, for each removed set in order, the report is absent,
+  safe or loss. Zero-based slot i belongs to group i modulo three.
+  Drop up to zero, one or two whole groups. Consider historical load 2,
+  any of 1 through 3, or any of 0 through 4.
+metrics:
+  - Compare all 3^8 archives by budget and load range, retaining the exact set of triples of loss under removal of A, B and both.
+  - Report inconsistent, safe without either, package prevention and unresolved counts, singleton patterns and changes upon loss of bracketing.
+  - Check redundancy, single removals, unknown transfer, inconsistent records, shared source faults, a common load and the difference between temporary delay and permanent prevention.
+analysis_plan: >-
+  Prove monotone extension, identification and the bracket result in Lean.
+  Challenge recovery with responses differing only at the withheld query,
+  including adaptive observation. Compare a Lean order-conflict calculation
+  with Python enumeration of complete monotone threshold tables. Compare
+  every set, including empty sets. Record failures. Report new exploratory
+  analyses separately. Synthetic counts have no probabilistic meaning.
+stop_conditions:
+  - Exhaust the stated finite design. No interaction with real protective systems or claim that simulated counterfactuals establish a historical law.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-30"
+  limitation_origin: unknown

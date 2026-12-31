@@ -1,0 +1,21 @@
+id: H-6838
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  PARALLAX XVIII. A protected non-event alone leaves both prevention
+  and safety without intervention possible. Under a common deterministic
+  monotone response, observations identify a missing catastrophe exactly
+  by order constraints across coherent histories. If two controls bracket
+  the event, ignorance of its exact position inside the bracket need not
+  change any feasible prevention pattern. Losing the bracket can do so.
+falsification_criteria:
+  - Any mismatch in feasible patterns between monotone completion and direct response enumeration refutes the replay claim.
+  - A panel that changes on widening the central load to the closed bracket, or no loss anywhere on widening to all loads, refutes the respective claim.
+  - Absence of the proposed indistinguishable worlds refutes the corresponding impossibility witness.
+prereg: [PRE-6838]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-30"
+  limitation_origin: unknown
