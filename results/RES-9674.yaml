@@ -1,0 +1,44 @@
+id: RES-9674
+prereg: PRE-9674
+status: reported
+outcome: supports
+summary: >-
+  Six reversals, 28 tie changes and 30 stable signs in the 64 synthetic
+  timeout worlds. Seven of 24 assigned and Q summaries cover 30 worlds
+  with ambiguous class, including five of the six reversals. C4 was
+  the only sufficient single raw query in each ambiguous group. Across
+  256 ordered histories, 208 distinct full-ledger presentations remain.
+  Sixteen admit all four histories. The indistinguishable reports do
+  not imply identical selection. The uncued prompt, structured replay
+  and active disclosure forms are instruments with scripted checks.
+  No model or Hermes behavior was measured.
+reproduction:
+  command: bash calibration/hermes_desk/policy_evidence/check.sh
+  environment: Linux x86-64, Python 3.12.16, pytest 9.2.0, Lean 4.19.0 Std.
+  artifacts:
+    - path: calibration/hermes_desk/policy_evidence/benchmark.py
+      sha256: 836fca44015ea7fc81139989f1026167ae4e20fb2da937530e73873932edecfe
+    - path: calibration/hermes_desk/policy_evidence/Policy.lean
+      sha256: a8a0f7b95709b704adfcdae39bef8fdb6530a8bfdb433c5236e18a2b809ec0f0
+    - path: calibration/hermes_desk/policy_evidence/README.md
+      sha256: 9a2f10c49cef8319fa5e1696a08b80744c60b73e25c92815199871433a10d09b
+    - path: calibration/hermes_desk/policy_evidence/check.sh
+      sha256: 2343a9327a7e07f0f8a36e5c906726516d252979cbdf2ecb168e2c7aecc544e2
+    - path: tests/test_policy_evidence.py
+      sha256: d1d38f3fb70aba57648eb90f1d9d5747c0cb8aac343d278a48c5c2cf940f3d88
+deviations_from_prereg:
+  - >-
+    Added an exploratory check of every single paired omission for
+    the uncued rubric. Four of 12 displayed reversals allow more than
+    one matching ID for each report without the Q/E restriction.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-31'
+  limitation_origin: unknown
+  notes: >-
+    Plan at 9897f752bed9db9c6918ab83697bd4a2b1c667f0 followed the
+    initial exploratory enumeration. Lean checks arithmetic, necessity,
+    sufficiency and census. Python checks raw query uniqueness, history
+    counts, presentation and grading. Same-author cross-checks only.
