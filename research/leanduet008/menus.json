@@ -1,0 +1,9 @@
+{
+  "individually_feasible": 248,
+  "unordered_distinct_pairs": 30628,
+  "feasible_pairs": 3532,
+  "maximal_menus": 45,
+  "sizes": [
+    16
+  ]
+}
