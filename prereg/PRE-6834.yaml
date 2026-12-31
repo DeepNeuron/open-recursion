@@ -1,0 +1,41 @@
+id: PRE-6834
+hypothesis: H-6834
+risk_class: routine
+risk_class_rationale: >-
+  Offline finite tables and proofs only. No model training, private
+  traces, live decisions or autonomous changes to an agent.
+design: >-
+  An early instrument identifies an unordered pair of distinct
+  reference types among A,B,C,D. The six pairs are fixed in lexicographic
+  order. A later instrument defines a binary property on the four types.
+  Include all 16 assignments and two lesson polarities. Two calibration
+  examples on anonymous readings 00 and 01 teach which comparison
+  (same or different) counts as positive under simultaneous bit relabeling.
+  No target label is supplied. A selector chooses an unordered pair
+  to measure before any readings. The reader gets only the lesson and
+  the two returned bits. Enumerate all 6^6 deterministic routing maps.
+  Compare direct classification against a structural count of correct
+  predictions for every map. Measure capacity as the number of distinct
+  queries used. Also test zero and one reading with the original pair
+  known. Separately enumerate all 16 possible two-input truth tables
+  at each lesson polarity, with and without the invariance assumption.
+metrics:
+  - Per routing map compare distinct queries, exact pair hits and correct decisions across 192 cases. Report optima at each capacity and scores for an original pair, wrong pair and constant selector.
+  - Check label balance before measurement, conditional on the pair and lesson, and after every one-point observation. Compare feasible rule masks and out-of-example errors.
+  - Report paired ablations at selection and after commitment, plus the balanced-property restriction and the complementary-pair failure under shift.
+analysis_plan: >-
+  Prove the missing-input witness, the role of a later contrast,
+  and the distinction between routes in Lean. Compare an enumerative
+  scorer and structural replay. Attack with pre- versus post-selection
+  erasure, changed or rerouted requests, an external reminder, presentation
+  leakage, an alternative rule matching both demonstrations, and a
+  restricted family of exactly two positive references. Distinguish
+  information retained by the experimental apparatus from agent memory.
+stop_conditions:
+  - Exhaust all registered panels. No claims about actual agents, subjective understanding, spontaneous concept invention or authorization.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-30"
+  limitation_origin: unknown
