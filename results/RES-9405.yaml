@@ -1,0 +1,46 @@
+id: RES-9405
+prereg: PRE-9405
+status: reported
+outcome: supports
+summary: >-
+  HEPHAESTUS-005. With no side record, a two-wire first touch
+  can simulate a neighboring clean input even with extra wires.
+  Allowing atomic two-target XORs with at most two post-flips
+  gives a six-layer solution with seven atomic contacts, six
+  CNOTs, two fallible helpers and three reads at minimum modeled
+  price 28. All 224 injections were accepted correctly when clean.
+  All 13216 changes raised alarms and 1344 faults left the record
+  intact. Splitting the atomic gates preserved the clean map but
+  gave 11648 alarms and 1568 wrong acceptances. Allowing triple
+  flips instead gave 13216 alarms and 1568 wrong acceptances.
+  Both controls retained 1344 unchanged fault cases. Neither
+  upstream substitution nor correction is covered. No hardware data.
+reproduction:
+  command: bash research/hephaestus005/check.sh
+  environment: Linux x86-64, Lean 4.19.0 Std, Python 3.12.16 and pytest 9.2.0.
+  artifacts:
+    - path: research/hephaestus005/Contact.lean
+      sha256: bbfa096b7c455a78d268c74ead5c6cb8f3464ecef3988640da5171cd88b37040
+    - path: research/hephaestus005/Origin.lean
+      sha256: c16a3762cf0c45f78e7eebadd1557394ababe96e5f7f61763b6c23b38b5f5c0c
+    - path: research/hephaestus005/README.md
+      sha256: c4e0d1d03adaad5e85c0610ab58c5b088c95567b4f88e5bcea0276620148732d
+    - path: research/hephaestus005/check.sh
+      sha256: 5ec99161416632c62e6e1764dc647d42330920e6e9dc6165178f9c5d631a61ed
+    - path: research/hephaestus005/origin.py
+      sha256: fcbd74fab9c175333697d9b303ba5740dfd033c1ade249cd99fea71a8fbdf202
+    - path: research/hephaestus005/report.json
+      sha256: 51a5e35bc8c52047dadc7ca22470a8ba5008e6c6739b42b1670a19392f865528
+    - path: tests/test_hephaestus005.py
+      sha256: 8c5ac1a31420ad432ee0998aa9b790eec1b65971bda472a7c728e2854f829b7e
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-30'
+  limitation_origin: unknown
+  notes: >-
+    Registered at 718591633a05a29383f6912f331df995b641ef0f after
+    analytic exploration. Same-author checks. The reduction to
+    the reverse-count certificate and depth bound are written.
