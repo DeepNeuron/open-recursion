@@ -1,0 +1,46 @@
+{
+  "capacity": {
+    "1": {
+      "best": 112,
+      "maximizers": 6,
+      "total": 6
+    },
+    "2": {
+      "best": 128,
+      "maximizers": 240,
+      "total": 930
+    },
+    "3": {
+      "best": 144,
+      "maximizers": 540,
+      "total": 10800
+    },
+    "4": {
+      "best": 160,
+      "maximizers": 240,
+      "total": 23400
+    },
+    "5": {
+      "best": 176,
+      "maximizers": 30,
+      "total": 10800
+    },
+    "6": {
+      "best": 192,
+      "maximizers": 1,
+      "total": 720
+    }
+  },
+  "lesson_masks": [
+    [
+      17476,
+      64
+    ],
+    [
+      8738,
+      512
+    ]
+  ],
+  "wrong_pair_balanced": 240,
+  "zero_or_one_balanced": 108
+}

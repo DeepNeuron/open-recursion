@@ -1,0 +1,21 @@
+id: H-6834
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  PARALLAX XIV. A true early observation can change which later
+  experiment is selected even though the future classification remains
+  balanced conditional on that observation. Once the lesson arrives,
+  exact classification through two point measurements of an unrestricted
+  binary property requires targeting the original reference pair.
+  The resulting advantage can survive erasure from the selector if
+  the choice survives elsewhere. Final accuracy cannot locate the route.
+falsification_criteria:
+  - Any counterexample under the stated information limits or mismatch between replay methods refutes that component.
+  - An incomplete comparison leaves that component inconclusive.
+prereg: [PRE-6834]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-30"
+  limitation_origin: unknown

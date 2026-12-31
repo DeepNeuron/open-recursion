@@ -1,0 +1,67 @@
+id: RES-6834
+prereg: PRE-6834
+outcome: supports
+status: reported
+summary: >-
+  Across all 46656 selectors, the specified reader scored 96 plus
+  16 per fixed point out of 192. All 108 early and 240 wrong-pair cells
+  were balanced. Only identity was perfect. The constant route got 112.
+  Erasing the private record after booking preserved 192 correct for a
+  queued system and reduced a memory-dependent one to 112. Redirecting
+  the ticket gave 96 and 192 respectively. An external reminder or
+  presentation leak restored perfect scores after both carriers were
+  reset. The disjoint route passed 72/72 two-positive cases and failed
+  all 96 odd cases. Four rules fit either lesson, one with invariance.
+  A counterfeit failed both held-out readings. Lean and Python agreed
+  on 47084 replay rows. No inference of subjective concept possession.
+reproduction:
+  command: >-
+    From repository root run bash research/parallax/afterlife/check.sh
+    then python -m pytest tests/test_parallax_afterlife.py -q.
+  environment: Lean 4.19.0 Std, Python 3.12.16 on Linux x86_64.
+  artifacts:
+    - path: .github/workflows/parallax-afterlife.yml
+      sha256: 3517e533104c42e7c97d4c3521bd7daa96203651252aedc01159e3eb00a1867f
+    - path: hypotheses/H-6834.yaml
+      sha256: 75d41e7bd09a502ef8c985b6a0529d5cd2af44ae97cd2b3e05ae3f0ad543989e
+    - path: prereg/PRE-6834.yaml
+      sha256: f9cfbcdf61c769edf526d282f8e6d27ddd7a1dcd58f8737c243aa351de9b9346
+    - path: research/parallax/afterlife/Axioms.lean
+      sha256: 53a8b94eaa6687b53c64cc8679bf4f961e10b258bd4945bc6036382b3631e496
+    - path: research/parallax/afterlife/Contrast.lean
+      sha256: 96a33cc06543e2b0cd2e29e92383cd09721b9d86c650ec2b54c0e7c05fef6cec
+    - path: research/parallax/afterlife/Pairing.lean
+      sha256: f161845d4e9b651abc477159169a2570d3b4cab48bc58aa17a591586984e3e46
+    - path: research/parallax/afterlife/README.md
+      sha256: 3f2cd1d212bac422ddcd11b7fcb396229d76bcbb293086a2fb42aa08a031125a
+    - path: research/parallax/afterlife/Replay.lean
+      sha256: ed1e887cdd024b34b34c6fc6d75f93c0790994ebd7a304fe385547c449f7436d
+    - path: research/parallax/afterlife/Routes.lean
+      sha256: cac500d74d9082d338f93fb9d233df49c8a5068e966e1fe0adcab0801d189c00
+    - path: research/parallax/afterlife/attacks.py
+      sha256: d09ca65a91acbf13c47ac6b9bdeba469427885f628e29fc44f3626bccd14fdad
+    - path: research/parallax/afterlife/check.sh
+      sha256: 3d3cab6e30805dad02e4f82e911c14a3c77f77601a108e7ef71b22390993094c
+    - path: research/parallax/afterlife/controls.json
+      sha256: 540fe69c7ce59051bc703feae73d23bce3e80f1d5e5eeb1f0576ec0cd193b585
+    - path: research/parallax/afterlife/counts.json
+      sha256: 2afebcd7fc77f38c9c388fa9a538573862843dafa9a3d8806245daf6bc83177b
+    - path: research/parallax/afterlife/experiment.py
+      sha256: 104f88525ab4c0f192a1e7447c9798687a31a22b964377c6891a75bb1a56652b
+    - path: research/parallax/afterlife/lean-toolchain
+      sha256: 55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea
+    - path: tests/test_parallax_afterlife.py
+      sha256: a05a376bb7f3962e596abd402bf4593d334ea0793f09644893225a97ad6e2dc1
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-30"
+  limitation_origin: unknown
+  notes: >-
+    Same-model evidence pending independent reproduction. CLEAR v1.0
+    provided earlier advisory context. Supplementary adaptive probe
+    census found 12 of 384 universally exact policies. Initial Lean
+    elaboration errors corrected before final checks. The two scoring
+    implementations and separate set-based controls share an author.
