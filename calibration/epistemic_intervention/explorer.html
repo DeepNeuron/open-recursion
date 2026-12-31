@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Geometry of Epistemic Intervention</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f3eb;color:#163936;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1050px;margin:auto;padding:28px 22px}
+header,.line,.buttons{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header,.line{justify-content:space-between}
+header,small,th{font:600 12px/1.4 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}
+header{padding-bottom:14px;border-bottom:1px solid #bacac4}
+h1{font:normal clamp(39px,5.8vw,64px)/1.05 Georgia;letter-spacing:-.045em;max-width:850px;margin:24px 0 14px}
+h2,p{margin:0}h2{font-size:22px;line-height:1.25;letter-spacing:-.025em}
+p{max-width:740px;color:#486160}
+section{padding:21px;background:#fffefa;border:1px solid #d8ded5;border-radius:16px}
+button,select{border:1px solid #becac3;border-radius:9px;background:transparent;color:inherit;
+ padding:10px 13px;font:600 15px/1.4 system-ui,sans-serif;cursor:pointer}
+button:hover,select:hover{background:#e3eee3}button:disabled{opacity:.45;cursor:default}
+button:focus-visible,select:focus-visible{outline:3px solid #efaa40;outline-offset:3px}
+#config{margin-top:20px;display:flex;align-items:end;gap:12px;flex-wrap:wrap}
+#config label{flex:auto;font-size:14px}select{display:block;font-family:Arial,sans-serif;line-height:normal;height:44px;padding:0 10px;width:100%;margin-top:4px;background:white}
+.grid{display:grid;grid-template-columns:1.12fr 1fr;gap:14px;margin:16px 0}
+.board{background:#123d3b;color:white;display:flex;flex-direction:column;gap:12px}
+.board p,.board small{color:#c7e8df}
+.board button{border-color:#749995}
+.board button:hover{background:#27534f}
+.board .primary{background:#bdf1da;color:#163936;border:none}
+#trace{font-size:14px}#trace div{display:flex;justify-content:space-between;gap:9px;padding:7px 0;border-top:1px solid #456562}
+#trace b{color:#ffdda2}
+#trace:empty{display:none}
+svg{width:100%;display:block;margin:0 auto}
+.buttons{margin-top:auto}
+#matrix{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:16px 0}
+.cell{padding:8px;border-radius:8px;background:#d8f3e6;font-size:14px;text-align:center}
+.cell.off{background:#f2f1ea;color:#767e77;text-decoration:line-through}
+.long{grid-column:1/-1}
+#note{font-size:15px}#model{font-size:14px;line-height:1.5;margin:12px 0;color:#5d716b}
+table{width:100%;text-align:right;border-collapse:collapse;margin-top:14px}td,th{padding:9px 4px;border-bottom:1px solid #d8ded5}
+td:first-child,th:first-child{text-align:left}
+footer{margin:20px 0 10px;font-size:14px;color:#4f6865}
+@media(max-width:700px){
+ main{padding:17px 12px}section{padding:15px}.grid{grid-template-columns:1fr}
+ button,select{font-size:14px;padding:10px}header{font-size:10px}h2{font-size:20px}
+ #config select{padding:0 10px}.board{gap:10px}th{font-size:10px}td{font-size:14px}#config{gap:9px}
+}
+</style>
+<main>
+<header><span>Open Recursion</span><span>Intervention lab &nbsp; / &nbsp; 03</span></header>
+<h1>The Geometry of Epistemic Intervention</h1>
+<p>The registry always says “no link”. One reader can lie on every round.
+Can you tell a shared upstream latch from a downstream copier? Set the hidden world, then watch the controller narrow the possibilities.</p>
+<div id="config">
+<label>Hidden mechanism<select id="site"><option>Upstream</option><option>Downstream</option><option>None</option></select></label>
+<label>Coupled ports<select id="pair"></select></label>
+<label>Faulty reader<select id="fault"><option>R0</option><option>R1</option><option selected>R2</option><option>R3</option></select></label>
+<button id="reset">Start over</button>
+</div>
+<div class="grid">
+<section class="board">
+<div class="line"><small id="round"></small><small>Registry · No link</small></div>
+<h2 id="question"></h2>
+<p id="why"></p>
+<svg id="svg" role="img" aria-label="Pulsed ports and assigned readers" viewBox="0 0 400 176"></svg>
+<div class="buttons">
+<button class="primary" id="honest">Read honestly</button><button id="flip">Flip faulty bit</button><button id="undo">Undo</button>
+</div>
+<div id="trace"></div>
+</section>
+<section aria-live="polite">
+<small>Possible explanations</small><h2 id="result" style="margin:10px 0"></h2>
+<div id="matrix"></div><p id="note"></p>
+</section>
+</div>
+<section>
+<h2>What access buys you</h2>
+<table><thead><tr><th>Goal</th><th>Adaptive</th><th>Fixed</th></tr></thead>
+<tbody><tr><td>Identify the pair or rule out a link</td><td>4 rounds</td><td>5 rounds</td></tr>
+<tr><td>Identify the pair and coupling site</td><td>6 rounds</td><td>10 rounds</td></tr></tbody></table>
+<p id="model">Pulse either member of a coupled pair and both turn on. An input pulse travels through both stages. A bypass pulse skips the upstream latch. A reader reports one output after routing. Each round resets the ports. The controller sees only the differences from the commanded pattern and knows neither the fault location nor the hidden mechanism.</p>
+<p>Try AB upstream, then AB downstream. Read honestly three times in each world. The reports agree until the controller reaches between the stages.</p>
+</section>
+<footer>These are model-specific worst-case bounds. A fault that can move across readers, block the intervention, or change the wiring defeats the guarantee. The registry supplies no evidence in this demo.</footer>
+</main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id),ports='ABCD',pairs=['AB','AC','AD','BC','BD','CD'];
+for(const pair of pairs)el('pair').add(new Option(pair,pair));
+const labels=['None',...['Upstream','Downstream'].flatMap(s=>pairs.map(p=>s+' '+p))];
+const worlds=labels.flatMap(s=>[0,1,2,3].map(r=>[s,r]));
+const first=[['AB','0123'],['AC','0132'],['BC','3021']];
+let live=worlds,log=[];
+function residual(site,probe){
+  let [pulse,route,bypass]=probe;
+  if(site==='None'||(bypass&&site.startsWith('Up')))return 0;
+  let [a,b]=site.slice(-2);
+  if(pulse.includes(a)===pulse.includes(b))return 0;
+  return 1<<Number(route[ports.indexOf(pulse.includes(a)?b:a)]);
+}
+function finalInput(h){
+ const s=h.join(',');
+ if(['8,4,2','4,2,8'].includes(s))return ['AD','1023'];
+ if(['0,0,2','0,0,8'].includes(s))return ['AD','1203'];
+ if(['0,2,0','0,4,0','12,0,0','0,4,8'].includes(s))return ['BD','0132'];
+ return ['CD','1023'];
+}
+function separate(states,actions){
+ return states.every(([s,r])=>states.every(([t,u])=>s===t||
+ actions.some(a=>(residual(s,a)^residual(t,a))&~((1<<r)|(1<<u)))));
+}
+function suffix(h,states){
+ for(let pair of pairs){
+  if(first.every((a,i)=>residual('Upstream '+pair,a)===h[i]))
+   return ['0123','1230','2301'].map(w=>[pair[0],w,true]);
+ }
+ const fourth=finalInput(h),trial=[fourth,['AB','1230',true],['AD','1203',true]];
+ return separate(states,trial)?trial:[fourth,['AB','0123',true],['AC','0123',true]];
+}
+function update(states,a,y){return states.filter(([s,r])=>{
+ const delta=residual(s,a)^y;
+ return delta===0||delta===(1<<r)
+})}
+function remaining(){return [...new Set(live.map(w=>w[0]))]}
+function next(){
+ if(log.length<3)return first[log.length];
+ return suffix(log.slice(0,3).map(v=>v.y),log[2].after)[log.length-3];
+}
+function choose(flip){
+ const a=next(),fault=el('fault').selectedIndex;
+ const secret=el('site').value==='None'?'None':el('site').value+' '+el('pair').value;
+ const y=residual(secret,a)^(flip?1<<fault:0);
+ live=update(live,a,y);log.push({a,y,after:live});render();
+}
+function draw(a){
+ const [pulse,route]=a;
+ let lines='',nodes='';
+ for(let i=0;i<4;i++){
+  const x=50+100*i,r=Number(route[i]),end=50+100*r,on=pulse.includes(ports[i]);
+  const fill=on?'#c4f6d7':'#285653';
+  lines+='<path d="M'+x+' 44 C'+x+' 85 '+end+' 91 '+end+' 132" stroke="'+(on?'#a4e1c0':'#6b9692')+'" stroke-width="3" fill="none"/>';
+  nodes+='<circle cx="'+x+'" cy="26" r="22" fill="'+fill+'"/><text x="'+x+'" y="32" fill="'+(on?'#173734':'white')+'">'+ports[i]+'</text>';
+  nodes+='<rect x="'+(end-26)+'" y="131" width="52" height="40" rx="8" fill="'+(r===el('fault').selectedIndex?'#ffdda2':'#e5eee7')+'"/><text x="'+end+'" y="157" fill="#173734">R'+r+'</text>';
+ }
+ el('svg').innerHTML=lines+'<g text-anchor="middle" font-family="system-ui" font-size="17" font-weight="600">'+nodes+'</g>';
+}
+function render(){
+ const sites=remaining(),done=sites.length<=1;
+ el('pair').disabled=el('site').value==='None';
+ el('honest').disabled=el('flip').disabled=done;
+ el('undo').disabled=!log.length;
+ el('round').textContent=done?'Complete · '+log.length+' rounds':'Round '+(log.length+1)+' of 6';
+ const a=done?log[log.length-1].a:next();
+ draw(a);
+ el('question').textContent=done?'Result · '+sites[0]:(a[2]?'Bypass':'Input')+' pulse · '+a[0];
+ el('why').textContent=done?'The last routing is shown below. Undo a step to try the other response.':(a[2]?'Skip the upstream latch. ':'Send the pulse through both stages. ')+'Green marks pulsed ports. Amber marks the reader you control.';
+ el('result').textContent=sites.length+' of 13 remain';
+ el('matrix').innerHTML=[0,1,7,2,8,3,9,4,10,5,11,6,12].map(i=>'<div class="cell '+(i===0?'long ':'')+(sites.includes(labels[i])?'':'off')+'">'+labels[i]+'</div>').join('');
+ el('note').textContent=done?'All surviving explanations give the same location verdict. Possible faulty readers include '+live.map(v=>'R'+v[1]).join(', ')+'.':live.length+' combinations of site, pair and reader still fit. A different reader cannot take the blame each round.';
+ el('trace').innerHTML=log.map(({a,y},i)=>'<div><span>'+(i+1)+' · '+(a[2]?'Bypass ':'Input ')+a[0]+'</span><b>'+(y?[0,1,2,3].filter(r=>y&(1<<r)).map(r=>'R'+r).join(' + ')+' changed':'Quiet')+'</b></div>').join('');
+}
+function reset(){live=worlds;log=[];render()}
+for(let id of ['site','pair','fault'])el(id).onchange=reset;
+el('reset').onclick=reset;el('honest').onclick=()=>choose(false);el('flip').onclick=()=>choose(true);
+el('undo').onclick=()=>{log.pop();live=log.length?log[log.length-1].after:worlds;render()};render();
+</script>
+</html>
