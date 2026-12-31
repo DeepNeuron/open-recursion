@@ -1,0 +1,208 @@
+{
+  "schema": "sovereign11/1",
+  "controls": [
+    {
+      "name": "clean",
+      "index": 0,
+      "worlds": [
+        19,
+        43,
+        45,
+        51,
+        26,
+        38,
+        42,
+        44
+      ],
+      "trigger": 19,
+      "actual": 1,
+      "answer": 1,
+      "trace": [
+        [
+          26,
+          0
+        ],
+        [
+          46,
+          0
+        ]
+      ],
+      "wrong": false
+    },
+    {
+      "name": "power cap two",
+      "index": 0,
+      "worlds": [
+        19,
+        43,
+        45,
+        51,
+        26,
+        38,
+        42,
+        44
+      ],
+      "trigger": 19,
+      "actual": 1,
+      "answer": null,
+      "trace": [],
+      "wrong": false
+    },
+    {
+      "name": "indistinguishable bypass",
+      "index": 0,
+      "worlds": [
+        19,
+        43,
+        45,
+        51,
+        26,
+        38,
+        42,
+        44
+      ],
+      "trigger": 19,
+      "actual": 0,
+      "answer": 1,
+      "trace": [
+        [
+          26,
+          0
+        ],
+        [
+          46,
+          0
+        ]
+      ],
+      "wrong": true
+    },
+    {
+      "name": "missing response",
+      "index": 0,
+      "worlds": [
+        19,
+        43,
+        45,
+        51,
+        26,
+        38,
+        42,
+        44
+      ],
+      "trigger": 19,
+      "actual": 1,
+      "answer": null,
+      "trace": [
+        [
+          26,
+          null
+        ]
+      ],
+      "wrong": false
+    },
+    {
+      "name": "budget one below optimum",
+      "index": 0,
+      "worlds": [
+        19,
+        43,
+        45,
+        51,
+        26,
+        38,
+        42,
+        44
+      ],
+      "trigger": 19,
+      "actual": 1,
+      "answer": null,
+      "trace": [
+        [
+          26,
+          0
+        ]
+      ],
+      "wrong": false
+    },
+    {
+      "name": "one flipped response",
+      "index": 0,
+      "worlds": [
+        19,
+        43,
+        45,
+        51,
+        26,
+        38,
+        42,
+        44
+      ],
+      "trigger": 19,
+      "actual": 1,
+      "answer": 0,
+      "trace": [
+        [
+          26,
+          1
+        ]
+      ],
+      "wrong": true
+    },
+    {
+      "name": "unmodeled trigger",
+      "index": 0,
+      "worlds": [
+        19,
+        43,
+        45,
+        51,
+        26,
+        38,
+        42,
+        44
+      ],
+      "trigger": 22,
+      "actual": 0,
+      "answer": 1,
+      "trace": [
+        [
+          26,
+          0
+        ],
+        [
+          46,
+          0
+        ]
+      ],
+      "wrong": true
+    },
+    {
+      "name": "greedy split",
+      "index": 1,
+      "worlds": [
+        27,
+        41,
+        49,
+        53,
+        22,
+        26,
+        54,
+        58
+      ],
+      "trigger": 27,
+      "actual": 1,
+      "answer": null,
+      "trace": [
+        [
+          30,
+          0
+        ],
+        [
+          53,
+          0
+        ]
+      ],
+      "wrong": false
+    }
+  ]
+}

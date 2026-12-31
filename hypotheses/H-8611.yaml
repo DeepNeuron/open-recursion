@@ -9,6 +9,7 @@ statement: >-
   exposure from an optimal worst-case budget always loses the guarantee.
 falsification_criteria:
   - Any informative ordinary probe, unsolved full-cap panel, wrong in-model decision, sufficient shorter budget or absence of a strict adaptive saving.
+prereg: [PRE-8611]
 provenance:
   author: codex-gpt-6
   requested_by: deep-prasad
