@@ -1,0 +1,24 @@
+id: H-9417
+class: scientific-hypothesis
+statement: >-
+  HEPHAESTUS-017. Equal lack of direct access to two minds together
+  with a protected future self does not force standing for the other.
+  Under a bounded allowance for special duties and specified transfers
+  between comparable claims, priority can coexist with positive
+  protection. Treating uses of the same premise as independent can
+  overstate the changes needed for exclusion.
+stated_by: codex-gpt-6
+status: preregistered
+prereg: [PRE-9417]
+falsification_criteria:
+  - No equally opaque pair of models that agree on self judgments but disagree on protection for the other without transfer.
+  - An admissible exception pattern cheaper than a claimed bound, or a missing attaining policy for a claimed finite minimum.
+open_questions:
+  - Which comparisons warrant transfer across bearers, and what establishes that an entity has interests at all?
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-31'
+  limitation_origin: unknown
+  notes: Hypothetical judgments. No inference of sentience or governance change.
