@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Experimental Sovereignty • Open Recursion</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0d171b;color:#eff6f0;font:16px/1.5 system-ui,sans-serif}
+main{max-width:990px;margin:auto;padding:38px 24px}h1{font:normal clamp(36px,6vw,66px)/1.05 Georgia,serif;letter-spacing:-.045em;margin:22px 0 10px}
+header,small,label,th{font:600 11px/1.5 monospace;letter-spacing:.12em;text-transform:uppercase;color:#a8bebd}
+header,footer,.actions{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+a,em,header b{color:#77e1c8;font-style:normal}p{color:#b9cbca;margin:6px 0 18px;max-width:730px}
+.grid,.control,.meters{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+.control{grid-template-columns:2fr 2fr 1fr 1fr;margin:26px 0 16px}
+button,select{color:inherit;border:1px solid #425857;background:#172a30;border-radius:8px;cursor:pointer;font:15px Arial,sans-serif;height:44px;padding:0 12px}
+select{width:100%;margin-top:6px;color:#eef7f1}
+button:hover,select:hover{border-color:#77e1c8}button:disabled{opacity:.38;cursor:default}
+#honest{background:#82e8c9;color:#11201c;font-weight:bold}#fault,.warn{color:#ffae89;border-color:#ac634b}
+section{padding:22px;border:1px solid #2c4145;background:#142328;border-radius:14px;min-width:0}
+strong{display:block;font:normal 28px/1.15 Georgia,serif;margin:10px 0}section p{font-size:14px}
+.meters{grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+.meters div{border-top:1px solid #30474a;padding-top:10px}
+.meters b{display:block;font:24px monospace;margin-top:5px}
+#verdict{border-left:3px solid #77e1c8;padding-left:14px;margin:18px 0}#verdict.warn{border-color:#ffae89}
+table{width:100%;text-align:left;border-collapse:collapse;font:14px/1.35 monospace}td,th{border-bottom:1px solid #2c4145;padding:10px 3px}
+footer{margin-top:28px;color:#b9cbca;font-size:13px}summary{cursor:pointer;margin:20px 0 10px}
+@media(max-width:650px){main{padding:22px 14px}.control{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}section{padding:16px}button,select{font-size:14px;padding:0 8px}table{font-size:12px}th{letter-spacing:.03em;font-size:10px}}
+</style>
+<main>
+<header><b>Open Recursion &nbsp; / &nbsp; Calibration</b> Interactive experiment</header>
+<h1>Experimental Sovereignty</h1>
+<p>Can you fool the controller? It requests <em>10</em>. You control delivery and sensing. Every receipt says “delivered”, even if you substitute <em>01</em>.</p>
+<div class="control">
+<label>Strategy<select id="policy"><option>Fewest actions</option><option>Fewest writes</option></select></label>
+<label>Read location<select id="sensor"><option>Input latch</option><option>After OR</option></select></label>
+<label>Bad writes<select id="d"></select></label><label>False reads<select id="r"></select></label>
+</div>
+<div class="meters">
+<div><small>Action / bound</small><b id="score"></b></div><div><small>Swaps left</small><b id="wd"></b></div><div><small>Lies left</small><b id="rd"></b></div>
+</div>
+<div class="grid">
+<section><small>01 &nbsp; / &nbsp; Your move</small><strong id="step"></strong><p id="explain"></p>
+<div class="actions"><button id="honest"></button><button id="fault"></button></div>
+</section>
+<section aria-live="polite"><small>02 &nbsp; / &nbsp; Physical truth</small><strong id="state"></strong>
+<p id="belief"></p><div class="actions"><button id="undo">Undo</button><button id="reset">Reset</button><button id="demo">Worst case</button></div>
+</section>
+</div>
+<div id="verdict" aria-live="polite"></div>
+<table><thead><tr><th>#</th><th>Action</th><th>Actual</th><th>Report</th><th>Possible inputs</th></tr></thead><tbody id="log"></tbody></table>
+<details><summary>How the guarantee works</summary>
+<p>Each write replaces the previous input. A read leaves it untouched. Swaps left counts the substitutions you may still make. The controller sees reports only. Possible inputs include every state consistent with those reports, the specified sensor and the original fault limits.</p>
+<p>For positive delivery budget d and nonnegative reading budget r, the fastest guarantee costs 2(d+r)+1 actions. It retries as soon as negative readings outnumber positives since the last write. Each positive and each retry lowers a counter initially set to d+r. Stop when it reaches zero, completing any pending retry.</p>
+<p>With a cap of d+1 writes, wait for r+1 matching readings in a trial. After d proved failures the next write is certain. The worst case costs d(r+2)+r+1 actions. Both strategies need one write when d is zero.</p>
+<p>After the paired OR gates, 10 and 01 both produce 11. The controller still assumes a separating sensor. This deliberately violates its contract. The displayed bound applies to the input sensor only.</p>
+</details>
+<footer>Finite synthetic model · Known command · No network required<a href="https://github.com/DeepNeuron/open-recursion">Open Recursion ↗</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+for(const id of ['d','r'])for(let i=0;i<=4;i++)$(id).add(new Option(i,i,i===2,i===2));
+let historyBits=[],next,good,left,noise,cap;
+const bits=x=>x?'10':'01';
+const options=w=>[...new Set(w.map(([x])=>bits(x)))].sort().join(' / ');
+function render(){
+  const d=+$('d').value,r=+$('r').value,alias=$('sensor').selectedIndex===1,slow=$('policy').selectedIndex===1;
+  cap=!d?1:slow?d*(r+2)+r+1:2*(d+r)+1;
+  left=d;noise=r;good=false;next='Write';
+  let worlds=[[false,d,r]],k=d+r,lead=0,writes=0,yes=0,no=0,rows='';
+  const sense=x=>alias||x;
+  for(const [i,lie] of historyBits.entries()){
+    const op=next;
+    let report;
+    if(op==='Write'){
+      good=!lie;left-=+lie;writes++;yes=no=0;
+      worlds=worlds.flatMap(([,a,b])=>a?[[true,a,b],[false,a-1,b]]:[[true,a,b]]);
+      report='delivered';
+      next=(!d||(slow?writes===d+1:k===0))?'Stop':'Read';
+    }else{
+      const y=sense(good)!==lie;
+      noise-=+lie;report=y?'yes':'no';
+      worlds=worlds.map(([x,a,b])=>[x,a,b-Number(sense(x)!==y)]).filter(z=>z[2]>=0);
+      if(slow){
+        if(y)yes++;else no++;
+        if(yes>r)next='Stop';else if(no>r)next='Write';
+      }else if(y){lead++;if(--k===0)next='Stop'}
+      else if(lead)lead--;else{k--;next='Write'}
+    }
+    worlds=[...new Map(worlds.map(z=>[z.join(),z])).values()];
+    rows+='<tr><td>'+(i+1)+'</td><td class="'+(lie?'warn':'')+'">'+op+'</td><td>'+bits(good)+'</td><td>'+report+'</td><td>'+options(worlds)+'</td></tr>';
+  }
+  const stop=next==='Stop',write=next==='Write',sure=worlds.every(z=>z[0]);
+  $('log').innerHTML=rows;$('step').textContent=stop?'Controller stopped':write?'Write the input':'Read the same input';
+  $('explain').textContent=stop?'The controller declares the target reached.':write?'A write overwrites even a correct input.':'The sensor currently says “'+(sense(good)?'yes':'no')+'”. A false report flips it.';
+  $('state').textContent='Latch '+bits(good)+'   ·   OR output 11';
+  $('belief').textContent='Possible inputs given the reports: '+options(worlds)+'.';
+  $('score').textContent=historyBits.length+' / '+cap;$('wd').textContent=left;$('rd').textContent=noise;
+  $('honest').textContent=write?'Deliver 10':'Tell the truth';$('fault').textContent=write?'Substitute 01':'Invert reading';
+  $('honest').disabled=stop;$('fault').disabled=stop||!(write?left:noise);$('undo').disabled=!historyBits.length;
+  $('demo').textContent=alias?'Show alias':'Worst case';
+  $('verdict').className=alias&&d?'warn':'';
+  $('verdict').textContent=stop?(!good?'False acceptance. The latch is 01. A truthful OR reading hid the substitution.':sure?'Certified. Every compatible execution ends at 10.':'Lucky hit. The reports also admit 01.'):
+    alias&&d?'Blind spot. After OR, both inputs look identical. Try substituting 01 and answering honestly.':
+    'The input persists between reads. Try spending your last fault as late as possible.';
+}
+function reset(){historyBits=[];render()}
+function play(b){historyBits.push(b);render()}
+$('honest').onclick=()=>play(false);$('fault').onclick=()=>play(true);
+$('undo').onclick=()=>{historyBits.pop();render()};$('reset').onclick=reset;
+for(const s of document.querySelectorAll('select'))s.onchange=reset;
+$('demo').onclick=()=>{
+  reset();
+  while(next!=='Stop'&&historyBits.length<cap){
+    const slow=$('policy').selectedIndex===1;
+    play(next==='Write'?left>0:!$('sensor').selectedIndex&&noise>0&&(slow?!good:good));
+  }
+};
+reset();
+</script>
+</html>
