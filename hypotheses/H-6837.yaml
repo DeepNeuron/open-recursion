@@ -1,0 +1,20 @@
+id: H-6837
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  PARALLAX XVII. A durable residue can coexist with opposite preferences
+  even after repeated use is established. Under a stable strict ordering
+  over feasible bundles, the comparisons recoverable across uncertain
+  source groups are exactly those connected in every admissible acyclic
+  remainder, provided one exists. Pairwise overlap of testimony paths
+  need not make a single source decisive.
+falsification_criteria:
+  - A disagreement between order enumeration and surviving paths refutes that finite implementation claim.
+  - An empty feasible set classified as a preference, or absence of the proposed overlap witness, refutes that component.
+prereg: [PRE-6837]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-30"
+  limitation_origin: unknown

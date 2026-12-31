@@ -1,0 +1,36 @@
+id: PRE-6837
+hypothesis: H-6837
+risk_class: routine
+risk_class_rationale: >-
+  Offline reasoning over synthetic histories, no living subjects,
+  personal data, training, inference runs or autonomous changes.
+design: >-
+  Contrast activity, preference for a bundle and preference for a
+  feature. Use combustion vehicles, body art, consumer electronics
+  and string instruments as interpretation cases. Vary the target
+  preference, availability of each option, free choice, a dominant
+  bundled advantage, imposition, preservation and lookalike residue.
+  For established strict comparisons use four bundles X,A,B,Y.
+  Each of six unordered pairs in lexicographic index order is absent
+  or directed either way and attributed to one of three source groups.
+  A defective group may lose all its comparisons. Consider all budgets
+  zero, one, two. A common stable decision maker and transitive strict
+  bundle ordering are explicit conditions.
+metrics:
+  - Enumerate all 7^6 archives and compare four dispositions for X versus Y at each budget using all 24 orders versus graph reachability with source deletion.
+  - Report directional, ambiguous and inconsistent counts separately, and changes as the budget grows.
+  - Test missing alternatives, imposed behavior, bundled benefits, missing traces and mimics. Check repeated copies, pooled decision makers, a cycle and three pairwise overlapping paths with no universal source.
+analysis_plan: >-
+  Prove a source-sensitive identification criterion in Lean for strict
+  partial orders with explicit reverse extensions. Compare independent
+  algorithms on the finite panel, including all cycles. Treat a witnessed
+  refusal as evidence only with a documented opportunity. Report any
+  failures, and distinguish descriptive priority from moral endorsement.
+stop_conditions:
+  - Exhaust the registered synthetic panels. No inference of an entire population's values from aggregate traces.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-30"
+  limitation_origin: unknown
