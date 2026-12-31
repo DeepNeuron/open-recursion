@@ -12,6 +12,8 @@ Even an unresolved case may have an acceptable next action.
 [Registration](https://github.com/DeepNeuron/open-recursion/commit/36777dce734d679d8755f7c83eaad0b4b18345c5) ·
 [Result](../../../results/RES-6986.yaml) · [Replay data](report.json)
 
+[Run the January conformance suite](january/README.md) to compare another client on the four A2A cases.
+
 ## Two identical local successes
 
 The existing [retry fixture](../../../playground/parallax/live/retry_restart.py)
