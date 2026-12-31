@@ -1,0 +1,24 @@
+id: PRE-8614
+hypothesis: H-8614
+risk_class: routine
+risk_class_rationale: >-
+  Synthetic records and offline exact arithmetic only.
+design: >-
+  Freeze research/sovereign_014/menu.json. Learn by equality on corresponding
+  views without property labels or transformation parameters. Test the full
+  and trace-free nullspaces against a separately computed orbit partition.
+evaluation_data_sha256: d0bfd2f75359979b3e2e74c106d9969eceb37b2c8e95dbd65761ee56edd2b1c7
+metrics:
+  - Rank, basis, number of classes, split and merge pairs, and individual failure witnesses under changed assumptions.
+analysis_plan: >-
+  Count all unordered pairs of audit records including repeats. Check both
+  directions of partition equality. Run the menu attacks separately. Seek
+  a general integer proof in Lean. Do not conflate solver and neural results.
+stop_conditions:
+  - Exhaust the fixed grid and controls. Retain null and negative results.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-30'
+  limitation_origin: unknown

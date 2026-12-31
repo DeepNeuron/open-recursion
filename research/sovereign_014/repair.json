@@ -1,0 +1,57 @@
+{
+  "0": {
+    "rank": 6,
+    "suspects": [],
+    "codes": 181
+  },
+  "1": {
+    "rank": 7,
+    "suspects": [
+      17
+    ],
+    "codes": 172,
+    "removed": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        2
+      ]
+    ],
+    "repaired": {
+      "records": 2166,
+      "pairs": 2344695,
+      "orbits": 181,
+      "codes": 181,
+      "splits": 0,
+      "merges": 0
+    }
+  },
+  "2": {
+    "rank": 7,
+    "suspects": [],
+    "codes": 172
+  },
+  "affine": [
+    18,
+    [
+      0,
+      0,
+      1,
+      -1
+    ]
+  ],
+  "linear": [
+    18,
+    [
+      0,
+      0,
+      1
+    ]
+  ],
+  "witness_violations": 18
+}

@@ -1,0 +1,17 @@
+id: H-8614
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  Sovereign-14. From paired observations alone, the registered polynomial
+  solver can recover complete invariants for ordered triples of positions
+  under a fixed unknown translation and possible reflection. The trace-free
+  subspace suffices with at most two scalar outputs on the audit grid.
+falsification_criteria:
+  - Any false split or false merge for either recovered basis, or more than two compressed coordinates.
+prereg: [PRE-8614]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-30'
+  limitation_origin: unknown

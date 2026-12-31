@@ -1,0 +1,55 @@
+id: RES-8614
+prereg: PRE-8614
+status: reported
+outcome: supports
+summary: >-
+  Both bases recover 181 classes on 2166 records with zero false splits
+  or merges over 2344695 unordered pairs. Two quadratic outputs suffice.
+  Linear and constant codes collapse completely. Two step lengths merge
+  11664 pairs. Removing reflection or translation examples splits 6480
+  or 10812 pairs. Stationary calibration splits 10800. A false link
+  merges 5832. Five of eleven replay cases fail under hidden violations.
+  One-link diagnosis fails for a duplicate. Known-rank deletion search
+  repairs two replacements and returns no solution for three copies
+  with budget two. The observer class, time order, correspondence signal,
+  feature family and trace constraint are supplied. Synthetic evidence only.
+reproduction:
+  command: bash research/sovereign_014/check.sh
+  environment: Python 3.12 with repository tools requirements and Lean 4.19.0 Std
+  artifacts:
+    - path: research/sovereign_014/Invariants.lean
+      sha256: b0949a7f40a85cf94367dc6a4dc80d80560b51ac63513087df41503e2fb484ab
+    - path: research/sovereign_014/README.md
+      sha256: 51d2105e150a4d7343d6b34c620015f5f867f1d8f8d8869b7d5618d6ebdf209a
+    - path: research/sovereign_014/audit.py
+      sha256: 3d6cd1ffeadc220116720f85499d55b929db6ab02bc819e302457d788ff2774b
+    - path: research/sovereign_014/check.sh
+      sha256: 4ad5c480529c361f773e38f20e501f04c1603bf0cea3a9f8a610c3ccdd84b1e1
+    - path: research/sovereign_014/consensus.json
+      sha256: 70a8d4267c53d33f210f8fc0b1cb34e5719411d2a889c45dbd42de0939092513
+    - path: research/sovereign_014/consensus.py
+      sha256: 0e38c8fb3566cf373b1d888a284ebcb484be8afa0174a5f39850e8e4816a4c75
+    - path: research/sovereign_014/discover.py
+      sha256: 9364b518a11b19c38a1fac160f53012bddac3efe73e44aee21ce90ef05017138
+    - path: research/sovereign_014/menu.json
+      sha256: d0bfd2f75359979b3e2e74c106d9969eceb37b2c8e95dbd65761ee56edd2b1c7
+    - path: research/sovereign_014/motion.ecanary.json
+      sha256: 7276f91186d554af2e843899a251f6d90341bdd3e667cc4115f5ea3be1d9c4ab
+    - path: research/sovereign_014/repair.json
+      sha256: 491b9862dd4ff6c67351605311ecebd79be629a9b8d34ad1ba573dbcedaefc5a
+    - path: research/sovereign_014/repair.py
+      sha256: 32143ca626d7cda63cefaee9245c1ef1394ef1e343971875dd76697f9934cf2a
+    - path: research/sovereign_014/report.json
+      sha256: 98d3d6b56a6bc724015d542ad9992d4586e3538ea6864272e02abd3c7a1e4f50
+    - path: tests/test_sovereign_014.py
+      sha256: 2d46011a5227e91604bc09ebacbf032caf64d25354e48ac2ea8947c2d874dc30
+    - path: tests/test_sovereign_014_repair.py
+      sha256: 5d514f54c943eb8f400c8dc7f25b94e498513bdb708e4e5e6d84a65309194f64
+deviations_from_prereg:
+  - Added exploratory rank diagnosis, bounded repair, redundancy analysis and additional control fixtures. No changes to the registered criteria.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-30'
+  limitation_origin: unknown
