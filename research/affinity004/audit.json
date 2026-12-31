@@ -1,0 +1,90 @@
+{
+  "calibrated": {
+    "change_only": 0,
+    "discrepancies": 0,
+    "exact": {
+      "change": 4601,
+      "early": 4601,
+      "late": 4601
+    },
+    "first": null,
+    "negative": {
+      "change": 2006,
+      "early": 1866,
+      "late": 1866
+    },
+    "positive": {
+      "change": 2006,
+      "early": 1866,
+      "late": 1866
+    },
+    "records": 4601,
+    "tighter": 0
+  },
+  "factual": {
+    "change_only": 0,
+    "discrepancies": 0,
+    "exact": {
+      "change": 0,
+      "early": 0,
+      "late": 0
+    },
+    "first": null,
+    "negative": {
+      "change": 0,
+      "early": 0,
+      "late": 0
+    },
+    "positive": {
+      "change": 0,
+      "early": 0,
+      "late": 0
+    },
+    "records": 43,
+    "tighter": 23
+  },
+  "noisy": {
+    "change_only": 0,
+    "discrepancies": 0,
+    "exact": {
+      "change": 64,
+      "early": 324,
+      "late": 324
+    },
+    "first": null,
+    "negative": {
+      "change": 1134,
+      "early": 810,
+      "late": 810
+    },
+    "positive": {
+      "change": 1134,
+      "early": 810,
+      "late": 810
+    },
+    "records": 5625,
+    "tighter": 4329
+  },
+  "paired": {
+    "change_only": 1449,
+    "discrepancies": 0,
+    "exact": {
+      "change": 1849,
+      "early": 400,
+      "late": 400
+    },
+    "first": null,
+    "negative": {
+      "change": 814,
+      "early": 490,
+      "late": 490
+    },
+    "positive": {
+      "change": 814,
+      "early": 490,
+      "late": 490
+    },
+    "records": 1849,
+    "tighter": 1449
+  }
+}

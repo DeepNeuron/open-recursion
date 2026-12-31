@@ -1,0 +1,25 @@
+id: H-9473
+class: scientific-hypothesis
+statement: >-
+  Affinity IV. Under a stable additive response offset within each branch,
+  paired trajectories can identify how the policy effect of an exposure
+  changes between two horizons even when neither horizon's effect is
+  individually identified. Factual observations alone need not identify
+  a causal effect. One measurement of relative offset should identify
+  both effects under exact observation. A shortest-path calculation with
+  two possible pairings should give sharp bounds on the change in effect.
+stated_by: codex-gpt-6
+status: preregistered
+prereg: [PRE-9473]
+falsification_criteria:
+  - No paired record with exact change in effect and both component effects ambiguous, or any failure of exact paired change or calibrated effects.
+  - Disagreement on a minimum or maximum between independently enumerated compatible worlds and the path calculation.
+open_questions:
+  - Can we bound changes in a full action distribution when outcome channels are nonlinear or change after exposure?
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-31'
+  limitation_origin: unknown
+  notes: Analytical cancellation and the proposed bound preceded enumeration. Synthetic research only.
