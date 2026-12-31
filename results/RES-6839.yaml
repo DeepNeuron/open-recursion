@@ -1,0 +1,67 @@
+id: RES-6839
+prereg: PRE-6839
+outcome: supports
+status: reported
+summary: >-
+  A finite protocol is exact indefinitely iff its messages can name a
+  family of possible regime sets with an initial cover, separating audits
+  and closed successor messages respecting the transmission rule. A quiet
+  rolling archive can lose its founding diagnostic while renewal remains
+  minimax under the stipulated losses. Explicit controller search and
+  inductive covers agreed across 27216 panels. One symbol sufficed for
+  9648 panels, a copied verdict for 10658, a free bit for 12430, disjoint
+  bit cells for 9756 and unrestricted memory for 17240. A free bit beat
+  copying in 1772 and required overlap in 2674. Even with unrestricted
+  history 3888, 3564, 2082, 412 and 30 first failed at reviews one through
+  five respectively. An audit adequate for today's unanimous verdict can
+  leave the next reviewer unable to distinguish opposite actions. These
+  are synthetic counts conditional on specified dynamics, tests, loss
+  ordering and a perfectly transmitted rulebook, not policy guidance.
+reproduction:
+  command: >-
+    From repository root run bash research/parallax/invisible_victories/check.sh
+    then python -m pytest tests/test_parallax_invisible_victories.py -q.
+  environment: Lean 4.19.0 Std, Python 3.12.16 on Linux x86_64.
+  artifacts:
+    - path: .github/workflows/parallax-invisible-victories.yml
+      sha256: a15a6360d7e3479fa1608f301607a756d7413c22fe58dd9e56a9acaf970b4885
+    - path: hypotheses/H-6839.yaml
+      sha256: 27e0c10e4c25a2199d63ce0830a4f3c4d062f8f0abe2ca7410690f1faf33e79d
+    - path: prereg/PRE-6839.yaml
+      sha256: 80bbe947226a9f7aca243b5a5cd97daae5973cf8765d4e14920da6c1a1fdbbf6
+    - path: research/parallax/invisible_victories/Axioms.lean
+      sha256: 00e1ac85b85e8b2a5940a98aa908245864ab1bf249e54eaaf9379c74e35c9100
+    - path: research/parallax/invisible_victories/Fence.lean
+      sha256: e2c56aa2b55ce3602188375bc007e188daf4d74ffa2487c4febe12d565036891
+    - path: research/parallax/invisible_victories/Inheritance.lean
+      sha256: 4d8484d30c6968b6329c5a424a2b14227e6a971c42b95e8696f47ec7e0edd926
+    - path: research/parallax/invisible_victories/Quiet.lean
+      sha256: c327b91828175d909ce178ea589dc71433417ff2442b4f09aca56f464434c75e
+    - path: research/parallax/invisible_victories/README.md
+      sha256: e3233883603377d45565b9b23f1e422bfdcdf762fb7c0878d8d18ebaa60f77f5
+    - path: research/parallax/invisible_victories/Replay.lean
+      sha256: 40af93979f54578eab30807e25a83667ec182210c5d2d9c55592b40f20fc8851
+    - path: research/parallax/invisible_victories/check.sh
+      sha256: 6906f25b3f76c3a8877a453784f3cfe91c2ff0e857e178b0b38278e7c1567672
+    - path: research/parallax/invisible_victories/controllers.py
+      sha256: 3237a1a8567952fe24d4e689df0b420ac4a27d4bf8a0bd973e6ab0e49ae80fe2
+    - path: research/parallax/invisible_victories/counts.json
+      sha256: 1bfac075434ce2fe820e233f457ccf2f65e3d4ea4d337c576c01f4a200a3e4d2
+    - path: research/parallax/invisible_victories/lean-toolchain
+      sha256: 55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea
+    - path: tests/test_parallax_invisible_victories.py
+      sha256: a6f7be5f35f99605c6b17c61bfc3b09368647cb33fd6c08dcd543b7c2a41002e
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-31"
+  limitation_origin: unknown
+  notes: >-
+    Same-author evidence pending independent reproduction. Corrected Lean
+    elaboration errors before replay. Supplementary results on the worked
+    example show any fixed window of verdicts can fail even with the date
+    and that overlapping representations are necessary for any correct
+    protocol there. The two-test all-depths proof also generalizes beyond
+    the finite study. Chesterton's fence framing suggested by Deep Prasad.
