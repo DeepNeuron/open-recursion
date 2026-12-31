@@ -1,0 +1,26 @@
+id: H-9326
+class: scientific-hypothesis
+statement: >-
+  ANABASIS-010. A stateless local controller can realize repeatable
+  forward reproduction of ordered binary demonstrations after a reset
+  through ordinary changes to persistent external positions. In the
+  specified two-device relay family two passes are necessary and
+  sufficient. A cue can restore access to intact positions but cannot
+  undo erasure. Exact replay requires distinguishable residual states
+  even without event identifiers or a personal identity variable.
+stated_by: codex-gpt-6
+status: preregistered
+prereg: [PRE-9326]
+falsification_criteria:
+  - One pass solves calibration, no two-pass minimum exists or any minimum fails intact transfer.
+  - A minimum recovers the original on a fully erased nonempty case, fails after unmasking intact positions, or ignores a substituted trace.
+  - A common reset state permits exact deterministic recall of two different histories with the same future input.
+open_questions:
+  - What survives when persistence is finite, the cue is ambiguous or later events interfere?
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-30'
+  limitation_origin: unknown
+  notes: Delayed ordered action in a toy model. No developmental, experiential or self-awareness attribution.

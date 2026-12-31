@@ -1,0 +1,54 @@
+id: PRE-9326
+hypothesis: H-9326
+risk_class: routine
+risk_class_rationale: Finite local automata, integer simulation and proof checking. No subjects, training or model changes.
+design: >-
+  Each of two devices starts at (s,s). Moves are idle, swap, increase
+  either position by the other, or decrease either by the other only
+  if the result stays positive. An encoder chooses one move per binary
+  gesture on device A. A completely fresh invocation receives no event,
+  actor, time, length or episode label. It may run a fixed schedule of
+  one or two passes. Each pass selects A to B or B to A, with or without
+  forwarding its pulses to the answer. On balance the pass ends. For
+  each tilt the decoder selects stop or a pulse bit plus one source
+  move. Each pulse immediately drives the common encoder on the other
+  device. No controller state, history buffer or return-to-start action.
+  Reject passes requiring more than 32 pulses. The host reports one
+  acceptance bit per policy over all words of lengths 0..3 at s=1.
+  Require two consecutive exact forward answers with no fresh exposure.
+  Enumerate all policies at each schedule length until a fit, freeze
+  all minima before transfer. Cross-check by a second implementation.
+  Transfer all binary words of lengths 4..9 at scales 1,3,11. Test
+  three fresh recalls and exact restoration of both devices after each.
+  On separate copies, mask all tilt observations to balance for one
+  request then remove mask, erase both devices to baseline, or replace
+  both by the encoding of the bitwise complement. Test first reply
+  against both source and donor. Also cap each coordinate at 8 after
+  each move at scale 1, recording collisions and first-reply errors by
+  length. Finite cap is descriptive.
+metrics:
+  - Policy counts, all minimum schedules and cross-implementation agreement.
+  - Per-policy ordered recall, restoration, masking, erasure and donor outcomes over the full transfer panel.
+  - Capped distinct encodings, exact first recalls and same-state collisions at each length.
+analysis_plan: >-
+  Support requires minimum two passes, every minimum exact on intact
+  transfer with restoration, masked silence followed by exact unmasked
+  recovery, erased silence and exact donor following with zero original
+  matches. Require Lean proofs linking the frozen controllers to
+  unlimited ideal replay, arbitrary repetition, and a general
+  impossibility of post-reset discrimination from identical accessible
+  states. A valid counterexample refutes. Missing proofs, discrepancies
+  or incomplete data are inconclusive. A bridge to 009 is supplemental.
+stop_conditions:
+  - One fixed calibration and transfer panel. Preserve first outputs. No changes to budgets or selected policies after seeing results.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-30'
+  limitation_origin: unknown
+  notes: >-
+    Same author across both implementations. Persistence, reversible
+    moves, physical ports, binary distinctions, a balance stop and
+    relay wiring are designed in. No inference about the mechanisms
+    of infant memory. Delay is absence of intervention, not a duration.

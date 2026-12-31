@@ -1,0 +1,68 @@
+id: RES-9326
+prereg: PRE-9326
+status: reported
+outcome: supports
+summary: >-
+  ANABASIS-010. Both implementations found zero of 24336 one-pass
+  and four of 97344 two-pass policies. Per minimum, all 9072 intact
+  transfer recalls reproduced the ordered gestures and restored both
+  external devices. All 3024 sensor masks silenced the reader, all
+  unmaskings recovered the original, all erasures gave silence and all
+  substitutions followed the donor with zero original matches. At cap
+  eight, exact replies by length four through nine fell to 16, 2, 2,
+  2, 0, 0 per minimum. Lean proves ideal repeated replay with sufficient
+  steps and distinguishes preserved order from unavailable actor identity.
+  A supplemental 009 pulse comparison matched all 1089 input pairs per
+  policy. This is environmental storage with designed persistence and
+  a relay. No claim about biological mechanisms or conscious recollection.
+reproduction:
+  command: bash research/anabasis010/check.sh
+  environment: Linux x86-64, Python 3.12 standard library, Lean 4.19.0 Std.
+  artifacts:
+    - path: research/anabasis010/Boundary.lean
+      sha256: aea1b28c34858cb366d0ee13ffc9767b4f01349427fe49ab313e026f7d499106
+    - path: research/anabasis010/DEVELOPMENT.md
+      sha256: d9f8ca303e189fb679a6737cbe04514018445da308bca564d0ba5f7fe96f58d3
+    - path: research/anabasis010/README.md
+      sha256: aea0df5f59e1567cc33ad2173305d556c032da9db872c2d1c48050163190aea6
+    - path: research/anabasis010/Trace.lean
+      sha256: eeaf4ba08bc9158bb7dedfbcbff998085fe6edad7c5b98f7e650e387c17678cf
+    - path: research/anabasis010/bridge.json
+      sha256: ddc2b5321509a19d773f1f9cfe1855e1a5a5f63c5ab89e563864139c152f4547
+    - path: research/anabasis010/bridge.py
+      sha256: c1b1fe527a7664b873e665f37261b1bf923a1a669a6bb9e16c608c87fad184c4
+    - path: research/anabasis010/check.sh
+      sha256: d215b0877ee23e23a4a518e391fbfa127ec13ed25be7b328957c7a0ccd2ca0c5
+    - path: research/anabasis010/freeze.py
+      sha256: f9d87e2f627e75f822d67bffa9aa66e2f6aa0ecda32ba311b24475469703c3c8
+    - path: research/anabasis010/frozen.json
+      sha256: 444fd8b790d2c7eda946929033998592df7e9e1a8285e007c928283071f09f80
+    - path: research/anabasis010/link.py
+      sha256: 9102c48fdc600e775b929f48f961c46b55c8c5e77ff3925f91055a7e3ae0de47
+    - path: research/anabasis010/reference.py
+      sha256: 8f039c29b19ad4aa501c6111a40af36643dad90eecd94eeb6f4af3e1dd84aad5
+    - path: research/anabasis010/relay.py
+      sha256: 73116c82fa4a0b033be7708cc5975383de617482bb6248b66191f062adc47f56
+    - path: research/anabasis010/report.json
+      sha256: 0b9b62463d3cc42094811a95cb5d695217b06e8cb3d6196f34775ddda3f22a50
+    - path: research/anabasis010/transfer.py
+      sha256: cd6a20c4b325e35e1eed20e3efb7980ff072999f08a68df6626c79f9ea29573f
+    - path: tests/test_anabasis010.py
+      sha256: d944dbab8e57e060dfdabc7be7630841cae37b8d397760278eee10f3a600c971
+    - path: research/anabasis009/Machine.lean
+      sha256: 1b0b8c6dd3e432028d0eb9cb0d39b6bc0eb66021c8693a915dc195402ab6a65b
+    - path: research/anabasis009/Replay.lean
+      sha256: 3cac331d0b24967090215ab4851e9e518b5ccde8aead5f3a37c38f1bd63dd365
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-30'
+  limitation_origin: unknown
+  notes: >-
+    Before calibration the hypothesis registration link was corrected
+    to list syntax in af94806a22fc7e58af31df66034086977f3bf05a.
+    Frozen policies 042b76935002677e558c999ac4fbc905fd9b3558.
+    Both methods share authorship. The 009 bridge and source-identity
+    control are supplemental. External replication open.
