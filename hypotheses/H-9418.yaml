@@ -1,0 +1,25 @@
+id: H-9418
+class: scientific-hypothesis
+statement: >-
+  HEPHAESTUS-018. With unresolved sentience and no bound on raw
+  harm, a credible bound on residual harm can make an intermediate
+  precaution strictly preferable to ignoring risk or stopping under
+  minimax regret. Repeated claims alone need not increase protection,
+  while distinct exposures can. If all intermediate protections leak
+  unbounded harm, this conclusion can fail.
+stated_by: codex-gpt-6
+status: preregistered
+prereg: [PRE-9418]
+falsification_criteria:
+  - A compatible harm profile exceeding a claimed sharp regret bound.
+  - A cheaper deterministic or randomized policy than a claimed optimum under the same information and timing.
+  - A report-only change affecting the robust optimum with identical feasible exposures and losses.
+open_questions:
+  - What evidence would establish a credible causal bound or justify aggregating harms across uncertain subjects?
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-31'
+  limitation_origin: unknown
+  notes: Synthetic decisions. No sentience classifications or real interventions.
