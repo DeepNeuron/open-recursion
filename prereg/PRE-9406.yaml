@@ -1,0 +1,39 @@
+id: PRE-9406
+hypothesis: H-9406
+risk_class: routine
+risk_class_rationale: Finite local enumeration, static Lean proofs and a read-only public instruction inventory.
+design: >-
+  Fix the HEPHAESTUS-005 single-event model and its 28-unit optimum,
+  with data sites 1 through 7 and helpers 8 and 9. A complete menu
+  lists directed CNOTs and atomic control-to-two-target XOR operations.
+  All single and pair post-flips remain in the adversarial test.
+  Triple flips may additionally be excluded, possible or unresolved
+  per atomic operation. Assume context-independent support and
+  independently completable unknowns. No intermediate reads or swaps
+  outside the charged menu. Distinguish exact population constraints
+  from finite samples. No live hardware claim.
+metrics:
+  - Feasible, impossible or undetermined at cost 28. Minimum unresolved atomic operations required by a candidate.
+  - Clean verdicts, unchanged events, alarms and false acceptances over all 224 injections with multiplicity.
+  - Exact range of triple mass from one- and two-output probabilities.
+analysis_plan: >-
+  Prove a reverse influence reduction to three groups. Search from
+  distinct helper groups by activating fresh controls using differently
+  grouped targets. Require within-group directed paths to reads
+  costing two. Minimize unresolved operations, then lexicographic
+  contact sequence. Replay returned witnesses and challenge unresolved
+  gates with triple flips. Test the 005 menu, a helper-centered star,
+  absent fanout, a same-group target obstruction, directed routing
+  failure, uncertain and alternate contacts. Check a published IBM
+  instruction example for direct native compatibility. Derive sharp
+  bounds for triple mass, test exact marginal collisions and finite
+  zero-hit evidence. Verify core lemmas in Lean and mark written steps.
+stop_conditions:
+  - Freeze the interface before search. Report failed controls and withhold unconditional device conclusions from incomplete evidence.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-30'
+  limitation_origin: unknown
+  notes: Analytic exploration and public inventory inspection preceded registration. Same-author checks.

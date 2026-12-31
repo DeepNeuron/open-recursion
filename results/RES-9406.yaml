@@ -1,0 +1,48 @@
+id: RES-9406
+prereg: PRE-9406
+status: reported
+outcome: supports
+summary: >-
+  HEPHAESTUS-006. At price 28, reverse column accounting yields a
+  three-group activation and directed reduction criterion on fixed
+  hardware. Four synthetic profiles are feasible, four impossible
+  and two undetermined. Every returned plan correctly accepts 224
+  clean injections, flags all 13216 changes and leaves 1344 events
+  unobserved under the required exclusions. Each unresolved plan
+  needs one favorable declaration. Admitting that triple flip gives
+  224 wrong acceptances. A different menu routes around it. Exact
+  2% singles and 1% pair intersections allow a triple rate anywhere
+  from 0% to 1%. A finite zero-hit sample cannot prove exclusion.
+  The IBM ibm_fez documentation example lacks the required direct
+  operation. No physical device or user backend was tested.
+reproduction:
+  command: bash research/hephaestus006/check.sh
+  environment: Linux x86-64, Lean 4.19.0 Std, Python 3.12.16 and pytest 9.2.0.
+  artifacts:
+    - path: research/hephaestus006/Evidence.lean
+      sha256: 398c26ea3480b319aef797c6bde27a6c9f9b2f81ae2a539e4184e3f286716c91
+    - path: research/hephaestus006/Topology.lean
+      sha256: f1344b00633608692d8f04bcb740abe4f38ff8357dfb606e27c5ac8ea06d2187
+    - path: research/hephaestus006/README.md
+      sha256: 38ae525806ccbf2e82bab43accab4911d23a2f67cd7b308fe3c5372292898bc7
+    - path: research/hephaestus006/check.sh
+      sha256: 79b98c06f2a2ad563a931ef8f9eee0a3d9e804a864d0165cf9b0b13dd4b2ed0b
+    - path: research/hephaestus006/realize.py
+      sha256: dcd94416279d8d7849a378f06189050c7d9b79242e3a8483ea867cde876ec6a5
+    - path: research/hephaestus006/menus.json
+      sha256: 0c1805a8392d0ad9fba1570ca7b480c3c64a0354e329c43c332ab150679a204d
+    - path: research/hephaestus006/report.json
+      sha256: b81739dff2a6652736fa8ac24aebf9eea0f6355335096f26bc60606fc2615367
+    - path: tests/test_hephaestus006.py
+      sha256: 0472e2e672f12a11f4feb979c179e534fc3455f63747bf25f684781c8f29d43d
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-30'
+  limitation_origin: unknown
+  notes: >-
+    Registered at 93f3e8617d3b64a2cde337c3c389ebd65d642a2e after
+    analytic exploration and instruction-list inspection. Same-author
+    checks. The circuit reduction and search completeness are written.
