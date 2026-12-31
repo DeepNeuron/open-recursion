@@ -1,0 +1,22 @@
+id: H-8458
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  AGPI-Zero 005. With two final checks and at most two false replies
+  as in 004, the compatible words are exactly the completions of a
+  single prefix of the draft. Keep the bits before the first position
+  where one plus later data approvals plus check approvals is at most
+  two, or all bits if no such position exists. A durable replay of
+  observations can preserve the contradiction and later identify
+  specific false replies conditional on a supplied reference even when
+  the active prefix alone cannot.
+falsification_criteria:
+  - Any retained wrong bit under the bound, excluded compatible completion or unnecessary withheld bit.
+  - Lost earlier evidence after reopening or appending, unsupported attribution, or incorrect conditional diagnosis.
+prereg: [PRE-8458]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-30'
+  limitation_origin: unknown
