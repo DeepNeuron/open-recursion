@@ -1,0 +1,349 @@
+{
+  "compatible": [
+    3,
+    4,
+    5
+  ],
+  "policies": 102,
+  "route_policies": 354,
+  "regions": [
+    {
+      "first": "0",
+      "last": "1",
+      "common": [
+        "keep"
+      ],
+      "statewise": [
+        "keep"
+      ]
+    },
+    {
+      "first": "9/8",
+      "last": "3/2",
+      "common": [
+        "keep"
+      ],
+      "statewise": []
+    },
+    {
+      "first": "13/8",
+      "last": "27/8",
+      "common": [],
+      "statewise": []
+    },
+    {
+      "first": "7/2",
+      "last": "9/2",
+      "common": [
+        "q6:switch/keep",
+        "raw0:switch/keep|keep/switch",
+        "raw1:switch/keep|keep/switch"
+      ],
+      "statewise": []
+    },
+    {
+      "first": "37/8",
+      "last": "51/8",
+      "common": [],
+      "statewise": []
+    },
+    {
+      "first": "13/2",
+      "last": "55/8",
+      "common": [
+        "switch"
+      ],
+      "statewise": []
+    },
+    {
+      "first": "7",
+      "last": "8",
+      "common": [
+        "switch"
+      ],
+      "statewise": [
+        "switch"
+      ]
+    }
+  ],
+  "cases": {
+    "4": {
+      "common": [
+        "q6:switch/keep",
+        "raw0:switch/keep|keep/switch",
+        "raw1:switch/keep|keep/switch"
+      ],
+      "statewise": [],
+      "valuations": {
+        "3": {
+          "optimal": [
+            "q6:switch/keep",
+            "raw0:switch/keep|keep/switch",
+            "raw1:switch/keep|keep/switch"
+          ],
+          "free": "1/2",
+          "net": "1/4",
+          "baseline": "0"
+        },
+        "4": {
+          "optimal": [
+            "q6:switch/keep",
+            "raw0:switch/keep|keep/switch",
+            "raw1:switch/keep|keep/switch"
+          ],
+          "free": "1",
+          "net": "3/4",
+          "baseline": "0"
+        },
+        "5": {
+          "optimal": [
+            "q6:switch/keep",
+            "raw0:switch/keep|keep/switch",
+            "raw1:switch/keep|keep/switch"
+          ],
+          "free": "1/2",
+          "net": "1/4",
+          "baseline": "1"
+        }
+      }
+    },
+    "11/2": {
+      "common": [],
+      "statewise": [],
+      "valuations": {
+        "3": {
+          "optimal": [
+            "switch"
+          ],
+          "free": "0",
+          "net": "-1/8",
+          "baseline": "0"
+        },
+        "4": {
+          "optimal": [
+            "q6:switch/keep",
+            "raw0:switch/keep|keep/switch",
+            "raw1:switch/keep|keep/switch",
+            "switch"
+          ],
+          "free": "1/4",
+          "net": "0",
+          "baseline": "0"
+        },
+        "5": {
+          "optimal": [
+            "q6:switch/keep",
+            "raw0:switch/keep|keep/switch",
+            "raw1:switch/keep|keep/switch"
+          ],
+          "free": "3/4",
+          "net": "1/2",
+          "baseline": "0"
+        }
+      }
+    },
+    "13/2": {
+      "common": [
+        "switch"
+      ],
+      "statewise": [],
+      "valuations": {
+        "3": {
+          "optimal": [
+            "switch"
+          ],
+          "free": "0",
+          "net": "-1/8",
+          "baseline": "0"
+        },
+        "4": {
+          "optimal": [
+            "switch"
+          ],
+          "free": "0",
+          "net": "-1/8",
+          "baseline": "0"
+        },
+        "5": {
+          "optimal": [
+            "q6:switch/keep",
+            "raw0:switch/keep|keep/switch",
+            "raw1:switch/keep|keep/switch",
+            "switch"
+          ],
+          "free": "1/4",
+          "net": "0",
+          "baseline": "0"
+        }
+      }
+    },
+    "27/4": {
+      "common": [
+        "switch"
+      ],
+      "statewise": [],
+      "valuations": {
+        "3": {
+          "optimal": [
+            "switch"
+          ],
+          "free": "0",
+          "net": "-1/8",
+          "baseline": "0"
+        },
+        "4": {
+          "optimal": [
+            "switch"
+          ],
+          "free": "0",
+          "net": "-1/8",
+          "baseline": "0"
+        },
+        "5": {
+          "optimal": [
+            "switch"
+          ],
+          "free": "1/8",
+          "net": "-1/8",
+          "baseline": "0"
+        }
+      }
+    },
+    "7": {
+      "common": [
+        "switch"
+      ],
+      "statewise": [
+        "switch"
+      ],
+      "valuations": {
+        "3": {
+          "optimal": [
+            "switch"
+          ],
+          "free": "0",
+          "net": "-1/8",
+          "baseline": "0"
+        },
+        "4": {
+          "optimal": [
+            "switch"
+          ],
+          "free": "0",
+          "net": "-1/8",
+          "baseline": "0"
+        },
+        "5": {
+          "optimal": [
+            "switch"
+          ],
+          "free": "0",
+          "net": "-1/8",
+          "baseline": "0"
+        }
+      }
+    },
+    "8": {
+      "common": [
+        "switch"
+      ],
+      "statewise": [
+        "switch"
+      ],
+      "valuations": {
+        "3": {
+          "optimal": [
+            "switch"
+          ],
+          "free": "0",
+          "net": "-1/8",
+          "baseline": "0"
+        },
+        "4": {
+          "optimal": [
+            "switch"
+          ],
+          "free": "0",
+          "net": "-1/8",
+          "baseline": "0"
+        },
+        "5": {
+          "optimal": [
+            "switch"
+          ],
+          "free": "0",
+          "net": "-1/8",
+          "baseline": "0"
+        }
+      }
+    }
+  },
+  "routes_at_eight": {
+    "common": [
+      "q6:route0/route1",
+      "raw0:route0/route1|route1/route0",
+      "raw1:route0/route1|route1/route0"
+    ],
+    "statewise": [],
+    "valuations": {
+      "3": {
+        "optimal": [
+          "q6:route0/route1",
+          "raw0:route0/route1|route1/route0",
+          "raw1:route0/route1|route1/route0"
+        ],
+        "free": "1",
+        "net": "3/4",
+        "baseline": "-1"
+      },
+      "4": {
+        "optimal": [
+          "q6:route0/route1",
+          "raw0:route0/route1|route1/route0",
+          "raw1:route0/route1|route1/route0"
+        ],
+        "free": "1",
+        "net": "3/4",
+        "baseline": "-1"
+      },
+      "5": {
+        "optimal": [
+          "q6:route0/route1",
+          "raw0:route0/route1|route1/route0",
+          "raw1:route0/route1|route1/route0"
+        ],
+        "free": "1",
+        "net": "3/4",
+        "baseline": "-1"
+      }
+    }
+  },
+  "exploratory_clarification": [
+    {
+      "price": "7/2",
+      "branches": {
+        "keep": [
+          "q6:switch/keep",
+          "raw0:switch/keep|keep/switch",
+          "raw1:switch/keep|keep/switch"
+        ],
+        "switch": [
+          "switch"
+        ]
+      }
+    },
+    {
+      "price": "9/2",
+      "branches": {
+        "keep": [
+          "q6:switch/keep",
+          "raw0:switch/keep|keep/switch",
+          "raw1:switch/keep|keep/switch"
+        ],
+        "switch": [
+          "switch"
+        ]
+      }
+    }
+  ]
+}

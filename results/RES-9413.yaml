@@ -1,0 +1,58 @@
+id: RES-9413
+prereg: PRE-9413
+status: reported
+outcome: supports
+summary: >-
+  HEPHAESTUS-013. Two strict choices leave valuations 3, 4 and 5
+  under the declared stable payoff family. No question labels
+  are supplied. Of 102 policy descriptions at price 4, parity
+  and both full read orders jointly maximize. Neither bit alone
+  has gross value. At 5.5 there is no common optimum. Switching
+  immediately is optimal for all valuations at and above 6.5
+  with a paid tie at 6.5 for valuation 5. Free perfect information
+  still gains 1/8 for valuation 5 at 6.75 and has zero value for
+  all three at and above 7. Strict dominance requires exceeding 7.
+  At 8 the same question gains 3/4 net for choosing the route
+  of switching across a menu of 354 policy descriptions.
+  History alone cannot identify a hard veto or justify the ends.
+  These are conditional results in a synthetic model.
+reproduction:
+  command: bash research/hephaestus013/check.sh
+  environment: Linux x86-64, Lean 4.19.0 Std, Python 3.12.16 and pytest 9.2.0.
+  artifacts:
+    - path: research/hephaestus013/Clarify.lean
+      sha256: 78c0aa8f14a28fe7ac6fb463e90d6f9bf7c780522ecbbc3815617311752d172e
+    - path: research/hephaestus013/Retire.lean
+      sha256: 903039c332f924cbb385a08b30fd940431f63c3cc80440dee4d3286889c90b94
+    - path: research/hephaestus013/Threshold.lean
+      sha256: d96f06d51ee77d4569d6c9145f11b61911a6ef716ed60ab9493141f931b0e1fa
+    - path: research/hephaestus013/README.md
+      sha256: f05b8291b64cb0581755058a6f536c0d32a6c3812492ba734838d787ccc24ff9
+    - path: research/hephaestus013/check.sh
+      sha256: b51e5dbbd144507cfd425cab02b44fed06bf364134533ea3ec485614c1c840e0
+    - path: research/hephaestus013/worth.py
+      sha256: 4182293eab182d0b0417f50ea8a889248a4f3b693f4a396a330c3948c779ef9c
+    - path: research/hephaestus013/report.json
+      sha256: be5fc1a31f10ce823216dcc0887feb5de9112e182a126361409a78cffb6e89e0
+    - path: tests/test_hephaestus013.py
+      sha256: b089d490596e9b6b024b6ed435ccb8130f1b36c54d240f1a1f121ed7a8835dfd
+deviations_from_prereg:
+  - >-
+    After observing disagreement, added an exploratory clarification
+    result. At 30 of 65 prices no common policy exists. At each such
+    price one truthful reference comparison suffices for a common
+    policy whichever answer is given. Elicitation is unpriced.
+    The registered search and conditions are unchanged.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-31'
+  limitation_origin: unknown
+  notes: >-
+    Registered at ba0b83eab456fa328c8794875b6f205f8b171a54 after
+    analytic design and before executable search. Same-author checks.
+    Lean verifies the stopping identity, bounds, clarification and
+    route payoff arithmetic. The reduction to cells is written.
+    Python compares enumeration with backward induction. No hardware
+    or personal data.

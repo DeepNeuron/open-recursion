@@ -1,0 +1,35 @@
+id: PRE-9413
+hypothesis: H-9413
+risk_class: routine
+risk_class_rationale: Finite synthetic choice and experiment search. Lean proofs only, no empirical interventions.
+design: >-
+  Four equally likely two-bit residuals. Retaining the current
+  instrument pays theta plus 2 for unequal bits or minus 2 for equal
+  bits, less forward opportunity price d. Switching pays zero.
+  Theta is a stable unknown integer from 0 to 12. Earlier strict
+  choices without a residual retained at price 2 and switched at 6.
+  Intersect maximizing policies across all compatible theta without
+  weighting them. Search no reads, all seven nonconstant binary
+  partitions up to complement with arbitrary decoding for 1/4,
+  and sequential raw reads for 1/8 each with optional stopping.
+  Compare free full revelation. Sweep d from 0 to 8 in eighths.
+metrics:
+  - Sets of common optima, abstentions due to unresolved valuation, last profitable inquiry and ties, free and paid value.
+  - Decision invariance including conditional queries, the effect of adding implementation choices and of changing assumptions.
+analysis_plan: >-
+  Infer the valuation set, then optimize exactly with no labels
+  on questions. Check d=4 and the upper stopping thresholds including
+  ties. Test raw-probe complementarity, different values compatible
+  with the same choices, and a second decision at d=8 splitting the
+  switch into two routes paying 0 if matched to residual parity and
+  minus 2 otherwise. Contrast hard constraints with finite prices.
+  Verify core inequalities in Lean and independently evaluate policies.
+stop_conditions:
+  - Preserve ambiguity and ties. A certificate is local to the model, future stakes, horizon and available actions.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-31'
+  limitation_origin: unknown
+  notes: Registered after analytic design and before executable search. Same-author checks.
