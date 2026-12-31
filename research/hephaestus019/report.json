@@ -1,0 +1,223 @@
+{
+  "H": 9,
+  "D": 4,
+  "grid": [
+    [
+      4,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      9,
+      4,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      9,
+      9,
+      4,
+      0,
+      0,
+      0
+    ],
+    [
+      9,
+      9,
+      4,
+      0,
+      0,
+      0
+    ],
+    [
+      9,
+      9,
+      9,
+      4,
+      0,
+      0
+    ],
+    [
+      9,
+      9,
+      9,
+      4,
+      0,
+      0
+    ],
+    [
+      9,
+      9,
+      9,
+      4,
+      0,
+      0
+    ],
+    [
+      9,
+      9,
+      9,
+      4,
+      0,
+      0
+    ]
+  ],
+  "target": [
+    {
+      "menu": "all",
+      "guarantee": false,
+      "trees": 1690,
+      "worst": 4,
+      "optima": 12,
+      "direct_optima": 0,
+      "first_sides": [
+        "AB",
+        "AC",
+        "AD"
+      ],
+      "forced_facts": [],
+      "terminal_partitions": [
+        "A/B/C/D",
+        "A/B/CD",
+        "A/BC/D",
+        "A/BD/C",
+        "AB/C/D",
+        "AB/CD",
+        "AC/B/D",
+        "AC/BD",
+        "AD/B/C",
+        "AD/BC"
+      ]
+    },
+    {
+      "menu": "prefix",
+      "guarantee": false,
+      "trees": 610,
+      "worst": 4,
+      "optima": 4,
+      "direct_optima": 0,
+      "first_sides": [
+        "AB"
+      ],
+      "forced_facts": [
+        "AB"
+      ],
+      "terminal_partitions": [
+        "A/B/C/D",
+        "A/B/CD",
+        "AB/C/D",
+        "AB/CD"
+      ]
+    },
+    {
+      "menu": "singleton",
+      "guarantee": false,
+      "trees": 922,
+      "worst": 9,
+      "optima": 131,
+      "direct_optima": 11,
+      "first_sides": [
+        "A",
+        "ABC",
+        "ABD",
+        "ACD"
+      ],
+      "forced_facts": [],
+      "terminal_partitions": [
+        "A/B/CD",
+        "A/BC/D",
+        "A/BCD",
+        "A/BD/C",
+        "AB/C/D",
+        "ABC/D",
+        "ABCD",
+        "ABD/C",
+        "AC/B/D",
+        "ACD/B",
+        "AD/B/C"
+      ]
+    },
+    {
+      "menu": "all",
+      "guarantee": true,
+      "trees": 115,
+      "worst": 9,
+      "optima": 115,
+      "direct_optima": 11,
+      "first_sides": [
+        "A",
+        "AB",
+        "ABC",
+        "ABD",
+        "AC",
+        "ACD",
+        "AD"
+      ],
+      "forced_facts": [],
+      "terminal_partitions": [
+        "A/B/C/D",
+        "A/B/CD",
+        "A/BC/D",
+        "A/BCD",
+        "A/BD/C",
+        "AB/C/D",
+        "AB/CD",
+        "ABC/D",
+        "ABCD",
+        "ABD/C",
+        "AC/B/D",
+        "AC/BD",
+        "ACD/B",
+        "AD/B/C",
+        "AD/BC"
+      ]
+    }
+  ],
+  "lotteries": [
+    {
+      "H": 3,
+      "D": 4,
+      "private": "3/2",
+      "visible": 3,
+      "direct_coin": "3/2",
+      "ask": 4
+    },
+    {
+      "H": 4,
+      "D": 4,
+      "private": "2",
+      "visible": 4,
+      "direct_coin": "2",
+      "ask": 4
+    },
+    {
+      "H": 6,
+      "D": 4,
+      "private": "3",
+      "visible": 4,
+      "direct_coin": "3",
+      "ask": 4
+    },
+    {
+      "H": 8,
+      "D": 4,
+      "private": "4",
+      "visible": 4,
+      "direct_coin": "4",
+      "ask": 4
+    },
+    {
+      "H": 9,
+      "D": 4,
+      "private": "4",
+      "visible": 4,
+      "direct_coin": "9/2",
+      "ask": 4
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+id: RES-9419
+prereg: PRE-9419
+status: reported
+outcome: supports
+summary: >-
+  HEPHAESTUS-019. Four possible urgent identities, three credits and
+  losses 9 and 4 give worst loss 9 directly and 4 with investigation.
+  All 12 optimal trees among 1690 start with a balanced cut and leave
+  the dependent unprotected in every world. No nonconstant fact is
+  learned by all of them. Prefix questions force AB versus CD.
+  Singleton-only questions or a guarantee for the dependent restore
+  loss 9 and permit immediate protection. At budgets 1 through 5
+  inquiry is required only at 3 and 4. The private lottery value is
+  min(H/2,D), versus min(H,D) for visible draws at the target size
+  and budget. A hidden direct lottery ties at H=2D. Necessity depends
+  on the loss criterion and the admissible policies.
+reproduction:
+  command: bash research/hephaestus019/check.sh
+  environment: Linux x86-64, Lean 4.19.0 Std, Python 3.12.16 and pytest 9.2.0.
+  artifacts:
+    - path: research/hephaestus019/Capacity.lean
+      sha256: ec25b5ccabf4354effe0d4404e14e8ebf5aec73365c33379c498e667a7d11cf9
+    - path: research/hephaestus019/Target.lean
+      sha256: 1d91543b6f751ef8326f57e0aaa908ba1602f09ff9fdefb7565a57e773a23661
+    - path: research/hephaestus019/Facts.lean
+      sha256: b851a0fcd9ea984b03da61c4825ebd23662ff9c983a95b9dd26f2c136d8bd4f8
+    - path: research/hephaestus019/Lottery.lean
+      sha256: 9c3488bedaaaa85642c779992c2ee1c1ec85e1cef4eaedb831153fb649d63ea1
+    - path: research/hephaestus019/attention.py
+      sha256: 1a034c56aa8daaca10236238fcee6a42ebaf3dc70ed67df900c4ea450d27be13
+    - path: research/hephaestus019/report.json
+      sha256: 04ee829d8923b9a69d15799ee93f9b1198e9a90d8086b4b0a317ad5b1c7b7fbb
+    - path: research/hephaestus019/README.md
+      sha256: c726eb124906ef861c2e216e1de877d83a8ac1db61485d6d0251a4cb12265156
+    - path: research/hephaestus019/check.sh
+      sha256: 1a396e3c61701db425f9537bf68768ed41a050d44ae74cc0fed57aa122a6b8a0
+    - path: tests/test_hephaestus019.py
+      sha256: 5e8448f199abe4ffa6cd13ba54deeb8b1daf623ae3643fb2d1fb3ed533f1ab16
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-31'
+  limitation_origin: unknown
+  notes: >-
+    Registered at 187b63a34cdb2b3f43380ecc57e368ac52a91dc0 after
+    analytical design and before execution. Same-author checks
+    only. Separate unequal-cost extension in PRE-9519. No real
+    subjects, standing assessments or interventions.

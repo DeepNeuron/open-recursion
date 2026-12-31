@@ -1,0 +1,92 @@
+{
+  "profiles": 791,
+  "budget_comparisons": 7119,
+  "paired_minima": 11880,
+  "cases": [
+    {
+      "costs": [
+        1,
+        1,
+        1
+      ],
+      "budget": 3,
+      "direct": true,
+      "mass": 6,
+      "first_sides": [
+        [
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "must_separate": [],
+      "forced_facts": []
+    },
+    {
+      "costs": [
+        2,
+        1,
+        1
+      ],
+      "budget": 3,
+      "direct": false,
+      "mass": 8,
+      "first_sides": [
+        [
+          0
+        ]
+      ],
+      "must_separate": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "forced_facts": [
+        [
+          0
+        ]
+      ]
+    },
+    {
+      "costs": [
+        2,
+        2,
+        1
+      ],
+      "budget": 4,
+      "direct": false,
+      "mass": 10,
+      "first_sides": [
+        [
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "must_separate": [
+        [
+          0,
+          1
+        ]
+      ],
+      "forced_facts": []
+    }
+  ]
+}
