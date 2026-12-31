@@ -1,0 +1,48 @@
+id: PRE-8466
+hypothesis: H-8466
+risk_class: routine
+risk_class_rationale: >-
+  Offline arithmetic on finite immutable tables. Synthetic inputs only.
+  No live agents, biological experiments, model training or self-modification.
+design: >-
+  Uniform two-bit history, then uniform independent hint naming a site.
+  Eventual query names that site with probability 39/40, otherwise the
+  other site with double damage for error. A table encodes history to
+  one of K states, maps that state to a state on either hint and reads
+  two predicted bits from the last state. All functions unrestricted.
+  Sum across eight history-hint rows one unit for a nonzero early
+  state, four for a nonzero late state, 39 per indicated bit error
+  and two per other error. Zero still has arbitrary readout. No reward
+  for memory or recoding. K=4 primary. No biological interpretation
+  of units or architectural claim.
+metrics:
+  - Exact loss, optimal table count and joint signature among optima.
+  - >-
+    Signature requires four distinct early states, zero indicated errors,
+    a merger of distinct histories for each hint and for each hint a
+    merged pair that the other hint separates.
+  - >-
+    Loss at K=1,2,3,4, marginal benefit of the fourth state with normal
+    timing versus giving the encoder the hint too. Final champion loss,
+    optimal and signature hits for selected versus neutral populations.
+analysis_plan: >-
+  Minimize exactly by conditioning on encoder and decoder and separating
+  the two hint maps. Cross-check minima by independently optimizing over
+  history partitions. Prove the primary bound and equality implications
+  in Lean. Attack with identical hint maps, free storage, uninformative
+  hint (20,20), severe surprise (39,8), and late rent 50, one change
+  at a time. Simulate 32 seeds 0 through 31 with Python Random, 64
+  independent uniform 16-entry tables per seed, 80 generations. Keep
+  one best and fill 63 places from independent size-three tournaments
+  with replacement, changing one uniformly random entry to one of the
+  other three values per offspring. First wins ties. Matched neutral
+  runs give all parents the same rank. Evaluate final best under the
+  original loss in both arms. Compare descriptively, no seed exclusion.
+stop_conditions:
+  - Exhaust the menus and fixed populations. Report failures and ties without retuning.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-30'
+  limitation_origin: unknown

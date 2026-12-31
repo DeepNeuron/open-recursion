@@ -1,0 +1,20 @@
+id: H-8466
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  AGPI-Zero 009. In the specified finite ecology every minimum-loss
+  four-state table temporarily distinguishes all four histories, retains
+  the indicated bit and selectively merges histories after the hint.
+  A fourth state saves more loss with a late hint than an advance hint.
+  At least one of 32 independently seeded populations reaches an exact
+  optimum under selection, and more do so than under neutral sampling.
+falsification_criteria:
+  - Any optimum lacks the joint signature or the fourth-state advantage fails.
+  - Selection reaches no optimum or fails to beat neutral on final champion hits.
+prereg: [PRE-8466]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-30'
+  limitation_origin: unknown

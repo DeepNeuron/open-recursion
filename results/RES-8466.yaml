@@ -1,0 +1,50 @@
+id: RES-8466
+prereg: PRE-8466
+status: reported
+outcome: supports
+summary: >-
+  All 576 primary optima among 4^16 four-state tables attain 26 and
+  exhibit the joint behavior. The hinted bit survives and a different
+  history pair merges on each hint. The optimal prediction loses two
+  of eight surprise cases. Loss by capacity 1 through 4 is 164,92,59,26
+  with late hints versus 164,28,26,24 with advance hints. Selected
+  champions achieved 31/32 exact optima and 32/32 joint behaviors.
+  Neutral champions achieved 0/32 for both. Selected seed 3 scored 28
+  with one more surprise error. Its single-change neighborhood includes
+  three ties and no improvement. That inspection is exploratory. No
+  optimum shows the joint behavior under identical hint maps, free
+  storage, equal question weights, higher surprise damage or late rent
+  50. Their respective minima were 30,0,30,30,164. All seed champions
+  and optimum counts appear in report.json. The reverse optimization
+  agrees. Lean proves the primary optimum and behavioral implications.
+  The imposed timing and privileged low-cost state allow a single code
+  to explain all three behaviors. Independent mechanisms and biological
+  evolution remain unestablished.
+reproduction:
+  command: bash research/agpi_zero_009/check.sh
+  environment: Python 3.12.16 standard library, Linux x86-64, Lean 4.19.0 Std
+  artifacts:
+    - path: research/agpi_zero_009/Evolution.lean
+      sha256: 591ea3c69a3a463b9a60eb4dc633436aabf53f0038e95c0a34d3ef90733d6020
+    - path: research/agpi_zero_009/README.md
+      sha256: eee96f0e8a2c05d34b125a1a7fc0836ef6ede2ecc4ebf32b42c8e1b230ec79b5
+    - path: research/agpi_zero_009/check.sh
+      sha256: 64765380cd9621104d65e0a65d3312267ad00ce545730466e828c8540c2c77e7
+    - path: research/agpi_zero_009/ecology.py
+      sha256: 1bcd6480dced99e54cd2bd68c0b82c94d255e7c8d1afd66ccf6530eb1fe6713c
+    - path: research/agpi_zero_009/experiment.py
+      sha256: f54fb73022237222c344c559b5526906273fa5e8f47e170de5f127397d40c764
+    - path: research/agpi_zero_009/independent.py
+      sha256: b4f71cf2097835d3aeace1297dced54f6455244ffae6926ec1ee1f8c4268bff1
+    - path: research/agpi_zero_009/report.json
+      sha256: 00cf960e8a92b4ab670c9775ba5cb08c189e7417127848de78bdd2c9a7d9d6c1
+    - path: tests/test_agpi_zero_009.py
+      sha256: c1d7180accfaa216fda2a17cf9be0bfff900f2e0b46ff19cf220df0424baef91
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-30'
+  limitation_origin: unknown
+  notes: Same-author independent methods. External reproduction pending.
