@@ -1,0 +1,25 @@
+id: H-9467
+class: scientific-hypothesis
+statement: >-
+  LeanDuet VII. On the synchronized A/B histories of VI, precisely 16
+  Boolean predicate pairs are exact dictionaries. A deterministic public
+  history tracker needs two states to recover either machine from the
+  other in one prescribed direction, but four to support both directions
+  from the same tracker. This bound holds even if the tracker sees the
+  current and next public views. A tracker that may consult Orbit before
+  updating needs only two states for both directions.
+stated_by: codex-gpt-6
+status: preregistered
+prereg: [PRE-9467]
+falsification_criteria:
+  - A mismatch of exact predicate counts, witness or lower bound on the frozen pair.
+  - A counterexample to the predicted minima, or a failed proof obligation.
+open_questions:
+  - What extra structure characterizes optimal trackers in larger realizations?
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-30'
+  limitation_origin: unknown
+  notes: Exploratory product traversal, small tracker searches and examples informed this design. No independent replication.

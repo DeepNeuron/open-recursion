@@ -1,0 +1,38 @@
+id: PRE-9467
+hypothesis: H-9467
+risk_class: routine
+risk_class_rationale: Offline deterministic tables. No model training or external actions.
+design: >-
+  Use research/leanduet006/machines.json at 0426af9, start 4 on each
+  side, actions A and B. Enumerate all 256 x 256 Boolean predicate pairs.
+  Compare agreement on synchronized reachable pairs to factoring through
+  the two lamp outputs now and after A. For each n from 1 through 4
+  enumerate all labeled trackers with initial state 0 and two arbitrary
+  n-to-n transition tables, including unreachable tracker states.
+  Search reachable triples to test whether either state plus tracker
+  uniquely determines the other. Reset always resets both and the
+  tracker. Prove the stronger view-assisted lower bound in Lean and
+  check the one-bit private update separately. The tracker uses no
+  other persistent memory. Both decoders must work after every prefix.
+metrics:
+  - Exact predicate pairs and discrepancies.
+  - Successful trackers by size for each direction and their intersection.
+  - Witnesses for each minimum, plus Lean verification of the stronger bounds.
+analysis_plan: >-
+  Require 16 exact pairs, no discrepancies and directional minima 2,2
+  with common minimum 4. Treat the full success histograms as descriptive.
+  Compare with the private-update minimum of 2. A partial census is
+  inconclusive. Report failed checks and discrepancies.
+stop_conditions:
+  - One complete audit. Record any failures before corrections and mark subsequent runs as replays.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-30'
+  limitation_origin: unknown
+  notes: >-
+    The registration covers the full counts and formal checks only.
+    Before registration a first-witness search checked smaller sizes,
+    found a four-state solution and ruled out smaller common trackers
+    in the action-only class. A source-mask check and examples also ran.
