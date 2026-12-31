@@ -1,0 +1,104 @@
+{
+  "budgets": [
+    {
+      "both_without_any_action": 20562,
+      "budget": 0,
+      "counts": {
+        "ambiguous": 34408,
+        "both": 735792,
+        "inconsistent": 964224,
+        "loss_only": 44226,
+        "neither": 6318,
+        "obsolete_only": 97416
+      },
+      "histogram": [
+        964224,
+        6318,
+        97416,
+        378,
+        44226,
+        0,
+        1188,
+        0,
+        735792,
+        1362,
+        19416,
+        134,
+        11166,
+        0,
+        764,
+        0
+      ],
+      "of_which_perfect": 1497
+    },
+    {
+      "both_without_any_action": 446400,
+      "budget": 1,
+      "counts": {
+        "ambiguous": 1185532,
+        "both": 691452,
+        "inconsistent": 0,
+        "loss_only": 672,
+        "neither": 96,
+        "obsolete_only": 4632
+      },
+      "histogram": [
+        0,
+        96,
+        4632,
+        456,
+        672,
+        0,
+        2688,
+        0,
+        691452,
+        38400,
+        567372,
+        38414,
+        263364,
+        0,
+        274838,
+        0
+      ],
+      "of_which_perfect": 40674
+    },
+    {
+      "both_without_any_action": 41496,
+      "budget": 2,
+      "counts": {
+        "ambiguous": 1840888,
+        "both": 41496,
+        "inconsistent": 0,
+        "loss_only": 0,
+        "neither": 0,
+        "obsolete_only": 0
+      },
+      "histogram": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        41496,
+        24360,
+        285864,
+        170018,
+        90984,
+        0,
+        1269662,
+        0
+      ],
+      "of_which_perfect": 8280
+    }
+  ],
+  "labels": [
+    "neither",
+    "obsolete_only",
+    "loss_only",
+    "both"
+  ],
+  "nesting_violations": 0
+}

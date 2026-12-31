@@ -1,0 +1,71 @@
+id: RES-6840
+prereg: PRE-6840
+outcome: supports
+status: reported
+summary: >-
+  For a nonconstant founding binary rule over matched cases, obsolescence
+  and reader loss are jointly forced exactly when some deviation is
+  feasible but neither constant nor the mismatch log is feasible. Purely
+  relative comparisons can establish both while every action remains
+  undetermined. Across 117649 archives and 16 logs at budgets zero, one
+  and two, signed component search and direct table enumeration agreed
+  on all 5647152 joint diagnosis and action support comparisons. No
+  nesting violations. Counts in order neither, obsolete only, loss only,
+  both, ambiguous, inconsistent were (6318,97416,44226,735792,34408,964224),
+  (96,4632,672,691452,1185532,0) and (0,0,0,41496,1840888,0).
+  Both forced with every action unresolved occurred 20562, 446400 and
+  41496 times, including 1497, 40674 and 8280 perfect logs respectively.
+  Score-only attribution, inversion as loss, and inferring past correctness
+  all fail. A richer alphabet requires the general same-signal criterion.
+  These synthetic counts imply no real prevalence or institutional diagnosis.
+reproduction:
+  command: >-
+    From repository root run bash research/parallax/obsolescence/check.sh
+    then python -m pytest tests/test_parallax_obsolescence.py -q.
+  environment: Lean 4.19.0 Std and Python 3.12.16 on Linux x86_64.
+  artifacts:
+    - path: .github/workflows/parallax-obsolescence.yml
+      sha256: b19aed1aea129233aeec8084533f0469d8e1e246601c9c5543d2dc4c67e25031
+    - path: hypotheses/H-6840.yaml
+      sha256: 10d9c6af1fcaf89820adeaeb73af74085f5f44c11a36c959ee6add41bf2999a6
+    - path: prereg/PRE-6840.yaml
+      sha256: 83dcfe6b1493e38c317929623dee1a9d379436df0f20fcc4d14b39cf8d17ab5c
+    - path: research/parallax/obsolescence/Attacks.lean
+      sha256: bb0ba7f5c00031594a06f75fcb5786c6b5f03b5c76f84a27be1e4fad50c182de
+    - path: research/parallax/obsolescence/Axioms.lean
+      sha256: 9b1dc131882bc1827210563f999c12af27f0491dc818d40bc9578cf3c1e58702
+    - path: research/parallax/obsolescence/Comparisons.lean
+      sha256: 2b4d2d8a925999ceec4e0a80839b3119385383b8345e828e3f8642bfd356e1fc
+    - path: research/parallax/obsolescence/README.md
+      sha256: 985884c32028ddb5f64c0e55b6d946ef4571e6b034db1d36e9b5b2493b0a8c5e
+    - path: research/parallax/obsolescence/Relative.lean
+      sha256: 1ec50bd2b0a6a46eade8dca9cccf7532aeb3e3defd8049ffe6c0e194702012de
+    - path: research/parallax/obsolescence/Replay.lean
+      sha256: 5966d230e0f47c44c6151c269310571920585d0de1e2d1a972e01f570c3e856b
+    - path: research/parallax/obsolescence/Wisdom.lean
+      sha256: a130a5af277b1934189a3352b6b8ad7a0787e971bfe98091fdc61660f9702deb
+    - path: research/parallax/obsolescence/check.sh
+      sha256: 1f75617d4a84f81f095230a4662b761b948d3ba1344bd788d6fdffbb061f42f7
+    - path: research/parallax/obsolescence/counts.json
+      sha256: 93a5a82867044a049b38905254f8cf18de52aeeeac11849a48691732276f96d6
+    - path: research/parallax/obsolescence/explain.py
+      sha256: 210c1aa91ef93d09004f1070ffd1c2acc697819913dcba79c706415c007e6d91
+    - path: research/parallax/obsolescence/lean-toolchain
+      sha256: 55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea
+    - path: research/parallax/obsolescence/worlds.py
+      sha256: 07dde9c5005cd15212629f71a49260262313d96f2d616fa1745dd99edf965368
+    - path: tests/test_parallax_obsolescence.py
+      sha256: 250a212fec05e045b1dc8b777064ed31b3c632abb6a85b39f6384c92608a32b3
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-31"
+  limitation_origin: unknown
+  notes: >-
+    Same author for both algorithms, pending independent reproduction.
+    Two initial test failures exposed an omitted reversal in expected
+    support for unanchored logs. Corrected expectations for perfect and
+    all-mismatch logs, leaving the generator and frozen counts unchanged.
+    Fixed Lean elaboration and linter errors before final replay.

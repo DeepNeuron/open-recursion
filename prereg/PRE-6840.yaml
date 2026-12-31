@@ -1,0 +1,36 @@
+id: PRE-6840
+hypothesis: H-6840
+risk_class: routine
+risk_class_rationale: >-
+  Offline proofs and synthetic comparisons only. No training, external
+  intervention, real safeguard review or operational changes.
+design: >-
+  Four cases with fixed founding actions 0,0,1,1 assumed uniquely correct
+  at founding. Present required actions and the reader's binary outputs
+  may each be arbitrary. The installed convention uses the output as the
+  action. A trusted log gives only mismatch with present requirements in
+  each case. Obsolescence means a present requirement differs from the
+  founding action somewhere. Loss means no single relabelling of the
+  surviving signal can reproduce all founding actions. Record their joint
+  support. Compare reader deviations from the founding action on pairs
+  01,12,23,30 and directly on cases 0 and 2. Each of the six slots is
+  missing or asserts one bit from one of three source groups. Up to k
+  whole groups may be excluded, k = 0,1,2. Cross all 7^6 archives with
+  all 16 mismatch logs.
+metrics:
+  - Compare exact joint diagnosis support and per-case present action support for every archive, log and budget using graph constraints and direct enumeration of action and signal tables.
+  - Count inconsistent, ambiguous and each singleton diagnosis. Count both changes forced with every action unresolved, including perfect performance. Check nesting under relaxed budgets.
+  - Attack binary inversion, erased distinctions, cancelling changes, equal logs with different causes, inconsistent evidence, common sources, richer reader alphabets and a mistaken founder assumption.
+analysis_plan: >-
+  Prove the recovery and comparison criteria in Lean and test a constructive
+  separation. Use a signed comparison graph with a fixed reference and
+  component choices versus direct enumeration. Keep empty support distinct.
+  No frequency interpretation outside the stated panel. Label extensions.
+stop_conditions:
+  - Exhaust the synthetic panel and controls. No inference about a real institution.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-31"
+  limitation_origin: unknown

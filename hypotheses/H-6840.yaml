@@ -1,0 +1,21 @@
+id: H-6840
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  PARALLAX XX. Even a complete per-case record of agreement with present
+  requirements can confound changed applicability of an originally
+  correct binary rule with loss of the reader's ability to express it.
+  Under a binary reader, comparisons can sometimes identify both changes
+  while leaving every individual present action undetermined. Global
+  inversion alone is recoverable by relabelling.
+falsification_criteria:
+  - A counterexample to the binary recovery criterion refutes that component.
+  - Any discrepancy between graph and direct world methods refutes the finite implementation claim.
+  - No panel with both changes forced and every individual action unresolved refutes the separation prediction.
+prereg: [PRE-6840]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-31"
+  limitation_origin: unknown
