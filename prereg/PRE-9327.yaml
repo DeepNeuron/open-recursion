@@ -1,0 +1,56 @@
+id: PRE-9327
+hypothesis: H-9327
+risk_class: routine
+risk_class_rationale: Local finite decision trees, deterministic simulations and proof checking. No training, external actuation or subjects.
+design: >-
+  Four actuators move with a common binary demonstration. With the public
+  cue fixed, a local deviation can flip the output in the reference
+  setting for all four, and under the first j of three graded loads for
+  mechanism j=0..3. One directly driven trace and one linked follower per
+  mechanism, plus a cue-only trace. All factual words agree. Historical
+  records contain paired local interventions with the link connected and
+  disconnected, with load order shared but anonymized. No motor names or
+  owner marks. A disconnection leaves the direct response intact and
+  removes follower influence. Archival contrasts are reliable. Present
+  queries use one controllable actuator at one graded load each, giving
+  a binary contrast with up to one wrong answer over the transcript.
+  Identify the historical direct and follower slots of that channel
+  assuming continuity. Plan from canonical profiles with minimax search
+  over surviving hypotheses and mismatch budgets. Cross-check with a
+  separately specified branching strategy and exhaustive fixed schedules
+  up to order. Freeze plans before transfer. Compare noiseless optima.
+  Transfer all four current mechanisms, all ordered pairs of distinct
+  target slots among nine (others in canonical order), all six load
+  permutations and no error or one flipped reply at position 1..5.
+  A flip after stopping has no effect. Cycle factual words 00101, 11010,
+  01100, 10011 by slot placement. Test all four possible historical
+  sources for every transcript with arbitrary reassignment. Compare
+  passive replay, connected-only historical records, duplicated actuator
+  profiles and a second error outside budget. Merge ranks one and two
+  into rank one for the duplicate control. Flip replies one and two
+  for the excess-error control. These controls are descriptive.
+metrics:
+  - Minimum worst-case adaptive and fixed lengths with zero or one wrong contrast.
+  - Exact ordered pairs, actual query counts, comparison policy and forced stable-attribution errors under reassignment.
+  - Ambiguities under missing intervention channels, duplicate profiles and observed failure beyond the noise budget.
+analysis_plan: >-
+  Support requires exact transfer for both adaptive methods, optima
+  five versus nine with one error and two versus three without, four
+  possible historical pairs for every unanchored transcript and one
+  correct forced assignment among those four. Lean must check robust
+  adaptive and fixed optima, causal role separation and impossibility
+  under arbitrary reassignment. A valid counterexample refutes.
+  Incomplete data, method disagreement on in-model answers or incomplete
+  proofs are inconclusive. A replay through 010 is supplemental.
+stop_conditions:
+  - One frozen design and one transfer panel. Preserve failures. Do not change selection, budgets or panel after scoring.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-30'
+  limitation_origin: unknown
+  notes: >-
+    The experimenter supplies a privileged action interface, reliable
+    past causal contrasts, a mechanism class and a conditional continuity
+    premise. Algorithms share authorship. No independent replication.
