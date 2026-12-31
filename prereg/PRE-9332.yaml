@@ -1,0 +1,41 @@
+id: PRE-9332
+hypothesis: H-9332
+risk_class: routine
+risk_class_rationale: Offline finite reasoning and Lean proofs. No training or real retention changes.
+design: >-
+  Public sites are any nonempty subset of the seven nonzero three-bit
+  patterns from 014. One site holds one arbitrary Boolean past response.
+  Edges join present sites differing in one input. An environmental trace
+  says whether the two original responses differed. Addresses, adjacency
+  and the trace law survive. The decoder gets only those facts, retained
+  values and the visible readings. No restriction on possible response
+  functions and no information encoded in which values are kept.
+  For every domain and every anchor subset, test intact traces, up to
+  one flagged erasure, up to one silent error and the combination.
+  Search by smallest cardinality then smallest integer mask. Freeze all
+  decisions and minima from cuts before replay with a separate decoder
+  enumerating all histories and allowed observations including no faults.
+  Test the 278 compression proposals from the pinned 014 encoder as fixed
+  masks, admitting all alternative labels on each domain. Include a control
+  with no traces and a fresh-world control using exact current traces after
+  zero or one unmarked response change. Supply explicit past collisions.
+metrics:
+  - Exact certification agreement and plan counts by regime. Minimum retained responses on seven sites and ties.
+  - Prior proposal approvals by regime. Unique versus ambiguous observations. Report all failures.
+analysis_plan: >-
+  Require perfect agreement and strictly more anchors for one silent
+  error than intact on seven sites. Any nonempty omission must fail
+  without traces and with arbitrary one-site drift. Prove the recovery
+  criterion, corruption obstruction and drift result in Lean. Report
+  assumptions, cost of retaining public metadata and external traces,
+  and the distinction between successful reconstruction of one observation
+  and a guarantee over all histories. No claim of net physical compression.
+stop_conditions:
+  - Freeze before decoding. Counterexamples refute. Incomplete replay is inconclusive. No retuning.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-31'
+  limitation_origin: unknown
+  notes: Same author for both implementations. Public graph and fault budgets supplied.
