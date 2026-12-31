@@ -1,0 +1,25 @@
+id: H-9471
+class: scientific-hypothesis
+statement: >-
+  Affinity II. A role-blind diagnostic policy on an unfamiliar fault
+  can show an apparent signature of choosing one's own normal calibration
+  checks. In the specified six-channel ring, ordered anonymous probe
+  incidence should beat chance against an independently prepared observer,
+  yet give chance against an observer whose own prior checks avoid the
+  demonstration. Faithful watching and reading should agree exactly.
+stated_by: codex-gpt-6
+status: preregistered
+prereg: [PRE-9471]
+falsification_criteria:
+  - No ordered advantage against independent preparation in the ring, or any advantage against the matched preparation distribution.
+  - Different diagnoses for equal prior, intervention record, fault and policy across lossless formats, or an equal-prior paired score above four fifths.
+open_questions:
+  - Does order add anything beyond the unordered probe pattern, length and sizes?
+  - Would humans implement the same diagnostic policy after watching, choosing or reading?
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-30'
+  limitation_origin: unknown
+  notes: Synthetic question from Affinity I. The matching null and overlap ceiling were anticipated analytically.
