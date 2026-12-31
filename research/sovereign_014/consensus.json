@@ -1,0 +1,40 @@
+[
+  {
+    "name": "copy",
+    "candidates": [
+      [
+        10,
+        12
+      ]
+    ],
+    "after": {
+      "records": 2166,
+      "pairs": 2344695,
+      "orbits": 181,
+      "codes": 181,
+      "splits": 0,
+      "merges": 0
+    }
+  },
+  {
+    "name": "distinct",
+    "candidates": [
+      [
+        10,
+        12
+      ]
+    ],
+    "after": {
+      "records": 2166,
+      "pairs": 2344695,
+      "orbits": 181,
+      "codes": 181,
+      "splits": 0,
+      "merges": 0
+    }
+  },
+  {
+    "name": "beyond budget",
+    "candidates": []
+  }
+]

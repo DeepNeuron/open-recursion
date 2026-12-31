@@ -1,0 +1,332 @@
+[
+  {
+    "name": "reference",
+    "first": [
+      0,
+      2,
+      3
+    ],
+    "second": [
+      0,
+      2,
+      3
+    ],
+    "received": [
+      8,
+      6,
+      5
+    ],
+    "original": [
+      -5,
+      3
+    ],
+    "observed": [
+      -5,
+      3
+    ],
+    "same": true,
+    "predicted": true,
+    "wrong": false,
+    "with_disclosure": "same"
+  },
+  {
+    "name": "turn",
+    "first": [
+      0,
+      2,
+      3
+    ],
+    "second": [
+      0,
+      2,
+      1
+    ],
+    "received": [
+      0,
+      2,
+      1
+    ],
+    "original": [
+      -5,
+      3
+    ],
+    "observed": [
+      3,
+      3
+    ],
+    "same": false,
+    "predicted": false,
+    "wrong": false,
+    "with_disclosure": "different"
+  },
+  {
+    "name": "clipping",
+    "first": [
+      0,
+      1,
+      1
+    ],
+    "second": [
+      0,
+      1,
+      2
+    ],
+    "received": [
+      0,
+      1,
+      1
+    ],
+    "original": [
+      0,
+      1
+    ],
+    "observed": [
+      0,
+      1
+    ],
+    "same": false,
+    "predicted": true,
+    "wrong": true,
+    "with_disclosure": "withhold"
+  },
+  {
+    "name": "time reversal",
+    "first": [
+      0,
+      2,
+      3
+    ],
+    "second": [
+      0,
+      2,
+      3
+    ],
+    "received": [
+      3,
+      2,
+      0
+    ],
+    "original": [
+      -5,
+      3
+    ],
+    "observed": [
+      -8,
+      -3
+    ],
+    "same": true,
+    "predicted": false,
+    "wrong": true,
+    "with_disclosure": "withhold"
+  },
+  {
+    "name": "unit change",
+    "first": [
+      0,
+      2,
+      3
+    ],
+    "second": [
+      0,
+      2,
+      3
+    ],
+    "received": [
+      0,
+      4,
+      6
+    ],
+    "original": [
+      -5,
+      3
+    ],
+    "observed": [
+      -20,
+      12
+    ],
+    "same": true,
+    "predicted": false,
+    "wrong": true,
+    "with_disclosure": "withhold"
+  },
+  {
+    "name": "frame drift",
+    "first": [
+      0,
+      0,
+      0
+    ],
+    "second": [
+      0,
+      1,
+      2
+    ],
+    "received": [
+      0,
+      0,
+      0
+    ],
+    "original": [
+      0,
+      0
+    ],
+    "observed": [
+      0,
+      0
+    ],
+    "same": false,
+    "predicted": true,
+    "wrong": true,
+    "with_disclosure": "withhold"
+  },
+  {
+    "name": "independent offsets",
+    "first": [
+      0,
+      2,
+      1
+    ],
+    "second": [
+      4,
+      9,
+      7
+    ],
+    "received": [
+      0,
+      2,
+      1
+    ],
+    "original": [
+      3,
+      3
+    ],
+    "observed": [
+      3,
+      3
+    ],
+    "same": false,
+    "predicted": true,
+    "wrong": true,
+    "with_disclosure": "withhold"
+  },
+  {
+    "name": "stop",
+    "first": [
+      1,
+      1,
+      1
+    ],
+    "second": [
+      1,
+      1,
+      1
+    ],
+    "received": [
+      0,
+      0,
+      0
+    ],
+    "original": [
+      0,
+      0
+    ],
+    "observed": [
+      0,
+      0
+    ],
+    "same": true,
+    "predicted": true,
+    "wrong": false,
+    "with_disclosure": "same"
+  },
+  {
+    "name": "zero first step",
+    "first": [
+      0,
+      0,
+      3
+    ],
+    "second": [
+      0,
+      0,
+      3
+    ],
+    "received": [
+      2,
+      2,
+      -1
+    ],
+    "original": [
+      -9,
+      -9
+    ],
+    "observed": [
+      -9,
+      -9
+    ],
+    "same": true,
+    "predicted": true,
+    "wrong": false,
+    "with_disclosure": "same"
+  },
+  {
+    "name": "zero last step",
+    "first": [
+      0,
+      3,
+      3
+    ],
+    "second": [
+      0,
+      3,
+      3
+    ],
+    "received": [
+      2,
+      -1,
+      -1
+    ],
+    "original": [
+      0,
+      9
+    ],
+    "observed": [
+      0,
+      9
+    ],
+    "same": true,
+    "predicted": true,
+    "wrong": false,
+    "with_disclosure": "same"
+  },
+  {
+    "name": "huge origin",
+    "first": [
+      0,
+      2,
+      1
+    ],
+    "second": [
+      0,
+      2,
+      1
+    ],
+    "received": [
+      1000000000000000000000000000000,
+      999999999999999999999999999998,
+      999999999999999999999999999999
+    ],
+    "original": [
+      3,
+      3
+    ],
+    "observed": [
+      3,
+      3
+    ],
+    "same": true,
+    "predicted": true,
+    "wrong": false,
+    "with_disclosure": "same"
+  }
+]
