@@ -1,0 +1,25 @@
+id: PRE-8613
+hypothesis: H-8613
+risk_class: routine
+risk_class_rationale: >-
+  Offline synthetic measurement design with integer arithmetic. No external control or training infrastructure.
+design: >-
+  Freeze research/sovereign_013/menu.json. Synthesize an active signed readout
+  from closed words calibrated at six known inputs. Hold out the audit grid
+  from design except for those calibration states. Preserve old observations.
+evaluation_data_sha256: 0b7ecc9c1526f91cd1bf0a25f9ea3532c7e46c07051cffbd8f3bcae2a3374c49
+metrics:
+  - Closed words, distinct readouts, viable pairs, shortest balanced schedules, control cost, sign and restoration failures and broken-assumption controls.
+analysis_plan: >-
+  Use all settings in the menu. Compare simulation to exact affine response
+  propagation. Check passive impossibility and constructive examples in
+  Lean. Keep protocol failures separate from breached assumptions.
+  Claims concern the frozen grammar and simulation only.
+stop_conditions:
+  - Exhaust the finite design and audit menu. Preserve failures without changing budgets.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-30'
+  limitation_origin: unknown
