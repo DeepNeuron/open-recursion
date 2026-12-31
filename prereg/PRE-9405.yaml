@@ -1,0 +1,41 @@
+id: PRE-9405
+hypothesis: H-9405
+risk_class: routine
+risk_class_rationale: Local finite bit simulations and static Lean proofs only.
+design: >-
+  PRE-9403 preparation with no separate syndrome or side information.
+  Fixed all-to-all CNOTs and atomic one-control two-target XORs on
+  distinct wires, any number of zero-initialized helpers, one subset
+  of distinct terminal reads, exact classical decoding. No resets,
+  intermediate reads or retries. At most one helper preparation flip,
+  read flip, or faulty gate. A bad gate flips any one or two output
+  bits after its ideal action. Accept clean shots correctly and alarm
+  on every change of the delivered record. Preserve original read
+  prices. Each helper costs one to prepare and two to read. Charge
+  one per target per gate. All prices are synthetic.
+metrics:
+  - Minimum price, necessary first contacts, helpers and reads.
+  - Minimum parallel gate layers in the three-group construction at this price.
+  - Correct clean shots, alarms, unchanged faults and wrong acceptances for all 224 injections with multiplicity.
+analysis_plan: >-
+  Seek first-contact collisions and a reverse influence count for
+  arbitrary fixed circuits. Search parallel schedules on three groups
+  starting with one helper each in the first two and seven untouched
+  inputs. Each new control joins one group and targets a live wire
+  in each other group. CNOT reductions combine two live wires in one
+  group. Require disjoint gates per layer and one survivor per group.
+  Minimize layers, then lexicographic sequence of triples of growth
+  counts followed by triples of reduction counts in each layer.
+  Assign inputs in order and keep the lowest-priced available root
+  in each group. Replay every single fault. Also replace each atomic
+  gate by two CNOTs and separately allow three flipped outputs of an
+  atomic gate. Check positive witnesses and obstruction steps in Lean.
+stop_conditions:
+  - Freeze the menus and search before execution. Report collisions, failures, and scope of written arguments alongside checked claims.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-30'
+  limitation_origin: unknown
+  notes: Registered after analytic exploration and before executable synthesis. Same-author checks.
