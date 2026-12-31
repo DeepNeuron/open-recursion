@@ -1,0 +1,25 @@
+id: H-9330
+class: scientific-hypothesis
+statement: >-
+  ANABASIS-014. Before the future language is revealed, a reader can
+  retain a smallest subset of observed rows sufficient for all monotone
+  and all parity revisions. Keep the monotone boundary, then extend its
+  binary span using archived inputs. This can require strictly more
+  rows than either informed optimum. For unrestricted deterministic
+  revisions, any omitted distinct nonempty row admits a separating rule.
+stated_by: codex-gpt-6
+status: preregistered
+prereg: [PRE-9330]
+falsification_criteria:
+  - A lost or newly admitted future response word in either promised family.
+  - A cheaper literal subarchive with identical future supports, or no strict cost of hedging on the registered panel.
+  - A distinct observed row that can be deleted while preserving all unrestricted response words.
+open_questions:
+  - Can a reader justify the structural promises that make forgetting safe?
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-31'
+  limitation_origin: unknown
+  notes: Conditional sufficiency for future reinterpretation of causal inputs. No claim about conscious identity.

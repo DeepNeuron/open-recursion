@@ -1,0 +1,50 @@
+id: PRE-9330
+hypothesis: H-9330
+risk_class: routine
+risk_class_rationale: Finite Boolean observations, subset enumeration and Lean proofs. No training or live actuation.
+design: >-
+  Three input slots. Enumerate all 3^7 archives with one missing,
+  negative or positive observation per nonempty mask. Baseline is
+  silent. Admit archives having at least one monotone extension and
+  at least one parity extension, possibly different. Encode only input
+  masks and response bits. Keep minimal positives and maximal negatives,
+  then scan remaining masks in ascending order, appending any outside the
+  current XOR span. Supply the two structural promises but no response
+  functions or future queries to this encoder. Freeze its code and
+  retained subsets before scoring. Reveal all silent-baseline monotone
+  truth tables and all parity subsets, then compare exact supports.
+  Enumerate every literal subarchive as an oracle for each family and
+  both together. Compare with keeping just the boundary, just a greedy
+  parity basis and the first equally many rows in ascending mask order.
+  Challenge omissions with unrestricted silent-baseline tables.
+  Replay all 200 labelled 012 union networks, compare union and parity
+  supports of 013 including its 69 old errors. Transfer without retuning
+  to every four-slot archive of up to five distinct nonempty masks
+  labelled by reset or one projection, counting each labelling source.
+metrics:
+  - Admissible archives, retained rows, oracle optima, strict joint premiums, exact supports and baseline failures.
+  - Unrestricted support losses on compressed cases and distinct semantic signatures when arbitrary codes are allowed.
+  - Exact transfer, number of rows saved and old false-certainty cases preserved on 012 and 013.
+analysis_plan: >-
+  Require support equality and joint subset optimality throughout the
+  three-slot admissible panel, some joint optimum exceeding both
+  individual optima, and loss under unrestricted review for every real
+  omission. Require exact in-family supports on both transfers.
+  Count one cost per retained raw row. No credit for selection side
+  channels. Report arbitrary code class counts separately. Lean must
+  check the preservation principles, a strict premium witness and the
+  unrestricted obstruction. Refute on a counterexample in scope.
+  Missing verification is inconclusive. All baseline comparisons are
+  descriptive.
+stop_conditions:
+  - One frozen encoder and panel. Preserve failures and null results, including no savings on a transfer. No tuning after scoring.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-31'
+  limitation_origin: unknown
+  notes: >-
+    The future rule classes are bounded by design. Separate solvers
+    share authorship. The score is exact future compatibility, never
+    recovery of unobserved physical ownership.
