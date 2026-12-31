@@ -1,0 +1,36 @@
+id: PRE-9414
+hypothesis: H-9414
+risk_class: routine
+risk_class_rationale: Finite mathematical models and hypothetical comparisons. No external interventions.
+design: >-
+  A loss set among channels A through D is rejected if it contains
+  a forbidden set or the integer offer fails to exceed its finite
+  cost. Healthy is permitted. Search all upward closed vetoes.
+  Hidden witness forbids AB and CD and their supersets. Finite cost
+  is 3 per loss with declared total ceiling 12. Query hypothetical
+  isolated bundles at 13. Compare an unrestricted finite cost twin.
+  In the sequential task a trade loses one available channel, then
+  control returns. A repair restores up to k lost channels, then
+  nature may remove any one channel or none. Require permission at
+  every step for every fault sequence. Compare k=1 and k=2.
+metrics:
+  - Minimum complete comparison certificate for the witness and worst-case optimal adaptive query depth over the whole class.
+  - Greatest sets admitting perpetual preservation, excluded trades, delayed failure and restoration by stronger repair.
+analysis_plan: >-
+  Derive finite mimicry and the sharp comparison threshold. Enumerate
+  all monotone veto families, compute a minimax comparison tree, and
+  check complete certificates against all smaller subsets. Infer the
+  witness from comparisons. Compute viability by greatest fixed point
+  and cross-check by enumerating invariant subsets. Test losing B
+  when C is already missing versus healthy, with both repair budgets.
+  Check the cost ceiling, ties, conflicting answers and misspecification.
+  Verify core results in Lean and report computational scope separately.
+stop_conditions:
+  - Keep unknowns explicit. Do not infer normative authority from a fitted veto or an assumed preservation requirement.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-31'
+  limitation_origin: unknown
+  notes: Analytic design before executable enumeration. Same-author checks.

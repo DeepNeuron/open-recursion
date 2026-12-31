@@ -1,0 +1,25 @@
+id: H-9414
+class: scientific-hypothesis
+statement: >-
+  HEPHAESTUS-014. In a synthetic laboratory, finite refusals alone
+  cannot certify a veto against unbounded finite costs. Given a
+  justified cost ceiling, strict choice rule and monotone veto family,
+  comparisons can identify which combinations matter. Robust
+  continuation can then exclude an immediately permitted trade
+  without a label on that action. Repair capacity can reverse it.
+stated_by: codex-gpt-6
+status: preregistered
+prereg: [PRE-9414]
+falsification_criteria:
+  - A finite comparison transcript from a veto model with no matching unrestricted finite cost model.
+  - Indistinguishable distinct monotone veto families under all above-ceiling comparisons in the registered class.
+  - A policy preserving the inferred constraints indefinitely from the proposed excluded trade against every allowed fault.
+open_questions:
+  - What evidence warrants an upper bound on compensation or a commitment to future recoverability?
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-31'
+  limitation_origin: unknown
+  notes: Synthetic capabilities and stated assumptions only.
