@@ -1,0 +1,49 @@
+id: RES-9475
+prereg: PRE-9475
+status: reported
+outcome: supports
+summary: >-
+  Labeled replay and overlap inference agreed on the full feasible pairs
+  for 134144 regime-specific observations. Neither exact criterion had a
+  discrepancy. Among 18144 exact margin records, 200 identified the
+  counterfactual count but left gains ambiguous. All 21504 records with
+  joint calibration identified both under exact transport. Allowing
+  one exceptional case made the control count ambiguous throughout both
+  relaxed regimes. It erased gain identification in 13782 marginal and
+  17632 joint records that previously identified gains. The error budget
+  and reference response tables were stipulated. No empirical similarity
+  or claim about innate knowledge follows.
+reproduction:
+  command: bash research/affinity006/check.sh
+  environment: Linux x86-64, Lean 4.19.0 Std, Python 3.12, Bash and cmp.
+  artifacts:
+    - path: research/affinity006/README.md
+      sha256: 1a7c850874b3136670573f7f7fa0cc289b745ad91c2e05ed693802a54796ba6f
+    - path: research/affinity006/Siblings.lean
+      sha256: 546976bb20d62c143527d6b259522bc2eadf62d71bcc690cf1ef56e470a7d088
+    - path: research/affinity006/audit.json
+      sha256: d8661622bee087c04b8c4edf6181d536b3dd7c6077ab027d6079e944b7286ca7
+    - path: research/affinity006/audit.py
+      sha256: 79bda1dd4c1f41602e6e2b49c04e137ad18edab7c0e7a9cee1cf51acd8e754fb
+    - path: research/affinity006/axioms.txt
+      sha256: 52f348867b0004b4e21ad934bfa7a581b9746839f9503ad067671ee9fc34bb69
+    - path: research/affinity006/check.sh
+      sha256: 15a7ba67a43be0dbcd9f79062f9c072fb085c724237981a4b27ebb0c8d533eb8
+    - path: research/affinity006/lean-toolchain
+      sha256: 55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea
+    - path: research/affinity006/transport.py
+      sha256: 3266ec6f483fcc546ef5dccf90c26bc8817dab58ab504d738598d7f870f27fb9
+    - path: tests/test_affinity006.py
+      sha256: 156b257bbd645dc0fe2aa57f662aaf0d9f1fdb2f09de1b5fa8b98c9675f25059
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-31'
+  limitation_origin: unknown
+  notes: >-
+    First census matched predictions. Lean proof development corrected
+    simplification and integer order lemma names. The one-exception theorem,
+    transfer condition, origin example and noisy-probe analysis supplement
+    the census. Same-author checks with no independent reproduction.

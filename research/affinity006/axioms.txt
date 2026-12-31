@@ -1,0 +1,18 @@
+'AffinityVI.panel_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffinityVI.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffinityVI.affine' depends on axioms: [propext, Quot.sound]
+'AffinityVI.same_reading' depends on axioms: [propext, Quot.sound]
+'AffinityVI.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffinityVI.local_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffinityVI.joint_suffices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffinityVI.equal_rates_hidden_gains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffinityVI.full_reversal' does not depend on any axioms
+'AffinityVI.control_append' depends on axioms: [propext]
+'AffinityVI.exceptional_twin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffinityVI.one_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffinityVI.direction_survives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffinityVI.transferable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffinityVI.target_outside_panel' depends on axioms: [propext]
+'AffinityVI.inherited_or_acquired' does not depend on any axioms
+'AffinityVI.noisy_binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffinityVI.weighted_joint' depends on axioms: [propext, Quot.sound]
