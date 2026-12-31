@@ -1,0 +1,29 @@
+'Translation.coordinates' does not depend on any axioms
+'Translation.transitions' does not depend on any axioms
+'Translation.recode' does not depend on any axioms
+'Translation.full' does not depend on any axioms
+'Translation.dictionary' does not depend on any axioms
+'Translation.one_way' does not depend on any axioms
+'Translation.clashes' does not depend on any axioms
+'Translation.directional_min' does not depend on any axioms
+'Translation.four_suffice' does not depend on any axioms
+'Translation.rigid' depends on axioms: [propext]
+'Translation.disclosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Translation.four_required' depends on axioms: [propext]
+'Translation.private_update' depends on axioms: [propext]
+'Translation.private_both' does not depend on any axioms
+'Translation.private_ambiguity' does not depend on any axioms
+'Translation.Bridge.least_lossless' does not depend on any axioms
+'Translation.Bridge.settled_sound' depends on axioms: [propext]
+'Translation.Bridge.no_guess' depends on axioms: [propext]
+'Translation.Bridge.refine' does not depend on any axioms
+'Translation.Bridge.dissent' does not depend on any axioms
+'Translation.Bridge.local_ambiguity' does not depend on any axioms
+'Translation.Bridge.repair' depends on axioms: [propext]
+'Translation.Bridge.selective_record' does not depend on any axioms
+'Translation.two_records' depends on axioms: [propext]
+'Translation.directional_public' does not depend on any axioms
+'Translation.Contact.glue' does not depend on any axioms
+'Translation.Contact.unconstrained' does not depend on any axioms
+'Translation.Contact.consequence' does not depend on any axioms
+'Translation.Contact.separate' does not depend on any axioms

@@ -1,0 +1,56 @@
+id: RES-9467
+prereg: PRE-9467
+status: reported
+outcome: supports
+summary: >-
+  All 16 synchronous pairs were recovered. Of 65,536 Boolean predicate
+  pairs, 16 were exact, with zero discrepancies against the lamp dictionary.
+  Among 1, 16, 729 and 65,536 labeled action-only trackers at sizes one
+  through four, the counts to Orbit were 0, 1, 34 and 2,142. To Echo they
+  were 0, 1, 34 and 2,256. Both directions held for 0, 0, 0 and 6.
+  No state-only reconstruction works either way. Lean verifies minima
+  of two per direction, four for a shared public tracker even with view
+  feedback, and two when updates can consult Orbit. Supplementary results
+  include the six reset-fixed relabelings, disclosure by a public tracker,
+  ambiguity of a single private-assisted tag and its loss over two records
+  around A. Selectively dropping a witness makes an unresolved example
+  appear unanimous. The finite relay marks missing coverage and disagreement.
+reproduction:
+  command: bash research/leanduet007/check.sh
+  environment: Linux x86-64, Lean 4.19.0 Std, Python 3.12, Bash and cmp.
+  artifacts:
+    - path: research/leanduet006/machines.json
+      sha256: 9d05a61fc660becef14f2bd484bfb87cbd2ff494d58ce3bb58b350ad385bcbee
+    - path: research/leanduet007/Translation.lean
+      sha256: 1f8742c6705b20e7314300e6f6ba3fa11bf6fea5c20c22ab5760bf8cf7c442a2
+    - path: research/leanduet007/axioms.txt
+      sha256: 9ab9053ef0cec38a9241df7acf794b98abb1049a8175b8db732b50092ccf5f10
+    - path: research/leanduet007/audit.py
+      sha256: dfbdae908422ed341db1126e59feb64c38af0fabe038fc2d2b8ead108f4341dc
+    - path: research/leanduet007/audit.json
+      sha256: 618c2cf4bb794eefd55526879c9d4dd53445756b3ddc2d0cb2238c69cb36fe0e
+    - path: research/leanduet007/bridge.py
+      sha256: 846a87929895dd306f63ba1308d9e7125ab81f2c06c403277ece7b577fd3d6ef
+    - path: research/leanduet007/cases.json
+      sha256: 5faf97a49ca6ce70380dc38f2bc3dd5d50c5688842fad7728c5c14f3d3da57d5
+    - path: research/leanduet007/check.sh
+      sha256: 745a7ed258487b417fbb9e7e546f0ac90521c3c39e2eb990fadf8eff88ba49ec
+    - path: research/leanduet007/lean-toolchain
+      sha256: 55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea
+    - path: tests/test_leanduet007.py
+      sha256: 71e21c870ad3152720977af372cbf9320489f47fc98b7bac830032ecd9395b00
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-30'
+  limitation_origin: unknown
+  notes: >-
+    The initial registered census completed with no discrepancies. Lean
+    development required fixes to projection type inference and Boolean
+    case rewrites. No theorem was weakened. Model discovery, synthesis
+    searches and formalization are same-author. The disclosure, contact,
+    intervention, six-renaming and BRIDGE examples are supplementary.
+    These synthetic results assume an identified contact relation or
+    synchronized actions. No learned agents or governance decisions.
