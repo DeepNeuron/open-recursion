@@ -1,0 +1,46 @@
+{
+  "exact": {
+    "records": 1092,
+    "singleton": 357,
+    "clean_unique": 357,
+    "ambiguous_forced": 735,
+    "ambiguous_positive": 140,
+    "forced": 16016,
+    "pairs": 22022,
+    "mismatches": 0,
+    "first": null
+  },
+  "local": {
+    "records": 91,
+    "singleton": 25,
+    "clean_unique": 25,
+    "ambiguous_forced": 0,
+    "ambiguous_positive": 0,
+    "forced": 0,
+    "pairs": 1001,
+    "mismatches": 0,
+    "first": null
+  },
+  "baseline": {
+    "records": 1274,
+    "singleton": 207,
+    "clean_unique": 91,
+    "ambiguous_forced": 1063,
+    "ambiguous_positive": 220,
+    "forced": 16016,
+    "pairs": 24024,
+    "mismatches": 0,
+    "first": null
+  },
+  "error": {
+    "records": 1274,
+    "singleton": 207,
+    "clean_unique": 25,
+    "ambiguous_forced": 1063,
+    "ambiguous_positive": 220,
+    "forced": 16016,
+    "pairs": 24024,
+    "mismatches": 0,
+    "first": null
+  }
+}

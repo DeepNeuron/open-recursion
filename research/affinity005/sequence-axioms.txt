@@ -1,0 +1,4 @@
+'AffinityV.split_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffinityV.distinct_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffinityV.two_paths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffinityV.ambiguous_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
