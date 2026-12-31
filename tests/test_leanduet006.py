@@ -49,3 +49,21 @@ def test_reversible_probes_are_shortest():
                 assert final("orbit", w, control) // 4 == final("echo", w, control) // 4
         assert final("orbit", word, control) // 4 == 1
         assert final("echo", word, control) // 4 == 0
+
+
+def test_calibration_resistant_sequence():
+    # In each machine independently, swap or keep the two representatives
+    # in each observable class other than the reset class {100, 111}.
+    forecasts = {"orbit": set(), "echo": set()}
+    for flips in product((False, True), repeat=3):
+        p = list(range(8))
+        for enabled, (x, y) in zip(flips, [(0, 3), (1, 2), (5, 6)]):
+            if enabled:
+                p[x], p[y] = p[y], p[x]
+        coupling = [0, 3, 2, 1, 4, 7, 6, 5]
+        control = [p[coupling[p[x]]] for x in range(8)]
+        for model in forecasts:
+            forecasts[model].add(final(model, "BAACA", control) // 4)
+        assert final("orbit", "BABACA", control) // 4 == 0
+        assert final("echo", "BABACA", control) // 4 == 1
+    assert forecasts == {"orbit": {0, 1}, "echo": {0, 1}}

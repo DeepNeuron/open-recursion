@@ -96,3 +96,13 @@ audit.py recomputes the permutation and paired hidden-only histograms in Python.
 - Check.lean prints the axiom dependencies. The proofs use at most propext, Classical.choice and Quot.sound.
 
 The six-step limit depends on the specified eight-state spaces, deterministic time-independent transitions, known reset and lamp. Extra memory in an instrument, noise, hidden side channels or larger realizations require separate analysis.
+
+## After the census · a test that tolerates uncertain wiring
+
+This is a subsequent mathematical corollary, outside the registered census. Run `bash calibration.sh` to check the seven additional theorems.
+
+Suppose we know that C is the reversible coupling R ← R ⊕ S in the instrument's coordinates. We know the reset state and how to decode L and H. We do not know the wiring within a class of identical (L,H). A permitted coordinate change p preserves the view, fixes 100 and is injective. This gives eight possible choices per system, independently. In the original coordinates, pressing C implements the map c with p(c(x)) = couple(p(x)). This uncertainty is narrower than allowing an arbitrary new button.
+
+The five-press BAACA is fragile. Exchange 000 and 011 in one machine's wiring and the forecast for that machine reverses. But fixing 100 also fixes its only partner 111. **Prepare BABA**. Orbit now sits at 100 and Echo at 111. Both lamps are on. The coupling preserves the former and turns the latter into a state of odd hidden parity. A reads that parity. Hence **BABACA gives off in Orbit and on in Echo**, for every permitted pair of wirings.
+
+No adaptive policy can guarantee a correct distinction in five presses, even with the lamp visible after each press and reset available as a counted action. Calibration.lean keeps the calibrated Echo transcript fixed. For each branch it retains a bit for each of two possible Orbit wirings that have agreed throughout the branch. It proves that every five-step path retains at least one fixed rival and lifts the certificate to arbitrary policy memory. A policy that stops early can be padded. This is a worst-case guarantee for a single trial with a fixed wiring. It makes no promise about unmodeled errors, a moving calibration or alternative cost functions.
