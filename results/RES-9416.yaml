@@ -1,0 +1,53 @@
+id: RES-9416
+prereg: PRE-9416
+status: reported
+outcome: supports
+summary: >-
+  HEPHAESTUS-016. Of 12870 monotone rules, 81 fit seven clean
+  retrospective judgments. Allowing one or two errors leaves
+  864 or 3916. The minimum role changes permitting gain 3 now
+  at later loss 7 are respectively 8, 4 and 0. Declining needs
+  zero changes in each case. At one possible error and seven
+  changes, no eligible single comparison restores a forced decline.
+  Exactly two pairs do for the registered respondent, raising
+  the cost to 9 or 8. With independent roles either constant
+  prospective rule fits. Removing prospective monotonicity allows
+  one change. Counting only observed cells gives cost 2 on clean
+  data. The exercise cannot establish the authority of the chosen
+  representation or consistency requirement.
+reproduction:
+  command: bash research/hephaestus016/check.sh
+  environment: Linux x86-64, Lean 4.19.0 Std, Python 3.12.16 and pytest 9.2.0.
+  artifacts:
+    - path: research/hephaestus016/Closure.lean
+      sha256: b5d7b21febe3d0e226e8a9c8f5dd6adc3d1885c42c21c93e1c8c8dcfe28eafaa
+    - path: research/hephaestus016/Grid.lean
+      sha256: 3779edcde15263120657221cc892781d7ded707e480ee9dd8c677af096de1b36
+    - path: research/hephaestus016/History.lean
+      sha256: e171c07af3fb60c4c113c47b9b010dc9155b94e2b14452076e62ef9a5df067cf
+    - path: research/hephaestus016/Questions.lean
+      sha256: d98fb64f2a569c2b7a7682dcacb8665c33e634183e063778ce8a80d3ee438105
+    - path: research/hephaestus016/README.md
+      sha256: 8ce2b6609574db1f4a515b5e7fe694d3488b741668c7c25f2dd36a8abb5a69ad
+    - path: research/hephaestus016/check.sh
+      sha256: c474101abb8581036b4c68c55e1327b67fd9062e48e77f3cfe67e67a0288fd27
+    - path: research/hephaestus016/standing.py
+      sha256: af37a5da82612f319b3396f0c3059889c9a210dc0064637ecb45a345349453ea
+    - path: research/hephaestus016/report.json
+      sha256: 3261a366671004742152eba9e4faaf289d17c5cf45d95c96c64cd603ee20f35b
+    - path: tests/test_hephaestus016.py
+      sha256: 5474a22f469ae9149014d241d711aa214133d64061a162e7c9a91cd405899ea0
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-31'
+  limitation_origin: unknown
+  notes: >-
+    Registered at 92659ae81bbacac154a4e167ed5ef70b1ed573dd after
+    analytic design and before executable enumeration. Lean checks
+    the order argument, target thresholds, minimal number of follow-up
+    questions and unrestricted countermodels. Python counts compatible
+    rules and checks uniqueness of the pairs. Same-author checks only.
+    No personal or empirical choices.
