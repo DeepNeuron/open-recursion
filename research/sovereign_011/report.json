@@ -1,0 +1,78 @@
+{
+  "counts": {
+    "adaptiveSaving": 3,
+    "greedyLoss": 52,
+    "panels": 256,
+    "optimalCost": 4129,
+    "optimalRight": 2048,
+    "shortCost": 2526,
+    "shortWithheld": 1603,
+    "greedyCost": 4055,
+    "greedyRight": 2048,
+    "greedyAtOptimumCost": 3847,
+    "greedyAtOptimumRight": 1857,
+    "shortRight": 445,
+    "greedyAtOptimumWithheld": 191
+  },
+  "depths": {
+    "optimal": {
+      "2": 181,
+      "3": 72,
+      "1": 3
+    },
+    "fixed": {
+      "2": 178,
+      "3": 75,
+      "1": 3
+    },
+    "greedy": {
+      "2": 145,
+      "4": 23,
+      "3": 85,
+      "1": 3
+    }
+  },
+  "examples": {
+    "greedyLoss": {
+      "index": 1,
+      "panel": [
+        27,
+        41,
+        49,
+        53,
+        22,
+        26,
+        54,
+        58
+      ],
+      "depth": 2,
+      "first": 54,
+      "greedy": 4,
+      "fixed": [
+        54,
+        58
+      ]
+    },
+    "adaptiveSaving": {
+      "index": 25,
+      "panel": [
+        21,
+        37,
+        51,
+        53,
+        30,
+        46,
+        52,
+        58
+      ],
+      "depth": 2,
+      "first": 53,
+      "greedy": 2,
+      "fixed": [
+        53,
+        52,
+        51
+      ]
+    }
+  }
+}

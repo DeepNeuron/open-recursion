@@ -1,0 +1,16 @@
+{
+  "ports": "ABCDEF",
+  "optical_gate": "A",
+  "trigger_sizes": [3, 4],
+  "response": "Light iff all ports of the hidden trigger are active. Reset between tests.",
+  "question": "Does the trigger require A?",
+  "panels": 256,
+  "per_class": 4,
+  "seed": 8611,
+  "sample": "CPython 3.12 Random, integer masks ascending, A low bit, sample optical then bypass independently without replacement per panel, sort each half",
+  "ordinary_max_width": 2,
+  "power_cap": 4,
+  "probe_order": "active count then integer mask",
+  "budget_unit": "one reset exposure",
+  "controls": ["power cap two", "budget one below optimum", "indistinguishable bypass", "missing response", "unmodeled trigger", "one flipped response", "greedy split"]
+}

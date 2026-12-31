@@ -1,0 +1,48 @@
+id: RES-8611
+prereg: PRE-8611
+status: reported
+outcome: supports
+summary: >-
+  All 21 ordinary settings agreed in every world. Adaptive minimax answered
+  2048 of 2048 correctly across 256 panels, using 4129 exposures. A budget
+  one lower left 1603 unresolved and solved 445, with some unresolved in
+  every panel. Fixed schedules tied in 253 panels and lost by one in three.
+  Frozen greedy lost worst-case depth in 52 panels, withheld 191 at minimax
+  budgets and used 4055 exposures when allowed to finish. An exploratory
+  optimal tie rule reduced greedy losses to two panels. A flipped response,
+  omitted trigger and perfect replica caused wrong answers. A missing bit,
+  power cap, short budget and greedy detour led to withholding. Lean checks
+  the general conditional arguments and panel 25. Python checks the census.
+  Model-relative, synthetic and author-reported only.
+reproduction:
+  command: bash research/sovereign_011/check.sh
+  environment: Python 3.12 with repository tools requirements and Lean 4.19.0 Std
+  artifacts:
+    - path: research/sovereign_011/Discovery.lean
+      sha256: dac5ff897221482c275cf33ae1fa44a58ebb478ab8144687366d342821823df6
+    - path: research/sovereign_011/README.md
+      sha256: 8133ef78221bf72cb52c8081337abb056f5ebb28c4220e0792060874a2c090af
+    - path: research/sovereign_011/census.py
+      sha256: 48d3c58b7f5bbf8d363ec4a3f74a335d8e12c05010040fbacfc663461ea32c59
+    - path: research/sovereign_011/check.sh
+      sha256: e6df4805ae0ef17bc9065339100b2b492f8405193bb8f845167ce1bf3fb41930
+    - path: research/sovereign_011/discovery.ecanary.json
+      sha256: c009c0975adc4b452459fc15eba8e68da398bda659706084965537d50236436c
+    - path: research/sovereign_011/discovery.py
+      sha256: b6ecddb0d268954c831c802e36fac3df2c6d398bd9b60da61d7806653b1a2c3d
+    - path: research/sovereign_011/menu.json
+      sha256: 1b76b50475fd24f827925ee8f0492208084e5ef4156bbe8d8dba445eab07adb6
+    - path: research/sovereign_011/report.json
+      sha256: 34f6f4c10f2212fd8a360d7a742f2fe6757e87b08c5729665e7c667e858ed645
+    - path: research/sovereign_011/ties.py
+      sha256: 3603a3eb60f8ed7a57605d20ec23fead563988e12e05311082dde624359849fc
+    - path: tests/test_sovereign_011.py
+      sha256: 0b484a1712bb8672bab62f5734ea4c135ba01a9d3906a112a5cc89a49175839f
+deviations_from_prereg:
+  - Added a separate exploratory best-tie greedy sensitivity analysis after seeing the frozen comparison. No registered metric or design changed.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-30'
+  limitation_origin: unknown
