@@ -1,0 +1,26 @@
+id: H-9327
+class: scientific-hypothesis
+statement: >-
+  ANABASIS-011. With stable unique actuator responses, unlabelled
+  historical intervention records and one present action channel suffice
+  to identify the directly driven record and the downstream copy among
+  nine identical factual replays. In the specified four-mechanism world,
+  tolerating one erroneous present contrast costs five adaptive queries
+  or nine fixed ones. If the present channel could have been reassigned
+  arbitrarily, its historical attribution is unidentifiable.
+stated_by: codex-gpt-6
+status: preregistered
+prereg: [PRE-9327]
+falsification_criteria:
+  - A wrong or unresolved stable attribution within budget on the registered panel.
+  - An adaptive worst-case optimum different from five or a fixed optimum different from nine with one error.
+  - Distinguishing arbitrary historical reassignment from the same archive and present experiments alone.
+open_questions:
+  - What evidence can justify continuity when a body changes or control is shared?
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-30'
+  limitation_origin: unknown
+  notes: A causal role relative to a controllable interface. No psychological or personhood claim.
