@@ -1,0 +1,12 @@
+{
+  "inputs": "three ordered integer positions, same time spacing and length unit",
+  "features": ["a","b","c","a*a","b*b","c*c","a*b","a*c","b*c"],
+  "calibration": "all 27 triples on {-1,0,1}^3, each paired with a common shift by 2 and separately with its mirror about zero, pair identities only",
+  "search": "rational nullspace of the stacked feature differences, exclude constant, RREF left to right, free columns in order, primitive vectors with first nonzero positive",
+  "compression": "repeat with one extra zero-trace constraint on the quadratic part",
+  "audit": {"steps_each_inclusive": [-9,9], "origins": [-41,13,57], "signs": [-1,1]},
+  "oracle": "partition by two consecutive displacements modulo simultaneous negation, never used in search",
+  "attacks": ["constant","linear only","no mirror pairs","no shift pairs","stationary calibration","one false pair","both step lengths","clipping","time reversal","unit change","frame drift","independent offsets"],
+  "success": "both learned bases agree with the entire audit partition in both directions and the compressed basis has at most two coordinates",
+  "scope": "ordered samples and trusted correspondences, polynomial family fixed. No semantics or preferred invariant supplied to the solver."
+}
