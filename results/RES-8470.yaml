@@ -1,0 +1,50 @@
+id: RES-8470
+prereg: PRE-8470
+status: reported
+outcome: supports
+summary: >-
+  At private bit price 4 all 48 optimum writers cost 42, inspect
+  the external site and use no private channel. At price 1 private
+  storage wins at 24. Selection found 26/32 perfect final champions
+  versus 0/32 neutral. One selected seed missed one row and five
+  missed two. All seeds are in report.json. Three labeled intact
+  traces identify the last event by exclusion. Two leave two possible
+  labels. A blank replacement yields 144/576 correct. All 1728 trace
+  transplants follow the donor. All 1152 visible flips fail. Two
+  occlusions allow 288/576 correct at best. Only identical conventions
+  cross-read perfectly. Exploratory mixed questions with three examples
+  give 2304/2304 correct and only 10/650 ordered pairings of distinct
+  successful seeds are fully compatible. These counts are in followup.json.
+  The system discovers a bounded code under supplied physical persistence,
+  object positions and feedback. Natural language, intentional communication
+  and autonomous channel choice are untested.
+reproduction:
+  command: bash research/agpi_zero_011/check.sh
+  environment: Python 3.12.16 standard library, Linux x86-64, Lean 4.19.0 Std
+  artifacts:
+    - path: research/agpi_zero_011/README.md
+      sha256: 14367a17337a95530b726663c4a0570adfbc7f16758be3cedabdaa45061e94be
+    - path: research/agpi_zero_011/Writing.lean
+      sha256: 86b4dead74cb144aa1506d15a4061809d9b067244f10918c71081ace41ad1034
+    - path: research/agpi_zero_011/check.sh
+      sha256: a1bef61c5e89d50c7518cb5d07504e3d461d6f831a54a0dec99b6535469b1e59
+    - path: research/agpi_zero_011/followup.json
+      sha256: eb0b99b91d05f32a021243b3b144e60af5db238a3b8c01964319a856898e601e
+    - path: research/agpi_zero_011/independent.py
+      sha256: 21bfd2d6b4e362a12f497cb55185368472fcc0159c8b59c5ec7344d2a4d1f1b7
+    - path: research/agpi_zero_011/report.json
+      sha256: a747ccd910b0fa9e9a4b103733e307a366edcb1d4d65b46ebb541cf1e51a0a1e
+    - path: research/agpi_zero_011/traces.py
+      sha256: 6d293ee862ce4390360b91bdc1a4f5b8ea51bcb3a3b2fc128076c6e9fb202e04
+    - path: tests/test_agpi_zero_011.py
+      sha256: 857a7bba07eda728c79b95fe892d71f462a27bfac0c9c7250426aa1398bc3e5a
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-30'
+  limitation_origin: unknown
+  notes: >-
+    Same-author reverse checks. External reproduction pending.
+    Mixed queries and cross-seed pairings are exploratory additions.
