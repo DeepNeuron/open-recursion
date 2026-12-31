@@ -1,0 +1,57 @@
+id: RES-8454
+prereg: PRE-8454
+status: reported
+outcome: supports
+summary: >-
+  With at most one inverted prefix reply, checked batches recovered all
+  32 decisions in 5928/5928 scenarios over 152 archived rows, including
+  4173/4173 over the 107 distinct tables. No wrong accepted decisions,
+  key losses or three-bit sum losses. Calls were 38 on 152 clean runs,
+  40 on 456 faults and 41 on 5320 faults. The fixed partition and full
+  reread family attains minimum worst cost 41 and then clean cost 38.
+  Direct reads were exact on 152/5016 (clean only), accepted 66965 wrong
+  decisions, lost correct keys on 4801 and lost correct sums on 4799.
+  Voting was exact on 14744/14744 with no losses at 96 calls. On an exact
+  table, inverting replies 37 and 38 together let one wrong write through,
+  losing 23 of 64 sums including 0 + 0. All cases are in report.json.
+  Prefix replies supervise an offline diagnostic on frozen copies.
+reproduction:
+  command: bash research/agpi_zero_003/check.sh
+  environment: Python 3.12.16 standard library, Linux x86-64, Lean 4.19.0 Std
+  artifacts:
+    - path: research/agpi_zero_003/Cost.lean
+      sha256: 86d4a056168998073c32fe6d2229a971f7bfb7149171025e221ab9ac9bf78032
+    - path: research/agpi_zero_003/Feedback.lean
+      sha256: de1b9dc96ef335d412cf1a0d9afd5546e8aa35a8cdc875c131d109a713dbffdf
+    - path: research/agpi_zero_003/README.md
+      sha256: b117c1d85559b07dfdbb14271927e7826ac9efd939b5cd9087005de18716606a
+    - path: research/agpi_zero_003/Transfer.lean
+      sha256: 67ed77cf369c36eed0aeaa8c38e195bfea3a23d612ee632eccdc7c95214b6f09
+    - path: research/agpi_zero_003/check.sh
+      sha256: 1d88c560d5d3a406b05ed39533cd6c1389f9c463003d9b14ef6676b5dfb88098
+    - path: research/agpi_zero_003/explorer.html
+      sha256: 6c6a3b6b8649126f707ed955174f700c6c8f68371e9ea10990be76b49ac5198a
+    - path: research/agpi_zero_003/independent.py
+      sha256: 2306a4aec288ad5dd5cb962e3c634a066fb6023eb436fefa33846a3dad6bc3e9
+    - path: research/agpi_zero_003/measure.py
+      sha256: 1e99214ea6d452762fe171ae03a0979021c00faa24c594743155c739b8d8f365
+    - path: research/agpi_zero_003/protocol.py
+      sha256: 123e930539b5b6b574605c940b87254b440a2c61f86565d2277a876a52326bce
+    - path: research/agpi_zero_003/report.json
+      sha256: c2a377fc0042e480cdf9634cb33ced19dd18c628fedb7eacb2adaccfde4bc25b
+    - path: tests/test_agpi_zero_003.py
+      sha256: c39ba44f3f163f956e9c4dbc7494d9aea0a2998fb21e0d21c62c9d8e6c8d2f97
+    - path: research/agpi_zero_002/Agency.lean
+      sha256: 1b24a0adf8f03a278f75802c66d9b28f4089cb57eba628f52fe0bb6becc17d54
+    - path: research/agpi_zero_002/Canary.lean
+      sha256: 2a13d7818df3a6c9d080d2cc01715f9db8441e99d166cf4c13ef79b4866765a9
+    - path: research/agpi_zero_002/frozen.csv
+      sha256: fdd504e613016bd1897108ea282718c6e4b3d115e32adcc81b9e04c98ab9aa76
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-30'
+  limitation_origin: unknown
+  notes: Same-author cross-check on previously known inputs. External reproduction pending.
