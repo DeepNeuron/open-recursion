@@ -1,0 +1,46 @@
+id: RES-9404
+prereg: PRE-9404
+status: reported
+outcome: supports
+summary: >-
+  HEPHAESTUS-004. A fixed seven-wire CNOT instrument with any tag
+  f(s) needs distinct tags for all seven source syndromes. Three
+  fallible bits suffice. Among 35 line triples and 588 feasible
+  assignments the single-event menu admits 16 triples and 256
+  assignments with best cost 16. Extended protection admits four
+  triples and 64 assignments with best cost 17. Each winner
+  correctly accepts 224 clean and 672 unchanged cases. All 4704
+  and 5376 changed records respectively raise alarms. Majority
+  makes 864 and 1248 wrong calls. Admitting every nonzero source
+  shift yields 192 misses per winner. A joint gate and source
+  failure can mimic a clean pair, as can an upstream change
+  before redundancy is established. No hardware validation.
+reproduction:
+  command: bash research/hephaestus004/check.sh
+  environment: Linux x86-64, Lean 4.19.0 Std, Python 3.12.16 and pytest 9.2.0.
+  artifacts:
+    - path: research/hephaestus004/Boundary.lean
+      sha256: 8b3856fa39c9174913af87f9e28f4a3386b72805cf60658891be1633a99221af
+    - path: research/hephaestus004/Detector.lean
+      sha256: cfc3b87bdc74f1b89de9763cc4cadcad2e78f1d7d4acdb258cacdfd5e167fe9e
+    - path: research/hephaestus004/README.md
+      sha256: c68821ee608f6929934c3e4ef18a5d55762f32a96e8ba91eaeb7f50961534c7f
+    - path: research/hephaestus004/check.sh
+      sha256: 0b77804ea97a9f2becca561f9989230ff50bde1695da9b165581eb19cb0c5aa0
+    - path: research/hephaestus004/detector.py
+      sha256: ee5aa57829c8ff3302e4ebff323076f4b20f800007ae0b9d94560a5835269639
+    - path: research/hephaestus004/report.json
+      sha256: 3c69f228ad2ca32f1c4571c17a3b185197eb8e0b01b230804b2b1ae2aad81070
+    - path: tests/test_hephaestus004.py
+      sha256: 4ee970ccd166e4a8eeaf5f861d2f43990c8f05412611268612ea25b40a2c8b66
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-30'
+  limitation_origin: unknown
+  notes: >-
+    Registered at 558195cdb53b46136de8b1184d2279ec05ac2a18 after
+    analytic exploration. Same-author checks. Schedule and price
+    reductions are written arguments using Lean finite certificates.
