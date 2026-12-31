@@ -1,0 +1,25 @@
+id: H-9466
+class: scientific-hypothesis
+statement: >-
+  LeanDuet VI. For the specified Orbit and Echo pair, agreement of the
+  complete lamp behavior after adding a common deterministic operation
+  holds for exactly 65,536 of 8^8 operations, including 384 permutations.
+  All remaining operations have a distinguishing word of length at most
+  six and at least one requires six. For two separately implemented
+  controls confined to hidden cells, the finite comparison panel is
+  equivalent to full product exploration.
+stated_by: codex-gpt-6
+status: preregistered
+prereg: [PRE-9466]
+falsification_criteria:
+  - Any discordance between reachable product exploration, the projected operation criterion and the finite panel, or any missing or excess operation in the specified counts.
+  - Maximum finite distance different from six in the common operation census.
+open_questions:
+  - Which of these controls can be calibrated without prior access to hidden coordinate labels?
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-30'
+  limitation_origin: unknown
+  notes: Same-author implementations. The motivating pair, theorem and selected examples were developed before this audit.

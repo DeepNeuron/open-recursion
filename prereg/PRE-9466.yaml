@@ -1,0 +1,33 @@
+id: PRE-9466
+hypothesis: H-9466
+risk_class: routine
+risk_class_rationale: Offline enumeration of fixed finite transition systems. No training, agent deployment or external actions.
+design: >-
+  Freeze the selected eight-state transition tables and Lean argument before
+  the exhaustive census. Enumerate all 8^8 common deterministic C tables
+  acting on the three bits. Additionally check every ordered pair of maps
+  on the two hidden bits with the lamp left fixed and no lamp input to C
+  (256 x 256). Start both machines at 100. Observe L after every action.
+  Compare a direct breadth-first search of reachable paired states with
+  two criteria. The projection (L,R xor S) must induce the same operation
+  on both sides. The twelve preparation words in Worlds.address and
+  Freedom.apart followed by C and CA must all agree. Reset returns to
+  the initial pair so it cannot improve the shortest distance.
+metrics:
+  - Common operations by shortest distinguishing length, with a separate bin for no distinction, and the permutation subset.
+  - Paired hidden operations by shortest distinguishing length. Mismatch counts against both criteria and first counterexample if any.
+analysis_plan: >-
+  Require zero mismatches across both complete universes, 65,536 blind
+  common operations of which 384 are permutations, and a maximum finite
+  distance of six for the common operations. Any valid counterexample
+  refutes. A partial census is inconclusive. This checks implementation
+  consistency on a constructed fixture with a known prediction.
+stop_conditions:
+  - One complete pass per universe. Preserve failures and discrepancies. Subsequent replays are reproducibility checks.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-30'
+  limitation_origin: unknown
+  notes: Registration covers the exhaustive audit only. The designed distinction and analytic counts were known before registration. No independent replication.
