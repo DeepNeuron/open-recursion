@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Experimental Reality · Open Recursion</title>
+<style>
+:root{--ink:#eef1f7;--muted:#b1bbd1;--rule:#344055;--teal:#74e3ce;--apricot:#ffb07f}
+*{box-sizing:border-box}body{background:#0e1626;color:var(--ink);margin:0;font:16px/1.5 system-ui,sans-serif}main{max-width:1000px;margin:auto;padding:34px 26px}
+header,footer,.flex{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+header,small,footer{font:600 12px/1.4 monospace;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+h1{font:normal clamp(39px,6vw,68px)/1.1 Georgia,serif;letter-spacing:-.045em;margin:16px 0 12px}h2{font:normal 27px/1.15 Georgia,serif;margin:0 0 8px}
+p{color:var(--muted);margin:5px 0 14px;max-width:800px}a,header span,.real{color:var(--teal)}.fake{color:var(--apricot)}
+.grid{display:grid;grid-template-columns:.83fr 1.45fr;gap:16px;margin:22px 0 12px}
+section,article{background:#162237;border:1px solid var(--rule);border-radius:14px;padding:21px;min-width:0}
+button{cursor:pointer;background:#203049;border:1px solid #495974;border-radius:7px;color:var(--ink);font:600 14px system-ui,sans-serif;min-height:44px;padding:8px 12px}
+button[aria-pressed=true],button:hover{background:var(--teal);color:#0e1626;border-color:var(--teal)}
+.group{display:flex;gap:6px;margin:10px 0 21px}.group button{flex:1}label{display:flex;align-items:center;justify-content:space-between;gap:4px}output{font:22px monospace;color:var(--teal)}
+input{width:100%;margin:10px 0 17px;accent-color:var(--teal)}.note{font-size:13px;margin:9px 0;color:var(--muted)}.actions{display:flex;gap:8px;margin-top:16px}.actions button{flex:1}
+.plot{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:14px 0}.plot button{background:#101a2d;padding:8px 3px;min-width:0;border:1px solid var(--rule)}
+.plot button[aria-pressed=true]{border-color:var(--teal);background:#1c3345}.plot b{color:var(--ink);font-size:13px}
+svg{display:block;width:100%;height:auto}svg text{font:12px monospace;fill:var(--muted)}.triplet{font:17px/1.7 monospace;display:block}
+.info{border-left:3px solid var(--apricot);padding:6px 0 6px 17px;margin:19px 0}.info.pass{border-color:var(--teal)}.info p{margin:0}
+details{padding:13px 0;border-top:1px solid var(--rule)}summary{cursor:pointer}details p{font-size:15px;margin-top:12px}footer{margin-top:18px}table{width:100%;font-size:14px;border-collapse:collapse;text-align:left}td,th{padding:7px;border-bottom:1px solid var(--rule)}
+@media(max-width:750px){main{padding:20px 13px}.grid{grid-template-columns:1fr}.plot{gap:3px}section,article{padding:15px}.plot button{padding:5px 1px}.flex small{font-size:10px}button{padding:7px;font-size:13px}.triplet{font-size:15px}td,th{padding:5px}}
+</style>
+<main>
+<header><span>Open Recursion / Calibration</span>03 sensors · 05 trials</header>
+<h1>Experimental Reality</h1>
+<p>Two labs send you readings. One contains a physical source. The other generates interference. Can any admissible explanation make their records identical?</p>
+<div class="grid">
+<section>
+<small>How interference responds</small>
+<div class="group"><button id="fixed" aria-pressed="true">Fixed pattern</button><button id="echo" aria-pressed="false">Free imitation</button></div>
+<label for="amp">Minimum amplitude <output id="a"></output></label>
+<input type="range" min="1" max="56" value="14" id="amp">
+<label for="err">Error per channel <output id="e"></output></label>
+<input type="range" min="0" max="3" value="1" id="err">
+<div class="flex"><small>Separation requires</small><b id="bound"></b></div>
+<p class="note" id="contract"></p>
+<div class="actions"><button id="tie">At the limit</button><button id="win">Just above</button></div>
+</section>
+<article>
+<div class="flex"><small class="real">● Physical lab</small><small class="fake">◆ Artifact lab</small></div>
+<div class="plot" id="plots"></div>
+<div class="flex"><b id="trial"></b><span id="mask" class="note"></span></div>
+<div class="flex"><span id="one" class="triplet real"></span><span id="two" class="triplet fake"></span></div>
+<p class="note" id="detail"></p>
+<p class="note">Tap a trial to inspect its three channels. Each setting routes the same physical source with positive (+), reversed (−) or zero (0) coupling.</p>
+</article>
+</div>
+<div class="info" id="out" aria-live="polite"><h2 id="title"></h2><p id="reason"></p></div>
+<details><summary>Where does the number 14 come from?</summary>
+<p>Each lab may discard a different trial. At least three trials remain in common. The two fixed interference patterns occupy at most a plane in three-channel space. In a direction perpendicular to that plane, the five settings guarantee at least one surviving response of magnitude A/7, using a normal with absolute components summing to one. The two labs can jointly hide at most twice the channel error. Thus A/7 must exceed twice that error.</p>
+<p>Below the threshold the example uses amplitude 14 times the error, which is allowed by the lower bound. Above it, the plot holds the interference construction fixed. The theorem excludes all shared records under the contract. Free imitation removes the fixed-pattern assumption and copies every requested response.</p>
+</details>
+<details><summary>Show the complete records</summary>
+<table><thead><tr><th>Trial</th><th>Physical</th><th>Artifact</th></tr></thead><tbody id="rows"></tbody></table>
+</details>
+<footer><span>Synthetic data · Offline</span><a href="https://github.com/DeepNeuron/open-recursion">Open Recursion ↗</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id),p=[[0,0,1],[0,1,0],[1,0,1],[1,1,0],[1,-1,-1]];
+let free=false,index=0;
+function paint(){
+ const A=+$('amp').value,k=+$('err').value,m=Math.max(A,14*k);
+ const u=[2,0,12,0,16],v=[2,0,-2,0,-12],h=[-1,0,1,0,-1];
+ const real=p.map((z,t)=>z.map((c,i)=>free?A*c:t===1?0:m*c-k*(u[t]*[1,0,2][i]+h[t]*[1,1,-1][i])));
+ const fake=p.map((z,t)=>z.map((c,i)=>free||t===3?real[t][i]:k*(v[t]*[0,1,4][i]+h[t]*[1,1,-1][i])));
+ const limit=Math.max(1,...real.flat().map(Math.abs),...fake.flat().map(Math.abs));
+ $('a').textContent=A;$('e').textContent=k;$('bound').textContent=free?'Impossible':'A > '+14*k;
+ $('fixed').setAttribute('aria-pressed',!free);$('echo').setAttribute('aria-pressed',free);
+ $('contract').textContent=free?'The artifact lab can copy the current setting. It needs no knowledge of future settings.':'Each lab gets one fixed pattern with arbitrary strengths and one unrestricted trial.';
+ $('plots').replaceChildren();
+ for(let t=0;t<5;t++){
+   const b=document.createElement('button');b.setAttribute('aria-pressed',index===t);b.onclick=()=>{index=t;paint();$('plots').children[t].focus()};
+   let s='<b>T'+(t+1)+'</b><svg viewBox="0 0 90 151" aria-hidden="true"><path stroke="#475875" d="M3 68H87"/>';
+   for(let i=0;i<3;i++){
+     const x=17+28*i,y=68-real[t][i]*58/limit,z=68-fake[t][i]*58/limit;
+     s+='<path stroke="#74e3ce" stroke-width="3" d="M'+(x-4)+' 68V'+y+'"/><circle r="3.6" fill="#74e3ce" cx="'+(x-4)+'" cy="'+y+'"/>';
+     s+='<path stroke="#ffb07f" stroke-width="3" d="M'+(x+4)+' 68V'+z+'"/><path fill="#ffb07f" d="M'+(x+4)+' '+(z-4)+'l4 4 -4 4 -4 -4z"/><text x="'+(x-4)+'" y="144">'+(i+1)+'</text>';
+   }
+   b.innerHTML=s+'</svg>'+'<b>'+(real[t].join()==fake[t].join()?'=':'≠')+'</b>';$('plots').append(b);
+ }
+ $('trial').textContent='Trial '+(index+1);$('mask').textContent='Coupling [ '+p[index].map(x=>['−','0','+'][x+1]).join('  ')+' ]';
+ $('one').textContent='● '+real[index].join(', ');$('two').textContent='◆ '+fake[index].join(', ');
+ $('detail').textContent=free?'The artifact lab echoes all three channels.':index===1?'The physical lab spends its arbitrary trial here.':index===3?'The artifact lab spends its arbitrary trial here.':'Both labs must fit this trial within their error budgets.';
+ const win=!free&&A>14*k;
+ $('out').className='info'+(win?' pass':'');
+ $('title').textContent=free?'No intervention can rule out this echo.':win?'The two explanations must diverge.':'Two different causes. The same five readings.';
+ $('reason').textContent=free?'A response that tracks each setting defeats the fixed-pattern guarantee.':win?'No shared record is possible under these limits. An instrument still needs to check that its observations fit one of the two models.':'At amplitude '+m+', both labs can produce this exact record. The agreement leaves the cause unresolved.';
+ $('rows').innerHTML=p.map((_,t)=>'<tr><td>'+(t+1)+'</td><td>'+real[t].join(', ')+'</td><td>'+fake[t].join(', ')+'</td></tr>').join('');
+}
+$('fixed').onclick=()=>{free=false;paint()};$('echo').onclick=()=>{free=true;paint()};
+$('amp').oninput=$('err').oninput=paint;
+function preset(d){free=false;$('err').value=1;$('amp').value=14+d;index=0;paint()}
+$('tie').onclick=()=>preset(0);$('win').onclick=()=>preset(1);paint();
+</script>
+</html>
