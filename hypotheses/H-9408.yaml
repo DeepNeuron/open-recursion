@@ -1,0 +1,23 @@
+id: H-9408
+class: scientific-hypothesis
+statement: >-
+  HEPHAESTUS-008. For stable fresh-or-replay commands with the 006
+  margins, an adaptive experiment can identify a cheapest renewing
+  intervention with at least 95% probability without ever endorsing
+  a replay command. A frozen-path lower bound should be attainable
+  even when partial observations survive between commands.
+stated_by: codex-gpt-6
+status: preregistered
+prereg: [PRE-9408]
+falsification_criteria:
+  - Any frozen recipe endorsed in the declared model, or any admissible environment missing the 95% requirement.
+  - A cheaper deterministic policy or a mismatch between the lower bound and a feasible plan.
+open_questions:
+  - What remains identifiable when refresh itself is stochastic?
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-30'
+  limitation_origin: unknown
+  notes: Analytic hypothesis on synthetic experiments.

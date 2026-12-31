@@ -1,0 +1,40 @@
+id: PRE-9408
+hypothesis: H-9408
+risk_class: routine
+risk_class_rationale: Finite synthetic decision analysis and Lean proofs. No hardware access or training.
+design: >-
+  Begin with a supplied previous residual, requiring performance
+  conditional on every initial value. Commands are all ordered
+  subsets without repetition of flush (1) and rearm (2), including
+  the empty program. Each whole program independently has unknown
+  fixed semantics. Either replace the latch by an independent sample
+  with exact 2% singles and 1% pair intersections as in 006, or retain
+  the entire word. No assumptions about composition. Charge four per
+  attempt plus program cost and any reads at prices 6,2,2 on sites
+  3,8,9. Ideal non-disturbing reads once per site per attempt.
+  Deterministic history-dependent policies may mix commands, skip
+  reads and stop early. Require zero endorsement of stale commands
+  and at least 95% chance of returning a minimum-price fresh command
+  whenever one exists. Allow abstention. Minimize worst-case spend.
+metrics:
+  - Minimum hard budget, worst-case probability of missing a cheapest fresh command and false endorsements.
+  - Comparisons with all-pair and full-read blocks. Counterexamples beyond stable refresh.
+analysis_plan: >-
+  Use the all-frozen, zero-word history and alternatives with each
+  sole effective program. Charge reads until the next such refresh
+  to each draw. Optimize the resulting one- and two-bit purchase bound
+  with exact integer arithmetic. Seek an attaining acquisition order
+  that safely attributes changes at block boundaries. Test all 32
+  semantics, all initial words and endpoint distributions. Include
+  an ordered compound-only case, an order reversal, cross-command
+  contamination and an intermittent refresh control. Check core
+  claims in Lean and separate written reductions from checked steps.
+stop_conditions:
+  - Preserve menu and risk targets. Report any failed predictions. Do not infer physical independence outside the model.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-30'
+  limitation_origin: unknown
+  notes: After analytic exploration and before executable synthesis. Same-author checks.
