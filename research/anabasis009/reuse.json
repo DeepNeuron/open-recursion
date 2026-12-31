@@ -1,0 +1,30 @@
+{
+  "bits": 40320,
+  "results": [
+    {
+      "misses": 0,
+      "starts_correct": true
+    },
+    {
+      "misses": 0,
+      "starts_correct": true
+    },
+    {
+      "misses": 0,
+      "starts_correct": true
+    },
+    {
+      "misses": 0,
+      "starts_correct": true
+    },
+    {
+      "misses": 0,
+      "starts_correct": true
+    },
+    {
+      "misses": 0,
+      "starts_correct": true
+    }
+  ],
+  "traces": 252
+}

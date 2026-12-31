@@ -1,0 +1,85 @@
+{
+  "cases": 1068,
+  "results": {
+    "chain": [
+      {
+        "mask_hex": "0",
+        "misses": 0
+      },
+      {
+        "mask_hex": "0",
+        "misses": 0
+      }
+    ],
+    "grid": [
+      {
+        "mask_hex": "0",
+        "misses": 0
+      },
+      {
+        "mask_hex": "0",
+        "misses": 0
+      },
+      {
+        "mask_hex": "0",
+        "misses": 0
+      },
+      {
+        "mask_hex": "0",
+        "misses": 0
+      },
+      {
+        "mask_hex": "0",
+        "misses": 0
+      },
+      {
+        "mask_hex": "0",
+        "misses": 0
+      }
+    ],
+    "twin": [
+      {
+        "mask_hex": "cfffffff07ffffff83ffffffc1ffffffe0fffffff07ffffff83ffffffc1ffffffe0fffffff07ffffff83ffffffc1ffffffe0fffffff07ffffff83ffffffc1ffffffe0fffffff07ffffff83ffffffc1ffffffe0fffffff07ffffff83ffffffc1ffffffe0fffffff07ffffff83ffffffc1ffffffe000000000000000000000000000000000000",
+        "misses": 786
+      },
+      {
+        "mask_hex": "cfffffff07ffffff83ffffffc1ffffffe0fffffff07ffffff83ffffffc1ffffffe0fffffff07ffffff83ffffffc1ffffffe0fffffff07ffffff83ffffffc1ffffffe0fffffff07ffffff83ffffffc1ffffffe0fffffff07ffffff83ffffffc1ffffffe0fffffff07ffffff83ffffffc1ffffffe000000000000000000000000000000000000",
+        "misses": 786
+      },
+      {
+        "mask_hex": "cfffffff07ffffff83ffffffc1ffffffe0fffffff07ffffff83ffffffc1ffffffe0fffffff07ffffff83ffffffc1ffffffe0fffffff07ffffff83ffffffc1ffffffe0fffffff07ffffff83ffffffc1ffffffe0fffffff07ffffff83ffffffc1ffffffe0fffffff07ffffff83ffffffc1ffffffe000000000000000000000000000000000000",
+        "misses": 786
+      },
+      {
+        "mask_hex": "cfffffff07ffffff83ffffffc1ffffffe0fffffff07ffffff83ffffffc1ffffffe0fffffff07ffffff83ffffffc1ffffffe0fffffff07ffffff83ffffffc1ffffffe0fffffff07ffffff83ffffffc1ffffffe0fffffff07ffffff83ffffffc1ffffffe0fffffff07ffffff83ffffffc1ffffffe000000000000000000000000000000000000",
+        "misses": 786
+      },
+      {
+        "mask_hex": "cfffffff07ffffff83ffffffc1ffffffe0fffffff07ffffff83ffffffc1ffffffe0fffffff07ffffff83ffffffc1ffffffe0fffffff07ffffff83ffffffc1ffffffe0fffffff07ffffff83ffffffc1ffffffe0fffffff07ffffff83ffffffc1ffffffe0fffffff07ffffff83ffffffc1ffffffe000000000000000000000000000000000000",
+        "misses": 786
+      },
+      {
+        "mask_hex": "cfffffff07ffffff83ffffffc1ffffffe0fffffff07ffffff83ffffffc1ffffffe0fffffff07ffffff83ffffffc1ffffffe0fffffff07ffffff83ffffffc1ffffffe0fffffff07ffffff83ffffffc1ffffffe0fffffff07ffffff83ffffffc1ffffffe0fffffff07ffffff83ffffffc1ffffffe000000000000000000000000000000000000",
+        "misses": 786
+      }
+    ],
+    "zip": [
+      {
+        "mask_hex": "0",
+        "misses": 0
+      },
+      {
+        "mask_hex": "0",
+        "misses": 0
+      },
+      {
+        "mask_hex": "0",
+        "misses": 0
+      },
+      {
+        "mask_hex": "0",
+        "misses": 0
+      }
+    ]
+  }
+}

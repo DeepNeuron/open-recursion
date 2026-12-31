@@ -1,0 +1,68 @@
+id: RES-9325
+prereg: PRE-9325
+status: reported
+outcome: supports
+summary: >-
+  ANABASIS-009. On 25 calibration pairs, two enumerations agreed.
+  No one-pass controller through four nodes solved the pairing task.
+  All six four-node replay minima computed the product on 1068 new
+  inputs each. One-pass controls for sum and minimum used three nodes
+  and transferred exactly. The indistinguishable rival had identical
+  survivors with 786 misses each on exactly the changed cases. Lean
+  proved the one-pass obstruction at every finite size, the product
+  law for all six frozen programs and the arbitrary finite square
+  ambiguity. The host supplied replay, objective and graph search.
+  The solver selected control flow with no arithmetic instruction.
+  Supplementary results include a 36-node one-pass table that fits
+  calibration and misses 1012 transfer cases, a Lean distinction by
+  time cost, and successful retrospective reuse in 008.
+reproduction:
+  command: bash research/anabasis009/check.sh
+  environment: >-
+    Linux x86-64, Python 3.12 standard library and Lean 4.19.0 Std.
+    Optional 008 bridge needs seed.json and observed.json at 008 commit
+    ebc45f735c1d4deb62c08b4377b50e3cf291e0f4 as described in README.
+  artifacts:
+    - path: research/anabasis009/Cost.lean
+      sha256: ac4f4fa368e9e01a93b49cec60a962edddb7f919002952ea44178ddcf18954d8
+    - path: research/anabasis009/Machine.lean
+      sha256: 1b0b8c6dd3e432028d0eb9cb0d39b6bc0eb66021c8693a915dc195402ab6a65b
+    - path: research/anabasis009/README.md
+      sha256: c9d64b3b872a9e3441295d6c185c86890f9a351dcf218f74add4cdadcf6ea182
+    - path: research/anabasis009/Replay.lean
+      sha256: 3cac331d0b24967090215ab4851e9e518b5ccde8aead5f3a37c38f1bd63dd365
+    - path: research/anabasis009/bridge.py
+      sha256: 365646127b9f9eeb2ccbc5de85f2b06199aca696164d462012a145bce406417d
+    - path: research/anabasis009/check.sh
+      sha256: b80e0f579f50b13e80713d6b8d0420574f71247f6ea12ea3c1f964d4d3dc89d4
+    - path: research/anabasis009/freeze.py
+      sha256: c5c00de3110bbb763f904f375d321336ba387759ff8ec4b6d9aa876b2c6efd88
+    - path: research/anabasis009/frozen.json
+      sha256: 053be3e7c36101b3e067adc90566b43a1b09ef8d96fe20e1c31fc890f5ac69eb
+    - path: research/anabasis009/graphs.py
+      sha256: 6d440b3f90f74890edf025ae3527f49ebabc2214bcf1761c113955522aa1052f
+    - path: research/anabasis009/link.py
+      sha256: d32dec68a53e4ba63502520c5bdfabab8b9277da494ed01e23449831c382ba24
+    - path: research/anabasis009/lookup.py
+      sha256: f8e87a0eef71df582f29b6e8cb8a2ad70e91685326c5ed37142d9d3a83722a22
+    - path: research/anabasis009/report.json
+      sha256: a6db496b882ee680d17e414d5b0ef65edeb4ca1ecd1ce082b2dbab92cc6a4fd4
+    - path: research/anabasis009/reuse.json
+      sha256: 39a0cc8645b09c92a8a6f48227b306ac8586b26b825de43e10acb91215b777b3
+    - path: research/anabasis009/transfer.py
+      sha256: 0486c80b6780250288b7d58fc964f9a2899f8e9a48f1ef48234d36f5f0871804
+    - path: research/anabasis009/trial.py
+      sha256: d4c20f979daf19abcc9ba798b124474fd80eed3fbc91121c079315c94b425783
+    - path: tests/test_anabasis009.py
+      sha256: 55e2a9cea50f86ccbea545e4dfd5917019283f6d3bd309c2c8e7aa07ca7cc501
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-30'
+  limitation_origin: unknown
+  notes: >-
+    Registration e3d54476f51eaa03598a3f34f13e96c51f6c417d.
+    Frozen programs 01176b9b4146aae1b36f92bec9fb08cbb2b06a62.
+    Both enumerators and proofs share authorship. External replication open.
