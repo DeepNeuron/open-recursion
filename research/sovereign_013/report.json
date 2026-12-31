@@ -1,0 +1,90 @@
+{
+  "words": 7108,
+  "closed": 308,
+  "readouts": 6,
+  "pairs": 1,
+  "degrees": [
+    {
+      "degree": 0,
+      "a": "R-R|R-R",
+      "b": "R+R|R+R",
+      "weights": [
+        1,
+        -1
+      ],
+      "shots": 2,
+      "presses": 12,
+      "factor": 4,
+      "tiedSchedules": 1,
+      "trials": 2025,
+      "incorrect": 0
+    },
+    {
+      "degree": 1,
+      "a": "R-R|R-R",
+      "b": "R+R|R+R",
+      "weights": [
+        1,
+        -1,
+        -1,
+        1
+      ],
+      "shots": 4,
+      "presses": 24,
+      "factor": 8,
+      "tiedSchedules": 1,
+      "trials": 6075,
+      "incorrect": 0
+    },
+    {
+      "degree": 2,
+      "a": "R-R|R-R",
+      "b": "R+R|R+R",
+      "weights": [
+        1,
+        -1,
+        -1,
+        1,
+        -1,
+        1,
+        1,
+        -1
+      ],
+      "shots": 8,
+      "presses": 48,
+      "factor": 16,
+      "tiedSchedules": 1,
+      "trials": 18225,
+      "incorrect": 0
+    },
+    {
+      "degree": 3,
+      "a": "R-R|R-R",
+      "b": "R+R|R+R",
+      "weights": [
+        1,
+        -1,
+        -1,
+        1,
+        -1,
+        1,
+        1,
+        -1,
+        -1,
+        1,
+        1,
+        -1,
+        1,
+        -1,
+        -1,
+        1
+      ],
+      "shots": 16,
+      "presses": 96,
+      "factor": 32,
+      "tiedSchedules": 1,
+      "trials": 54675,
+      "incorrect": 0
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "state": "integer position x and velocity v in oscillator units",
+  "buttons": {"R":"quarter cycle (v,-x)", "+":"(x,v+1)", "-":"(x,v-1)"},
+  "old": "any passive quarter cycles, squared position reads and processing",
+  "words": "length 0..6 over R,+,- in this order, one read at any cut, restore x and v exactly",
+  "goal": "return sign of initial x, including zero, independent of initial v",
+  "readout": "positive constant gain times squared position plus arbitrary degree d polynomial in read index",
+  "degrees": [0,1,2,3],
+  "shots": [2,4,6,8,10,12,14,16],
+  "design": "balanced weights +/-1 annihilate every moment 0..d, first weight positive. Use two closed macros A,B in weight order. Require A-B a positive pure multiple of x. Minimize shots then total control presses then maximize coefficient then enumeration order.",
+  "discovery": "fit quadratic response by six states (0,0),(1,0),(-1,0),(0,1),(0,-1),(1,1). Test restoration there. Same response keeps first shortest word and earliest cut.",
+  "audit": "prove affine dynamics by exact tuple propagation and compare full coefficient table. Check selected protocols by step simulation on every x,v in -7..7, gains 1,2,5 and drift coefficients in {-1,0,1} at every degree through d.",
+  "controls": ["old-only","erase adverse fact","relabel only","remove impulse","reverse impulse","zero gain","cubic drift on linear design","read error","missing reading","failed restoration","conflicting local signs"]
+}

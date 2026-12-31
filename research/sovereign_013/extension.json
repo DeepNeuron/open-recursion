@@ -1,0 +1,78 @@
+[
+  {
+    "degree": 0,
+    "words": [
+      "R-R|R-R",
+      "R+R|R+R"
+    ],
+    "weights": [
+      1,
+      -1
+    ],
+    "presses": 12,
+    "factor": 4,
+    "feasible": 1,
+    "tried": 36,
+    "errorAmplification": 2
+  },
+  {
+    "degree": 1,
+    "words": [
+      "R-R|R-R",
+      "R+R|R+R",
+      "R-R|R-R"
+    ],
+    "weights": [
+      1,
+      -2,
+      1
+    ],
+    "presses": 18,
+    "factor": 8,
+    "feasible": 3,
+    "tried": 216,
+    "errorAmplification": 4
+  },
+  {
+    "degree": 2,
+    "words": [
+      "|",
+      "R+R|R+R",
+      "R-R|R-R",
+      "|"
+    ],
+    "weights": [
+      1,
+      -3,
+      3,
+      -1
+    ],
+    "presses": 12,
+    "factor": 12,
+    "feasible": 14,
+    "tried": 1296,
+    "errorAmplification": 8
+  },
+  {
+    "degree": 3,
+    "words": [
+      "R-R|R-R",
+      "R+R|R+R",
+      "R-R|R-R",
+      "R+R|R+R",
+      "R-R|R-R"
+    ],
+    "weights": [
+      1,
+      -4,
+      6,
+      -4,
+      1
+    ],
+    "presses": 30,
+    "factor": 32,
+    "feasible": 15,
+    "tried": 7776,
+    "errorAmplification": 16
+  }
+]

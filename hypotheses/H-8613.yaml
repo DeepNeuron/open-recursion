@@ -1,0 +1,17 @@
+id: H-8613
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  Sovereign-13. In a discrete oscillator, any passive squared-position
+  record can leave opposite positions indistinguishable. A finite search
+  over closed control words and balanced readouts can synthesize a signed
+  position observation robust to each specified additive drift order.
+falsification_criteria:
+  - A passive sign distinction on mirrored states, an unsolved degree in the budget, incorrect sign or failed state restoration on any contracted trial.
+prereg: [PRE-8613]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-30'
+  limitation_origin: unknown
