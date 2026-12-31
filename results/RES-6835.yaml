@@ -1,0 +1,68 @@
+id: RES-6835
+prereg: PRE-6835
+outcome: supports
+status: reported
+summary: >-
+  The same five single-case conflicts require three marks on both maps.
+  The two-case minimum is five on narrow maps and eight on wide maps.
+  In 101 of 225 wide rows the source pair remains ambiguous despite
+  exact reservations. Direct context grouping and Lean conflict replay
+  agreed on all 68405 candidate mark classes. Natural scores were
+  3200/3200 narrow and 7200/7200 wide. Fixed mark zero scored 2000
+  and 4624. Substituting every alternative mark changed 6000/12800
+  and 21232/50400 labels. A hidden archive had identical natural labels
+  and zero changes. The frozen narrow protocol got 5200/7200 on wide
+  support. An unknown relabeling can break the handoff. Neither
+  conceptual absence nor understanding is identified by these tests.
+reproduction:
+  command: >-
+    From repository root run bash research/parallax/inheritance/check.sh
+    then python -m pytest tests/test_parallax_inheritance.py -q.
+  environment: Lean 4.19.0 Std, Python 3.12.16 on Linux x86_64.
+  artifacts:
+    - path: .github/workflows/parallax-inheritance.yml
+      sha256: 179312357b65aa3b1d139f9273f952eb055a572a0aa2c6e19fa51ed27e8ca0c7
+    - path: hypotheses/H-6835.yaml
+      sha256: a5b982287adaeebe9ecdd7d261affcec6af8d578a32500e3ed20399deba88e88
+    - path: prereg/PRE-6835.yaml
+      sha256: dc4e2cdeeb2af584dc0613061ae5ddc46e9ebfd242abee0870a22598200828a4
+    - path: research/parallax/inheritance/Axioms.lean
+      sha256: b3788a538949bbd2475929a4188bde06bc79d39057efb9f51497eb53d511fb5b
+    - path: research/parallax/inheritance/Bounds.lean
+      sha256: b642ae7d512b36c10c22eec269d29b7faf916a15fb5b8d5a896580e6212e0b3d
+    - path: research/parallax/inheritance/Handoff.lean
+      sha256: 8a2b061148512571fd7f7b7b6b070fb6f7f15f5d57c3de444487302c22cf42dc
+    - path: research/parallax/inheritance/README.md
+      sha256: aab0c85999446f4f74161f5da249a0f71349d4879d3070aabbce5b8251d0787a
+    - path: research/parallax/inheritance/Replay.lean
+      sha256: 5a5caa8c19319b4a20e836e68fc760ebcf3786b5db729568d02d127bf794f4f8
+    - path: research/parallax/inheritance/Ring.lean
+      sha256: b8429afdadd4ce2f82e26091edd0e546af11932fdba9858ea89ea32fc24814a8
+    - path: research/parallax/inheritance/census.py
+      sha256: 2806122c4d38530ee43cd526eae7a11f330beae5e4c873878e961c4071420109
+    - path: research/parallax/inheritance/check.sh
+      sha256: 0c914fdf57c3bbc11f9b035f1e72f0a8827b9af0a77535471ef8c08d60669008
+    - path: research/parallax/inheritance/controls.json
+      sha256: 55824fe6961f03cb6423444cc4be365b9766cd8886b7606bbe1b6e4b1cd115b1
+    - path: research/parallax/inheritance/counts.json
+      sha256: 4b045be13593e00c7ca7800f53aadd239087f7dd4eec75466853a4337f5db90e
+    - path: research/parallax/inheritance/interventions.py
+      sha256: ec3f5477895235d7236011a8661f1e3b960ec3bca1b8b8c79f4736007183825c
+    - path: research/parallax/inheritance/lean-toolchain
+      sha256: 55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea
+    - path: tests/test_parallax_inheritance.py
+      sha256: cf335c7f286d2b989680d87764e0f84a616db1628cd64f4c4fcb8fc0dacf2add
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-30"
+  limitation_origin: unknown
+  notes: >-
+    Same-model evidence pending independent reproduction. PRE-6835 was
+    committed locally before the census and published after local work.
+    Initial Lean elaboration errors were corrected before final replay.
+    Supplementary valid-donor controls changed 4800/9600 and 17392/41760
+    labels. The unknown renaming theorem is supplementary. CLEAR v1.0
+    provided earlier advisory context only.

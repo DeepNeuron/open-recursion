@@ -1,0 +1,66 @@
+{
+  "narrow": {
+    "blank": 2000,
+    "bypass_flips": 0,
+    "bypass_replacements": 12800,
+    "cases": 3200,
+    "changed_routes": 375,
+    "exact_routes": 100,
+    "flips": 6000,
+    "histories_per_cell": {
+      "1": 100
+    },
+    "intact": 3200,
+    "replacements": 6800,
+    "replacements_tested": 12800,
+    "rows": 100,
+    "separable": 100,
+    "valid_donors": 300,
+    "valid_flips": 4800,
+    "valid_route_changes": 300
+  },
+  "narrow_on_wide": {
+    "blank": 4400,
+    "bypass_flips": 0,
+    "bypass_replacements": 20800,
+    "cases": 7200,
+    "changed_routes": 825,
+    "exact_routes": 100,
+    "flips": 13200,
+    "histories_per_cell": {
+      "0": 50,
+      "1": 175
+    },
+    "intact": 5200,
+    "replacements": 16800,
+    "replacements_tested": 28800,
+    "rows": 225,
+    "separable": 225,
+    "valid_donors": 725,
+    "valid_flips": 10800,
+    "valid_route_changes": 675
+  },
+  "wide": {
+    "blank": 4624,
+    "bypass_flips": 0,
+    "bypass_replacements": 50400,
+    "cases": 7200,
+    "changed_routes": 1327,
+    "exact_routes": 225,
+    "flips": 21232,
+    "histories_per_cell": {
+      "1": 124,
+      "2": 80,
+      "3": 9,
+      "4": 12
+    },
+    "intact": 7200,
+    "replacements": 29168,
+    "replacements_tested": 50400,
+    "rows": 225,
+    "separable": 225,
+    "valid_donors": 1305,
+    "valid_flips": 17392,
+    "valid_route_changes": 1087
+  }
+}

@@ -1,0 +1,38 @@
+id: PRE-6835
+hypothesis: H-6835
+risk_class: routine
+risk_class_rationale: >-
+  Static finite relations, synthetic records and theorem checks only.
+  No agents trained, invoked or modified.
+design: >-
+  Five sites arranged on a ring. For each map centre c the possible
+  origins are c,c+1 in the narrow family or c-1,c,c+1 in the wide
+  family (indices modulo five). Reserve the centre tray for c and
+  the other tray otherwise. One sender sees origin only and leaves
+  one mark, then exits. Receiver sees mark and centre. For two cases
+  a single joint mark may depend on both origins and the receiver sees
+  both centres. Both reservations precede all readings and lessons.
+  Each tray has a binary reading, independently varied in the factorial
+  panel. For the two reservations the later lesson rewards equal
+  or unequal readings. No source or mark enters the answer stage.
+metrics:
+  - Count admissible maps from five sites to k named marks for k from 1 to 5. Score action recovery and source recovery separately.
+  - For one and two cases compare coexistence and required separations. Find exact minimum numbers of joint marks. Test predictions 3 and 3 for one, 5 and 8 for two, against constructive partitions and lower bounds.
+  - Check all nonempty subsets of the 25 two-case histories of size up to five for shared-mark feasibility, comparing direct context grouping with a structural criterion. Prove larger subsets cannot fit.
+  - For a minimum partition per family score every compatible two-case history and centre pair, all 16 reading assignments and both lessons. Compare intact, blank (fixed mark zero), all mark replacements and a bypass control.
+analysis_plan: >-
+  Prove a general criterion with partial contexts and explicit abstention
+  outside support. Check lower bounds and constructions in Lean. Compare
+  a context-based implementation with a separate structural replay. Test
+  whether perfect ordinary scores establish mark use, whether source
+  recovery is forced and whether the narrow design survives wider support.
+  For ambiguous or absent decoding cells use the lexicographically first
+  compatible origin pair for that mark and map, or centre trays if absent.
+stop_conditions:
+  - Exhaust the stated panels. Limit claims to observability at the supplied interfaces. No claims of phenomenal understanding or spontaneous concept invention.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-30"
+  limitation_origin: unknown

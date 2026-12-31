@@ -1,0 +1,19 @@
+id: H-6835
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  PARALLAX XV. A successor can inherit an action-relevant distinction
+  through a finite mark before either participant receives the future
+  classification rule. Exact routing need not recover the predecessor's
+  observation. Two context families with identical single-case conflicts
+  can require different numbers of joint marks for two simultaneous cases.
+falsification_criteria:
+  - A counterexample to the stated finite minima or to the separation between action recovery and source recovery refutes that component.
+  - Mismatched replay rows or incomplete panels leave the affected counts inconclusive.
+prereg: [PRE-6835]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-30"
+  limitation_origin: unknown
