@@ -1,0 +1,45 @@
+id: PRE-8468
+hypothesis: H-8468
+risk_class: routine
+risk_class_rationale: >-
+  Offline finite synthetic tables and arithmetic. No training, autonomous
+  action, biological experiments or changes to executing programs.
+design: >-
+  Recompute the AGPI-Zero 009 frontier for K=1 through 4. Four histories,
+  two independent uniform site hints, a K-state encoder, a K-state update
+  per hint, a shared pair readout. Each of eight rows costs 1 and 4 for
+  early and late nonzero activity plus 39 for indicated error and 2 for
+  other error. Early timing also gives the encoder the hint. A heritable
+  triple (buy,a,b) with capacities 1 through 4 either builds a, or pays
+  a fee for a noisy forecast and builds a on early prediction and b on
+  late prediction. True timing is equiprobable, disclosed after construction,
+  when the optimal table for that timing and size is supplied. Price per
+  available state and fee paid once per lifetime. Repeat operating cost
+  N times. Primary price 10, N=1, symmetric accuracy 9/10, fee 2.
+metrics:
+  - Exact cost frontier, fixed and paid optima, break-even conditions and ties.
+  - Final modal genotypes by seed, optimal mode counts and realized mean capacity.
+  - All sufficient Boolean codes under either identified surviving bit and under erasure.
+analysis_plan: >-
+  Cross-check operating costs by forward and reverse search. Sweep accuracy
+  in tenths from 0 to 1. Compare fee 0,2,5,8 at 9/10 and price 40 with
+  N=1,4,32. Derive price and forecast thresholds. Attack a frozen primary
+  rule with reversed forecasts. For primary, neutral, chance and reversed
+  arms run seeds 0..31 with 64 copies of (0,1,1), 60 generations, no
+  elites. Each child copies the first lowest-loss parent in three uniform
+  draws with replacement, all ranks tied in neutral. With probability 1/4
+  mutate one random locus, flipping buy or taking a fair unit step in
+  capacity, clipped at boundaries. Mode ties go to lexicographic minimum.
+  Neutral evaluated on primary. In a separate exact recovery task enumerate
+  all 16 one-bit encoders of two bits. After encoding the environment may
+  reveal either coordinate and its value. Require recovery of the original
+  pair for both choices. Attack with no survivor and wrong value. Prove
+  growth and forecast decisions and recovery boundary in Lean.
+stop_conditions:
+  - Exhaust declared finite menus. Retain all seeds, ties and failures without tuning.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-30'
+  limitation_origin: unknown
