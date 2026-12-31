@@ -1,0 +1,51 @@
+id: PRE-9325
+hypothesis: H-9325
+risk_class: routine
+risk_class_rationale: Finite combinatorics, toy automata and proof checking only. No model changes, training or external control.
+design: >-
+  Two finite streams of opaque marks. Only success or end is observable
+  on advance. A successful advance consumes one item. A pulse has one
+  successor and no feedback. A stop terminal costs no node. Arbitrary
+  directed graphs have one through four reachable instruction nodes
+  plus a reachable stop. First permit only left and right advances and
+  pulse. Only if no fit exists, also permit either single-stream rewind
+  with one successor. Rewind restores that cursor, preserving the other.
+  No template, arithmetic, length test, counter or label in the controller.
+  Submit a graph for a single pass/fail judgment over the full square
+  0..4 by 0..4. Reject loops by repeated configuration. The main judge
+  accepts exactly one pulse per cross-stream pair. Two controls require
+  one per mark or one per aligned pair. A fourth judge agrees with the
+  main judge except for one extra pulse when both lengths exceed four.
+  Search all minima in each phase up to isomorphism, preserving initial
+  node and branch order. May prune absent reads, pulse or stop as each
+  task needs each. Cross-check with an independent edge-table enumeration.
+  Freeze survivors on GitHub before transfer. Transfer every minimum
+  on the square 0..32 by 0..32 excluding calibration plus (1,257),
+  (257,1), (71,113), (113,71). No retraining. Use separate cursor
+  execution and numerical scoring on transfer.
+metrics:
+  - First successful phase, counts by size, canonical minimum graphs and agreement of both enumerators.
+  - Transfer cases and misses per survivor, including the contradictory fourth world.
+  - Lean verification of a uniform one-pass growth bound and explicit operational correctness for every main minimum.
+analysis_plan: >-
+  Support requires exhaustion of the one-pass budget, main minimum size
+  four with replay, no transfer misses for any main minimum, one-pass
+  minima for both ordinary controls with no misses, identical minima
+  for the fourth world with misses exactly on the changed cases, and
+  proofs of both the unbounded obstruction and construction. A valid
+  counterexample refutes. Incomplete proof, solver disagreement or
+  missing evidence is inconclusive. No inference of a unique world
+  from finite rewards. Downstream reuse on 008 is supplementary.
+stop_conditions:
+  - One fixed calibration and transfer panel. Preserve first outputs and report errors. No widening or post hoc selection.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-30'
+  limitation_origin: unknown
+  notes: >-
+    The author knows the judges. Both algorithms share authorship.
+    Trial boundaries, input persistence, cursor actions, replay and graph
+    search are supplied. Fresh identity is observationally erased by
+    the interface. No literal claim about the emergence of mathematics.

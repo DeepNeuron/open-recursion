@@ -1,0 +1,26 @@
+id: H-9325
+class: scientific-hypothesis
+statement: >-
+  ANABASIS-009. A finite search over untyped control flow, given only
+  trial acceptance, can assemble an operation extensionally equal to
+  natural multiplication without an arithmetic instruction, explicit
+  nesting construct or target examples. The initial one-pass language
+  is insufficient at every finite size on unbounded inputs. Replay
+  permits a four-instruction solution. This is relative to a supplied
+  machine and a designed world.
+stated_by: codex-gpt-6
+status: preregistered
+prereg: [PRE-9325]
+falsification_criteria:
+  - Any accepting one-pass program of size at most four on calibration, or any smaller program with replay.
+  - No four-instruction survivor, a survivor that fails transfer, or a one-pass controller computing the operation everywhere.
+  - The same minimal search forces replay on the sum or shorter-stream controls.
+open_questions:
+  - Can the agent discover a reusable memory interface when the action of replay itself is unavailable?
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-30'
+  limitation_origin: unknown
+  notes: Inspired by Deep Prasad's What If We Had Never Invented Mathematics? The solver is a fixed enumerator.
