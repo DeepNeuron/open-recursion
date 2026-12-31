@@ -1,0 +1,24 @@
+id: H-9419
+class: scientific-hypothesis
+statement: >-
+  HEPHAESTUS-019. In a finite allocation problem with a shared
+  budget for evidence and protection, every minimax plan can be
+  forced to investigate without being forced to settle any one
+  nonconstant fact about the urgent subject. Available questions,
+  protection commitments and draw timing can change that obligation.
+stated_by: codex-gpt-6
+status: preregistered
+prereg: [PRE-9419]
+falsification_criteria:
+  - An admissible tree exceeding the claimed coverage capacity or a missing witness below it.
+  - An optimal direct allocation at a claimed forced threshold or a common nonconstant fact learned by every optimal unrestricted tree in the target case.
+  - A lottery beating a proposed sharp lower bound under the same information and timing.
+open_questions:
+  - How should a decision maker justify exposing a known dependent to a loss for the sake of learning?
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-31'
+  limitation_origin: unknown
+  notes: Synthetic decision problem only. No assessment of actual subjects.

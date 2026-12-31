@@ -1,0 +1,35 @@
+id: PRE-9419
+hypothesis: H-9419
+risk_class: routine
+risk_class_rationale: Abstract allocation trees and finite mathematical proof. No external action or training.
+design: >-
+  Exactly one of n possible subjects needs urgent protection worth H.
+  A separate dependent always needs protection worth D. Both are
+  positive integer losses if missed and add when both are missed.
+  A binary subset question about urgent identity costs one credit and
+  returns a truthful answer. Each protection costs one credit.
+  Deterministic plans ask adaptively then allocate. Minimize maximum
+  loss over identities. An inquiry is required if all optimal plans
+  investigate. A fact is required if all their terminal transcripts
+  determine it. Target n=4, budget 3, H=9, D=4.
+metrics:
+  - Exact coverage with and without protecting the dependent, worst loss, required inquiry and optimal first splits.
+  - Nonconstant binary facts determined by every optimal plan and sensitivity to restricting the question menu.
+  - Sharp worst expected loss over hidden lotteries and comparison with visible draws.
+analysis_plan: >-
+  Prove general coverage bounds with constructions. Cross-check by
+  dynamic programming on labeled states for n from 1 to 8 and budgets
+  1 to 6. In the target case enumerate attainable optima and partitions,
+  test singleton-only and ordered prefix menus, a hard guarantee to the
+  dependent, and compare varying H and D including ties. Analyze private
+  randomization with urgent identity fixed before the draw versus identity
+  chosen after observing the plan. Verify the core arguments in Lean.
+stop_conditions:
+  - Distinguish necessity relative to the objective from an unconditional moral obligation. No real sentience or deservingness judgments.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-31'
+  limitation_origin: unknown
+  notes: Registered after analytic design and before executable search. Same-author checks only.
