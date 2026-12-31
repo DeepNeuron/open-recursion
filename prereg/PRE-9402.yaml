@@ -1,0 +1,37 @@
+id: PRE-9402
+hypothesis: H-9402
+risk_class: routine
+risk_class_rationale: Offline finite circuit synthesis, static proofs and exhaustive simulation.
+design: >-
+  Same A and B fault masks, encoded-zero words and original free syndrome
+  as PRE-9401. Charge 2,3,6,2,5,4,3 for retained output sites in order.
+  Permit arbitrary fixed sequences of ideal directed CNOTs on the seven
+  wires before terminal Z reads. No ancilla, feedback or free joint
+  measurement. One nonnegative price per CNOT. Test intact and any
+  one known terminal erasure, charged in full. Perfect single-shot
+  separation over the entire support is required.
+metrics:
+  - Minimum gate counts at readout counts one through three intact and two through six protected.
+  - Minimum readout price at each of these gate counts, conditional on the readout count.
+  - All allowed syndrome and surviving-output collisions in proposed winners.
+analysis_plan: >-
+  Search backward from candidate output panels without specifying a
+  desired logical observable. Test separation by propagated differences.
+  Replay winners forward on all 224 injections and check by disjoint
+  projected supports. Predict (gates, readout price) of (2,2),(1,4),(0,9)
+  intact and (4,4),(3,7),(2,10),(1,14),(0,19) protected. Check the lower
+  bounds and witnesses in Lean, distinguish parity certificates from
+  the linear algebra linking them to arbitrary classical decoding, and
+  compare against the raw adaptive baselines 9 and 14. Keep any extra
+  robustness checks exploratory.
+stop_conditions:
+  - Exhaust candidate costs up to the first success per readout count. Report failed predictions and withhold claims for missing checks. No change to the cost model after inspection.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-30'
+  limitation_origin: unknown
+  notes: >-
+    Executable check plan after analytic exploration. Same author.
+    Synthetic prices and ideal operations. No physical experiment.
