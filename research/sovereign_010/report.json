@@ -1,0 +1,97 @@
+{
+  "counts": {
+    "panels": 8484,
+    "pairs": 178164,
+    "triple": 3676,
+    "exactWithoutTriple": 1794,
+    "ambiguousWithTriple": 1214,
+    "ambiguous": 4228,
+    "width3": 4076,
+    "width5": 180
+  },
+  "windows": {
+    "single": {
+      "vote": {
+        "wrong": 21192,
+        "right": 46680
+      },
+      "triple": {
+        "right": 29408,
+        "withheld": 38464
+      },
+      "parity": {
+        "withheld": 33824,
+        "right": 34048
+      }
+    },
+    "all": {
+      "vote": {
+        "right": 130560,
+        "wrong": 140928
+      },
+      "triple": {
+        "right": 58816,
+        "wrong": 58816,
+        "withheld": 153856
+      },
+      "parity": {
+        "withheld": 135296,
+        "right": 136192
+      }
+    }
+  },
+  "examples": {
+    "ambiguous": {
+      "index": 0,
+      "effects": [
+        1,
+        2,
+        1,
+        1,
+        1,
+        12,
+        1
+      ],
+      "subset": null,
+      "collision": 7
+    },
+    "width3": {
+      "index": 10,
+      "effects": [
+        1,
+        2,
+        12,
+        3,
+        1,
+        1,
+        1
+      ],
+      "subset": [
+        0,
+        1,
+        3
+      ],
+      "collision": null
+    },
+    "width5": {
+      "index": 154,
+      "effects": [
+        1,
+        1,
+        2,
+        5,
+        10,
+        12,
+        1
+      ],
+      "subset": [
+        0,
+        2,
+        3,
+        4,
+        5
+      ],
+      "collision": null
+    }
+  }
+}

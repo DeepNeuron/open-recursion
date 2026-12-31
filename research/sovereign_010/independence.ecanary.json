@@ -1,0 +1,256 @@
+{
+  "schema": "sovereign10/1",
+  "controls": [
+    {
+      "name": "clean",
+      "effects": [
+        3,
+        5,
+        6,
+        3,
+        5,
+        6,
+        9
+      ],
+      "subset": [
+        0,
+        1,
+        2
+      ],
+      "shift": null,
+      "live": [
+        0,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1
+      ],
+      "truth": 0,
+      "answer": 0,
+      "wrong": false,
+      "reason": "Combined switch effects cancel on the chosen triangle."
+    },
+    {
+      "name": "hidden global flip",
+      "effects": [
+        3,
+        5,
+        6,
+        3,
+        5,
+        6,
+        9
+      ],
+      "subset": [
+        0,
+        1,
+        2
+      ],
+      "shift": null,
+      "live": [
+        0,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1
+      ],
+      "truth": 1,
+      "answer": 0,
+      "wrong": true,
+      "reason": "An unobserved common inversion mimics the clean world."
+    },
+    {
+      "name": "nonlinear interaction",
+      "effects": [
+        3,
+        5,
+        6,
+        3,
+        5,
+        6,
+        9
+      ],
+      "subset": [
+        0,
+        1,
+        2
+      ],
+      "shift": null,
+      "live": [
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1
+      ],
+      "truth": 0,
+      "answer": 1,
+      "wrong": true,
+      "reason": "Switches 1 and 2 together cause an extra inversion on A. Single pulses miss it."
+    },
+    {
+      "name": "stale calibration",
+      "effects": [
+        3,
+        5,
+        6,
+        3,
+        5,
+        6,
+        9
+      ],
+      "subset": [
+        0,
+        1,
+        2
+      ],
+      "shift": null,
+      "live": [
+        0,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0
+      ],
+      "truth": 0,
+      "answer": 1,
+      "wrong": true,
+      "reason": "A disconnects from switch 2 after calibration."
+    },
+    {
+      "name": "missing reading",
+      "effects": [
+        3,
+        5,
+        6,
+        3,
+        5,
+        6,
+        9
+      ],
+      "subset": [
+        0,
+        1,
+        2
+      ],
+      "shift": null,
+      "live": [
+        0,
+        null,
+        1,
+        0,
+        1,
+        1,
+        1
+      ],
+      "truth": 0,
+      "answer": null,
+      "wrong": false,
+      "reason": "A missing response forces abstention."
+    },
+    {
+      "name": "one corrupt pulse",
+      "effects": [
+        2,
+        5,
+        6,
+        3,
+        5,
+        6,
+        9
+      ],
+      "subset": [
+        1,
+        2,
+        3
+      ],
+      "shift": null,
+      "live": [
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1
+      ],
+      "truth": 0,
+      "answer": 0,
+      "wrong": false,
+      "reason": "One false calibration bit can change the selected subset."
+    },
+    {
+      "name": "passive agreement",
+      "effects": [
+        1,
+        2,
+        4,
+        8,
+        1,
+        2,
+        4
+      ],
+      "subset": null,
+      "shift": 15,
+      "live": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "truth": 0,
+      "answer": null,
+      "wrong": false,
+      "reason": "This different wiring gives the same passive observations as the triangle for both truths."
+    },
+    {
+      "name": "one corrupt pulse, false certificate",
+      "effects": [
+        3,
+        2,
+        1,
+        1,
+        1,
+        12,
+        1
+      ],
+      "subset": [
+        0,
+        1,
+        2
+      ],
+      "shift": null,
+      "live": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "truth": 0,
+      "answer": 1,
+      "wrong": true,
+      "reason": "A single spurious response makes A, B, C look balanced on an ambiguous panel."
+    }
+  ],
+  "provenance": {
+    "author": "codex-gpt-6",
+    "requested_by": "deep-prasad",
+    "model_version": "GPT-6 (Codex)",
+    "date": "2026-12-30",
+    "limitation_origin": "unknown"
+  }
+}
