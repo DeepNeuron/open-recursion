@@ -1,0 +1,32 @@
+id: PRE-9415
+hypothesis: H-9415
+risk_class: routine
+risk_class_rationale: Finite synthetic comparisons and Lean proofs. No deployments.
+design: >-
+  Eight equiprobable worlds xyz. Raw readings A = x XOR y XOR z,
+  B = y, C = z, D = y XOR z. Keep the raw record or replace one
+  slot with any Boolean function of xyz before the task is known.
+  Exactly one slot is erased and its position is disclosed. A later
+  decoder may use the surviving record and the supplied task.
+  Compare all decisions by simulation and compare worst regret
+  against full information for payoffs in [0,1] with eight actions.
+metrics:
+  - Counts of robust designs, retained readings, synthesized truth tables and worst number of distinguishable worlds.
+  - Worst regret, sharp synthesis fee threshold, and counterexamples to unconditional preservation.
+analysis_plan: >-
+  Search all 1024 one-slot replacements plus the original. Prove
+  the link between recoverability and future choices. For a record
+  with m cells use one representative per cell to bound regret and
+  test identity prediction for tightness. Compare the constant task,
+  all binary prediction targets, no erasure, copying a raw question
+  and an undisclosed bit error. Check core claims in Lean and cross-
+  check the search independently in Python. No task frequencies.
+stop_conditions:
+  - Distinguish weak dominance, willingness to pay and the choice of normative criterion. Preserve ties and counterexamples.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-31'
+  limitation_origin: unknown
+  notes: Analytic design before executable search. Same-author checks.
