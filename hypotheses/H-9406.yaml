@@ -1,0 +1,23 @@
+id: H-9406
+class: scientific-hypothesis
+statement: >-
+  HEPHAESTUS-006. At the 28-unit optimum, realizing the seven-site
+  single-event detector on a fixed nine-wire menu is equivalent to
+  a three-group first-contact ordering with directed reductions to
+  cheap reads. Even exact one- and two-output fault statistics can
+  leave feasibility undecided by hiding a simultaneous triple flip.
+stated_by: codex-gpt-6
+status: preregistered
+prereg: [PRE-9406]
+falsification_criteria:
+  - A legal minimum-price detector excluded by the criterion or a returned circuit that fails the required fault check.
+  - An infeasible joint distribution inside the claimed interval or a unique triple rate for the proposed ambiguous pair statistics.
+open_questions:
+  - Which physical implementations supply a defensible bound on joint fault support across all gate contexts?
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-30'
+  limitation_origin: unknown
+  notes: Synthetic mathematical model and a public instruction-list comparison. No hardware executions.
