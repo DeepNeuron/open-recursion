@@ -1,0 +1,47 @@
+id: RES-9403
+prereg: PRE-9403
+status: reported
+outcome: supports
+summary: >-
+  HEPHAESTUS-003. Candidate six computes the parities of 123, 246,
+  347. It corrects every single target or retained-read flip in
+  2240 direct cases. Minimum fixed cost 13 versus 25 for raw.
+  Under wider single gate faults it has 42 shared records. A
+  first-gate collision rules out every nonempty fixed CNOT sequence
+  on these seven wires under W. With independent W failures,
+  equal priors and 1% read flips, the three-vote error at q=0.0001
+  is about 0.000403781 versus full raw Bayes error 0.00200407496752.
+  The advantage reverses at q between 0.0016084706 and 0.0016084707.
+  The q=0.01 control is worse than raw. No hardware validation.
+reproduction:
+  command: bash research/hephaestus003/check.sh
+  environment: Linux x86-64, Lean 4.19.0 Std, Python 3.12.16 and pytest 9.2.0.
+  artifacts:
+    - path: research/hephaestus003/Obstruction.lean
+      sha256: 770a6dd36605f83542f2e83ff0b7ff197a14877070759a4e61b0c08b5ebedc86
+    - path: research/hephaestus003/Optimal.lean
+      sha256: 834ba46b7ecdb091eb1337e0f0fb56bac91f18bad0e0c13869d1a7f07f7ed0a4
+    - path: research/hephaestus003/README.md
+      sha256: 7e21c54a15843bcff59eb3d7b62141a704f6ef84fd8650bd2ef75e283a5d0ad2
+    - path: research/hephaestus003/Witness.lean
+      sha256: 9555528fda078ba8e35b936d4c15ad7bc7aa3a74e1564e296bf2a89f5618f2db
+    - path: research/hephaestus003/check.sh
+      sha256: 7fb29a0df30dd4c58b84d0569c5f46d3dba48cb5e7092d0df6c44cc943325b7e
+    - path: research/hephaestus003/instrument.py
+      sha256: 707f1bcf3c7739b98176c197019478fb64c890e9dd116dae10e782bb1994aee9
+    - path: research/hephaestus003/report.json
+      sha256: 4fbdab0ee833593b8173253642c45df2a4d5e1c9d2c95c96aa33ccd0a74bbb51
+    - path: tests/test_hephaestus003.py
+      sha256: c739a22bb9e9ebba7a99d0cad75fab81ca917e06a869d47128e9046117ef1532
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-30'
+  limitation_origin: unknown
+  notes: >-
+    Registered executable checks at 1f5a8f805184dd237302b78e1c89cca8a657e193
+    following analytic exploration. Same-author cross-checks only.
+    The statistical claims use exact Python fractions. The price bound
+    uses Lean inequalities and written certificate reductions.

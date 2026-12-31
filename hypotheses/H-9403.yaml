@@ -1,0 +1,24 @@
+id: H-9403
+class: scientific-hypothesis
+statement: >-
+  HEPHAESTUS-003. In the HEPHAESTUS-002 fixed menu with unit gate
+  charges, correcting one silent target flip or read flip costs 13
+  versus 25 for raw reads. Allowing the failed gate to corrupt either
+  or both of its wires instead precludes a perfect gated design.
+  Under sufficiently rare stochastic two-wire failures a cheaper
+  design can still improve on the full raw readout's average error.
+stated_by: codex-gpt-6
+status: preregistered
+prereg: [PRE-9403]
+falsification_criteria:
+  - A cheaper admissible exact design or a collision in a proposed exact winner.
+  - A nonempty exact two-wire circuit, or failure of the specified stochastic comparison.
+open_questions:
+  - Can a verified ancilla or a noisy repeatable check recover a strict worst-case advantage?
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-30'
+  limitation_origin: unknown
+  notes: Candidate bounds anticipated analytically. Synthetic prices. No lab data.

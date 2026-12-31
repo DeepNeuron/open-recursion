@@ -1,0 +1,23 @@
+id: H-9402
+class: scientific-hypothesis
+statement: >-
+  HEPHAESTUS-002. Reversible parity synthesis can reduce the readout
+  cost of separating the two ideal Steane fault models in HEPHAESTUS-001.
+  At unit CNOT cost the fixed-menu optima are 4 intact and 8 with one
+  visible erased output. For every CNOT price at least five the raw
+  fixed menus already attain both fixed optima.
+stated_by: codex-gpt-6
+status: preregistered
+prereg: [PRE-9402]
+falsification_criteria:
+  - A cheaper admissible fixed circuit or a collision in an attaining circuit.
+  - Failure of a predicted minimum-readout and gate-count pair.
+open_questions:
+  - What happens when a gate can fail silently or the original syndrome is unavailable?
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-30'
+  limitation_origin: unknown
+  notes: Analytic candidate circuits and bounds anticipated before the search.

@@ -1,0 +1,39 @@
+id: PRE-9403
+hypothesis: H-9403
+risk_class: routine
+risk_class_rationale: Bounded bit-mask enumeration and static Lean proofs only.
+design: >-
+  Preserve PRE-9402 preparation, original exact syndrome, fixed directed
+  CNOTs, no ancilla and readout prices. Each CNOT costs one. First
+  require exact discrimination with at most one unflagged flip of a
+  retained read or one faulty gate. A faulty gate applies its ideal
+  action then flips its target in T, or any nonempty subset of its
+  two wires in W. Separately compare independent stochastic W failures
+  (three patterns equiprobable conditional on failure), and independent
+  symmetric read flips at rate 1/100. Equal A and B priors.
+metrics:
+  - Minimum fixed cost for raw reads, T and W. Support overlap, with no postselection.
+  - Exact majority error on the T winner under stochastic W and optimal equal-prior risk of all seven raw reads.
+analysis_plan: >-
+  Search the cheapest three outputs, in site order to break ties.
+  Enumerate triples of individually separating binary rows containing
+  their own output. Use minimum weight rows, two controls per output,
+  ascending controls in output order. Keep the lexicographically first
+  successful row triple by integer masks. Verify the actual circuit by
+  forward fault insertion on every injection, and prove lower bounds
+  independently of that synthesis restriction. Test all fixed raw
+  subsets. Establish a first-gate obstruction for W. Require T cost 13,
+  raw cost 25, no W winner using a gate, and lower average error for
+  the T winner at gate rate 1/10000 with independent W noise. Evaluate
+  rates 0, 1/10000, 1/1000 and 1/100 and locate a crossover if present.
+  Check structural statements and finite witnesses in Lean. Identify
+  the boundary between formal and written arguments.
+stop_conditions:
+  - Freeze the menu and rates. Report unexpected collisions, withhold unsupported parts, and retain negative outcomes.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-30'
+  limitation_origin: unknown
+  notes: Registration follows analytic exploration and precedes synthesis. Same-author report.

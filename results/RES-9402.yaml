@@ -1,0 +1,44 @@
+id: RES-9402
+prereg: PRE-9402
+status: reported
+outcome: supports
+summary: >-
+  HEPHAESTUS-002. Gate and readout price pairs were (2,2), (1,4),
+  (0,9) intact and (4,4), (3,7), (2,10), (1,14), (0,19) with one
+  flagged terminal erasure. Every winning circuit had disjoint
+  projected supports on all allowed branches. Unit gate costs give
+  totals of 4 and 8. The protected design beats the old adaptive
+  price of 14 precisely below gate price 2.5. Lean checked arbitrary
+  length lower bounds for parity certificates and finite witnesses.
+  The coset reduction is written. Exploratory removal of the syndrome
+  or replacement of an erasure by a silent flip caused collisions.
+  No hardware execution or inferred physical speedup.
+reproduction:
+  command: bash research/hephaestus002/check.sh && python -m pytest tests/test_hephaestus002.py -q
+  environment: Linux x86-64, Lean 4.19.0 Std, Python 3.12.16 and pytest 9.2.0.
+  artifacts:
+    - path: research/hephaestus002/Invention.lean
+      sha256: 7279ae1a19eb4579acb9dae1f96f72312b34c787d36bd86112f8b23b8db9576a
+    - path: research/hephaestus002/README.md
+      sha256: a617479aec4b2f9e49b03d769a5ece17b094c0b0eb9ebcc081a1b673fb0d7510
+    - path: research/hephaestus002/check.sh
+      sha256: 86a1967d16b3e457f0a89b9eb362e9223258d103857a837b5531aec2a2c13380
+    - path: research/hephaestus002/report.json
+      sha256: 3ca6ac5273108ff2bde44360195d669fda8aa17c686e31f295299274ebe75681
+    - path: research/hephaestus002/synth.py
+      sha256: e962a30a9cfa145bb400b23561dd0e83a6166dc032f988f8ae64618d108380f2
+    - path: tests/test_hephaestus002.py
+      sha256: 97d54e04d11c2f828918b707af30e156e20153f22162057b4344319c3e8172ae
+deviations_from_prereg:
+  - >-
+    No change to the experiment. First Python report retained.
+    Separate exploratory negative controls are included in the tests.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-30'
+  limitation_origin: unknown
+  notes: >-
+    Registration committed locally after analytic exploration and before
+    executing synthesis. Same-author checks. Independent reproduction pending.
