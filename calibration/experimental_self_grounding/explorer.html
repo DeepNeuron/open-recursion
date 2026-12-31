@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Experimental Self-Grounding · Open Recursion</title>
+<style>
+:root{--ink:#152d3b;--sub:#536670;--line:#cdd8d8;--teal:#007566;--sand:#f6f6ef;--orange:#b33c19}
+*{box-sizing:border-box}body{margin:0;background:var(--sand);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:1040px;margin:auto;padding:36px 24px}header,footer,.strip{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header,small,footer{font:600 12px/1.5 monospace;letter-spacing:.075em;text-transform:uppercase;color:var(--sub)}
+header span,a{color:var(--teal)}h1{font:normal clamp(37px,6vw,66px)/1.06 Georgia,serif;letter-spacing:-.047em;margin:23px 0 12px}
+p{color:var(--sub);margin:6px 0 16px}h2{font:normal 29px/1.14 Georgia,serif;margin:8px 0 12px}button{font:600 14px system-ui,sans-serif;cursor:pointer;background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:8px 13px}
+button:hover{border-color:var(--teal)}button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+nav,.choices{display:flex;gap:6px;flex-wrap:wrap;margin:20px 0}nav{padding-bottom:14px;border-bottom:1px solid var(--line)}
+.panel{display:grid;grid-template-columns:1.65fr 1fr;gap:18px}
+article,aside{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;min-width:0}
+aside{background:#e1eee9;border-color:#d1e3dc}aside p,aside small{color:#314f50}
+.trace{display:grid;grid-template-columns:85px 1fr;align-items:center;gap:8px;border-bottom:1px solid #e3e8e8;padding:9px 0;font-size:14px}
+svg{display:block;width:100%;height:68px;overflow:visible}b{font-weight:650}strong{font:normal 31px Georgia,serif;color:var(--teal);display:block}
+.caption{font-size:13px;margin:10px 0 0}.stats{display:grid;grid-template-columns:repeat(3,1fr);margin:14px 0 20px;gap:6px}.stats small{font-size:10px}
+.call{padding:12px 0 0;border-top:1px solid #b1ccc2;font-size:15px}
+table{width:100%;text-align:center;border-spacing:5px;table-layout:fixed}th{font:600 13px system-ui,sans-serif}td{background:#edf3f2;font:20px monospace;height:54px;border-radius:6px}td.high{background:#ffe0c9;color:var(--orange)}td.missing{background:transparent;border:1px dashed var(--orange);color:var(--orange)}
+label{display:block;font-size:14px;margin:16px 0}input{width:18px;height:18px;vertical-align:middle;accent-color:var(--teal)}
+footer{margin-top:22px;font-size:11px}.bad{color:var(--orange)}
+@media(max-width:750px){main{padding:18px 13px}.panel{grid-template-columns:1fr}article,aside{padding:15px}button{padding:8px 10px;font-size:13px}.trace{grid-template-columns:70px 1fr}.choices button{flex:1 0 42%}th{font-size:12px}h2{font-size:26px}}
+</style>
+<main>
+<header><span>Open Recursion &nbsp; / &nbsp; Calibration</span> Synthetic lab &nbsp; 01–02</header>
+<h1>Experimental Self-Grounding</h1>
+<p>When the stimulus and the sensor are both uncertain, what can the readings tell us?</p>
+<nav><button id="time" aria-pressed="true">01 &nbsp; Compare traces</button><button id="grid" aria-pressed="false">02 &nbsp; Swap instruments</button></nav>
+<div id="traces">
+<div class="choices" id="modes"><button>Shared variation</button><button>Local variation</button><button>Shared interference</button><button>Flat response</button></div>
+<div class="panel">
+<article><div class="strip"><small>Simultaneous readings</small><small>16 samples</small></div>
+<div id="signals"></div><p class="caption" id="legend"></p></article>
+<aside aria-live="polite"><small>Conditional variance split · A</small><div class="stats"><div><small>Total</small><strong id="total"></strong></div><div><small>Shared</small><strong id="shared"></strong></div><div><small>Local</small><strong id="local"></strong></div></div>
+<h2 id="title"></h2><p id="story"></p><p class="call" id="lesson"></p></aside>
+</div>
+<p class="caption">Shared estimate = Cov(A,B) × Cov(A,C) / Cov(B,C). This requires a single common input, linear gains, nonzero witness covariance and mutually uncorrelated residuals orthogonal to the input. A finite trace cannot establish those assumptions.</p>
+</div>
+<div id="cross" hidden>
+<div class="panel">
+<article><small>Three actuators × three sensors</small><h2>Choose the ninth reading</h2>
+<table><thead><tr><th>Drive</th><th>S0</th><th>S1</th><th>S2</th></tr></thead><tbody id="cells"></tbody></table>
+<div class="choices" id="ninth"><button>Omit</button><button>Measure 1×</button><button>Measure 16×</button></div>
+<p class="caption">Each entry is observed amplitude divided by commanded amplitude. One pairing may report any value. Readings are exact otherwise.</p>
+</article>
+<aside aria-live="polite"><small>Compatible drive gains · A0</small><strong id="gain"></strong><label><input id="major" type="checkbox" checked> Assume at least two nominal devices per bank</label>
+<p id="outcome"></p><p class="call" id="extra"></p></aside>
+</div>
+<p class="caption">The model multiplies actuator gain, medium response and sensor gain. With no nominal counts, multiplying all drive gains by any power of two and dividing the medium response by the same factor leaves the entire table unchanged.</p>
+</div>
+<footer><span>Offline · Exact synthetic examples</span><a href="https://github.com/DeepNeuron/open-recursion">Open Recursion ↗</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function select(parent,n){
+  [...$(parent).children].forEach((b,i)=>b.setAttribute('aria-pressed',i===n));
+}
+function page(grid){
+  $('traces').hidden=grid;$('cross').hidden=!grid;
+  $('grid').setAttribute('aria-pressed',grid);$('time').setAttribute('aria-pressed',!grid);
+}
+$('grid').onclick=()=>page(true);$('time').onclick=()=>page(false);
+const order=[1,6,8,13,14,2,10,4,7,15,0,12,3,5,11,9];
+const sign=(x,k)=>((x>>k)&1)?1:-1;
+const cov=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0)/a.length;
+function trace(label,data,color){
+  const scale=Math.max(...data.map(Math.abs),1);
+  const points=data.map((x,i)=>[i*30,34-27*x/scale].join(',')).join(' ');
+  return '<div class="trace"><div><b style="color:'+color+'">'+label+'</b><br>±'+Math.max(...data.map(Math.abs))+'</div><svg aria-hidden="true" viewBox="0 0 450 68" preserveAspectRatio="none"><path d="M0 34H450" stroke="#cedbda" stroke-dasharray="5 5"/><polyline fill="none" stroke="'+color+'" stroke-width="2.5" stroke-linejoin="round" vector-effect="non-scaling-stroke" points="'+points+'"/></svg></div>';
+}
+function show(n){
+  select('modes',n);
+  const x=order.map(i=>sign(i,0)),u=order.map(i=>sign(i,1));
+  const drive=n===3?x.map(t=>t*16):u.map(t=>t/16);
+  const a=x.map(t=>n===3?0:t*16),factor=n===1?u:x;
+  const b=order.map((v,i)=>3*factor[i]+sign(v,2));
+  const c=order.map((v,i)=>2*factor[i]+sign(v,3));
+  $('signals').innerHTML=trace('Command',drive,'#667b8a')+trace('A',a,'#b33c19')+trace('B',b,'#007566')+trace('C',c,'#3b57a3');
+  $('legend').textContent='Each row uses its own vertical scale. Labels give peak amplitude. The command is a request. The actual stimulus is hidden.';
+  let total=cov(a,a),shared=cov(a,b)*cov(a,c)/cov(b,c);
+  $('total').textContent=total;$('shared').textContent=shared;$('local').textContent=total-shared;
+  $('title').textContent=['A moves with its peers.','The same A trace, a different diagnosis.','Every reading is identical to case one.','A stays silent.'][n];
+  $('story').textContent=[
+    'The command barely varies. A hidden physical disturbance reaches all three sensors. In this example A faithfully amplifies it.',
+    'A now fluctuates independently of the shared input to B and C. Its individual readings and variance match case one exactly.',
+    'Here the physical input is constant. Shared electrical pickup creates precisely the traces of the first example. The common signal is real. Its proposed physical origin is wrong.',
+    'The command swings widely. B and C respond. A could be saturated, disconnected or insensitive in this range. Zero output variance alone cannot tell those apart.'
+  ][n];
+  $('lesson').textContent=[
+    'Try Local variation. Watch the witnesses change while A stays exactly the same.',
+    'Try swapping the instrument and its location. Does the excess variation follow the device?',
+    'Try changing the wiring or shielding while preserving the physical input. More copies on the same circuit may agree for the same reason.',
+    'Vary the operating point and the drive. A response outside the original range would rule out permanent silence.'
+  ][n];
+}
+let last=0;
+function matrix(n){
+  last=n;select('ninth',n);
+  let t=[[null,4,0],[0,0,0],[0,0,0]];t[0][0]=[null,0,4][n];
+  $('cells').innerHTML=t.map((row,i)=>'<tr><th>A'+i+'</th>'+row.map(v=>'<td class="'+(v===null?'missing':v?'high':'')+'">'+(v===null?'?':(2**v)+'×')+'</td>').join('')+'</tr>').join('');
+  const anchored=$('major').checked;
+  $('gain').textContent=anchored?['1× or 16×','1×','16×'][n]:'Any power of two';
+  $('outcome').textContent=anchored?[
+    'Either A0 is nominal and the S1 reading is wrong, or A0 amplifies by 16 and the S2 reading is wrong. Eight measurements fit both stories.',
+    'The 16× reading at A0 with S1 is the lone outlier. The medium and every device have unit gain.',
+    'The 1× reading at A0 with S2 is the lone outlier. A0 amplifies by 16. Both other actuators are nominal.'
+  ][n]:'The table still constrains relative gains. Without a scale assumption, even perfect agreement cannot certify the absolute gain of A0.';
+  $('extra').textContent=anchored?'No individual device is trusted in advance. The assumption about how many devices are nominal supplies the scale.':'No choice of the ninth reading resolves the missing scale. Turn the nominal counts back on to compare.';
+}
+for(const [id,f] of [['modes',show],['ninth',matrix]])[...$(id).children].forEach((b,i)=>b.onclick=()=>f(i));
+$('major').onchange=()=>matrix(last);show(0);matrix(0);
+</script>
+</html>
