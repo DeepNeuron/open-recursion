@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Geometry of Independent Evidence</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f3ec;color:#183939;font:16px/1.5 system-ui,sans-serif}
+main{max-width:980px;margin:auto;padding:28px 22px}
+header,.line,.group{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+header,.line{justify-content:space-between}
+header,small{font:600 12px/1.4 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}
+header{padding-bottom:12px;border-bottom:1px solid #bacac4}
+h1{font:normal clamp(39px,5.8vw,62px)/1.05 Georgia;letter-spacing:-.045em;max-width:780px;margin:28px 0 14px}
+h2,p{margin:0}h2{font-size:23px;line-height:1.22;letter-spacing:-.025em}
+p{max-width:740px;color:#486160}
+section{margin-top:20px;padding:22px;background:#fffefa;border:1px solid #d8ded5;border-radius:16px}
+button,select{border:1px solid #becac3;border-radius:9px;background:transparent;color:inherit;
+ padding:10px 14px;font:600 15px/1.4 system-ui;cursor:pointer}
+button:hover,select:hover{background:#e3eee3}button:disabled{opacity:.45;cursor:default}
+button:focus-visible,select:focus-visible{outline:3px solid #efaa40;outline-offset:3px}
+.votes,.grid{display:grid;gap:12px;grid-template-columns:repeat(4,1fr);margin:14px 0}
+.grid{grid-template-columns:1fr 1fr}
+.votes button{background:#d9f3e8;font-size:21px;border-color:#c5e5d6}
+.votes button[aria-pressed=false]{background:#f9e7d3;border-color:#e9cfb3;color:#6b3c26}
+.votes button:hover{border-color:#386058}
+.votes span{display:block;font:normal 32px Georgia}
+.box{padding:18px;background:#f3f4ed;border-radius:10px}
+.box p{margin-top:7px;font-size:15px}
+#result{margin-top:13px;font-weight:650}
+#lab{background:#133c3c;color:white;padding:20px;border-radius:13px}
+#lab select{background:#f4f3ec;color:#163734}#lab p{color:#d5eae6;margin:7px 0 14px}
+#lab button{background:#c9f1dc;color:#163734;border:none}
+#lab #undo{background:transparent;color:white;border:1px solid #78ada7}
+#lab small{color:#94d3c7}
+#trace{min-height:26px;margin-top:12px;color:#ffdc9d}
+#status{font-size:21px;line-height:1.35;margin:10px 0}
+#counts strong{font:normal 39px Georgia;display:block}
+.track{height:9px;background:#e1e3db;margin-top:10px;border-radius:4px}
+.track div{border-radius:4px;height:100%;background:#1f837a}
+#first{background:#b46b3d}
+button[aria-current=true]{background:#163e3e;color:white}
+footer{margin:22px 0 10px;font-size:14px;color:#4f6865}
+@media(max-width:650px){
+ main{padding:18px 12px}section{padding:15px}.grid{grid-template-columns:1fr}.votes{gap:6px}
+ button,select{font-size:14px;padding:10px}.votes button{font-size:16px;padding:9px 5px}
+ .votes span{font-size:26px}header{font-size:10px}#counts{grid-template-columns:1fr 1fr}
+ #lab,.box{padding:14px}h2{font-size:21px}
+}
+</style>
+<main>
+<header><span>Open Recursion</span><span>Evidence lab &nbsp; / &nbsp; 02</span></header>
+<h1>The Geometry of Independent Evidence</h1>
+<p>Four witnesses report one fact. At most one pair shares a source of failure. One domain may be wrong. Which claim survives every explanation?</p>
+<section>
+<div class="line"><small>01 &nbsp; Change a vote</small><button id="reset">Reset split</button></div>
+<div class="votes" id="votes"></div>
+<p id="summary" aria-live="polite"></p>
+<div class="grid" id="worlds"></div>
+<div id="lab">
+<div class="line"><small>Check a shared dependency</small>
+<label>Audit errors allowed <select id="errors" aria-label="Audit errors allowed">
+<option>0</option><option selected>1</option><option>2</option><option>3</option><option>4</option>
+</select></label></div>
+<h2 id="status" aria-live="polite"></h2><p id="why"></p>
+<div class="group"><button id="linked">Shared</button><button id="apart">Separate</button><button id="undo">Undo</button></div>
+<div id="trace"></div>
+</div>
+<div id="counts" class="grid">
+<div class="box"><small>Adaptive</small><strong id="adaptive"></strong>actions at most<div class="track"><div id="after"></div></div></div>
+<div class="box"><small>Audits first</small><strong id="upfront"></strong>actions at most<div class="track"><div id="first"></div></div></div>
+</div>
+<p id="saving"></p>
+</section>
+<section>
+<small>02 &nbsp; Plan before asking</small>
+<h2 style="margin:9px 0">Which sources should we consult?</h2>
+<p>Choose which pairs could share a fault. Each source might also fail alone. Find the smallest fixed committee that always resolves the fact without audits.</p>
+<div class="group" id="sets" style="margin:15px 0">
+<button data-edges="AB AC AD">Star</button><button data-edges="AB AC BC">Triangle</button>
+<button data-edges="AB AC AD BC BD CD">Any pair</button><button data-edges="">No pair</button>
+</div>
+<div id="result" aria-live="polite"></div><p id="explain"></p>
+</section>
+<footer>Lean verifies the worst-case costs for every nonnegative audit error budget e.
+Each vote and pair check costs one action. Audits must describe one fixed snapshot.
+An unbounded common error in the audit channel breaks the guarantee. The committee experiment is separate from the voting exercise above.</footer>
+</main>
+<script>
+'use strict';
+const el = id => document.getElementById(id);
+const ids = [...'ABCD'];
+let votes = [true,true,false,false], replies = [];
+function resetAudit(){replies=[];render()}
+function render(){
+  const e = Number(el('errors').value);
+  const yes = ids.filter((_,i)=>votes[i]).join('');
+  const no = ids.filter((_,i)=>!votes[i]).join('');
+  const pair = votes[0] ? yes : no;
+  const tie = yes.length===2;
+  const positive = replies.filter(Boolean).length;
+  const negative = replies.length-positive;
+  const complete = !tie || Math.max(positive,negative)>e;
+  const truth = tie ? votes[0] !== (positive>e) : yes.length>2;
+  el('votes').replaceChildren(...ids.map((id,i)=>{
+    const button=document.createElement('button');
+    button.setAttribute('aria-pressed',String(votes[i]));
+    button.innerHTML='<span>'+id+'</span>'+(votes[i]?'Yes':'No');
+    button.onclick=()=>{ votes[i]=!votes[i]; resetAudit();el('votes').children[i].focus() };
+    return button;
+  }));
+  el('summary').textContent=tie?'Two opposite truths fit these same reports. Repeating every vote could produce exactly the same split.':
+    'At least three sources agree. A single faulty domain can corrupt at most two reports.';
+  el('worlds').innerHTML=tie?
+    [yes,no].map((bad,i)=>'<div class="box"><small>Possible truth '+(i?'YES':'NO')+
+      '</small><p>'+bad+' share a faulty domain. '+(i?yes:no)+' report honestly.</p></div>').join(''):
+    '<div class="box">Truth is '+(truth?'YES':'NO')+'</div><div class="box">The full dependency map may still be unknown.</div>';
+  el('status').textContent=complete?'Verdict · '+(truth?'Yes':'No'):'Do '+pair[0]+' and '+pair[1]+' share a domain?';
+  el('why').textContent=!tie?'You can stop after the votes.':complete?
+    'The audit replies establish that '+pair+' '+(positive>e?'share a domain. Their votes are wrong.':'are separate. Their votes are correct.') :
+    'If '+pair+' share a domain, they are the faulty pair. Enter audit replies until one answer appears '+(e+1)+' time'+(e?'s.':'.');
+  el('trace').textContent=tie?(replies.map(x=>x?'Shared':'Separate').join(' · ')||'No replies yet')+'  /  '+(4+replies.length)+' actions':'4 actions';
+  el('linked').disabled=el('apart').disabled=complete;
+  el('undo').disabled=!replies.length;
+  el('adaptive').textContent=2*e+5;el('upfront').textContent=4*e+6;
+  el('after').style.width=100*(2*e+5)/(4*e+6)+'%';
+  el('first').style.width='100%';
+  el('saving').textContent='The worst-case saving is '+(2*e+1)+' action'+(e?'s':'')+
+    '. Voting first reveals which pair matters. Checking first must guarantee a safe triple before seeing any votes.';
+}
+el('reset').onclick=()=>{votes=[true,true,false,false];resetAudit()};
+el('errors').onchange=resetAudit;
+el('linked').onclick=()=>{replies.push(true);render()};
+el('apart').onclick=()=>{replies.push(false);render()};
+el('undo').onclick=()=>{replies.pop();render()};
+function committee(button){
+  for(const b of el('sets').children) b.setAttribute('aria-current',String(button===b));
+  const faults=ids.concat(button.dataset.edges.split(' ').filter(Boolean));
+  const collision=group=>{
+    for(const f of faults) for(const g of faults) if(group.every(x=>(f+g).includes(x))) return [f,g];
+  };
+  const groups=Array.from({length:15},(_,m)=>ids.filter((_,i)=>(m+1)&(1<<i))).sort((a,b)=>a.length-b.length);
+  const choice=groups.find(g=>!collision(g));
+  el('result').textContent=choice?'Minimum of '+choice.length+' · '+choice.join(', '):'No guaranteed committee';
+  el('explain').textContent=choice?'Every two possible fault sets leave at least one selected source outside both. That source must give the same honest answer under either explanation.':
+    'The possible faults '+collision(ids).join(' and ')+' cover all four witnesses between them. An audit can break the tie.';
+}
+el('sets').onclick=e=>{if(e.target.tagName==='BUTTON')committee(e.target)};
+committee(el('sets').firstElementChild);render();
+</script>
+</html>
