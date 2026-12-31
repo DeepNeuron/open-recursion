@@ -1,0 +1,41 @@
+id: PRE-8454
+hypothesis: H-8454
+risk_class: routine
+risk_class_rationale: >-
+  Finite offline comparison of immutable decision strings and synthetic
+  prefix responses. Counterfactual copies only. No model updates, live
+  agents, training or external actions.
+design: >-
+  Use the 152 previously scored PRE-8452 tables including controls and
+  duplicates. Low 32 bits of the fixed 002 canary, operands 93378399
+  and 840665463. For each next bit, query whether the tentative prefix
+  ending in the frozen prediction is right, complement on rejection.
+  Hold answers in scratch blocks of lengths 8,7,6,5,4,2. Ask one further
+  prefix equality question at each block end. On first rejection discard
+  that block and reread from its start to the end without checks. Measure
+  accepted states only, including each accepted key. No fault or one
+  inverted reply at every reachable position, including check replies.
+  After a fault the suffix is honest. Compare direct unguarded reads
+  and three votes per bit under the same prefix channel. Also invert the
+  final data and check replies together on the exact table as a negative
+  control. Plans range over all ordered positive partitions of 32 with
+  one check per block and full reread on rejection as above.
+evaluation_data_sha256: fdd504e613016bd1897108ea282718c6e4b3d115e32adcc81b9e04c98ab9aa76
+metrics:
+  - Exact endpoints, wrong accepted decisions, any destruction of correct local keys or correct three-bit sums, and calls by fault site.
+  - Minimal worst-case calls then clean calls in the specified family. One two-fault counterexample.
+analysis_plan: >-
+  Enumerate the clean run and each first fault position in its transcript
+  for each arm and row. Separately count distinct starting tables.
+  Audit with an independent arithmetic and trace implementation. Prove
+  the checkpoint invariant, the cost bound and the link to the addition
+  table in Lean. Support requires both assertions in H-8454. Withhold on
+  disagreement. No inference about a learned policy or unseen populations.
+stop_conditions:
+  - Exhaust the frozen menu without replacement, retuning or statistical stopping. Preserve negative and null outcomes.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-30'
+  limitation_origin: unknown

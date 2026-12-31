@@ -1,0 +1,20 @@
+id: H-8454
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  AGPI-Zero 003. With at most one wrong Boolean prefix reply per run,
+  checking batches of tentative answers on the 002 canary can recover all
+  32 binary decisions of every archived table without regressing an
+  accepted truth. In the fixed partition, full failed-batch reread family,
+  41 calls is the least worst-case cost and 38 the least clean cost
+  among worst-case minimizers.
+falsification_criteria:
+  - A wrong certified key, accepted regression, non-exact endpoint or excess cost under the declared channel.
+  - A cheaper admissible schedule in either comparison.
+prereg: [PRE-8454]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-30'
+  limitation_origin: unknown
