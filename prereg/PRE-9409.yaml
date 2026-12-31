@@ -1,0 +1,37 @@
+id: PRE-9409
+hypothesis: H-9409
+risk_class: routine
+risk_class_rationale: Finite synthetic inference and Lean proofs. No physical access or training.
+design: >-
+  One fixed program renews independently with unknown probability q,
+  otherwise replaying the whole residual. Use a passive binary trace
+  with unknown fixed fresh marginal. Separately allow exact writes
+  of a randomized initial value to d states before each independent
+  challenge. The fresh law cannot depend on the challenge. Optimize
+  worst-case single-trial renewal detection among zero replay alarm
+  procedures, with fresh law ranging over the simplex. Do not assign
+  write prices or assume the capability existed in 008.
+metrics:
+  - Passive and active confidence bounds, chance of a mismatch, exact risk and required downstream shots.
+  - Counterexamples to identification of the underlying mechanism and to transfer outside the model.
+analysis_plan: >-
+  Invert beta mixture tests on the two passive transition rows for
+  simultaneous 95% coverage. Check small path trees exactly. For
+  active trials use fixed-horizon binomial tails and outward rounding.
+  Compare d equal to 2, 4 and 8. Illustrate 112 mismatches in 256
+  eight-state trials at the expected count for half refresh. Check
+  the 99% lower bound and reserve 4% for a subsequent all-clean
+  full-parity test at the 007 triple threshold, starting from an
+  arbitrary previous word. Check the neighboring budget and contrast
+  with the original independent-shot count. Construct an observational
+  twin and challenge-dependent failures. Separate Lean certificates
+  from probability arguments and executable checks.
+stop_conditions:
+  - Record failures and withhold if the diagnostic lower bound is zero. No physical independence claim.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-30'
+  limitation_origin: unknown
+  notes: Registered after analytic design and before executable evaluation. Same-author checks.
