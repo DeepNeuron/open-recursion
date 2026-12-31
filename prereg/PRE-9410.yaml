@@ -1,0 +1,37 @@
+id: PRE-9410
+hypothesis: H-9410
+risk_class: routine
+risk_class_rationale: Synthetic finite response maps and Lean proofs only. No device access.
+design: >-
+  Eight input values. Draw a replacement y independently of a fair
+  choice. Global either copies every input or returns y for every
+  input. Partial overwrites one uniformly chosen side of a balanced
+  partition with y and copies the other side. First minimize worst
+  case probes for certain classification on one fixed map with
+  known and unknown partitions. Allow adaptive exact classical
+  queries. Then draw two distinct uniform inputs. With probability
+  rho share a response map, otherwise use independent maps of the
+  same law. Sharing is independent of the inputs and map draws.
+metrics:
+  - Worst-case exact probe count and explicit indistinguishable histories below the bound.
+  - Maximize the smaller signed mean at full sharing among scores bounded by one with zero mean on independent draws for every replacement law.
+analysis_plan: >-
+  Search for a separating set and lower-bound adaptive policies
+  along the identity transcript. Enumerate equality patterns of
+  input and output pairs up to joint relabeling and exchange of
+  probes. Synthesize a rational score, positive for global and
+  negative for partial, with an exact optimality certificate in
+  that invariant class. Test point and non-point replacement laws,
+  zero sharing and failures of independence. Give a sequential
+  decision rule with at most 5% wrong-sign probability allowing
+  abstention. Prove core finite lemmas in Lean and separate the
+  statistical arguments from the machine-checked calculations.
+stop_conditions:
+  - Report failures. Do not infer physical erasure or claim access to a common map from observation alone.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-30'
+  limitation_origin: unknown
+  notes: Registered after analytic design and before executable search. Same-author checks.
