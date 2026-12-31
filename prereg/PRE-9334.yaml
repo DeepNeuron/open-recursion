@@ -1,0 +1,41 @@
+id: PRE-9334
+hypothesis: H-9334
+risk_class: routine
+risk_class_rationale: Finite offline reasoning, synthetic queries and Lean proofs.
+design: >-
+  Four Boolean sites I,J inside and X,Y outside store identical copies
+  of a controlled past bit. After a delay a fixed table drives a binary
+  action. Test every table correct on both intact inputs and all 24
+  priority orders shared across inputs. For each controller the reader
+  gets the outputs of all 16 overwrites. Find every inclusion-minimal
+  site set whose original values force the correct action under arbitrary
+  changes elsewhere, for both goals. Compare single-site flips, protected
+  supports and actual reads. The controller reads the first remaining
+  priority site that can still change the output given its observations.
+  It stops once the output is forced. Infer its two intact read sets
+  without being given its order. An extra probe on one site and one
+  intact goal reports whether a calibrated delay adds a tick. This
+  happens exactly on a read, with no rerouting. Minimize worst-case
+  probe depth over possible read-set pairs then lowest query index,
+  I,J,X,Y for zero then one. Compare the cheapest fixed separating set.
+  Freeze the reader before replay. Use a separate simulator and direct
+  success tests across completions. Also exhibit a failure under reactive
+  timing outside the model.
+metrics:
+  - Exact support and execution agreement across all tables and orders. Counts of multiple supports and required outside contributions without individually necessary outside sites.
+  - Endpoint ambiguity about execution and external use. Single-flip failures to detect access. Timing depths and fixed versus adaptive worst costs per table.
+analysis_plan: >-
+  Require exact agreement, an external-use ambiguity witness and an
+  outside necessity witness without an indispensable outside site.
+  Report null speedups. Prove the support criterion, ambiguity of
+  output-only attribution and conditional recovery from timing in Lean.
+  Distinguish access from unique necessity and from personal identity.
+stop_conditions:
+  - Freeze once before replay. Any counterexample in scope refutes. Incomplete verification is inconclusive.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-31'
+  limitation_origin: unknown
+  notes: Fixed priority class and reliable timing law are supplied. Same author across methods.
