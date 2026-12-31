@@ -1,0 +1,28 @@
+id: H-9323
+class: scientific-hypothesis
+statement: >-
+  ANABASIS-007. With only move bits, a consistent finite prefix cannot
+  in general certify that every deterministic model with at most K
+  states is behaviorally inadequate. Given a separate guarantee that
+  consecutive moves strictly consume a finite resource, K initial
+  moves under one repeated command suffice, and fewer cannot suffice
+  in general. For K=5 this conditional warning can precede any missed
+  prediction on a native floating-point accumulator.
+stated_by: codex-gpt-6
+status: preregistered
+prereg: [PRE-9323]
+falsification_criteria:
+  - A K-state deterministic machine producing K initial moves followed by a later stall on the same repeated command.
+  - A warning on the specified native panel that is late, absent or contradicted by the frozen first-stall and suffix forecasts.
+  - A pre-warning forecast error or false positive on a negative control with its correct contract.
+open_questions:
+  - Can the progress guarantee itself be tested without assuming a known measurement mechanism?
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-30'
+  limitation_origin: unknown
+  notes: >-
+    Designed continuation of the B-only slice of ANABASIS-005 and 006.
+    Author knows the arithmetic. No claim of unprompted discovery.

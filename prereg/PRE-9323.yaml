@@ -1,0 +1,43 @@
+id: PRE-9323
+hypothesis: H-9323
+risk_class: routine
+risk_class_rationale: Fixed local arithmetic tests and finite-state reasoning only. No training or external action.
+design: >-
+  Start a binary32 or binary64 accumulator N initial grid spacings
+  below 2^(e+1). Repeat B, a constant positive three-quarter spacing
+  addition rounded to nearest at target precision. Return one for a
+  change. Set K=5. Cross widths 32,64 with e=-60,0,60 and
+  N=6,16,256,4096 in that order, then add binary32 e=0 N=8388608
+  from reset 1. Freeze the design, forecast and collection code
+  before measuring. Read five prefix bits per setting. The warning
+  procedure receives just those bits, K and whether a finite strict
+  progress guarantee is supplied. Commit warning records before any
+  continuation. Replay from reset for N+8 steps, checking prefix
+  identity and storing complete lossless runs. Predict N moves, then
+  eight stalls, versus uninterrupted moves for any fitting K-state
+  model. Use separate integer distance calculations for the first stall.
+metrics:
+  - First warning and first prediction failure (one-based), number of further correct predictions, errors and observed run lengths per setting.
+  - Same-prefix controls with an unbounded counter, a two-state toggle and a four-move saturating counter. Also test an incorrectly asserted progress guarantee.
+  - Small exhaustive unary table census through K=4, and Lean bounds for arbitrary positive K.
+analysis_plan: >-
+  Require an alarm after exactly five moves, no prior prediction
+  errors, a positive number of further correct moves and the exact
+  frozen suffix for every native case. Require abstention without
+  the guarantee, and no alarm on the small saturating control.
+  The intentionally misdeclared toggle should expose a false warning.
+  Prove indistinguishability without a contract, conditional exclusion
+  before any miss, sharpness and minimum states for delayed failure.
+  A valid failed prediction refutes. Missing data, failed proof or
+  instrument disagreement is inconclusive. No universal hardware claim.
+stop_conditions:
+  - One prefix batch and one continuation batch. Keep first records even on mismatch. No tuning after reading the prefixes.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-30'
+  limitation_origin: unknown
+  notes: >-
+    Same-author constructions. Finite strict progress is an explicit
+    side premise. The alarm is not given the numeric capacity.

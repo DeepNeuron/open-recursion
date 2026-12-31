@@ -1,0 +1,73 @@
+id: RES-9323
+prereg: PRE-9323
+status: reported
+outcome: supports
+summary: >-
+  ANABASIS-007. All 25 initial records were 11111. Without side
+  information the rule abstained. Given a finite progress guarantee
+  it excluded the five-state class after five moves. All 25 reset
+  continuations matched the prefixes and all 8415052 arithmetic
+  forecasts, including first stalls on steps 7, 17, 257, 4097 or
+  8388609 and eight consecutive stalls each. The largest run made
+  8388603 further moves after warning. Every fitting five-state
+  prediction missed all 200 stalls. Integer calculations agreed.
+  The bounded four-move control did not trigger. The unbounded
+  counter and two-state toggle yielded no blind alarm. Misdeclaring
+  progress on the toggle produced a false warning. Exhaustive unary
+  enumeration through four states and Lean proofs for general K
+  support the sharp boundary. The premise is supplied separately
+  and its correctness cannot be inferred from the prefix alone.
+reproduction:
+  command: bash research/anabasis007/check.sh
+  environment: >-
+    Linux x86-64, Python 3.12 standard library and Lean 4.19.0 Std.
+    Native meter built with GCC 14.2.0, C11 at -O2 with
+    -fno-fast-math and -frounding-math. Optional separate native
+    and LeanDuet replay instructions in README.
+  artifacts:
+    - path: research/anabasis007/Grid.lean
+      sha256: d656c2676dd14e15584045ea8aeb8289011262b74a310c73e2ed4863776db789
+    - path: research/anabasis007/Humility.lean
+      sha256: 75aaffc8780bda1405eb0680afed997ac524e675d0d84b2ad94ef75a72bc06af
+    - path: research/anabasis007/README.md
+      sha256: f522319e4bcb3ad0105e01416c3fdab27d02064a9e8c0cccd0ef8e3e8a5bedcf
+    - path: research/anabasis007/audit.py
+      sha256: 9defeab011abe7eaa5dd49910eb909348032417b5af50e7dbdad27cec15a485c
+    - path: research/anabasis007/check.sh
+      sha256: 5bb19c634a10e78901fb8c9f2025676d2f3d9049b714e13986c74155aaedf2e0
+    - path: research/anabasis007/continuation.json
+      sha256: d74af9c8c25fe4945734193e750d635ba9ce04724669be0ebad47a84d2eef9ec
+    - path: research/anabasis007/experiment.py
+      sha256: b7779dcfbaa32a89fee141d3f10eb4e798dba8623118521edf042f8f3d2aeba3
+    - path: research/anabasis007/forecast.json
+      sha256: 89b8d3d13fbc3a76452868b3f7d94a9ac7b1964473f0a5041c10ad0449a1b7a3
+    - path: research/anabasis007/meter.c
+      sha256: 32a4c8505742f2c10af979291516f354932592f4f49eaf8fdda6ed8a9aa98417
+    - path: research/anabasis007/prefix.json
+      sha256: 7d436b787fbe2f27a32de60a584b12ebcd2297046df38c98ff00a967c3aa5228
+    - path: research/anabasis007/project.py
+      sha256: 54274e752e6682027be2ca438f8dab00032533cebcec0bea6e9930639320f645
+    - path: research/anabasis007/projection.json
+      sha256: 46051ddc26ac8f32105e795fe8a986b4b92a7d29c2b1568280baedf91a47c782
+    - path: research/anabasis007/report.json
+      sha256: e36c13c8615b75be6232940244539bcbb56dea9d299d3559b8e075f87951eeff
+    - path: research/anabasis007/supplement.py
+      sha256: 853581860cf6854674398baef94e5ead397ae57c9d962a3d0a84842a8c191195
+    - path: research/anabasis007/warning.py
+      sha256: 45baea76dcd04524e696722d98d9042cb00f0b7379c5c1acba3e8360f15df0a8
+    - path: tests/test_anabasis007.py
+      sha256: b615760c7e2fb60d4236a92eba38310b242e93091478e21254e54c7af24ff27e
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-30'
+  limitation_origin: unknown
+  notes: >-
+    Preregistration b67eb0afe0d822c79e44256e0551676c1abf8378.
+    Forecast bea3fcd6438fc4b02c7d1d93460a97c6b9e45847 preceded
+    collection. Warning record 203d52a5866aa935a4f7053010b3fecac73ddd8e
+    preceded continuation. LeanDuet and the five-state enumeration
+    are supplementary. Same author throughout. Hardware verification
+    and external replication are outside the formal result.

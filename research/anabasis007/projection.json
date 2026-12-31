@@ -1,0 +1,15 @@
+{
+  "comparisons": 1,
+  "leanduet": "57a12bc089aaace8b6b1cd2bc8a195f42cb4e44c",
+  "slots": {
+    "viaEarly": [
+      3,
+      4
+    ],
+    "viaLate": [
+      3,
+      5
+    ]
+  },
+  "source_sha256": "75aaffc8780bda1405eb0680afed997ac524e675d0d84b2ad94ef75a72bc06af"
+}
