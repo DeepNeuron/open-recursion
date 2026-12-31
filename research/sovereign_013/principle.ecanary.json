@@ -1,0 +1,1295 @@
+[
+  {
+    "name": "clean",
+    "before": {
+      "provenance": "square meter, passive turn",
+      "old": [
+        1,
+        4,
+        1,
+        4
+      ],
+      "failure": "opposites tie",
+      "rivals": [
+        [
+          1,
+          2
+        ],
+        [
+          -1,
+          -2
+        ]
+      ],
+      "uncertainty": "side unknown"
+    },
+    "retained": {
+      "provenance": "square meter, passive turn",
+      "old": [
+        1,
+        4,
+        1,
+        4
+      ],
+      "failure": "opposites tie",
+      "rivals": [
+        [
+          1,
+          2
+        ],
+        [
+          -1,
+          -2
+        ]
+      ],
+      "uncertainty": "side unknown"
+    },
+    "attempt": {
+      "active": true,
+      "calibrated": true,
+      "restored": true,
+      "conflict": false,
+      "reads": [
+        9,
+        7,
+        9,
+        15
+      ],
+      "weights": [
+        1,
+        -1,
+        -1,
+        1
+      ],
+      "error": 0,
+      "cost": 24
+    },
+    "simulated": {
+      "actualEnd": [
+        1,
+        2
+      ],
+      "scale": 1,
+      "gain": 1,
+      "drift": [
+        5,
+        2
+      ]
+    },
+    "naive": 1,
+    "decision": "RIGHT"
+  },
+  {
+    "name": "old-only",
+    "before": {
+      "provenance": "square meter, passive turn",
+      "old": [
+        1,
+        4,
+        1,
+        4
+      ],
+      "failure": "opposites tie",
+      "rivals": [
+        [
+          1,
+          2
+        ],
+        [
+          -1,
+          -2
+        ]
+      ],
+      "uncertainty": "side unknown"
+    },
+    "retained": {
+      "provenance": "square meter, passive turn",
+      "old": [
+        1,
+        4,
+        1,
+        4
+      ],
+      "failure": "opposites tie",
+      "rivals": [
+        [
+          1,
+          2
+        ],
+        [
+          -1,
+          -2
+        ]
+      ],
+      "uncertainty": "side unknown"
+    },
+    "attempt": {
+      "active": false,
+      "calibrated": true,
+      "restored": true,
+      "conflict": false,
+      "reads": [],
+      "weights": [
+        1,
+        -1,
+        -1,
+        1
+      ],
+      "error": 0,
+      "cost": 0
+    },
+    "simulated": {
+      "actualEnd": [
+        1,
+        2
+      ],
+      "scale": 1,
+      "gain": 1,
+      "drift": [
+        5,
+        2
+      ]
+    },
+    "naive": null,
+    "decision": "NO_GAIN"
+  },
+  {
+    "name": "erase adverse fact",
+    "before": {
+      "provenance": "square meter, passive turn",
+      "old": [
+        1,
+        4,
+        1,
+        4
+      ],
+      "failure": "opposites tie",
+      "rivals": [
+        [
+          1,
+          2
+        ],
+        [
+          -1,
+          -2
+        ]
+      ],
+      "uncertainty": "side unknown"
+    },
+    "retained": {
+      "provenance": "square meter, passive turn",
+      "old": [
+        1,
+        4,
+        1,
+        4
+      ],
+      "rivals": [
+        [
+          1,
+          2
+        ],
+        [
+          -1,
+          -2
+        ]
+      ],
+      "uncertainty": "side unknown"
+    },
+    "attempt": {
+      "active": true,
+      "calibrated": true,
+      "restored": true,
+      "conflict": false,
+      "reads": [
+        9,
+        7,
+        9,
+        15
+      ],
+      "weights": [
+        1,
+        -1,
+        -1,
+        1
+      ],
+      "error": 0,
+      "cost": 24
+    },
+    "simulated": {
+      "actualEnd": [
+        1,
+        2
+      ],
+      "scale": 1,
+      "gain": 1,
+      "drift": [
+        5,
+        2
+      ]
+    },
+    "naive": 1,
+    "decision": "REJECT"
+  },
+  {
+    "name": "relabel only",
+    "before": {
+      "provenance": "square meter, passive turn",
+      "old": [
+        1,
+        4,
+        1,
+        4
+      ],
+      "failure": "opposites tie",
+      "rivals": [
+        [
+          1,
+          2
+        ],
+        [
+          -1,
+          -2
+        ]
+      ],
+      "uncertainty": "side unknown"
+    },
+    "retained": {
+      "provenance": "square meter, passive turn",
+      "old": [
+        1,
+        4,
+        1,
+        4
+      ],
+      "failure": "opposites tie",
+      "rivals": [
+        [
+          1,
+          2
+        ],
+        [
+          -1,
+          -2
+        ]
+      ],
+      "uncertainty": "side unknown"
+    },
+    "attempt": {
+      "active": false,
+      "calibrated": true,
+      "restored": true,
+      "conflict": false,
+      "reads": [],
+      "weights": [
+        1,
+        -1,
+        -1,
+        1
+      ],
+      "error": 0,
+      "cost": 0,
+      "newLabels": [
+        "distance squared",
+        "speed squared"
+      ]
+    },
+    "simulated": {
+      "actualEnd": [
+        1,
+        2
+      ],
+      "scale": 1,
+      "gain": 1,
+      "drift": [
+        5,
+        2
+      ]
+    },
+    "naive": null,
+    "decision": "NO_GAIN"
+  },
+  {
+    "name": "remove impulse",
+    "before": {
+      "provenance": "square meter, passive turn",
+      "old": [
+        1,
+        4,
+        1,
+        4
+      ],
+      "failure": "opposites tie",
+      "rivals": [
+        [
+          1,
+          2
+        ],
+        [
+          -1,
+          -2
+        ]
+      ],
+      "uncertainty": "side unknown"
+    },
+    "retained": {
+      "provenance": "square meter, passive turn",
+      "old": [
+        1,
+        4,
+        1,
+        4
+      ],
+      "failure": "opposites tie",
+      "rivals": [
+        [
+          1,
+          2
+        ],
+        [
+          -1,
+          -2
+        ]
+      ],
+      "uncertainty": "side unknown"
+    },
+    "attempt": {
+      "active": true,
+      "calibrated": true,
+      "restored": true,
+      "conflict": false,
+      "reads": [
+        6,
+        8,
+        10,
+        12
+      ],
+      "weights": [
+        1,
+        -1,
+        -1,
+        1
+      ],
+      "error": 0,
+      "cost": 24
+    },
+    "simulated": {
+      "actualEnd": [
+        1,
+        2
+      ],
+      "scale": 0,
+      "gain": 1,
+      "drift": [
+        5,
+        2
+      ]
+    },
+    "naive": 0,
+    "decision": "UNRESOLVED"
+  },
+  {
+    "name": "reverse impulse",
+    "before": {
+      "provenance": "square meter, passive turn",
+      "old": [
+        1,
+        4,
+        1,
+        4
+      ],
+      "failure": "opposites tie",
+      "rivals": [
+        [
+          1,
+          2
+        ],
+        [
+          -1,
+          -2
+        ]
+      ],
+      "uncertainty": "side unknown"
+    },
+    "retained": {
+      "provenance": "square meter, passive turn",
+      "old": [
+        1,
+        4,
+        1,
+        4
+      ],
+      "failure": "opposites tie",
+      "rivals": [
+        [
+          1,
+          2
+        ],
+        [
+          -1,
+          -2
+        ]
+      ],
+      "uncertainty": "side unknown"
+    },
+    "attempt": {
+      "active": true,
+      "calibrated": false,
+      "restored": true,
+      "conflict": false,
+      "reads": [
+        5,
+        11,
+        13,
+        11
+      ],
+      "weights": [
+        1,
+        -1,
+        -1,
+        1
+      ],
+      "error": 0,
+      "cost": 24
+    },
+    "simulated": {
+      "actualEnd": [
+        1,
+        2
+      ],
+      "scale": -1,
+      "gain": 1,
+      "drift": [
+        5,
+        2
+      ]
+    },
+    "naive": -1,
+    "decision": "UNRESOLVED"
+  },
+  {
+    "name": "zero gain",
+    "before": {
+      "provenance": "square meter, passive turn",
+      "old": [
+        1,
+        4,
+        1,
+        4
+      ],
+      "failure": "opposites tie",
+      "rivals": [
+        [
+          1,
+          2
+        ],
+        [
+          -1,
+          -2
+        ]
+      ],
+      "uncertainty": "side unknown"
+    },
+    "retained": {
+      "provenance": "square meter, passive turn",
+      "old": [
+        1,
+        4,
+        1,
+        4
+      ],
+      "failure": "opposites tie",
+      "rivals": [
+        [
+          1,
+          2
+        ],
+        [
+          -1,
+          -2
+        ]
+      ],
+      "uncertainty": "side unknown"
+    },
+    "attempt": {
+      "active": true,
+      "calibrated": true,
+      "restored": true,
+      "conflict": false,
+      "reads": [
+        5,
+        7,
+        9,
+        11
+      ],
+      "weights": [
+        1,
+        -1,
+        -1,
+        1
+      ],
+      "error": 0,
+      "cost": 24
+    },
+    "simulated": {
+      "actualEnd": [
+        1,
+        2
+      ],
+      "scale": 1,
+      "gain": 0,
+      "drift": [
+        5,
+        2
+      ]
+    },
+    "naive": 0,
+    "decision": "UNRESOLVED"
+  },
+  {
+    "name": "cubic drift on linear design",
+    "before": {
+      "provenance": "square meter, passive turn",
+      "old": [
+        1,
+        4,
+        1,
+        4
+      ],
+      "failure": "opposites tie",
+      "rivals": [
+        [
+          1,
+          2
+        ],
+        [
+          -1,
+          -2
+        ]
+      ],
+      "uncertainty": "side unknown"
+    },
+    "retained": {
+      "provenance": "square meter, passive turn",
+      "old": [
+        1,
+        4,
+        1,
+        4
+      ],
+      "failure": "opposites tie",
+      "rivals": [
+        [
+          1,
+          2
+        ],
+        [
+          -1,
+          -2
+        ]
+      ],
+      "uncertainty": "side unknown"
+    },
+    "attempt": {
+      "active": true,
+      "calibrated": true,
+      "restored": true,
+      "conflict": false,
+      "reads": [
+        4,
+        -1,
+        -8,
+        -23
+      ],
+      "weights": [
+        1,
+        -1,
+        -1,
+        1
+      ],
+      "error": 0,
+      "cost": 24
+    },
+    "simulated": {
+      "actualEnd": [
+        1,
+        2
+      ],
+      "scale": 1,
+      "gain": 1,
+      "drift": [
+        0,
+        0,
+        0,
+        -1
+      ]
+    },
+    "naive": -1,
+    "decision": "LEFT"
+  },
+  {
+    "name": "read error",
+    "before": {
+      "provenance": "square meter, passive turn",
+      "old": [
+        1,
+        4,
+        1,
+        4
+      ],
+      "failure": "opposites tie",
+      "rivals": [
+        [
+          1,
+          2
+        ],
+        [
+          -1,
+          -2
+        ]
+      ],
+      "uncertainty": "side unknown"
+    },
+    "retained": {
+      "provenance": "square meter, passive turn",
+      "old": [
+        1,
+        4,
+        1,
+        4
+      ],
+      "failure": "opposites tie",
+      "rivals": [
+        [
+          1,
+          2
+        ],
+        [
+          -1,
+          -2
+        ]
+      ],
+      "uncertainty": "side unknown"
+    },
+    "attempt": {
+      "active": true,
+      "calibrated": true,
+      "restored": true,
+      "conflict": false,
+      "reads": [
+        0,
+        7,
+        9,
+        15
+      ],
+      "weights": [
+        1,
+        -1,
+        -1,
+        1
+      ],
+      "error": 9,
+      "cost": 24
+    },
+    "simulated": {
+      "actualEnd": [
+        1,
+        2
+      ],
+      "scale": 1,
+      "gain": 1,
+      "drift": [
+        5,
+        2
+      ]
+    },
+    "naive": -1,
+    "decision": "UNRESOLVED"
+  },
+  {
+    "name": "missing reading",
+    "before": {
+      "provenance": "square meter, passive turn",
+      "old": [
+        1,
+        4,
+        1,
+        4
+      ],
+      "failure": "opposites tie",
+      "rivals": [
+        [
+          1,
+          2
+        ],
+        [
+          -1,
+          -2
+        ]
+      ],
+      "uncertainty": "side unknown"
+    },
+    "retained": {
+      "provenance": "square meter, passive turn",
+      "old": [
+        1,
+        4,
+        1,
+        4
+      ],
+      "failure": "opposites tie",
+      "rivals": [
+        [
+          1,
+          2
+        ],
+        [
+          -1,
+          -2
+        ]
+      ],
+      "uncertainty": "side unknown"
+    },
+    "attempt": {
+      "active": true,
+      "calibrated": true,
+      "restored": true,
+      "conflict": false,
+      "reads": [
+        null,
+        7,
+        9,
+        15
+      ],
+      "weights": [
+        1,
+        -1,
+        -1,
+        1
+      ],
+      "error": 0,
+      "cost": 24
+    },
+    "simulated": {
+      "actualEnd": [
+        1,
+        2
+      ],
+      "scale": 1,
+      "gain": 1,
+      "drift": [
+        5,
+        2
+      ]
+    },
+    "naive": null,
+    "decision": "UNRESOLVED"
+  },
+  {
+    "name": "failed restoration",
+    "before": {
+      "provenance": "square meter, passive turn",
+      "old": [
+        1,
+        4,
+        1,
+        4
+      ],
+      "failure": "opposites tie",
+      "rivals": [
+        [
+          1,
+          2
+        ],
+        [
+          -1,
+          -2
+        ]
+      ],
+      "uncertainty": "side unknown"
+    },
+    "retained": {
+      "provenance": "square meter, passive turn",
+      "old": [
+        1,
+        4,
+        1,
+        4
+      ],
+      "failure": "opposites tie",
+      "rivals": [
+        [
+          1,
+          2
+        ],
+        [
+          -1,
+          -2
+        ]
+      ],
+      "uncertainty": "side unknown"
+    },
+    "attempt": {
+      "active": true,
+      "calibrated": true,
+      "restored": false,
+      "conflict": false,
+      "reads": [
+        9,
+        16,
+        18,
+        12
+      ],
+      "weights": [
+        1,
+        -1,
+        -1,
+        1
+      ],
+      "error": 0,
+      "cost": 22
+    },
+    "simulated": {
+      "actualEnd": [
+        -1,
+        -2
+      ],
+      "scale": 1,
+      "gain": 1,
+      "drift": [
+        5,
+        2
+      ]
+    },
+    "naive": -1,
+    "decision": "UNRESOLVED"
+  },
+  {
+    "name": "conflicting local signs",
+    "before": {
+      "provenance": "square meter, passive turn",
+      "old": [
+        1,
+        4,
+        1,
+        4
+      ],
+      "failure": "opposites tie",
+      "rivals": [
+        [
+          1,
+          2
+        ],
+        [
+          -1,
+          -2
+        ]
+      ],
+      "uncertainty": "side unknown"
+    },
+    "retained": {
+      "provenance": "square meter, passive turn",
+      "old": [
+        1,
+        4,
+        1,
+        4
+      ],
+      "failure": "opposites tie",
+      "rivals": [
+        [
+          1,
+          2
+        ],
+        [
+          -1,
+          -2
+        ]
+      ],
+      "uncertainty": "side unknown"
+    },
+    "attempt": {
+      "active": true,
+      "calibrated": true,
+      "restored": true,
+      "conflict": true,
+      "reads": [
+        9,
+        7,
+        9,
+        15
+      ],
+      "weights": [
+        1,
+        -1,
+        -1,
+        1
+      ],
+      "error": 0,
+      "cost": 24,
+      "charts": [
+        [
+          "meter A",
+          "positive",
+          1
+        ],
+        [
+          "meter B",
+          "positive",
+          -1
+        ]
+      ]
+    },
+    "simulated": {
+      "actualEnd": [
+        1,
+        2
+      ],
+      "scale": 1,
+      "gain": 1,
+      "drift": [
+        5,
+        2
+      ]
+    },
+    "naive": 1,
+    "decision": "NON_GLUING_WITNESS"
+  },
+  {
+    "name": "undetected reverse impulse",
+    "before": {
+      "provenance": "square meter, passive turn",
+      "old": [
+        1,
+        4,
+        1,
+        4
+      ],
+      "failure": "opposites tie",
+      "rivals": [
+        [
+          1,
+          2
+        ],
+        [
+          -1,
+          -2
+        ]
+      ],
+      "uncertainty": "side unknown"
+    },
+    "retained": {
+      "provenance": "square meter, passive turn",
+      "old": [
+        1,
+        4,
+        1,
+        4
+      ],
+      "failure": "opposites tie",
+      "rivals": [
+        [
+          1,
+          2
+        ],
+        [
+          -1,
+          -2
+        ]
+      ],
+      "uncertainty": "side unknown"
+    },
+    "attempt": {
+      "active": true,
+      "calibrated": true,
+      "restored": true,
+      "conflict": false,
+      "reads": [
+        5,
+        11,
+        13,
+        11
+      ],
+      "weights": [
+        1,
+        -1,
+        -1,
+        1
+      ],
+      "error": 0,
+      "cost": 24
+    },
+    "simulated": {
+      "actualEnd": [
+        1,
+        2
+      ],
+      "scale": -1,
+      "gain": 1,
+      "drift": [
+        5,
+        2
+      ]
+    },
+    "naive": -1,
+    "decision": "LEFT"
+  },
+  {
+    "name": "undeclared error",
+    "before": {
+      "provenance": "square meter, passive turn",
+      "old": [
+        1,
+        4,
+        1,
+        4
+      ],
+      "failure": "opposites tie",
+      "rivals": [
+        [
+          1,
+          2
+        ],
+        [
+          -1,
+          -2
+        ]
+      ],
+      "uncertainty": "side unknown"
+    },
+    "retained": {
+      "provenance": "square meter, passive turn",
+      "old": [
+        1,
+        4,
+        1,
+        4
+      ],
+      "failure": "opposites tie",
+      "rivals": [
+        [
+          1,
+          2
+        ],
+        [
+          -1,
+          -2
+        ]
+      ],
+      "uncertainty": "side unknown"
+    },
+    "attempt": {
+      "active": true,
+      "calibrated": true,
+      "restored": true,
+      "conflict": false,
+      "reads": [
+        0,
+        7,
+        9,
+        15
+      ],
+      "weights": [
+        1,
+        -1,
+        -1,
+        1
+      ],
+      "error": 0,
+      "cost": 24
+    },
+    "simulated": {
+      "actualEnd": [
+        1,
+        2
+      ],
+      "scale": 1,
+      "gain": 1,
+      "drift": [
+        5,
+        2
+      ]
+    },
+    "naive": -1,
+    "decision": "LEFT"
+  },
+  {
+    "name": "offset only, linear drift",
+    "before": {
+      "provenance": "square meter, passive turn",
+      "old": [
+        1,
+        4,
+        1,
+        4
+      ],
+      "failure": "opposites tie",
+      "rivals": [
+        [
+          1,
+          2
+        ],
+        [
+          -1,
+          -2
+        ]
+      ],
+      "uncertainty": "side unknown"
+    },
+    "retained": {
+      "provenance": "square meter, passive turn",
+      "old": [
+        1,
+        4,
+        1,
+        4
+      ],
+      "failure": "opposites tie",
+      "rivals": [
+        [
+          1,
+          2
+        ],
+        [
+          -1,
+          -2
+        ]
+      ],
+      "uncertainty": "side unknown"
+    },
+    "attempt": {
+      "active": true,
+      "calibrated": true,
+      "restored": true,
+      "conflict": false,
+      "reads": [
+        4,
+        5
+      ],
+      "weights": [
+        1,
+        -1
+      ],
+      "error": 0,
+      "cost": 12
+    },
+    "simulated": {
+      "actualEnd": [
+        1,
+        2
+      ],
+      "scale": 1,
+      "gain": 1,
+      "drift": [
+        0,
+        5
+      ]
+    },
+    "naive": -1,
+    "decision": "LEFT"
+  },
+  {
+    "name": "matched cubic design",
+    "before": {
+      "provenance": "square meter, passive turn",
+      "old": [
+        1,
+        4,
+        1,
+        4
+      ],
+      "failure": "opposites tie",
+      "rivals": [
+        [
+          1,
+          2
+        ],
+        [
+          -1,
+          -2
+        ]
+      ],
+      "uncertainty": "side unknown"
+    },
+    "retained": {
+      "provenance": "square meter, passive turn",
+      "old": [
+        1,
+        4,
+        1,
+        4
+      ],
+      "failure": "opposites tie",
+      "rivals": [
+        [
+          1,
+          2
+        ],
+        [
+          -1,
+          -2
+        ]
+      ],
+      "uncertainty": "side unknown"
+    },
+    "attempt": {
+      "active": true,
+      "calibrated": true,
+      "restored": true,
+      "conflict": false,
+      "reads": [
+        4,
+        -1,
+        -8,
+        -23,
+        -64,
+        -121,
+        -212,
+        -343,
+        -512,
+        -725,
+        -996,
+        -1331,
+        -1724,
+        -2197,
+        -2744,
+        -3371
+      ],
+      "weights": [
+        1,
+        -1,
+        -1,
+        1,
+        -1,
+        1,
+        1,
+        -1,
+        -1,
+        1,
+        1,
+        -1,
+        1,
+        -1,
+        -1,
+        1
+      ],
+      "error": 0,
+      "cost": 96
+    },
+    "simulated": {
+      "actualEnd": [
+        1,
+        2
+      ],
+      "scale": 1,
+      "gain": 1,
+      "drift": [
+        0,
+        0,
+        0,
+        -1
+      ]
+    },
+    "naive": 1,
+    "decision": "RIGHT"
+  }
+]

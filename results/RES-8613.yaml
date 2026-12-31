@@ -1,0 +1,53 @@
+id: RES-8613
+prereg: PRE-8613
+status: reported
+outcome: supports
+summary: >-
+  Among 7108 read-marked programs, 308 restore the state. Six distinct
+  readouts give one ordered pair with a positive pure x contrast. Balanced
+  schedules of 2, 4, 8 and 16 reads remove constant through cubic drift.
+  All 81000 grid checks pass. A passive observer remains blind to reflection.
+  Four of sixteen canaries give incorrect left verdicts, due to unreported
+  polarity reversal, undeclared error or two drift mismatches. Joint reversal
+  of state and control polarity fools even active experiments. Unequal
+  integer weights reduce the cubic schedule to five in a separate analysis.
+  Synthetic coordinate model with a supplied direction reference and
+  supplied action and readout families. No learned discovery claimed.
+reproduction:
+  command: bash research/sovereign_013/check.sh
+  environment: Python 3.12 with repository tools requirements and Lean 4.19.0 Std
+  artifacts:
+    - path: research/sovereign_013/Orientation.lean
+      sha256: 2cb015f63b8577c87e7f09925f907d3016a5bba47e0cee980bc94fdc69b7bed7
+    - path: research/sovereign_013/Principle.lean
+      sha256: 5b85477ac72f3455e9400f76c9186ee722bdb4bc73c5a84138a31d1b2a71f26f
+    - path: research/sovereign_013/README.md
+      sha256: 1068572be925c0869c1ff84b32eabff9059995a125ffef9cb781b5990ffae252
+    - path: research/sovereign_013/check.sh
+      sha256: 54a6afa686fb0f796a11c835b7fa4a727dc04d19e74ec5bfaa7b33160839cbd1
+    - path: research/sovereign_013/extension.json
+      sha256: 7c71a64110053ef008729195f4304ef364087ea4909186f8a7335b9e6055ec34
+    - path: research/sovereign_013/extension.py
+      sha256: 30ab539f2274bde5538e3af1fc1062d86dc8de4cbca1917857ddc589d9ddac0b
+    - path: research/sovereign_013/frame.py
+      sha256: ed310eb67644a8ef04295006beb666d9e6692cd764b5be729741a25059dbb38a
+    - path: research/sovereign_013/menu.json
+      sha256: 0b7ecc9c1526f91cd1bf0a25f9ea3532c7e46c07051cffbd8f3bcae2a3374c49
+    - path: research/sovereign_013/principle.ecanary.json
+      sha256: c6f4cb865ded168b377244a04c7e18e936d3d1cc620e8417b267214927e6bbbe
+    - path: research/sovereign_013/principle.py
+      sha256: e2ebaa17b8ee9eff8133e12648169ddf178dbd989539d9b43475a233c1df10c6
+    - path: research/sovereign_013/report.json
+      sha256: 5e2cdc47f4a482601c6c35ac9801084adc04b56ce0f5de163a83767eb39f8eff
+    - path: tests/test_sovereign_013.py
+      sha256: 7682d9742d69ba71acac8adb8aecf5fb6782094dd3fa269c48e54ef1695f8361
+    - path: tests/test_sovereign_013_extension.py
+      sha256: 33632270594127a0ad8f73f678dbb78b9cda7208e5cf34b13e470f8f3bc3948c
+deviations_from_prereg:
+  - Four additional challenge fixtures after the eleven menu controls plus clean. Added separate unequal-weight analysis and active-mirror proof without changing registered criteria.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-30'
+  limitation_origin: unknown
