@@ -1,0 +1,57 @@
+id: RES-9408
+prereg: PRE-9408
+status: reported
+outcome: supports
+summary: >-
+  HEPHAESTUS-008. In the stable refresh-or-replay model the minimum
+  deterministic worst-case diagnostic budget is 3271 synthetic units.
+  Pooled screening followed by isolated comparisons returns a cheapest
+  fresh program with probability at least 0.95036415 when one exists.
+  It never credits replay and abstains if all programs replay. Exact
+  checks cover 512 combinations of program behavior, initial word and
+  endpoint law. Separate blocks cost 4841, pair blocks 4851 and full
+  blocks 7821. With intermittent half-refresh of idle from 000 and
+  all others frozen, idle is endorsed with probability 0.66814963
+  despite dependence. No hardware experiment.
+reproduction:
+  command: bash research/hephaestus008/check.sh
+  environment: Linux x86-64, Lean 4.19.0 Std, Python 3.12.16 and pytest 9.2.0.
+  artifacts:
+    - path: research/hephaestus008/Price.lean
+      sha256: 35a91ef37425850dc4ef6e0c66dbbaec82e31771067846f21b063cca3634f0d0
+    - path: research/hephaestus008/Witness.lean
+      sha256: fb495f2be0e88153a04848e2c1f0f0234ebe4adba7f3ff650ddc51a08ea1bc2e
+    - path: research/hephaestus008/Optimality.md
+      sha256: 49942331f1bed05faf77fe8650d13402ac21caa006530ddd250cb7408b00aef5
+    - path: research/hephaestus008/README.md
+      sha256: 0b52bf45efe50c16413542f5c513be6ef57c3d4daff7a693e49112cbae5ddb06
+    - path: research/hephaestus008/check.sh
+      sha256: c8230a8af56a1ffe98a71962157dd9d620533372236cf46b1fbd1b8598c20a56
+    - path: research/hephaestus008/lower.py
+      sha256: 9182217499c233da20c3d4fb6601f6ca8c5ad0328084e48989428fd3ce70b05c
+    - path: research/hephaestus008/pooled.py
+      sha256: 21dc4a073a134de922a04448b7adfe1fcb15c21396ff712ca3ffbd3e1fd07c7c
+    - path: research/hephaestus008/renew.py
+      sha256: d0c80a3733007377db729739aa2bd5786751b442f2f5b5900b71d19cff7ebcda
+    - path: research/hephaestus008/report.json
+      sha256: 6228bbc238c2f1c09aec817ab4a8f065933ce8f29a049cfa27cfee6f0f11095f
+    - path: tests/test_hephaestus008.py
+      sha256: b74184f70c4fab9e7c87c89a4f6cbd2b6072d4a98e97a09c5ba641412ae4bdfd
+deviations_from_prereg:
+  - >-
+    Adding separate block bounds double-counted shared reads. After
+    evaluating that baseline, developed a pooled schedule and added an
+    optimistic enumeration of the last read slots to the frozen-path
+    argument. The menu, risk targets and cost objective are unchanged.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-30'
+  limitation_origin: unknown
+  notes: >-
+    Registered at a946d5140715ea761991b107492c0742141a241a after
+    analytic exploration and before executable synthesis. Same-author
+    checks. Lean verifies transcript and arithmetic lemmas. The policy
+    reduction and retest capacity argument are written. Python checks
+    the finite tail and exact probabilities.
