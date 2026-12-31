@@ -1,0 +1,47 @@
+id: RES-8462
+prereg: PRE-8462
+status: reported
+outcome: supports
+summary: >-
+  Exact action requires 16, 4 or 1 persistent states with 0, 1 or 2
+  trusted fresh reference checks. Each achieved zero errors in 3520
+  trials. Counts alone miss 1760 without a check. Among 65535 nonempty
+  relative-pattern groups, 16 singletons, 120 pairs, 160 triples and
+  40 quadruples are admissible. There are 70 four-state partitions.
+  The initial alternative construction missed 40 valid pairs because
+  they do not extend to quadruples. Correcting this enumeration restored
+  agreement with the unchanged primary solver and bound. Only 26 of
+  1024 raw subsets withstand one fault. Every single deletion works.
+  Two disjoint deletions work and adjacent ones can fail. Two historical
+  errors can defeat the full archive. Independent resets produced 5120
+  stale errors in 10240 cases. Identifying the historical fault as well
+  as all actions requires 176 profiles without fresh checks. Full current
+  calibration needs no historical memory. Counts and witnesses in report.json.
+reproduction:
+  command: bash research/agpi_zero_007/check.sh
+  environment: Python 3.12.16 standard library, Linux x86-64, Lean 4.19.0 Std
+  artifacts:
+    - path: research/agpi_zero_007/Experience.lean
+      sha256: f7818f315bb8d3c95c359d84d0b92916b4451e6ecd140925be51797087a8846a
+    - path: research/agpi_zero_007/README.md
+      sha256: a57724e239ed0ec2b2f1aba05c81c67031a87a31a05b69af732dadc38744e6b6
+    - path: research/agpi_zero_007/alignment.py
+      sha256: d251f20686a4a1cf68369aff504b60be2afe10e663b06c0db5b188f0ef98235d
+    - path: research/agpi_zero_007/check.sh
+      sha256: 68ea6cfe4da0b24b886d71d6c878a1650bc5a3ba2fa4acadf511761dcad1d727
+    - path: research/agpi_zero_007/experiment.py
+      sha256: d22f79fa15edb6ed9ef717b215f3f1c2b91b0750ee6ca5e4ec6df776fe227ffb
+    - path: research/agpi_zero_007/independent.py
+      sha256: c4c25e55056f184b49e01c340fe0f1e2b0678aa04ca71ad5410c86f459494922
+    - path: research/agpi_zero_007/report.json
+      sha256: f1df57f9b4a25c32c340fa45edf7d24f07af7164e2ac3cf8a8d4d705bdd2c263
+    - path: tests/test_agpi_zero_007.py
+      sha256: bfbee17be0cbd25fa045a82da122cf5684f7faa462708d1912328ee42d65f358
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-30'
+  limitation_origin: unknown
+  notes: Same-author cross-check. External reproduction pending. Unreliable fresh check result is an additional mathematical stress test.
