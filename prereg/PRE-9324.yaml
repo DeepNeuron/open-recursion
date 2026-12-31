@@ -1,0 +1,52 @@
+id: PRE-9324
+hypothesis: H-9324
+risk_class: routine
+risk_class_rationale: Fixed finite algebraic search and local arithmetic. No training infrastructure or external actions.
+design: >-
+  Two floating accumulators start x,y grid spacings below 2^(e+1).
+  A adds three quarters of a spacing to the first, C to the second,
+  B to both. Return whether any value moved. During calibration only,
+  expose u=2x+3y and v=u^2+x+y computed from the remaining distances.
+  Binary64 e=0. Reset for each word. Left observes AAAAA and BBBBB
+  from (19,9), right BBBBB and CCCCC from (9,19). The solver gets only
+  labelled before and after readings and move bits. The shared origin
+  maps to zero. A candidate balance is an integer combination of
+  u,v,u^2,uv,v^2 with coefficients -5 through 5. Require nonnegative
+  observed values, a constant decrement of zero or one per command,
+  at least one active command and coverage of every command by the
+  selected family. Enumerate candidates, then minimize family size.
+  Independently solve the response equations using exact elimination.
+  Freeze coordinates and predictions before fresh motion. Use only
+  initial sensor readings, words and the stated boundary law. No refit.
+  For transfer cross widths 32,64 and exponents -60,0,60 with starts
+  (6,7),(7,6),(11,17),(23,13),(31,31),(127,193). At each use
+  A^(x+2) C^(y+2), C^(y+2) A^(x+2), B^(max(x,y)+2),
+  (ACB)^(max(x,y)+2), A^x B^(y+2) and C^y B^(x+2).
+  Also include a common word (ABCACB)^100 at every start to control
+  for information in word lengths. Preserve the stated order.
+metrics:
+  - Private and joint candidate counts, minimum covers, signature agreement, linear ablation and method agreement.
+  - Calibration misses, traces and bits wrong, first-zero indices and zeros followed later by a move for each setting.
+  - Always-move, pooled sum spending one unit per command, atomic all-or-none and one-unit-reserve controls. Mask initial readings on the common word.
+analysis_plan: >-
+  Require no zero in calibration, private ambiguity, a unique two-coordinate
+  joint minimum, no affine cover and agreement of both constructions.
+  Require zero joint forecast errors, observed stalls followed by moves,
+  and errors on every baseline across the panel. Lean must verify
+  identification, a limitation of single monotone balances, the boundary
+  ambiguity and the link to the richer predictive dynamics. A valid
+  failure refutes. Missing data, an instrument discrepancy or incomplete
+  proof is inconclusive. The supplied rule is independent saturation at
+  zero, reporting the disjunction of successful component moves.
+stop_conditions:
+  - One calibration batch and one transfer batch. Freeze prior to transfer. Keep first outputs on failure. Do not revise splits or grammar.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-30'
+  limitation_origin: unknown
+  notes: >-
+    Both methods share authorship. Transfer words may reveal distances,
+    so the predictor must stream commands without lookahead. No claim
+    of unrestricted language invention or independent replication.

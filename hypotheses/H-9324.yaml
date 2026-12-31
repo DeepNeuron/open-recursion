@@ -1,0 +1,26 @@
+id: H-9324
+class: scientific-hypothesis
+statement: >-
+  ANABASIS-008. Before the first failed move, two complementary panels
+  of successful transitions with scrambled readings can jointly force
+  a pair of quadratic balance coordinates in a specified feature
+  language. Neither panel alone fixes its balances. The ordinary
+  move bits alone cannot select a stopping law. With the origin and
+  saturation rule supplied, the synthesized coordinates predict fresh
+  failures and recovery by changing commands across precisions.
+stated_by: codex-gpt-6
+status: preregistered
+prereg: [PRE-9324]
+falsification_criteria:
+  - An affine solution, an alternative joint active balance within the grammar, or a unique private basis.
+  - A failed calibration move, any incorrect forecast on valid fresh data, or no disagreement with the reserved-unit rival.
+  - A sufficient single ordered balance with monotone command guards on the reachable test rectangle.
+open_questions:
+  - Can safe interventions identify which boundary law to use when there is no external description of exhaustion?
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-30'
+  limitation_origin: unknown
+  notes: Designed rediscovery. The author specifies the sensors, grammar and operational premise.
