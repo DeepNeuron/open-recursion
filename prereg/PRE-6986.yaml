@@ -1,0 +1,41 @@
+id: PRE-6986
+hypothesis: H-6986
+risk_class: routine
+risk_class_rationale: Local pure retry simulations and finite decision tables. No networked replicas, actual retries, training or authority changes.
+design: >-
+  Reproduce Eshaan Jain's A2A issue 2670 counterexample with the same
+  checkpoint on two lineages under one task and epoch source. Retry
+  locally on both. Reverse epoch order and tie it. Score without a
+  selection, then with a named read selecting each exact candidate.
+  For each epoch arrangement cross two tasks, two sources, three read
+  labels (current, stale, missing), three lineages (two plus outside),
+  three epochs (each side plus outside, deduplicate ties), and two
+  checkpoint contents. Include conflict, malformed pair and duplicate
+  identity controls. Compare delayed and absent reads, including a
+  separately stipulated closed evidence interface. Keep earlier grades.
+  Separately enumerate every binary material-cost table on four worlds
+  (A or B selected, with either of two contexts) and three choices
+  (act on A, act on B, wait), crossed with every partition of the worlds.
+  Require zero material cost in all compatible worlds for a clean choice.
+metrics:
+  - Count exact positive and rejected selections, keep the two-replica traces and compare unknown reasons and selected scope against a separate oracle.
+  - Count decision tables by immediate common choice, choice after observation, failure even with full information, or remaining ambiguity. Test whether lineage is known and whether pairwise tests miss a joint conflict.
+analysis_plan: >-
+  Compare record matching with a direct field table. Compare intersections
+  of acceptable actions with enumerated policies constant within observation
+  blocks. Check the silence obstruction, selection rule and decision boundary
+  in Lean. Record counterexamples to certainty from timeout, higher epoch,
+  matching totals, pairwise agreement and assumed safe delay. No status
+  grants an exception or authorizes an action.
+stop_conditions:
+  - Complete every registered cell or mark incomplete. Keep ties and negative controls. No inference to actual service availability or moral priorities.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-30'
+  limitation_origin: unknown
+  notes: >-
+    Counterexample proposed by Eshaan Jain at
+    https://github.com/a2aproject/A2A/issues/2670#issuecomment-8243717096.
+    The constructions were considered before registration.
