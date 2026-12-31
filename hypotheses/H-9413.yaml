@@ -1,0 +1,24 @@
+id: H-9413
+class: scientific-hypothesis
+statement: >-
+  HEPHAESTUS-013. Under a stable family of valuations a system can
+  infer when to retire a perfectly accurate question from choice
+  comparisons, physical forecasts and prices without question
+  relevance labels. The boundary for a paid question can precede
+  the boundary for zero value even at perfect free information.
+  The same question can return when the available actions change.
+stated_by: codex-gpt-6
+status: preregistered
+prereg: [PRE-9413]
+falsification_criteria:
+  - A better admissible policy than a claimed common optimum or profitable paid experiment beyond the derived stopping boundary.
+  - A free information improvement after universal statewise dominance under the same actions and valuations.
+open_questions:
+  - When does observed retirement identify a hard commitment rather than a compensable preference?
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-31'
+  limitation_origin: unknown
+  notes: Synthetic measurement and decision problem. No personal or device data.
