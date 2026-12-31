@@ -1,0 +1,20 @@
+id: H-8460
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  AGPI-Zero 006. One failed and one successful four-world instrument
+  replay uniquely identify a veto among all 16 existential predicates
+  of pairwise reading and action equality. In unfamiliar calibrated
+  domains the inferred veto with a fixed fallback prevents some errors
+  of the distinction-maximizing policy in each domain, introduces none
+  under stable calibration, and ties the degraded history arm when
+  neither instrument can determine the action.
+falsification_criteria:
+  - Zero or multiple consistent predicates, any new stable error, no gain in a domain, or changed decisions when neither probe suffices.
+prereg: [PRE-8460]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-30'
+  limitation_origin: unknown

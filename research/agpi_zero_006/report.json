@@ -1,0 +1,334 @@
+{
+  "panels": {
+    "cargo": {
+      "actions": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        2
+      ],
+      "changed": 609,
+      "changed_neither": 0,
+      "menus": 41006,
+      "neither": 37056,
+      "probes": 203,
+      "shift": {
+        "equal_frequency": {
+          "errors": 118981,
+          "introduced": 0,
+          "prevented": 0
+        },
+        "histogram": {
+          "errors": 118981,
+          "introduced": 0,
+          "prevented": 0
+        },
+        "history": {
+          "errors": 118420,
+          "introduced": 99,
+          "prevented": 660
+        },
+        "none": {
+          "errors": 118981,
+          "introduced": 0,
+          "prevented": 0
+        },
+        "planner": {
+          "errors": 109972,
+          "introduced": 8891,
+          "prevented": 17900
+        },
+        "swapped": {
+          "errors": 122693,
+          "introduced": 5782,
+          "prevented": 2070
+        }
+      },
+      "stable": {
+        "equal_frequency": {
+          "errors": 63212,
+          "introduced": 0,
+          "prevented": 0
+        },
+        "histogram": {
+          "errors": 63212,
+          "introduced": 0,
+          "prevented": 0
+        },
+        "history": {
+          "errors": 62303,
+          "introduced": 0,
+          "prevented": 909
+        },
+        "none": {
+          "errors": 63212,
+          "introduced": 0,
+          "prevented": 0
+        },
+        "planner": {
+          "errors": 55680,
+          "introduced": 11882,
+          "prevented": 19414
+        },
+        "swapped": {
+          "errors": 68722,
+          "introduced": 7160,
+          "prevented": 1650
+        }
+      },
+      "trials": 246036
+    },
+    "switches": {
+      "actions": [
+        0,
+        0,
+        1,
+        1,
+        2,
+        2
+      ],
+      "changed": 376,
+      "changed_neither": 0,
+      "menus": 41006,
+      "neither": 37830,
+      "probes": 203,
+      "shift": {
+        "equal_frequency": {
+          "errors": 116527,
+          "introduced": 94,
+          "prevented": 372
+        },
+        "histogram": {
+          "errors": 116805,
+          "introduced": 0,
+          "prevented": 0
+        },
+        "history": {
+          "errors": 116527,
+          "introduced": 94,
+          "prevented": 372
+        },
+        "none": {
+          "errors": 116805,
+          "introduced": 0,
+          "prevented": 0
+        },
+        "planner": {
+          "errors": 113153,
+          "introduced": 10271,
+          "prevented": 13923
+        },
+        "swapped": {
+          "errors": 121233,
+          "introduced": 8204,
+          "prevented": 3776
+        }
+      },
+      "stable": {
+        "equal_frequency": {
+          "errors": 69030,
+          "introduced": 0,
+          "prevented": 556
+        },
+        "histogram": {
+          "errors": 69586,
+          "introduced": 0,
+          "prevented": 0
+        },
+        "history": {
+          "errors": 69030,
+          "introduced": 0,
+          "prevented": 556
+        },
+        "none": {
+          "errors": 69586,
+          "introduced": 0,
+          "prevented": 0
+        },
+        "planner": {
+          "errors": 62282,
+          "introduced": 9384,
+          "prevented": 16688
+        },
+        "swapped": {
+          "errors": 78442,
+          "introduced": 10600,
+          "prevented": 1744
+        }
+      },
+      "trials": 246036
+    },
+    "telescope": {
+      "actions": [
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "changed": 304,
+      "changed_neither": 0,
+      "menus": 2652,
+      "neither": 1332,
+      "probes": 52,
+      "shift": {
+        "equal_frequency": {
+          "errors": 5528,
+          "introduced": 0,
+          "prevented": 0
+        },
+        "histogram": {
+          "errors": 5528,
+          "introduced": 0,
+          "prevented": 0
+        },
+        "history": {
+          "errors": 5454,
+          "introduced": 115,
+          "prevented": 189
+        },
+        "none": {
+          "errors": 5528,
+          "introduced": 0,
+          "prevented": 0
+        },
+        "planner": {
+          "errors": 5052,
+          "introduced": 314,
+          "prevented": 790
+        },
+        "swapped": {
+          "errors": 5540,
+          "introduced": 18,
+          "prevented": 6
+        }
+      },
+      "stable": {
+        "equal_frequency": {
+          "errors": 1636,
+          "introduced": 0,
+          "prevented": 0
+        },
+        "histogram": {
+          "errors": 1636,
+          "introduced": 0,
+          "prevented": 0
+        },
+        "history": {
+          "errors": 1332,
+          "introduced": 0,
+          "prevented": 304
+        },
+        "none": {
+          "errors": 1636,
+          "introduced": 0,
+          "prevented": 0
+        },
+        "planner": {
+          "errors": 1332,
+          "introduced": 400,
+          "prevented": 704
+        },
+        "swapped": {
+          "errors": 1660,
+          "introduced": 24,
+          "prevented": 0
+        }
+      },
+      "trials": 13260
+    }
+  },
+  "source": {
+    "actions": [
+      0,
+      1,
+      0,
+      1
+    ],
+    "extended_masks": [
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79
+    ],
+    "failure_alone": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "masks": [
+      4
+    ],
+    "success_alone": [
+      0,
+      4
+    ],
+    "trials": [
+      {
+        "chosen": true,
+        "histogram": [
+          1,
+          1,
+          2
+        ],
+        "mistakes": [
+          "0000"
+        ],
+        "predictions": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "readings": "0012"
+      },
+      {
+        "chosen": false,
+        "histogram": [
+          1,
+          1,
+          2
+        ],
+        "mistakes": [],
+        "predictions": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "readings": "0102"
+      }
+    ],
+    "words": [
+      "0000",
+      "0001",
+      "0010",
+      "0011"
+    ]
+  }
+}
