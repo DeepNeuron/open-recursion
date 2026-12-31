@@ -1,0 +1,36 @@
+id: PRE-6841
+hypothesis: H-6841
+risk_class: routine
+risk_class_rationale: >-
+  Finite synthetic archives, proof and offline enumeration only. No live
+  decisions, personal records, training or autonomous change.
+design: >-
+  Eight equally weighted cases. The custodian sees which records match,
+  never a future target. Available artefacts are the 35 balanced binary
+  columns modulo complementation (bit 7 zero). Preserve a subset without
+  recoding. After any announced loss the successor can apply one common
+  binary action per surviving joint cell with exact future calibration.
+  No sample ID at decision time. Enumerate all subsets of sizes zero
+  through three and all 256 binary target tables. Compare worst case
+  separately at minority counts zero through four. The primary objective
+  uses balanced targets, two credits per avoided error relative to a
+  calibrated constant, one credit per retained mark paid before erasure.
+  Compare no loss and at most one whole-mark erasure. No probabilities.
+metrics:
+  - Compare Lean capacity bounds and explicit Python worst errors per subset and minority count. Count strict net wins, ties and losses, their best scores and witnesses at both erasure budgets.
+  - Count three-mark wins with all proper subsets at zero guaranteed gross gain before loss. Contrast a shared failure of all marks.
+  - For each of the two possible pair cell profiles exhaust all menus of binary decoders, measuring minimum menu size for a positive balanced guarantee and for the full guarantee.
+  - Test no later calibration, an unaligned signal, a constant future, nonuniform exposure and free recoding. Preserve null and negative results.
+analysis_plan: >-
+  Prove a sharp worst-error formula in Lean, including an attaining
+  assignment at the level of cell counts. Separate the order of curator,
+  task and decoder decisions. Cross-check the balanced short-message
+  guarantee. Report aggregate counts as finite design results only.
+stop_conditions:
+  - Exhaust the registered subsets, targets and pair menus. Label any supplementary analysis.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-31"
+  limitation_origin: unknown

@@ -1,0 +1,22 @@
+id: H-6841
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  PARALLAX XXI. A custodian can certify a positive worst-case option
+  value from anonymous class sizes alone under a known prevalence and
+  later calibrated use. For balanced binary tasks the guaranteed number
+  of mistakes avoided over no record equals half the number of odd cells
+  in the retained joint partition. Balanced marks can be worthless alone
+  under this criterion yet jointly pay for storage even after any one
+  of three marks disappears.
+falsification_criteria:
+  - A disagreement between explicit target enumeration and the capacity formula refutes the panel implementation claim.
+  - Absence of a strictly profitable three-mark archive under one erasure refutes the separation prediction.
+  - An odd cell failing to secure a strict balanced gain with a choice between two precommitted complementary decoders refutes that sufficiency claim.
+prereg: [PRE-6841]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-31"
+  limitation_origin: unknown
