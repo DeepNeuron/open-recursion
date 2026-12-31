@@ -1,0 +1,95 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One bad answer · AGPI-Zero 003</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f6f0;color:#133d3e;font:16px/1.55 system-ui,sans-serif}
+main{max-width:910px;margin:auto;padding:28px 5%}header,nav,.spread,.legend{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+header{letter-spacing:.1em;font:600 12px monospace;text-transform:uppercase;border-bottom:1px solid #99b6ae;padding-bottom:14px}
+h1{font:normal clamp(41px,6vw,69px)/1.06 Georgia,serif;letter-spacing:-.045em;margin:24px 0 14px}
+h2{font-size:18px;margin:0}p{margin:7px 0 16px;max-width:690px}
+button,select{font:inherit;color:inherit;border:1px solid #9cb6ae;border-radius:7px;padding:8px 12px;background:#fffef8;cursor:pointer;max-width:100%}select{height:44px;padding:4px 8px;font:16px/24px Arial,sans-serif;appearance:none;padding-right:25px}button[aria-pressed=true]{color:white;background:#174b4d}nav{justify-content:start;margin:17px 0}
+section{border-top:1px solid #b6c8bf;margin-top:20px;padding-top:16px}
+input{width:100%;accent-color:#167270}
+#strip{display:grid;grid-template-columns:repeat(14,1fr);gap:4px;margin:15px 0}
+.tile{display:grid;place-items:center;aspect-ratio:1;position:relative;background:#d4e7dc;font:600 16px monospace;border-radius:4px}
+.tile sup{position:absolute;top:1px;left:3px;font-size:10px;font-weight:400}
+.check{background:#1f5352;color:white}.again{background:#d9e2f4;color:#264379}.fault{background:#f8ad90;color:#622918}.legend{justify-content:start;font-size:13px}.legend span{padding:3px 7px;border-radius:4px}
+#summary{font:normal 31px/1.3 Georgia,serif;margin-top:12px}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:left;border-bottom:1px solid #cfdbd2;padding:8px 4px}
+small{color:#456465;display:block;margin:15px 0}
+@media(max-width:660px){#strip{grid-template-columns:repeat(7,1fr)}.tile{font-size:15px}.tile sup{font-size:9px}main{padding-top:17px}button{font-size:14px;padding:7px}td,th{font-size:13px}}
+</style>
+<main>
+<header><span>Open Recursion</span><span>AGPI-Zero 003 / PRE-8454</span></header>
+<h1>One bad answer</h1>
+<p>Can a checker make a repair without breaking a correct sum if one reply is wrong? Choose a frozen table, then interfere with the feedback.</p>
+<label>Starting table &nbsp;<select id="table"><option value="11001110100101101001011110011001">Seed 0 · four errors ▾</option><option value="01100110100101101001011010011001">Exact control ▾</option></select></label>
+<nav><button id="clean">Honest</button><button id="bit">Lie on a bit</button><button id="seal">Lie on a check</button><button id="double">Two lies</button></nav>
+<div class="spread"><label for="pos">Position of first false reply</label><b id="which"></b></div>
+<input type="range" id="pos" min="0" max="38" value="3" step="1">
+<section aria-live="polite">
+<h2>What the diagnostic asked</h2>
+<div id="strip"></div>
+<div class="legend"><span style="background:#d4e7dc">B · bit</span><span class="check">C · check</span><span class="again">R · reread</span><span class="fault">False reply</span></div>
+<div id="summary"></div><p id="reason"></p>
+<table><thead><tr><th>Measure</th><th>Before</th><th>After</th></tr></thead><tbody id="metrics"></tbody></table>
+</section>
+<section><h2>Why a second lie matters</h2>
+<p>The diagnostic asks about one more low bit at a time. A batch stays tentative until a separate check approves the whole prefix. A rejection means the single lie has happened. The diagnostic can reread from that batch onward.</p>
+<p>Try the exact control with two lies. The first changes the last bit. The second falsely confirms it. Even 0 + 0 is now wrong.</p>
+<small>This is an offline simulation of fixed decisions. The verifier knows the reference sum. The mathematical guarantee assumes at most one inverted reply across the entire session. The 41-call limit applies to the registered recovery policy.</small>
+</section></main>
+<script>
+const $=id=>document.getElementById(id),gold='01100110100101101001011010011001';
+const A=93378399,B=840665463,mod=n=>2**n;
+function solve(t,a,b){
+ let h=0,v=0;
+ for(let i=0;i<4;i++){let p=2*((a>>i)&1)+((b>>i)&1),z=+t[4*h+p];h=2*p+z;v+=z*mod(i)}
+ return v;
+}
+function good(t){
+ let c=0;
+ for(let a=0;a<8;a++)for(let b=0;b<8;b++)c+=Number(solve(t,a,b)===a+b);
+ return c;
+}
+function render(faults){
+ let word=0,h=0,accepted=[],calls=[],rejected=0;
+ const t=$('table').value;
+ function ask(n,v,type){
+  const lie=faults.includes(calls.length+1);
+  calls.push({type,lie});
+  return ((A+B)%mod(n)===v)!==lie;
+ }
+ function read(s,e,type){
+  for(let i=s;i<e;i++){
+   const p=2*((A>>>i)&1)+((B>>>i)&1),k=4*h+p,g=+t[k];
+   const z=ask(i+1,word+g*mod(i),type)?g:1-g;
+   word+=z*mod(i); h=2*p+z; accepted.push([k,z]);
+  }
+ }
+ for(const [j,n] of [8,7,6,5,4,2].entries()){
+  const s=accepted.length,old=word,prior=h;
+  read(s,s+n,'B');
+  if(!ask(s+n,word,'C')){
+   rejected=j+1;accepted.length=s;word=old;h=prior;read(s,32,'R');break;
+  }
+ }
+ const end=t.split('');for(const [k,z] of accepted)end[k]=String(z);
+ const result=end.join(''), wrong=x=>[...x].filter((z,k)=>gold[k]!==z).length;
+ $('which').textContent=faults.length?faults.join(' and '):'None';
+ $('strip').innerHTML=calls.map(({type,lie},i)=>'<span class="tile '+(lie?'fault':type==='C'?'check':type==='R'?'again':'')+'"><sup>'+(i+1)+'</sup>'+type+'</span>').join('');
+ $('summary').textContent=calls.length+' calls · '+(result===gold?'exact table':'incorrect table');
+ $('reason').textContent=rejected?'Check '+rejected+' rejected the batch. Its tentative answers were discarded. All remaining questions got honest replies.':faults.length?'Two replies were inverted. The last check approved an incorrect bit.':'All six checks passed. Every answer was honest.';
+ $('metrics').innerHTML=[['Wrong decisions',wrong(t),wrong(result)],['Correct sums out of 64',good(t),good(result)],['Answer to 0 + 0',solve(t,0,0),solve(result,0,0)]].map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('');
+ const mode=faults.length===2?'double':!faults.length?'clean':calls[faults[0]-1].type==='C'?'seal':'bit';
+ for(const id of ['clean','bit','seal','double'])$(id).setAttribute('aria-pressed',String(mode===id));
+ return [calls.length,result,good(result)];
+}
+let active=[3];
+function choose(fs){active=fs;$('pos').value=fs[0]||0;render(fs)}
+$('pos').oninput=e=>choose(+e.target.value?[+e.target.value]:[]);
+$('table').onchange=()=>render(active);
+$('clean').onclick=()=>choose([]);$('bit').onclick=()=>choose([3]);
+$('seal').onclick=()=>choose([9]);$('double').onclick=()=>choose([37,38]);
+choose(active);
+</script></html>
