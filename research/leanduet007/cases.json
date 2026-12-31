@@ -1,0 +1,116 @@
+[
+  {
+    "glyph": {
+      "glyph_id": "P",
+      "source": "Orbit",
+      "mask": 165,
+      "provenance": "VI/Orbit:p"
+    },
+    "target": 0,
+    "context": null,
+    "possible": [
+      false,
+      true
+    ],
+    "examples": {
+      "0": [
+        true,
+        "A"
+      ],
+      "3": [
+        false,
+        "BAA"
+      ]
+    },
+    "missing": [],
+    "response": false,
+    "counterexamples": [
+      0
+    ],
+    "status": "unresolved",
+    "review": true
+  },
+  {
+    "glyph": {
+      "glyph_id": "P",
+      "source": "Orbit",
+      "mask": 165,
+      "provenance": "VI/Orbit:p"
+    },
+    "target": 0,
+    "context": null,
+    "possible": [
+      false,
+      true
+    ],
+    "examples": {
+      "0": [
+        true,
+        "A"
+      ],
+      "3": [
+        false,
+        "BAA"
+      ]
+    },
+    "missing": [
+      0
+    ],
+    "response": false,
+    "counterexamples": [
+      0
+    ],
+    "status": "incomplete",
+    "review": true
+  },
+  {
+    "glyph": {
+      "glyph_id": "P",
+      "source": "Orbit",
+      "mask": 165,
+      "provenance": "VI/Orbit:p"
+    },
+    "target": 0,
+    "context": 1,
+    "possible": [
+      true
+    ],
+    "examples": {
+      "0": [
+        true,
+        "A"
+      ]
+    },
+    "missing": [],
+    "response": false,
+    "counterexamples": [
+      0
+    ],
+    "status": "true",
+    "review": true
+  },
+  {
+    "glyph": {
+      "glyph_id": "P",
+      "source": "Orbit",
+      "mask": 165,
+      "provenance": "VI/Orbit:p"
+    },
+    "target": 0,
+    "context": 0,
+    "possible": [
+      false
+    ],
+    "examples": {
+      "3": [
+        false,
+        "BAA"
+      ]
+    },
+    "missing": [],
+    "response": false,
+    "counterexamples": [],
+    "status": "false",
+    "review": false
+  }
+]
