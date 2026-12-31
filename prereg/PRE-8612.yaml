@@ -1,0 +1,30 @@
+id: PRE-8612
+hypothesis: H-8612
+risk_class: routine
+risk_class_rationale: >-
+  Offline finite enumeration and proofs about ideal simulated periodic
+  signals. No learning system, external action or training infrastructure.
+design: >-
+  Freeze research/sovereign_012/menu.json before counting. Group all
+  rotation classes by period length and all one- and two-tap counts.
+  For each distinct ambiguous pair supply the two rival scenes to a
+  finite instrument search. Withhold the actual scene and phase.
+  Compose delay arms, conjunction and integrated readout. Find the first
+  separating design under the menu order. Compare fixed delays 0,1,2.
+evaluation_data_sha256: ecf85a1724ae2c4b70ecad8edad62553c2cc40a26036b33566b7b29a8c84e380
+metrics:
+  - Rotation classes, ambiguous groups and pairs, minimum taps, fixed baseline hits, distinct full-turn counts, correct verdicts and abstentions by phase, negative controls.
+analysis_plan: >-
+  Exhaust both possible scenes and all unknown start phases for each
+  ambiguous pair. Verify with direct per-tick evaluation, check smaller
+  widths and retain the first witness at each width. Lean checks the
+  conditional impossibility under the old interface and concrete minimum
+  width examples. No claim about learned generalization or real hardware.
+stop_conditions:
+  - Complete the menu with no tuning and record any exceptions.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-30'
+  limitation_origin: unknown

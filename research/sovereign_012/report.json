@@ -1,0 +1,167 @@
+{
+  "totals": {
+    "classes": 8900,
+    "groups": 3389,
+    "pairs": 5938,
+    "separated": 5938,
+    "baseline": 1256,
+    "marginOne": 5674,
+    "correct": 179816
+  },
+  "widths": {
+    "3": 5932,
+    "4": 6
+  },
+  "examples": {
+    "3": {
+      "a": "001011",
+      "b": "001101",
+      "old": [
+        3,
+        1,
+        1,
+        2,
+        1,
+        1
+      ],
+      "taps": [
+        0,
+        1,
+        3
+      ],
+      "counts": [
+        1,
+        0
+      ]
+    },
+    "4": {
+      "a": "000100111011",
+      "b": "000110111001",
+      "old": [
+        6,
+        3,
+        2,
+        3,
+        4,
+        3,
+        0,
+        3,
+        4,
+        3,
+        2,
+        3
+      ],
+      "taps": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "counts": [
+        0,
+        1
+      ]
+    }
+  },
+  "byLength": {
+    "6": {
+      "classes": 14,
+      "groups": 1,
+      "pairs": 1,
+      "separated": 1,
+      "baseline": 0,
+      "marginOne": 1,
+      "correct": 12
+    },
+    "7": {
+      "classes": 20,
+      "groups": 2,
+      "pairs": 2,
+      "separated": 2,
+      "baseline": 0,
+      "marginOne": 2,
+      "correct": 28
+    },
+    "8": {
+      "classes": 36,
+      "groups": 7,
+      "pairs": 7,
+      "separated": 7,
+      "baseline": 1,
+      "marginOne": 7,
+      "correct": 112
+    },
+    "9": {
+      "classes": 60,
+      "groups": 14,
+      "pairs": 14,
+      "separated": 14,
+      "baseline": 0,
+      "marginOne": 14,
+      "correct": 252
+    },
+    "10": {
+      "classes": 108,
+      "groups": 29,
+      "pairs": 39,
+      "separated": 39,
+      "baseline": 9,
+      "marginOne": 39,
+      "correct": 780
+    },
+    "11": {
+      "classes": 188,
+      "groups": 62,
+      "pairs": 62,
+      "separated": 62,
+      "baseline": 0,
+      "marginOne": 62,
+      "correct": 1364
+    },
+    "12": {
+      "classes": 352,
+      "groups": 125,
+      "pairs": 189,
+      "separated": 189,
+      "baseline": 46,
+      "marginOne": 186,
+      "correct": 4536
+    },
+    "13": {
+      "classes": 632,
+      "groups": 250,
+      "pairs": 268,
+      "separated": 268,
+      "baseline": 8,
+      "marginOne": 264,
+      "correct": 6968
+    },
+    "14": {
+      "classes": 1182,
+      "groups": 435,
+      "pairs": 765,
+      "separated": 765,
+      "baseline": 185,
+      "marginOne": 733,
+      "correct": 21420
+    },
+    "15": {
+      "classes": 2192,
+      "groups": 890,
+      "pairs": 1284,
+      "separated": 1284,
+      "baseline": 152,
+      "marginOne": 1248,
+      "correct": 38520
+    },
+    "16": {
+      "classes": 4116,
+      "groups": 1574,
+      "pairs": 3307,
+      "separated": 3307,
+      "baseline": 855,
+      "marginOne": 3118,
+      "correct": 105824
+    }
+  }
+}
