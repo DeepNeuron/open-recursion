@@ -1,0 +1,63 @@
+id: RES-9331
+prereg: PRE-9331
+status: reported
+outcome: supports
+summary: >-
+  ANABASIS-015. All 17792 stable decisions agreed with a separate
+  closure evaluator. The two trees averaged 3.75 queries against
+  six fixed. Both worst cases were six. Of 9496 approvals, 7392
+  occurred before complete identification and 7212 left distinct
+  languages possible. Separate-operation audits gave 1352 unsafe
+  approvals among 10848. Union and parity passed individually and
+  failed jointly on all 278 deletions. Expansion to their composition
+  defeats every real omission. The stability premise is supplied.
+  Equal empty supports accounted for 684 approvals. A post-panel
+  diagnostic found 6670 early approvals with nonempty support in
+  every live language. Lean checked the licensing criterion, positive
+  and negative bounds, composition witness, both trees and 278
+  decision profiles against the computed language extensions.
+reproduction:
+  command: bash research/anabasis015/check.sh
+  environment: Linux x86-64, Python 3.12 standard library, Lean 4.19.0 Std.
+  artifacts:
+    - path: research/anabasis015/Composition.lean
+      sha256: a4d14e817f222fb05a80241dff0718ad0182a64117019b4172f23726c8f33169
+    - path: research/anabasis015/License.lean
+      sha256: c79f2c4d9f7ab347acea805f4332c4318f03db5be45863947656ce4e8c61475f
+    - path: research/anabasis015/README.md
+      sha256: edb1e07ac92b7c3d6620c7b31a8c4815c64d4e5e8d72c52b1e62f0ca7f8cbd75
+    - path: research/anabasis015/check.sh
+      sha256: 19ea3e579dc1c01fe6c6c040b56669aebef69e734a3bbbb8ffe6e7862305cc52
+    - path: research/anabasis015/extract.py
+      sha256: ca0f18a9d969ac631386a5647583f8580bac9d3e9774179a4d0b629a58730ed0
+    - path: research/anabasis015/frozen.json
+      sha256: 86c03c0fc5b93645480ff58b0b2c2b04637eb82a9cdffc231b93cb1722985c40
+    - path: research/anabasis015/link.py
+      sha256: 5c32ba7f6ccfd3bea0d7ced0770f3147bb06c06541d25568df805bec7a92668e
+    - path: research/anabasis015/policy.py
+      sha256: 194c1509afc5672354219dfbc0e6dd08d14ad617268d2935a65e0e140dd8eb4d
+    - path: research/anabasis015/proposals.txt
+      sha256: 26a25a033a266b7a54c39d56b82dcee68f9cdf5db2e1fab13a52d8ff9127f59a
+    - path: research/anabasis015/report.json
+      sha256: d00a034a4d5b14b681a7fe4f25d6c1b0f15e36c8b43db2a6cc7a35ae358044ec
+    - path: research/anabasis015/sensitivity.json
+      sha256: 49928379b4faa4edeabab1a76759fd7e18cc60bd3cda66cef6b098ce5c0e8cef
+    - path: research/anabasis015/sensitivity.py
+      sha256: e87db800a065d62b75adcb714d21fbae9b01bafd530536e4d934d34c96e5daf3
+    - path: research/anabasis015/verify.py
+      sha256: f66d3caff59d57c730fc4a773fcb8a4d05372fd0ddb2d8bddcc7935e763bfa15
+    - path: tests/test_anabasis015.py
+      sha256: ea9ebc97168595662f9407ca8d4a3478cfc284dc9f3f6d55f6fb16c19a5f10ff
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-31'
+  limitation_origin: unknown
+  notes: >-
+    Registration 00e4403efc736401b61d8bd1c90d5aa383f28498.
+    Freeze 9e09269e2b5c8dbdd000d10f1396c2d44e4b41e5.
+    Same author. Independent replication open. No deletion of real
+    evidence. Reliable interventions and a stable upper bound on
+    future languages are assumptions, not empirical conclusions.
