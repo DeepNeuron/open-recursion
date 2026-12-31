@@ -1,0 +1,70 @@
+{
+  "programs": [
+    "idle",
+    "flush",
+    "rearm",
+    "flush then rearm",
+    "rearm then flush"
+  ],
+  "pooled_budget": 3271,
+  "correct_minimum_or_empty_at_least": 0.9503641569181716,
+  "meets_target": true,
+  "false_credits": 0,
+  "surviving_cheaper_tails": [
+    0,
+    0
+  ],
+  "intermittent_idle_endorsement": 0.6681496322450126,
+  "separate_blocks": {
+    "blocks": [
+      {
+        "program": "idle",
+        "fee": 0,
+        "singles": 1,
+        "pairs": 98,
+        "cost": 790,
+        "worst_miss": 0.04952859790296275
+      },
+      {
+        "program": "flush",
+        "fee": 1,
+        "singles": 1,
+        "pairs": 98,
+        "cost": 889,
+        "worst_miss": 0.04952859790296275
+      },
+      {
+        "program": "rearm",
+        "fee": 2,
+        "singles": 1,
+        "pairs": 98,
+        "cost": 988,
+        "worst_miss": 0.04952859790296275
+      },
+      {
+        "program": "flush then rearm",
+        "fee": 3,
+        "singles": 1,
+        "pairs": 98,
+        "cost": 1087,
+        "worst_miss": 0.04952859790296275
+      },
+      {
+        "program": "rearm then flush",
+        "fee": 3,
+        "singles": 1,
+        "pairs": 98,
+        "cost": 1087,
+        "worst_miss": 0.04952859790296275
+      }
+    ],
+    "minimum": 4841,
+    "all_pair": 4851,
+    "all_full": 7821,
+    "endpoint_cases": 512,
+    "all_frozen_cases": 16,
+    "worst_miss": 0.04952859790296275,
+    "guarantee": true,
+    "intermittent_endorsement": 0.7754717717311637
+  }
+}
