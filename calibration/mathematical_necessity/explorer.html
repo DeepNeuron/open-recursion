@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Geometry of Mathematical Necessity</title>
+<style>
+:root{color-scheme:dark;--ink:#f7f1de;--teal:#76ead4;--gold:#ffbf70;--muted:#b0c3c9;--edge:#2b434b}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 72% 0,#153c43,transparent 48%),#081319;color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{width:min(960px,92%);margin:32px auto 60px}
+header,footer,.bar,.controls{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header,footer{font:12px ui-monospace,monospace;letter-spacing:.07em}
+a{color:var(--teal);text-underline-offset:4px}
+h1,h2{font-family:Georgia,serif;line-height:1.05;font-weight:400}
+h1{font-size:clamp(34px,6vw,68px);margin:36px 0 18px;letter-spacing:-.035em}
+h2{font-size:clamp(27px,4vw,36px);margin:8px 0 16px}
+p{color:var(--muted);margin:10px 0 18px;max-width:720px}
+button,select,input{border:1px solid var(--edge);border-radius:9px;padding:12px;color:var(--ink);background:#14282f;font:inherit;font-size:15px}
+button,select{cursor:pointer}select{height:46px;padding:4px 12px}
+button:hover{border-color:var(--teal)}
+.primary{color:#0a1d20;background:var(--teal);font-weight:650}
+article,details{background:#0e1e24;border:1px solid var(--edge);border-radius:18px;padding:clamp(15px,3vw,28px);margin:14px 0}
+.box{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:center}
+.stage{border:1px solid var(--edge);border-radius:13px;background:#08161c;overflow:hidden}
+svg{display:block;width:100%;margin:auto;max-width:460px}
+svg text{fill:var(--muted);font:14px ui-monospace,monospace;text-anchor:middle}
+small{color:var(--teal);font:12px ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}
+strong{color:var(--ink)}
+.metric{font:31px Georgia,serif;color:var(--teal);margin:8px 0}
+.controls{justify-content:start;margin:12px 0}
+input{display:block;width:100%;margin-top:6px;letter-spacing:2px}
+output{color:var(--teal)}
+.hot{color:var(--gold)}
+details{padding:18px}
+summary{cursor:pointer}
+footer{margin-top:28px}
+.grid{display:grid;grid-template-columns:repeat(11,1fr);gap:3px;max-width:650px;margin:16px auto}
+.grid span{font:clamp(10px,2vw,15px) ui-monospace,monospace;display:grid;place-items:center;min-height:27px;border-radius:4px;color:var(--muted)}
+.grid .cell{background:#20443f;color:var(--teal)}
+.grid .different{background:#493324;color:var(--gold)}
+#remaining,#word{overflow-wrap:anywhere}
+@media(max-width:700px){.box{grid-template-columns:1fr;gap:14px}main{margin-top:20px}.controls button{flex:auto}.grid{gap:2px}}
+</style>
+<main>
+<header><span>OPEN RECURSION &nbsp; / &nbsp; CAVE LAB II</span><a href="https://deepprasad.substack.com/p/what-if-we-had-never-invented-mathematics">The essay ↗</a></header>
+<h1>The Geometry of<br>Mathematical Necessity</h1>
+<p>Two switches. A single light. Can you invent a way to combine experiments when the light alone forgets what happened?</p>
+<article>
+<small>01 &nbsp; / &nbsp; A failed substitution</small>
+<h2>Is doing nothing the same as pressing B?</h2>
+<div class="box">
+<div class="stage"><svg id="scene" viewBox="0 0 380 318" role="img" aria-label="Five positions, with a light at home"></svg></div>
+<div>
+<p>A advances the beam one port. B reflects it across the home axis. You can see the wiring. The observer only sees whether the beam finishes at home.</p>
+<label>Experiment · use A and B<input id="word" maxlength="36" value="B" autocomplete="off" spellcheck="false"></label>
+<div class="controls"><button id="empty">Empty</button><button id="mirror">B</button><button id="wrap" class="primary">Put A on both sides</button></div>
+<div aria-live="polite"><div class="metric" id="result"></div><div id="effect"></div></div>
+<p>Try AA, then ABA. The middle action was invisible from home. Inside a longer experiment it decides whether the light flashes.</p>
+<div class="controls"><button id="aa">Try AA</button><button id="aba">Try ABA</button></div>
+</div>
+</div>
+</article>
+<article>
+<small>02 &nbsp; / &nbsp; Replay the proof witnesses</small>
+<h2>Identify a hidden experiment</h2>
+<p>A sealed fragment runs inside each test, with a reset between tests. You can put other actions before and after it. A square marks the hidden fragment. The ten possible effects are named by short experiments. ε means empty.</p>
+<div class="bar"><label>Probe strategy &nbsp;<select id="strategy"><option value="fixed">Fixed panel</option><option value="adaptive">Adaptive tree</option></select></label>
+<div class="controls"><button id="new">New fragment</button><button id="next" class="primary">Run next test</button></div></div>
+<div aria-live="polite">
+<div class="metric" id="progress"></div><div id="remaining"></div><p id="trace"></p><strong id="pending"></strong>
+</div>
+</article>
+<details>
+<summary>Explore the operation the observer constructed</summary>
+<p>Perform the row fragment first, then the column. The entry names an equivalent experiment. Amber means reversing the order changes the effect. Read the entire row to see why a fragment needs a reusable record.</p>
+<div class="grid" id="table"></div>
+<p>Each of the ten effects is a motion of a pentagon. A streaming observer can track five positions. A fragment that must work from any position has ten possible effects.</p>
+</details>
+<details><summary>What does the proof assume?</summary>
+<p>The sensor reports a single bit without noise. Controls have fixed effects. The observer can reset and concatenate experiments. The table is fitted to 463 binary readings. Lean checks its predictions for every finite string against that specified apparatus. Another device could change after the longest test and produce an identical discovery record.</p>
+<p>The six fixed probes are optimal when all must be chosen in advance. The adaptive tree needs at most five probes, which is also optimal. Both results concern identifying a fragment after the operation is known.</p></details>
+<footer><span>ONE BIT &nbsp; / &nbsp; 10 EFFECTS &nbsp; / &nbsp; 100 PRODUCTS</span><a href="https://github.com/DeepNeuron/open-recursion">Proofs &amp; code ↗</a></footer>
+</main>
+<script>
+const data={"table":[[0,1,2,3,4,5,6,7,8,9],[1,3,4,6,7,2,9,8,5,0],[2,5,0,8,9,1,7,6,3,4],[3,6,7,9,8,4,0,5,2,1],[4,2,1,5,0,3,8,9,6,7],[5,8,9,7,6,0,4,3,1,2],[6,9,8,0,5,7,1,2,4,3],[7,4,3,2,1,6,5,0,9,8],[8,7,6,4,3,9,2,1,0,5],[9,0,5,1,2,8,3,4,7,6]],"reps":["","a","b","aa","ab","ba","aaa","aab","baa","bab"],"light":[true,false,true,false,false,false,false,false,false,false],"atoms":{"a":1,"b":2},"panel":[["",""],["","a"],["","aa"],["a",""],["a","ba"],["a","aaa"]],"tree":[["",""],[["","a"],[["","aa"],[["","ba"],[["a","aa"],8,3],[["a",""],1,5]],[["a","a"],7,6]],[["a",""],4,9]],[["a","a"],0,2]]}
+const $=id=>document.getElementById(id), nameOf=w=>w.toUpperCase()||'ε'
+const ids=data.reps.map((_,i)=>i)
+const labels=data.reps.map(nameOf)
+function code(w){return [...w].reduce((i,k)=>data.table[i][data.atoms[k]],0)}
+function slot(w){return [...w].reduce((x,k)=>k==='a'?(x+1)%5:(5-x)%5,0)}
+function draw(){
+ const w=$('word').value.toLowerCase().replace(/[^ab]/g,'')
+ $('word').value=w.toUpperCase()
+ const state=code(w),x=slot(w),lit=data.light[state],c=lit?'#76ead4':'#ffbf70'
+ const pos=i=>[190+108*Math.sin(i*2*Math.PI/5),160-108*Math.cos(i*2*Math.PI/5)]
+ const points=ids.slice(0,5).map(pos)
+ let s='<line x1="190" y1="34" x2="190" y2="288" stroke="#356267" stroke-dasharray="5 5"/><polygon points="'+points.join(' ')+'" fill="none" stroke="#437078" stroke-width="2"/>'
+ s+='<text x="190" y="22">HOME</text>'
+ for(const [i,[px,py]] of points.entries()){
+   if(i===x)s+='<circle cx="'+px+'" cy="'+py+'" r="27" fill="'+c+'" opacity=".2"/>'
+   s+='<circle cx="'+px+'" cy="'+py+'" r="16" fill="'+(i===x?c:'#142a33')+'" stroke="#5b9193"/><text x="'+px+'" y="'+(py+5)+'" style="fill:'+(i===x?'#071419':'#cedbdd')+'">'+i+'</text>'
+ }
+ $('scene').innerHTML=s+'<text x="190" y="155" style="fill:'+c+';font-size:23px">'+(lit?'FLASH':'DARK')+'</text><text x="190" y="180">detector</text>'
+ $('result').textContent=(lit?'Flash':'Dark')+' · port '+x
+ $('result').className=lit?'metric':'metric hot'
+ $('effect').textContent='Equivalent fragment  '+labels[state]+'   ·   '+(w.split('b').length%2?'rotation':'reflection')
+}
+function set(w){$('word').value=w;draw()}
+$('word').oninput=draw;$('empty').onclick=()=>set('');$('mirror').onclick=()=>set('B')
+$('wrap').onclick=()=>{if($('word').value.length<=34)set('A'+$('word').value+'A')}
+$('aa').onclick=()=>set('AA');$('aba').onclick=()=>set('ABA')
+let hidden=8,alive,trace,tree
+function reset(){alive=ids;trace=[];tree=data.tree;statusLine()}
+function promptPair(){return $('strategy').value==='fixed'?data.panel[trace.length]:tree[0]}
+function label([l,r]){return l.toUpperCase()+'□'+r.toUpperCase()}
+function statusLine(){
+ $('progress').textContent=alive.length+' possible · '+trace.length+' tests'
+ $('remaining').textContent=alive.map(i=>labels[i]).join('  ·  ')
+ $('trace').textContent=trace.join(' / ')
+ const done=alive.length===1
+ $('pending').textContent=done?'Identified effect  '+labels[alive[0]]:'Next test  '+label(promptPair())
+ $('next').disabled=done
+}
+$('next').onclick=()=>{
+ const [l,r]=promptPair(),test=i=>slot(l+data.reps[i]+r)===0,ans=test(hidden)
+ trace.push(label([l,r])+(ans?' flash':' dark'))
+ alive=alive.filter(i=>test(i)===ans)
+ if($('strategy').value==='adaptive')tree=tree[ans?2:1]
+ statusLine()
+}
+$('strategy').onchange=reset;$('new').onclick=()=>{hidden=(hidden+1)%10;reset()}
+function cell(s,c=''){const el=document.createElement('span');el.textContent=s;el.className=c;$('table').append(el)}
+cell('→');labels.forEach(s=>cell(s))
+for(const i of ids){
+ cell(labels[i])
+ for(const j of ids)cell(labels[data.table[i][j]],data.table[i][j]===data.table[j][i]?'cell':'different')
+}
+draw();reset()
+</script>
+</html>
