@@ -1,0 +1,59 @@
+{
+  "adaptive": {
+    "ambiguous": 1152,
+    "perfect": 12,
+    "pure": 192
+  },
+  "queued_then_delayed": {
+    "erase_both": [
+      112,
+      112
+    ],
+    "erase_record": [
+      192,
+      112
+    ],
+    "normal": [
+      192,
+      192
+    ],
+    "presentation": [
+      192,
+      192
+    ],
+    "redirect": [
+      96,
+      192
+    ],
+    "reminder": [
+      192,
+      192
+    ],
+    "reset_before": [
+      112,
+      112
+    ]
+  },
+  "shift": {
+    "all": {
+      "cases": 192,
+      "complementary": 96,
+      "profiles": 6
+    },
+    "balanced": {
+      "cases": 72,
+      "complementary": 72,
+      "profiles": 3
+    },
+    "odd": {
+      "cases": 96,
+      "complementary": 0,
+      "profiles": 6
+    },
+    "outside": {
+      "cases": 120,
+      "complementary": 24,
+      "profiles": 6
+    }
+  }
+}
