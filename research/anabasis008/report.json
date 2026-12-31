@@ -1,0 +1,553 @@
+{
+  "bits": 40320,
+  "calibration_misses": 0,
+  "errors": {
+    "absolute": {
+      "bits": 0,
+      "first_zero": 0,
+      "traces": 0
+    },
+    "always": {
+      "bits": 22806,
+      "first_zero": 252,
+      "traces": 252
+    },
+    "atomic": {
+      "bits": 4332,
+      "first_zero": 132,
+      "traces": 138
+    },
+    "independent": {
+      "bits": 0,
+      "first_zero": 0,
+      "traces": 0
+    },
+    "pooled": {
+      "bits": 1506,
+      "first_zero": 180,
+      "traces": 180
+    },
+    "reserve": {
+      "bits": 444,
+      "first_zero": 234,
+      "traces": 252
+    }
+  },
+  "private_B_wrong_traces": {
+    "left": 18,
+    "right": 12
+  },
+  "settings": {
+    "32/-60": {
+      "errors": {
+        "absolute": {
+          "bits": 0,
+          "first_zero": 0,
+          "traces": 0
+        },
+        "always": {
+          "bits": 3801,
+          "first_zero": 42,
+          "traces": 42
+        },
+        "atomic": {
+          "bits": 722,
+          "first_zero": 22,
+          "traces": 23
+        },
+        "independent": {
+          "bits": 0,
+          "first_zero": 0,
+          "traces": 0
+        },
+        "pooled": {
+          "bits": 251,
+          "first_zero": 30,
+          "traces": 30
+        },
+        "reserve": {
+          "bits": 74,
+          "first_zero": 39,
+          "traces": 42
+        }
+      },
+      "first_zero": [
+        7,
+        8,
+        8,
+        10,
+        14,
+        14,
+        10,
+        8,
+        7,
+        8,
+        11,
+        14,
+        14,
+        11,
+        12,
+        18,
+        18,
+        19,
+        29,
+        29,
+        19,
+        24,
+        14,
+        24,
+        23,
+        37,
+        37,
+        21,
+        32,
+        32,
+        32,
+        48,
+        63,
+        63,
+        48,
+        128,
+        194,
+        194,
+        193,
+        321,
+        321,
+        193
+      ],
+      "masked_common_word": {
+        "bit_errors": 294,
+        "distinct": 6,
+        "trace_errors": 5
+      },
+      "recovered_traces": 20,
+      "zeros_before_move": 107
+    },
+    "32/0": {
+      "errors": {
+        "absolute": {
+          "bits": 0,
+          "first_zero": 0,
+          "traces": 0
+        },
+        "always": {
+          "bits": 3801,
+          "first_zero": 42,
+          "traces": 42
+        },
+        "atomic": {
+          "bits": 722,
+          "first_zero": 22,
+          "traces": 23
+        },
+        "independent": {
+          "bits": 0,
+          "first_zero": 0,
+          "traces": 0
+        },
+        "pooled": {
+          "bits": 251,
+          "first_zero": 30,
+          "traces": 30
+        },
+        "reserve": {
+          "bits": 74,
+          "first_zero": 39,
+          "traces": 42
+        }
+      },
+      "first_zero": [
+        7,
+        8,
+        8,
+        10,
+        14,
+        14,
+        10,
+        8,
+        7,
+        8,
+        11,
+        14,
+        14,
+        11,
+        12,
+        18,
+        18,
+        19,
+        29,
+        29,
+        19,
+        24,
+        14,
+        24,
+        23,
+        37,
+        37,
+        21,
+        32,
+        32,
+        32,
+        48,
+        63,
+        63,
+        48,
+        128,
+        194,
+        194,
+        193,
+        321,
+        321,
+        193
+      ],
+      "masked_common_word": {
+        "bit_errors": 294,
+        "distinct": 6,
+        "trace_errors": 5
+      },
+      "recovered_traces": 20,
+      "zeros_before_move": 107
+    },
+    "32/60": {
+      "errors": {
+        "absolute": {
+          "bits": 0,
+          "first_zero": 0,
+          "traces": 0
+        },
+        "always": {
+          "bits": 3801,
+          "first_zero": 42,
+          "traces": 42
+        },
+        "atomic": {
+          "bits": 722,
+          "first_zero": 22,
+          "traces": 23
+        },
+        "independent": {
+          "bits": 0,
+          "first_zero": 0,
+          "traces": 0
+        },
+        "pooled": {
+          "bits": 251,
+          "first_zero": 30,
+          "traces": 30
+        },
+        "reserve": {
+          "bits": 74,
+          "first_zero": 39,
+          "traces": 42
+        }
+      },
+      "first_zero": [
+        7,
+        8,
+        8,
+        10,
+        14,
+        14,
+        10,
+        8,
+        7,
+        8,
+        11,
+        14,
+        14,
+        11,
+        12,
+        18,
+        18,
+        19,
+        29,
+        29,
+        19,
+        24,
+        14,
+        24,
+        23,
+        37,
+        37,
+        21,
+        32,
+        32,
+        32,
+        48,
+        63,
+        63,
+        48,
+        128,
+        194,
+        194,
+        193,
+        321,
+        321,
+        193
+      ],
+      "masked_common_word": {
+        "bit_errors": 294,
+        "distinct": 6,
+        "trace_errors": 5
+      },
+      "recovered_traces": 20,
+      "zeros_before_move": 107
+    },
+    "64/-60": {
+      "errors": {
+        "absolute": {
+          "bits": 0,
+          "first_zero": 0,
+          "traces": 0
+        },
+        "always": {
+          "bits": 3801,
+          "first_zero": 42,
+          "traces": 42
+        },
+        "atomic": {
+          "bits": 722,
+          "first_zero": 22,
+          "traces": 23
+        },
+        "independent": {
+          "bits": 0,
+          "first_zero": 0,
+          "traces": 0
+        },
+        "pooled": {
+          "bits": 251,
+          "first_zero": 30,
+          "traces": 30
+        },
+        "reserve": {
+          "bits": 74,
+          "first_zero": 39,
+          "traces": 42
+        }
+      },
+      "first_zero": [
+        7,
+        8,
+        8,
+        10,
+        14,
+        14,
+        10,
+        8,
+        7,
+        8,
+        11,
+        14,
+        14,
+        11,
+        12,
+        18,
+        18,
+        19,
+        29,
+        29,
+        19,
+        24,
+        14,
+        24,
+        23,
+        37,
+        37,
+        21,
+        32,
+        32,
+        32,
+        48,
+        63,
+        63,
+        48,
+        128,
+        194,
+        194,
+        193,
+        321,
+        321,
+        193
+      ],
+      "masked_common_word": {
+        "bit_errors": 294,
+        "distinct": 6,
+        "trace_errors": 5
+      },
+      "recovered_traces": 20,
+      "zeros_before_move": 107
+    },
+    "64/0": {
+      "errors": {
+        "absolute": {
+          "bits": 0,
+          "first_zero": 0,
+          "traces": 0
+        },
+        "always": {
+          "bits": 3801,
+          "first_zero": 42,
+          "traces": 42
+        },
+        "atomic": {
+          "bits": 722,
+          "first_zero": 22,
+          "traces": 23
+        },
+        "independent": {
+          "bits": 0,
+          "first_zero": 0,
+          "traces": 0
+        },
+        "pooled": {
+          "bits": 251,
+          "first_zero": 30,
+          "traces": 30
+        },
+        "reserve": {
+          "bits": 74,
+          "first_zero": 39,
+          "traces": 42
+        }
+      },
+      "first_zero": [
+        7,
+        8,
+        8,
+        10,
+        14,
+        14,
+        10,
+        8,
+        7,
+        8,
+        11,
+        14,
+        14,
+        11,
+        12,
+        18,
+        18,
+        19,
+        29,
+        29,
+        19,
+        24,
+        14,
+        24,
+        23,
+        37,
+        37,
+        21,
+        32,
+        32,
+        32,
+        48,
+        63,
+        63,
+        48,
+        128,
+        194,
+        194,
+        193,
+        321,
+        321,
+        193
+      ],
+      "masked_common_word": {
+        "bit_errors": 294,
+        "distinct": 6,
+        "trace_errors": 5
+      },
+      "recovered_traces": 20,
+      "zeros_before_move": 107
+    },
+    "64/60": {
+      "errors": {
+        "absolute": {
+          "bits": 0,
+          "first_zero": 0,
+          "traces": 0
+        },
+        "always": {
+          "bits": 3801,
+          "first_zero": 42,
+          "traces": 42
+        },
+        "atomic": {
+          "bits": 722,
+          "first_zero": 22,
+          "traces": 23
+        },
+        "independent": {
+          "bits": 0,
+          "first_zero": 0,
+          "traces": 0
+        },
+        "pooled": {
+          "bits": 251,
+          "first_zero": 30,
+          "traces": 30
+        },
+        "reserve": {
+          "bits": 74,
+          "first_zero": 39,
+          "traces": 42
+        }
+      },
+      "first_zero": [
+        7,
+        8,
+        8,
+        10,
+        14,
+        14,
+        10,
+        8,
+        7,
+        8,
+        11,
+        14,
+        14,
+        11,
+        12,
+        18,
+        18,
+        19,
+        29,
+        29,
+        19,
+        24,
+        14,
+        24,
+        23,
+        37,
+        37,
+        21,
+        32,
+        32,
+        32,
+        48,
+        63,
+        63,
+        48,
+        128,
+        194,
+        194,
+        193,
+        321,
+        321,
+        193
+      ],
+      "masked_common_word": {
+        "bit_errors": 294,
+        "distinct": 6,
+        "trace_errors": 5
+      },
+      "recovered_traces": 20,
+      "zeros_before_move": 107
+    }
+  },
+  "traces": 252
+}

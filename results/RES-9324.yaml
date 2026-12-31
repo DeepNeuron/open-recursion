@@ -1,0 +1,82 @@
+id: RES-9324
+prereg: PRE-9324
+status: reported
+outcome: refutes
+summary: >-
+  ANABASIS-008. The registered conjunction failed. Each private
+  panel had three active forms but a unique one-form minimum over
+  its own commands. Private ambiguity at minimum size was false.
+  The joint minimum was uniquely the two private minima together.
+  All 20 calibration moves succeeded. Coefficient enumeration and
+  signature-first elimination agreed. No affine cover worked.
+  With the prescribed independent saturation law, all 40320 moves
+  and 252 first-stall dates matched, including 120 traces with movement
+  after a stall. Always, pooled, atomic and reserve baselines missed
+  22806, 1506, 4332 and 444 bits. The common-word masked lower bound
+  was 294 bit errors per setting. An integer oracle agreed throughout.
+  Lean verifies joint identification over integer quadratic forms,
+  the monotone scalar obstruction, boundary ambiguity, inversion and
+  the link to the 007 impossibility result. No unrestricted invention
+  or inference of the boundary law follows.
+reproduction:
+  command: bash research/anabasis008/check.sh
+  environment: >-
+    Linux x86-64, Python 3.12 standard library, Lean 4.19.0 Std.
+    GCC 14.2.0 C11 at -O2 with -fno-fast-math and -frounding-math.
+    Native repeat and optional LeanDuet instructions in README.
+  artifacts:
+    - path: research/anabasis008/Bridge.lean
+      sha256: c4f96a647276cdeeac0f86dd6283111d4de023cd613dc869dc05450179b2b63c
+    - path: research/anabasis008/Dynamics.lean
+      sha256: 2edff8f4e7cc6c047b9e620e44d653fa1d20f85bb0d6161e68c37dcb2afa8d11
+    - path: research/anabasis008/Escape.lean
+      sha256: e90aa98d55f0e434ebff3d5ff6ee11e6e7233f56591093997971205073bea92e
+    - path: research/anabasis008/README.md
+      sha256: b182ae913dd4136daac2aa4705561e0ee809f7a883b8b62776a1d4ff98b8c984
+    - path: research/anabasis008/audit.py
+      sha256: bc840aef4b77a88bc4e6d0d126d67bd68cc789a13ad3978c0981e04a5921b780
+    - path: research/anabasis008/check.sh
+      sha256: 558553b553ce3a89181d38ecdc6d57666153db436b95d8ea953e7b1154b51241
+    - path: research/anabasis008/experiment.py
+      sha256: e25fc45e64bfb64add33a9f137932365776004963ac9a932012860d1a298089c
+    - path: research/anabasis008/forecast.json
+      sha256: 969da86e54cd15a8cf0a961371bd99f2a2a9a03776f4c1f58a99f545613e16fc
+    - path: research/anabasis008/forecast.py
+      sha256: 99f8e2bd4bbd6787a94fa6d884b8fc6aed34e29c2427af17a02f6dfc758bb12b
+    - path: research/anabasis008/infer.py
+      sha256: 8598ff3fc406ad87ee66a9961c17dcc720d116ab406c0686f37994aa434201f3
+    - path: research/anabasis008/meter.c
+      sha256: 82949b909dee93080297414b23e27856351b1e144325b6337cd022480cac4d7f
+    - path: research/anabasis008/observed.json
+      sha256: 945f7ecd09c95962ad788efe926cb411410b415bf22073a6e8884d862a2fac1d
+    - path: research/anabasis008/preflight-empty.txt
+      sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+    - path: research/anabasis008/project.py
+      sha256: 1a7449f6de128a5ef4d7f997acbe8b8021333f4f205e026e34f9e1337cf169d6
+    - path: research/anabasis008/projection.json
+      sha256: ae7c7bdb067bc961902780b0490d797d4630e6b06228bda6b5da431a86e414c1
+    - path: research/anabasis008/report.json
+      sha256: cb8948d4959d2ceaec5b6823e915841f3f58ed103e38cd1989f6c99715f97e9f
+    - path: research/anabasis008/seed.json
+      sha256: 4d3ed59d13e530988491c6b7b216486e3580f982d97d9e501e19c59863592f80
+    - path: tests/test_anabasis008.py
+      sha256: 14797b518d52132e7f7838809d49581622faeeef54389cbf21053559d0a5cc52
+    - path: research/anabasis007/Humility.lean
+      sha256: 75aaffc8780bda1405eb0680afed997ac524e675d0d84b2ad94ef75a72bc06af
+deviations_from_prereg:
+  - >-
+    First preflight exited 4 before any command or reading due to an
+    inapplicable binary32 exactness check in binary64 mode. Preserved
+    the empty log and restricted that check to binary32. One actual
+    calibration and one transfer batch. No design changes.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-30'
+  limitation_origin: unknown
+  notes: >-
+    Preregistration 2b015b8ff2a760ddb3ba82e6fa835d016c38e90b.
+    Forecast 8734c060cd57ed498f70b0b22713ff0bc079ea2b preceded
+    transfer. Private B comparison and LeanDuet checks supplemental.
+    Both algorithms share authorship. External replication open.
