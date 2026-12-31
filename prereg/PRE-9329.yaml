@@ -1,0 +1,52 @@
+id: PRE-9329
+hypothesis: H-9329
+risk_class: routine
+risk_class_rationale: Offline finite symbolic enumeration and proof checking with synthetic inputs only.
+design: >-
+  Represent a self hypothesis by a response function on clamped event
+  slots. Initial language is constant low and three projections.
+  Observe idle and the three singleton clamps. If this language fails,
+  fit one unnamed Boolean binary table applied to two old terms,
+  considering all 16 tables and ordered operands. Retain all fits.
+  Pick the least number of high inputs then least mask separating all
+  surviving tables. Use prior mass 1/2 or 1/4 for a high last table
+  entry, with other entries uniform. Calibrate on each pair of active
+  slots with either saturating union or cancellation, and on reset and
+  single sources as non-revision controls. Generate a new language by
+  pointwise closure under the fitted operation. Freeze before transfer.
+  Use all 200 labelled 012 graphs with three earlier events and a marked
+  sink. Keep the earlier OR network fixed, testing both OR and parity
+  sinks. Replay each ordinary pulse as a visible activation mask with
+  its sink bit. Preserve all compatible response functions. Determine
+  contributors from isolated effects. While unresolved choose an unused
+  singleton clamp minimizing the larger remaining branch, then least
+  mask. Cross-check with independent enumeration of contributor subsets
+  and direct physical evaluation. Compare the OR panel with the pinned
+  012 simulator. Test generated languages on all 4-slot contributor
+  subsets and all 16 clamps for each operator. Attack transfer by
+  inverting the response only at three active contributors.
+metrics:
+  - Operation supports and exact probabilities before and after the new intervention. Number of calibration tests and false triggers.
+  - Old wrong certainties, contradictions, preserved truths, revised support and final identification by rule. Probe counts and prediction errors.
+  - Empty or ambiguous replay, states concealed by keeping only old judgments and transfer failures beyond the binary model.
+analysis_plan: >-
+  Require correct support and revision on every calibration and control,
+  exact agreement with the second solver on every replay prefix, exact
+  identification and four-slot predictions in scope. On 012 OR require
+  all 69 wrong certainties reopened before isolation. Lean must verify
+  the old obstruction, calibration and its minimality, operational
+  contributor recovery, loss of evidence by compression and an explicit
+  higher-arity counterexample. Failures in scope refute, incomplete checks
+  are inconclusive. Higher-arity failures outside the model are descriptive.
+stop_conditions:
+  - One fixed panel with the registered priors and controls. Record failures. No changes of scoring conditions after transfer.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-31'
+  limitation_origin: unknown
+  notes: >-
+    Both algorithms have the same author. The binary search space and
+    pointwise reuse principle are supplied. No claim of discovering an
+    ontology without inductive bias or determining personal identity.

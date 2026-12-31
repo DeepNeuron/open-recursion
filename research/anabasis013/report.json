@@ -1,0 +1,56 @@
+{
+  "parity": {
+    "costs": {
+      "0": 200
+    },
+    "counts": {
+      "ambiguous": 0,
+      "contradiction": 100,
+      "old_correct": 100,
+      "old_wrong": 0,
+      "outside_errors": 12,
+      "predictions": 1600,
+      "prefixes": 200,
+      "preserved": 100,
+      "reopened": 0,
+      "width_checks": 256,
+      "worlds": 200
+    },
+    "distinct_replays_per_label": {
+      "()": 4,
+      "(0,)": 1,
+      "(1,)": 1,
+      "(2,)": 1,
+      "(4,)": 1
+    },
+    "failures": []
+  },
+  "union": {
+    "costs": {
+      "0": 74,
+      "1": 66,
+      "2": 60
+    },
+    "counts": {
+      "ambiguous": 126,
+      "contradiction": 31,
+      "old_correct": 100,
+      "old_wrong": 69,
+      "outside_errors": 12,
+      "predictions": 1600,
+      "prefixes": 386,
+      "preserved": 100,
+      "reopened": 69,
+      "width_checks": 256,
+      "worlds": 200
+    },
+    "distinct_replays_per_label": {
+      "()": 7,
+      "(0,)": 1,
+      "(1,)": 4,
+      "(2,)": 4,
+      "(4,)": 4
+    },
+    "failures": []
+  }
+}

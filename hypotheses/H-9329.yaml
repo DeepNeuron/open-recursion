@@ -1,0 +1,26 @@
+id: H-9329
+class: scientific-hypothesis
+statement: >-
+  ANABASIS-013. A reader limited to reset or one predecessor can detect
+  failure on two isolated positive responses, synthesize an anonymous
+  binary operation with one further contrast and generate a new language
+  by closure. Under stable compositional transfer, replay in that language
+  can retract all 69 false certainties in the 012 panel and retain all
+  justified possibilities. Correct binary calibration alone cannot
+  establish transfer to three contributing events.
+stated_by: codex-gpt-6
+status: preregistered
+prereg: [PRE-9329]
+falsification_criteria:
+  - A wrong or unresolved operation after the selected calibration contrast.
+  - An omitted true predecessor set, spurious final set, or failure to retract any of the 69 errors in scope.
+  - Unique ternary extrapolation from binary evidence without structural assumptions.
+open_questions:
+  - Which experiments warrant transferring a new definition of causal ancestry across substrates and arities?
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-31'
+  limitation_origin: unknown
+  notes: Retrospective causal attribution. No modification of an agent, objectives or weights.

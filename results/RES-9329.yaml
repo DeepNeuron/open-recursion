@@ -1,0 +1,62 @@
+id: RES-9329
+prereg: PRE-9329
+status: reported
+outcome: supports
+summary: >-
+  ANABASIS-013. One joint probe resolved each of six two-source
+  calibrations. All four controls retained the old language. Closing
+  response words under the synthesized table reopened all 69 confident
+  errors in 012 before new historical probes. It also reopened 57
+  correct answers and retained every old truth in support. Union left
+  126 ambiguities while parity resolved every case from archived pulses.
+  All 586 prefix supports matched subset enumeration. All 400 final
+  contributor sets and 512 four-slot predictions were correct within
+  scope. Changing only the output at exactly three active contributors
+  caused 12 errors per rule on 256 four-slot tests each. Lean verifies
+  the calibration, language, parity recovery, compression loss and
+  a higher-arity obstruction.
+reproduction:
+  command: bash research/anabasis013/check.sh
+  environment: Linux x86-64, Python 3.12 standard library and Lean 4.19.0 Std.
+  artifacts:
+    - path: research/anabasis013/Closure.lean
+      sha256: 7be7d5038324f406dae55a202ecbb8c4d9d6156fd037a8d27cce59cbdf781616
+    - path: research/anabasis013/Discovery.lean
+      sha256: ffa55e55ab1c6baa12615c2147d2b32da49ba404a1b03c4f47645f27a2a5e08f
+    - path: research/anabasis013/History.lean
+      sha256: 51999a3eb2bec214584e1f41f82c06f4462f140eb8a289385241d5c8cdb5fe5e
+    - path: research/anabasis013/README.md
+      sha256: e1331f0ae0067ccbbe3f9bb432f24ce10bb1db05e16219203cb4e93ec2622c79
+    - path: research/anabasis013/bench.py
+      sha256: d02794f53b4c175f1e88a939ea39ee5945cf4203fad4c8c4b0189c76ec8d5b66
+    - path: research/anabasis013/calibration.py
+      sha256: 8ac8de21ae2b723e2a8e071223b7924cb04cebc9a6fc58ad1cd376d96f6fdca0
+    - path: research/anabasis013/check.sh
+      sha256: 3c9c777044ed57409a455f6570d3180ffc989d7e55f1a78a0d389c812cb6151a
+    - path: research/anabasis013/compare012.py
+      sha256: 03ef1f69da148cc1f1a9fda3734cf52ee8c179309345b69aa9576d0ea91f3923
+    - path: research/anabasis013/frozen.json
+      sha256: 4fe60cd2aaf30c3520c6da494ac4e27fe8e98379efb349060a26f831ee9a05d5
+    - path: research/anabasis013/link.py
+      sha256: 1c0e1314147624b61c878dabc39b7a168391f081c5320fd45600f6f92c4ad645
+    - path: research/anabasis013/reader.py
+      sha256: f1be0f607cdacde3addfb79a9bc72adc818a5b65b557f7ea5d1fb1a62c74d6fb
+    - path: research/anabasis013/replay.py
+      sha256: af7bc27db54bf24333a964ff2d7409a4c5f640d2179c52858983612fbe1ad484
+    - path: research/anabasis013/report.json
+      sha256: fce841e9ce88145f18919f56bd8eeb2a35ac338e4619c672b323dd3ad4be8d73
+    - path: tests/test_anabasis013.py
+      sha256: e47677e04372af2b0c5d54ab09540b1ddde927d74b8864cb7157143184987bc1
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-31'
+  limitation_origin: unknown
+  notes: >-
+    Registration 0f5e6445d6673bc9f07083cab6ea5681096a4887.
+    Freeze 60021052d3a6f5a3076c99b6bfa2b3bb1579881a.
+    Same author. Independent replication open. Optional comparison
+    initially deduplicated 012 archives. Preserving multiplicities
+    matched all 200 cases. No frozen conditions or scores changed.
