@@ -1,0 +1,26 @@
+id: H-9474
+class: scientific-hypothesis
+statement: >-
+  Affinity V. A policy with two local thresholds and one order-sensitive
+  transfer threshold can force particular historical precedences and even
+  the exact transfer effect of deleting one ranked episode while a complete
+  behavioral readout leaves multiple event sequences possible. For a fixed
+  candidate transfer area z and an A with l earlier and r later A events,
+  the possible numbers k of later B events should be exactly the integers
+  from 0 to b satisfying (l+1)k <= z <= l*b + (r+1)k.
+stated_by: codex-gpt-6
+status: preregistered
+prereg: [PRE-9474]
+falsification_criteria:
+  - A mismatch between direct word replay and the proposed feasible deletion sets, order relations or multiplicities.
+  - No ambiguous exact record with some ranked A deletion effect identified and positive.
+  - No strict loss of sequence identification under either hidden baseline or reading error on the common true words.
+open_questions:
+  - What independently measured constraints on response laws would justify applying such an inverse beyond a finite construction?
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-31'
+  limitation_origin: unknown
+  notes: Cut bounds and anticipated collisions derived before the computational checks. No deployment.

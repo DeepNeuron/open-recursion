@@ -1,0 +1,35 @@
+id: PRE-9474
+hypothesis: H-9474
+risk_class: routine
+risk_class_rationale: Synthetic paths and integer threshold policies only. No people, training, personal data or live agents.
+design: >-
+  Enumerate all binary words of length zero through twelve, time ordered.
+  A raises the A threshold by one. B raises the B threshold by one and
+  adds the current A threshold to transfer. Local thresholds start at zero.
+  Compare exact transfer starting at zero, local thresholds only, transfer
+  starting at an unknown 0, 1 or 2, and transfer starting at zero with
+  reading error -1, 0 or 1. Always read both local thresholds exactly.
+  For each feasible readout group distinct words, recompute transfer loss
+  by removing each ranked A and replaying the remaining events, and compare
+  event positions. Separately count histories by recurrence on final events
+  and infer deletion sets by the cut inequalities over compatible areas.
+metrics:
+  - For each regime record number of readouts, singleton words per singleton readout, ambiguous readouts with any forced A-B order and with any exact positive ranked A deletion effect.
+  - Number of ranked cross-type pairs forced and tested, distinct words uniquely recoverable at zero offset and zero error, mismatches and first counterexample.
+analysis_plan: >-
+  Require agreement on distinct word counts, complete deletion sets and each
+  pair's feasible orders, a positive exact deletion on an ambiguous exact
+  record, and strictly fewer uniquely recoverable words in each of the
+  uncertain regimes than exact when evaluated on common clean inputs.
+  Count distinct readouts once per regime, including empty and one-type words.
+  For each clean word ask whether its clean observation is a singleton under
+  the corresponding assumptions. Other counts are descriptive.
+stop_conditions:
+  - One exhaustive pass, retain discrepancies and incomplete runs. Subsequent runs are replays.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-31'
+  limitation_origin: unknown
+  notes: Deletion holds all other event identities and their order fixed. Methods share authorship.
