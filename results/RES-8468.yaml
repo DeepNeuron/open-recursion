@@ -1,0 +1,56 @@
+id: RES-8468
+prereg: PRE-8468
+status: reported
+outcome: supports
+summary: >-
+  Both searches recover early operating losses 164,28,26,24 and late
+  losses 164,92,59,26. In the equal mix a second state saves 104 per
+  use and each remaining state saves 17.5. The primary paid rule builds
+  two or four for mean loss 62.1 versus fixed four at 65. At chance
+  the best paid rule costs 67. A fee of 5 loses by 0.1 at 90 percent.
+  The frozen rule costs 86.9 under reversal. Selected primary modes hit
+  the optimum only 5/32 versus neutral 1/32. Chance and reversed arms
+  each hit 32/32. All seeds, price, fee and reliability controls appear
+  in report.json. A post hoc mutation-graph attack finds a cost barrier
+  of two in the primary arm and zero under reversal. A separate exploratory
+  fourth-locus experiment in layout.json reaches 32/32 optimal modes with
+  either forecast polarity, matching the better locked layout in each.
+  This does not establish selection for evolvability. With one identified
+  survivor only parity and its complement suffice. A wrong survivor fails
+  all eight trials per code. No deterministic computation on one bit
+  alone can recover all four histories. Lean checks these recovery results
+  and the economic claims conditional on the operating frontier.
+reproduction:
+  command: bash research/agpi_zero_010/check.sh
+  environment: Python 3.12.16 standard library, Linux x86-64, Lean 4.19.0 Std
+  artifacts:
+    - path: research/agpi_zero_010/Growth.lean
+      sha256: 9e3a0b1c64d49e4a877b6f433928eb95e7ace412e25bc191f308eba136d26d6a
+    - path: research/agpi_zero_010/README.md
+      sha256: 8dcd9cb810b3ba0637a836f3a2187a2c790b3e0a58630e495ad3e2e025660ca5
+    - path: research/agpi_zero_010/accessibility.py
+      sha256: 9cc4adf72295d9017ebc17008a9bf52b6d2f134c1fac534ca427e5e613147974
+    - path: research/agpi_zero_010/capacity.py
+      sha256: 3b4978f85fa8751e430c07cb9b608ad447fd81f0064fe4d301607be36319311b
+    - path: research/agpi_zero_010/check.sh
+      sha256: 951e70bef57d9d69f70ceab0270c092e26d0ba91507b76c8e5c6b158879ab065
+    - path: research/agpi_zero_010/independent.py
+      sha256: dc2302b548215ff2f43e75fb74644d0038a8f38cf1088bc6296afa41128f52b3
+    - path: research/agpi_zero_010/layout.json
+      sha256: b32329b883734f1ee492ef5087e3a43edf7102bd4adafc8ee16afe25c3796cec
+    - path: research/agpi_zero_010/layout.py
+      sha256: f39748bbf8523718959e522f85fdce962b38f5ab4916dded9d5ad32c5f212a6d
+    - path: research/agpi_zero_010/report.json
+      sha256: 521d5670ef39cefe77aa4496a75c85c33dec2218224ea47b27c74b50e35df72a
+    - path: tests/test_agpi_zero_010.py
+      sha256: 44c04cb814e102251bbf0dadad14b4a952ebc1ae96de8da2766bb90a49686616
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-30'
+  limitation_origin: unknown
+  notes: >-
+    Registered runs unchanged. Layout and path analyses added separately
+    after observing the asymmetry. Same-author checks. External reproduction pending.

@@ -1,0 +1,23 @@
+id: H-8468
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  AGPI-Zero 010. For the specified two-cache tasks and capacity price
+  ten, a heritable rule that pays two for a 90 percent accurate timing
+  forecast strictly beats every fixed size. At chance, paying loses.
+  Selection from minimal capacity reaches the optimal contingent rule
+  in more final population modes than neutral sampling. A single stored
+  bit suffices to reconstruct both input bits with either identified
+  survivor, but fails without any survivor even with arbitrary decoding.
+falsification_criteria:
+  - Any fixed capacity matches or beats the primary forecast optimum.
+  - A paid rule ties or beats the fixed optimum at chance.
+  - Selected primary final modes do not beat neutral on exact optimum hits.
+  - No sufficient single-bit code with one survivor or a sufficient one without it.
+prereg: [PRE-8468]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-30'
+  limitation_origin: unknown
