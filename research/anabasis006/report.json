@@ -1,0 +1,50 @@
+{
+  "32/-60": {
+    "bits": 474,
+    "excluded_witnesses": 79,
+    "integer_errors": 0,
+    "words": 79,
+    "wrong_bits": 0,
+    "wrong_words": 0
+  },
+  "32/0": {
+    "bits": 474,
+    "excluded_witnesses": 79,
+    "integer_errors": 0,
+    "words": 79,
+    "wrong_bits": 0,
+    "wrong_words": 0
+  },
+  "32/60": {
+    "bits": 474,
+    "excluded_witnesses": 79,
+    "integer_errors": 0,
+    "words": 79,
+    "wrong_bits": 0,
+    "wrong_words": 0
+  },
+  "64/-60": {
+    "bits": 474,
+    "excluded_witnesses": 79,
+    "integer_errors": 0,
+    "words": 79,
+    "wrong_bits": 0,
+    "wrong_words": 0
+  },
+  "64/0": {
+    "bits": 474,
+    "excluded_witnesses": 79,
+    "integer_errors": 0,
+    "words": 79,
+    "wrong_bits": 0,
+    "wrong_words": 0
+  },
+  "64/60": {
+    "bits": 474,
+    "excluded_witnesses": 79,
+    "integer_errors": 0,
+    "words": 79,
+    "wrong_bits": 0,
+    "wrong_words": 0
+  }
+}

@@ -1,0 +1,42 @@
+id: PRE-9322
+hypothesis: H-9322
+risk_class: routine
+risk_class_rationale: Local finite tables, mathematical proofs and native arithmetic only.
+design: >-
+  Inherit the fixed ABC alphabet, move bits, reset, reference and archived
+  readings of ANABASIS-005. Both observers have the length-five traces
+  including all prefixes. Left has the delayed BC probes, right the CB
+  probes. Share records to design fresh words. One test costs one reset
+  with at most six commands and the entire reply visible. The target is
+  agreement with the reference on all finite words among deterministic
+  complete machines of at most five states. Find necessary experiments
+  via constructed countermodels and sufficient experiments via reachable
+  states and the distinguishing C probe. Compare private, pooled and
+  no-delay designs. Fix predictions and word order lexicographically
+  before calling the original native meter once on the joint design at
+  binary64 and binary32, exponents -60, 0, 60 in that order per width.
+metrics:
+  - Cardinalities of private and joint designs, omission witnesses and disagreement locations.
+  - Errors by setting and bit against the frozen rule and independent integer reference.
+  - Coverage of the earlier single separator and a pooled solver control.
+analysis_plan: >-
+  Predicted sizes without delays, with either family, with both are
+  81, 80, 80, 79. Use Lean to certify sufficiency beyond the measured
+  horizon and verify a five-state obstruction for every necessary word.
+  Compare a separate literal table search for shortest distinguishing
+  words against the constructive design. Require zero native errors,
+  agreement of both methods, exact sizes and strict joint savings.
+  A valid contradiction refutes. A broken instrument, incomplete proof
+  or archive mismatch is inconclusive. No inference of independent minds.
+stop_conditions:
+  - Freeze one local forecast commit, then collect once. Retain the first outputs. Do not change test budgets or add probes on inspection.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-30'
+  limitation_origin: unknown
+  notes: >-
+    The predicted construction and counts come from reasoning before
+    enumeration. Both methods share authorship. Each precision and scale
+    is a separate deterministic device for purposes of the bound.

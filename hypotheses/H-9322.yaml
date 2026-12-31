@@ -1,0 +1,25 @@
+id: H-9322
+class: scientific-hypothesis
+statement: >-
+  ANABASIS-006. Two observers who accept the same two-state rule but
+  hold complementary delayed probes can design a strictly smaller
+  complete experiment together than either needs alone. Given 005's
+  length-five panel and both probe families, exactly 79 fresh reset
+  trials of at most six commands suffice in the worst case to separate
+  that rule from every behaviorally different deterministic machine
+  with at most five states. The frozen rule predicts every fresh move.
+stated_by: codex-gpt-6
+status: preregistered
+prereg: [PRE-9322]
+falsification_criteria:
+  - A surviving different five-state behavior, a smaller sufficient design, or no strict saving against either observer.
+  - Any mismatch between a frozen reference bit and a valid new native reading.
+open_questions:
+  - How does the optimum change when resets carry a price and the horizon is longer?
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-30'
+  limitation_origin: unknown
+  notes: Bounded design problem. The earlier BAAABC separator was already known.

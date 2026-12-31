@@ -1,0 +1,62 @@
+id: RES-9322
+prereg: PRE-9322
+status: reported
+outcome: supports
+summary: >-
+  ANABASIS-006. The exact minimum number of fresh reset trials at
+  horizon six was 81 without delayed evidence, 80 with either family
+  and 79 with both. The two private designs intersected in the pooled
+  design. A concrete table search agreed. Each required trial uniquely
+  separated one constructed witness on its last move. BAAABC alone
+  eliminated only one of these 79. Lean proved necessity and sufficiency
+  against deterministic machines with at most five states. At each of
+  six settings, the first 79 native traces matched all 474 reference
+  bits, with zero integer reference mismatches. Each setting excluded
+  all 79 explicit witnesses. A supplemental six-state counterexample
+  fits the old panel and every length-six word but differs on BAAAABC.
+reproduction:
+  command: bash research/anabasis006/check.sh
+  environment: >-
+    Linux x86-64, Python 3.12, Lean 4.19.0 Std. Native collection
+    with GCC 14.2.0, C11 at -O2 with -fno-fast-math and -frounding-math.
+    Uses the archived panel, forecast and meter from ANABASIS-005.
+  artifacts:
+    - path: research/anabasis006/Imagination.lean
+      sha256: e0025c21b95468a3c8935cbfc914347e8ba9342f1bde5972d4b22eac09da33e1
+    - path: research/anabasis006/README.md
+      sha256: 055cc437c14ede01a98e619fc454619370283ef64f6b3f3add019d863880b1b4
+    - path: research/anabasis006/audit.py
+      sha256: 8275685e40a910b33aec2116df048efeb7ea64665a14aab9600b1320d39aa965
+    - path: research/anabasis006/check.sh
+      sha256: ce0c3afe56c9df525b06c92f77760f87d73d42c88a940a7fe3277fc98caadf3b
+    - path: research/anabasis006/collect.py
+      sha256: 10472d422c4d401dc6a1051ad70d38ddb5aea0309e3d984d9e8ed7fe4f7f1f74
+    - path: research/anabasis006/design.py
+      sha256: 68b13ff8538eacf3889e7e1a5cf4f3a23a125fce409faff2d6082ffe6401f19d
+    - path: research/anabasis006/forecast.json
+      sha256: 662dbfef6ad62cdc60a3a79206f5d1cdc9ab4d47cdb0164d8f5ea5c03f21135d
+    - path: research/anabasis006/observed.txt
+      sha256: 0f9f8cbd77da757f66aa4a9b3ad15f1fd2ecb478c3995bb9aa1840e49639fe0b
+    - path: research/anabasis006/report.json
+      sha256: 259bfecb9845fd4e45399889ad4cbc0d3cb687a4845e344e3b4ff6e59489ce6b
+    - path: tests/test_anabasis006.py
+      sha256: bf8414ea771ee836199a09c276b726a984468dcca4f723174c9c5e5fc5037ace
+    - path: research/anabasis005/forecast.json
+      sha256: b968007c09273bf2d0de49f0d42845df97c7f3eaaedf5026cebf0656ba37d11f
+    - path: research/anabasis005/observed.json
+      sha256: c957415030a5805faa6c51589c2cead914f2da6e1bf72b16a782b32bb20a1ee5
+    - path: research/anabasis005/meter.c
+      sha256: faf6434fdc0aa815dec32a6516cf33d67df6e82838901ac2a21e0a6ca0e7d7e0
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-30'
+  limitation_origin: unknown
+  notes: >-
+    Local preregistration d3e587d29af6c8bb1f29caa6788f8e06f18f9ac9.
+    Local forecast c37813ce305271ca3373558512ccd3568b87dc9a preceded
+    collection. No external timestamp or independent reproduction.
+    Author knew the prior arithmetic and the earlier BAAABC separator.
+    Same-author methods with complementary evidence.
