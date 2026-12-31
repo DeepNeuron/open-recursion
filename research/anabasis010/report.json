@@ -1,0 +1,774 @@
+[
+  {
+    "limited": [
+      {
+        "colliding_pairs": 0,
+        "distinct": 16,
+        "exact": 16,
+        "length": 4,
+        "witness": null
+      },
+      {
+        "colliding_pairs": 28,
+        "distinct": 15,
+        "exact": 2,
+        "length": 5,
+        "witness": [
+          [
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          [
+            8,
+            8
+          ]
+        ]
+      },
+      {
+        "colliding_pairs": 524,
+        "distinct": 17,
+        "exact": 2,
+        "length": 6,
+        "witness": [
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            1,
+            0
+          ],
+          [
+            8,
+            8
+          ]
+        ]
+      },
+      {
+        "colliding_pairs": 4234,
+        "distinct": 15,
+        "exact": 2,
+        "length": 7,
+        "witness": [
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0
+          ],
+          [
+            8,
+            8
+          ]
+        ]
+      },
+      {
+        "colliding_pairs": 24138,
+        "distinct": 15,
+        "exact": 0,
+        "length": 8,
+        "witness": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            8,
+            8
+          ]
+        ]
+      },
+      {
+        "colliding_pairs": 113098,
+        "distinct": 15,
+        "exact": 0,
+        "length": 9,
+        "witness": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            8,
+            8
+          ]
+        ]
+      }
+    ],
+    "scales": {
+      "1": {
+        "cases": 1008,
+        "erased_silent": 1008,
+        "follows_donor": 1008,
+        "keeps_original": 0,
+        "masked_silent": 1008,
+        "ordered": 3024,
+        "restored": 3024,
+        "unmasked": 1008
+      },
+      "11": {
+        "cases": 1008,
+        "erased_silent": 1008,
+        "follows_donor": 1008,
+        "keeps_original": 0,
+        "masked_silent": 1008,
+        "ordered": 3024,
+        "restored": 3024,
+        "unmasked": 1008
+      },
+      "3": {
+        "cases": 1008,
+        "erased_silent": 1008,
+        "follows_donor": 1008,
+        "keeps_original": 0,
+        "masked_silent": 1008,
+        "ordered": 3024,
+        "restored": 3024,
+        "unmasked": 1008
+      }
+    }
+  },
+  {
+    "limited": [
+      {
+        "colliding_pairs": 0,
+        "distinct": 16,
+        "exact": 16,
+        "length": 4,
+        "witness": null
+      },
+      {
+        "colliding_pairs": 28,
+        "distinct": 15,
+        "exact": 2,
+        "length": 5,
+        "witness": [
+          [
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          [
+            8,
+            8
+          ]
+        ]
+      },
+      {
+        "colliding_pairs": 524,
+        "distinct": 17,
+        "exact": 2,
+        "length": 6,
+        "witness": [
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            1,
+            0
+          ],
+          [
+            8,
+            8
+          ]
+        ]
+      },
+      {
+        "colliding_pairs": 4234,
+        "distinct": 15,
+        "exact": 2,
+        "length": 7,
+        "witness": [
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0
+          ],
+          [
+            8,
+            8
+          ]
+        ]
+      },
+      {
+        "colliding_pairs": 24138,
+        "distinct": 15,
+        "exact": 0,
+        "length": 8,
+        "witness": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            8,
+            8
+          ]
+        ]
+      },
+      {
+        "colliding_pairs": 113098,
+        "distinct": 15,
+        "exact": 0,
+        "length": 9,
+        "witness": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            8,
+            8
+          ]
+        ]
+      }
+    ],
+    "scales": {
+      "1": {
+        "cases": 1008,
+        "erased_silent": 1008,
+        "follows_donor": 1008,
+        "keeps_original": 0,
+        "masked_silent": 1008,
+        "ordered": 3024,
+        "restored": 3024,
+        "unmasked": 1008
+      },
+      "11": {
+        "cases": 1008,
+        "erased_silent": 1008,
+        "follows_donor": 1008,
+        "keeps_original": 0,
+        "masked_silent": 1008,
+        "ordered": 3024,
+        "restored": 3024,
+        "unmasked": 1008
+      },
+      "3": {
+        "cases": 1008,
+        "erased_silent": 1008,
+        "follows_donor": 1008,
+        "keeps_original": 0,
+        "masked_silent": 1008,
+        "ordered": 3024,
+        "restored": 3024,
+        "unmasked": 1008
+      }
+    }
+  },
+  {
+    "limited": [
+      {
+        "colliding_pairs": 0,
+        "distinct": 16,
+        "exact": 16,
+        "length": 4,
+        "witness": null
+      },
+      {
+        "colliding_pairs": 28,
+        "distinct": 15,
+        "exact": 2,
+        "length": 5,
+        "witness": [
+          [
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          [
+            8,
+            8
+          ]
+        ]
+      },
+      {
+        "colliding_pairs": 524,
+        "distinct": 17,
+        "exact": 2,
+        "length": 6,
+        "witness": [
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            1,
+            0
+          ],
+          [
+            8,
+            8
+          ]
+        ]
+      },
+      {
+        "colliding_pairs": 4234,
+        "distinct": 15,
+        "exact": 2,
+        "length": 7,
+        "witness": [
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0
+          ],
+          [
+            8,
+            8
+          ]
+        ]
+      },
+      {
+        "colliding_pairs": 24138,
+        "distinct": 15,
+        "exact": 0,
+        "length": 8,
+        "witness": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            8,
+            8
+          ]
+        ]
+      },
+      {
+        "colliding_pairs": 113098,
+        "distinct": 15,
+        "exact": 0,
+        "length": 9,
+        "witness": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            8,
+            8
+          ]
+        ]
+      }
+    ],
+    "scales": {
+      "1": {
+        "cases": 1008,
+        "erased_silent": 1008,
+        "follows_donor": 1008,
+        "keeps_original": 0,
+        "masked_silent": 1008,
+        "ordered": 3024,
+        "restored": 3024,
+        "unmasked": 1008
+      },
+      "11": {
+        "cases": 1008,
+        "erased_silent": 1008,
+        "follows_donor": 1008,
+        "keeps_original": 0,
+        "masked_silent": 1008,
+        "ordered": 3024,
+        "restored": 3024,
+        "unmasked": 1008
+      },
+      "3": {
+        "cases": 1008,
+        "erased_silent": 1008,
+        "follows_donor": 1008,
+        "keeps_original": 0,
+        "masked_silent": 1008,
+        "ordered": 3024,
+        "restored": 3024,
+        "unmasked": 1008
+      }
+    }
+  },
+  {
+    "limited": [
+      {
+        "colliding_pairs": 0,
+        "distinct": 16,
+        "exact": 16,
+        "length": 4,
+        "witness": null
+      },
+      {
+        "colliding_pairs": 28,
+        "distinct": 15,
+        "exact": 2,
+        "length": 5,
+        "witness": [
+          [
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          [
+            8,
+            8
+          ]
+        ]
+      },
+      {
+        "colliding_pairs": 524,
+        "distinct": 17,
+        "exact": 2,
+        "length": 6,
+        "witness": [
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            1,
+            0
+          ],
+          [
+            8,
+            8
+          ]
+        ]
+      },
+      {
+        "colliding_pairs": 4234,
+        "distinct": 15,
+        "exact": 2,
+        "length": 7,
+        "witness": [
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0
+          ],
+          [
+            8,
+            8
+          ]
+        ]
+      },
+      {
+        "colliding_pairs": 24138,
+        "distinct": 15,
+        "exact": 0,
+        "length": 8,
+        "witness": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            8,
+            8
+          ]
+        ]
+      },
+      {
+        "colliding_pairs": 113098,
+        "distinct": 15,
+        "exact": 0,
+        "length": 9,
+        "witness": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            8,
+            8
+          ]
+        ]
+      }
+    ],
+    "scales": {
+      "1": {
+        "cases": 1008,
+        "erased_silent": 1008,
+        "follows_donor": 1008,
+        "keeps_original": 0,
+        "masked_silent": 1008,
+        "ordered": 3024,
+        "restored": 3024,
+        "unmasked": 1008
+      },
+      "11": {
+        "cases": 1008,
+        "erased_silent": 1008,
+        "follows_donor": 1008,
+        "keeps_original": 0,
+        "masked_silent": 1008,
+        "ordered": 3024,
+        "restored": 3024,
+        "unmasked": 1008
+      },
+      "3": {
+        "cases": 1008,
+        "erased_silent": 1008,
+        "follows_donor": 1008,
+        "keeps_original": 0,
+        "masked_silent": 1008,
+        "ordered": 3024,
+        "restored": 3024,
+        "unmasked": 1008
+      }
+    }
+  }
+]
