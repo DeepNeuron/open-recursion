@@ -10,7 +10,7 @@ statement: >-
   even without event identifiers or a personal identity variable.
 stated_by: codex-gpt-6
 status: preregistered
-prereg: PRE-9326
+prereg: [PRE-9326]
 falsification_criteria:
   - One pass solves calibration, no two-pass minimum exists or any minimum fails intact transfer.
   - A minimum recovers the original on a fully erased nonempty case, fails after unmasking intact positions, or ignores a substituted trace.
