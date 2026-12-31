@@ -1,0 +1,40 @@
+id: PRE-8464
+hypothesis: H-8464
+risk_class: routine
+risk_class_rationale: >-
+  Synthetic finite action tables. Biological memory inspires the
+  timing question only. No biological experiments, live instruments,
+  training or changes to agents.
+design: >-
+  Start after 007 calibration with all 16 possible fixed orientations
+  relative to camera 0. Before seeing a goal, encode the state. Then
+  receive a complete Boolean goal table and choose at most one truthful
+  reading of a single reference bit based on the stored label and
+  the goal. Require the correct answer on every profile. For the staged
+  policy, store parity of coordinates 1,2,3 and coordinate 4 together
+  with one temporary flag indicating coordinates 1,2 both zero. A scope
+  cue may arrive before that flag expires. Keep the old two bits
+  for alignment or, for broad scope, retain the old label for unflagged
+  cases and merge flagged cases by bit 4 into two additional labels.
+metrics:
+  - Exact coverage of all 65536 Boolean goals, supported groups by size and minimum universal label count.
+  - Cost of a fixed early reading, no reading, preserving the old label, and timely versus late, missing or erroneous scope cues.
+analysis_plan: >-
+  Check all 65535 nonempty subsets for arbitrary local labels and
+  the ten pair alignments. Use a subset optimization for maximum
+  universally correct goal counts at four, five and six labels subject
+  to preserving alignment capability. Check witnesses and compare
+  with separate structural reasoning. Enumerate goal tables against
+  the explicit staged policy. Attack with a singleton question, a
+  changed question universe including a historical fault identity,
+  replay after expiry, a reversed fresh reading and a scope error.
+  Prove the universal optimum and consolidation limit in Lean.
+  Biological analogies do not enter the success criteria.
+stop_conditions:
+  - Exhaust the declared menus. Preserve nulls and counterexamples. No retuning.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-30'
+  limitation_origin: unknown

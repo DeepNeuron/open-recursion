@@ -1,0 +1,21 @@
+id: H-8464
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  AGPI-Zero 008. For all binary goals on the 16 relative camera
+  profiles of 007, with one truthful reference observation chosen
+  after the goal arrives, exactly six persistent states are necessary
+  and sufficient. A temporary bit supplementing the old four-state
+  summary permits consolidation to the old summary or a universal
+  six-state code when a scope cue arrives in time. Replaying only the
+  old summary after that bit expires cannot restore universal coverage.
+falsification_criteria:
+  - Any exact five-state plan, failed six-state construction or failed timely conversion.
+  - Full coverage from only the old summary under the same observation rules.
+prereg: [PRE-8464]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-30'
+  limitation_origin: unknown
