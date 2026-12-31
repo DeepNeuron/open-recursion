@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inside the Cave · Open Recursion</title>
+<style>
+:root{--bg:#131713;--paper:#eeebdc;--dim:#bcc4b8;--gold:#ffcc85;--aqua:#94ddce;--edge:#3a433c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--paper);font:16px/1.5 system-ui,sans-serif}main{max-width:1100px;margin:auto;padding:30px 24px}
+header,footer,.pair{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+small,header,footer{font:600 12px/1.45 monospace;text-transform:uppercase;letter-spacing:.09em;color:var(--dim)}
+header b,a,.count{color:var(--gold)}h1{font:normal clamp(44px,6vw,74px)/1 Georgia,serif;letter-spacing:-.045em;margin:20px 0 10px}
+h2{font:normal 27px/1.13 Georgia,serif;margin:10px 0}p{margin:7px 0 14px;color:var(--dim);max-width:840px}
+nav{display:flex;margin:20px 0 16px;gap:8px}button,select{color:var(--paper);background:#222a24;border:1px solid #49564b;border-radius:7px;min-height:44px;cursor:pointer;padding:10px 15px;font:600 14px system-ui,sans-serif}
+button:hover,select:hover{border-color:var(--gold)}button[aria-pressed=true]{color:#171b14;background:var(--gold);border-color:var(--gold)}
+.layout{display:grid;grid-template-columns:1.35fr 1fr;gap:16px}
+section,aside{padding:20px;background:#1c231e;border:1px solid var(--edge);border-radius:14px;min-width:0}
+.art{border-radius:9px;background:#101912;overflow:hidden}svg{display:block;width:100%;height:auto}
+#probes{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:14px 0}
+#probes button{padding:9px 6px;font-size:14px}
+#probes button.used:not([aria-pressed=true]){color:var(--aqua);border-color:#5c9184}
+#probes button.used:before{content:"✓ "}
+#why,.asideNote{font-size:14px}.answer{min-height:100px;border-left:2px solid var(--aqua);padding-left:13px;margin-top:16px}
+#reported{color:var(--aqua);font-size:21px}#worlds{padding:0;list-style:none;margin:14px 0}
+#worlds li{padding:12px 0;border-top:1px solid var(--edge)}.tag{font:12px monospace;color:var(--aqua)}.off .tag{color:#ffac94}.off b{text-decoration:line-through;color:#9daca1}
+.desc{color:var(--dim);font-size:14px;margin-top:4px}
+#end{font:normal 21px/1.3 Georgia,serif;color:var(--gold)}
+label{display:block;margin:12px 0}input[type=range],select{width:100%;accent-color:var(--gold);margin-top:6px}
+input[type=checkbox]{width:18px;height:18px;vertical-align:middle;accent-color:var(--gold)}
+#history{display:flex;gap:5px;height:198px;align-items:end;margin:20px 0;border-bottom:1px solid var(--edge)}
+.bar{flex:1;background:#30534b;border-top:2px solid var(--aqua);text-align:center;font:14px/1.4 monospace;min-height:21px}.bar:last-child{background:#705535;border-color:var(--gold)}
+output{font:bold 18px monospace;color:var(--gold)}strong{display:block;font:normal 48px Georgia;color:var(--aqua)}
+details{border-top:1px solid var(--edge);margin-top:20px;padding-top:13px}summary{cursor:pointer;color:var(--gold)}footer{margin-top:25px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}main{padding:18px 13px}section,aside{padding:14px}nav button{flex:1;padding:8px;font-size:13px}#probes button{font-size:13px}small,header,footer{font-size:11px}.pair{gap:6px}}
+</style>
+<main>
+<header><b>Open Recursion / Field notes</b><span>The geometry of discoverable constraints</span></header>
+<h1>Inside the Cave</h1>
+<p>Five worlds explain the same shadow. Choose a question that could prove one of them wrong.</p>
+<nav><button id="view" aria-pressed="true">01 &nbsp; Shadows &amp; echoes</button><button id="wheel" aria-pressed="false">02 &nbsp; The hidden wheel</button></nav>
+<div id="worldPanel">
+<div class="layout">
+<section>
+<div class="art">
+<svg viewBox="0 0 560 190" role="img" aria-label="An imagined cave with a prisoner facing a lit screen. The source of light is hidden.">
+<defs>
+<radialGradient id="wall" cx=".75" cy=".5" r=".68"><stop stop-color="#ffd28b"/><stop offset=".36" stop-color="#9c683b"/><stop offset=".7" stop-color="#384131"/><stop offset="1" stop-color="#18251f"/></radialGradient>
+<linearGradient id="beam"><stop stop-color="#fabe75" stop-opacity=".05"/><stop offset="1" stop-color="#fce8a4" stop-opacity=".45"/></linearGradient>
+</defs>
+<rect width="560" height="190" fill="url(#wall)"/>
+<path fill="#1c2c25" d="M0 0H560V26L507 52 480 15 455 42 394 10 378 29 324 16 276 49 251 22 174 42 137 19 102 66 46 87 0 111Z"/>
+<path fill="#101b17" d="M0 0H436L398 9 321 6 282 29 223 14 167 30 123 15 90 54 49 43 0 95ZM0 190V147L86 153 117 145 246 165 342 151 405 160 495 140 530 102 560 82V190Z"/>
+<path fill="url(#beam)" d="M88 78L454 37V145Z"/><path d="M455 38V145" stroke="#ffe2a2" stroke-width="4"/>
+<g fill="#101b17"><path d="M142 161L162 111Q173 95 186 104L206 132 230 138 239 148 213 149 196 137 184 139 218 163Z"/>
+<circle cx="184" cy="92" r="13"/><path d="M194 87L202 96 191 99Z"/>
+<path d="M496 190L512 154 532 146 535 98 551 74 560 63V190ZM0 190V92L40 58 65 36 82 86 61 138 92 190Z"/></g>
+<g id="silhouette" fill="#4a3929" transform="translate(422 91)"><ellipse rx="17" ry="25"/><path d="M-7 -18L-13 -34 4 -20 12 -38 14 -9Z"/></g>
+<path d="M246 164L299 169 326 165 375 169 440 158" fill="none" stroke="#e9b96a" opacity=".55"/>
+<g fill="#ffdfa7" opacity=".6"><circle cx="256" cy="89" r="1"/><circle cx="281" cy="76" r="1.3"/><circle cx="328" cy="105" r="1.3"/><circle cx="363" cy="66" r="1"/><circle cx="373" cy="99" r="1"/></g>
+</svg>
+</div>
+<div class="pair" style="margin-top:14px"><small>Choose an intervention</small><button id="reset">Reset</button></div>
+<div id="probes"></div>
+<div class="answer" aria-live="polite"><b id="reported"></b><p id="why"></p></div>
+</section>
+<aside>
+<div class="pair"><small>Surviving explanations</small><span class="count" id="left"></span></div>
+<ul id="worlds"></ul>
+<div id="end"></div>
+</aside>
+</div>
+<details><summary>What does the prisoner assume?</summary>
+<p>The near-axis images are predictions of a first-order model. The off-axis test adds an ideal point marker, calibrated offsets and exact angular measurements. The echo model assumes a known speed of one distance unit per tick. A side shutter intercepts the folded route only. The illustration is conceptual.</p>
+<p>The five worlds form a teaching set. Even eliminating four would only identify a world within this set. A genuinely unrestricted imitator can copy every response, including the response to a new question.</p>
+</details>
+</div>
+<div id="wheelPanel" hidden>
+<div class="layout"><section>
+<small>How many states can you prove?</small><h2>A shadow returns. Has the wheel?</h2>
+<p>A wheel has two identical visual motifs. Each step advances one position. A click sounds once per revolution. A reset reproduces the initial state.</p>
+<label for="steps">Longest prefix and follow-up &nbsp; <output id="n"></output>
+<input id="steps" type="range" min="0" max="10" value="4"></label>
+<label><input id="sound" type="checkbox" checked> Listen for the click</label>
+<label><input id="reverse" type="checkbox"> Allow backward steps</label>
+<div id="history"></div><small>Distinct behaviors at each horizon, starting at zero</small>
+</section>
+<aside><small>Proved lower bound</small><strong id="states"></strong><p id="reason"></p>
+<h2>A rival that waits</h2><p id="clock"></p>
+<button id="next">Ask one step further</button>
+</aside></div>
+<details><summary>How is the count calculated?</summary><p>For each allowed prefix, try every allowed follow-up after a reset. Histories with different response vectors require different states in any deterministic explanation. Equivalent vectors may still diverge after a longer test. The chart collapses words with the same net rotation as a computation shortcut for this wheel.</p></details>
+</div>
+<footer>Open Recursion · Synthetic experiment<a href="https://github.com/DeepNeuron/open-recursion">Proofs &amp; code ↗</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function tab(wheel){
+ $('wheelPanel').hidden=!wheel;$('worldPanel').hidden=wheel;
+ $('view').setAttribute('aria-pressed',!wheel);$('wheel').setAttribute('aria-pressed',wheel)
+}
+$('view').onclick=()=>tab(false);$('wheel').onclick=()=>tab(true);
+const scenes=[
+ ['Direct path','An illuminated object lies 12 units away.'],
+ ['Refracted path','An object at 8 units appears farther through a flat interface.'],
+ ['Folded path','A mirror and an acoustic reflection fold a 12-unit route inside.'],
+ ['Longer path','A 32-unit route with a different refractive ratio.'],
+ ['Perfect imitation','A display and loudspeaker copy the direct path for every question.']
+];
+const questions=[
+ ['Move the aperture','Apparent depth 12','Two near-axis images yield a center at 1 and width 4. All five models reproduce them. This does not reveal the back of the object.',['12','12','12','12','12']],
+ ['Pulse every 8 ticks','Echo phase 0','A periodic recording repeats. Delays of 16, 24 and 64 ticks all coincide with a new pulse.',['0','0','0','0','0']],
+ ['Pulse every 5 ticks','Echo phase 4','Delay 16 gives phase 1. Delays 24 and 64 still fit. Adding 40 ticks preserves both periodic answers.',['4','1','4','4','4']],
+ ['Time a single pulse','24 ticks round trip','This rules out the short and long paths under the speed assumption. A folded route can have the same length as a direct one.',['24','16','24','64','24']],
+ ['Measure off axis','Squared ratio 1','Two unequal offsets yield the straight-path angular law. The refracting worlds only matched the near-axis approximation.',['1','9/4','1','9/64','1']],
+ ['Block the side route','The image remains','The folded model loses its image. A display that sees the shutter setting can continue to show the direct-path prediction.',['lit','lit','dark','lit','lit']]
+];
+let asked=[];
+function render(){
+ const last=asked.at(-1),q=questions[last];
+ $('reported').textContent=q?q[1]:'The first shadow is ambiguous.';
+ $('why').textContent=q?q[2]:'Start with a measurement. Which worlds predict the same answer?';
+ $('silhouette').style.opacity=last===5?'.9':'1';
+ let count=0;
+ $('worlds').innerHTML=scenes.map(([name,text],i)=>{
+   const fail=asked.find(j=>questions[j][3][i]!==questions[j][3][0]);
+   const live=fail===undefined;count+=+live;
+   return '<li class="'+(live?'':'off')+'"><div class="pair"><b>'+name+'</b><span class="tag">'+(live?'Fits':'Excluded')+'</span></div><div class="desc">'+(live?text:'Failed · '+questions[fail][0])+'</div></li>'
+ }).join('');
+ $('left').textContent=count+' / 5';
+ $('end').textContent=count===2?'You have identified a pattern of responses. Its origin is still open.':'Which two worlds would disagree about your next test?';
+ [...$('probes').children].forEach((el,i)=>{el.className=asked.includes(i)?'used':'';el.setAttribute('aria-pressed',last===i)})
+}
+questions.forEach(([name],i)=>{let el=document.createElement('button');el.textContent=name;el.onclick=()=>{asked=asked.filter(j=>j!==i);asked.push(i);render()};$('probes').append(el)});
+$('reset').onclick=()=>{asked=[];render()};render();
+function count(h){
+ const start=$('reverse').checked?-h:0;
+ let set=new Set();
+ for(let i=start;i<=h;i++){
+   const row=[];
+   for(let j=start;j<=h;j++){
+     const phase=((i+j)%8+8)%8;
+     row.push(phase%4+($('sound').checked&&phase===0?4:0));
+   }
+   set.add(row.join(','))
+ }
+ return set.size
+}
+function update(){
+ const h=+$('steps').value;$('n').value=h;$('states').textContent=count(h);
+ $('history').innerHTML=Array.from({length:h+1},(_,k)=>'<div class="bar" style="height:'+count(k)*12+'%">'+count(k)+'</div>').join('');
+ $('reason').textContent='At this horizon, at least '+count(h)+' distinct states are needed to reproduce these observations. '+($('sound').checked?'The click distinguishes visually identical positions.':'The two halves of the wheel look identical.');
+ $('clock').textContent='Your longest experiment takes '+(2*h)+' steps. A finite machine could reproduce all these answers, then reveal an unexpected new symbol on step '+(2*h+1)+'.';
+ $('next').disabled=h===10
+}
+$('steps').oninput=$('reverse').onchange=$('sound').onchange=update;
+$('next').onclick=()=>{$('steps').stepUp();update()};update();
+</script>
+</html>
