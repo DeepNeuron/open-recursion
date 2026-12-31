@@ -1,0 +1,26 @@
+id: H-9468
+class: scientific-hypothesis
+statement: >-
+  LeanDuet VIII. In a four-by-four full product of possible local types,
+  a finite deterministic public dialogue can report a common task result
+  while leaving every participant at least two possibilities for the
+  other exactly when each output on each row and column has a companion
+  and at least one side has no singleton class of identical response
+  profiles. Simultaneous messages require both sides to have that property.
+  Among Boolean tasks the counts for answer ambiguity, dialogue and
+  simultaneous feasibility are respectively 512, 248 and 104.
+stated_by: codex-gpt-6
+status: preregistered
+prereg: [PRE-9468]
+falsification_criteria:
+  - Any disagreement between direct recursive protocol search and the profile criterion, or any different count in the complete Boolean census.
+  - A counterexample to either claimed characterization.
+open_questions:
+  - What changes when the two parties have different or correlated type spaces?
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-30'
+  limitation_origin: unknown
+  notes: Counts predicted analytically before the enumeration. No trained agents or independent replication.

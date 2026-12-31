@@ -1,0 +1,32 @@
+id: PRE-9468
+hypothesis: H-9468
+risk_class: routine
+risk_class_rationale: Offline finite mathematics with synthetic tables only.
+design: >-
+  Enumerate all 65,536 Boolean tasks on the full product of two four-element
+  sets. Check result ambiguity directly, counting alternatives with the
+  participant's own type fixed. Compare the proposed row and column tests
+  with a search that recursively splits the remaining rows or columns by
+  every useful binary message until the task is constant. Reject any branch
+  with fewer than two types on either side. Separately generate all fixed
+  simultaneous partitions with no singleton class and compare their task
+  sets to the profile criterion. In Lean prove the dialogue and simultaneous
+  criteria without a fixed depth bound. Include a selector, a cyclic task
+  with ambiguous answers, and repeated opposite requests as controls.
+metrics:
+  - Counts of Boolean tasks for answer ambiguity, dialogue and simultaneous messages.
+  - Complete mismatch list between profile criteria and independent algorithms.
+analysis_plan: >-
+  Require zero mismatches and counts 512, 248 and 104. A partial run is
+  inconclusive. A shared result is exact, every transcript is retained,
+  the protocol is known and the listener knows its own input. No random
+  inputs or outside aid are assumed. Analyze new joint tasks separately.
+stop_conditions:
+  - One complete pass. Preserve discrepancies before editing. Subsequent runs are replays.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-30'
+  limitation_origin: unknown
+  notes: Registration covers the census and formal criteria. Example and analytic predictions predate registration.
