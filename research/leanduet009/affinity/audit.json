@@ -1,0 +1,100 @@
+{
+  "comparisons": {
+    "assigned_copy": {
+      "reference_only_vs_independent": "1/2",
+      "report_only_vs_independent": "1/2",
+      "vs_copy": "1/2",
+      "vs_independent": "11/14"
+    },
+    "assigned_relay": {
+      "reference_only_vs_independent": "1/2",
+      "report_only_vs_independent": "1/2",
+      "vs_copy": "1/2",
+      "vs_independent": "11/14"
+    },
+    "assigned_shared": {
+      "reference_only_vs_independent": "1/2",
+      "report_only_vs_independent": "1/2",
+      "vs_copy": "11/14",
+      "vs_independent": "1/2"
+    },
+    "copy": {
+      "reference_only_vs_independent": "1/2",
+      "report_only_vs_independent": "1/2",
+      "vs_copy": "1/2",
+      "vs_independent": "11/14"
+    },
+    "independent": {
+      "reference_only_vs_independent": "1/2",
+      "report_only_vs_independent": "1/2",
+      "vs_copy": "11/14",
+      "vs_independent": "1/2"
+    },
+    "relay": {
+      "reference_only_vs_independent": "1/2",
+      "report_only_vs_independent": "1/2",
+      "vs_copy": "1/2",
+      "vs_independent": "11/14"
+    },
+    "shared": {
+      "reference_only_vs_independent": "1/2",
+      "report_only_vs_independent": "1/2",
+      "vs_copy": "1/2",
+      "vs_independent": "11/14"
+    }
+  },
+  "ordered_pairs": 11025,
+  "overlap_counts_0_to_4": {
+    "assigned_copy": [
+      0,
+      3360,
+      2520,
+      0,
+      420
+    ],
+    "assigned_relay": [
+      0,
+      3360,
+      2520,
+      0,
+      420
+    ],
+    "assigned_shared": [
+      25200,
+      13440,
+      5040,
+      0,
+      420
+    ],
+    "copy": [
+      0,
+      3360,
+      2520,
+      0,
+      420
+    ],
+    "independent": [
+      6300,
+      3360,
+      1260,
+      0,
+      105
+    ],
+    "relay": [
+      0,
+      3360,
+      2520,
+      0,
+      420
+    ],
+    "shared": [
+      0,
+      3360,
+      2520,
+      0,
+      420
+    ]
+  },
+  "paths": 105,
+  "ratio_mismatches": 0
+}
