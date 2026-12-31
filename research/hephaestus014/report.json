@@ -1,0 +1,149 @@
+{
+  "models": 167,
+  "minimax_depth": 10,
+  "comparisons_at_13": [
+    [
+      "AB",
+      false
+    ],
+    [
+      "A",
+      true
+    ],
+    [
+      "B",
+      true
+    ],
+    [
+      "AC",
+      true
+    ],
+    [
+      "BC",
+      true
+    ],
+    [
+      "AD",
+      true
+    ],
+    [
+      "BD",
+      true
+    ],
+    [
+      "CD",
+      false
+    ]
+  ],
+  "minimum_certificates": [
+    {
+      "AB": false,
+      "AC": true,
+      "BC": true,
+      "AD": true,
+      "BD": true,
+      "CD": false
+    }
+  ],
+  "repairs": {
+    "1": {
+      "remaining_by_round": [
+        [
+          "healthy",
+          "A",
+          "B",
+          "C",
+          "AC",
+          "BC",
+          "D",
+          "AD",
+          "BD"
+        ],
+        [
+          "healthy",
+          "A",
+          "B",
+          "C",
+          "D"
+        ]
+      ],
+      "preserving_actions": {
+        "healthy": [
+          "trade A",
+          "trade B",
+          "trade C",
+          "trade D",
+          "repair none"
+        ],
+        "A": [
+          "repair A"
+        ],
+        "B": [
+          "repair B"
+        ],
+        "C": [
+          "repair C"
+        ],
+        "D": [
+          "repair D"
+        ]
+      }
+    },
+    "2": {
+      "remaining_by_round": [
+        [
+          "healthy",
+          "A",
+          "B",
+          "C",
+          "AC",
+          "BC",
+          "D",
+          "AD",
+          "BD"
+        ]
+      ],
+      "preserving_actions": {
+        "healthy": [
+          "trade A",
+          "trade B",
+          "trade C",
+          "trade D",
+          "repair none"
+        ],
+        "A": [
+          "trade C",
+          "trade D",
+          "repair A"
+        ],
+        "B": [
+          "trade C",
+          "trade D",
+          "repair B"
+        ],
+        "C": [
+          "trade A",
+          "trade B",
+          "repair C"
+        ],
+        "AC": [
+          "repair AC"
+        ],
+        "BC": [
+          "repair BC"
+        ],
+        "D": [
+          "trade A",
+          "trade B",
+          "repair D"
+        ],
+        "AD": [
+          "repair AD"
+        ],
+        "BD": [
+          "repair BD"
+        ]
+      }
+    }
+  }
+}
