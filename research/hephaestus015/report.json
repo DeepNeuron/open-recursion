@@ -1,0 +1,92 @@
+{
+  "raw": [
+    150,
+    204,
+    170,
+    102
+  ],
+  "raw_cells_by_erasure": [
+    4,
+    8,
+    8,
+    8
+  ],
+  "raw_without_loss": 8,
+  "replacement_histogram_by_min_cells": {
+    "4": 370,
+    "5": 336,
+    "6": 264,
+    "7": 48,
+    "8": 6
+  },
+  "best_copy_or_inversion": 4,
+  "winners": [
+    {
+      "replace": "B",
+      "table": 90,
+      "error_collision": [
+        0,
+        2,
+        8
+      ]
+    },
+    {
+      "replace": "B",
+      "table": 165,
+      "error_collision": [
+        0,
+        2,
+        10
+      ]
+    },
+    {
+      "replace": "C",
+      "table": 60,
+      "error_collision": [
+        0,
+        1,
+        8
+      ]
+    },
+    {
+      "replace": "C",
+      "table": 195,
+      "error_collision": [
+        0,
+        1,
+        12
+      ]
+    },
+    {
+      "replace": "D",
+      "table": 15,
+      "error_collision": [
+        0,
+        1,
+        12
+      ]
+    },
+    {
+      "replace": "D",
+      "table": 240,
+      "error_collision": [
+        0,
+        1,
+        4
+      ]
+    }
+  ],
+  "binary_goals_by_worst_correct": {
+    "raw": {
+      "4": 16,
+      "5": 64,
+      "6": 96,
+      "7": 64,
+      "8": 16
+    },
+    "first_winner": {
+      "8": 256
+    }
+  },
+  "break_even_fee_in_eighths": 4
+}

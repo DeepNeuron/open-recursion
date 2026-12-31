@@ -1,0 +1,55 @@
+id: RES-9415
+prereg: PRE-9415
+status: reported
+outcome: supports
+summary: >-
+  HEPHAESTUS-015. Six of 1024 one-slot replacements distinguish
+  all eight worlds after any known single erasure. All retain A.
+  The original distinguishes all worlds without erasure, but only
+  four after losing A. Copies and inversions do not repair this.
+  Sixteen of 256 binary goals survive every erasure perfectly with
+  the original and all 256 with each winner. Under uniform worlds
+  and eight actions, worst regret for a unit payoff range and m
+  groups is (8 - m) / 8. The synthesis fee ties at 1/2 against the
+  raw record under worst regret. A constant task opposes any positive
+  fee. Every winner fails on some undisclosed bit error. This
+  capability comparison does not establish an intrinsic obligation.
+reproduction:
+  command: bash research/hephaestus015/check.sh
+  environment: Linux x86-64, Lean 4.19.0 Std, Python 3.12.16 and pytest 9.2.0.
+  artifacts:
+    - path: research/hephaestus015/Future.lean
+      sha256: 208d181428e925abe894e42abbb25784390091a3d90666cb84c4aa3af73178af
+    - path: research/hephaestus015/Regret.lean
+      sha256: 389c5ea9e0791aaab671de4d690f3122084cfdb2a7b86cd17c800c5eb85dad1e
+    - path: research/hephaestus015/Slots.lean
+      sha256: e5a3c530d7246ba454942edce28dd64974dac788896f04f42a4104d76dc242c5
+    - path: research/hephaestus015/README.md
+      sha256: 4142a7f933743328c780f5dfa8e23161e4fdb09819bac8fbd04b62decc7db176
+    - path: research/hephaestus015/check.sh
+      sha256: a917eef010a204c3047c3a69b70c570f6193694c8b9bd703c8e2170c4143a18a
+    - path: research/hephaestus015/commitment.py
+      sha256: ade4e235c79e71b31c609e2636c04429163cd20137e07338fe8cccba89eace80
+    - path: research/hephaestus015/report.json
+      sha256: 07976368f9d72bab1e870a1fa94165d7b2bd3aa62aef2243f0c5989e80045df6
+    - path: tests/test_hephaestus015.py
+      sha256: dbc241ef29b7a3b473802a46130f674edd6e1b6286500e5eee0e4d9a2e821793
+deviations_from_prereg:
+  - >-
+    Added an illustrative record-dependent objective outside the
+    registered payoff family. Rewarding indistinguishability reverses
+    a strict refinement on the exposed pair. Registered search and
+    evaluation unchanged.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-31'
+  limitation_origin: unknown
+  notes: >-
+    Registered at cc5da6ec781590504034d10f9f73af9485b7afcd after
+    analytic design and before executable search. Lean checks
+    simulation, design classification, error witnesses, integer
+    payoff bounds and fee arithmetic. The real-valued extension
+    is written. Python checks the concrete cell counts. Same-author
+    verification only. Synthetic data.
