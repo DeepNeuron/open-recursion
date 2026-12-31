@@ -1,0 +1,36 @@
+{
+  "calibration_trials": 262064,
+  "counts": {
+    "carry_readable": 2836,
+    "decoded": 58112,
+    "joint_only": 792,
+    "lost_by_response_filter": 56,
+    "matched_false_positive": 47340,
+    "matched_positive": 49152,
+    "readable": 1812,
+    "responsive_but_unreadable": 63468,
+    "tables": 65536,
+    "transplants": 7248,
+    "unresolved_matched_moves": 112,
+    "unresolved_mode": 32,
+    "unresolved_without_move": 7248,
+    "worlds": 262144
+  },
+  "early_rejections": 61840,
+  "readout_families": {
+    "()": 63724,
+    "(1, 2)": 4,
+    "(1,)": 508,
+    "(2,)": 508,
+    "(3,)": 792
+  },
+  "trials_per_table": {
+    "2": 16384,
+    "3": 12288,
+    "4": 15360,
+    "5": 8448,
+    "6": 6336,
+    "7": 3024,
+    "8": 3696
+  }
+}

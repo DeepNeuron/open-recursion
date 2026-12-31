@@ -1,0 +1,50 @@
+id: RES-9333
+prereg: PRE-9333
+status: reported
+outcome: supports
+summary: >-
+  ANABASIS-017. The frozen reader agreed with separate enumeration
+  on all 262144 worlds, including 58112 decoder evaluations without
+  error. Of 65536 tables, 1812 were readable, 792 required both
+  surfaces and 56 needed an action-invariant surface. The matched
+  heuristic gave 47340 false positives. Calibration took 262064 trials
+  over the tables with 61840 early rejections. All 7248 readable worlds
+  left localization ambiguous before transfer. Matched moves left 112
+  unresolved. One selected transfer resolved all carrier families,
+  though 32 worlds retained an unidentified mode. Only 2836 worlds
+  carried a complete visible record. Hidden donor tracking can fool
+  the method outside its assumptions. Three surfaces can defeat the
+  single-transfer guarantee. Lean verified the conditional principles
+  and counterexamples. Python verified counts and decoder agreement.
+reproduction:
+  command: bash research/anabasis017/check.sh
+  environment: Python 3.12 standard library and Lean 4.19.0 Std on Linux x86-64.
+  artifacts:
+    - path: research/anabasis017/Limits.lean
+      sha256: 6ad8c21c9edbe0da6fcea30c83e6680c9aa32c92405bb3f37ad05801ebca0ecc
+    - path: research/anabasis017/Memory.lean
+      sha256: 07a32a67e58a46c94609f0494aca6a5956a6d7b0f02e3bfb85db12dd72b874dc
+    - path: research/anabasis017/README.md
+      sha256: ff09f5afc34f2a333fd7b32cf6605392b37995701178c0fe8537517c6a8a4298
+    - path: research/anabasis017/check.sh
+      sha256: f904bfce990b2ae75a1440a86d5541009b65285522e5e6a9c3cd83d003102f48
+    - path: research/anabasis017/reader.py
+      sha256: da272019208bfb049c2034629ee3c2cb83c05e2f9f5b04baf01fd992163f1bcf
+    - path: research/anabasis017/replay.py
+      sha256: 3f130e8efac4fe92e90641936211059d9ffaaddf399049d15f9d1e4daba7de35
+    - path: research/anabasis017/report.json
+      sha256: 5989bc20e1f6aa3f223e3b6b7948f7586bfcd1d90673214a186edadb40b3d9d2
+    - path: tests/test_anabasis017.py
+      sha256: 7ca56c5adb27b746bfc99a10b9c6f1927a972e20bf732d603dc05278f04b5e8b
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-31'
+  limitation_origin: unknown
+  notes: >-
+    Registration 7f68ee4811fd92c0b02f4fd200b9da688f3d8b3e.
+    Freeze 384936c5b9156dbdc470a62d94131e353ed32f5d.
+    Same author for both implementations. No independent replication.
+    Synthetic worlds. A stable control channel and transfer law are given.
