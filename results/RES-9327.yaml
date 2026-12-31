@@ -1,0 +1,67 @@
+id: RES-9327
+prereg: PRE-9327
+status: reported
+outcome: supports
+summary: >-
+  ANABASIS-011. With stable unique actuator responses and reliable
+  historical interventions, two methods found the correct direct and
+  follower slots on all 10368 scheduled trials each. Lean checked
+  optimal adaptive and fixed worst cases of 5 and 9 present contrasts
+  with one error or 2 and 3 without. All nine factual words matched
+  in each of 1728 worlds, and connected-only evidence tied every
+  direct and follower pair. Duplicating two mechanisms left 864 targets
+  ambiguous. Flipping the first two reports defeated both methods on
+  all 1728 worlds. Under arbitrary reassignment every transcript
+  supports four historical pairs. Forced continuity missed 31104 of
+  41472 enumerated histories. Lean also verified the reassignment
+  obstruction and causal role separation. No personal identity claim.
+reproduction:
+  command: bash research/anabasis011/check.sh
+  environment: >-
+    Linux x86-64, Python 3.12 standard library, Lean 4.19.0 Std.
+    The optional 010 comparison uses relay.py and frozen.json from
+    3f0252c5bb0f126538bc810fa9d0932ee0383027 as described in README.
+  artifacts:
+    - path: research/anabasis011/Adaptive.lean
+      sha256: 9fe0d1a04a390cf30cf03f45d06864b3be3e654c44a25b27d75c702205b41125
+    - path: research/anabasis011/Fixed.lean
+      sha256: 97f7ce407c1e6c86616b6564e7785c2425e7d6f175b5ffce571e215d382683c5
+    - path: research/anabasis011/History.lean
+      sha256: 90923cb6f4bea52909ba42867d8941739b672ad00e6889c576408dd8def0ae5d
+    - path: research/anabasis011/README.md
+      sha256: 7988a73fd2f4eb4663ac49c79d21bd93b78d5fddd37978bd73e443d204397f16
+    - path: research/anabasis011/archive.py
+      sha256: 77dafae348556e76eadbe5320be8cc20f8653f2c83c1b66768535ce544a972ae
+    - path: research/anabasis011/bridge.py
+      sha256: 108dc2e6d1f53a2315f4e0572b4d533550a6178135b0aeff2af46db3a2880eb5
+    - path: research/anabasis011/check.sh
+      sha256: 881ab71ba7cf50bcf992577f818e4092f6f7149fef64dbd93e033783a98629a7
+    - path: research/anabasis011/frozen.json
+      sha256: b5019fe65a08afae3694ecde892f21a603c8eec32e71325bd147b0e1902fde2b
+    - path: research/anabasis011/link.py
+      sha256: 8a4e3f17c37a9654c26a652f13d860200abc035b56bc863e1d85de5a536577b0
+    - path: research/anabasis011/plan.py
+      sha256: 3e2fda7196efa4cffac004339787955dc459fe36bf9c541412dd02d642f94c22
+    - path: research/anabasis011/reader.py
+      sha256: 9bc13e1e9a0a89a858ab09c4df013d374d8e581672c65f89e192fe14ca39d302
+    - path: research/anabasis011/report.json
+      sha256: c1f45a029ffe02629a844d55f49053499ceabd5d73b39ea9211740ead8aa7881
+    - path: research/anabasis011/reuse.json
+      sha256: 1f207727b4522214f2700d2062ca435b65b2cf26c4c412ee629045bc8f2d609a
+    - path: research/anabasis011/transfer.py
+      sha256: ba733a2b80266eefa58678a6b44241ff2ebc3c824fb0df8ac23d0fbf31c88563
+    - path: tests/test_anabasis011.py
+      sha256: aeb2df0b0f7f37776bf6bab68c6f699b27f5de48fd780c21b4790b1292686564
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-30'
+  limitation_origin: unknown
+  notes: >-
+    Registration e8496307b1fcacce2df9a6662ea153c9b32de1f4.
+    Freeze b3fdcb42f9089d598029435eb498083770377bdb.
+    Same author, shared simulator. External replication open.
+    Supplemental 010 replay recovered 864 records twice and matched
+    2304 ordered pair assignments using the archived interventions.

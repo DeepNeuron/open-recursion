@@ -1,0 +1,58 @@
+{
+  "example": {
+    "loads": [
+      0,
+      1,
+      2
+    ],
+    "log": [
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "pair": [
+      0,
+      1
+    ],
+    "word": "00101"
+  },
+  "failures": [],
+  "in_model": {
+    "ambiguous_duplicate": 864,
+    "connected_ties": 1728,
+    "forced_wrong": 31104,
+    "histories": 41472,
+    "identical_factual": 1728,
+    "minimax_correct": 10368,
+    "placements_and_worlds": 1728,
+    "repeat_correct": 10368,
+    "trials": 10368,
+    "unanchored_four": 10368
+  },
+  "lengths": {
+    "minimax": {
+      "3": 1728,
+      "4": 4320,
+      "5": 4320
+    },
+    "repeat": {
+      "4": 6912,
+      "5": 3456
+    }
+  },
+  "two_flips": {
+    "minimax_trials": 1728,
+    "minimax_wrong": 1728,
+    "repeat_trials": 1728,
+    "repeat_wrong": 1728
+  }
+}
