@@ -1,0 +1,59 @@
+id: RES-9409
+prereg: PRE-9409
+status: reported
+outcome: supports
+summary: >-
+  HEPHAESTUS-009. Under fixed independent refresh or exact replay the
+  two conditional binary change probabilities sum to the refresh rate.
+  Given uniform writes on d states, a mismatch detects a renewal with
+  probability (d-1)/d, optimal in the one-shot zero replay alarm model
+  over unrestricted fresh laws. Illustrative 112 changes in 256
+  eight-state trials give a 99% lower bound of 0.4170. With stable
+  transfer, 1929 subsequent parity shots suffice for the 4% conditional
+  false-pass budget at the 007 threshold. The previous 748-shot count
+  passes with probability 0.223689 at half refresh from even parity.
+  Passive all-zero observations do not constrain refresh with unknown
+  marginal. A twin mechanism gives identical observations yet has no
+  constant response maps. Failed writes or changes in rate can defeat
+  the guarantee. No hardware or empirical calibration data.
+reproduction:
+  command: bash research/hephaestus009/check.sh
+  environment: Linux x86-64, Lean 4.19.0 Std, Python 3.12.16 and pytest 9.2.0.
+  artifacts:
+    - path: research/hephaestus009/Partial.lean
+      sha256: dd280a33d6f8acc4dbc06f101eea2124faf0778cece0046de695808a2eb7ddec
+    - path: research/hephaestus009/Tail.lean
+      sha256: 8f13542efdc95b6484ccba773c86fb6cba23d412de2b5292cbf61e5851d296e8
+    - path: research/hephaestus009/README.md
+      sha256: aaacff3aa6ef8378d03c0132f2ee096c389f478ec9e2e5f9ac3c6f88f3c56727
+    - path: research/hephaestus009/check.sh
+      sha256: 1bc729181df7eab833e8da342026871dded801f5e96d5bdb679848d3b6e9c29f
+    - path: research/hephaestus009/drift.py
+      sha256: ebcb371859de3fcf0f519fbcdf51c4c09512b27ba53209178d481afce4ca1756
+    - path: research/hephaestus009/renewal.py
+      sha256: 5d4b36bfe04d6f42fa24535cdf61ba7559002ec97c7ff366332b7e7a7d71f927
+    - path: research/hephaestus009/report.json
+      sha256: 7cb11927abc4a298a0ce1ed419a1da88e0a11002ff3bbb8f495f256276279077
+    - path: tests/test_hephaestus009.py
+      sha256: b18e2c74a3f91f9093bc08d2b1de99853dd265ac4db1eb31984ee1c5a9f7ae76
+    - path: tests/test_hephaestus009_drift.py
+      sha256: 5ec2cb9be8f02fcf1039a9d4dd4eac056dc4a958e1394ee51cae933611b0bf82
+deviations_from_prereg:
+  - >-
+    Added a separate exploratory bound for predictable drift after
+    evaluating the registered example. Multiplier 3/2 gives a 99%
+    lower bound of 0.3949 on past average refresh in the example
+    if fixed before collection. No extrapolation to future shots.
+    Registered decision rule and thresholds unchanged.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-30'
+  limitation_origin: unknown
+  notes: >-
+    Registered at 729618aba5172ab96ef35780a9fd7333dfbaafe7 after
+    analytic design. Same-author checks. Lean certifies integer
+    lemmas, response twins and exact numerical boundaries. Statistical
+    arguments and interpretation are written. The illustrative
+    counts are supplied examples, not device measurements.

@@ -1,0 +1,44 @@
+{
+  "ticks_per_unit": 10000,
+  "illustrative_counts_at_half_refresh": [
+    {
+      "states": 2,
+      "trials": 256,
+      "mismatches": 64,
+      "estimate": "1/2",
+      "lower_ticks": 3788,
+      "parity_shots": 2123
+    },
+    {
+      "states": 4,
+      "trials": 256,
+      "mismatches": 96,
+      "estimate": "1/2",
+      "lower_ticks": 4067,
+      "parity_shots": 1978
+    },
+    {
+      "states": 8,
+      "trials": 256,
+      "mismatches": 112,
+      "estimate": "1/2",
+      "lower_ticks": 4170,
+      "parity_shots": 1929
+    }
+  ],
+  "risk_at_lower": 0.03994473349824046,
+  "risk_one_fewer": 0.04001147263459496,
+  "risk_748_at_half_from_even": 0.22368913131245524,
+  "passive_256_zeros": [
+    0,
+    10000
+  ],
+  "passive_same_marginal_clustered": [
+    3845,
+    6372
+  ],
+  "passive_same_marginal_spread": [
+    9708,
+    10000
+  ]
+}
