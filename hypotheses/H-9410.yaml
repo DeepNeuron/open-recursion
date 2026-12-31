@@ -1,0 +1,24 @@
+id: H-9410
+class: scientific-hypothesis
+statement: >-
+  HEPHAESTUS-010. The two mechanisms from PR 451 agree for one
+  query per independent response map. A bounded number of probes
+  on one shared map can distinguish them without knowing the
+  replacement law or even the balanced partition. With imperfect
+  sharing a two-input statistic can retain opposite mean signs for
+  every positive sharing rate and vanish at zero sharing.
+stated_by: codex-gpt-6
+status: preregistered
+prereg: [PRE-9410]
+falsification_criteria:
+  - An ambiguous response transcript under a claimed exact separating experiment, or a cheaper guaranteed protocol.
+  - A nonzero mean on independent maps or a wrong sign on a shared map in the specified population model.
+open_questions:
+  - Which types of internal memory can remain undetectable even with repeated probes?
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-30'
+  limitation_origin: unknown
+  notes: Same-author analytic exploration of the two synthetic response mechanisms in HEPHAESTUS-009.

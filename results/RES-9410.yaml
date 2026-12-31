@@ -1,0 +1,60 @@
+id: RES-9410
+prereg: PRE-9410
+status: reported
+outcome: supports
+summary: >-
+  HEPHAESTUS-010. One probe per independent map leaves the 009 twins
+  indistinguishable. On one frozen classical map, four probes are
+  necessary and sufficient with a known split, six with an unknown
+  balanced split. A uniform distinct pair with input-independent
+  sharing probability rho has optimal invariant neutral score means
+  3 rho / 4 and -3 rho / 28. At half sharing the anytime test calls
+  partial on only 11.61% of partial runs by 1024 pairs, withholding
+  on 87.72%. Zero sharing removes the signal. Identical responses
+  cannot rule out an inaccessible register recording every input.
+  All experiments are synthetic.
+reproduction:
+  command: bash research/hephaestus010/check.sh
+  environment: Linux x86-64, Lean 4.19.0 Std, Python 3.12.16 and pytest 9.2.0.
+  artifacts:
+    - path: research/hephaestus010/Maps.lean
+      sha256: 5457698471b59e219d0cca6e2134a4160646f4f48772bb10437b6a6874a6bc24
+    - path: research/hephaestus010/Score.lean
+      sha256: 476d4cb9a5ecb6b875daa82d5c81192237091f0783498b9bef3a2249ab955fb6
+    - path: research/hephaestus010/Shadow.lean
+      sha256: 4f1598a5cf1ef65368eabcd0e188705e0a89694a66334eb22fe30075eebec7c5
+    - path: research/hephaestus010/README.md
+      sha256: 79f3b23fa17f355003799332b19caa708c7fd5926a2ac117e97d3885d6eeb9b3
+    - path: research/hephaestus010/check.sh
+      sha256: d0eac9e4df9f2b2bd1247fbbb51dc822ef32563703105f70b22fb836e3cf0c96
+    - path: research/hephaestus010/guard.py
+      sha256: affbed6ed190ad90b0b67b956b417b63336bbac9472da941dfced9ac1c08a994
+    - path: research/hephaestus010/probes.py
+      sha256: a4e12694a12c406fff1f05a1c3ca451991df0e08f3ba6207c24fed1644b43b69
+    - path: research/hephaestus010/report.json
+      sha256: 59fc06fcde9ef64472d41cf075d6074b820915cf3c5406feaf45c69bb8e7bcdd
+    - path: tests/test_hephaestus010.py
+      sha256: 0260627a344e81197a3ff5bd9f22a8dc7b835569799bfcbf917bc6d8fbb35014
+    - path: tests/test_hephaestus010_guard.py
+      sha256: 284697611eae424c04d0f9a3c20a1f042cb17c050feb5fe3fe48c0f148781826
+deviations_from_prereg:
+  - >-
+    After observing the anytime test's abstentions, added a separate
+    exploratory decision at 35 positive votes in 59 pairs under a
+    half-sharing floor. Both worst errors are below 5%. A 13-pair
+    duplicate guard permits withholding if that floor is unknown.
+    This requires equal sharing rates across pair types. Sharing
+    duplicates only gives a wrong partial call on a global device
+    with probability 90.37%. Registered protocol unchanged.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-30'
+  limitation_origin: unknown
+  notes: >-
+    Registered at 3a43dad8292368e491ade66de260aeb00a422fb4 after
+    analytic design and before executable search. Same-author checks.
+    Lean certifies finite combinatorics, score bounds, numerical
+    inequalities and the private-register construction. Adaptive and
+    statistical reductions are written. No physical device validation.
