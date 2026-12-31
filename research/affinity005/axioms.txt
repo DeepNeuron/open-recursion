@@ -1,0 +1,22 @@
+'AffinityV.replay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffinityV.from_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffinityV.append_area' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffinityV.policy_iff' depends on axioms: [propext, Quot.sound]
+'AffinityV.bound' depends on axioms: [propext, Quot.sound]
+'AffinityV.fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffinityV.delete_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffinityV.cut_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffinityV.collision' does not depend on any axioms
+'AffinityV.no_decoder' does not depend on any axioms
+'AffinityV.persistent' depends on axioms: [propext, Quot.sound]
+'AffinityV.first_effect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffinityV.second_effect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffinityV.inherited' does not depend on any axioms
+'AffinityV.append_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffinityV.loss_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffinityV.first_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffinityV.forced_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffinityV.one_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffinityV.recoverable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffinityV.first_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffinityV.second_diverges' does not depend on any axioms

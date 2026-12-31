@@ -1,0 +1,49 @@
+id: RES-9474
+prereg: PRE-9474
+status: reported
+outcome: supports
+summary: >-
+  Direct replay and inverse inference agreed on multiplicities, ranked
+  deletion sets and possible pair orders in 3731 regime-specific readouts.
+  Of 1092 exact records, 357 identified a single word. All 735 ambiguous
+  records forced some order and 140 identified at least one positive
+  ranked A deletion effect. Of 8191 clean words, the numbers uniquely
+  recoverable under exact, local-only, hidden baseline and one-unit error
+  assumptions were 357, 25, 91 and 25 respectively. A pair of histories
+  remains indistinguishable under every common continuation. A different
+  inherited transfer can reverse the inferred order. No inference about
+  people, actual forgetting or learned policies was tested.
+reproduction:
+  command: bash research/affinity005/check.sh
+  environment: Linux x86-64, Lean 4.19.0 Std, Python 3.12, Bash and cmp.
+  artifacts:
+    - path: research/affinity005/Memory.lean
+      sha256: b82280c73c1db3dfad50dd11cb46321704943e9ef0c2eab2a4c169cfc327920c
+    - path: research/affinity005/README.md
+      sha256: fa925fa22ea1a017bc48a8efdf38abd988368c797347d0c35833c183610466aa
+    - path: research/affinity005/audit.json
+      sha256: fea78936d161ab4dfaaaac41c5f0122576eb200c6d6ef26fa1ae51dccf47f266
+    - path: research/affinity005/audit.py
+      sha256: d1bc5a77b10326a2117d2f92b2b8bdb747cecc005469a13dd9de662728c2800a
+    - path: research/affinity005/axioms.txt
+      sha256: 0406279f897e8dd7d1e3af89b3c400c3509188cdc958dc804203148503ab0844
+    - path: research/affinity005/check.sh
+      sha256: 35ab70131aeeba5ebe9d6f523446fbcbb5ac836d394a23d36f5a93cb5b333ef5
+    - path: research/affinity005/lean-toolchain
+      sha256: 55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea
+    - path: research/affinity005/memory.py
+      sha256: da05eea3664da98f279f6dd1906026ba8c840cefc1709d77c643754f35248b5f
+    - path: tests/test_affinity005.py
+      sha256: bb1996cb9d0714d7bf7a0241b60126cbfbb4e9c66ff2d3fc338960a3f8dc5926
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-31'
+  limitation_origin: unknown
+  notes: >-
+    First census pass matched predictions. Supplementary Lean proofs
+    include common continuations and a cost-five decision. Proof development
+    replaced a failed count induction with the replay identity. The finite
+    census and solver share authorship and have no independent reproduction.
