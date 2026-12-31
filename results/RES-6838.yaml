@@ -1,0 +1,67 @@
+id: RES-6838
+prereg: PRE-6838
+outcome: supports
+status: reported
+summary: >-
+  PARALLAX XVIII. For a fixed comparator, protected survival and shared
+  monotone response, prevention requires nonempty support and a lower
+  catastrophe in every live reconstruction. Safety without the action
+  requires an upper survival in each. No-action loads need not be unique.
+  Lean conflict search and direct enumeration of 19 monotone tables
+  agreed on all four minimum budgets for 117649 archives. Joint counts
+  (prevented, safe anyway, ambiguous, inconsistent) at budgets 0, 1, 2
+  were (13296,13296,14080,76977), (11568,11568,87241,7272) and
+  (132,132,117361,24). No reversals. At one, separate budgets lost
+  6240 definite labels each way to ambiguity and assigned 1728 definite
+  labels to jointly inconsistent archives. A coherent witness attains the
+  factor-two bound. Missing evidence, incomparable loads, a standby policy,
+  failed transport, equal population totals and a changed deadline limit
+  attribution. Repeated reports can share a single failure. These synthetic
+  counts do not measure historical risk or justify a policy.
+reproduction:
+  command: >-
+    From repository root run bash research/parallax/prevented_futures/check.sh
+    then python -m pytest tests/test_parallax_prevented_futures.py -q.
+  environment: Lean 4.19.0 Std and Python 3.12.16 on Linux x86_64.
+  artifacts:
+    - path: .github/workflows/parallax-prevented-futures.yml
+      sha256: 0119687f26d271bd51e033fb11244e5151609761998662ce99e8fc75ff8bc0e9
+    - path: hypotheses/H-6838.yaml
+      sha256: 84372cb138efb0a1ef29bf5315bbb19691f84279c906803108c28b779c82bee3
+    - path: prereg/PRE-6838.yaml
+      sha256: 6dd189ca810dc8b32d1c7ff800ea12f6938a472a6242ca526ba3c47748c16a7b
+    - path: research/parallax/prevented_futures/Attacks.lean
+      sha256: 305ba0b62c4d5c084c2f94a3657826372857c0fee1a7281c4d55efa44c8c0b2e
+    - path: research/parallax/prevented_futures/Axioms.lean
+      sha256: afe3ab33d2ec89a49a8468809ee6b7069c7f72d84cff6c28b94832016765fa09
+    - path: research/parallax/prevented_futures/Prevention.lean
+      sha256: 8917f93d9f097b4bd3f876963c1c2c1f4453d539f25631ae74e1bc7584fe59f5
+    - path: research/parallax/prevented_futures/README.md
+      sha256: 73df0a94fb0e5cb53f91b5bc7dabd266b23f383ad91d83963cf08badddee7ecd
+    - path: research/parallax/prevented_futures/Replay.lean
+      sha256: 478c8df80f86d43f1edbdae4fcd9fb8cf504f06d97805054b4b36a3875b5b29a
+    - path: research/parallax/prevented_futures/census.py
+      sha256: 1f50d3e4ee39268cac1cf9dd4e3f919857a13176359d80a79e30585f06cb45f0
+    - path: research/parallax/prevented_futures/check.sh
+      sha256: 02a368bfce205fbe64066092395ececfbf1705662e73dee8e4052968a6e125ad
+    - path: research/parallax/prevented_futures/counts.json
+      sha256: 1a09610df6bee89aa328a1aca4fe57b9494a7a319d263788dcc41a26b59d81f5
+    - path: research/parallax/prevented_futures/explain.py
+      sha256: 5c8b9f4ab415b1e1d150fb27eba6e95c24a4b7a47a12022e5140af4112e9c4e4
+    - path: research/parallax/prevented_futures/lean-toolchain
+      sha256: 55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea
+    - path: tests/test_parallax_prevented_futures.py
+      sha256: 3e906c5ca662f35b25da3620ccdb84c42081a09b49b9a1836e3f7bff95efcfab
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-30"
+  limitation_origin: unknown
+  notes: >-
+    Same author for both algorithms, pending independent reproduction.
+    Corrected Lean elaboration errors during development. Supplementary
+    analysis restricted to initially coherent archives found 576 losses
+    per direction at budget one. Additional explanatory replay matched
+    all 352947 joint decisions. No change to authority or boundaries.
