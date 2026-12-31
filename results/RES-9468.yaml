@@ -1,0 +1,53 @@
+id: RES-9468
+prereg: PRE-9468
+status: reported
+outcome: supports
+summary: >-
+  All 65,536 four-by-four Boolean tasks were tested. Of 512 tasks leaving
+  companion inputs when only the answer is observed, 248 admit a complete
+  public dialogue and 104 admit simultaneous messages. Zero mismatches
+  between recursive or partition searches and the profile criteria.
+  A selector needs dialogue. The cyclic example has ambiguous answers
+  but admits no such dialogue. Opposite requests jointly reconstruct
+  the responder. Lean verifies the criteria for arbitrary result types.
+  Supplementary analysis found 3,532 compatible pairs among 30,628
+  distinct individually feasible pairs and 45 maximal menus of size 16.
+  Lean verifies the pairwise menu criterion for four types on each side,
+  its failure at eight, and a failure when two different implementations
+  of the same task are logged together.
+reproduction:
+  command: bash research/leanduet008/check.sh
+  environment: Linux x86-64, Lean 4.19.0 Std, Python 3.12, Bash and cmp.
+  artifacts:
+    - path: research/leanduet008/Sovereign.lean
+      sha256: fcba951d8ba2b861d9528aba86772bf5a63593a3db5cefdc665ecd8288ef5f9b
+    - path: research/leanduet008/axioms.txt
+      sha256: 41c033da2a33956461d0ecd67dcc4f7afb6c353e1c827c46d6e9c30bca2d51f1
+    - path: research/leanduet008/audit.py
+      sha256: c0d1a6fd3629e3abbbe28f3ada48d6ec1e72c2cf0915cd9a3f26ad87225cf707
+    - path: research/leanduet008/audit.json
+      sha256: 9a6970c39932f49e340a394b0d37ebf36c25fb42643c8cdaf4256598d1cfcdf0
+    - path: research/leanduet008/menus.py
+      sha256: ba10feff42627ad72bf71a22c54f15f9503326ed15140dcee8f97bfa928a9b4b
+    - path: research/leanduet008/menus.json
+      sha256: aae97dfd5db6d87912ff49f277cee544dc93409a7583f5a62855969f3ff26492
+    - path: research/leanduet008/check.sh
+      sha256: 0a5f45f3d1445b070ef93d07d8b533da3ada2131133ac947a7bbf7f7e108bd1a
+    - path: research/leanduet008/lean-toolchain
+      sha256: 55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea
+    - path: tests/test_leanduet008.py
+      sha256: 8f5986e85413dd0c8efb12710ed8c3553744550da08c7c91fc3c7cd11e3bbc4d
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-30'
+  limitation_origin: unknown
+  notes: >-
+    Initial registered census matched predictions. Lean development needed
+    explicit four-element decidability and arithmetic reductions. The
+    menu, eight-type and same-task analyses are supplementary. Synthetic
+    independent possibilities, fixed input, exact deterministic dialogue
+    and no side information. Separate algorithms by one author. No claim
+    of empirical or independent replication.

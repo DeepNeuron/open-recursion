@@ -1,0 +1,28 @@
+'Sovereign.unique_peer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sovereign.Talk.correct' does not depend on any axioms
+'Sovereign.Talk.answer' does not depend on any axioms
+'Sovereign.forces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sovereign.first_message' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sovereign.left_works' does not depend on any axioms
+'Sovereign.right_works' does not depend on any axioms
+'Sovereign.dialogue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sovereign.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sovereign.map_same' depends on axioms: [propext]
+'Sovereign.map_value' does not depend on any axioms
+'Sovereign.joint' depends on axioms: [propext, Quot.sound]
+'Sovereign.Together.carry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sovereign.Together.link' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sovereign.gather' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sovereign.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sovereign.clash_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sovereign.menu' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sovereign.Cases.selector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sovereign.Cases.reverse_selector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sovereign.Cases.output_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sovereign.Cases.paired_answers_reconstruct' depends on axioms: [propext, Quot.sound]
+'Sovereign.Cases.opposite_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sovereign.Cases.individually' depends on axioms: [propext, Quot.sound]
+'Sovereign.Cases.unsafe_replay' depends on axioms: [propext, Quot.sound]
+'Sovereign.Cases.pair_opaque' depends on axioms: [propext]
+'Sovereign.Cases.pair_answers' does not depend on any axioms
+'Sovereign.Cases.three_expose' depends on axioms: [Quot.sound]

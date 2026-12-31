@@ -1,0 +1,9 @@
+{
+  "tables": 65536,
+  "classification": {
+    "output_only": 512,
+    "dialogue": 248,
+    "simultaneous": 104
+  },
+  "mismatches": []
+}
