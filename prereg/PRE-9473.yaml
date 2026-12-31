@@ -1,0 +1,34 @@
+id: PRE-9473
+hypothesis: H-9473
+risk_class: routine
+risk_class_rationale: Offline enumeration of finite potential outcomes and algebraic proofs. No participants or training.
+design: >-
+  The same initial learner state has an exposure and a control branch.
+  At two post-exposure horizons each policy chooses verification on zero
+  to four of four fixed probes. Report score equals that count minus
+  an unknown branch offset from -1 to 1, constant across horizons.
+  Exhaust the four counts and two offsets. Group by factual scores alone,
+  both branches' exact scores, both scores plus exact offset difference,
+  and both branches with independent additive errors of -1, 0 or 1 for
+  each reading. For each distinct feasible record recover early and late
+  exposure-minus-control effects and late effect minus early effect.
+  Compare compatible-world extrema to shortest paths on difference
+  constraints and the smaller of two pairing sums for the latter contrast.
+metrics:
+  - Distinct records, exact identification counts and strict sign counts for the three contrasts.
+  - Exact change with both levels ambiguous, improvement over separate interval subtraction, mismatch count and first discrepancy.
+analysis_plan: >-
+  Require exact change for every exact paired record, some cases with
+  both effects ambiguous despite exact change, exact levels after relative
+  calibration, factual-only ambiguity and zero discrepancies across all
+  four regimes. Weight distinct records equally within each regime.
+  Signs exclude zero. Other counts are descriptive.
+stop_conditions:
+  - One complete enumeration. Preserve discrepancies before revisions, report any incomplete run and treat repeats as replays.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-31'
+  limitation_origin: unknown
+  notes: Sharpness concerns extrema. No assumption that every intermediate value occurs.
