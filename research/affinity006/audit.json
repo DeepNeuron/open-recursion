@@ -1,0 +1,51 @@
+{
+  "n": 6,
+  "labeled_panels": 4096,
+  "map_pairs": 256,
+  "regimes": {
+    "margins": {
+      "records": 18144,
+      "control": 16644,
+      "gains": 17094,
+      "both": 16444,
+      "control_only": 200,
+      "set_errors": 0,
+      "criterion_errors": 0,
+      "first": null
+    },
+    "joint": {
+      "records": 21504,
+      "control": 21504,
+      "gains": 21504,
+      "both": 21504,
+      "control_only": 0,
+      "set_errors": 0,
+      "criterion_errors": 0,
+      "first": null
+    },
+    "margins_one": {
+      "records": 37728,
+      "control": 0,
+      "gains": 10274,
+      "both": 0,
+      "control_only": 0,
+      "set_errors": 0,
+      "criterion_errors": 0,
+      "first": null
+    },
+    "joint_one": {
+      "records": 56768,
+      "control": 0,
+      "gains": 16564,
+      "both": 0,
+      "control_only": 0,
+      "set_errors": 0,
+      "criterion_errors": 0,
+      "first": null
+    }
+  },
+  "lost_gain_identification": {
+    "margins": 13782,
+    "joint": 17632
+  }
+}
