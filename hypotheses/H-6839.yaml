@@ -1,0 +1,22 @@
+id: H-6839
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  PARALLAX XIX. Silent protected histories alone need not identify the
+  continuing need for protection. In a changing finite regime model a
+  finite handoff sustains exact renewal decisions indefinitely exactly
+  when it can name an inductive family of possible regimes with a
+  separating audit and a closed successor for each reply. Some panels
+  should permit a one-bit handoff but defeat every one-bit protocol
+  restricted to copying the previous correct decision.
+falsification_criteria:
+  - Any discrepancy between reachable controller runs and inductive certificates refutes the panel implementation claim.
+  - No strict one-bit advantage over copying decisions refutes the predicted separation.
+  - A claimed sustainable protocol with any reachable incorrect verdict refutes that protocol.
+prereg: [PRE-6839]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-30"
+  limitation_origin: unknown

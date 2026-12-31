@@ -1,0 +1,37 @@
+id: PRE-6839
+hypothesis: H-6839
+risk_class: routine
+risk_class_rationale: >-
+  Offline finite transition systems and mathematical proof only. No
+  deployment, training, inference runs or changes to real protections.
+design: >-
+  Four regimes 0 to 3. Standby costs 0 in 0 and 1, 3 in 2 and 3.
+  Renewal costs 1 and suppresses all visible damage. Start in {0,2}.
+  Each regime has exactly two possible successors, independent of action
+  or audit. Exhaust 6^4 ordered transition tables. At every generation
+  choose one nondestructive binary audit from an unordered pair of distinct
+  cuts among masks 1 to 7 (bit i denotes a positive answer in regime i,
+  fixing regime 3 negative up to complement). Cross with all 21 pairs.
+  After the reply issue a verdict and send a memory symbol. No clock,
+  free log, extra initial flag or direct state access. Require the unique
+  lower-loss action on every possible path forever. Count the verdict-only
+  baseline with either initial bit, then always pass the current verdict.
+metrics:
+  - For each of 27216 panels compare existence of a stationary protocol with one symbol, two arbitrary symbols and the verdict-only bit.
+  - Cross-check inductive covers in Lean against explicit deterministic controllers and reachable states in Python. Count strict differences and report a concrete witness or absence.
+  - Measure first impossible review under unrestricted history by backward elimination, including sustainable cases. Check whether overlap of two cells can be essential.
+  - Attack silent success, permanent renewal, changing need, invalid transfer of an old signal, and an audit that certifies today but loses tomorrow. Separate minimax retention from identification.
+analysis_plan: >-
+  Prove a general handoff equivalence and finite-horizon obstruction
+  in Lean. Compare all rows including negative cases. Require reachable
+  initial support and total transitions for panel claims. Retain failures.
+  The menu, cost ordering and dynamics are priors. Synthetic counts have
+  no population interpretation.
+stop_conditions:
+  - Exhaust the finite Cartesian product and stated controls. No advice to withdraw actual safeguards.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-30"
+  limitation_origin: unknown
