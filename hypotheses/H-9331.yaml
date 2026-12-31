@@ -1,0 +1,27 @@
+id: H-9331
+class: scientific-hypothesis
+statement: >-
+  ANABASIS-015. An archive-specific test can decide whether forgetting
+  preserves all future response hypotheses before identifying a pair
+  of stable operations completely in at least some cases. Testing the
+  operations in isolation can license a false deletion. In particular,
+  union and parity separately preserve all 014 proposals, but closure
+  under their composition defeats every nontrivial proposal. With
+  unrestricted future expansion no test of present operations alone
+  can certify any such deletion.
+stated_by: codex-gpt-6
+status: preregistered
+prereg: [PRE-9331]
+falsification_criteria:
+  - An incorrect decision within the registered stable family or no early decision.
+  - A genuine 014 deletion for which joint union and parity closure preserves exact support.
+  - An omitted nonempty row that remains justified under all unrestricted expansions.
+open_questions:
+  - What evidence could license the persistence of operational restrictions themselves?
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-31'
+  limitation_origin: unknown
+  notes: Synthetic evidence only. No deletion of real records or agent modification.

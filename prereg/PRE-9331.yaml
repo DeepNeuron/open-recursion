@@ -1,0 +1,41 @@
+id: PRE-9331
+hypothesis: H-9331
+risk_class: routine
+risk_class_rationale: Offline finite symbolic experiments and Lean checking with no real retention changes.
+design: >-
+  Use the 278 actual row deletions proposed by 014, one candidate
+  subarchive per compressed archive. Extract from the pinned selection
+  procedure, preserving all original labels and masks. Use reset, A, B
+  and C as primitives. A language is the full pointwise closure under
+  two ordered, unknown, stable zero-preserving Boolean binary tables.
+  All 64 pairs. One reliable audit reads one table entry at 01, 10 or
+  11. Discover which entries suffice to decide exact support preservation
+  for each archive. Use minimax worst-case depth, then total queries
+  across remaining worlds, then lowest query index. Stop at unanimous
+  leaves. Freeze before replay. Check by a separate evaluator of closure,
+  candidate compatibility and transcript completions. Compare full six
+  queries, best fixed subsets, testing each operation alone, and a future
+  allowed to add union and parity after the audit.
+metrics:
+  - Exact and early decisions, authorizations with incomplete operation identification, worst depth, total queries and fixed costs.
+  - Wrong authorizations from separate closure tests, union/parity composition failures and lost guarantees under expansion.
+analysis_plan: >-
+  Require correct decisions for all 278 times 64 cases and at least
+  one justified authorization leaving multiple possible operation pairs.
+  Require every union/parity pair case to pass separate reviews but
+  fail joint closure, and every real omission to fail under unrestricted
+  expansion. Verify the logical certificate, composition obstruction and
+  expansion limit in Lean. Report fixed and adaptive costs even if tied.
+  Counterexamples in scope refute. Incomplete verification is inconclusive.
+stop_conditions:
+  - Freeze once before scoring. No post-score changes to the panel, objective or probe policy. Record failures.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-31'
+  limitation_origin: unknown
+  notes: >-
+    The auditor knows the finite candidate grammar, probe semantics and
+    the distinction between stable and expanding futures. Same author
+    across implementations. No presumption of external replication.
