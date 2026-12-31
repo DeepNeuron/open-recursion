@@ -1,0 +1,46 @@
+id: RES-9407
+prereg: PRE-9407
+status: reported
+outcome: supports
+summary: >-
+  HEPHAESTUS-007. Exact 2% single and 1% pair flip rates force
+  odd residual probability four times the triple rate. With
+  independent shots and exact references, the adaptive minimum
+  hard budget is 8144 synthetic units. At a triple rate of 1/1000
+  the pass probability is 0.0499827723 versus 0.0500195811 at
+  8142. Odd budgets cannot buy more. At zero the pass probability
+  is one. Fixed full-panel testing needs 748 shots at 10472 units
+  for parity or 2995 at 41930 watching only triples. Repeating
+  one draw raises threshold pass probability to 0.996. Changing
+  margins to a triple-only error law gives 0.3611328656. A rate
+  pass cannot certify hard exclusion. No device experiment.
+reproduction:
+  command: bash research/hephaestus007/check.sh
+  environment: Linux x86-64, Lean 4.19.0 Std, Python 3.12.16 and pytest 9.2.0.
+  artifacts:
+    - path: research/hephaestus007/Boundary.lean
+      sha256: 8340575b19f003227f692c3099da18b9bc5e78d703ec7461f0bf45885c59c086
+    - path: research/hephaestus007/Signal.lean
+      sha256: fae73269fe3ac00383c8e0b5f5e5be593d303b701ce8f4b9783e6ddbf529cff1
+    - path: research/hephaestus007/README.md
+      sha256: 8b0b14df021fd8f3b10d0cf3224ab4d241adb6201fc8d0aaae406048daf37417
+    - path: research/hephaestus007/check.sh
+      sha256: 1cefc0b104e54ebd53b92047d60c48614d3cea52ad157121da3875e5337f5779
+    - path: research/hephaestus007/certify.py
+      sha256: a73afea3789b3b93a4ba497472f827b3e19a2b8f2d8dd41a2061eee315924adb
+    - path: research/hephaestus007/report.json
+      sha256: 1de81523063d4af3a8228ed9b8155ead0e663d9d4b749dac1f2253d179291af0
+    - path: tests/test_hephaestus007.py
+      sha256: 422a0ba1d59a9f8c90f16bad22d75c6ac3bc7ad236a512dae26a1dfde40e997b
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-30'
+  limitation_origin: unknown
+  notes: >-
+    Registered at ed55e619e3bfd4460b2f56e390c6914a55194868 after
+    analytic exploration. Same-author checks. The policy reduction
+    and the statistical interpretation of the rounded computation
+    are written arguments.
