@@ -1,0 +1,17 @@
+'Experience.teachable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Experience.public_only' depends on axioms: [propext]
+'Experience.substitute' depends on axioms: [propext]
+'Experience.pair_trap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Experience.replay' depends on axioms: [propext, Quot.sound]
+'Experience.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Experience.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Experience.fixed_batch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Coupling.same_map' depends on axioms: [Quot.sound]
+'Coupling.opposite' does not depend on any axioms
+'Coupling.no_lesson' depends on axioms: [Quot.sound]
+'Coupling.one_trial' does not depend on any axioms
+'Coupling.tap' does not depend on any axioms
+'Coupling.same_interface' does not depend on any axioms
+'Advice.capacity' depends on axioms: [propext, Quot.sound]
+'Advice.exact_sheet' depends on axioms: [Quot.sound]
+'Advice.price' depends on axioms: [propext, Quot.sound]
