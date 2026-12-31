@@ -1,0 +1,20 @@
+id: H-6836
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  PARALLAX XVI. For a marked pair of artifacts with a two-pole interaction,
+  four consecutive normalized tail coefficients starting at the first
+  interaction order identify which assembly suppresses the leading
+  discontinuity, while three can fail. Even all physical responses
+  need not determine whether the maker wanted suppression or excitation.
+falsification_criteria:
+  - A collision at depth four between different admissible spectra refutes exact recovery.
+  - No depth-three collision reversing the required action refutes the asserted sharpness.
+  - A physical observation separating the paired histories within the stated interface refutes their indistinguishability.
+prereg: [PRE-6836]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-30"
+  limitation_origin: unknown

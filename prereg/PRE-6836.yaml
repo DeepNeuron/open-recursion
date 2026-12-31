@@ -1,0 +1,36 @@
+id: PRE-6836
+hypothesis: H-6836
+risk_class: routine
+risk_class_rationale: >-
+  Offline exact integer and rational arithmetic on synthetic response
+  tables, no live systems, model runs or training.
+design: >-
+  Two marked objects and two sockets. Compare straight with crossed
+  assemblies through the alternating sum of four responses, canceling
+  additive object and socket terms. In the Borel coordinate t = z/60
+  the surviving contrast is t^3 times (u/(1-a*t) - v/(1-b*t)).
+  Rates a,b range independently from 1 to 6 with a unequal to b.
+  Positive amplitudes u,v range independently from 1 to 6. After
+  factorial normalization and scaling, observe prefixes of the moments
+  u*a^n - v*b^n from n=0. Smaller rate means smaller leading jump
+  as positive coupling tends to zero. Pair each physical world with
+  two unobserved maker goals, suppression and excitation.
+metrics:
+  - Count distinct transcripts, singleton spectra, action-determined worlds and ambiguous worlds for prefix lengths zero through four. Compare all unordered pairs including first difference and whether required actions differ.
+  - Reconstruct the ordered spectra from four moments and test two held-out coefficients. Score the actual smaller jump at inverse coupling j times log(2) for j=1,2,3 using exact dyadic weights with common factors removed.
+  - Count physical and historical successes separately. Flip marks, vary additive nuisances and test a purpose-bearing historical observation.
+analysis_plan: >-
+  Prove finite moment uniqueness and a sharp counterexample, nuisance
+  cancellation and the history obstruction in Lean. Compare direct
+  Python response enumeration with a separate Lean recurrence replay.
+  Test a delayed extra pole beyond the measured prefix, a contribution
+  invisible to formal power series, and a reversal at finite coupling.
+  State which analytic assumptions lie outside the checked algebra.
+stop_conditions:
+  - Complete the registered finite panels. No claim of universal historical recovery or experimental confirmation in nature.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-30"
+  limitation_origin: unknown
