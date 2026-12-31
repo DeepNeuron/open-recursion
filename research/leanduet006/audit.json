@@ -1,0 +1,46 @@
+{
+  "conjugacies": 0,
+  "hidden_controls": {
+    "4": 64,
+    "5": 116,
+    "6": 12,
+    "blind": 64
+  },
+  "hidden_permutations": {
+    "4": 8,
+    "5": 8,
+    "blind": 8
+  },
+  "minimal_panel_preparations": 12,
+  "old_blocks": [
+    [
+      0,
+      3
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      4,
+      7
+    ],
+    [
+      5,
+      6
+    ]
+  ],
+  "probes": {
+    "couple": "BAACA",
+    "flip R": null,
+    "flip S": null,
+    "gated": "ABAACA",
+    "swap": null,
+    "write R=0": "BAACA"
+  },
+  "relabelings_checked": 40320,
+  "uncalibrated_echo_BAACA": {
+    "0": 4,
+    "1": 4
+  }
+}

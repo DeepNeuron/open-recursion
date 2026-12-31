@@ -1,0 +1,7 @@
+'Freedom.anchors' depends on axioms: [propext]
+'Freedom.calibrated_view' does not depend on any axioms
+'Freedom.robust_probe' depends on axioms: [propext]
+'Freedom.allowed' does not depend on any axioms
+'Freedom.five_fragile' does not depend on any axioms
+'Freedom.sound' depends on axioms: [propext]
+'Freedom.adaptive_lower' depends on axioms: [propext]
