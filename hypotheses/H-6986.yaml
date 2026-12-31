@@ -1,0 +1,22 @@
+id: H-6986
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  For two forked replicas with indistinguishable local retry evidence,
+  neither a higher local epoch nor any finite run of unanswered reads
+  establishes authoritative scope or permanent unavailability. An exact
+  trusted selection matching one distinct valid candidate at the read
+  point identifies only that candidate. Unresolved scope and the absence
+  of an action free of material cost across possible worlds are logically
+  independent. Even pairwise compatible choices can fail jointly.
+falsification_criteria:
+  - Either replica discloses scope without a matching authoritative read, or a valid unique match fails to disclose exactly the selected local scope.
+  - A finite silent prefix distinguishes all later replies from permanent silence in the unbounded model.
+  - Any of the four combinations of knowledge and clean choice is impossible, or pairwise compatibility always suffices in the registered panel.
+prereg: [PRE-6986]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-30'
+  limitation_origin: unknown
