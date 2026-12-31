@@ -1,0 +1,182 @@
+{
+  "library": {
+    "partitions": 32768,
+    "profiles": 321,
+    "single": 64,
+    "pair_total": 72,
+    "optimal_unordered_pairs": 6136,
+    "example": [
+      960,
+      22122
+    ]
+  },
+  "selection": {
+    "best": "30",
+    "fixed": "29",
+    "runner_up": "27",
+    "break_even": "1/2",
+    "winners": [
+      {
+        "recipe": [
+          0,
+          3,
+          6
+        ],
+        "hits": [
+          16,
+          16,
+          16,
+          16,
+          16
+        ],
+        "novel": 5
+      },
+      {
+        "recipe": [
+          0,
+          3,
+          9
+        ],
+        "hits": [
+          16,
+          16,
+          16,
+          16,
+          16
+        ],
+        "novel": 5
+      },
+      {
+        "recipe": [
+          0,
+          12,
+          6
+        ],
+        "hits": [
+          16,
+          16,
+          16,
+          16,
+          16
+        ],
+        "novel": 5
+      },
+      {
+        "recipe": [
+          0,
+          12,
+          9
+        ],
+        "hits": [
+          16,
+          16,
+          16,
+          16,
+          16
+        ],
+        "novel": 5
+      },
+      {
+        "recipe": [
+          1,
+          3,
+          6
+        ],
+        "hits": [
+          16,
+          16,
+          16,
+          16,
+          16
+        ],
+        "novel": 5
+      },
+      {
+        "recipe": [
+          1,
+          3,
+          9
+        ],
+        "hits": [
+          16,
+          16,
+          16,
+          16,
+          16
+        ],
+        "novel": 5
+      },
+      {
+        "recipe": [
+          1,
+          12,
+          6
+        ],
+        "hits": [
+          16,
+          16,
+          16,
+          16,
+          16
+        ],
+        "novel": 5
+      },
+      {
+        "recipe": [
+          1,
+          12,
+          9
+        ],
+        "hits": [
+          16,
+          16,
+          16,
+          16,
+          16
+        ],
+        "novel": 5
+      }
+    ],
+    "shares": {
+      "0": {
+        "constructors": 0.5,
+        "top_recipes": 0.0078125
+      },
+      "1": {
+        "constructors": 0.43766096046053626,
+        "top_recipes": 0.00908953188910771
+      },
+      "10": {
+        "constructors": 0.09580353040729682,
+        "top_recipes": 0.019829666090682985
+      },
+      "100": {
+        "constructors": 0.3167586903364263,
+        "top_recipes": 0.31675233465182046
+      },
+      "500": {
+        "constructors": 0.9999972167619384,
+        "top_recipes": 0.9999972167619384
+      }
+    }
+  },
+  "controls": {
+    "stable": [
+      "30",
+      "32"
+    ],
+    "fee_seven": [
+      "25",
+      "29"
+    ],
+    "saturated": [
+      "30",
+      "32"
+    ],
+    "indistinguishable": [
+      26214,
+      39054
+    ],
+    "shifted_hits": 5
+  }
+}

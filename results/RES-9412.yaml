@@ -1,0 +1,56 @@
+id: RES-9412
+prereg: PRE-9412
+status: reported
+outcome: supports
+summary: >-
+  HEPHAESTUS-012. Eight of 512 recipes attain the maximum fitness
+  of 30. All eight construct the same functional rule and achieve
+  80 of 80 on five reserved tasks with partitions distinct from
+  all selection targets. Two arbitrary stored questions plus raw
+  wires attain at most 72 of 96 on pair tasks and score 29 overall.
+  At fee two, construction wins above 50% pair tasks. Starting at
+  half the population, the constructor class drops to 9.58% after
+  ten updates but exceeds 99.999% by update 500. A stable task,
+  fee seven or a full library reverses the advantage. Matching
+  calibration with different outcomes elsewhere leaves only 5 of
+  16 correct. The priority timing comparison yields 32 versus 24
+  correct decisions out of 32. Priorities are assigned externally.
+reproduction:
+  command: bash research/hephaestus012/check.sh
+  environment: Linux x86-64, Lean 4.19.0 Std, Python 3.12.16 and pytest 9.2.0.
+  artifacts:
+    - path: research/hephaestus012/Generate.lean
+      sha256: 80161603678f82aa8158cd01276a1c5da49dad1d03843727967aa617467ebfc8
+    - path: research/hephaestus012/Library.lean
+      sha256: fe5d8e1110466f4a84f8a104e1f3f6aee2715e5675eafabb362497ae96ec2011
+    - path: research/hephaestus012/NormativeAgency.md
+      sha256: 1ba4d4cdc5d1ea16409add9eb475438297606fff8112d32d30a0844e609b9a90
+    - path: research/hephaestus012/README.md
+      sha256: bb9f71d5e2b95b4d32a550dfbcc78ec244bfe015ed441f1a869bf9ab0f406f3e
+    - path: research/hephaestus012/check.sh
+      sha256: e165c5b073e5faca17f90e3fa085e78198d86e0169ffbb1ccd16a59556fea028
+    - path: research/hephaestus012/generate.py
+      sha256: 47e6c658b229a4f10edc656e30dccc004c61ac49b99260846cdfc8882881c5a3
+    - path: research/hephaestus012/report.json
+      sha256: d3a9ddeee7b6c35d41d3d145ec10e613b9db4508ec0e9a996deeede55bc59348
+    - path: tests/test_hephaestus012.py
+      sha256: 40853a361796f83082a61792475f8b53826a4a7e9cceabe38f5722e24914c71a
+deviations_from_prereg:
+  - >-
+    Extended the registered two-priority comparison with a
+    post-registration bound on disclosing priority after compression.
+    The original selection tasks, costs, controls and reserved
+    evaluation are unchanged.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-31'
+  limitation_origin: unknown
+  notes: >-
+    Registered at c013031de4352da041bc15deba9826c14639b722 after
+    analytic design and before running the search. Same-author checks.
+    Lean covers the core finite certificates. Python enumerates
+    library profiles and population frequencies. The resource
+    comparison and interpretation are written. No device or
+    biological experiments, independent reproduction or authority claim.
