@@ -1,0 +1,38 @@
+'Freedom.run_append' does not depend on any axioms
+'Freedom.next' does not depend on any axioms
+'Freedom.all_words' does not depend on any axioms
+'Freedom.adaptive' depends on axioms: [propext]
+'Freedom.transport' depends on axioms: [propext]
+'Freedom.iso_iff' depends on axioms: [propext, Classical.choice]
+'Freedom.returns_of_separated' does not depend on any axioms
+'Freedom.minimal_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Freedom.commute' does not depend on any axioms
+'Freedom.projection' does not depend on any axioms
+'Freedom.old_law' does not depend on any axioms
+'Freedom.lamp_separated' does not depend on any axioms
+'Freedom.lamp_reachable' does not depend on any axioms
+'Freedom.access' does not depend on any axioms
+'Freedom.reached' does not depend on any axioms
+'Freedom.orbit_inverse' does not depend on any axioms
+'Freedom.echo_merges' does not depend on any axioms
+'Freedom.collision' does not depend on any axioms
+'Freedom.not_renaming' depends on axioms: [propext, Classical.choice]
+'Freedom.paired' does not depend on any axioms
+'Freedom.futures' does not depend on any axioms
+'Freedom.closed_of_compatible' does not depend on any axioms
+'Freedom.unbounded_policy' depends on axioms: [propext]
+'Freedom.old_policy' depends on axioms: [propext]
+'Freedom.cross' does not depend on any axioms
+'Freedom.two_readings' does not depend on any axioms
+'Freedom.sufficient' does not depend on any axioms
+'Freedom.six_panel' depends on axioms: [propext, Quot.sound]
+'Freedom.boundary' depends on axioms: [propext, Quot.sound]
+'Freedom.six_complete' depends on axioms: [propext, Quot.sound]
+'Freedom.factor' depends on axioms: [propext]
+'Freedom.reversible_probes' does not depend on any axioms
+'Freedom.invisible_iff' does not depend on any axioms
+'Freedom.local_blind' depends on axioms: [propext]
+'Freedom.compose' does not depend on any axioms
+'Freedom.tree_sound' depends on axioms: [propext]
+'Freedom.coupling_shortest' depends on axioms: [propext]
+'Freedom.six_tight' depends on axioms: [propext]

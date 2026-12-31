@@ -1,0 +1,67 @@
+id: RES-9466
+prereg: PRE-9466
+status: reported
+outcome: supports
+summary: >-
+  Orbit and Echo both reach eight states and have a four-state observable
+  quotient. No state renaming relates them. Product search, the projection
+  criterion and the twelve-preparation panel agree on every one of
+  16,777,216 common controls and 65,536 separately implemented hidden
+  control pairs. Exactly 65,536 common controls never separate the machines,
+  including 384 of the 40,320 permutations. Another 132,480 common controls
+  require six presses. No longer finite witness is needed. Of the paired
+  hidden controls, 1,024 never separate. Local flips and swaps remain
+  inconclusive. Applying a fixed coordinate formula without translating
+  the calibration under state relabeling can reverse the prediction.
+  This is a designed finite study and a same-author audit.
+reproduction:
+  command: bash research/leanduet006/check.sh
+  environment: Linux x86-64, Lean 4.19.0 Std, Python 3.12.16, GCC 14.2.0 C11 with -O2, Bash and coreutils.
+  artifacts:
+    - path: research/leanduet006/Check.lean
+      sha256: 14b3d2afc4e87fa56d6399104941b0178e3274585656a1c0a5b5ff202b13b38d
+    - path: research/leanduet006/Foundations.lean
+      sha256: 7e5b8f2bac6c1ac97aacb20e8ede0cd478ab48921f1113920d509bcd13a384d9
+    - path: research/leanduet006/Freedom.lean
+      sha256: e5f6fad751e26f5294c03293927cf87f1ceb295e63fb3ad645bb0468b09121c9
+    - path: research/leanduet006/Probes.lean
+      sha256: 96a3afb3e8426b9387ecc11175a5f9a4200761e0da93a3c4b7fc6fbccff066fe
+    - path: research/leanduet006/Worlds.lean
+      sha256: 67d51407446763bfa16eb29e293d1dc6c571973201548c382eb82b8920b862e9
+    - path: research/leanduet006/audit.json
+      sha256: 343ef5c1094be8a9d8336a2d8c668cfc53efef5433095bf5bec7728921c62322
+    - path: research/leanduet006/audit.py
+      sha256: 31418e9d81b1939e78a933c594f2cbd1451f9248b385f17c9e156d35506af1d0
+    - path: research/leanduet006/axioms.txt
+      sha256: a9305883495392aa3961df4ddb1c8a128f351f5908769335d939d0e0f17f18ee
+    - path: research/leanduet006/census.c
+      sha256: 69ed68bbf40026510a2c218cbaae59b80879f4781a3e8ce67ee6f7b34d4a1ab2
+    - path: research/leanduet006/census.json
+      sha256: 25c7fcf1758695b69b89c5b19d6dc7bc033699aa770c591ac62131c19f7c43c4
+    - path: research/leanduet006/check.sh
+      sha256: 620ea6db0332bad56eafee7b86416de44a4ce63109a858ed29fbf624616317b1
+    - path: research/leanduet006/design.sha256
+      sha256: 04f7c128f4b9b4bce4ecb8f10bc1b920287662262b4b86fa546c49fe73adb29f
+    - path: research/leanduet006/law.json
+      sha256: 9d99a94704186d21db2d91a08ebab0deda0424501dacf2b6693b07f8e46911d0
+    - path: research/leanduet006/lean-toolchain
+      sha256: 55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea
+    - path: research/leanduet006/machines.json
+      sha256: 9d05a61fc660becef14f2bd484bfb87cbd2ff494d58ce3bb58b350ad385bcbee
+    - path: research/leanduet006/protocol.md
+      sha256: f2f9722aa4f79d09377d63ee39de7914c19dd01cc40404350f0cbbff4baf54b4
+    - path: research/leanduet006/synth.py
+      sha256: 44932d2d3c0d55b7bba1c3d698231cd9e77ee0845440bdca72ed5b1ce43bf72b
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-30'
+  limitation_origin: unknown
+  notes: >-
+    The initial registered C sweep completed with no discrepancies.
+    A subsequent supplementary Python sanity check overcounted blind
+    hidden pairs by treating a one-bit output as having four values.
+    Corrected the expression to 2^2 times 2^8. The census, registration
+    and acceptance criteria are unchanged. No independent reproduction.
