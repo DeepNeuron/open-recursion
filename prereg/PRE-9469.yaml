@@ -1,0 +1,35 @@
+id: PRE-9469
+hypothesis: H-9469
+risk_class: routine
+risk_class_rationale: Finite synthetic game tables and offline proofs only.
+design: >-
+  A local table maps own and partner commands to stay, revise alone,
+  or a distinct innovation. Enumerate all 3^9 tables with labeled
+  commands. Require constant stay and revise rows, and a nonconstant
+  remaining row containing innovation. Form ordered pairs, transposing
+  the right side's lookup. Count pairs with simultaneous innovation,
+  then those permitting either innovation only at the intersection
+  of both residual rows, then those with stay on all unmatched offers.
+  Separately enumerate 3^12 continuation tables. Two live stages each
+  have two plans implementing the clean charter. Each plan names a
+  successor (either live stage or a dead stage) for each of three
+  branches, no change, any independent revision, or joint transformation.
+  Start in stage zero. Compare descending elimination with enumerating
+  all four fixed state-dependent policies and following all branches.
+  Also test the weaker condition allowing a plan to depend on the branch.
+metrics:
+  - Counts at each local and paired filter.
+  - Start states surviving under advance selection and hindsight, elimination depth, mismatch count and first discrepancy.
+analysis_plan: >-
+  Require counts 108, 2304, 576 and 36, zero policy disagreements
+  and at least one hindsight false positive. Continuation histograms
+  are descriptive. Verify the mathematical criteria separately in Lean.
+stop_conditions:
+  - One full pass. Preserve discrepancies before any correction. Treat later runs as replays and partial counts as inconclusive.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-30'
+  limitation_origin: unknown
+  notes: Registration covers the finite census. The examples, design and analytic predictions were known first.

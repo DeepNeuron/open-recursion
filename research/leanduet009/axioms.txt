@@ -1,0 +1,40 @@
+'Mutual.command_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mutual.attain' depends on axioms: [propext]
+'Mutual.canonical' depends on axioms: [Quot.sound]
+'Mutual.refusal' does not depend on any axioms
+'Mutual.both_changed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mutual.causal' does not depend on any axioms
+'Mutual.local_loss' depends on axioms: [propext]
+'Mutual.toggle_diff' depends on axioms: [propext]
+'Mutual.toggle_gift' does not depend on any axioms
+'Mutual.hidden_step' does not depend on any axioms
+'Mutual.alternatives' does not depend on any axioms
+'Mutual.exhaustive' does not depend on any axioms
+'Mutual.Arena.shorten' does not depend on any axioms
+'Mutual.Arena.down' does not depend on any axioms
+'Mutual.Arena.inside' does not depend on any axioms
+'Mutual.Arena.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mutual.Arena.kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mutual.Arena.enduring_viable' does not depend on any axioms
+'Mutual.Arena.stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mutual.Arena.realized' does not depend on any axioms
+'Mutual.Tests.retrospective' does not depend on any axioms
+'Mutual.Tests.no_advance' does not depend on any axioms
+'Mutual.Tests.happy_path' does not depend on any axioms
+'Mutual.Tests.after_no' does not depend on any axioms
+'Mutual.Tests.remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mutual.Tests.all_rehearsals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mutual.Tests.no_single_policy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mutual.Tests.no_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mutual.Preview.supported' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mutual.Preview.minimum' depends on axioms: [Quot.sound]
+'Mutual.Preview.disclose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mutual.Preview.revision_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mutual.Preview.bilateral' depends on axioms: [propext]
+'Mutual.Arena.switches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mutual.Arena.reachable_viable' does not depend on any axioms
+'Mutual.Arena.maximal' does not depend on any axioms
+'Mutual.Arena.revisable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mutual.visible_assent' does not depend on any axioms
+'Mutual.later_disclosure' does not depend on any axioms
+'Mutual.open_example' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,24 @@
+{
+  "advance": {
+    "0": 154557,
+    "1": 263169,
+    "2": 113715
+  },
+  "continuation_tables": 531441,
+  "first_mismatch": null,
+  "hindsight": {
+    "0": 289269,
+    "1": 158193,
+    "2": 83979
+  },
+  "hindsight_false_positives": 134712,
+  "mismatches": 0,
+  "static": {
+    "clean": 36,
+    "joint": 2304,
+    "local": 108,
+    "mutual_only": 576,
+    "ordered_pairs": 11664,
+    "tables": 19683
+  }
+}
