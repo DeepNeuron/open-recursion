@@ -1,0 +1,40 @@
+id: PRE-8462
+hypothesis: H-8462
+risk_class: routine
+risk_class_rationale: >-
+  Finite synthetic alignment task and offline enumeration. No
+  physical instruments, training, live agents or weight changes.
+design: >-
+  Five cameras have fixed binary horizontal orientations. An old
+  paired calibration tried both alignments on each unordered pair.
+  Only their relative success matters. One reported winner per pair,
+  correct except for at most one inverted winner among ten. The
+  current centered-dot views, pass counts and options are identical.
+  Summarize before learning which of the ten pairs must now align.
+  The decoder may additionally make zero, one or two truthful
+  comparisons of a chosen camera against camera 0 after the request.
+  Exact success on every case, no abstentions. Charge every channel
+  carrying historical information to the persistent alphabet.
+metrics:
+  - Minimum fixed-length memory alphabet, action errors and counts of admissible one-read memory cells by size.
+  - Safe subsets of raw historical pairs before decoding under one error, and failure witnesses for unsafe joint deletion.
+analysis_plan: >-
+  Enumerate all 32 orientations times 11 error patterns and all ten
+  requests. Check exact strategies. For one fresh read, exhaust every
+  nonempty subset of the 16 relative configurations and test whether
+  every requested action is decodable using an arbitrary single
+  reference query possibly depending on the subset and request.
+  Cross-check with a separate structural solution and Lean proofs.
+  Check every raw retention subset against every error pattern and
+  compare to separation by at least three retained pair disagreements.
+  Test outcome-only memory, two historical errors, independent changes
+  of orientation, access to current full calibration, and changing the
+  goal to identifying the erroneous historical comparison. Report limits.
+stop_conditions:
+  - Exhaust the finite menus, preserve counterexamples and withhold on any discrepancy. No retuning.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-30'
+  limitation_origin: unknown
