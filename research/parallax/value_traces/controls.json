@@ -1,0 +1,130 @@
+{
+  "confirmed": {
+    "bundle": [
+      "X",
+      "Y"
+    ],
+    "target": [
+      "X",
+      "Y"
+    ],
+    "used": [
+      "X"
+    ]
+  },
+  "cyclic": "!??",
+  "individuals": [
+    "YXAB",
+    "AYXB"
+  ],
+  "matched": {
+    "bundle": [
+      "X"
+    ],
+    "target": [
+      "X"
+    ],
+    "used": [
+      "X"
+    ]
+  },
+  "no_trace": {
+    "bundle": [
+      "X",
+      "Y"
+    ],
+    "target": [
+      "X",
+      "Y"
+    ],
+    "used": [
+      "X",
+      "Y"
+    ]
+  },
+  "overlap": [
+    "gh",
+    "gk",
+    "hk"
+  ],
+  "overlap_budget": "XX?",
+  "pooled": "X??",
+  "prevention": {
+    "bundle": [
+      "Y"
+    ],
+    "target": [
+      "Y"
+    ],
+    "used": [
+      "Y"
+    ]
+  },
+  "remove_one": {
+    "extra": {
+      "bundle": [
+        "X"
+      ],
+      "target": [
+        "X",
+        "Y"
+      ],
+      "used": [
+        "X"
+      ]
+    },
+    "menu": {
+      "bundle": [
+        "X",
+        "Y"
+      ],
+      "target": [
+        "X",
+        "Y"
+      ],
+      "used": [
+        "X"
+      ]
+    },
+    "order": {
+      "bundle": [
+        "X",
+        "Y"
+      ],
+      "target": [
+        "X",
+        "Y"
+      ],
+      "used": [
+        "X"
+      ]
+    }
+  },
+  "repeated": 1,
+  "trace_only": {
+    "bundle": [
+      "X",
+      "Y"
+    ],
+    "target": [
+      "X",
+      "Y"
+    ],
+    "used": [
+      "X",
+      "Y"
+    ]
+  },
+  "voluntary": {
+    "bundle": [
+      "X"
+    ],
+    "target": [
+      "X",
+      "Y"
+    ],
+    "used": [
+      "X"
+    ]
+  }
+}

@@ -1,0 +1,73 @@
+id: RES-6837
+prereg: PRE-6837
+outcome: supports
+status: reported
+summary: >-
+  The 216 synthetic trace assignments include identical observed use
+  with opposite priorities. In 117649 four-bundle archives the two
+  algorithms agreed on 352947 budget decisions. At budgets zero,
+  one and two respectively, 29055, 12096 and 42 archives forced X
+  over Y and equal counts forced the converse. Inconsistent counts
+  were 54162, 0 and 0. Ambiguous counts were 5377, 93457 and 117565.
+  Enlarging the deletion family never reversed a forced priority.
+  Pairwise overlapping paths survived any single group loss, whereas
+  copies of a common source did not. Pooled comparisons can reverse
+  the preference of both actors. No historical value estimate made.
+reproduction:
+  command: >-
+    From repository root run bash research/parallax/value_traces/check.sh
+    then python -m pytest tests/test_parallax_value_traces.py -q.
+  environment: Lean 4.19.0 Std, Python 3.12.16 on Linux x86_64.
+  artifacts:
+    - path: .github/workflows/parallax-value-traces.yml
+      sha256: 59cdd335f3e3a7650a942e317701d5882fc38919b50fd0425ef5eb8dd7d0773a
+    - path: hypotheses/H-6837.yaml
+      sha256: b8c0a2007d93ea51e7f77fec4764ecc9eb7b67a855487c7cb9e1cc460b16d8b1
+    - path: prereg/PRE-6837.yaml
+      sha256: af0561bb8e8ea26391ae888b57cc5441fea0359236117373498decae6e6c03fe
+    - path: research/parallax/value_traces/Axioms.lean
+      sha256: 10dd2b229bb28ca9f8c400ecb076b1e83f123285216d1bb6a02213c0ebacd3e7
+    - path: research/parallax/value_traces/Cohort.lean
+      sha256: 3606fbc243c44d1deb7ee2220b5e9331b34445e79f72cd31000e7aac01cadb38
+    - path: research/parallax/value_traces/README.md
+      sha256: 61829484bd59788fdb32610393923dd51e259dc83ea026badd5006c4abbbf23d
+    - path: research/parallax/value_traces/Recovery.lean
+      sha256: 541a75b83e4b25f4130ea9f9bc024f5719c4a68a210914c658024c618f21480b
+    - path: research/parallax/value_traces/Replay.lean
+      sha256: 513a074546fb1cba1b6f4a999bb6e61e117845865f40723a0fda2d9a6aee0821
+    - path: research/parallax/value_traces/Traces.lean
+      sha256: e40210444fa679d734e2be7510b803b41152fa874e6d6e6043c88f9e7159c461
+    - path: research/parallax/value_traces/check.sh
+      sha256: e7dfb9b76d9318b1ef5ca004a5c9ab8f8b99fa57fbc18011af7a3d1544e9394e
+    - path: research/parallax/value_traces/cohorts.json
+      sha256: 480de5e70bf4347730c1fe8ff0496071472839b758d3369c4209d05c0452e62a
+    - path: research/parallax/value_traces/cohorts.py
+      sha256: 0b9b67fcf4be482b800fe9e575fb817708636a66365b59e26effd3b3f7760b6c
+    - path: research/parallax/value_traces/controls.json
+      sha256: ff7052535bfcf17e61ba1f82c7d714d439d026b1280460aae9427fd3369116f2
+    - path: research/parallax/value_traces/controls.py
+      sha256: 5bbcd79ad7617b292cb5a3c991ae741284392321b940965235b28a0f5c074ec2
+    - path: research/parallax/value_traces/counts.json
+      sha256: 364fba11d47a82bff95e32cd7e5f8402f55e2119f07d373ab447584635210b65
+    - path: research/parallax/value_traces/lean-toolchain
+      sha256: 55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea
+    - path: research/parallax/value_traces/orders.py
+      sha256: dd9389c21aac00e27ecdfc5d302633c0d22e357ba088840c899579f3f453dc81
+    - path: tests/test_parallax_value_traces.py
+      sha256: 328dab3b817ba34bda02a0ac8f93e2247c49044a622764a16d95070a07407d80
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-30"
+  limitation_origin: unknown
+  notes: >-
+    Same-model evidence pending independent reproduction. The first
+    test incorrectly expected 162 trace assignments and was corrected
+    to the actual Cartesian product 216. Lean elaboration errors were
+    corrected before replay. Supplementary cohort test after the
+    registered study covered 19683 three-person panels. Allowing two
+    source failures, 96 panels fixed a majority with no individual
+    fixed, including 12 with exact counts. CLEAR v1.0 supplied earlier
+    advisory context only.
