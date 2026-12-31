@@ -1,0 +1,53 @@
+id: RES-9473
+prereg: PRE-9473
+status: reported
+outcome: supports
+summary: >-
+  All 12,118 regime-record combinations agreed on all three extrema
+  pairs between exhaustive enumeration and graph inference. Among
+  1,849 exact paired records the change in effect was always identified,
+  even for 1,449 with both levels ambiguous. Calibration of the relative
+  offset identified both levels in all 4,601 calibrated records. No
+  factual-only record identified an effect. With bounded errors only
+  64 of 5,625 records identified the change exactly. Using shared
+  constraints tightened the noisy change bound in 4,329 cases.
+  Supplementary paired decision analysis found that equal counts can
+  conceal a complete reversal. Observing the same learner before exposure
+  cannot supply the alternative future by itself.
+reproduction:
+  command: bash research/affinity004/check.sh
+  environment: Linux x86-64, Lean 4.19.0 Std, Python 3.12, Bash and cmp.
+  artifacts:
+    - path: research/affinity004/Inverse.lean
+      sha256: f1dca44a9beab9b40321680afd0a067ebcf0b56b2ee84e0939297a9d892f37ff
+    - path: research/affinity004/axioms.txt
+      sha256: 59c4089433e0866afd7b98c7f78dbc1480c3aa13b5303dc52134ca136593b9e1
+    - path: research/affinity004/inverse.py
+      sha256: 7e26d99962cb0ae9411932119b6d3dd1bd920790da6807269247eef624696d54
+    - path: research/affinity004/audit.py
+      sha256: cea2f44e9ea455634c6f7c1a893f66a7e17ae114eb8b10b22268e7708123b548
+    - path: research/affinity004/audit.json
+      sha256: 0702118137fb56f9d725231c1c61d2c3ea19891c0d6cec75b1a3fa9e86cfb4e1
+    - path: research/affinity004/decisions.py
+      sha256: 7e6d826aadd68cc9c77362b0e94babaa69e3e25b49ef631672f807ca73b482da
+    - path: research/affinity004/decisions.json
+      sha256: 317c8653000743b2a56df569c98c0241ccb5370edc69279187dd38968d7e8c8e
+    - path: research/affinity004/check.sh
+      sha256: a41a9a56f5958166f76ed81d6ffd49a0d077cc48c0afa38b61e378d5619609d6
+    - path: research/affinity004/lean-toolchain
+      sha256: 55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea
+    - path: tests/test_affinity004.py
+      sha256: efb2bf87ebd60810cd881c50d4564e8d26981bf93d23b3b8aaacef6c1d638a24
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-31'
+  limitation_origin: unknown
+  notes: >-
+    First pass matched predictions. Certificate checks added on replay.
+    Lean development corrected normalization and minimum simplification.
+    Graph extrema assume a distance certificate. The census is Python.
+    Channel decomposition, policy switches, drift and the probe-count
+    experiment are supplementary. Same-author checks without human data.

@@ -1,0 +1,19 @@
+'AffinityIV.relative_calibration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffinityIV.cancellation' depends on axioms: [propext, Quot.sound]
+'AffinityIV.missing_information' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffinityIV.missing_branch' does not depend on any axioms
+'AffinityIV.sign_twins' does not depend on any axioms
+'AffinityIV.drift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffinityIV.common_drift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffinityIV.path_bound' depends on axioms: [propext, Quot.sound]
+'AffinityIV.inconsistent' depends on axioms: [propext, Quot.sound]
+'AffinityIV.level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffinityIV.normalize' depends on axioms: [propext, Quot.sound]
+'AffinityIV.sharp_upper' depends on axioms: [propext, Quot.sound]
+'AffinityIV.sharp_lower' depends on axioms: [propext, Quot.sound]
+'AffinityIV.identified' depends on axioms: [propext, Quot.sound]
+'AffinityIV.invertible' depends on axioms: [propext]
+'AffinityIV.blind' depends on axioms: [propext]
+'AffinityIV.separate' depends on axioms: [propext, Quot.sound]
+'AffinityIV.masking' does not depend on any axioms
+'AffinityIV.switches' depends on axioms: [propext, Classical.choice, Quot.sound]
