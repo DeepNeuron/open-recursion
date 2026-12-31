@@ -1,0 +1,37 @@
+id: PRE-9475
+hypothesis: H-9475
+risk_class: routine
+risk_class_rationale: Offline synthetic binary decision tables only. No personal data, training, agents or deployments.
+design: >-
+  Six aligned cases have binary calibration responses A,B. Exhaust the
+  sixteen maps from the four calibration types to a binary choice for
+  each of two branches C (no exposure) and F (exposure). Reference agents
+  supply both maps. Observe the maps, target A and B totals and target F
+  total. Cross access to the target joint-positive calibration count with
+  exact transport or at most one case deviating arbitrarily in C,F or both.
+  Compare direct enumeration of labeled case assignments and edits to
+  inference from feasible overlap counts and occupied-cell corrections.
+  Retain the joint set of (C total, gains) where gains count C=0,F=1.
+  For exact transport test whether a requested count is unique iff the
+  overlap range from the margins collapses, the joint count is observed,
+  the F mixed difference is nonzero, or the requested mixed difference
+  is zero. Test C total and gains separately.
+metrics:
+  - Distinct feasible readouts per regime including both reference maps. Counts with identified baseline, gains, both, and baseline only.
+  - Exact records losing gain identification under one exception on common readouts. Mismatch counts and first discrepancy for sets and exact criteria.
+analysis_plan: >-
+  Weight distinct readouts once per regime. Require exact agreement on
+  joint sets, zero criterion errors, some baseline-only identification
+  under exact marginal observation, complete joint-calibrated recovery
+  under exact transport and some lost gain identification on the same
+  joint-calibrated records with one allowed exception. Other counts
+  descriptive. No sampling, prevalence or human claims.
+stop_conditions:
+  - One complete census. Preserve incomplete runs and discrepancies. Subsequent checks are replays.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-31'
+  limitation_origin: unknown
+  notes: The pairing of the target's probe responses across cases is initially unavailable. Reference maps are given.

@@ -1,0 +1,26 @@
+id: H-9475
+class: scientific-hypothesis
+statement: >-
+  Affinity VI. A baseline from matched reference agents can identify how
+  often a target would act without an experience while leaving the number
+  of newly positive decisions ambiguous. With two binary calibration
+  margins and exact transport of case responses, the mixed difference of
+  a response table controls identifiability. One additional count of
+  joint positives should identify every transition count under exact
+  transport but can fail with one exceptional target case.
+stated_by: codex-gpt-6
+status: preregistered
+prereg: [PRE-9475]
+falsification_criteria:
+  - No exact record has identified baseline and ambiguous gains.
+  - An exact record contradicts the mixed-difference test or remains ambiguous with joint calibration.
+  - No joint-calibrated record loses gain identification under one exception, or disagreement between the two solvers.
+open_questions:
+  - Which independent observations could bound case-level deviations from reference responses on an unobserved branch?
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-31'
+  limitation_origin: unknown
+  notes: The user suggested similar substrates as a baseline. Predicted ambiguities and algebra precede the census.
