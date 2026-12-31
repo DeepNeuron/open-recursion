@@ -1,0 +1,34 @@
+id: PRE-6838
+hypothesis: H-6838
+risk_class: routine
+risk_class_rationale: >-
+  Offline mathematical proofs and exhaustive synthetic cases only.
+  No operational intervention, model inference, training or autonomous changes.
+design: >-
+  Fix the event, horizon and comparator, including fallback behavior.
+  Observed load (0,0) is safe. On the product order of {0,1,2} squared,
+  no-action load is either (1,1) or (2,0). Four analogue reports at
+  (0,1), (1,0), (1,2), (2,1) assert safety or catastrophe. Two further
+  reports each name one of the two no-action loads. Each slot is missing
+  or one of its two claims from one of three source groups. Enumerate all
+  7^6 archives at budgets 0, 1, 2 for deleting whole groups shared across
+  both types of report. Compare with allowing separate deletions up to
+  the same budget for each type.
+metrics:
+  - Count prevented, safe anyway, ambiguous and inconsistent at each budget and report the joint versus separate cross-tab.
+  - Compare exact feasible outcomes row by row using order conflicts versus complete monotone response tables with mismatched source sets.
+  - Count reversals and retain witnesses for strict loss. Test empty evidence, incompatible traces, repeated sources, incomparable loads, backup substitution, failure of transport and a changed horizon.
+analysis_plan: >-
+  Prove the extension criterion in Lean, including necessity, sufficiency,
+  nonvacuity and the effect of relaxing source assumptions. Cross-check
+  Lean against a separately coded Python census. Distinguish attribution
+  to a particular action from joint protection and ex ante justification.
+  Report failures and any post-registration work separately.
+stop_conditions:
+  - Exhaust the specified panel and controls. No historical or probabilistic frequency inference.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-30"
+  limitation_origin: unknown

@@ -1,0 +1,22 @@
+id: H-6838
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  PARALLAX XVIII. A safe outcome after action does not by itself identify
+  prevention. For one stable monotone binary response to ordered loads,
+  a proposed no-action outcome is possible exactly when some candidate
+  load and one allowed common source deletion satisfy the trajectory
+  reports and cover all order conflicts including the proposed outcome
+  and the protected actual observation. Separating reconstruction from
+  response evidence can lose an otherwise forced attribution.
+falsification_criteria:
+  - Any mismatch of feasible labels between conflict and direct world enumeration refutes the finite implementation claim.
+  - No strict loss under separate reconstruction in the registered panel refutes the panel prediction.
+  - Any definite attribution on empty support or reversal under nested budgets fails the test.
+prereg: [PRE-6838]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-30"
+  limitation_origin: unknown
