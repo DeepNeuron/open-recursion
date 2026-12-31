@@ -1,0 +1,32 @@
+id: PRE-9470
+hypothesis: H-9470
+risk_class: routine
+risk_class_rationale: Offline mathematical enumeration. No subjects or personal records.
+design: >-
+  Use all perfect matchings on eight ordered positions. Each pair is
+  one recurring idea. Compare independent uniform reference and report
+  to a uniform reference followed by copying a uniformly drawn link
+  and completing the report uniformly. For a shared plan draw a uniform
+  link first and independently complete reference and report around it.
+  In a relay send the selected reference link through an exact intermediary.
+  Reassign the reference independently of the plan and retain the report
+  rule of each mechanism. Check all ordered reference/report pairs.
+metrics:
+  - Exact joint and marginal comparisons, overlap histogram and optimal balanced accuracy for each candidate versus independence or copying.
+  - Check the copy to independent likelihood ratio equals seven times shared link count divided by four.
+analysis_plan: >-
+  Count equally weighted elementary paths per generator. Use integer
+  cross-products or exact rational arithmetic. Require identical report
+  marginals, a strictly positive paired advantage over independence,
+  equality of copy, relay and shared-plan tables before reassignment,
+  equality of reassigned plan and independence and unchanged copy and
+  relay tables under independent assignment of a new uniform input.
+stop_conditions:
+  - One full pass. Report discrepancies. Subsequent executions are replays.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-30'
+  limitation_origin: unknown
+  notes: New supplementary question. Does not alter PRE-9469. Analytic ratio and predicted equivalences known before enumeration.

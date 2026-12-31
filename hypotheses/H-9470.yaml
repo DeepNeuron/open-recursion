@@ -1,0 +1,24 @@
+id: H-9470
+class: scientific-hypothesis
+statement: >-
+  LeanDuet IX supplement. In a synthetic model of four recurring ideas
+  per account, a single retained link to an aligned reference carries
+  information relative to independence only in the pair. A shared plan
+  can exactly reproduce the entire paired law. Random reassignment of the
+  reference distinguishes those two mechanisms in distribution, while
+  an informed intermediary remains indistinguishable.
+stated_by: codex-gpt-6
+status: preregistered
+prereg: [PRE-9470]
+falsification_criteria:
+  - Different single-account marginals, a different paired law under the shared plan or no gain over independence with the reference.
+  - Failure of independent assignment to break the shared-plan equivalence or a difference under exact relay.
+open_questions:
+  - Can structure predict independently documented access conditions for unseen authors and events?
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-30'
+  limitation_origin: unknown
+  notes: Analytic predictions preceded this synthetic test. No human data.

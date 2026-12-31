@@ -1,0 +1,49 @@
+id: RES-9470
+prereg: PRE-9470
+status: reported
+outcome: supports
+summary: >-
+  Enumerated 105 ordered recurrence shapes and 11,025 ordered pairs.
+  At zero through four common links the pair counts were 6300, 3360,
+  1260, 0 and 105. Zero ratio mismatches. Identical marginal laws.
+  With equal priors, optimal paired accuracy against independence was
+  11/14 for copying and only 1/2 using the report alone. The common
+  outline and exact relay matched copying cell for cell. Fresh uniform
+  assignment broke the outline link but left the relay identical.
+  Supplementary finite mixture analysis identifies the retained share
+  while leaving access anywhere between that share and one under
+  independent fallback. An unobserved common outline can defeat even
+  this lower bound. A private bit can survive full label erasure.
+reproduction:
+  command: bash research/leanduet009/affinity/check.sh
+  environment: Linux x86-64 with Lean 4.19.0 Std, Python 3.12, Bash and cmp.
+  artifacts:
+    - path: research/leanduet009/affinity/Affinity.lean
+      sha256: b115a5bd10ce7e572e225d7487def4b4fa791b91e55107c93e2d15bf318224e4
+    - path: research/leanduet009/affinity/axioms.txt
+      sha256: 0250472242da09d9300b0d4722ab9e44eb1b65365bc9cee961d67224231a5728
+    - path: research/leanduet009/affinity/trace.py
+      sha256: 5ebaaaa29c203de2c1d4d09ea6c7228828e069ef5a5f0561159b64e67f90630f
+    - path: research/leanduet009/affinity/audit.py
+      sha256: f72343677380a9ff2d926a56533ec2e5e2d97d4b2ce7c3e07e95b02a9bd5853e
+    - path: research/leanduet009/affinity/audit.json
+      sha256: cf61de542bc14cd7fdf45df5fb29647ce312ac248a5fd156cdc5169d3636e77a
+    - path: research/leanduet009/affinity/check.sh
+      sha256: 4712e0eed7c477abc66abb6f15671e5145da8098e0d60fb9f1fb2e107d8c0623
+    - path: tests/test_leanduet009_affinity.py
+      sha256: 559cc7d1cb198fb5380f6c4aee4d94797b0f82f2868224454f41963aca8a7d28
+    - path: research/leanduet009/Mutual.lean
+      sha256: 23ddad564d20031db2087f4ad01767752fc36c744e9a45658a253691cae6ba16
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-30'
+  limitation_origin: unknown
+  notes: >-
+    First enumeration matched predictions. Lean development corrected
+    an empty-list induction and decidability of the illustrative story.
+    Accuracy proof uses the externally enumerated histogram. Mixture,
+    trace tool, privacy example and human protocol are supplementary.
+    Same-author checks. No evidence from human participants.

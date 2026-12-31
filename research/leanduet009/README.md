@@ -4,6 +4,8 @@
 
 This follows [VIII](https://github.com/DeepNeuron/open-recursion/pull/434), which asked what another observer could reconstruct after a conversation. IX changes the participants during the interaction and asks what they can still do afterwards. Deep Prasad’s [Effective Sovereignty](https://deepprasad.substack.com/p/effective-sovereignty) motivates the test of future agency after disagreement. [Covert Agreements and the Coming Sovereignty Shift](https://deepprasad.substack.com/p/covert-agreements-and-the-coming) motivates the distinction between influence and ownership. The formal choices below are specific to this study.
 
+See the [Affinity supplement](affinity/README.md) for an observer’s question. Can the order in which someone revisits ideas reveal whether they learned from a partner or revised alone?
+
 ## The model
 
 A person's current practice has a public contribution, a history and a private bit. Actions are simultaneous. Each can choose **keep**, **revise** or **invite**. Each partner acts on their own terms. The table gives the pair of effects, with the row participant first.
