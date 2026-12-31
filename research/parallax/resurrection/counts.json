@@ -1,0 +1,54 @@
+{
+  "coupling": [
+    {
+      "reversed": 24,
+      "same": 1056,
+      "ties": 0
+    },
+    {
+      "reversed": 0,
+      "same": 1080,
+      "ties": 0
+    },
+    {
+      "reversed": 0,
+      "same": 1080,
+      "ties": 0
+    }
+  ],
+  "held_out": 2160,
+  "prefix": [
+    {
+      "ambiguous": 1080,
+      "certain": 0,
+      "singleton": 0,
+      "transcripts": 1
+    },
+    {
+      "ambiguous": 1080,
+      "certain": 0,
+      "singleton": 0,
+      "transcripts": 11
+    },
+    {
+      "ambiguous": 120,
+      "certain": 960,
+      "singleton": 172,
+      "transcripts": 414
+    },
+    {
+      "ambiguous": 56,
+      "certain": 1024,
+      "singleton": 968,
+      "transcripts": 1024
+    },
+    {
+      "ambiguous": 0,
+      "certain": 1080,
+      "singleton": 1080,
+      "transcripts": 1080
+    }
+  ],
+  "recovered": 1080,
+  "swapped": 1080
+}

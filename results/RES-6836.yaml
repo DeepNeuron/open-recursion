@@ -1,0 +1,69 @@
+id: RES-6836
+prereg: PRE-6836
+outcome: supports
+status: reported
+summary: >-
+  All 1080 two-pole devices were recovered from four exact normalized
+  interaction moments. Three left 56 devices action-ambiguous. Two
+  identified the limiting choice in 960 devices but uniquely identified
+  only 172 spectra. All 2160 held-out predictions and 1080 mark
+  exchanges passed. Independent algorithms from the same author agreed
+  on 582660 unordered pair codes. At j=1 there were 24 reversals,
+  with none at j=2 or j=3. All 108 contour checks passed. Opposite
+  purposes produce identical physical data, so a forced physical-only
+  choice succeeds on 1080 of 2160 paired histories. A faithful choice
+  record resolves all 2160 under the binary choice rule and an inverted
+  record misclassifies all. A delayed additional pole defeats finite
+  extrapolation and a flat term is invisible to all formal coefficients.
+reproduction:
+  command: >-
+    From repository root run bash research/parallax/resurrection/check.sh
+    then python -m pytest tests/test_parallax_resurrection.py -q.
+  environment: Lean 4.19.0 Std, Python 3.12.16 on Linux x86_64.
+  artifacts:
+    - path: .github/workflows/parallax-resurrection.yml
+      sha256: 26f9154f1183a19e94e337bbf7dd0058f10884dc8fb3c75459e119ec782224ff
+    - path: hypotheses/H-6836.yaml
+      sha256: da223e0af2b050f984c2b6d2a72350d1fbc5980a0ba14a405c7472e9527b99fb
+    - path: prereg/PRE-6836.yaml
+      sha256: 82d05df8c092850b8025f9a3cae3319b6409eed1e0cb2cbd5c270547ed815aa9
+    - path: research/parallax/resurrection/Axioms.lean
+      sha256: d14e9cd38988f47abc08ba49a9c66e8c4a3a460e82cee575045f32c20de83116
+    - path: research/parallax/resurrection/Moments.lean
+      sha256: e6a8a8e834ab971a1d670faa7a1d023b99d4c5b199506c4e0055efd658c5bcc4
+    - path: research/parallax/resurrection/Purpose.lean
+      sha256: b328b1bc6fc97a273380e7e1f432520ad4c1558609a1001d371d640f4aa761d0
+    - path: research/parallax/resurrection/README.md
+      sha256: 7e1c156d8059a44a2ce54d54e2c4cc986f3cd1cc5ccac93152c4e07dae4f7710
+    - path: research/parallax/resurrection/Replay.lean
+      sha256: 09812362928dfd628bee22a91d55e399a6479ab0c642106b72991bb8f9f7a1b6
+    - path: research/parallax/resurrection/Scale.lean
+      sha256: 8da6375358d7d462e652f4114702a1aa14bf9f5cdfaceff56fdf07d025b9d3db
+    - path: research/parallax/resurrection/attacks.py
+      sha256: 4e3dc651fec372eccf8790be63786ffa87a23adff34d179c94a5dffeaaba874d
+    - path: research/parallax/resurrection/check.sh
+      sha256: f35ee4b8a0052ec8c3e0986ed249d78df0be3ad7ab05f2902dc0d9c71412f4fd
+    - path: research/parallax/resurrection/controls.json
+      sha256: 1e7d3dfa58e178baa3daa9915f96509c82354c94b4fc2bbe8b48796b04995373
+    - path: research/parallax/resurrection/counts.json
+      sha256: 34faf7a0412615b3f37be9b0e07d4f3b20a99ef7481d5ee1fab75491875b3dac
+    - path: research/parallax/resurrection/experiment.py
+      sha256: 8d647e9b3dd98de671c3f1ea71a07eb8d53126f74006fde1c1a971a9023d6f98
+    - path: research/parallax/resurrection/lean-toolchain
+      sha256: 55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea
+    - path: tests/test_parallax_resurrection.py
+      sha256: 70952448ad2bcb6d60163b2faf029efd88087ca6f739f5e084aad7a0016e92bd
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: "2026-12-30"
+  limitation_origin: unknown
+  notes: >-
+    Same-model evidence pending independent reproduction. Numerical
+    contour checks and the grid theorem for all integer j at least two
+    are supplementary. Initial Lean elaboration errors corrected before
+    final replay. Complex analysis and the flat-term argument are
+    outside Lean. No observations of actual artifacts or historical
+    motives. The PDF and public essay motivate the model only.
