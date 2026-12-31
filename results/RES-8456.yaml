@@ -1,0 +1,54 @@
+id: RES-8456
+prereg: PRE-8456
+status: reported
+outcome: supports
+summary: >-
+  All three arms recovered all 152 clean words. Zero checks missed
+  all 4864 singles and 75392 pairs. One check detected all 5016 singles
+  and 75392 of 80256 pairs. Two checks detected all 5168 singles and
+  85272 pairs, or 63665 faults and fault pairs on 107 distinct tables.
+  Every missed fault scenario released a wrong word. With two checks
+  on the exact table, 32 of 5984 triples escaped and 5952 were detected.
+  Inverting 32, 33 and 34 reproduced an honest alternative transcript.
+  All records and controls are in report.json. The minimum false count
+  min(no, 1+yes) matched 561720 comparisons over 20460 small transcripts.
+  Lean proves this formula and the n+k worst-case detection bound for
+  an arbitrary unknown n-bit word and deterministic binary questions.
+  An additional post-registration proof shows that with two checks
+  every flag is compatible with disjoint one-error and two-error
+  explanations. The diagnostic abstains on contradiction. This gives
+  no estimate of future teacher reliability or learned behavior.
+reproduction:
+  command: bash research/agpi_zero_004/check.sh
+  environment: Python 3.12.16 standard library, Linux x86-64, Lean 4.19.0 Std
+  artifacts:
+    - path: research/agpi_zero_004/Audit.lean
+      sha256: 52999a25be878863a2fa79d53e0cffa30ae3dac6561984b724bc15aea4aa123d
+    - path: research/agpi_zero_004/Bound.lean
+      sha256: e794969eb49dc11cb28658e373b63620df2e0a2569952a96bb08959830584f16
+    - path: research/agpi_zero_004/README.md
+      sha256: 0bc7d5c8f5334361b4e439b869e5a84e4290e1607a50861ec1606d1b464cb8a0
+    - path: research/agpi_zero_004/check.sh
+      sha256: ad0d5fb68fb71bf0748ec3f56f871750a953289ef027103d9b7bf6d24ff14561
+    - path: research/agpi_zero_004/distrust.py
+      sha256: 66e80521613babdc077620af310e4c924eb409a4f4d997b0ebe6bbbb18a6de60
+    - path: research/agpi_zero_004/explorer.html
+      sha256: 60c86d37317ac34c638d56f008bd6644cfdd623e9919ab7ca176edf35e03072b
+    - path: research/agpi_zero_004/independent.py
+      sha256: 31f8883541d02040589fc0c2afda63af1eb7495bc2399a637d0d56ab2a1001df
+    - path: research/agpi_zero_004/measure.py
+      sha256: 5abcba9fa11f4fa101e5baa3f21c2cce353e867920a19c2153ae201893b29d91
+    - path: research/agpi_zero_004/report.json
+      sha256: 2a14f08941efc6ef20443edfafd03da99c93b9337227d9360fd474fa802dac97
+    - path: research/agpi_zero_002/frozen.csv
+      sha256: fdd504e613016bd1897108ea282718c6e4b3d115e32adcc81b9e04c98ab9aa76
+    - path: tests/test_agpi_zero_004.py
+      sha256: 2fecc0ae87fc8d903062d082463a1bf1810ebcd7f7b668d4f4c177e032872ecd
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-30'
+  limitation_origin: unknown
+  notes: Same-author cross-check on a public historical archive. External reproduction pending. The additional attribution corollary did not change the registered criteria.

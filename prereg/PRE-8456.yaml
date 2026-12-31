@@ -1,0 +1,37 @@
+id: PRE-8456
+hypothesis: H-8456
+risk_class: routine
+risk_class_rationale: >-
+  Offline diagnostic with fixed synthetic replies on archived strings.
+  No learning, writes to models, agents or external actions.
+design: >-
+  Reuse all 152 rows including duplicates of the known 002 archive.
+  Draft the low 32 bits of the 002 canary sum in order using the
+  frozen guesses and the direct prefix protocol of 003. The questioner
+  sees guesses and Boolean replies only. Ask if the completed draft
+  is correct zero, one or two times. Flag and withhold on any final
+  no. For each arm exhaust clean, all single and all double inversions
+  anywhere including checks. For two checks exhaust triples on the
+  exact table. Compare with an honest transcript for an alternative
+  word differing at the last bit. Also exhaust all transcripts, hidden
+  words and fixed guess strings at widths 1 to 5 with 0 to 3 checks.
+evaluation_data_sha256: fdd504e613016bd1897108ea282718c6e4b3d115e32adcc81b9e04c98ab9aa76
+metrics:
+  - Clean recovery, detected, undetected and incorrect releases per fault count, per row and distinct table. Minimum unavoidable false replies.
+  - Worst-case questions, adaptive lower bound, coherent alternative and missed triples.
+analysis_plan: >-
+  First establish the formal contract for a fixed unknown word with
+  every n-bit value admissible and deterministic adaptive yes/no queries.
+  Distinguish transcript inconsistency from repairing corrupted answers,
+  identifying an individual bad reply, or judging future reliability.
+  Prove the decision bound and transcript result in Lean. Cross-check
+  counts with separate code and the transcript minimum by brute force
+  at small widths. Withhold support if either proof or replay fails.
+stop_conditions:
+  - Exhaust the declared finite menus without tuning. Report all controls and failures.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-30'
+  limitation_origin: unknown

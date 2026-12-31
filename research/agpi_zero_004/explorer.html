@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AGPI-Zero 004 · The Geometry of Distrust</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#102f39;--mint:#99f2ce;--line:#b8ccc8;--sub:#415b63}
+body{margin:0;background:#f5f5ef;color:var(--ink);font:16px/1.48 system-ui,sans-serif}
+main{margin:auto;max-width:950px;padding:22px clamp(14px,4vw,44px) 44px}
+header,.row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--line);padding-bottom:12px}
+.tag,header{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}
+h1{font:normal clamp(38px,5.9vw,59px)/1.05 Georgia,serif;letter-spacing:-.045em;margin:26px 0 12px}
+h2{font:normal 28px/1.15 Georgia,serif;margin:6px 0}
+p{color:var(--sub);max-width:720px;margin:6px 0 16px}
+nav{display:flex;flex-wrap:wrap;gap:7px;margin:19px 0 12px}
+button{font:inherit;cursor:pointer;color:inherit;background:transparent;border:1px solid var(--line);padding:8px 12px;border-radius:7px}
+button:hover{border-color:#228c77}
+button:focus-visible{outline:3px solid #db7019;outline-offset:2px}
+nav button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+.panel{background:var(--ink);color:#fcfff8;border-radius:16px;padding:clamp(13px,3vw,26px)}
+.panel .tag{color:#bcd5d7}
+#verdict{color:var(--mint);font-weight:bold}
+#verdict.warn{color:#ffd38e}
+#strip{display:grid;grid-template-columns:repeat(16,1fr);gap:5px;margin:15px 0}
+.cell{min-width:0;display:grid;place-items:center;background:#1f4450;border-color:#365b64;line-height:1;padding:5px 1px;font:bold 14px/1.1 monospace;gap:5px}
+.cell small{font:11px/1.2 monospace;color:#cadfde}
+.cell[aria-pressed=true]{box-shadow:inset 0 -3px #ffb756}
+.cell.end{width:100%;padding:10px;display:flex;justify-content:space-between;font-size:16px}
+.cell.end small{font-size:13px}
+.yn{color:var(--mint)}
+.n{color:#ffd38e}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.note{font-size:14px;color:#d1e2e0;margin:12px 0 0}
+#line{border-top:1px solid #46626b;margin-top:15px;padding-top:12px;font-size:15px}
+article{padding:15px;background:#fff;border:1px solid var(--line);border-radius:12px;min-width:0}
+article b{display:block;font:normal clamp(21px,3vw,30px) Georgia,serif;margin:7px 0}
+article span{font-size:15px}
+section{margin-top:24px}
+#meaning{margin-top:12px}
+details{border-top:1px solid var(--line);padding:14px 0;margin-top:22px}
+summary{cursor:pointer;font-weight:600}
+@media(max-width:685px){
+#strip{grid-template-columns:repeat(8,1fr);gap:4px}
+header,.tag{font-size:11px}
+nav{display:grid;grid-template-columns:1fr 1fr}
+nav button{font-size:14px;padding:9px 4px}
+.cell.end{display:grid;gap:4px;justify-content:center}
+.two.worlds{grid-template-columns:1fr}
+h1{margin-top:20px}
+}
+</style>
+<main>
+<header><span>Open Recursion</span><span>AGPI-Zero / 004</span></header>
+<h1>The Geometry of Distrust</h1>
+<p>Can you catch a teacher giving a wrong answer without knowing the right one? Ask about 32 bits, then check the whole draft twice.</p>
+<nav aria-label="Fault examples">
+<button data-case="">Honest teacher</button><button data-case="32">One error</button>
+<button data-case="32,33">Two errors</button><button data-case="32,33,34">Three errors</button>
+</nav>
+<div class="panel">
+<div class="row"><div class="tag">Replies the learner sees</div><span id="verdict" aria-live="polite"></span></div>
+<div id="strip"></div>
+<div class="two" id="seals"></div>
+<p class="note">Tap any reply to invert it. Gold underlines mark your interventions, hidden from the learner. Later questions follow the new draft.</p>
+<div id="line"></div>
+</div>
+<section>
+<div class="tag">Same questions · Same replies</div>
+<h2>Two worlds fit this conversation</h2>
+<p>In A, the draft is the hidden word. In B, only its last bit differs. Compare which replies would have to be wrong.</p>
+<div class="two worlds"><article><div class="tag">World A · Draft</div><b id="a"></b><span id="af"></span></article>
+<article><div class="tag">World B · Last bit flipped</div><b id="b"></b><span id="bf"></span></article></div>
+<p id="meaning"></p>
+</section>
+<details><summary>Reveal the experiment and assumptions</summary>
+<p id="actual"></p>
+<p>The simulator fixes the sum of 93,378,399 and 840,665,463 as the hidden word and uses the exact archived table for guesses. Only the simulator gets the answer. The learner allows every 32-bit word. A prefix means the lowest bits, starting with the units bit.</p>
+<p>After a “no” the learner flips its proposed bit. It asks twice about the final draft. If it is right, every final “no” is false. Otherwise at least one earlier reply and every final “yes” are false. Worlds A and B attain those two costs exactly.</p>
+<p>Try three errors. All 34 replies are identical to an honest conversation in a different world. The guarantee covers up to two false replies anywhere in one run. Repeated questions to a consistently mistaken teacher can exceed that limit.</p>
+</details>
+</main>
+<script>
+const el=id=>document.getElementById(id);
+const bits=n=>n.toString(2).padStart(32,'0').split('').reverse().join('');
+const number=s=>parseInt(s.split('').reverse().join(''),2);
+const left=bits(93378399),right=bits(840665463),hidden=bits(934043862);
+const table='01100110100101101001011010011001';
+let flips=new Set([32,33]);
+function replay(bad){
+  let draft='',h='000',log=[];
+  function ask(q){
+    const yes=hidden.startsWith(q)!==bad.has(log.length+1);
+    log.push({q,yes});
+    return yes;
+  }
+  for(let i=0;i<32;i++){
+    const pair=left[i]+right[i],g=table[parseInt(h+pair,2)];
+    draft+=ask(draft+g)?g:String(1-Number(g));
+    h=pair+draft[i];
+  }
+  const checks=[ask(draft),ask(draft)];
+  const other=draft.slice(0,-1)+(draft[31]==='0'?'1':'0');
+  const errors=w=>log.flatMap(({q,yes},i)=>w.startsWith(q)===yes?[]:[i+1]);
+  return {draft,other,log,checks,fa:errors(draft),fb:errors(other)};
+}
+function label(arr){return arr.length?'False '+(arr.length===1?'reply ':'replies ')+arr.join(', '):'All replies true'}
+function draw(){
+  const {draft,other,log,checks,fa,fb}=replay(flips);
+  const floor=Math.min(fa.length,fb.length);
+  el('verdict').textContent=floor?'Error proved · Withhold':'Consistent · Release';
+  el('verdict').className=floor?'warn':'';
+  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.case===[...flips].sort((a,b)=>a-b).join(',')));
+  log.forEach(({yes},i)=>{
+    const b=el('r'+(i+1)),v=yes?'Yes':'No';
+    b.setAttribute('aria-pressed',flips.has(i+1));
+    b.setAttribute('aria-label','Invert reply '+(i+1)+', currently '+v);
+    b.lastChild.textContent=i<32?v[0]:v;
+    b.lastChild.className=yes?'yn':'n';
+  });
+  el('line').textContent=floor?'At least one reply is wrong. The learner cannot prove which one.':'No contradiction. Under the two-error limit the learner can release '+number(draft).toLocaleString('en-US')+'.';
+  el('a').textContent=number(draft).toLocaleString('en-US');
+  el('b').textContent=number(other).toLocaleString('en-US');
+  el('af').textContent=label(fa);
+  el('bf').textContent=label(fb);
+  el('meaning').textContent=floor?'Both worlds fit the two-error limit. They disagree about every accusation.':'Only A fits the two-error limit. Allow three errors and B fits too.';
+  el('actual').textContent='The simulator chose 934,043,862. '+label([...flips].sort((a,b)=>a-b))+'. '+(floor?'The learner abstained.':draft===hidden?'The released word is correct.':'The released word is wrong.');
+}
+for(let n=1;n<=34;n++){
+  const b=document.createElement('button');
+  b.id='r'+n;b.className=n<=32?'cell':'cell end';
+  const s=document.createElement('small');
+  s.textContent=n<=32?n:n+' · Check '+(n-32);
+  b.append(s,document.createElement('span'));
+  b.onclick=()=>{if(flips.has(n))flips.delete(n);else flips.add(n);draw()};
+  el(n<=32?'strip':'seals').append(b);
+}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+  flips=new Set(b.dataset.case?b.dataset.case.split(',').map(Number):[]);draw();
+});
+draw();
+</script>
+</html>

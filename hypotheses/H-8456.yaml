@@ -1,0 +1,21 @@
+id: H-8456
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  AGPI-Zero 004. Without access to the hidden word, a deterministic
+  questioner can recover any n-bit word on clean replies and flag every
+  transcript containing one through k inverted replies in exactly n+k
+  binary questions in the worst case (n positive). No shorter deterministic
+  adaptive binary strategy meets both requirements. For one prefix draft
+  followed by k full-word checks, the minimum number of false replies
+  compatible with the transcript is min(no, 1+yes) over final checks.
+falsification_criteria:
+  - A clean failure, missed in-budget fault or cheaper strategy under this contract.
+  - A mismatch between the minimum and a full search over possible words.
+prereg: [PRE-8456]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-30'
+  limitation_origin: unknown
