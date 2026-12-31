@@ -1,0 +1,100 @@
+{
+  "triples": 35,
+  "assignments": 588,
+  "single": {
+    "triples": 16,
+    "assignments": 256,
+    "cost": 16,
+    "rows": [
+      7,
+      25,
+      76
+    ],
+    "targets": [
+      1,
+      4,
+      7
+    ],
+    "gates": [
+      [
+        3,
+        7
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        5,
+        4
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        3,
+        1
+      ]
+    ],
+    "counts": {
+      "clean": 224,
+      "unchanged": 672,
+      "alarm": 4704,
+      "missed": 0,
+      "majority_wrong": 864
+    }
+  },
+  "extended": {
+    "triples": 4,
+    "assignments": 64,
+    "cost": 17,
+    "rows": [
+      7,
+      25,
+      42
+    ],
+    "targets": [
+      1,
+      4,
+      6
+    ],
+    "gates": [
+      [
+        2,
+        6
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        5,
+        4
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        3,
+        1
+      ]
+    ],
+    "counts": {
+      "clean": 224,
+      "unchanged": 672,
+      "alarm": 5376,
+      "missed": 0,
+      "majority_wrong": 1248
+    }
+  }
+}
