@@ -1,0 +1,10 @@
+{
+  "lengths": [6,7,8,9,10,11,12,13,14,15,16],
+  "worlds": "all periodic on/off records up to cyclic shift, retain reversals unless a shift",
+  "old": "period known, counts of lit ticks and simultaneous light on any two delayed copies, all lags",
+  "parts": "split an incoming raw signal, delay by an integer number of ticks, AND, sum over one complete period",
+  "designs": "distinct offsets anchored at zero, increasing tap count then increasing largest delay then lexicographic order",
+  "task": "for every unordered same-length pair of distinct old-indistinguishable worlds, find a minimum-tap design with different counts",
+  "baseline": [0,1,2],
+  "controls": ["rotated copy", "repeated taps", "reversed clock", "one count error", "missing readout", "relabel old counts", "timing slip", "outside rival list"]
+}

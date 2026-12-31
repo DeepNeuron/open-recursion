@@ -1,0 +1,17 @@
+id: H-8612
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  Sovereign-12. Some distinct periodic binary scenes agree on every
+  one- and two-tap integrated observation. In the frozen menu every
+  such pair is separated by a finite coincidence instrument composed
+  before integration. A single fixed three-tap design misses some pairs.
+falsification_criteria:
+  - No ambiguous pair, an unresolved pair under the full grammar, a nonminimal selected tap count or universal success of the fixed baseline.
+prereg: [PRE-8612]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-30'
+  limitation_origin: unknown
