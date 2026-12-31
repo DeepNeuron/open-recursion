@@ -1,0 +1,38 @@
+id: PRE-9407
+hypothesis: H-9407
+risk_class: routine
+risk_class_rationale: Exact local optimization and static Lean proofs. No hardware control or model training.
+design: >-
+  Use the 006 pairwise profile, calibrating only 3 to (8,9) with
+  independent identically distributed residuals. Each bit flips 2%
+  and each pair 1% jointly, treated as exact. Prepare a known control
+  one and blank helpers with ideal independent reference readout.
+  The fixed control is supplied. Charge two for blank preparation,
+  two for the gate and 6,2,2 for optional individual reads. Observe
+  each bit at most once, in any order, with feedback. Discard a shot
+  before starting another. No parking, extra gates or other probes.
+  Accept with certainty if the triple rate is zero. For every rate
+  at least 1/1000 require probability of issuing a rate certificate
+  at most 1/20. A refusal withholds the certificate. Never infer
+  hard exclusion from a finite sample.
+metrics:
+  - Least worst-case spend and exact boundary miss probabilities.
+  - Full-panel parity and direct triple-only costs. Safe-law acceptance and sensitivity to violations of assumptions.
+analysis_plan: >-
+  Derive the event from the zero-rate support. Optimize every allowed
+  read order and conditional discard by backward induction with
+  integer arithmetic at the threshold. Check monotonicity in triple
+  rate. Cross-check the decisive adjacent budgets by independent
+  enumeration of one-shot decision trees and verify core claims in
+  Lean. Compare fixed full panels with and without the inferred event.
+  Test perfect across-shot correlation and a changed-margin law with
+  mass 999/1000 on 000 and 1/1000 on 111. Retain negative results.
+stop_conditions:
+  - Freeze prices and risk before optimization. Report failed checks and the exact boundary of empirical claims.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-30'
+  limitation_origin: unknown
+  notes: After deriving a candidate statistic and recurrence, before executable search. Same-author checks.

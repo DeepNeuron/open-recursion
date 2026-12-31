@@ -1,0 +1,23 @@
+id: H-9407
+class: scientific-hypothesis
+statement: >-
+  HEPHAESTUS-007. For the unresolved fanout in the HEPHAESTUS-006
+  pairwise menu, adaptive purchases of output reads strictly reduce
+  the minimum hard budget for a one-sided triple-rate test, even
+  compared with buying the entire residual and using its best
+  no-false-alarm statistic. Finite clean runs cannot prove exclusion.
+stated_by: codex-gpt-6
+status: preregistered
+prereg: [PRE-9407]
+falsification_criteria:
+  - A cheaper admissible policy than the claimed minimum or a missed-risk bound above 5% at the declared budget.
+  - Failure of strict cost improvement or an alarm under the exact zero-triple law.
+open_questions:
+  - How does the cheapest test change with uncertain margins or imperfect references?
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-30'
+  limitation_origin: unknown
+  notes: Finite decision theory and synthetic calibration shots only.
