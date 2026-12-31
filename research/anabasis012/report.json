@@ -1,0 +1,32 @@
+{
+  "counts": {
+    "ambiguous_full": 126,
+    "fork": 150,
+    "fragment_checks": 3200,
+    "non_total_past": 104,
+    "p1_2_decrease": 1076,
+    "p1_2_equal": 524,
+    "p1_4_decrease": 1076,
+    "p1_4_equal": 524,
+    "prefixes_including_full": 772,
+    "prior_sensitive_full": 126,
+    "single_contradiction": 31,
+    "single_false_certainty": 69
+  },
+  "distinct_orders": 98,
+  "donor_count_by_world": {
+    "0": 25,
+    "1": 75,
+    "2": 75,
+    "3": 25
+  },
+  "failures": [],
+  "increases": {},
+  "isolations_by_world": {
+    "0": 74,
+    "1": 66,
+    "2": 60
+  },
+  "total_isolations": 186,
+  "worlds": 200
+}

@@ -1,0 +1,56 @@
+id: RES-9328
+prereg: PRE-9328
+status: reported
+outcome: supports
+summary: >-
+  ANABASIS-012. Among 200 labelled DAGs there were 98 distinct causal
+  orders. Pulse reachability agreed with unanimous schedule precedence.
+  Both priors gave exact agreement on all 3200 fragment comparisons
+  combined and all 772 complete and subsequent distributions. All
+  400 final assignments were correct. Zero, one and two extra binary
+  isolations sufficed in 74, 66 and 60 graphs respectively. All 126
+  ambiguous complete archives remained prior-sensitive. Restoration
+  reduced Gini impurity 1076 times per prior and tied 524 times, with
+  no increases. Earlier events were not totally ordered in 104 worlds.
+  Restricting to at most one donor contradicted 31 archives and gave
+  false certainty in 69. A hidden relay outside the model can preserve
+  even the isolation evidence. Lean checks order, the donor interval,
+  paired weights, binary cost and an observational obstruction.
+reproduction:
+  command: bash research/anabasis012/check.sh
+  environment: Linux x86-64, Python 3.12 standard library and Lean 4.19.0 Std.
+  artifacts:
+    - path: research/anabasis012/Cost.lean
+      sha256: 30ab51bb9a4eac22b6a4dd288b8bf1200d4c96ce7ed7d45781f867ef6dd85711
+    - path: research/anabasis012/Odds.lean
+      sha256: 374952803d18aff977361d0d4506b2a5f894a970c45cff4c66b238f206eb4549
+    - path: research/anabasis012/Order.lean
+      sha256: 10b19550b8160a715357f907f0be89f85ede31878eab36f2dee4f306d7f70541
+    - path: research/anabasis012/README.md
+      sha256: 772bcf658aca679a60f733313eb49fd89d071942cda479bc0806bd274d8765f3
+    - path: research/anabasis012/check.sh
+      sha256: e1ab0102f3905ef34bba55b6b7fb642b64bdfe5cf23fd5e82bc7391014b6e938
+    - path: research/anabasis012/experiment.py
+      sha256: b6a8e7afcfaeb91a825863ada431760100f38b7b2ac121e92fcef0402552d804
+    - path: research/anabasis012/link.py
+      sha256: d853e440044530e57c5ea7b7b90bf5757e4567945f0b990028204e050190ebbf
+    - path: research/anabasis012/reader.py
+      sha256: 13788d6f01b709550372a68d0bbdcbe477eabc3593a4482e292d601f1edc0a4f
+    - path: research/anabasis012/report.json
+      sha256: 2d018b4ae20f05cb1cb72d3a904e70c723d4969ff6238223e68276a812c8dfff
+    - path: research/anabasis012/simulator.py
+      sha256: 698469309477d0cbe39337e7c1ea707f7f8af1916f5d15ecbe68f53f2500c8c6
+    - path: tests/test_anabasis012.py
+      sha256: 85c41206de0b98f50e55fa338547e0c0a76d788d43e8fec3f397ab387d0fd951
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-31'
+  limitation_origin: unknown
+  notes: >-
+    Registration e3b6b775580503a37815442bee6e5fccdc6cfe5d.
+    Freeze 29d5f54c493fc449e99e49f789f374029d296800.
+    Same author. Independent replication open. The posterior concerns
+    direct inputs to the present under a supplied propagation model.
