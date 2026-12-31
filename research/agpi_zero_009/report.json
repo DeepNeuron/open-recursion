@@ -1,0 +1,380 @@
+{
+  "advance": [
+    164,
+    28,
+    26,
+    24
+  ],
+  "late": [
+    164,
+    92,
+    59,
+    26
+  ],
+  "populations": {
+    "neutral": {
+      "by_seed": [
+        {
+          "joint": false,
+          "loss": 124,
+          "table": "3120332221120001"
+        },
+        {
+          "joint": false,
+          "loss": 104,
+          "table": "1303322020303320"
+        },
+        {
+          "joint": false,
+          "loss": 83,
+          "table": "1102220113121320"
+        },
+        {
+          "joint": false,
+          "loss": 114,
+          "table": "1100032032322112"
+        },
+        {
+          "joint": false,
+          "loss": 75,
+          "table": "2100012313201301"
+        },
+        {
+          "joint": false,
+          "loss": 118,
+          "table": "0122330110330113"
+        },
+        {
+          "joint": false,
+          "loss": 137,
+          "table": "2220100030030003"
+        },
+        {
+          "joint": false,
+          "loss": 102,
+          "table": "3132030032302113"
+        },
+        {
+          "joint": false,
+          "loss": 77,
+          "table": "2030002112123023"
+        },
+        {
+          "joint": false,
+          "loss": 112,
+          "table": "0301122303012233"
+        },
+        {
+          "joint": false,
+          "loss": 81,
+          "table": "3212120101121202"
+        },
+        {
+          "joint": false,
+          "loss": 87,
+          "table": "3132333201212023"
+        },
+        {
+          "joint": false,
+          "loss": 89,
+          "table": "1213232201310310"
+        },
+        {
+          "joint": false,
+          "loss": 75,
+          "table": "2230122000312310"
+        },
+        {
+          "joint": false,
+          "loss": 114,
+          "table": "1220033302223210"
+        },
+        {
+          "joint": false,
+          "loss": 112,
+          "table": "1101300321213120"
+        },
+        {
+          "joint": false,
+          "loss": 102,
+          "table": "3032102030002113"
+        },
+        {
+          "joint": false,
+          "loss": 114,
+          "table": "0011113110203033"
+        },
+        {
+          "joint": false,
+          "loss": 114,
+          "table": "2103010203230112"
+        },
+        {
+          "joint": false,
+          "loss": 157,
+          "table": "0301122202113020"
+        },
+        {
+          "joint": false,
+          "loss": 100,
+          "table": "1201102300222211"
+        },
+        {
+          "joint": false,
+          "loss": 116,
+          "table": "0133013211120021"
+        },
+        {
+          "joint": false,
+          "loss": 116,
+          "table": "3231213202102323"
+        },
+        {
+          "joint": false,
+          "loss": 104,
+          "table": "1020033203121312"
+        },
+        {
+          "joint": false,
+          "loss": 116,
+          "table": "3013313120232211"
+        },
+        {
+          "joint": false,
+          "loss": 102,
+          "table": "2233210003203212"
+        },
+        {
+          "joint": false,
+          "loss": 151,
+          "table": "0113032230111231"
+        },
+        {
+          "joint": false,
+          "loss": 81,
+          "table": "2031331122031233"
+        },
+        {
+          "joint": false,
+          "loss": 104,
+          "table": "3011000102101130"
+        },
+        {
+          "joint": false,
+          "loss": 65,
+          "table": "3312301031200333"
+        },
+        {
+          "joint": false,
+          "loss": 106,
+          "table": "2030330103010013"
+        },
+        {
+          "joint": false,
+          "loss": 110,
+          "table": "2101012130030320"
+        }
+      ],
+      "joint": 0,
+      "optimal": 0
+    },
+    "selected": {
+      "by_seed": [
+        {
+          "joint": true,
+          "loss": 26,
+          "table": "2031210020302310"
+        },
+        {
+          "joint": true,
+          "loss": 26,
+          "table": "3201300132001032"
+        },
+        {
+          "joint": true,
+          "loss": 26,
+          "table": "3021310001200321"
+        },
+        {
+          "joint": true,
+          "loss": 28,
+          "table": "1302001210100310"
+        },
+        {
+          "joint": true,
+          "loss": 26,
+          "table": "3012020302101320"
+        },
+        {
+          "joint": true,
+          "loss": 26,
+          "table": "0132100312003012"
+        },
+        {
+          "joint": true,
+          "loss": 26,
+          "table": "2013012001031203"
+        },
+        {
+          "joint": true,
+          "loss": 26,
+          "table": "1023013000321032"
+        },
+        {
+          "joint": true,
+          "loss": 26,
+          "table": "3021310001200321"
+        },
+        {
+          "joint": true,
+          "loss": 26,
+          "table": "3021002301201320"
+        },
+        {
+          "joint": true,
+          "loss": 26,
+          "table": "1203120002303201"
+        },
+        {
+          "joint": true,
+          "loss": 26,
+          "table": "3021230003100213"
+        },
+        {
+          "joint": true,
+          "loss": 26,
+          "table": "1203002310030213"
+        },
+        {
+          "joint": true,
+          "loss": 26,
+          "table": "1203002130010312"
+        },
+        {
+          "joint": true,
+          "loss": 26,
+          "table": "2301020100312130"
+        },
+        {
+          "joint": true,
+          "loss": 26,
+          "table": "1230030210021320"
+        },
+        {
+          "joint": true,
+          "loss": 26,
+          "table": "2103020310030213"
+        },
+        {
+          "joint": true,
+          "loss": 26,
+          "table": "1203210001303021"
+        },
+        {
+          "joint": true,
+          "loss": 26,
+          "table": "1032103012002103"
+        },
+        {
+          "joint": true,
+          "loss": 26,
+          "table": "2310100213000312"
+        },
+        {
+          "joint": true,
+          "loss": 26,
+          "table": "0312003120012103"
+        },
+        {
+          "joint": true,
+          "loss": 26,
+          "table": "0321010201300312"
+        },
+        {
+          "joint": true,
+          "loss": 26,
+          "table": "2310021000133021"
+        },
+        {
+          "joint": true,
+          "loss": 26,
+          "table": "0312320030013120"
+        },
+        {
+          "joint": true,
+          "loss": 26,
+          "table": "0213210020303201"
+        },
+        {
+          "joint": true,
+          "loss": 26,
+          "table": "2310200100312130"
+        },
+        {
+          "joint": true,
+          "loss": 26,
+          "table": "1203120002303201"
+        },
+        {
+          "joint": true,
+          "loss": 26,
+          "table": "2103020310030213"
+        },
+        {
+          "joint": true,
+          "loss": 26,
+          "table": "1203210020031023"
+        },
+        {
+          "joint": true,
+          "loss": 26,
+          "table": "1230102003202310"
+        },
+        {
+          "joint": true,
+          "loss": 26,
+          "table": "0312230003101302"
+        },
+        {
+          "joint": true,
+          "loss": 26,
+          "table": "2130210001302130"
+        }
+      ],
+      "joint": 32,
+      "optimal": 31
+    }
+  },
+  "worlds": {
+    "blind": {
+      "joint": 0,
+      "loss": 30,
+      "tables": 576
+    },
+    "expensive": {
+      "joint": 0,
+      "loss": 164,
+      "tables": 1048576
+    },
+    "free": {
+      "joint": 0,
+      "loss": 0,
+      "tables": 576
+    },
+    "noise": {
+      "joint": 0,
+      "loss": 30,
+      "tables": 576
+    },
+    "primary": {
+      "joint": 576,
+      "loss": 26,
+      "tables": 576
+    },
+    "severe": {
+      "joint": 0,
+      "loss": 30,
+      "tables": 576
+    }
+  }
+}
