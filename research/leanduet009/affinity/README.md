@@ -48,6 +48,19 @@ Three links force the fourth. Counts in the final columns include which link was
 
 With equal prior weights, comparing **copy against independence**, choose copy whenever at least one link matches. Copy always produces a match. Independence produces none in 6,300/11,025 = 4/7 of cases. Optimal accuracy is (1 + 4/7)/2 = **11/14**. The report alone has exactly the same uniform distribution in all four arms. It gives **1/2**. Against the shared outline or relay the entire pair also gives **1/2**. These numbers describe specified synthetic comparisons. They say nothing quantitative about a person's honesty or experience.
 
+## Does keeping the order actually help?
+
+This **post-registration** comparison in [order.py](order.py) rebuilds the 105 shapes from permutations of AABBCCDD. For each representation, collapse all pairs that look the same and add the mass of each generator within that group. Pick the heavier generator per group. This gives the best possible accuracy from those inputs, with equal priors, on the same copy versus independence question.
+
+| Representation of each account | Distinct summaries | Optimal paired accuracy |
+| --- | ---: | ---: |
+| Frequency inventory | 1 | 1/2 (50.0%) |
+| Counts of nested and crossing pairs | 28 | 13163/22050 (59.7%) |
+| Weighted directed graph with both endpoints | 61 | 29147/44100 (66.1%) |
+| Ordered returns | 105 | 11/14 (78.6%) |
+
+The graph comparison takes all 24 label permutations per path, preserving loops, direction, multiplicity, start and finish. It discards edge arrival order. The gap is specific to a generator that explicitly retains a timed link. Run `python research/leanduet009/affinity/order.py` to see the exact fractions. This comparison is outside the Lean proof and does not change the registered tests.
+
 ## Change the input, then allow refusal
 
 Randomly replace X with a fresh uniform matching independent of the old outline. The outline arm still uses its original link to form Y. The copy and relay arms use the replacement. The first arm now gives independent pairs. Distinguishing it from copying reaches 11/14 in this new experiment. A responsive intermediary preserves the equivalence. Any deterministic adaptive test of two identical response functions produces identical histories (`relay`), even when each reply gives the entire response distribution. This conclusion requires exact fidelity on every query.
@@ -76,7 +89,7 @@ Run from the repository root with Python 3.12, Lean 4.19.0 Std, Bash and cmp.
 
 ```sh
 bash research/leanduet009/affinity/check.sh
-python -m pytest tests/test_leanduet009_affinity.py -q
+python -m pytest tests/test_leanduet009_affinity.py tests/test_leanduet009_order.py -q
 ```
 
 [Registration](../../../prereg/PRE-9470.yaml) · [Results](../../../results/RES-9470.yaml) · [Proofs](Affinity.lean) · [Census](audit.json)
