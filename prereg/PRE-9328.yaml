@@ -1,0 +1,42 @@
+id: PRE-9328
+hypothesis: H-9328
+risk_class: routine
+risk_class_rationale: Finite synthetic graphs, exact arithmetic and proof checking. No human subjects, training or external actuation.
+design: >-
+  Three anonymous events and one marked present sink. All 200 labelled
+  acyclic directed graphs with those constraints, including resets,
+  forks and merges. No times or persistent body labels. Baseline all
+  zero. A pulse sets one earlier input high and every other node copies
+  the OR of its parents. Read every other event. Use all eight subsets
+  of the three archival pulse rows as fragments then restore the rows.
+  Use independent directed edge probabilities 1/2 and 1/4 conditioned
+  on acyclicity. Track exact posterior mass over direct donor sets
+  including the empty set. On complete rows derive the partial order,
+  factor the distribution structurally and choose single-source probes
+  clamping every other earlier event low, in ascending optional slot
+  order. Compare after every probe to conditioning all candidate graphs.
+  A second implementation will generate worlds by topological orders
+  with deduplication, use forward OR simulation and score the fragments
+  by weighted grouping. Freeze the reader before scoring.
+metrics:
+  - Exact distributions on fragments, restored rows and every isolation prefix. Truth in support and final exact set. Worst and total probes.
+  - Distinct orders, full-row ambiguity, prior sensitivity and changes of Gini impurity (one minus sum of squared masses) on restoration.
+  - Failure of an at-most-one-donor ontology with full rows, both explicit contradiction and hidden wrong certainty. Compare total event order and a hidden relay.
+analysis_plan: >-
+  Support requires exact agreement, complete order recovery as strict
+  reachability, k isolations for k optional inputs and correct final
+  identification throughout. Lean must verify the order interpretation,
+  freedom of optional inputs, posterior odds by paired weights and the
+  binary cost bound. Counterexamples in scope refute. Incomplete checks
+  are inconclusive. Descriptive attacks include an unseen relay outside
+  the model and indistinguishable linear extensions. Probabilities model
+  uncertainty over sets, never physical shares of a person.
+stop_conditions:
+  - One fixed panel. Preserve failures. No search over priors or post-score changes to the conditions.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-31'
+  limitation_origin: unknown
+  notes: Same author for both implementations. Known intervention direction, reliable rows, closed node set and a privileged present are supplied.
