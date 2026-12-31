@@ -1,0 +1,252 @@
+[
+  {
+    "alarm": 5,
+    "bits": "11111",
+    "blind": null,
+    "case": [
+      32,
+      -60,
+      6
+    ]
+  },
+  {
+    "alarm": 5,
+    "bits": "11111",
+    "blind": null,
+    "case": [
+      32,
+      -60,
+      16
+    ]
+  },
+  {
+    "alarm": 5,
+    "bits": "11111",
+    "blind": null,
+    "case": [
+      32,
+      -60,
+      256
+    ]
+  },
+  {
+    "alarm": 5,
+    "bits": "11111",
+    "blind": null,
+    "case": [
+      32,
+      -60,
+      4096
+    ]
+  },
+  {
+    "alarm": 5,
+    "bits": "11111",
+    "blind": null,
+    "case": [
+      32,
+      0,
+      6
+    ]
+  },
+  {
+    "alarm": 5,
+    "bits": "11111",
+    "blind": null,
+    "case": [
+      32,
+      0,
+      16
+    ]
+  },
+  {
+    "alarm": 5,
+    "bits": "11111",
+    "blind": null,
+    "case": [
+      32,
+      0,
+      256
+    ]
+  },
+  {
+    "alarm": 5,
+    "bits": "11111",
+    "blind": null,
+    "case": [
+      32,
+      0,
+      4096
+    ]
+  },
+  {
+    "alarm": 5,
+    "bits": "11111",
+    "blind": null,
+    "case": [
+      32,
+      60,
+      6
+    ]
+  },
+  {
+    "alarm": 5,
+    "bits": "11111",
+    "blind": null,
+    "case": [
+      32,
+      60,
+      16
+    ]
+  },
+  {
+    "alarm": 5,
+    "bits": "11111",
+    "blind": null,
+    "case": [
+      32,
+      60,
+      256
+    ]
+  },
+  {
+    "alarm": 5,
+    "bits": "11111",
+    "blind": null,
+    "case": [
+      32,
+      60,
+      4096
+    ]
+  },
+  {
+    "alarm": 5,
+    "bits": "11111",
+    "blind": null,
+    "case": [
+      64,
+      -60,
+      6
+    ]
+  },
+  {
+    "alarm": 5,
+    "bits": "11111",
+    "blind": null,
+    "case": [
+      64,
+      -60,
+      16
+    ]
+  },
+  {
+    "alarm": 5,
+    "bits": "11111",
+    "blind": null,
+    "case": [
+      64,
+      -60,
+      256
+    ]
+  },
+  {
+    "alarm": 5,
+    "bits": "11111",
+    "blind": null,
+    "case": [
+      64,
+      -60,
+      4096
+    ]
+  },
+  {
+    "alarm": 5,
+    "bits": "11111",
+    "blind": null,
+    "case": [
+      64,
+      0,
+      6
+    ]
+  },
+  {
+    "alarm": 5,
+    "bits": "11111",
+    "blind": null,
+    "case": [
+      64,
+      0,
+      16
+    ]
+  },
+  {
+    "alarm": 5,
+    "bits": "11111",
+    "blind": null,
+    "case": [
+      64,
+      0,
+      256
+    ]
+  },
+  {
+    "alarm": 5,
+    "bits": "11111",
+    "blind": null,
+    "case": [
+      64,
+      0,
+      4096
+    ]
+  },
+  {
+    "alarm": 5,
+    "bits": "11111",
+    "blind": null,
+    "case": [
+      64,
+      60,
+      6
+    ]
+  },
+  {
+    "alarm": 5,
+    "bits": "11111",
+    "blind": null,
+    "case": [
+      64,
+      60,
+      16
+    ]
+  },
+  {
+    "alarm": 5,
+    "bits": "11111",
+    "blind": null,
+    "case": [
+      64,
+      60,
+      256
+    ]
+  },
+  {
+    "alarm": 5,
+    "bits": "11111",
+    "blind": null,
+    "case": [
+      64,
+      60,
+      4096
+    ]
+  },
+  {
+    "alarm": 5,
+    "bits": "11111",
+    "blind": null,
+    "case": [
+      32,
+      0,
+      8388608
+    ]
+  }
+]
