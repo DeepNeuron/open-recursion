@@ -1,0 +1,17 @@
+{
+  "cargo": {
+    "errors": 60836,
+    "introduced": 0,
+    "prevented": 2376
+  },
+  "switches": {
+    "errors": 66378,
+    "introduced": 0,
+    "prevented": 3208
+  },
+  "telescope": {
+    "errors": 1332,
+    "introduced": 0,
+    "prevented": 304
+  }
+}

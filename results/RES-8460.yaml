@@ -1,0 +1,51 @@
+id: RES-8460
+prereg: PRE-8460
+status: reported
+outcome: supports
+summary: >-
+  The original decision missed 0000. A failure alone leaves 14 rules.
+  One failure and one successful four-row replay identify mask 4 of 16
+  in the supplied grammar. Across 505332 stable trials, the rule prevented
+  304 telescope, 909 cargo and 556 switch mistakes without a regression.
+  No choices changed on the 76218 menus where neither instrument sufficed.
+  Errors were 134434 for original and histogram, 132665 for history,
+  148824 with swapped labels, 133878 for the equal-frequency rival and
+  119294 for direct error minimization. Expanded grammar leaves 16 of
+  256 rules. Under shifted readings history prevented 1221 errors but
+  introduced 308. Full registered controls in report.json. An additional
+  post-registration direct comparison prevented 5888 errors with zero
+  regressions without memory, reported in dominance.json. This demonstrates
+  bounded symbolic transfer with calibrated tables. Memory is unnecessary
+  given the same full tables and a suitable planner.
+reproduction:
+  command: bash research/agpi_zero_006/check.sh
+  environment: Python 3.12.16 standard library, Linux x86-64, Lean 4.19.0 Std
+  artifacts:
+    - path: research/agpi_zero_006/README.md
+      sha256: b4d34a21af1b024a8cd75e007091ed882c2e25068423fc98c0f96836037003f1
+    - path: research/agpi_zero_006/Remember.lean
+      sha256: 49b600dbb44ac4873fbc9c8c049683835ccea4f08f5e08911807ee0ed18cb9fd
+    - path: research/agpi_zero_006/check.sh
+      sha256: ba5decaa052e510dd760775087bd47feb6a19fe796d64b006c9e7635d1e41324
+    - path: research/agpi_zero_006/dominance.json
+      sha256: a78e114b76f541614d409e8a1eb7299186f45aabfccb78a1c58c32a206166ab6
+    - path: research/agpi_zero_006/dominance.py
+      sha256: 79ce27337ce721d8be1234b847d9a4978c12ee81cb3356a1717bde01c9362856
+    - path: research/agpi_zero_006/experiment.py
+      sha256: d456a4e48d03b4f5b62e480d9207adaebb6cb712d744fdfd79ea19697bd17788
+    - path: research/agpi_zero_006/independent.py
+      sha256: eb73cc30f3a368fd19c43bb8e181d6b5ee552bd8cbfe067920e4114331d4e3fc
+    - path: research/agpi_zero_006/report.json
+      sha256: 3a541366c996175df966380cec153865d41a23c4bc6284bdce943ce817fa0980
+    - path: research/agpi_zero_006/transfer.py
+      sha256: b542d9b76635350078b9b14e00258acaacb02b5a1f4d166c34f905bd8bf54c1f
+    - path: tests/test_agpi_zero_006.py
+      sha256: 53c1b332b3c20d2a3487b83bcdf36085adcc13250242ed7073d846795518b878
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-30'
+  limitation_origin: unknown
+  notes: Same-author cross-check. External reproduction pending. Dominance analysis added separately after replay.
