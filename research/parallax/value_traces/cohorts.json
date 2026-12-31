@@ -1,0 +1,23 @@
+[
+  {
+    "count_no_named_vote": 0,
+    "gaps": 0,
+    "majority_known": 3038,
+    "majority_no_named_vote": 0,
+    "nonempty": 3375
+  },
+  {
+    "count_no_named_vote": 0,
+    "gaps": 222,
+    "majority_known": 10022,
+    "majority_no_named_vote": 12,
+    "nonempty": 16419
+  },
+  {
+    "count_no_named_vote": 12,
+    "gaps": 330,
+    "majority_known": 686,
+    "majority_no_named_vote": 96,
+    "nonempty": 19683
+  }
+]
