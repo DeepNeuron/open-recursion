@@ -1,0 +1,25 @@
+id: H-9405
+class: scientific-hypothesis
+statement: >-
+  HEPHAESTUS-005. Without a source tag, single-event detection of
+  changed readout records is impossible using only fixed CNOTs
+  subject to arbitrary post-gate output flips. With at most two
+  flipped outputs per failed operation, an atomic control adding
+  into two targets suffices. Seven such first contacts, two blank
+  wires and three terminal reads can attain minimum price 28 in
+  the declared seven-data-wire model.
+stated_by: codex-gpt-6
+status: preregistered
+prereg: [PRE-9405]
+falsification_criteria:
+  - A successful CNOT-only circuit under the same failure rules or any cheaper admissible construction.
+  - Any wrong clean verdict, false alarm or missed change in the synthesized winner.
+open_questions:
+  - Can a physical implementation exclude the simultaneous three-output error at first contact?
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-30'
+  limitation_origin: unknown
+  notes: Analytic prediction for a finite readout model. No device data.
