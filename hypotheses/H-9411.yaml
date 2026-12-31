@@ -1,0 +1,27 @@
+id: H-9411
+class: scientific-hypothesis
+statement: >-
+  HEPHAESTUS-011. In a two-channel environment with a persistent
+  location and freshly randomized answers, selection on family
+  performance can favor passing on which channel to query. This
+  can hold even with only one transmitted bit, costly observation
+  and no direct report of the channel. It need not hold for stable
+  answers, uninformative locations or expensive probes.
+stated_by: codex-gpt-6
+status: preregistered
+prereg: [PRE-9411]
+falsification_criteria:
+  - A non-query strategy tying or beating every question strategy at the declared primary setting, or a failure to improve over the best rule with no transmitted bit.
+  - A feasible history-dependent policy beating the claimed fresh-answer upper bound.
+open_questions:
+  - How much of the advantage requires reliable feedback after the decision?
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-31'
+  limitation_origin: unknown
+  notes: >-
+    The earlier causal-memory capacity theorem and loop were
+    exploratory. The new selection experiment is registered separately
+    from that prior work. Synthetic decision rules only.

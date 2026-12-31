@@ -1,0 +1,37 @@
+id: PRE-9411
+hypothesis: H-9411
+risk_class: routine
+risk_class_rationale: Finite synthetic policy enumeration and Lean proofs. No organism or device experiments, training or autonomous modification.
+design: >-
+  A family starts with bit zero. Run eight generations, one decision
+  each, under a uniformly random initial location and answer. Their
+  binary Markov transitions are independent with persistence p and q.
+  Guess either answer or query one channel and use any Boolean decoder.
+  The queried bit equals the answer on the live channel and zero
+  elsewhere. Reveal truth after commitment. The next bit may use the
+  incoming bit, readout and truth. No location labels. Each generation
+  earns 8 plus 8 for correctness minus cost c if probing. Update type
+  shares proportionally to expected total family payoff after each
+  eight-generation episode. Reset bit and environment between episodes.
+  Primary p=9/10, q=1/2, c=1. Grant equal initial mass to every
+  deterministic rule in the exhaustive table.
+metrics:
+  - Exact maximum fitness and all co-winners, best no-message and answer-copy scores, response to selection.
+  - Compare p=1/2 and p=1/10 at fresh answers, q=19/20 with persistent location, and c=5 at primary p and q.
+analysis_plan: >-
+  Exhaust both one-bit states' action, decoder and reachable update
+  tables. Check against independent recursions and simple policies.
+  Seek a proof beyond the finite search using a full-history observer
+  given the location after every positive truth. Audit the role of
+  delayed feedback and check whether selected messages preserve
+  answers or guide new questions. Include the earlier capacity and
+  holonomy proofs as exploratory context. State which results Lean checks.
+stop_conditions:
+  - Keep ties and failed controls visible. Do not claim biological inheritance or unconstrained evolution.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-31'
+  limitation_origin: unknown
+  notes: Analytic design before executable selection search. Prior standalone causal-memory theorem predates registration. Same-author checks.
