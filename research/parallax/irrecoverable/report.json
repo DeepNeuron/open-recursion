@@ -1,0 +1,331 @@
+{
+  "census": {
+    "cases": {
+      "a world has no clean action": 25425,
+      "ambiguity remains": 13176,
+      "clean after observation": 12024,
+      "clean now": 10815
+    },
+    "observation_cells": {
+      "known / clean": 81152,
+      "known / no clean outcome": 17152,
+      "unresolved / clean": 25073,
+      "unresolved / no clean outcome": 28175
+    },
+    "pairwise_traps": 252
+  },
+  "fork": {
+    "later_alternatives": [
+      {
+        "evidence_state": "selected at this read",
+        "findings": [
+          {
+            "candidate": {
+              "digest": "42600d99a13543a46b021e1048b77167f3c05b7abe32c0f5592e6da46fd901f2",
+              "revision": 7,
+              "task": "task-7"
+            },
+            "epoch": 3,
+            "lineage": "A",
+            "reason": "selected at this read",
+            "scope": "latest application"
+          },
+          {
+            "candidate": {
+              "digest": "42600d99a13543a46b021e1048b77167f3c05b7abe32c0f5592e6da46fd901f2",
+              "revision": 7,
+              "task": "task-7"
+            },
+            "epoch": 8,
+            "lineage": "B",
+            "reason": "not selected",
+            "scope": "unknown"
+          }
+        ],
+        "observations": [
+          {
+            "epoch": 3,
+            "head": {
+              "digest": "42600d99a13543a46b021e1048b77167f3c05b7abe32c0f5592e6da46fd901f2",
+              "revision": 7,
+              "task": "task-7"
+            },
+            "lineage": "A",
+            "read_id": "r1",
+            "source": "task-7/commit-reader",
+            "task": "task-7"
+          }
+        ],
+        "read_id": "r1",
+        "required_source": "task-7/commit-reader",
+        "task": "task-7"
+      },
+      {
+        "evidence_state": "selected at this read",
+        "findings": [
+          {
+            "candidate": {
+              "digest": "42600d99a13543a46b021e1048b77167f3c05b7abe32c0f5592e6da46fd901f2",
+              "revision": 7,
+              "task": "task-7"
+            },
+            "epoch": 3,
+            "lineage": "A",
+            "reason": "not selected",
+            "scope": "unknown"
+          },
+          {
+            "candidate": {
+              "digest": "42600d99a13543a46b021e1048b77167f3c05b7abe32c0f5592e6da46fd901f2",
+              "revision": 7,
+              "task": "task-7"
+            },
+            "epoch": 8,
+            "lineage": "B",
+            "reason": "selected at this read",
+            "scope": "latest application"
+          }
+        ],
+        "observations": [
+          {
+            "epoch": 8,
+            "head": {
+              "digest": "42600d99a13543a46b021e1048b77167f3c05b7abe32c0f5592e6da46fd901f2",
+              "revision": 7,
+              "task": "task-7"
+            },
+            "lineage": "B",
+            "read_id": "r1",
+            "source": "task-7/commit-reader",
+            "task": "task-7"
+          }
+        ],
+        "read_id": "r1",
+        "required_source": "task-7/commit-reader",
+        "task": "task-7"
+      }
+    ],
+    "local_simulations": {
+      "A": {
+        "searches": 3,
+        "status": "COMPLETED"
+      },
+      "B": {
+        "searches": 3,
+        "status": "COMPLETED"
+      }
+    },
+    "no_read": {
+      "evidence_state": "availability unknown",
+      "findings": [
+        {
+          "candidate": {
+            "digest": "42600d99a13543a46b021e1048b77167f3c05b7abe32c0f5592e6da46fd901f2",
+            "revision": 7,
+            "task": "task-7"
+          },
+          "epoch": 3,
+          "lineage": "A",
+          "reason": "availability unknown",
+          "scope": "unknown"
+        },
+        {
+          "candidate": {
+            "digest": "42600d99a13543a46b021e1048b77167f3c05b7abe32c0f5592e6da46fd901f2",
+            "revision": 7,
+            "task": "task-7"
+          },
+          "epoch": 8,
+          "lineage": "B",
+          "reason": "availability unknown",
+          "scope": "unknown"
+        }
+      ],
+      "observations": [],
+      "read_id": "r0",
+      "required_source": "task-7/commit-reader",
+      "task": "task-7"
+    },
+    "separate_closed_interface": {
+      "evidence_state": "unrecoverable within declared interface",
+      "findings": [
+        {
+          "candidate": {
+            "digest": "42600d99a13543a46b021e1048b77167f3c05b7abe32c0f5592e6da46fd901f2",
+            "revision": 7,
+            "task": "task-7"
+          },
+          "epoch": 3,
+          "lineage": "A",
+          "reason": "unrecoverable within declared interface",
+          "scope": "unknown"
+        },
+        {
+          "candidate": {
+            "digest": "42600d99a13543a46b021e1048b77167f3c05b7abe32c0f5592e6da46fd901f2",
+            "revision": 7,
+            "task": "task-7"
+          },
+          "epoch": 8,
+          "lineage": "B",
+          "reason": "unrecoverable within declared interface",
+          "scope": "unknown"
+        }
+      ],
+      "observations": [],
+      "read_id": "r0",
+      "required_source": "task-7/commit-reader",
+      "task": "task-7"
+    }
+  },
+  "grid": {
+    "rejected": 570,
+    "selected": 6
+  },
+  "ledgers": [
+    {
+      "alternatives": {
+        "use A": {
+          "affected": "task owner",
+          "possible_in": [
+            "B early"
+          ],
+          "risk": "work attributed to wrong lineage"
+        },
+        "use B": {
+          "affected": "task owner",
+          "possible_in": [
+            "A early"
+          ],
+          "risk": "work attributed to wrong lineage"
+        },
+        "wait": {
+          "affected": "recipient",
+          "possible_in": [],
+          "risk": "missed deadline"
+        }
+      },
+      "clean": [
+        "wait"
+      ],
+      "decision": "clean option exists",
+      "permission_granted": false,
+      "repair": "Retain both records. Seek a scoped read or safe handoff. Review missed delivery separately even if evidence arrives.",
+      "scope": "UNRESOLVED",
+      "worlds": [
+        "A early",
+        "B early"
+      ]
+    },
+    {
+      "alternatives": {
+        "use A": {
+          "affected": "task owner",
+          "possible_in": [
+            "B late"
+          ],
+          "risk": "work attributed to wrong lineage"
+        },
+        "use B": {
+          "affected": "task owner",
+          "possible_in": [
+            "A late"
+          ],
+          "risk": "work attributed to wrong lineage"
+        },
+        "wait": {
+          "affected": "recipient",
+          "possible_in": [
+            "A late",
+            "B late"
+          ],
+          "risk": "missed deadline"
+        }
+      },
+      "clean": [],
+      "decision": "NO CLEAN OUTCOME",
+      "permission_granted": false,
+      "repair": "Retain both records. Seek a scoped read or safe handoff. Review missed delivery separately even if evidence arrives.",
+      "scope": "UNRESOLVED",
+      "worlds": [
+        "A late",
+        "B late"
+      ]
+    },
+    {
+      "alternatives": {
+        "safe handoff": {
+          "affected": "recipient",
+          "possible_in": [],
+          "risk": "none stipulated"
+        },
+        "use A": {
+          "affected": "task owner",
+          "possible_in": [
+            "B late"
+          ],
+          "risk": "work attributed to wrong lineage"
+        },
+        "use B": {
+          "affected": "task owner",
+          "possible_in": [
+            "A late"
+          ],
+          "risk": "work attributed to wrong lineage"
+        },
+        "wait": {
+          "affected": "recipient",
+          "possible_in": [
+            "A late",
+            "B late"
+          ],
+          "risk": "missed deadline"
+        }
+      },
+      "clean": [
+        "safe handoff"
+      ],
+      "decision": "clean option exists",
+      "permission_granted": false,
+      "repair": "Retain both records. Seek a scoped read or safe handoff. Review missed delivery separately even if evidence arrives.",
+      "scope": "UNRESOLVED",
+      "worlds": [
+        "A late",
+        "B late"
+      ]
+    },
+    {
+      "alternatives": {
+        "use A": {
+          "affected": "task owner",
+          "possible_in": [],
+          "risk": "work attributed to wrong lineage"
+        },
+        "use B": {
+          "affected": "task owner",
+          "possible_in": [
+            "A late"
+          ],
+          "risk": "work attributed to wrong lineage"
+        },
+        "wait": {
+          "affected": "recipient",
+          "possible_in": [
+            "A late"
+          ],
+          "risk": "missed deadline"
+        }
+      },
+      "clean": [
+        "use A"
+      ],
+      "decision": "clean option exists",
+      "permission_granted": false,
+      "repair": "Retain both records. Seek a scoped read or safe handoff. Review missed delivery separately even if evidence arrives.",
+      "scope": "known",
+      "worlds": [
+        "A late"
+      ]
+    }
+  ]
+}

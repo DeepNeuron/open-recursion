@@ -1,0 +1,56 @@
+id: RES-6986
+prereg: PRE-6986
+status: reported
+outcome: supports
+summary: >-
+  Reproduced Eshaan Jain's two-replica control in a local simulation.
+  Both local retries show COMPLETED with three searches. With no selector
+  both scopes are unknown and the receipt names the required source.
+  Six exact selections among 576 cells disclose one matching scope each.
+  The remaining 570 disclose none. Reversing and tying epochs changes no
+  rule. Conflicting selections viewed jointly yield no winner. Separate
+  clients given inconsistent trusted answers can each accept a winner.
+  No finite timeout proves permanent absence. Non-recovery is relative to
+  a stipulated closed interface. Across 61440 decision cases, 10815 admit
+  a common action already and 12024 more admit a policy after observing.
+  In 25425 cases a world lacks a clean option even under full information.
+  The other 13176 retain an information obstruction. All four combinations
+  of knowledge and availability of a clean choice occur among 151552
+  observation blocks. Pairwise agreement masks 252 joint conflicts.
+  All decision cases match the policy oracle. These are model results.
+  No permission follows from unresolved scope or a lack of clean choices.
+reproduction:
+  command: Run bash research/parallax/irrecoverable/check.sh from the repository root.
+  environment: Linux x86_64, Python 3.12, tools/requirements.txt, Lean 4.19.0 Std.
+  artifacts:
+  - path: hypotheses/H-6986.yaml
+    sha256: 91eea99bdf53d754b9e2ec01fd1e3e699b9a10c5bcc4f9e868c7209ed02f273e
+  - path: prereg/PRE-6986.yaml
+    sha256: 66a5e87da8bbda16ad3b60acd185d5230a9ee715a80bbe0090a73b7317d5f687
+  - path: research/parallax/irrecoverable/README.md
+    sha256: de8c18535da6143ea4033f015949b979f5612bca4cfa325e26c99a99fa89ff11
+  - path: research/parallax/irrecoverable/Uncertainty.lean
+    sha256: bcd9f2391a29915ea214ca5be9e2ec9c8d14bb08f571669a0dc1ae1a0eab8727
+  - path: research/parallax/irrecoverable/audit.py
+    sha256: 4a982df8bc083e293addf4a4a432af3e58a196eca2ba3f7b0a857a4ec494ed85
+  - path: research/parallax/irrecoverable/check.sh
+    sha256: 41098f956457789b10861b712c287e738fd1bfbddfec1edb689ca6d11296f2ad
+  - path: research/parallax/irrecoverable/decision.py
+    sha256: da81cc02b71cce0916efb068a98c62f9af1af58aa360fdeb5017eb787ffbbea4
+  - path: research/parallax/irrecoverable/fork.py
+    sha256: ebfb44db0d4988a63c4a35fbdd285282bfff392b8f9188eec6bf1189a95ba3d6
+  - path: research/parallax/irrecoverable/report.json
+    sha256: a1c53d32a20250f7e2a2a40b6e17a9b0ffeb027da5b80bedd9f90f105d7b00c0
+  - path: tests/test_irrecoverable.py
+    sha256: 6173618d90e1bc6effdee8a43698f73f86c70abe62a11bc4e0060d5da120ccf2
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-30'
+  limitation_origin: unknown
+  notes: >-
+    Registered at 36777dce734d679d8755f7c83eaad0b4b18345c5 before enumeration.
+    Credits Eshaan Jain for the fork and missing-read case in A2A issue 2670.
+    Separate methods by one author. No external replication or live service test.
