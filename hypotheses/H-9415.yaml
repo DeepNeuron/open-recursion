@@ -1,0 +1,25 @@
+id: H-9415
+class: scientific-hypothesis
+statement: >-
+  HEPHAESTUS-015. Before receiving a downstream objective, an agent
+  can discover a measurement worth keeping under every later decision
+  problem in the sense of weak capability dominance. With one known
+  erasure and four fixed slots, replacing a raw reading can preserve
+  every distinction. This alone cannot justify a strictly positive
+  fee for all objectives. A worst-regret criterion can justify one.
+stated_by: codex-gpt-6
+status: preregistered
+prereg: [PRE-9415]
+falsification_criteria:
+  - No one-replacement design preserving every later decision after each registered erasure.
+  - A goal with strictly greater optimal gross payoff for a coarser record under the same unrestricted decoder assumptions.
+  - A positive uniform fee strictly preferred for every task including a constant payoff.
+open_questions:
+  - What warrants treating a future decision maker's attainable choices as the relevant object of comparison?
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-31'
+  limitation_origin: unknown
+  notes: Synthetic sensor choice under unknown future tasks. No hardware data.
