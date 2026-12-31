@@ -1,0 +1,25 @@
+id: H-9409
+class: scientific-hypothesis
+statement: >-
+  HEPHAESTUS-009. Under stable independent renewal or whole-word
+  replay with unknown constant renewal probability, a passive binary
+  trace can identify the renewal rate from both transition rows. A
+  uniform challenge to a writable latch permits a distribution-free
+  mismatch experiment with optimal worst-case detection per renewal.
+  A lower confidence bound can control a subsequent parity test.
+  Attributing that rate to a hidden physical source requires assumptions.
+stated_by: codex-gpt-6
+status: preregistered
+prereg: [PRE-9409]
+falsification_criteria:
+  - Distinct renewal rates with equal observable binary kernels in the model, or a more powerful worst-case one-shot zero-false-alarm challenge.
+  - Failure of either confidence guarantee or a combined rate-pass risk above 5% under the stated transfer assumptions.
+open_questions:
+  - Can the renewal fraction of a hidden physical mechanism be recovered from the observable transition kernel alone?
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-30'
+  limitation_origin: unknown
+  notes: Motivated by the intermittent-refresh control in PR 444. Synthetic model.
