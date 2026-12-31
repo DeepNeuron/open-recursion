@@ -1,0 +1,36 @@
+id: PRE-9404
+hypothesis: H-9404
+risk_class: routine
+risk_class_rationale: Finite binary simulations and static Lean proofs only.
+design: >-
+  Use PRE-9403 preparation, seven sites and prices. Replace perfect
+  syndrome with three source bits H y charged one each. One event
+  may flip one source bit, one retained read, or any nonempty subset
+  of both outputs of one CNOT after its ideal action. Also test the
+  stronger menu allowing two source flips in place of that event.
+  Require correct A/B on clean shots and an alarm for every change
+  to the delivered record. Accept unchanged records. Use unanimity
+  of three line parities adjusted by delivered syndrome, reject
+  syndrome zero. No retries or trusted reference read.
+metrics:
+  - Minimum price and number of passing line triples in each menu.
+  - Clean decisions, flagged changes, unchanged records and missed changes across all 224 injections with multiplicity.
+analysis_plan: >-
+  Enumerate all triples of distinct Fano lines. Assign distinct
+  on-line targets and accumulate the other two bits into each with
+  CNOTs, always using original controls before any overwrite.
+  Minimize total cost, then break ties lexicographically by line
+  masks and targets. Check all fault effects and directly inject
+  faults on winners. Compare to accepting a majority. Seek explicit
+  collisions for compressed source records, upstream shared errors
+  and faults beyond the stronger menu. Check structural results
+  and finite witnesses in Lean and distinguish written reductions.
+stop_conditions:
+  - Freeze both fault menus. Report failed predictions and any counterexamples. Restrict price claims to the specified grammar.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-30'
+  limitation_origin: unknown
+  notes: After analytic exploration and before execution. Same-author checks.

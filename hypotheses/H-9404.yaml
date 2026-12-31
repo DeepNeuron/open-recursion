@@ -1,0 +1,24 @@
+id: H-9404
+class: scientific-hypothesis
+statement: >-
+  HEPHAESTUS-004. In a fixed readout with one silent two-wire gate
+  or read fault, clean discrimination and detection of every changed
+  record require all seven source syndrome values to remain distinct
+  if the only source information retained is a function of syndrome.
+  Three fallible syndrome bits suffice with three measured lines and
+  six CNOTs. Some designs also detect two syndrome bit flips.
+stated_by: codex-gpt-6
+status: preregistered
+prereg: [PRE-9404]
+falsification_criteria:
+  - A successful fixed detector with two source syndromes identified.
+  - No six-gate line design meeting the stronger check or a missed in-scope change in a declared winner.
+open_questions:
+  - Which faults before source redundancy is established can look exactly like valid evidence?
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-30'
+  limitation_origin: unknown
+  notes: Analytic predictions for a finite synthetic model.
