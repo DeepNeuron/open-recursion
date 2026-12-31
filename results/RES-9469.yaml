@@ -1,0 +1,54 @@
+id: RES-9469
+prereg: PRE-9469
+status: reported
+outcome: supports
+summary: >-
+  Of 19,683 local tables, 108 satisfy two personal guarantees with a
+  contingent third effect. Of 11,664 ordered pairs, 2,304 allow joint
+  innovation, 576 require bilateral invitation for either innovation and
+  36 also preserve the inviter on mismatch. Among 531,441 continuations,
+  154,557 starts survive with advance plan choice and 289,269 with
+  retrospective selection. The latter falsely accepts 134,712. No
+  discrepancies with independent fixed-policy exploration. Agreement
+  paths can conceal a terminal refusal. In the supplementary switching
+  check only 4,761 systems tolerate unrestricted future plans. A fixed
+  preview can support one approval rule but fail under revision. An
+  unbounded choice of finite terms defeats the inference from all finite
+  rehearsals to one enduring rule.
+reproduction:
+  command: bash research/leanduet009/check.sh
+  environment: Linux x86-64 with Lean 4.19.0 Std, Python 3.12, Bash and cmp.
+  artifacts:
+    - path: research/leanduet009/Mutual.lean
+      sha256: 23ddad564d20031db2087f4ad01767752fc36c744e9a45658a253691cae6ba16
+    - path: research/leanduet009/axioms.txt
+      sha256: 92517644c935be934db6f2316185e14504444049c19dd35e780d0cf337a51106
+    - path: research/leanduet009/audit.py
+      sha256: 1176dbb8d39d7962e93f4b587b1227fdca6f0e6432bcc1b2131471375751dfc6
+    - path: research/leanduet009/audit.json
+      sha256: dde6794c815d222fa6b1e84d8349528c36383e12a7866565a67103b34e5a3f53
+    - path: research/leanduet009/switches.py
+      sha256: 9083b1ded8688d6047e820af7b89efc019fd2bac1e25d354ee906dec72fc6969
+    - path: research/leanduet009/switches.json
+      sha256: 4eb6c536336f7470b5eaf90d5a6f537d02d3a521fde02efec6fd9a3356b4193a
+    - path: research/leanduet009/check.sh
+      sha256: e62ff172ce38d12f53e74d82f5666905ce98785d0c9427b880ce275fb43a4eda
+    - path: research/leanduet009/lean-toolchain
+      sha256: 55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea
+    - path: tests/test_leanduet009.py
+      sha256: 01cc18649d64370dc626c3eb7baa0365d547fe98b322e727e16f0c2f2263d450
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-30'
+  limitation_origin: unknown
+  notes: >-
+    Initial registered enumeration matched the static predictions and
+    identified a strict hindsight gap. Lean development involved fixing
+    projection inference and an induction step. Prior contributions can
+    be recovered from the joint swap, so loss is stated for the local
+    learner only. Switching counts, private-state evolution, previews
+    and the infinite-term boundary are supplementary. Same-author
+    comparisons. No empirical human or autonomous-agent study.

@@ -1,0 +1,11 @@
+{
+  "all_switches": 4761,
+  "available_at_start": {
+    "0": 376884,
+    "1": 130644,
+    "2": 23913
+  },
+  "both_stages": 135424,
+  "later_filter_needed": 19152,
+  "only_start": 19133
+}
