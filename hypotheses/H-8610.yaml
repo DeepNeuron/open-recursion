@@ -1,0 +1,19 @@
+id: H-8610
+class: scientific-hypothesis
+status: preregistered
+statement: >-
+  Sovereign-10. For the finite additive switch menu, baseline comparisons
+  identify the shared single-switch responses. On each panel, either an
+  odd selection of instruments cancels every modeled disturbance or two
+  opposite truths can give identical readings, exclusively. At least one
+  panel permits exact cancellation without any disjoint triple.
+falsification_criteria:
+  - Any wrong shared response, missing or overlapping certificate type, wrong decoded truth or invalid collision within the menu.
+  - No exact case without a disjoint triple.
+prereg: [PRE-8610]
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-30'
+  limitation_origin: unknown
