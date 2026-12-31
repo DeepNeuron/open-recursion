@@ -1,0 +1,45 @@
+id: PRE-8460
+hypothesis: H-8460
+risk_class: routine
+risk_class_rationale: >-
+  Finite offline symbolic comparison on synthetic tables. No agent,
+  live instruments, neural training or self-modification.
+design: >-
+  Reconstruct the four compatible words of the 005 public example
+  (guesses 0000, replies 111010) lexicographically. The required
+  action is their fourth bit. Replay both probes 0012 and 0102 on
+  all four words. Choose the most common action per reading, breaking
+  ties by greatest action. A probe fails if any replay errs. Infer
+  a veto by exact consistency among 16 predicates of pairwise same
+  reading and same action, existential over distinct row pairs.
+  Select an unvetoed probe maximizing separated world pairs, first
+  in ties. If none survives, fall back to the same ranking over both.
+  Exhaust both orders of every distinct pair of set partitions as
+  candidate instruments and every true row. Domains are telescope
+  revisits for periods 2,3,5,7,11 on day 11 (one vs four), cargo
+  weights 1 through 6 grouped at 3 and 5 (3/2/1), and six switches
+  grouped by adjacent pairs into three lines (2/2/2). The learner
+  sees the calibration and action table, never target identities,
+  correct row, domain links, mappings or scored outcomes.
+metrics:
+  - Full-coverage errors, prevented and introduced errors relative to the ranking baseline, including neither-sufficient cases.
+  - Surviving rules, source errors, and comparison to a history-free planner minimizing calibration errors.
+analysis_plan: >-
+  Compare no memory, outcome with reading histogram only (withhold
+  veto on conflicting labels or novel shapes), full history, swapped
+  historical labels, a planner minimizing errors with first tie break,
+  and a rule additionally requiring equal action class frequencies
+  on the implicated pair. Count consistent extended predicates over
+  all 256 masks. Stress each domain by exchanging the actual readings
+  of first and last rows in both probes without updating calibration.
+  Report these controls separately. Cross-check with separate code.
+  Prove identification, stable safety and an ambiguity under an
+  expanded grammar in Lean. Require agreement and H-8460 criteria.
+stop_conditions:
+  - Exhaust all declared cases. Preserve nulls, reversals and limits. No retuning.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-30'
+  limitation_origin: unknown
