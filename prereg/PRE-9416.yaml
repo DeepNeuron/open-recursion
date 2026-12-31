@@ -1,0 +1,33 @@
+id: PRE-9416
+hypothesis: H-9416
+risk_class: routine
+risk_class_rationale: Exhaustive finite choice rules and Lean proofs. No interventions.
+design: >-
+  Compare taking gain g for the earlier self at loss h to the later
+  self versus declining. Integer g and h range from 1 through 8.
+  Declining is monotone in lower gain and higher loss. Retrospective
+  judgments decline at (2,3), (4,5), (6,7) and take at (2,2), (4,4),
+  (6,6), (8,8). The prospective rule may differ on k of the 64 cells.
+  Present-only desires strictly favor taking. Hold out (3,7) as target.
+  Allow 0, 1 or 2 erroneous retrospective answers.
+metrics:
+  - Sharp minimum disagreement for each prospective verdict, compatible retrospective rules and forced or unresolved decisions.
+  - Minimum number of extra retrospective comparisons restoring target protection at one error and seven role exceptions.
+analysis_plan: >-
+  Derive a general order-closure certificate with attaining rules.
+  Check all grid cells at every integer budget from 0 through 64,
+  cross-check against exhaustive monotone thresholds and test a
+  nonmonotone exception, contradictory data, unequal cell weights
+  and unconstrained transfer. Search distinct unasked retrospective
+  comparisons excluding the target. The synthetic respondent declines
+  exactly when h exceeds g. Evaluate realized response certificates,
+  not a guarantee for arbitrary respondents. Verify core results in Lean.
+stop_conditions:
+  - Preserve ambiguity and infeasibility separately. Do not infer the authority of the transfer principle from the comparisons.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-31'
+  limitation_origin: unknown
+  notes: Analytic design before executable enumeration. Same-author checks.
