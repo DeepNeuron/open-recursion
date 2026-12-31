@@ -1,0 +1,47 @@
+id: RES-8464
+prereg: PRE-8464
+status: reported
+outcome: supports
+summary: >-
+  With one trusted post-goal comparison, six states support all 65536
+  binary goals on 16 fixed profiles. No state can cover four profiles
+  universally. The old four-state scheme covers 4096 goals, all ten
+  alignments and no singleton goals. The five-state alignment-preserving
+  optimum covers 32768. Timely consolidation using an extra temporary
+  bit achieved all 1048576 broad decisions. Replaying the expired old
+  label cannot restore the lost capacity. A fixed early observation
+  needs eight initial states, as does preserving the old label during
+  the temporary stage. No fresh observation needs 16 states. Inverting
+  the selected readings caused 720896 broad errors. Old fault identity
+  is outside this profile universe. The first Lean decoder draft failed
+  constant triple goals and was corrected to match the constant case
+  already in the replay. All final mathematical and computational checks
+  agree. Full counts and witness partitions in report.json.
+reproduction:
+  command: bash research/agpi_zero_008/check.sh
+  environment: Python 3.12.16 standard library, Linux x86-64, Lean 4.19.0 Std
+  artifacts:
+    - path: research/agpi_zero_008/Anticipation.lean
+      sha256: bd49289ae0adc2cddeeaa8c50154f152cd05e6a87a28634f0f283af69ee555c9
+    - path: research/agpi_zero_008/README.md
+      sha256: a4f567c7864239b7bae13d588bca6d1fe4a54c7354164d7ca9aa8d3f116699c9
+    - path: research/agpi_zero_008/check.sh
+      sha256: e6f1e6f2db3c918603301bb624a0e70d19d76c5c007d256d6877e125375896a0
+    - path: research/agpi_zero_008/consolidate.py
+      sha256: fec5f096029a6b1b84f560aae335a2baa45e3c7bd13d46952176ea77ac23f78b
+    - path: research/agpi_zero_008/experiment.py
+      sha256: 95595305f6cd6c5b73bfb7daba892af5c797a80bc6f348b903f7b3d007d04562
+    - path: research/agpi_zero_008/independent.py
+      sha256: 38db8b48486c184c6c2c77d4b13c59159e84d28b1a436b246efcef8b30e890de
+    - path: research/agpi_zero_008/report.json
+      sha256: fd9160db57b19ef0297dd3e2961c2276efacfc6d86c52040f6cf4115d7134e13
+    - path: tests/test_agpi_zero_008.py
+      sha256: aebb4c825865253e287f6e6d552038dc7ccd35d1404af82e262ca530d1126b57
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-30'
+  limitation_origin: unknown
+  notes: Same-author cross-check. External reproduction pending. Illustrative storage costs and biological motivation are separate from the registered test.
