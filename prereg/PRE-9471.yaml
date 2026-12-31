@@ -1,0 +1,43 @@
+id: PRE-9471
+hypothesis: H-9471
+risk_class: routine
+risk_class_rationale: Offline enumeration and mathematical proofs only. No training or participants.
+design: >-
+  Six normal binary readings. An agent starts with a uniform pair of
+  normal readings and chooses a uniform two more outside that pair.
+  Equivalently draw the demonstration first then a disjoint prior pair.
+  Watchers and readers get the same two checks with values, with a uniform
+  prior pair independent of the demonstration. Compare also disjoint
+  observer priors and exact state twins. After calibration exactly one
+  uniformly chosen channel inverts under load. Diagnose within four
+  observations, stopping at certainty. A loaded probe gives the parity
+  of a contiguous ring interval of length one through three. Choose a
+  fully calibrated interval maximizing the product of candidate counts
+  inside and outside, ties by smaller size then smallest starting index.
+  When no positive split is available, calibrate the smallest remaining
+  uncalibrated candidate at idle. Condition the location set on the
+  parity discrepancy. Enumerate all demonstration and prior pairs and
+  all six fault positions. Factor out normal bits by cancellation and
+  independently check all 64 baselines. Repeat with intervals on a line.
+metrics:
+  - Exact equal-prior discrimination by ordered anonymous incidence, unordered incidence, probe counts, and length with sorted probe sizes.
+  - Resolution by four checks and correct candidate coverage, format discrepancies, matched null and overlap ceiling.
+  - Frozen ring majority by ordered shape transferred to the line. Give half credit for ties or unseen shapes.
+analysis_plan: >-
+  Canonicalize channel identities by sorting the six columns of the binary
+  probe incidence matrix. For unordered incidence also minimize over row
+  permutations. With equal class priors, sum the larger mass in each cell
+  and divide by two. Require ordered accuracy above one half on the ring
+  against independent preparation, one half against disjoint preparation
+  and no score exceeding four fifths for that independent comparison.
+  Require no format disagreement or exclusion of the true fault. Order
+  increments, task transfer and performance differences are descriptive.
+stop_conditions:
+  - One exhaustive pass per layout. Preserve discrepancies and report partial runs. Subsequent runs are replays.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-30'
+  limitation_origin: unknown
+  notes: No participants, language models or external datasets. The policy and analytic bounds preceded enumeration.

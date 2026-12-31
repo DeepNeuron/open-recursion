@@ -1,0 +1,146 @@
+{
+  "line": {
+    "complementary_accuracy": "1/2",
+    "different_shapes": 522,
+    "scores": {
+      "four_probe_only": {
+        "accuracy": "481/571",
+        "observer": 571,
+        "operator": 180
+      },
+      "mode_only": {
+        "accuracy": "767/1350",
+        "observer": 1350,
+        "operator": 540
+      },
+      "ordered": {
+        "accuracy": "217/300",
+        "observer": 1350,
+        "operator": 540
+      },
+      "ordered_sizes": {
+        "accuracy": "911/1350",
+        "observer": 1350,
+        "operator": 540
+      },
+      "two_probe_prefix": {
+        "accuracy": "6529/9870",
+        "observer": 1316,
+        "operator": 540
+      }
+    },
+    "solved": [
+      504,
+      1005
+    ],
+    "three_way": "217/450"
+  },
+  "line_prefer_large": {
+    "complementary_accuracy": "1/2",
+    "different_shapes": 526,
+    "scores": {
+      "four_probe_only": {
+        "accuracy": "481/571",
+        "observer": 571,
+        "operator": 180
+      },
+      "mode_only": {
+        "accuracy": "767/1350",
+        "observer": 1350,
+        "operator": 540
+      },
+      "ordered": {
+        "accuracy": "217/300",
+        "observer": 1350,
+        "operator": 540
+      },
+      "ordered_sizes": {
+        "accuracy": "127/180",
+        "observer": 1350,
+        "operator": 540
+      },
+      "two_probe_prefix": {
+        "accuracy": "6529/9870",
+        "observer": 1316,
+        "operator": 540
+      }
+    },
+    "solved": [
+      504,
+      1005
+    ],
+    "three_way": "217/450"
+  },
+  "ring": {
+    "complementary_accuracy": "1/2",
+    "different_shapes": 502,
+    "scores": {
+      "four_probe_only": {
+        "accuracy": "26/31",
+        "observer": 558,
+        "operator": 180
+      },
+      "mode_only": {
+        "accuracy": "259/450",
+        "observer": 1350,
+        "operator": 540
+      },
+      "ordered": {
+        "accuracy": "37/50",
+        "observer": 1350,
+        "operator": 540
+      },
+      "ordered_sizes": {
+        "accuracy": "7/10",
+        "observer": 1350,
+        "operator": 540
+      },
+      "two_probe_prefix": {
+        "accuracy": "9247/13290",
+        "observer": 1329,
+        "operator": 540
+      }
+    },
+    "solved": [
+      540,
+      1053
+    ],
+    "three_way": "37/75"
+  },
+  "ring_prefer_large": {
+    "complementary_accuracy": "1/2",
+    "different_shapes": 508,
+    "scores": {
+      "four_probe_only": {
+        "accuracy": "26/31",
+        "observer": 558,
+        "operator": 180
+      },
+      "mode_only": {
+        "accuracy": "259/450",
+        "observer": 1350,
+        "operator": 540
+      },
+      "ordered": {
+        "accuracy": "37/50",
+        "observer": 1350,
+        "operator": 540
+      },
+      "ordered_sizes": {
+        "accuracy": "37/50",
+        "observer": 1350,
+        "operator": 540
+      },
+      "two_probe_prefix": {
+        "accuracy": "9247/13290",
+        "observer": 1329,
+        "operator": 540
+      }
+    },
+    "solved": [
+      540,
+      1053
+    ],
+    "three_way": "37/75"
+  }
+}

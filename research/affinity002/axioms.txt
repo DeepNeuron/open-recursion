@@ -1,0 +1,16 @@
+'Lived.cancel' depends on axioms: [propext]
+'Lived.sound' depends on axioms: [propext]
+'Lived.twin' does not depend on any axioms
+'Lived.split_hits' depends on axioms: [propext, Quot.sound]
+'Lived.ceiling' depends on axioms: [propext, Quot.sound]
+'Lived.after_selection' depends on axioms: [propext, Quot.sound]
+'Lived.repaired' depends on axioms: [propext, Quot.sound]
+'Lived.share_count' does not depend on any axioms
+'Lived.complements' depends on axioms: [propext]
+'Lived.any_two' does not depend on any axioms
+'Lived.three' depends on axioms: [propext]
+'Lived.one_round' does not depend on any axioms
+'Lived.adaptive' depends on axioms: [propext]
+'Lived.optimal' depends on axioms: [propext, Quot.sound]
+'Lived.attain' depends on axioms: [propext, Quot.sound]
+'Lived.census' does not depend on any axioms

@@ -1,0 +1,55 @@
+id: RES-9471
+prereg: PRE-9471
+status: reported
+outcome: supports
+summary: >-
+  Against independent prior preparation, anonymous ordered probe incidence
+  separated operators from watchers or readers at 37/50 on the ring and
+  217/300 on the line under equal class priors. The ring rule transferred
+  at 17/24. Matching demonstrations to knowledge gaps removed the signal
+  across all registered features on both layouts. No format or baseline
+  mismatches and no loss of the true candidate. Resolution on the ring was
+  540/540 versus 1053/1350. Unordered overlap gave 107/150. Supplementary
+  tests found 502/540 individually different ring shapes under complementary
+  preparation despite identical distributions. Rebalancing only four-probe
+  cases raised apparent accuracy to 26/31. Under a different tie rule, ordered
+  sizes alone equaled the full shape on the ring. The observed signal need
+  not identify agency, physical experience or medium.
+reproduction:
+  command: bash research/affinity002/check.sh
+  environment: Linux x86-64, Lean 4.19.0 Std, Python 3.12, Bash and cmp.
+  artifacts:
+    - path: research/affinity002/Lived.lean
+      sha256: e408922907256eb819438d63c371f41136eee9ea8cd2ad58a1dd2c9afa09a79b
+    - path: research/affinity002/axioms.txt
+      sha256: a9757787968dc2a3a65a60faa77d80f66f748c64e022a3d3f6c9fa0b89829bcb
+    - path: research/affinity002/machine.py
+      sha256: 5102214a586b775ce8f00286b8ad9d5be97afe23acc9eaccabcde6ac9adb147c
+    - path: research/affinity002/audit.py
+      sha256: c086bd5301d72ae55d615b67dc289a22e7b2a7fb2cb3c508773f5dec3ee8bb4b
+    - path: research/affinity002/audit.json
+      sha256: 1f4450e44d6555b70dca89dbe55b853bbfdc85dd4102795ec6f2b7643619cee6
+    - path: research/affinity002/challenge.py
+      sha256: aa4a2e582691637c8607ee3b33bea9e1da383bbaa5ff8f4ce2bf5b8b4e2d6851
+    - path: research/affinity002/challenge.json
+      sha256: 73d0fe13565182592d1c3cf051f355fcc48b45617af631db18793bd857ee65d5
+    - path: research/affinity002/check.sh
+      sha256: 7682d780d348bd00b246917b288b5c82ba9bcc0a3703900154bcb0e924e71ae2
+    - path: research/affinity002/lean-toolchain
+      sha256: 55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea
+    - path: tests/test_affinity002.py
+      sha256: d54a004a3705bf1b26f3ab8278a527312fd179b588588a661c8a016b4dae0ecf
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-30'
+  limitation_origin: unknown
+  notes: >-
+    The first pass matched the directional and control predictions.
+    The second tree implementation, prior intervention, selection effects,
+    complement pairing and tie changes are supplementary. Lean scores are
+    conditional on the Python histogram. The filter proof needed a
+    simplification in the induction hypothesis. Same-author checks.
+    Synthetic task only, no empirical subjects or model training.
