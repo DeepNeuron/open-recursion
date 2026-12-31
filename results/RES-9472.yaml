@@ -1,0 +1,54 @@
+id: RES-9472
+prereg: PRE-9472
+status: reported
+outcome: supports
+summary: >-
+  Of 65,536 labeled charts, 37,823 admit at least one matching, yielding
+  7,443 distinct feasible families. The permutation and matrix methods
+  agreed across 151,292 chart and goal-size combinations. The complete
+  chart required 3, 2, 1, 0 trials as target size increased. Adapting
+  saved one trial on 264 charts for singleton goals and none for larger
+  goals. With exact targets and an informed teacher, minimum alphabet
+  sizes for zero through three trials were 24, 6, 2, 1. No decoding
+  failures. Supplementary wider-goal covers passed all 1,440 decisions
+  across all sizes and budgets. A two-stage example loses its personal
+  necessity when the intermediate signal is visible. Drift can defeat
+  transfer even after a personal trial.
+reproduction:
+  command: bash research/affinity003/check.sh
+  environment: Linux x86-64, Lean 4.19.0 Std, Python 3.12, Bash and cmp.
+  artifacts:
+    - path: research/affinity003/Experience.lean
+      sha256: ce6dd02680fb769a8122c79729e4f83c7bbc0ad3d211f362124635f2435e09f9
+    - path: research/affinity003/axioms.txt
+      sha256: e1c5b6c6db7688dafc37dae08a0535287288a71d44b19835c3be714dfb0e8dd1
+    - path: research/affinity003/census.py
+      sha256: a45e2ec5ac69eff58c619cb516f7610818c1b6d41be0acb5123b81d1a50328c9
+    - path: research/affinity003/alternate.py
+      sha256: 6cbb2d3df03b7bb276dd1db98a79f78c5c0cc469c3799977b94d503c5186df9d
+    - path: research/affinity003/census.json
+      sha256: a9a7a1c090739c50992cf4d87883442a2467158ba42cf50b8e3a3274f4a3886b
+    - path: research/affinity003/lessons.py
+      sha256: 5a4be3874a19225f92ad35a8219b3d91775c3d81a054868690d1f96d8f45dd93
+    - path: research/affinity003/lessons.json
+      sha256: a469767700b6acd97c9552340badc5b42fe728bb6ff3c9afaeeca66f888d4f05
+    - path: research/affinity003/check.sh
+      sha256: b2e1731b3b99baf20e63d42d8941b5b8ae493f7b0fdc58cec5b1b76797ce4dc6
+    - path: research/affinity003/lean-toolchain
+      sha256: 55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea
+    - path: tests/test_affinity003.py
+      sha256: a6e1b6272ab49b617c6e9369c0997f3bb7670760eacb73f2d934660e0afac5a8
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-31'
+  limitation_origin: unknown
+  notes: >-
+    First census matched predictions. General n-k and two-stage proofs,
+    advice beyond exact targets and pairwise obstruction are additional.
+    Lean development replaced unavailable tactics and list product with
+    elementary arguments. Price proof assumes the tree branching schedule
+    and coverage. The numerical census and constructions are Python checks.
+    Same-author implementations, with no human study or model training.

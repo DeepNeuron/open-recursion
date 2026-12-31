@@ -1,0 +1,34 @@
+id: PRE-9472
+hypothesis: H-9472
+risk_class: routine
+risk_class_rationale: Finite offline decision problems with no training or participants.
+design: >-
+  Enumerate every labeled four by four binary compatibility matrix. Keep
+  those with at least one perfect matching. Each matching is a possible
+  learner wiring. The teacher can use the public matrix and demonstrate
+  arbitrary externally chosen output states. Only a learner command reveals
+  its paired output. For each k from one through four, any k-element subset
+  of outputs may be announced after practice. Require one final command
+  guaranteed to land inside the announced set. Compare minimum worst-case
+  adaptive depth with the smallest fixed probe batch. Independently check
+  depths by a bounded feasibility search. In the complete matrix, grant an
+  informed teacher a message before q probes for q from zero through three.
+  For singleton targets compare a decision-tree capacity bound against the
+  rank of the unprobed suffix among permutations of the remaining outputs.
+metrics:
+  - Feasible matrix count, distinct matching families, distributions by depth and adaptive savings by k.
+  - Complete-matrix depth, number of messages in the suffix construction, and capacity lower bound.
+analysis_plan: >-
+  Require complete-matrix depths 3, 2, 1, 0 and message counts 24, 6,
+  2, 1 in order of increasing q. Require zero depth disagreements and
+  successful decoding of every advice case. Report descriptive counts
+  including zero savings and example matrices when savings occur.
+stop_conditions:
+  - One exhaustive run. Record discrepancies before changes. Treat further executions as replays.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-30'
+  limitation_origin: unknown
+  notes: The scope is guaranteed action after a late target. The source of information is a modeling assumption.

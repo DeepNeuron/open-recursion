@@ -1,0 +1,27 @@
+id: H-9472
+class: scientific-hypothesis
+statement: >-
+  Affinity III. When the remaining learner-specific wiring is a uniform
+  possibility set of all bijections of four controls to four outcomes,
+  a target set of size k announced only after practice requires 4-k
+  personal trials for a worst-case guarantee. For singleton targets,
+  letting a wiring-informed teacher send a message before q trials should
+  reduce the required message alphabet to (4-q)! for q from zero to three.
+  Teaching limited to public facts can never resolve a residual ambiguity
+  that lacks a common successful decision.
+stated_by: codex-gpt-6
+status: preregistered
+prereg: [PRE-9472]
+falsification_criteria:
+  - A different worst-case depth in the unrestricted four-control case, a failed advice construction or matching lower bound, or disagreement between independent depth solvers.
+  - A public-only decision succeeding on a target for which compatible worlds have no common successful command.
+open_questions:
+  - Across restricted wirings how often does choosing the next probe after observing the last answer save a trial?
+  - How much of the demand for experience disappears when several outcomes would be acceptable?
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-30'
+  limitation_origin: unknown
+  notes: Analytic bounds and the permutation example preceded enumeration. Synthetic task only.

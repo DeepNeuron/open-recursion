@@ -1,0 +1,133 @@
+{
+  "feasible": 37823,
+  "distinct_families": 7443,
+  "comparisons": 151292,
+  "mismatches": 0,
+  "first": null,
+  "targets": {
+    "1": {
+      "complete": 3,
+      "histogram": [
+        {
+          "adaptive": 0,
+          "batch": 0,
+          "matrices": 13032
+        },
+        {
+          "adaptive": 1,
+          "batch": 1,
+          "matrices": 16176
+        },
+        {
+          "adaptive": 2,
+          "batch": 2,
+          "matrices": 7890
+        },
+        {
+          "adaptive": 2,
+          "batch": 3,
+          "matrices": 264
+        },
+        {
+          "adaptive": 3,
+          "batch": 3,
+          "matrices": 461
+        }
+      ],
+      "savings": 264,
+      "witness": {
+        "mask": 30653,
+        "rows": [
+          13,
+          11,
+          7,
+          7
+        ],
+        "worlds": 8,
+        "adaptive": 2,
+        "batch": 3
+      }
+    },
+    "2": {
+      "complete": 2,
+      "histogram": [
+        {
+          "adaptive": 0,
+          "batch": 0,
+          "matrices": 23760
+        },
+        {
+          "adaptive": 1,
+          "batch": 1,
+          "matrices": 12474
+        },
+        {
+          "adaptive": 2,
+          "batch": 2,
+          "matrices": 1589
+        }
+      ],
+      "savings": 0,
+      "witness": null
+    },
+    "3": {
+      "complete": 1,
+      "histogram": [
+        {
+          "adaptive": 0,
+          "batch": 0,
+          "matrices": 34434
+        },
+        {
+          "adaptive": 1,
+          "batch": 1,
+          "matrices": 3389
+        }
+      ],
+      "savings": 0,
+      "witness": null
+    },
+    "4": {
+      "complete": 0,
+      "histogram": [
+        {
+          "adaptive": 0,
+          "batch": 0,
+          "matrices": 37823
+        }
+      ],
+      "savings": 0,
+      "witness": null
+    }
+  },
+  "advice": [
+    {
+      "trials": 0,
+      "capacity": 1,
+      "minimum": 24,
+      "messages": 24,
+      "wrong": 0
+    },
+    {
+      "trials": 1,
+      "capacity": 4,
+      "minimum": 6,
+      "messages": 6,
+      "wrong": 0
+    },
+    {
+      "trials": 2,
+      "capacity": 12,
+      "minimum": 2,
+      "messages": 2,
+      "wrong": 0
+    },
+    {
+      "trials": 3,
+      "capacity": 24,
+      "minimum": 1,
+      "messages": 1,
+      "wrong": 0
+    }
+  ]
+}
