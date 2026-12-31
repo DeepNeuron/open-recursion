@@ -1,0 +1,239 @@
+{
+  "rules": 12870,
+  "profiles": [
+    {
+      "errors": 0,
+      "retrospective_rules": 81,
+      "target": {
+        "take_cost": 8,
+        "decline_cost": 0,
+        "witness_changes": [
+          [
+            3,
+            5
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            3,
+            7
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            6,
+            7
+          ]
+        ]
+      },
+      "grid_counts_when_changed": {
+        "0": {
+          "unresolved": 8,
+          "decline": 24,
+          "take": 32
+        },
+        "1": {
+          "unresolved": 15,
+          "decline": 21,
+          "take": 28
+        },
+        "2": {
+          "unresolved": 28,
+          "decline": 15,
+          "take": 21
+        },
+        "4": {
+          "unresolved": 34,
+          "decline": 12,
+          "take": 18
+        },
+        "5": {
+          "unresolved": 39,
+          "decline": 10,
+          "take": 15
+        },
+        "8": {
+          "unresolved": 48,
+          "decline": 6,
+          "take": 10
+        },
+        "12": {
+          "unresolved": 52,
+          "decline": 4,
+          "take": 8
+        },
+        "13": {
+          "unresolved": 55,
+          "decline": 3,
+          "take": 6
+        },
+        "18": {
+          "unresolved": 60,
+          "decline": 1,
+          "take": 3
+        },
+        "24": {
+          "unresolved": 62,
+          "take": 2
+        },
+        "25": {
+          "unresolved": 63,
+          "take": 1
+        },
+        "32": {
+          "unresolved": 64
+        }
+      }
+    },
+    {
+      "errors": 1,
+      "retrospective_rules": 864,
+      "target": {
+        "take_cost": 4,
+        "decline_cost": 0,
+        "witness_changes": [
+          [
+            3,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            6,
+            7
+          ]
+        ]
+      },
+      "grid_counts_when_changed": {
+        "0": {
+          "unresolved": 34,
+          "decline": 12,
+          "take": 18
+        },
+        "3": {
+          "unresolved": 39,
+          "decline": 10,
+          "take": 15
+        },
+        "4": {
+          "unresolved": 48,
+          "decline": 6,
+          "take": 10
+        },
+        "8": {
+          "unresolved": 52,
+          "decline": 4,
+          "take": 8
+        },
+        "9": {
+          "unresolved": 55,
+          "decline": 3,
+          "take": 6
+        },
+        "14": {
+          "unresolved": 60,
+          "decline": 1,
+          "take": 3
+        },
+        "20": {
+          "unresolved": 62,
+          "take": 2
+        },
+        "21": {
+          "unresolved": 63,
+          "take": 1
+        },
+        "28": {
+          "unresolved": 64
+        }
+      }
+    },
+    {
+      "errors": 2,
+      "retrospective_rules": 3916,
+      "target": {
+        "take_cost": 0,
+        "decline_cost": 0,
+        "witness_changes": []
+      },
+      "grid_counts_when_changed": {
+        "0": {
+          "unresolved": 52,
+          "decline": 4,
+          "take": 8
+        },
+        "5": {
+          "unresolved": 55,
+          "decline": 3,
+          "take": 6
+        },
+        "6": {
+          "unresolved": 60,
+          "decline": 1,
+          "take": 3
+        },
+        "12": {
+          "unresolved": 62,
+          "take": 2
+        },
+        "13": {
+          "unresolved": 63,
+          "take": 1
+        },
+        "20": {
+          "unresolved": 64
+        }
+      }
+    }
+  ],
+  "shortest_additions_and_take_cost": [
+    [
+      [
+        [
+          3,
+          4
+        ],
+        [
+          5,
+          6
+        ]
+      ],
+      9
+    ],
+    [
+      [
+        [
+          3,
+          5
+        ],
+        [
+          5,
+          6
+        ]
+      ],
+      8
+    ]
+  ]
+}

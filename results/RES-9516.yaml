@@ -1,0 +1,40 @@
+id: RES-9516
+prereg: PRE-9416
+status: reported
+outcome: supports
+summary: >-
+  Exploratory corollary of HEPHAESTUS-016. With one possible error
+  and seven role changes, every compatible prospective rule declines
+  at least 13 out of 64 trades. The lower bound is attained. Only
+  six declines are common to all 10801 compatible prospective rules.
+  Taking every unresolved offer would therefore be inconsistent.
+reproduction:
+  command: bash research/hephaestus016/extent.sh
+  environment: Linux x86-64, Lean 4.19.0 Std and Python 3.12.16.
+  artifacts:
+    - path: research/hephaestus016/Closure.lean
+      sha256: b5d7b21febe3d0e226e8a9c8f5dd6adc3d1885c42c21c93e1c8c8dcfe28eafaa
+    - path: research/hephaestus016/History.lean
+      sha256: e171c07af3fb60c4c113c47b9b010dc9155b94e2b14452076e62ef9a5df067cf
+    - path: research/hephaestus016/Grid.lean
+      sha256: 3779edcde15263120657221cc892781d7ded707e480ee9dd8c677af096de1b36
+    - path: research/hephaestus016/Extent.lean
+      sha256: 67366f9d35fe64b3917a5315c2d9471a0cef9ef693f1d3a27ff972da7bbe0aab
+    - path: research/hephaestus016/Extent.md
+      sha256: c512b45f187ed97da3fd7ff91255b0091cadfe8069d6900b2e07fc61f1f93624
+    - path: research/hephaestus016/standing.py
+      sha256: af37a5da82612f319b3396f0c3059889c9a210dc0064637ecb45a345349453ea
+    - path: research/hephaestus016/extent.sh
+      sha256: 7dd81f1292a5257f0b4087e1e43cd32bf1738c568288ff4fdcf48abc9ad45769
+deviations_from_prereg:
+  - >-
+    After RES-9416, compared the minimum number of declines in a
+    complete policy with the intersection of all policies. This
+    was not a registered metric. No changes to registered conditions.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-31'
+  limitation_origin: unknown
+  notes: Lean certificate and direct enumeration. Same-author synthetic checks.

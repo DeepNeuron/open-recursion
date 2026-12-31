@@ -1,0 +1,25 @@
+id: H-9416
+class: scientific-hypothesis
+statement: >-
+  HEPHAESTUS-016. Retrospective judgments about an earlier self
+  imposing losses on the current self can force consideration of
+  a later self against immediate advantage, conditional on monotonicity
+  and a bounded number of role-dependent reversals. The minimum
+  disagreement needed for a contrary verdict is identifiable even
+  without identifying a complete rule. With no transfer assumption,
+  retrospective behavior alone need not constrain future standing.
+stated_by: codex-gpt-6
+status: preregistered
+prereg: [PRE-9416]
+falsification_criteria:
+  - A monotone pair of rules fitting the history and reversing a conclusion below the claimed minimum disagreement.
+  - A missing attaining pair at a claimed finite minimum or an admissible smaller additional comparison set achieving the same protection.
+open_questions:
+  - Which judgments should transfer across time, and who can justify the cost of exceptions?
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-31'
+  limitation_origin: unknown
+  notes: Synthetic role comparisons. No empirical or personal choices.
