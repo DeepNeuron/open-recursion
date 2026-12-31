@@ -1,0 +1,77 @@
+{
+  "ancestry": {
+    "counts": {
+      "cases": 200,
+      "compressed": 0,
+      "kept_rows": 600,
+      "raw_rows": 600,
+      "reopened": 69,
+      "wrong_before": 69
+    },
+    "failures": []
+  },
+  "four": {
+    "counts": {
+      "cases": 24720,
+      "compressed": 15532,
+      "kept_rows": 93698,
+      "raw_rows": 110325
+    },
+    "failures": []
+  },
+  "panel": {
+    "classes": [
+      115,
+      51,
+      186
+    ],
+    "counts": {
+      "admitted": 537,
+      "basis_loss": 154,
+      "boundary_loss": 358,
+      "compressed": 278,
+      "joint_rows": 1528,
+      "kept_rows": 1528,
+      "monotone_rows": 1104,
+      "parity_rows": 1486,
+      "prefix_loss": 161,
+      "raw_rows": 1942,
+      "screened": 2187,
+      "unrestricted_loss": 278
+    },
+    "failures": [],
+    "sizes": {
+      "0": 1,
+      "1": 14,
+      "2": 90,
+      "3": 394,
+      "4": 38
+    },
+    "strict_premiums": 28,
+    "witness": {
+      "cost": [
+        3,
+        3,
+        4
+      ],
+      "rows": [
+        [
+          3,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          7,
+          1
+        ]
+      ]
+    }
+  }
+}

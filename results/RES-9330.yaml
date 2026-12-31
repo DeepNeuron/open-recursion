@@ -1,0 +1,61 @@
+id: RES-9330
+prereg: PRE-9330
+status: reported
+outcome: supports
+summary: >-
+  ANABASIS-014. Of 2187 archives, 537 admitted both monotone and
+  parity review. All 537 retained subsets attained the joint minimum.
+  They kept 1528 of 1942 rows compared with 1104 for monotone review
+  or 1486 for parity alone. In 28 cases the joint cost strictly exceeded
+  both individual optima. Boundary, basis and equal-budget prefix lost
+  joint support on 358, 154 and 161 cases respectively. Unrestricted
+  reviewers exposed all 278 actual compressions. There were 115, 51
+  and 186 distinct monotone, parity and joint profiles. All 24720
+  four-slot cases preserved support with 93698 of 110325 rows kept.
+  All 600 original 012 pulse rows were necessary across 200 networks.
+  The pinned 013 comparison matched 400 supports and all 69 reopened
+  errors. Lean checked the preservation principles, strict premium,
+  no-deletion results and 537 literal optima. A supplemental fixed
+  codebook round-tripped the promised profiles in eight bits per case.
+reproduction:
+  command: bash research/anabasis014/check.sh
+  environment: Linux x86-64, Python 3.12 standard library, Lean 4.19.0 Std and the existing 012 simulator.
+  artifacts:
+    - path: research/anabasis014/Cancellation.lean
+      sha256: 75dde96bee8988b1ee136916d5012aba37d29323d3a6d5334ef97f4f0322a2ff
+    - path: research/anabasis014/Certificates.lean
+      sha256: 6110fc52e3425f5487c5b56c4155b7ed5225c263aa1252294c37087b2bf2caa5
+    - path: research/anabasis014/Foresight.lean
+      sha256: b85ca5489941e3b064967a6aedcec493baee7cc3be42dea547a5fb89fb0c56f4
+    - path: research/anabasis014/README.md
+      sha256: a0c850a4646890c4e199df227e253434a68a1faa9632fca4a165082dc1331fad
+    - path: research/anabasis014/bridge.py
+      sha256: 2d343b3b99522784fa9a18ff97814e1352c84d873322741f95bf5909c50d22f4
+    - path: research/anabasis014/check.sh
+      sha256: 078b1e7aa3f165cac12acd322e658dd20544a0a007b8c669a61806e9589fc4af
+    - path: research/anabasis014/codebook.py
+      sha256: ceade321205933fd50ac14fdef1da29ddc5d0c60505dff206e7cfa80756b0d3b
+    - path: research/anabasis014/frozen.sha256
+      sha256: 1921adc2f726bb1f638d1e22f4a1ed7e8bd0f5cdc1cd90243956252438bec5b7
+    - path: research/anabasis014/keep.py
+      sha256: 787818ca06a36467547d7eaf7772bf51b6496db49d06c9762b7ac1ffcf2cac0a
+    - path: research/anabasis014/link.py
+      sha256: 988ae4bbba1fdc3a8cc44246dcb1cb23fc4c55760eb20bf4c510bacc9702e14b
+    - path: research/anabasis014/report.json
+      sha256: a1333e689ed7791eeffc1dd44eec71cbf7f760ccace66f142245dbc0aaffe945
+    - path: research/anabasis014/score.py
+      sha256: 1e93ee21155702516a3f3caa56df12523de8f27dc78564bced3566453f5a52c8
+    - path: tests/test_anabasis014.py
+      sha256: c6ff2e439aec24c932e902b783aaa53bf17dbd905f7122dd0a3f5daacb576b0f
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-31'
+  limitation_origin: unknown
+  notes: >-
+    Registration 86a77f74f96d5bfa93274cf5d1e55a61b7b3d8d6.
+    Freeze e738c389d1679c64e191f47125cab954b3d60363.
+    Same author. Structural promises supplied. The post-panel codebook
+    demonstration excludes shared storage and does not preserve provenance.
