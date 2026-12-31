@@ -1,0 +1,49 @@
+id: RES-8612
+prereg: PRE-8612
+status: reported
+outcome: supports
+summary: >-
+  The frozen lengths produced 8900 rotation classes and 3389 ambiguous groups
+  with 5938 pairs. The fixed baseline separated 1256. Minimum per-pair widths
+  were three for 5932 and four for six. Both scenes and all starting phases
+  yielded 179816 correct, zero wrong, zero withheld. A one-count gap occurred
+  in 5674 pairs. A reversed clock, count error, timing slip and omitted rival
+  produced wrong verdicts. Rotations, repeated taps, missing input and old
+  table transformations gave no distinction. Exploratory distinct-channel
+  error correction at widths three and four withheld on 67 pairs. Lean checks
+  conditional impossibility and two minimum-width examples. Python checks
+  coverage. Synthetic, pair-specific and author-reported only.
+reproduction:
+  command: bash research/sovereign_012/check.sh
+  environment: Python 3.12 with repository tools requirements and Lean 4.19.0 Std
+  artifacts:
+    - path: research/sovereign_012/Invention.lean
+      sha256: 18c7524e17a0bc7825b5ab4ce62639d32445e8ac8c3a01ffe1e4bc9b7299f764
+    - path: research/sovereign_012/README.md
+      sha256: a9f0df4eb85dfc649e9786648ffdb761cccdffca482c2cb1b6385c48f37a1fb5
+    - path: research/sovereign_012/canaries.py
+      sha256: 3c921f566c0a00d876106c5a5b029c68288f0f389838d0aa251339c9ff884bc5
+    - path: research/sovereign_012/check.sh
+      sha256: 55fac516b34522341150d4010bdd09173486436245e64c6449396e085d7038de
+    - path: research/sovereign_012/instrument.py
+      sha256: 29f3c72cabc507dbdcdfd0e192e9ac19caf8c309dc7d1844c8dd21849697ee8f
+    - path: research/sovereign_012/invention.ecanary.json
+      sha256: 2fcd5b2a70fc123c76aa2c4c7a0b977c34283dfb6eb266b7811b00e93d2e9c47
+    - path: research/sovereign_012/margin.json
+      sha256: 3d602e5e0038b864a535d2c6e0b38fbb66d34ae51d3f4d2b1ba47fce4faee815
+    - path: research/sovereign_012/margin.py
+      sha256: 3b36f0c102d7be1158a72861e2e12cc209cc2987c2ace675db32c657f5067281
+    - path: research/sovereign_012/menu.json
+      sha256: ecf85a1724ae2c4b70ecad8edad62553c2cc40a26036b33566b7b29a8c84e380
+    - path: research/sovereign_012/report.json
+      sha256: d2066eec8904a90497bb7bf027120b89b0667cfb0f8c6be359bf1f410661a69d
+    - path: tests/test_sovereign_012.py
+      sha256: c8e9a6073c11269654859ceb8c3f5520d7033f1b595d9f3928b2fba5b4e718fd
+deviations_from_prereg:
+  - Added a separate exploratory count-error design census after observing the small margins. The frozen observations and analysis are unchanged.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-30'
+  limitation_origin: unknown

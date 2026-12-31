@@ -1,0 +1,91 @@
+{
+  "schema": "sovereign12/1",
+  "controls": [
+    {
+      "name": "clean",
+      "reading": 1,
+      "verdict": 0,
+      "expected": 0,
+      "wrong": false,
+      "note": "A gives one coincidence."
+    },
+    {
+      "name": "rotated copy",
+      "reading": null,
+      "verdict": null,
+      "expected": null,
+      "wrong": false,
+      "note": "No phase-free count can recover the start tick."
+    },
+    {
+      "name": "repeated taps",
+      "reading": 1,
+      "verdict": null,
+      "expected": 0,
+      "wrong": false,
+      "note": "Copying a delay adds no information."
+    },
+    {
+      "name": "reversed clock",
+      "reading": 0,
+      "verdict": 1,
+      "expected": 0,
+      "wrong": true,
+      "note": "Reversing tick order makes A look like B."
+    },
+    {
+      "name": "one count error",
+      "reading": 0,
+      "verdict": 1,
+      "expected": 0,
+      "wrong": true,
+      "note": "Undercounting A by one gives B."
+    },
+    {
+      "name": "missing readout",
+      "reading": null,
+      "verdict": null,
+      "expected": 0,
+      "wrong": false,
+      "note": "Missing is different from zero."
+    },
+    {
+      "name": "relabel old counts",
+      "reading": 17,
+      "verdict": null,
+      "expected": 0,
+      "wrong": false,
+      "note": "Squaring and summing identical tables fails."
+    },
+    {
+      "name": "timing slip",
+      "reading": 0,
+      "verdict": 1,
+      "expected": 0,
+      "wrong": true,
+      "note": "Delay 3 becomes 4 on A."
+    },
+    {
+      "name": "outside rival list",
+      "reading": 1,
+      "verdict": 1,
+      "expected": 2,
+      "wrong": true,
+      "note": "An unlisted third record also matches every old measurement.",
+      "rivals": [
+        "0000110111",
+        "0000111011"
+      ],
+      "hidden": "0001001111",
+      "taps": [
+        0,
+        1,
+        4
+      ],
+      "predictions": [
+        2,
+        1
+      ]
+    }
+  ]
+}
