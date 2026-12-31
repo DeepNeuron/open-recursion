@@ -1,0 +1,252 @@
+{
+  "triple_only": {
+    "shots": 2995,
+    "price": 41930
+  },
+  "full_parity": {
+    "shots": 748,
+    "price": 10472
+  },
+  "minimum_price": 8144,
+  "boundary": [
+    {
+      "price": 8142,
+      "pass_at_threshold": 0.050019581092471115,
+      "certified": false
+    },
+    {
+      "price": 8144,
+      "pass_at_threshold": 0.049982772272792984,
+      "certified": true
+    }
+  ],
+  "safe_pass": 1,
+  "repeated_pass": 0.996,
+  "shifted_pass": 0.36113286560761443,
+  "policy": [
+    {
+      "from_price": 14,
+      "rule": {
+        "first": 8,
+        "then_by_bit": [
+          {
+            "read": 9,
+            "last": 3,
+            "buy_on": [
+              0,
+              1
+            ]
+          },
+          {
+            "read": 9,
+            "last": 3,
+            "buy_on": [
+              0,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "from_price": 20,
+      "rule": {
+        "first": 8,
+        "then_by_bit": [
+          "discard",
+          {
+            "read": 9,
+            "last": 3,
+            "buy_on": [
+              0,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "from_price": 22,
+      "rule": {
+        "first": 8,
+        "then_by_bit": [
+          {
+            "read": 9,
+            "last": 3,
+            "buy_on": [
+              1
+            ]
+          },
+          {
+            "read": 9,
+            "last": 3,
+            "buy_on": [
+              0,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "from_price": 26,
+      "rule": {
+        "first": 8,
+        "then_by_bit": [
+          "discard",
+          {
+            "read": 9,
+            "last": 3,
+            "buy_on": [
+              0,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "from_price": 28,
+      "rule": {
+        "first": 8,
+        "then_by_bit": [
+          {
+            "read": 9,
+            "last": 3,
+            "buy_on": [
+              1
+            ]
+          },
+          {
+            "read": 9,
+            "last": 3,
+            "buy_on": [
+              0,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "from_price": 34,
+      "rule": {
+        "first": 8,
+        "then_by_bit": [
+          "discard",
+          {
+            "read": 9,
+            "last": 3,
+            "buy_on": [
+              0,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "from_price": 36,
+      "rule": {
+        "first": 8,
+        "then_by_bit": [
+          {
+            "read": 9,
+            "last": 3,
+            "buy_on": [
+              1
+            ]
+          },
+          {
+            "read": 9,
+            "last": 3,
+            "buy_on": [
+              0,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "from_price": 40,
+      "rule": {
+        "first": 8,
+        "then_by_bit": [
+          "discard",
+          {
+            "read": 9,
+            "last": 3,
+            "buy_on": [
+              0,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "from_price": 42,
+      "rule": {
+        "first": 8,
+        "then_by_bit": [
+          {
+            "read": 9,
+            "last": 3,
+            "buy_on": [
+              1
+            ]
+          },
+          {
+            "read": 9,
+            "last": 3,
+            "buy_on": [
+              0,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "from_price": 48,
+      "rule": {
+        "first": 8,
+        "then_by_bit": [
+          "discard",
+          {
+            "read": 9,
+            "last": 3,
+            "buy_on": [
+              0,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "from_price": 50,
+      "rule": {
+        "first": 8,
+        "then_by_bit": [
+          {
+            "read": 9,
+            "last": 3,
+            "buy_on": [
+              1
+            ]
+          },
+          {
+            "read": 9,
+            "last": 3,
+            "buy_on": [
+              0,
+              1
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
