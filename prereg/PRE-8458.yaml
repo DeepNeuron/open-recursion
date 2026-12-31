@@ -1,0 +1,35 @@
+id: PRE-8458
+hypothesis: H-8458
+risk_class: routine
+risk_class_rationale: >-
+  Offline replay of public arithmetic data and synthetic evidence.
+  Local case histories only. No training or live agent changes.
+design: >-
+  Replay 004 with two checks on the 152 known 002 rows including
+  duplicates. Use every clean run, single and pair of inversions in
+  the 34 replies. No target or injected sites available to the
+  retention rule. Check saved evidence against a later supplied
+  reference. Include the triple (32,33,34) on the exact table as
+  an out-of-budget control. Compare discarding the entire flagged
+  word and retaining the whole flagged draft. Exhaust all fixed
+  guesses, data replies, two checks and candidate words at widths
+  one through five in a separate implementation.
+evaluation_data_sha256: fdd504e613016bd1897108ea282718c6e4b3d115e32adcc81b9e04c98ab9aa76
+metrics:
+  - Retained bits, unsafe retained bits, full draft errors and prefix length distributions by fault count, with duplicates and deduplicated.
+  - Agreement of possible word sets and retrospective false reply sets. Earlier records preserved across append and reopen.
+analysis_plan: >-
+  Prove the prefix characterization and history preservation under
+  append in Lean. Test a fresh-process reload, a wrong reference,
+  changed or truncated history relative to a separate receipt, and
+  two histories with the same retained prefix that require different
+  explanations later. Keep the supplied reference explicitly
+  conditional. Withhold support on disagreement.
+stop_conditions:
+  - Exhaust the finite menus. Preserve failures and report out-of-budget outcomes separately.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-30'
+  limitation_origin: unknown

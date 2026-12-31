@@ -1,0 +1,56 @@
+id: RES-8458
+prereg: PRE-8458
+status: reported
+outcome: supports
+summary: >-
+  All 152 clean cases kept 4864 bits. Among 5168 single and 85272 double
+  inversions, the rule kept 74406 and 830298 bits with zero incorrect
+  retained bits. Discarding every flagged draft retained zero. Keeping
+  them all would retain 1175080 incorrect bits. In 10336 cases no
+  bit survived. Deduplicated, 636864 bits survived 63665 flagged cases.
+  The retrospective false sets matched every injected set given the
+  correct reference. A wrong reference can misattribute blame. Three
+  inversions on the exact table retained a false bit and violated the
+  assumption. All distributions and the triple are in report.json.
+  Literal search agreed on 5456 transcripts and 149792 word comparisons.
+  Lean checked the exact set, mark count, preservation of earlier reviews
+  and a collision of working answers with different later diagnoses.
+  Reopening, append, conflict, edit and truncation tests passed.
+reproduction:
+  command: bash research/agpi_zero_005/check.sh
+  environment: Python 3.12.16 standard library, Linux x86-64, Lean 4.19.0 Std
+  artifacts:
+    - path: research/agpi_zero_005/README.md
+      sha256: 5196d902dd47204eac8631bfcba4a3713e5abd55ad4b620e083ffb3e28793a72
+    - path: research/agpi_zero_005/Responsibility.lean
+      sha256: d956f76e44b373fca28650bd7ade15d3902387ddb59107ca8ef9e115d1e80cc7
+    - path: research/agpi_zero_005/check.sh
+      sha256: 9ded5aff539f242cc67e48e0a759c5ab3c8d45b5b99a51dde135ee0b58f82860
+    - path: research/agpi_zero_005/example.jsonl
+      sha256: 63e53320a076b30a7b81d54ef6965e940ab5c13838dd0df4b8a2393aed611854
+    - path: research/agpi_zero_005/experiment.py
+      sha256: 2f149a701563f4367d1eb393d44f8570d4973c46e0e394a268e03b1731f1aca9
+    - path: research/agpi_zero_005/independent.py
+      sha256: 8ecc709ddb3c73232e1decd8b912709ed0ada74014bb9f0c76569c4f00fceb74
+    - path: research/agpi_zero_005/memory.py
+      sha256: bd7d74b92a2b73cf554561bdc0298e4fa01dbd40baa954133ea405bc1fc9dbbc
+    - path: research/agpi_zero_005/report.json
+      sha256: 72d6cc7a852ee3bc54dc4a3e33c938a52e1b1bb7ee659e7e94e614b66b6bc147
+    - path: research/agpi_zero_002/frozen.csv
+      sha256: fdd504e613016bd1897108ea282718c6e4b3d115e32adcc81b9e04c98ab9aa76
+    - path: tests/test_agpi_zero_005.py
+      sha256: 79143dbf0d63c5fd3891cbe977caa5797a6194bf5e4fc8f3a6860411a85ccfad
+    - path: research/agpi_zero_004/Audit.lean
+      sha256: 52999a25be878863a2fa79d53e0cffa30ae3dac6561984b724bc15aea4aa123d
+    - path: research/agpi_zero_004/measure.py
+      sha256: 5abcba9fa11f4fa101e5baa3f21c2cce353e867920a19c2153ae201893b29d91
+    - path: research/agpi_zero_004/distrust.py
+      sha256: 66e80521613babdc077620af310e4c924eb409a4f4d997b0ebe6bbbb18a6de60
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-30'
+  limitation_origin: unknown
+  notes: Same-author verification on a known archive. The additional conservative status view is separate from the registered rule. External reproduction pending.
