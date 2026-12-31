@@ -1,0 +1,53 @@
+id: RES-9411
+prereg: PRE-9411
+status: reported
+outcome: supports
+summary: >-
+  HEPHAESTUS-011. Over eight generations with 90% location
+  persistence, a fresh fair answer and one-unit probe fee, the only
+  two maximizers among 5184 one-bit rules track which channel to
+  query. Expected payoffs are 112.4459008 for tracking, 108.1635328
+  for the best rule ignoring delayed feedback, 104 without messaging
+  and 96 for copying the last answer. The top pair's combined share
+  rises from 0.03858% to 57.39% after 100 proportional selection
+  episodes starting uniformly. Fresh independent locations eliminate
+  the gain over fixed probing. At 10% location persistence the
+  winners anticipate a switch. At 95% answer persistence copying
+  wins with 121.2. At cost five guessing ties for first. For fresh
+  fair answers, location stay weight at least switch weight and
+  integer cost 0 to 2, a one-bit tracker attains the full-history
+  oracle bound at every finite horizon. Synthetic model with a
+  supplied communication channel and standing variation.
+reproduction:
+  command: bash research/hephaestus011/check.sh
+  environment: Linux x86-64, Lean 4.19.0 Std, Python 3.12.16 and pytest 9.2.0.
+  artifacts:
+    - path: research/hephaestus011/Hephaestus011.lean
+      sha256: ff18fd46329307fe86c67ddae2d107e5c5ecca67d7103f676085f863e4ece711
+    - path: research/hephaestus011/Selection.lean
+      sha256: c1088027b26d2d982bd1a083747d5fa086b98f69f6c667a31236a3b9953dee24
+    - path: research/hephaestus011/README.md
+      sha256: a34919f27ed318cbf9aee9f69b052f1537b3043ed1dfd1bfa8379886e0f19ee1
+    - path: research/hephaestus011/check.sh
+      sha256: 9b8b1fe5e41a8d5c0f8fed8275def012146bc239ccf1ab2e70668109f98897ac
+    - path: research/hephaestus011/selection.py
+      sha256: bbbf4026eec692eacbe348e69dd7c8007b13fdea5e42fe2aefd0fff940bdc02b
+    - path: research/hephaestus011/report.json
+      sha256: 60969c826039bb748ed33a629490517b9bc4a29837fe03ef8c03c1b0e55b7cc9
+    - path: tests/test_hephaestus011.py
+      sha256: 280694e67560fa938018d6366786314b69571f5c6d21e725d04d451143109cbc
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-31'
+  limitation_origin: unknown
+  notes: >-
+    Registered at a26ea883b779c2039710a6e68819b8efc4bd73f0 after
+    analytic design, before selection enumeration. The original
+    capacity theorem and closed loop are prior exploratory work.
+    Same-author checks. Lean covers finite-horizon optimality in the
+    oracle recurrence, implementability, the primary value and
+    selection odds. Python covers finite rankings, ties and
+    frequencies. No biological or device validation.
