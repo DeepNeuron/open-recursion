@@ -1,0 +1,26 @@
+id: H-9335
+class: scientific-hypothesis
+statement: >-
+  ANABASIS-019. With a lasting change at first inspection, even full
+  knowledge of subsequent behavior can leave the never-inspected
+  execution unidentified. Pre-existing work counts on other inputs
+  can recover the exact ordered route in some such cases. In others
+  they leave ambiguity even when membership or outside use is known.
+  Reliable reconstruction is conditional on continuity from the old
+  trials to the no-inspection branch.
+stated_by: codex-gpt-6
+status: preregistered
+prereg: [PRE-9335]
+falsification_criteria:
+  - Any false certainty, lost compatible target or wrong minimum in the finite replay.
+  - No strictly new exact route recovery or no residual route ambiguity given the work counts.
+  - No ambiguity about order when the accessed sites are known.
+open_questions:
+  - What independent evidence could license transporting old behavior into a never-inspected future?
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-31'
+  limitation_origin: unknown
+  notes: Offline symbolic experiment. No claim about subjective experience.

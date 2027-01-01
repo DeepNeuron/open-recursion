@@ -1,0 +1,42 @@
+id: PRE-9335
+hypothesis: H-9335
+risk_class: routine
+risk_class_rationale: Deterministic synthetic controllers and Lean proofs only.
+design: >-
+  Use 018's four Boolean copies I,J,X,Y. Enumerate all 16384 response
+  tables correct at 0000 and 1111, and 24 priority permutations. Read
+  the first priority site still relevant over completions of the known
+  values. Stop on a forced answer. The past order persists on the
+  never-inspected branch. On first attempt at introspection it becomes
+  an arbitrary one of the 24 orders permanently, even after withdrawal.
+  The table stays fixed and known. Grant the reader even the entire new
+  order. Target both ordered traces on intact inputs 0000 and 1111 on
+  the never-inspected branch. Also score their unordered site sets and
+  whether each uses X or Y. Compare no prior evidence with a pre-existing
+  nonreactive record of total site reads on each of the 14 other inputs,
+  indexed by input. No target counts or site traces are released.
+  Return all and only compatible target pairs. For the ordered target,
+  pick a minimum fixed subset of the 14 indices preserving the complete
+  archive's possible answers for every old order. Choose by cardinality
+  then numeric mask with bit x-1 for input x and I the low bit.
+  Freeze reader before simulation and replay by a second evaluator.
+metrics:
+  - Exact identification counts by target level with and without prior counts. Residual ambiguity and strictly new recoveries by table and old order.
+  - Error of substituting the observed path across all old and new orders. Distribution of minimum fixed index counts.
+analysis_plan: >-
+  Require exact possibility sets, at least one new exact recovery and
+  residual order ambiguity even with known sites. Verify the sparse
+  panels by direct grouping and independent minimality checks. Establish
+  an indistinguishability theorem, positive and negative examples and
+  the archive condition in Lean. Include an out-of-model failure if the
+  archived order would have drifted even without inspection. Count all
+  order pairs exactly by enumeration or multiplicity. No priors inferred.
+stop_conditions:
+  - Freeze once before scoring. Any registered counterexample refutes. Incomplete replay is inconclusive.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-31'
+  limitation_origin: unknown
+  notes: Timing is one unit per read. Stable task, continuity and archival provenance are supplied. Same author across implementations.
