@@ -1,0 +1,49 @@
+id: RES-9337
+prereg: PRE-9337
+status: reported
+outcome: supports
+summary: >-
+  ANABASIS-021. The reader matched the whole-schedule enumeration.
+  A contrast existed in 23280 of 37888 law and archive pairs. Each
+  allowed both clocks on aligned evidence and only the true one with
+  the selected delayed record. Of 1212416 cases in the selected
+  condition, 4102 forced age dependence and no visible effect despite
+  a site-only contradiction, 310132 forced age and an effect, and
+  588640 had a known clock but an unresolved path. With all aligned
+  records the selected strategy recovered all 4736 paths. See report.json
+  for all three conditions. Lean verified the contrast test, bounded
+  recovery and ambiguity of physical location given reset coupling.
+reproduction:
+  command: bash research/anabasis021/check.sh
+  environment: Python 3.12 standard library and Lean 4.19.0 Std on Linux x86-64.
+  artifacts:
+    - path: research/anabasis021/Clocks.lean
+      sha256: 3b23ff4be8c1e486a462f6e0f17ff1696b67fdb7de1c05e86447a66073704a5d
+    - path: research/anabasis021/Prediction.lean
+      sha256: 9e461f2e44196677e41b290ce71b313934053f0cf3cabdf38c529e34d2dc31cd
+    - path: research/anabasis021/README.md
+      sha256: 4b29a0bd125d75d1d4e8511980912c8dc6fd634a48f2de81d9a378765a42e76e
+    - path: research/anabasis021/check.sh
+      sha256: f8a9f22a8a1361b95f74678cdfc9fe09398eb718b0638c382c66aae644844ca5
+    - path: research/anabasis021/reader.py
+      sha256: 2d25417c91888a0ae71a7e776bb12bc246436cfbae7199536e0921cc4b617558
+    - path: research/anabasis021/replay.py
+      sha256: cde22f504860daa2b5568d578401287bcdd1342290491b701bec44908514d128
+    - path: research/anabasis021/report.json
+      sha256: 7493c8ae17e432ee12cffb50d7240756528cc6d32e479928c9189de76ea54dba
+    - path: tests/test_anabasis021.py
+      sha256: 86a4957e42f9b99529eddc3f8f55112f8ab1612660b791b392c835554f668512
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-31'
+  limitation_origin: unknown
+  notes: >-
+    Registration 516cb57089b1389b10d718befa0a0a5851df963c.
+    Freeze d999787c5eefe0e7732ae574c9c27aaf7b71faf7.
+    Same author across implementations. No external reproduction.
+    Finite Python counts and Lean mathematical results. Four-tick
+    sufficiency and failure of unbounded extrapolation are additional
+    theorems. No direct measurement of an intelligence or its clock.

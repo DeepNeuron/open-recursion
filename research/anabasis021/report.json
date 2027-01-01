@@ -1,0 +1,91 @@
+{
+  "archive_cases": 37888,
+  "complete_aligned_subset": {
+    "aligned": {
+      "age_effect": 0,
+      "age_explains_contradiction": 0,
+      "age_known": 0,
+      "ambiguous": 504,
+      "cases": 4736,
+      "clock_known": 128,
+      "clock_only": 0,
+      "effect": 4188,
+      "no_effect": 44,
+      "path_known": 704,
+      "period_known": 4736,
+      "time_required": 4608
+    },
+    "all_delays": {
+      "age_effect": 2160,
+      "age_explains_contradiction": 108,
+      "age_known": 2304,
+      "cases": 4736,
+      "clock_known": 4736,
+      "clock_only": 0,
+      "effect": 4440,
+      "no_effect": 296,
+      "path_known": 4736,
+      "period_known": 4736,
+      "time_required": 4608
+    },
+    "selected": {
+      "age_effect": 2160,
+      "age_explains_contradiction": 108,
+      "age_known": 2304,
+      "cases": 4736,
+      "clock_known": 4736,
+      "clock_only": 0,
+      "effect": 4440,
+      "no_effect": 296,
+      "path_known": 4736,
+      "period_known": 4736,
+      "time_required": 4608
+    }
+  },
+  "contrasts": 23280,
+  "laws": 148,
+  "totals": {
+    "aligned": {
+      "age_effect": 0,
+      "age_explains_contradiction": 0,
+      "age_known": 0,
+      "ambiguous": 452236,
+      "cases": 1212416,
+      "clock_known": 1152,
+      "clock_only": 0,
+      "effect": 758164,
+      "no_effect": 2016,
+      "path_known": 32256,
+      "period_known": 496512,
+      "time_required": 744960
+    },
+    "all_delays": {
+      "age_effect": 550912,
+      "age_explains_contradiction": 25984,
+      "age_known": 589824,
+      "ambiguous": 12288,
+      "cases": 1212416,
+      "clock_known": 1212416,
+      "clock_only": 98304,
+      "effect": 1130496,
+      "no_effect": 69632,
+      "path_known": 1114112,
+      "period_known": 1048576,
+      "time_required": 1179648
+    },
+    "selected": {
+      "age_effect": 310132,
+      "age_explains_contradiction": 4102,
+      "age_known": 372480,
+      "ambiguous": 340260,
+      "cases": 1212416,
+      "clock_known": 746112,
+      "clock_only": 588640,
+      "effect": 861354,
+      "no_effect": 10802,
+      "path_known": 172832,
+      "period_known": 496512,
+      "time_required": 744960
+    }
+  }
+}
