@@ -1,0 +1,60 @@
+id: RES-9421
+prereg: PRE-9421
+status: reported
+outcome: supports
+summary: >-
+  Six pair sums determine total count under a single faulty source
+  in both groupings. Four of 1654 feasible separate-source reports
+  leave the proposed moment bound unsettled. Testing only worlds
+  satisfying the bound can issue false approval on all four.
+  Adding the shell 3 singleton identifies every state under one
+  faulty channel. With complementary pairs sharing sources, 13 of
+  5054 seven-channel reports still leave the bound open. Exhaustive
+  static minima among 1024 menus are six for the decision in both
+  groupings and seven or eight respectively for the assumption and
+  state. No confusion-relation discrepancies. All 70 clean separate
+  seven-channel reports still determine the state under two errors.
+  Two errors can otherwise reverse the decision. In an exploratory
+  extension, 1022 of 2030 one-error-compatible reports certify at most
+  one wrong reading even under a two-error outer model. This cannot
+  certify the absence of additional dormant faults or hidden shells.
+reproduction:
+  command: bash research/hephaestus021/check.sh
+  environment: Linux x86-64, Lean 4.19.0 Init, Python 3.12.16, pytest 9.2.0.
+  artifacts:
+    - path: research/hephaestus021/Challenge.lean
+      sha256: 4184d732ccf2797fe2001ac39c9b03238f9f42fd89fc0126e358b15bc495d05d
+    - path: research/hephaestus021/Detector.lean
+      sha256: 713d42f26c33dfcfbb3a68fcede1b39af62aaa3e0f93e471795617a39a4b4067
+    - path: research/hephaestus021/Ground.lean
+      sha256: bade96a3177427aba74aa16294215415724462b5e058265ccdd931c0753f8e33
+    - path: research/hephaestus021/README.md
+      sha256: 506d3be8c36a12e4db77b06309c957a736bb96879808251f9103b8fe54c1aee3
+    - path: research/hephaestus021/Repair.lean
+      sha256: eef5356d58cd32dad7295197f5489875614259791cd4702c493fb9f5ec0d9863
+    - path: research/hephaestus021/audit.py
+      sha256: 338c243a11153388694ae3fa627f3fa4662c837f524995914dbd7633ab29e28f
+    - path: research/hephaestus021/challenge.json
+      sha256: 1ac6e2718f360fdd531ad4c57802957e7ce2c0c834f0d917a20decbab74e13d5
+    - path: research/hephaestus021/challenge.py
+      sha256: ad04faf4a0eb72da6b66fc2ef67f4b11e287796f4bf0a3d91a6bba833797f461
+    - path: research/hephaestus021/check.sh
+      sha256: b6f2252db43287bbc0e2e1971da4b209bf4ce52d9cf01eef92c6ccd4fc694e3a
+    - path: research/hephaestus021/closure.py
+      sha256: dcf28da42c3bf3021ed966b33e1f3d64ed070145482e64f32406ea554b78b508
+    - path: research/hephaestus021/report.json
+      sha256: 618d9e500f5fa4731e917fe45df81a00dae3d93514d2406c1936703e967321d4
+    - path: tests/test_hephaestus021.py
+      sha256: c729cc79db18c17b2ad233b411fc695a00b8172e6bb7f695212de7f111b8dee9
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-31'
+  limitation_origin: unknown
+  notes: >-
+    Registered at 8e438070c26ba0523a54d0caffb4cf8a3fdc9cc4 before execution.
+    The wider cross-tabulation, spike examples, adaptive follow-up
+    and extra shell are exploratory. Formal and enumerative checks
+    by the same author. No external reproduction or real sensor data.

@@ -1,0 +1,171 @@
+{
+  "A_implies_Q_violations": [],
+  "A_true": 9,
+  "Q_true": 15,
+  "panels": {
+    "separate": {
+      "minima": {
+        "A": {
+          "count": 10,
+          "example": [
+            "34",
+            "35",
+            "46",
+            "36",
+            "45",
+            "5",
+            "6"
+          ],
+          "size": 7
+        },
+        "Q": {
+          "count": 1,
+          "example": [
+            "34",
+            "56",
+            "35",
+            "46",
+            "36",
+            "45"
+          ],
+          "size": 6
+        },
+        "state": {
+          "count": 10,
+          "example": [
+            "34",
+            "35",
+            "46",
+            "36",
+            "45",
+            "5",
+            "6"
+          ],
+          "size": 7
+        }
+      },
+      "seven": {
+        "ambiguous_pairs": 0,
+        "circular_false_positive_cells": 0,
+        "confusion_mismatches": [],
+        "counts": {
+          "A": {
+            "no": 1769,
+            "open": 0,
+            "yes": 261
+          },
+          "Q": {
+            "no": 1595,
+            "open": 0,
+            "yes": 435
+          }
+        },
+        "feasible": 2030,
+        "unique_states": 2030
+      },
+      "six": {
+        "ambiguous_pairs": 48,
+        "circular_false_positive_cells": 4,
+        "confusion_mismatches": [],
+        "counts": {
+          "A": {
+            "no": 1429,
+            "open": 4,
+            "yes": 221
+          },
+          "Q": {
+            "no": 1285,
+            "open": 0,
+            "yes": 369
+          }
+        },
+        "feasible": 1654,
+        "unique_states": 1558
+      }
+    },
+    "shared": {
+      "minima": {
+        "A": {
+          "count": 15,
+          "example": [
+            "34",
+            "35",
+            "46",
+            "36",
+            "45",
+            "3",
+            "5",
+            "6"
+          ],
+          "size": 8
+        },
+        "Q": {
+          "count": 1,
+          "example": [
+            "34",
+            "56",
+            "35",
+            "46",
+            "36",
+            "45"
+          ],
+          "size": 6
+        },
+        "state": {
+          "count": 15,
+          "example": [
+            "34",
+            "35",
+            "46",
+            "36",
+            "45",
+            "3",
+            "5",
+            "6"
+          ],
+          "size": 8
+        }
+      },
+      "seven": {
+        "ambiguous_pairs": 216,
+        "circular_false_positive_cells": 13,
+        "confusion_mismatches": [],
+        "counts": {
+          "A": {
+            "no": 4368,
+            "open": 13,
+            "yes": 673
+          },
+          "Q": {
+            "no": 3934,
+            "open": 0,
+            "yes": 1120
+          }
+        },
+        "feasible": 5054,
+        "unique_states": 4808
+      },
+      "six": {
+        "ambiguous_pairs": 456,
+        "circular_false_positive_cells": 60,
+        "confusion_mismatches": [],
+        "counts": {
+          "A": {
+            "no": 3035,
+            "open": 60,
+            "yes": 580
+          },
+          "Q": {
+            "no": 2697,
+            "open": 0,
+            "yes": 978
+          }
+        },
+        "feasible": 3675,
+        "unique_states": 2609
+      }
+    }
+  },
+  "unique_clean_seven_under_two": 70,
+  "worlds": 70
+}

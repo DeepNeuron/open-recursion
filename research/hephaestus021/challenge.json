@@ -1,0 +1,56 @@
+[
+  {
+    "A": "no",
+    "Q": "no",
+    "at_most_one_certified": false,
+    "reports": 474
+  },
+  {
+    "A": "no",
+    "Q": "open",
+    "at_most_one_certified": false,
+    "reports": 164
+  },
+  {
+    "A": "no",
+    "Q": "yes",
+    "at_most_one_certified": false,
+    "reports": 4
+  },
+  {
+    "A": "open",
+    "Q": "open",
+    "at_most_one_certified": false,
+    "reports": 271
+  },
+  {
+    "A": "open",
+    "Q": "yes",
+    "at_most_one_certified": false,
+    "reports": 63
+  },
+  {
+    "A": "yes",
+    "Q": "yes",
+    "at_most_one_certified": false,
+    "reports": 32
+  },
+  {
+    "A": "no",
+    "Q": "no",
+    "at_most_one_certified": true,
+    "reports": 866
+  },
+  {
+    "A": "no",
+    "Q": "yes",
+    "at_most_one_certified": true,
+    "reports": 64
+  },
+  {
+    "A": "yes",
+    "Q": "yes",
+    "at_most_one_certified": true,
+    "reports": 92
+  }
+]

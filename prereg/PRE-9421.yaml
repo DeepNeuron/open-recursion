@@ -1,0 +1,38 @@
+id: PRE-9421
+hypothesis: H-9421
+risk_class: routine
+risk_class_rationale: Finite synthetic counts and abstract proofs only. No deployment or training.
+design: >-
+  Two visible units on shell 2. At most four more units distributed
+  across shells 3, 4, 5 and 6. All such worlds remain eligible.
+  Test assumption A that total first moment is at most 12 and
+  conclusion Q that the estimate 3 is within one of the total count.
+  Available readouts are the six pair sums and four singleton counts.
+  A faulty source may return any values in 0 through 4. Initially
+  every channel has a separate source. Also group complementary pairs
+  into three sources, leaving singletons separate. Allow at most one
+  faulty source per transcript. Compare a relaxed two-source model
+  and a circular control that assumes A before testing A.
+metrics:
+  - Minimum static channel counts and number of minimizing menus for A, Q and full state under each grouping at one fault.
+  - Counts of feasible transcripts, decided labels, ambiguity and violations of A for the six pairs and after adding shell 3, with separate sources.
+  - False validations from assuming A, effects of two sources and explicit ambiguous readings.
+analysis_plan: >-
+  Search all subsets of ten channels using the number of disagreeing
+  source blocks on pairs of worlds. For the six and seven channel
+  panels independently generate one-fault transcripts for every world
+  and compare the exact confusion relation. Use shells (1,1,0,0)
+  and (0,0,1,1) as the proposed moment ambiguity. Check the effect
+  of a clean seven-channel reading under two faults and exhibit
+  misleading reports under a wrong fault model. Prove the central
+  separation and recovery claims in Lean, keeping the outer premises
+  visible. Distinguish observable discrepancies from dormant faults.
+stop_conditions:
+  - Retain counterexamples, failed predictions and mismatches. Do not infer reliability of real instruments or absolute self-certification.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-31'
+  limitation_origin: unknown
+  notes: Registered after analytic design and before executable search and Lean verification.
