@@ -1,0 +1,37 @@
+id: PRE-9340
+hypothesis: H-9340
+risk_class: routine
+risk_class_rationale: Offline finite enumeration and Lean proofs about inventory conservation.
+design: >-
+  Four bins A through D contain eight indistinguishable tokens in
+  total. The initial count at each bin lies between zero and a common
+  cap 2, 3 or 8. No later storage cap. Each allowed directed lane
+  can carry one token at most once. Its source must be nonempty.
+  There are no other changes. Empty histories are legal. Enumerate
+  all 4096 subsets of the 12 directed nonloop lanes and all 165 final
+  inventories at every cap. Give only the graph, initial cap and final
+  counts to the reader. Use incoming capacity of every subset of bins
+  to reject inconsistent observations or certify whether at least
+  one transfer was necessary and exactly which individual lanes must
+  have been used. No claim of absence from a missing certificate.
+metrics:
+  - Feasible and rejected cells, necessary change, change without a common lane, cells with forced lanes and total mandatory lane instances per cap.
+  - Mandatory instances requiring nonsingleton cuts. Cells with a forced lane and multiple possible starts and multiple ordered histories. Cells with a forced lane, one start and multiple orders.
+  - Feasible cells allowing both stasis and a nonempty history. Report by evidence cell, with no prior over histories.
+analysis_plan: >-
+  Freeze reader before scoring. Compare against legal forward sequences
+  by dynamic programming on used lanes and inventories. Count distinct
+  starts and distinguish one from multiple histories, allowing exact
+  saturation at two. Check feasibility before attribution. Prove the
+  conservation certificate and the obstruction under unrestricted
+  preparation in Lean. Include closed-system and preparation failure
+  controls, and an explanation of what is assumed about the past.
+stop_conditions:
+  - Freeze once. Any registered counterexample refutes. Incomplete enumeration is inconclusive.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-31'
+  limitation_origin: unknown
+  notes: The initial bound is supplied. Orders are sequences of directed transfers. Same author across methods.

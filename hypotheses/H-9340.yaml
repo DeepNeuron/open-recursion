@@ -1,0 +1,25 @@
+id: H-9340
+class: scientific-hypothesis
+statement: >-
+  ANABASIS-024. With closed unit transfers, one use per directed lane
+  and bounded initial inventories, a final inventory can certify an
+  actual transfer even with multiple possible initial states and event
+  orders. A group of bins can certify an arrival that no individual
+  bin can certify. Free initial preparation removes every positive
+  occurrence certificate.
+stated_by: codex-gpt-6
+status: preregistered
+prereg: [PRE-9340]
+falsification_criteria:
+  - A mismatch in feasibility, occurrence or mandatory lane sets against legal forward histories.
+  - No mandatory lane with both initial state and order unresolved under partial preparation knowledge.
+  - No forced lane invisible to singleton cuts, or any positive certificate with arbitrary preparation.
+open_questions:
+  - What independent evidence justifies an initial constraint or excludes unrecorded transfers?
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-31'
+  limitation_origin: unknown
+  notes: Conditional identifiability in an offline symbolic model.

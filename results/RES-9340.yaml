@@ -1,0 +1,49 @@
+id: RES-9340
+prereg: PRE-9340
+status: reported
+outcome: supports
+summary: >-
+  ANABASIS-024. The cut reader agreed with forward replay in all
+  2027520 evidence cells. At initial cap three, 402432 were feasible,
+  115712 required movement without a common lane and 159744 forced
+  at least one lane. Of these last cells 141792 admitted multiple starts
+  and ordered histories. Of 265728 mandatory lane instances, 30720 needed
+  a group witness. At cap eight no positive certificate survived and
+  670397 cells admitted both stasis and movement. Lean verifies exact
+  feasibility and forced-lane criteria on finite networks, conditional
+  attribution to a legal run and a static versus moving obstruction.
+  Preparation and closure are assumptions. Full counts in report.json.
+reproduction:
+  command: bash research/anabasis024/check.sh
+  environment: Python 3.12 standard library and Lean 4.19.0 Init on Linux x86-64.
+  artifacts:
+    - path: research/anabasis024/Actuality.lean
+      sha256: 152218d3f697f7207b0b049507ec537893990701b61bd9e00868efaa1b6ab763
+    - path: research/anabasis024/Flow.lean
+      sha256: 9f22f28b4afa87dac452d842c79859f69938dc934775280a3ca6cf0ebffd44b0
+    - path: research/anabasis024/README.md
+      sha256: 9eb17d3712211e3ce76011161f2629a2891d9805b9f429cd154039ea639aec75
+    - path: research/anabasis024/check.sh
+      sha256: 1bde53c43820fb276de27c1ba53d769c7025e08ed8936995aa83874a376ff75b
+    - path: research/anabasis024/reader.py
+      sha256: 644c69021018ef19fc9455b82847318bed1d2c2e1fdc45001cbbbbb8d0c01904
+    - path: research/anabasis024/replay.py
+      sha256: 16c916603d0514e2cdce86b0ca50ff320c454b82cafb1a8dc8362ccfac5ef84f
+    - path: research/anabasis024/report.json
+      sha256: b4eaaf7947698724ccf3f0dc97bac31a190db0f22ef957b566f8dd4a5814ccde
+    - path: tests/test_anabasis024.py
+      sha256: 0e5e8d7c4403141797aa83c53d2375eb82028d67cf0c27ad7b55e6b5e9298eea
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-31'
+  limitation_origin: unknown
+  notes: >-
+    Registration c88853cb570cdf3dfccaea6209d8ea692bbbbb43.
+    Freeze 2fd2e63e1c304406c292b852be7d34495e1c5425.
+    Same author across implementations. No external reproduction.
+    A reporting test caught an omitted zero for rejections at cap
+    eight. Recorded the zero explicitly and replayed all cells.
+    The reader and registered comparison are unchanged.
