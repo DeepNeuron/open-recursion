@@ -22,6 +22,10 @@ no permission to act.
 | later-read-upgrades-exactly-one | A shared selection upgrades only its matching branch at that read. Keep the earlier receipt. Repeating an identical answer is harmless. Reusing it at a different read fails. |
 | late-conflict-retracts-scope | Append a second receipt for the same read. A contradictory selection withdraws both scopes from that point forward. |
 
+[The Geometry of Epistemic Freshness](FRESHNESS.md) adds 57 optional
+presentation checks for a receipt shown after a later judgment.
+Use `--freshness` to compare at-issuance and current findings separately.
+
 ## PARALLAX — The Geometry of Epistemic Retraction
 
 Run `late-conflict-retracts-scope/AA-then-B/3-8`. The second delivery

@@ -1,0 +1,21 @@
+[
+  {"id":"standalone", "issued":["AA"], "retained":[], "head":null, "atIssue":"A", "current":"unestablished"},
+  {"id":"holder-claims-latest", "issued":["AA"], "retained":[], "claim":true, "head":null, "atIssue":"A", "current":"unestablished"},
+  {"id":"cached-conflict", "issued":["AA"], "retained":["AA","B"], "head":null, "atIssue":"A", "current":"conflict"},
+  {"id":"holder-cannot-roll-back", "issued":["AA"], "retained":["AA","B"], "claim":true, "head":null, "atIssue":"A", "current":"conflict"},
+  {"id":"same-at-cut", "issued":["AA"], "retained":[], "head":{"stream":"task-7/commit-reader/r1","cut":2,"batches":["AA"]}, "atIssue":"A", "current":"A"},
+  {"id":"later-conflict", "issued":["AA"], "retained":[], "head":{"stream":"task-7/commit-reader/r1","cut":2,"batches":["AA","B"]}, "atIssue":"A", "current":"conflict"},
+  {"id":"later-agreement", "issued":["AA"], "retained":[], "head":{"stream":"task-7/commit-reader/r1","cut":2,"batches":["AA","A"]}, "atIssue":"A", "current":"A"},
+  {"id":"more-copies-no-head", "issued":["AA"], "retained":["AA","A"], "head":null, "atIssue":"A", "current":"unestablished"},
+  {"id":"previous-cut", "issued":["AA"], "retained":[], "head":{"stream":"task-7/commit-reader/r1","cut":1,"batches":["AA"]}, "atIssue":"A", "current":"unestablished"},
+  {"id":"other-read", "issued":["AA"], "retained":[], "head":{"stream":"task-7/commit-reader/r2","cut":2,"batches":["AA"]}, "atIssue":"A", "current":"unestablished"},
+  {"id":"other-task", "issued":["AA"], "retained":[], "head":{"stream":"task-8/commit-reader/r1","cut":2,"batches":["AA"]}, "atIssue":"A", "current":"unestablished"},
+  {"id":"other-source", "issued":["AA"], "retained":[], "head":{"stream":"task-7/other-reader/r1","cut":2,"batches":["AA"]}, "atIssue":"A", "current":"unestablished"},
+  {"id":"same-height-different-log", "issued":["AA"], "retained":[], "head":{"stream":"task-7/commit-reader/r1","cut":2,"batches":["B"]}, "atIssue":"A", "current":"inconsistent"},
+  {"id":"erased-boundary", "issued":["AA"], "retained":[], "head":{"stream":"task-7/commit-reader/r1","cut":2,"batches":["A","A"]}, "atIssue":"A", "current":"inconsistent"},
+  {"id":"head-behind-cache", "issued":["AA"], "retained":["AA","B"], "head":{"stream":"task-7/commit-reader/r1","cut":2,"batches":["AA"]}, "atIssue":"A", "current":"inconsistent"},
+  {"id":"forked-cache", "issued":["AA"], "retained":["A","A"], "head":null, "atIssue":"A", "current":"inconsistent"},
+  {"id":"reverse", "issued":["BB"], "retained":["BB","A"], "head":null, "atIssue":"B", "current":"conflict"},
+  {"id":"B-at-cut", "issued":["B"], "retained":["B"], "head":{"stream":"task-7/commit-reader/r1","cut":2,"batches":["B","B"]}, "atIssue":"B", "current":"B"},
+  {"id":"conflict-is-absorbing", "issued":["A","B"], "retained":["A"], "head":null, "atIssue":"conflict", "current":"conflict"}
+]

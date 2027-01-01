@@ -143,16 +143,19 @@ def probe(start):
 
 
 def compare(actual):
+    return compare_rows(actual, expected(), difference)
+
+
+def compare_rows(actual, gold, diagnose):
     if not isinstance(actual, dict):
         raise ValueError("expected an object keyed by trace ID")
-    gold = expected()
     matches, disagreements = [], {}
     for key in sorted(gold.keys() | actual.keys()):
         if key not in gold:
             disagreements[key] = {"unexpected": actual[key]}
         elif key not in actual:
             disagreements[key] = {"missing": True, "expected": gold[key]}
-        elif mismatch := difference(gold[key], actual[key]):
+        elif mismatch := diagnose(gold[key], actual[key]):
             disagreements[key] = mismatch
         else:
             matches.append(key)
@@ -161,22 +164,27 @@ def compare(actual):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--freshness", action="store_true", help="test standalone presentations")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--inputs", action="store_true", help="export inputs without expected grades")
     mode.add_argument("--reference", action="store_true", help="emit example client output")
     mode.add_argument("--compare", type=Path, help="score a JSON file of client outputs")
     args = parser.parse_args()
+    get_cases, run, score = cases, reference, compare
+    if args.freshness:
+        from . import freshness
+        get_cases, run, score = freshness.cases, freshness.reference, freshness.compare
     try:
-        inputs = unique((key, case) for key, case, _ in cases())
+        inputs = unique((key, case) for key, case, _ in get_cases())
         if args.inputs:
             print(json.dumps(inputs, indent=2))
             return 0
         actual = (load(args.compare) if args.compare else
-                  {key: reference(case) for key, case in inputs.items()})
+                  {key: run(case) for key, case in inputs.items()})
         if args.reference:
             print(json.dumps(actual, indent=2))
             return 0
-        report = compare(actual)
+        report = score(actual)
     except (OSError, ValueError) as exc:
         parser.error(str(exc))
     print(json.dumps(report, indent=2))
