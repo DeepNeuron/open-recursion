@@ -1,0 +1,51 @@
+{
+  "minimum_receipts": {
+    "0": 8,
+    "1": 104,
+    "2": 402,
+    "3": 3678,
+    "4": 8310,
+    "5": 3630,
+    "6": 252
+  },
+  "old_cases": 393216,
+  "paired_cases": 9437184,
+  "partial": {
+    "known_outside_unknown_sites": 5768,
+    "known_sites_unknown_order": 329808
+  },
+  "remaining_routes": {
+    "1": 56784,
+    "2": 231408,
+    "3": 44736,
+    "4": 39120,
+    "5": 3072,
+    "6": 16176,
+    "8": 1632,
+    "12": 288
+  },
+  "tables": 16384,
+  "targets": {
+    "order": {
+      "new": 56688,
+      "tables_fully_resolved": 310,
+      "with": 56784,
+      "without": 96,
+      "wrong_if_substituted": 8967600
+    },
+    "outside": {
+      "new": 91208,
+      "tables_fully_resolved": 16132,
+      "with": 392360,
+      "without": 301152,
+      "wrong_if_substituted": 767008
+    },
+    "sites": {
+      "new": 384864,
+      "tables_fully_resolved": 14568,
+      "with": 386592,
+      "without": 1728,
+      "wrong_if_substituted": 7501584
+    }
+  }
+}
