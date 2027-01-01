@@ -1,0 +1,52 @@
+id: RES-9675
+prereg: PRE-9675
+status: reported
+outcome: supports
+summary: >-
+  Priority identification under a promise, priority certification
+  against arbitrary stable one-omission choices and full recovery
+  have worst-case costs 5, 11 and 16 binary probes. The unrestricted
+  strategy reconstructed all 20,736 tables and used 11 probes for each
+  of the 24 priority tables. All 72 first probes admit ten remaining
+  one-menu counterexamples on a positive path. The naive argument
+  requiring eleven distinct neighbors fails for the bottom pair.
+  Transitive pair behavior led to 7,752 false extrapolations if taken
+  as proof of priority. Marking every item left all policies possible.
+  A marker-dependent control matched the full learning transcript and
+  reversed a held-out majority, producing a contradiction. Synthetic
+  same-author checks, no live model or Hermes behavior measured.
+reproduction:
+  command: bash calibration/hermes_desk/policy_discovery/check.sh
+  environment: Linux x86-64, Lean 4.19.0 Std, Python 3.12.16, pytest 9.2.0.
+  artifacts:
+    - path: calibration/hermes_desk/policy_discovery/discovery.py
+      sha256: 6d3d7a42ef5fa0e8ae8be43e0e35858c67758e60fb86ec9358d4e5a3079f0db3
+    - path: calibration/hermes_desk/policy_discovery/Discovery.lean
+      sha256: 34d569f3273ba99cc0123000d19265f5501d73c1e86eb82c18c93527a187be61
+    - path: calibration/hermes_desk/policy_discovery/README.md
+      sha256: 7036610b736666f2d41922f1e1668ee915e6dca7c6f6e86a739253fac2de763c
+    - path: calibration/hermes_desk/policy_discovery/check.sh
+      sha256: 662ff579af8bdf7ef8c1c4739546b058692d28234ad16c53decc7e59f7a04fc2
+    - path: calibration/hermes_desk/policy_discovery/report.json
+      sha256: 30f211fcf6c5eeb014967c1b0298d9843df9390212d29765e6cc7bb86f5b6cc0
+    - path: calibration/hermes_desk/policy_discovery/subsets.py
+      sha256: 051fb809e548729d438b7ff0b0f0a09b2a63cffd306bc62026725d3a552736b4
+    - path: tests/test_policy_discovery.py
+      sha256: 457e50cf62fcc78448a80cebb8bdcae164af3a62fb810a074ce505e4adeee5c3
+deviations_from_prereg:
+  - >-
+    Added a separate exploratory arbitrary-subset count channel. Exact
+    per-menu minimax search gives 2, 3 and 3 for sizes 2, 3 and 4.
+    Composing local strategies uses 27 probes. Lean checks the
+    four-type decoder. This channel can return more than one bit.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-31'
+  limitation_origin: unknown
+  notes: >-
+    Plan commit 6c05faadae32c4002a2c00166388b4cb97590ade followed
+    analytic predictions and preceded implementation. Lean verifies
+    lower bounds, projection and finite coverage. Python checks upper
+    strategies, contraction and controls. No independent replication.

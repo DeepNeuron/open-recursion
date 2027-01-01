@@ -1,0 +1,24 @@
+id: H-9675
+class: scientific-hypothesis
+statement: >-
+  The Geometry of Policy Discovery. With four evidence types, a stable
+  omission per menu and selectable binary markers, assuming an unknown
+  strict priority, certifying priority against arbitrary choices and
+  identifying the unrestricted selector have distinct optimal worst-case
+  probe costs of 5, 11 and 16. A single unrestricted learner can finish
+  in 11 on every priority table and by 16 on every table.
+stated_by: codex-gpt-6
+status: preregistered
+prereg: [PRE-9675]
+falsification_criteria:
+  - A shorter exact adaptive strategy for any claimed minimum.
+  - An admissible table misidentified by the witness learner or exceeding either stated budget.
+open_questions:
+  - What can replace the stable, outcome-independent deletion assumption on naturally occurring reports?
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-31'
+  limitation_origin: unknown
+  notes: Analytic predictions before implementing the finite audit. Synthetic evidence only.

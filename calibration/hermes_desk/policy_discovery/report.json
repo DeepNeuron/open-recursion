@@ -1,0 +1,34 @@
+{
+  "certification_depths": {
+    "6": 12960,
+    "7": 5184,
+    "8": 1728,
+    "9": 576,
+    "10": 192,
+    "11": 96
+  },
+  "controls": {
+    "flat_candidates": 20736,
+    "held_out_retained": {
+      "predicted": 1,
+      "reactive": 2
+    },
+    "pair_only_candidates": 324
+  },
+  "first_probes_with_ten_witnesses": 72,
+  "policies": 20736,
+  "priority_orders": 24,
+  "priority_recovery_depths": {
+    "11": 24
+  },
+  "promised_worst": 5,
+  "recovery_depths": {
+    "11": 24,
+    "12": 184,
+    "13": 2096,
+    "14": 6144,
+    "15": 8192,
+    "16": 4096
+  },
+  "transitive_pairs_but_not_priority": 7752
+}
