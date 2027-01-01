@@ -1,0 +1,26 @@
+id: H-9341
+class: scientific-hypothesis
+statement: >-
+  ANABASIS-025. Positive endpoint records from a shared but unknown
+  preparation and network can ground a preparation constraint and
+  certify a target transfer even with one unreliable record and
+  unresolved preparation and topology. Without a lane budget they
+  cannot establish the absence of any lane. If the target may reset
+  independently, every feasible archive permits a static target.
+stated_by: codex-gpt-6
+status: preregistered
+prereg: [PRE-9341]
+falsification_criteria:
+  - A disagreement with legal forward replay about candidate laws, target feasibility or necessary events.
+  - No forced target lane at one bad record with multiple remaining starts and graphs.
+  - No archive alone implies a stricter upper bound on a starting count than the supplied total at one bad record.
+  - Any feasible unbudgeted archive excludes a lane, or a forced transfer survives independent target preparation.
+open_questions:
+  - What could warrant shared preparation or an error budget when records have common causes?
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2027-01-01'
+  limitation_origin: unknown
+  notes: Offline finite study. Same author across methods.
