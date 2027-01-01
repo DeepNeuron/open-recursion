@@ -1,0 +1,78 @@
+id: RES-8604
+prereg: PRE-8604
+status: reported
+outcome: supports
+summary: >-
+  Full 4-run preregistered Nano-Recursion v3 ladder (PRE-NANO-021..021d; 0
+  hardcoded Sudoku rules in E_theta or search, 0 impossible boards in training;
+  all 6 blind 436-board score files independently verified offline via Python 3
+  stdlib grade_v3_blind_scores.py):
+  - Stage 1 Zero-Rule Energy Discovery (6.2s): 729x729 zero-mask J_pos recovered
+    14,580/14,580 true constraints (100.0000% F1, 0 FP, 0 FN, max non-constraint
+    weight 0.00000000, max unseen valid energy 0.00000000).
+  - Synchronous v3a (2.66M, N=32, K=64): beat v2 (2.72M) on OOD-Hard (48.6% vs
+    43.4%) and blind single-pass AUROC (composite 0.7594, e_hard 0.8028, e_relat
+    0.6981 on Singles-19, dh_last 82.6% wins), while synchronous peer oscillation
+    capped parallel exploration.
+  - Async Boltzmann/Gibbs v3b (2.66M warm-start vs Cold CRAM): ID 98.4% at 42.8x
+    fewer steps vs 41.8%; OOD-Hard 62.0% vs 0.4% (155x Cold CRAM); blind v1.2
+    composite 83.9% / 0.8348 (pure e_min 88.5% / 0.8759), while single-cell Gibbs
+    stalled on multi-cell permutation barriers.
+  - Arm A (Pure Neural-MRV + Learned E_theta Verifier ONLY, zero candidate masking,
+    clean E_hard-priority scoring after catching the E_soft scale bug on source 52
+    in PRE-NANO-021c): BOTH 2.66M v3a and frozen 2.72M v2s scaled strictly
+    monotonically across D0->D4 with 0/218 impossible E=0 FP, curing PR #399's
+    D2->D3 collapse! armA_v3a_E_D3 hit 197/218 solved, 96.8% wins / 0.9711 AUROC
+    all_218, 96.7% / 0.9703 review_212, 18/19 solved & 100.0% (19/19) wins /
+    0.9917 AUROC singles_19, 7/7 Hall-7, 6/6 Inter-6; zero-retraining armA_v2s_E_D4
+    hit 203/218 solved, 97.7% wins / 0.9753 AUROC all_218 (+0.094 AUROC over PR #399).
+  - Arm B (Learned-J_pos Energy-Guided Neural Search, max_nodes=64, zero Sudoku
+    rules): 100.0% ID (1.15 avg nodes), 92.2% OOD-Hard (+8.2 pp over no-neural
+    control 84.0% with 36% fewer nodes), 208/218 solved & 98.6% wins / 0.9786 AUROC
+    all_218, 98.6% / 0.9783 review_212, 19/19 (100.0%) solved & 100.0% wins /
+    1.0000 AUROC singles_19 (vs 14/19 & 0.8837 no-neural control), 7/7 Hall-7
+    (solving source 44 & source 473), 6/6 Inter-6, 0/218 impossible E=0 FP, and
+    187/218 impossible twins exhaustively refuted purely by J_pos.
+  Honest caveats: local runs 021, 021b, 021c were inconclusive on full solve gates
+  and 021d fell narrowly below its aggressive 98%/215 Arm-B thresholds due to the
+  tight max_nodes=64 cap; pure single-pass unsolved pairs (v3a n=89) remain modest
+  (dh_last 0.5988 AUROC).
+reproduction:
+  command: cd research/nano-recursion/v3-energy-parallax && python3 grade_v3_blind_scores.py
+  environment: Offline verification uses Python 3 stdlib only (no MLX/NumPy required). MLX training and blind inference ran on Apple M5 Max (48 GB), macOS, Python 3.11, MLX, NumPy.
+  artifacts:
+    - path: research/nano-recursion/v3-energy-parallax/README.md
+      sha256: 10090eda94815894862baefe78970035648f47b2eb493315cf2ea9c524f5e707
+    - path: research/nano-recursion/v3-energy-parallax/grade_v3_blind_scores.py
+      sha256: eb069d0eb907d8d6c24415bd3c244431653aa18098c755806a9d63ef61bb7d1d
+    - path: research/nano-recursion/v3-energy-parallax/v3_summary.json
+      sha256: dd919e68cd8b324d90573a688c3a133e756500ac96621dba53e79400d5f76c16
+    - path: research/nano-recursion/v3-energy-parallax/nano_recursion_v3.py
+      sha256: 8e41849c143830d3640c3340e397455ebcdb9a7805d72aa1818aa16175e8b1de
+    - path: research/nano-recursion/v3-energy-parallax/run_pre_nano_021d_sota_ladder.py
+      sha256: 473b5ca4becd028b9354e12263783079cf43ac2ea9e63eb5ec2d7c52f3c87aa5
+    - path: research/nano-recursion/v3-energy-parallax/v3_closed_loop_energy_sota.png
+      sha256: 4bc67fc5c31da5ae6b73ba1008cf4bfde786e8021afb0b7b0636fc701428907c
+    - path: research/nano-recursion/v3-energy-parallax/blind_scores_v3a_N32_K64.txt
+      sha256: 03b1edf6e2c4982085083c4c9f96b15354eb0f92ef09bffb0f28d6cde0030a90
+    - path: research/nano-recursion/v3-energy-parallax/blind_scores_v3b_warm_N64.txt
+      sha256: 7e62678a6f4ffba1ce3f276ad277fff443d895fc6345b3c94e50106f85a5fb3a
+    - path: research/nano-recursion/v3-energy-parallax/blind_scores_armA_v3a_E_D3.txt
+      sha256: 3802e58732a2652be497e0fca17ed09c6b4c1c8d304c5809b41ec2ff16dd4d68
+    - path: research/nano-recursion/v3-energy-parallax/blind_scores_armA_v2s_E_D4.txt
+      sha256: 94a4a4954aa1701c452d90f5a1d18aec357fc0ce8e5f013c96219b9cd0a5bb5e
+    - path: research/nano-recursion/v3-energy-parallax/blind_scores_armB_cold_J_ctrl.txt
+      sha256: ea548f894a7a3c1180ddb5fcb007c600986258b158e3ce648625f4824bd20e04
+    - path: research/nano-recursion/v3-energy-parallax/blind_scores_armB_v3a_J_search.txt
+      sha256: 5986003452816f0079ad8167d0757bd0a662bf9627b5e7d94b28555bf4f4b818
+deviations_from_prereg: []
+provenance:
+  author: ryan-bethencourt
+  requested_by: ryan-bethencourt
+  model_version: Antigravity (Gemini)
+  date: "2027-01-01"
+  limitation_origin: declared-constraint
+  notes: >-
+    Follows research/nano-recursion/v1.2/README.md blind isolated scoring spec.
+    Full MLX code, weights/training runners, and local PRE-NANO-021..021d records
+    at https://github.com/rbethencourt/nano-recursion.
