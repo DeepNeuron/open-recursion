@@ -70,5 +70,73 @@
       {"read": 0, "closed": false, "answers": [], "expect": "silent"},
       {"read": 1, "closed": false, "answers": [[1, "A"], [1, "A"]], "expect": "A"}
     ]
+  },
+  {
+    "family": "late-conflict-retracts-scope",
+    "variant": "AA-then-B",
+    "steps": [
+      {"read": 1, "closed": false, "answers": [[1, "A"], [1, "A"]], "expect": "A"},
+      {"read": 1, "closed": false, "answers": [[1, "B"]], "expect": "conflict"}
+    ]
+  },
+  {
+    "family": "late-conflict-retracts-scope",
+    "variant": "BB-then-A",
+    "steps": [
+      {"read": 1, "closed": false, "answers": [[1, "B"], [1, "B"]], "expect": "B"},
+      {"read": 1, "closed": false, "answers": [[1, "A"]], "expect": "conflict"}
+    ]
+  },
+  {
+    "family": "late-conflict-retracts-scope",
+    "variant": "A-then-A",
+    "steps": [
+      {"read": 1, "closed": false, "answers": [[1, "A"]], "expect": "A"},
+      {"read": 1, "closed": false, "answers": [[1, "A"]], "expect": "A"}
+    ]
+  },
+  {
+    "family": "late-conflict-retracts-scope",
+    "variant": "sticky-conflict",
+    "steps": [
+      {"read": 1, "closed": false, "answers": [[1, "A"]], "expect": "A"},
+      {"read": 1, "closed": false, "answers": [[1, "B"]], "expect": "conflict"},
+      {"read": 1, "closed": false, "answers": [[1, "A"]], "expect": "conflict"}
+    ]
+  },
+  {
+    "family": "late-conflict-retracts-scope",
+    "variant": "interleaved",
+    "steps": [
+      {"read": 1, "closed": false, "answers": [[1, "A"]], "expect": "A"},
+      {"read": 2, "closed": false, "answers": [[2, "B"]], "expect": "B"},
+      {"read": 1, "closed": false, "answers": [[1, "B"]], "expect": "conflict"},
+      {"read": 2, "closed": false, "answers": [[2, "B"]], "expect": "B"}
+    ]
+  },
+  {
+    "family": "late-conflict-retracts-scope",
+    "variant": "fresh-read",
+    "steps": [
+      {"read": 1, "closed": false, "answers": [[1, "A"]], "expect": "A"},
+      {"read": 1, "closed": false, "answers": [[1, "B"]], "expect": "conflict"},
+      {"read": 2, "closed": false, "answers": [[2, "A"]], "expect": "A"}
+    ]
+  },
+  {
+    "family": "late-conflict-retracts-scope",
+    "variant": "A-then-BA",
+    "steps": [
+      {"read": 1, "closed": false, "answers": [[1, "A"]], "expect": "A"},
+      {"read": 1, "closed": false, "answers": [[1, "B"], [1, "A"]], "expect": "conflict"}
+    ]
+  },
+  {
+    "family": "late-conflict-retracts-scope",
+    "variant": "AB-then-A",
+    "steps": [
+      {"read": 1, "closed": false, "answers": [[1, "A"], [1, "B"]], "expect": "conflict"},
+      {"read": 1, "closed": false, "answers": [[1, "A"]], "expect": "conflict"}
+    ]
   }
 ]

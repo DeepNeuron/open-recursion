@@ -1,6 +1,7 @@
-"""Offline conformance for the four A2A #2670 January cases."""
+"""Offline conformance for the A2A #2670 January cases."""
 import argparse
 import json
+from copy import deepcopy
 from pathlib import Path
 
 VECTORS = Path(__file__).with_name("vectors.json")
@@ -65,6 +66,20 @@ def expected():
     return outputs
 
 
+def issue(sides, steps):
+    """Issue before consuming the next batch. Each trace starts with empty evidence."""
+    from research.parallax.irrecoverable import fork
+
+    by_name = {b.lineage: b for b in sides}
+    evidence = {}
+    for step in steps:
+        read_id = f"r{step['read']}"
+        bucket = evidence.setdefault(read_id, [])
+        bucket.extend(fork.selection(by_name[name], f"r{at}") for at, name in step["answers"])
+        # assess freezes the observations in a tuple for each receipt.
+        yield fork.assess(sides, read_id, bucket, closed=step["closed"])
+
+
 def reference(case):
     """Run the existing fork fixture, projecting receipts only after the trace."""
     from dataclasses import asdict
@@ -74,15 +89,11 @@ def reference(case):
     from research.parallax.irrecoverable import fork
 
     sides = fork.fork(case["epochs"]["A"], case["epochs"]["B"])
-    by_name = {b.lineage: b for b in sides}
     outcomes = {}
     for branch in sides:
         checkpoint = restore(fork.TASK, branch.saved, branch.head)
         outcomes[branch.lineage] = asdict(checkpoint.advance("retry", COMPLETED).total())
-    history = []
-    for step in case["steps"]:
-        answers = [fork.selection(by_name[name], f"r{at}") for at, name in step["answers"]]
-        history.append(fork.assess(sides, f"r{step['read']}", answers, closed=step["closed"]))
+    history = list(issue(sides, case["steps"]))
     return {
         "outcomes": outcomes,
         "receipts": [
@@ -91,6 +102,44 @@ def reference(case):
             for r in history
         ],
     }
+
+
+def first_difference(expected_row, actual_row):
+    """One-based receipt position, including a missing or extra receipt."""
+    if not isinstance(actual_row, dict) or not isinstance(actual_row.get("receipts"), list):
+        return 1
+    left, right = expected_row["receipts"], actual_row["receipts"]
+    for index, (a, b) in enumerate(zip(left, right), 1):
+        if a != b:
+            return index
+    if len(left) != len(right):
+        return min(len(left), len(right)) + 1
+    return None  # Only the envelope or outcomes differ.
+
+
+def difference(want, got):
+    if json.dumps(want, sort_keys=True) == json.dumps(got, sort_keys=True):
+        return None
+    return {"expected": want, "actual": deepcopy(got),
+            "first_differing_receipt": first_difference(want, got)}
+
+
+def probe(start):
+    """Withhold future batches and check the entire visible history after each delivery."""
+    gold = expected()
+    matches, disagreements = [], {}
+    for key, case, _ in cases():
+        steps = case.pop("steps")
+        deliver = start(case)
+        for index, step in enumerate(steps, 1):
+            want = {**gold[key], "receipts": gold[key]["receipts"][:index]}
+            mismatch = difference(want, deliver(deepcopy(step)))
+            if mismatch is not None:
+                disagreements[key] = {"after_step": index, **mismatch}
+                break
+        else:
+            matches.append(key)
+    return {"matches": sorted(matches), "disagreements": disagreements}
 
 
 def compare(actual):
@@ -103,8 +152,8 @@ def compare(actual):
             disagreements[key] = {"unexpected": actual[key]}
         elif key not in actual:
             disagreements[key] = {"missing": True, "expected": gold[key]}
-        elif json.dumps(gold[key], sort_keys=True) != json.dumps(actual[key], sort_keys=True):
-            disagreements[key] = {"expected": gold[key], "actual": actual[key]}
+        elif mismatch := difference(gold[key], actual[key]):
+            disagreements[key] = mismatch
         else:
             matches.append(key)
     return {"matches": matches, "disagreements": disagreements}
