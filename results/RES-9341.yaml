@@ -1,0 +1,47 @@
+id: RES-9341
+prereg: PRE-9341
+status: reported
+outcome: supports
+summary: >-
+  ANABASIS-025. Cut inference agreed with forward trace enumeration
+  and explicit archive deletions across 3183040 cells. With up to six
+  lanes and one faulty origin, 4039 archives were feasible and all
+  bounded at least one initial count below six. None excluded a lane.
+  Of 98389 feasible target cells, 21444 forced a lane and 13974 did
+  so with multiple starts and graphs. At three errors no movement was
+  necessary. Full counts in report.json. Lean verifies the threshold
+  criterion, the impossibility of ruling out an optional lane without
+  a budget, the independent reset control and a concrete example of
+  two certified arrivals whose necessity disappears at two faults.
+reproduction:
+  command: bash research/anabasis025/check.sh
+  environment: Python 3.12 standard library and Lean 4.19.0 Init on Linux x86-64.
+  artifacts:
+    - path: research/anabasis025/Grounding.lean
+      sha256: 8420dbddb142aa6396826c03de6f9281600d94535fb571da9a5468eaa0b908ce
+    - path: research/anabasis025/README.md
+      sha256: 4a0ceaff54865a762d91b22171d11145c800f9e8203537de687091e7a9747c66
+    - path: research/anabasis025/SixTokens.lean
+      sha256: ff79919aa2eb20b0c784d9c7cacf8972656c0c3235c89fb8cf16c260c20ff5cd
+    - path: research/anabasis025/check.sh
+      sha256: f16a3ae8eb028c20af82d8f66639d9070bbb0a0cbc57ab571cca09f7b9a9630b
+    - path: research/anabasis025/reader.py
+      sha256: 60ffa9ffb75d475f5bb94e70908c5e3bdafb9bfd8ac4dee3bc4d39f92deb12db
+    - path: research/anabasis025/replay.py
+      sha256: 15bff4c45ecb9333895ec4bd394b7f3cd50376886bef191e19d0a6b3d8b3490a
+    - path: research/anabasis025/report.json
+      sha256: 5beb13e2d351610503eba7bc89392e0cb2f3c629775a20c17557ad4f0bdcb2b2
+    - path: tests/test_anabasis025.py
+      sha256: 39ae43ad5d95d1744ca4a6dc8014245fb441b6d4a716ee8eb1d99404f4bba513
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2027-01-01'
+  limitation_origin: unknown
+  notes: >-
+    Registration 523ed71e71aee9ed560c97fdbf93735e39b745e3.
+    Freeze 33743079078d4125ecbdf00b15add2d627bceae1.
+    Same author across methods. No independent reproduction.
+    Shared preparation, origins and error budgets are assumptions.
