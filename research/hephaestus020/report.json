@@ -1,0 +1,70 @@
+{
+  "counts": {
+    "both": 42615,
+    "cells": 4059,
+    "decision_only": 4350,
+    "estimate_only": 3536,
+    "neither": 2731,
+    "radius_checks": 234,
+    "worlds_across_models": 2167
+  },
+  "mismatches": [],
+  "witnesses": {
+    "both": {
+      "budget": 3,
+      "capacity": 2,
+      "error": 1,
+      "threshold": 1,
+      "totals": [
+        1,
+        2
+      ],
+      "visible": [
+        1
+      ]
+    },
+    "decision_only": {
+      "budget": 7,
+      "capacity": 4,
+      "error": 1,
+      "threshold": 1,
+      "totals": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "visible": [
+        1
+      ]
+    },
+    "estimate_only": {
+      "budget": 3,
+      "capacity": 2,
+      "error": 1,
+      "threshold": 2,
+      "totals": [
+        1,
+        2
+      ],
+      "visible": [
+        1
+      ]
+    },
+    "neither": {
+      "budget": 7,
+      "capacity": 4,
+      "error": 1,
+      "threshold": 2,
+      "totals": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "visible": [
+        1
+      ]
+    }
+  }
+}

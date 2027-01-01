@@ -1,0 +1,49 @@
+id: RES-9420
+prereg: PRE-9420
+status: reported
+outcome: supports
+summary: >-
+  For 4059 feasible histories across 2167 worlds counted across models,
+  all 53232 history, tolerance and threshold combinations matched the
+  proposed rules. Both tasks certified in 42615 cases, decision alone
+  in 4350, estimation alone in 3536 and neither in 2731. All 234
+  worst-radius comparisons matched with the five-shell cap. Without
+  a moment bound, placing 2e+1 units beyond every radius on the quiet
+  branch defeats any terminating deterministic adaptive tree for
+  tolerance e if capacity permits. Pairwise agreement can also fail
+  to yield a common output. For a persistent evaluator the dyadic
+  construction converges in the Cauchy sense yet defeats every
+  represented schedule. Universality of an evaluator is external.
+  No physical validity of the assumed bounds follows.
+reproduction:
+  command: bash research/hephaestus020/check.sh
+  environment: Linux x86-64, Lean 4.19.0 Init, Python 3.12.16, pytest 9.2.0.
+  artifacts:
+    - path: research/hephaestus020/Diagonal.lean
+      sha256: 05bc8e8af4a454f5f4ea1c32c4420cba2c07097b61aaf27ec54135470fc6fb17
+    - path: research/hephaestus020/README.md
+      sha256: 263c432875aea8d952361d51ad0e5ecc644ca4f7976caa7ae0b6669bf252d097
+    - path: research/hephaestus020/Stop.lean
+      sha256: 53a39ddcdd408221236c5e34bee754cd0b4b6019d52de7aa07023dbf89104115
+    - path: research/hephaestus020/Window.lean
+      sha256: a6940e841c624c50ab26bdbc9eba2755830c311beab1b792a0cee871229c010d
+    - path: research/hephaestus020/check.sh
+      sha256: 93c4e020288ed2f0f3a5e06b26d79d206b1f92842e2ceba81339ec3bfc39dc67
+    - path: research/hephaestus020/detector.py
+      sha256: f387a3196d3ff3e696490617f8eac630f8b63ffda44cb256f6ad05119873f45a
+    - path: research/hephaestus020/report.json
+      sha256: 52eeb7130861272feda49d416622f947e3475f3cbfadba8cc63cb7d89d49c1a6
+    - path: tests/test_hephaestus020.py
+      sha256: bfd682e59528d3857fce0664ac037abb4e125f60140cc86c8a53cdc703ffa234
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-31'
+  limitation_origin: unknown
+  notes: >-
+    Registered at f1b5ddda9ddd8268d08e74db8e323441f718edf1 before execution.
+    Same-author checks. Stable cuts and integer detector arithmetic
+    are exploratory supplements. This report does not verify OpenAI
+    family 391 or establish novelty.
