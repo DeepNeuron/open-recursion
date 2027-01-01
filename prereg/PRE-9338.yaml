@@ -1,0 +1,39 @@
+id: PRE-9338
+hypothesis: H-9338
+risk_class: routine
+risk_class_rationale: Offline synthetic finite enumeration and Lean proofs.
+design: >-
+  Generate every ordered six-visit simple path of single-bit flips
+  among four-bit core states. Insert a fifth register at every possible
+  position. It copies one fixed core bit with either polarity, either
+  simultaneously on every visit or from the previous visit with both
+  initial values allowed. Give the reader only a set of six five-bit
+  words. Withhold the register, source, polarity, mode, endpoints,
+  timestamps, order and any outside signal. Compare three conditions.
+  Locality alone allows arbitrary register values. The recording model
+  admits instantaneous and delayed copies. The symmetric model also
+  allows the time reverse of every delayed mechanism, leaving the last
+  value unconstrained. For each condition return all compatible paths.
+  Preserve all law assignments in the recording model. Score all pair
+  distances in steps and the directed chronology. Work on the support
+  of the recording model. Reject incompatible evidence in each model.
+metrics:
+  - Distinct archives, generating worlds, exact step geometry and exact directed chronology in each condition, by archive and weighted by generating worlds.
+  - Recording model counts with forced delay, unique register, unique law, exact geometry with unresolved direction and exact chronology with unresolved law. Count geometry gains over locality and report the ambiguity distribution.
+analysis_plan: >-
+  Freeze the reader before simulation. Compare set inference to direct
+  forward generation including arbitrary register words for locality
+  and reversed delayed paths for symmetry. Count every latent world
+  once. Test invariance to input order and bit relabeling. Prove
+  distance rigidity up to reflection, a reversal obstruction and
+  directional evidence in Lean. Exhibit a failure outside the physical
+  assumptions. The unit is a transition, with no duration claim.
+stop_conditions:
+  - Freeze once before scoring. Any registered counterexample refutes. Incomplete replay is inconclusive.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-31'
+  limitation_origin: unknown
+  notes: Same author across methods. A complete simple path, one-flip locality and the candidate copying laws are supplied.
