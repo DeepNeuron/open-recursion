@@ -1,0 +1,25 @@
+id: H-9421
+class: scientific-hypothesis
+statement: >-
+  HEPHAESTUS-021. Overlapping measurements can settle a stopping
+  decision under one arbitrary faulty source while leaving the
+  proposed moment bound unsettled. A separate measurement can make
+  the bound identifiable without assuming it or designating any
+  instrument as honest. Shared faults and an untested outer model
+  can invalidate that inference.
+stated_by: codex-gpt-6
+status: preregistered
+prereg: [PRE-9421]
+falsification_criteria:
+  - A common admissible six-pair transcript with different hidden totals under at most one faulty pair.
+  - A common transcript for six pairs and one separate singleton from distinct hidden states under at most one faulty channel.
+  - Failure of a proposed ambiguity witness or disagreement between direct transcript enumeration and the separation test.
+open_questions:
+  - Which bounds on common causes can an observer challenge by varying its instruments?
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-31'
+  limitation_origin: unknown
+  notes: Analytic design following HEPHAESTUS-020. Same-author work.
