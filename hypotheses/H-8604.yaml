@@ -1,0 +1,36 @@
+id: H-8604
+class: scientific-hypothesis
+statement: >-
+  A 100% rule-free symmetric pairwise energy matrix J_pos (729x729, zero
+  hardcoded Sudoku peer masks, trained strictly on solvable training solutions
+  vs local digit corruptions) rediscovers the global constraint manifold at
+  >= 99.9% F1 with zero false positives, and using this learned scalar energy
+  E_theta(p) = 0.5 * p^T J_pos p as an intrinsic verifier and early-halt signal
+  inside pure Neural-MRV tree search (Arm A, zero candidate masking, zero
+  Sudoku rules) eliminates PR #399's D2->D3 blind PARALLAX collapse, yielding
+  strictly monotonic AUROC scaling from D0->D4 and pushing blind isolated 436-board
+  v1.2 PARALLAX scoring above 96.0% twin wins / 0.970 AUROC on all 218 pairs and
+  above 0.950 AUROC on singles-19 (with 0/218 impossible E=0 false positives).
+  Moreover, pairing learned-J_pos zero-energy closure with the 2.66M looped
+  neural prior (Arm B, max_nodes=64, zero hardcoded Sudoku rules) outperforms its
+  no-neural control on both OOD-Hard(500) and blind v1.2 Singles-19.
+stated_by: ryan-bethencourt
+status: preregistered
+falsification_criteria:
+  - Zero-mask J_pos fails to reach >= 99.9% F1 (or produces >0 false positives) on the 14,580 ground-truth constraint edges purely from solvable training solutions.
+  - Under learned E_theta verification (Arm A, zero candidate masking), blind v1.2 All-218 AUROC fails to scale monotonically from D0->D4 or fails to exceed 0.970 AUROC / 96.0% wins (or produces any E=0 false positive on impossible twins).
+  - Arm B (+2.66M v3a neural prior) fails to beat its parameter-free no-neural J_pos control on OOD-Hard(500) or blind v1.2 Singles-19 under the identical 64-node budget.
+open_questions:
+  - Can a per-problem externalized fast-weight scratchpad (Titans / DeltaNet, inspired by AGPI-Zero 011) push single-pass D0 OOD-Hard solving past 60-80% without any search?
+  - Does the same learned-energy verifier paradigm transfer cleanly to continuous 2D rocket control (v2-rocket-mpc) as a learned Lyapunov / barrier energy?
+prereg: [PRE-8604]
+provenance:
+  author: ryan-bethencourt
+  requested_by: ryan-bethencourt
+  model_version: Antigravity (Gemini)
+  date: "2027-01-01"
+  limitation_origin: declared-constraint
+  notes: >-
+    Direct follow-up to PR #399 (H-8601 / PRE-8601 / RES-8601). Preserves the
+    full 4-run local preregistered denominator (PRE-NANO-021, 021b, 021c, 021d)
+    including negative/partial synchronous and async Gibbs controls.

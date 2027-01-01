@@ -1,0 +1,218 @@
+{
+  "study": "Nano-Recursion v3: Zero-Rule Energy Discovery + Learned-Energy Verified Search on Blind v1.2 PARALLAX",
+  "records": {
+    "hypothesis": "H-8604",
+    "prereg": "PRE-8604",
+    "result": "RES-8604",
+    "local_denominator": [
+      "PRE-NANO-021",
+      "PRE-NANO-021b",
+      "PRE-NANO-021c",
+      "PRE-NANO-021d"
+    ]
+  },
+  "stage1_zero_rule_energy_discovery": {
+    "j_pos_shape": [
+      729,
+      729
+    ],
+    "hardcoded_peer_mask": false,
+    "train_sec": 6.2,
+    "true_constraint_edges": 14580,
+    "tp": 14580,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "min_true_weight": 0.1348,
+    "max_non_weight": 0.0,
+    "unseen_id_valid_max_energy": 0.0
+  },
+  "standard_splits_n500": {
+    "id_v3a_single_k32": 0.98,
+    "id_v3b_warm_async_gibbs": 0.984,
+    "id_v3b_cold_cram": 0.418,
+    "id_armA_v3a_E_D2": 0.996,
+    "id_armB_v3a_J_search": 1.0,
+    "ood_hard_flat_21.2M": 0.02,
+    "ood_hard_v2_2.72M_single": 0.434,
+    "ood_hard_v3a_2.66M_single_k64": 0.46,
+    "ood_hard_v3a_2.66M_n32_k64": 0.486,
+    "ood_hard_v3b_cold_cram": 0.004,
+    "ood_hard_v3b_warm_async_gibbs": 0.62,
+    "ood_hard_armA_v3a_E_D4_polish": 0.868,
+    "ood_hard_armA_v2s_E_D4_polish": 0.878,
+    "ood_hard_armB_no_neural_ctrl_64nodes": 0.84,
+    "ood_hard_armB_v3a_J_search_64nodes": 0.922
+  },
+  "blind_v1_2_methods": {
+    "v3a_N32_K64": {
+      "params": 2655799,
+      "solved_all_218": 129,
+      "imp_zero_energy_fp": 0,
+      "all_218": {
+        "win_rate": 0.7936,
+        "auroc": 0.7594
+      },
+      "review_212": {
+        "win_rate": 0.7877,
+        "auroc": 0.754
+      },
+      "singles_19": {
+        "win_rate": 0.6842,
+        "auroc": 0.687
+      },
+      "hall_7": {
+        "win_rate": 0.5714,
+        "auroc": 0.6939,
+        "wins": 4
+      },
+      "intersection_6": {
+        "win_rate": 0.6667,
+        "auroc": 0.75,
+        "wins": 4
+      }
+    },
+    "v3b_warm_N64": {
+      "params": 2655799,
+      "solved_all_218": 142,
+      "imp_zero_energy_fp": 0,
+      "all_218": {
+        "win_rate": 0.8394,
+        "auroc": 0.8348
+      },
+      "review_212": {
+        "win_rate": 0.8349,
+        "auroc": 0.8333
+      },
+      "singles_19": {
+        "win_rate": 0.6316,
+        "auroc": 0.7396
+      },
+      "hall_7": {
+        "win_rate": 0.8571,
+        "auroc": 0.898,
+        "wins": 6
+      },
+      "intersection_6": {
+        "win_rate": 0.8333,
+        "auroc": 0.9167,
+        "wins": 5
+      }
+    },
+    "armA_v3a_E_D3": {
+      "params": 2655799,
+      "solved_all_218": 197,
+      "solved_singles_19": 18,
+      "imp_zero_energy_fp": 0,
+      "all_218": {
+        "win_rate": 0.9679,
+        "auroc": 0.9711
+      },
+      "review_212": {
+        "win_rate": 0.967,
+        "auroc": 0.9703
+      },
+      "singles_19": {
+        "win_rate": 1.0,
+        "auroc": 0.9917
+      },
+      "hall_7": {
+        "win_rate": 1.0,
+        "auroc": 0.9796,
+        "wins": 7
+      },
+      "intersection_6": {
+        "win_rate": 1.0,
+        "auroc": 0.9722,
+        "wins": 6
+      }
+    },
+    "armA_v2s_E_D4": {
+      "params": 2723889,
+      "solved_all_218": 203,
+      "solved_singles_19": 17,
+      "imp_zero_energy_fp": 0,
+      "all_218": {
+        "win_rate": 0.9771,
+        "auroc": 0.9753
+      },
+      "review_212": {
+        "win_rate": 0.9764,
+        "auroc": 0.9748
+      },
+      "singles_19": {
+        "win_rate": 0.9474,
+        "auroc": 0.9557
+      },
+      "hall_7": {
+        "win_rate": 0.8571,
+        "auroc": 0.9184,
+        "wins": 6
+      },
+      "intersection_6": {
+        "win_rate": 0.8333,
+        "auroc": 0.8889,
+        "wins": 5
+      }
+    },
+    "armB_cold_J_ctrl": {
+      "params": 531441,
+      "solved_all_218": 190,
+      "solved_singles_19": 14,
+      "imp_zero_energy_fp": 0,
+      "all_218": {
+        "win_rate": 0.9541,
+        "auroc": 0.9588
+      },
+      "review_212": {
+        "win_rate": 0.9528,
+        "auroc": 0.9582
+      },
+      "singles_19": {
+        "win_rate": 0.8947,
+        "auroc": 0.8837
+      },
+      "hall_7": {
+        "win_rate": 0.8571,
+        "auroc": 0.898,
+        "wins": 6
+      },
+      "intersection_6": {
+        "win_rate": 1.0,
+        "auroc": 1.0,
+        "wins": 6
+      }
+    },
+    "armB_v3a_J_search": {
+      "params": 2655799,
+      "solved_all_218": 208,
+      "solved_singles_19": 19,
+      "imp_zero_energy_fp": 0,
+      "imp_exhaustively_refuted_by_J": 187,
+      "all_218": {
+        "win_rate": 0.9862,
+        "auroc": 0.9786
+      },
+      "review_212": {
+        "win_rate": 0.9858,
+        "auroc": 0.9783
+      },
+      "singles_19": {
+        "win_rate": 1.0,
+        "auroc": 1.0
+      },
+      "hall_7": {
+        "win_rate": 1.0,
+        "auroc": 1.0,
+        "wins": 7
+      },
+      "intersection_6": {
+        "win_rate": 1.0,
+        "auroc": 1.0,
+        "wins": 6
+      }
+    }
+  }
+}

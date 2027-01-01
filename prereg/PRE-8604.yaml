@@ -1,0 +1,44 @@
+id: PRE-8604
+hypothesis: H-8604
+risk_class: routine
+risk_class_rationale: >-
+  Local offline MLX training on solvable Sudoku puzzles and blind isolated
+  inference-only scoring on the public 436-board research/nano-recursion/v1.2/pairs.txt
+  benchmark. No external actions or deployment.
+design: >-
+  Execute a 4-stage preregistered ladder (local runs PRE-NANO-021 -> 021b ->
+  021c -> 021d) strictly on solvable 32-44 clue training boards (0 impossible
+  boards in training, 0 access to v1.2/pairs.txt during training):
+  (1) Stage 1: train a zero-mask symmetric nonnegative energy tensor J_pos
+  (729x729) purely on valid solutions y* vs random 1/2-cell digit corruptions,
+  and audit exact TP/FP/FN/F1 against the 14,580 ground-truth constraint edges;
+  (2) Train 2.66M ClosedLoopEnergyReLAT (v3a: ModdedBlockV2 d=224 + ARLoop +
+  energy-gradient feedback + ReLAT cyclic input reconstruction + SXM E_mlp);
+  (3) Evaluate synchronous v3a (N=32) and Neural-Warm-Started Async Boltzmann/Gibbs
+  v3b (N=64, vs Cold CRAM control);
+  (4) Evaluate Arm A (pure Neural-MRV top-2 tree D=0..4 verified and early-halted
+  strictly by learned E_theta with clean E_hard-priority scoring, zero candidate
+  masking, across both 2.66M v3a and frozen 2.72M v2s from PR #399) and Arm B
+  (learned-J_pos zero-energy closure + 2.66M v3a neural ordering at max_nodes=64
+  vs identical no-neural control). Export 6 blind 436-board submission files and
+  verify offline via zero-dependency Python 3 script grade_v3_blind_scores.py.
+metrics:
+  - Stage-1 zero-rule constraint discovery Precision, Recall, F1, FP, FN, and unseen valid max energy.
+  - Exact board accuracy on ID(500) and OOD-Hard(500, 22-28 clues) across all arms and controls.
+  - Offline-verified blind 436-board v1.2 PARALLAX solve counts, twin win rates, Mann-Whitney U AUROC across all_218, review_212, singles_19, hall_7, and intersection_6, plus impossible E=0 false positive count.
+analysis_plan: >-
+  Report all 4 sequential runs (021, 021b, 021c, 021d) transparently including
+  synchronous oscillation (021), single-cell Gibbs permutation-barrier stall (021b),
+  the E_soft scoring-scale bug caught on source 52 (021c), and both Arm A (no
+  candidate masking) and Arm B (+ learned-J_pos closure vs no-neural control)
+  side by side so the causal contribution of each component is cleanly isolated.
+stop_conditions:
+  - Stop on any board-set mismatch, non-finite score, or discrepancy > 1e-4
+    between reported summaries and grade_v3_blind_scores.py.
+provenance:
+  author: ryan-bethencourt
+  requested_by: ryan-bethencourt
+  model_version: Antigravity (Gemini)
+  date: "2027-01-01"
+  limitation_origin: declared-constraint
+  notes: Consolidates local preregistered ladder PRE-NANO-021, 021b, 021c, 021d in https://github.com/rbethencourt/nano-recursion.
