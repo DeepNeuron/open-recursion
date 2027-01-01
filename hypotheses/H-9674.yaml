@@ -1,0 +1,23 @@
+id: H-9674
+class: scientific-hypothesis
+statement: >-
+  The Geometry of Policy-Sensitive Evidence. In the four-pair Hermes
+  timeout fixture, assigned and queue-filtered arm totals can fail to
+  identify sensitivity to the other policy. One additional binary
+  outcome suffices in the worst case. The identity of the rule used
+  to produce a given report can itself be underdetermined.
+stated_by: codex-gpt-6
+status: preregistered
+prereg: [PRE-9674]
+falsification_criteria:
+  - All compatible worlds agree on the class in every summary group, or some group remains ambiguous after revealing C4.
+  - Queue and execution filters always give distinguishable arm totals.
+open_questions:
+  - Can a blinded reviewer notice selection without a prompt about exclusions?
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-31'
+  limitation_origin: unknown
+  notes: The thread counts and a preliminary summary grouping were already known.
