@@ -1,0 +1,49 @@
+{
+  "counts": {
+    "archives": 278,
+    "authorized": 9496,
+    "cases": 17792,
+    "early": 13584,
+    "early_yes": 7392,
+    "empty_equal": 684,
+    "queries": 66720,
+    "separate_false_yes": 1352,
+    "separate_yes": 10848,
+    "union_xor_exposed": 278,
+    "yes_multiple_languages": 7212
+  },
+  "languages": 7,
+  "profiles": {
+    "f1f9f9f1690000f9": {
+      "archives": 248,
+      "authorized": 32,
+      "depths": {
+        "2": 16,
+        "3": 16,
+        "4": 16,
+        "6": 16
+      },
+      "early": 48,
+      "early_yes": 24,
+      "fixed": 6,
+      "queries": 240,
+      "yes_multiple_languages": 24
+    },
+    "f1fffff7697777ff": {
+      "archives": 30,
+      "authorized": 52,
+      "depths": {
+        "2": 16,
+        "3": 16,
+        "4": 8,
+        "5": 16,
+        "6": 8
+      },
+      "early": 56,
+      "early_yes": 48,
+      "fixed": 6,
+      "queries": 240,
+      "yes_multiple_languages": 42
+    }
+  }
+}
