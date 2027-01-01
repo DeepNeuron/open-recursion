@@ -1,0 +1,209 @@
+{
+  "by_archive_size": [
+    {
+      "free": {
+        "archive_gain": 0,
+        "cases": 262144,
+        "final": 0,
+        "first": 0,
+        "forced_reunion": 0,
+        "joint_only": 211968,
+        "mask": 0,
+        "path": 0,
+        "reunions": 64512,
+        "verdict": 211968
+      },
+      "invalid_pulse": {
+        "cases": 258048,
+        "definite": 84864,
+        "rejected": 135168,
+        "singleton": 66720,
+        "wrong_singleton": 63840,
+        "wrong_verdict": 9696
+      },
+      "pulse": {
+        "cases": 4096,
+        "final": 1888,
+        "first": 2176,
+        "forced_reunion": 768,
+        "joint_only": 0,
+        "mask": 1888,
+        "path": 1888,
+        "reunions": 1296,
+        "transport_gain": 1888,
+        "verdict": 2176
+      }
+    },
+    {
+      "free": {
+        "archive_gain": 65536,
+        "cases": 1048576,
+        "final": 114688,
+        "first": 212992,
+        "forced_reunion": 16128,
+        "joint_only": 711168,
+        "mask": 65536,
+        "path": 65536,
+        "reunions": 258048,
+        "verdict": 973312
+      },
+      "invalid_pulse": {
+        "cases": 1032192,
+        "definite": 192384,
+        "rejected": 801792,
+        "singleton": 175392,
+        "wrong_singleton": 155808,
+        "wrong_verdict": 29088
+      },
+      "pulse": {
+        "cases": 16384,
+        "final": 9184,
+        "first": 10624,
+        "forced_reunion": 3408,
+        "joint_only": 0,
+        "mask": 9184,
+        "path": 9184,
+        "reunions": 5184,
+        "transport_gain": 8160,
+        "verdict": 10624
+      }
+    },
+    {
+      "free": {
+        "archive_gain": 294912,
+        "cases": 1572864,
+        "final": 442368,
+        "first": 681984,
+        "forced_reunion": 72576,
+        "joint_only": 683136,
+        "mask": 294912,
+        "path": 294912,
+        "reunions": 387072,
+        "verdict": 1531008
+      },
+      "invalid_pulse": {
+        "cases": 1548288,
+        "definite": 123264,
+        "rejected": 1414656,
+        "singleton": 118080,
+        "wrong_singleton": 95832,
+        "wrong_verdict": 22176
+      },
+      "pulse": {
+        "cases": 24576,
+        "final": 16704,
+        "first": 18816,
+        "forced_reunion": 5784,
+        "joint_only": 0,
+        "mask": 16704,
+        "path": 16704,
+        "reunions": 7776,
+        "transport_gain": 12096,
+        "verdict": 18816
+      }
+    },
+    {
+      "free": {
+        "archive_gain": 466944,
+        "cases": 1048576,
+        "final": 640000,
+        "first": 730752,
+        "forced_reunion": 115872,
+        "joint_only": 112128,
+        "mask": 466944,
+        "path": 466944,
+        "reunions": 258048,
+        "verdict": 1039488
+      },
+      "invalid_pulse": {
+        "cases": 1032192,
+        "definite": 26112,
+        "rejected": 1006080,
+        "singleton": 26112,
+        "wrong_singleton": 18624,
+        "wrong_verdict": 5376
+      },
+      "pulse": {
+        "cases": 16384,
+        "final": 13504,
+        "first": 14464,
+        "forced_reunion": 4440,
+        "joint_only": 0,
+        "mask": 13504,
+        "path": 13504,
+        "reunions": 5184,
+        "transport_gain": 6208,
+        "verdict": 14464
+      }
+    },
+    {
+      "free": {
+        "archive_gain": 262144,
+        "cases": 262144,
+        "final": 262144,
+        "first": 262144,
+        "forced_reunion": 64512,
+        "joint_only": 0,
+        "mask": 262144,
+        "path": 262144,
+        "reunions": 64512,
+        "verdict": 262144
+      },
+      "invalid_pulse": {
+        "cases": 258048,
+        "definite": 0,
+        "rejected": 258048,
+        "singleton": 0,
+        "wrong_singleton": 0,
+        "wrong_verdict": 0
+      },
+      "pulse": {
+        "cases": 4096,
+        "final": 4096,
+        "first": 4096,
+        "forced_reunion": 1296,
+        "joint_only": 0,
+        "mask": 4096,
+        "path": 4096,
+        "reunions": 1296,
+        "transport_gain": 0,
+        "verdict": 4096
+      }
+    }
+  ],
+  "evidence_cells": 640000,
+  "totals": {
+    "free": {
+      "archive_gain": 1089536,
+      "cases": 4194304,
+      "final": 1459200,
+      "first": 1887872,
+      "forced_reunion": 269088,
+      "joint_only": 1718400,
+      "mask": 1089536,
+      "path": 1089536,
+      "reunions": 1032192,
+      "verdict": 4017920
+    },
+    "invalid_pulse": {
+      "cases": 4128768,
+      "definite": 426624,
+      "rejected": 3615744,
+      "singleton": 386304,
+      "wrong_singleton": 334104,
+      "wrong_verdict": 66336
+    },
+    "pulse": {
+      "cases": 65536,
+      "final": 45376,
+      "first": 50176,
+      "forced_reunion": 15696,
+      "joint_only": 0,
+      "mask": 45376,
+      "path": 45376,
+      "reunions": 20736,
+      "transport_gain": 28352,
+      "verdict": 50176
+    }
+  }
+}

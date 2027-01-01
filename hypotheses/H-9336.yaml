@@ -1,0 +1,25 @@
+id: H-9336
+class: scientific-hypothesis
+statement: >-
+  ANABASIS-020. Stable natural dynamics can make an effect of
+  self-observation certain even when no single time is certainly
+  affected. Evidence of natural transitions can sharpen attribution
+  without identifying the full dynamics. A one-step intervention
+  assumption can recover additional natural futures and can also
+  give false certainty when the change persists.
+stated_by: codex-gpt-6
+status: preregistered
+prereg: [PRE-9336]
+falsification_criteria:
+  - Any disagreement with the exhaustive compatible path or effect sets.
+  - No forced effect with every separate time individually compatible with agreement.
+  - No gain from archives or valid one-step transport, or no false certainty under invalid transport.
+open_questions:
+  - Which independent observations would license reusing post-inspection transitions?
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-31'
+  limitation_origin: unknown
+  notes: Offline finite counterfactual model of first memory access.
