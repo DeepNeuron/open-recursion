@@ -1,0 +1,81 @@
+[
+  {
+    "id": "issuance-is-not-current-standing",
+    "evidence": ["issued-A"], "premise": ["issued-A"],
+    "first": [["issued-A", ["receipt-1"]]],
+    "second": [["receipt-1", ["A-still-current", "late-conflict"]]],
+    "outcomes": ["A-still-current", "late-conflict"], "goal": ["A-still-current"],
+    "expected": "blocked"
+  },
+  {
+    "id": "summary-lost-cutoff",
+    "evidence": ["confirmed-at-cut"], "premise": ["confirmed-at-cut", "issued-only", "also-covered"],
+    "first": [["confirmed-at-cut", ["covered"]], ["issued-only", ["open"]], ["also-covered", ["covered"]]],
+    "second": [["covered", ["A"]], ["open", ["A", "conflict"]]],
+    "outcomes": ["A", "conflict"], "goal": ["A"],
+    "expected": "evidence_only"
+  },
+  {
+    "id": "summary-kept-cutoff",
+    "evidence": ["confirmed-at-cut"], "premise": ["confirmed-at-cut", "also-covered"],
+    "first": [["confirmed-at-cut", ["covered"]], ["issued-only", ["open"]], ["also-covered", ["covered"]]],
+    "second": [["covered", ["A"]], ["open", ["A", "conflict"]]],
+    "outcomes": ["A", "conflict"], "goal": ["A"],
+    "expected": "transfers"
+  },
+  {
+    "id": "same-label-different-matter",
+    "evidence": ["record-on-X"], "premise": ["record-on-X"],
+    "first": [["record-on-X", ["historical-finding"]]],
+    "second": [["historical-finding", []]],
+    "outcomes": ["claim-Y"], "goal": ["claim-Y"],
+    "expected": "blocked"
+  },
+  {
+    "id": "all-branches-covered",
+    "evidence": ["sample"], "premise": ["sample"],
+    "first": [["sample", ["routine", "stress"]], ["control", ["other"]]],
+    "second": [["routine", ["pass"]], ["stress", ["pass"]], ["other", ["fail"]]],
+    "outcomes": ["pass", "fail"], "goal": ["pass"],
+    "expected": "transfers"
+  },
+  {
+    "id": "flattening-hides-gap",
+    "evidence": ["sample"], "premise": ["sample"],
+    "first": [["sample", ["routine", "stress"]], ["control", ["other"]]],
+    "second": [["routine", ["pass"]], ["stress", []], ["other", ["fail"]]],
+    "outcomes": ["pass", "fail"], "goal": ["pass"],
+    "expected": "blocked"
+  },
+  {
+    "id": "same-successful-path-plus-failure",
+    "evidence": ["sample"], "premise": ["sample"],
+    "first": [["sample", ["routine", "stress"]], ["control", ["other"]]],
+    "second": [["routine", ["pass"]], ["stress", ["fail"]], ["other", ["fail"]]],
+    "outcomes": ["pass", "fail"], "goal": ["pass"],
+    "expected": "blocked"
+  },
+  {
+    "id": "record-adds-nothing",
+    "evidence": ["measured"], "premise": ["measured"],
+    "first": [["measured", ["x"]], ["other", ["y"]]],
+    "second": [["x", ["valid"]], ["y", ["valid"]]],
+    "outcomes": ["valid", "invalid"], "goal": ["valid"],
+    "expected": "background"
+  },
+  {
+    "id": "true-target-unproved-premise",
+    "evidence": ["other"], "premise": ["measured"],
+    "first": [["measured", ["x"]], ["other", ["y"]]],
+    "second": [["x", ["valid"]], ["y", ["valid"]]],
+    "outcomes": ["valid"], "goal": ["valid"],
+    "expected": "premise_unproved"
+  },
+  {
+    "id": "no-consistent-world",
+    "evidence": [], "premise": ["sample"],
+    "first": [["sample", ["run"]]], "second": [["run", ["pass"]]],
+    "outcomes": ["pass"], "goal": ["pass"],
+    "expected": "empty_evidence"
+  }
+]
