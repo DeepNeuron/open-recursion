@@ -1,0 +1,34 @@
+id: PRE-9420
+hypothesis: H-9420
+risk_class: routine
+risk_class_rationale: Pure mathematics and exhaustive synthetic counts. No training or real interventions.
+design: >-
+  Count nonnegative integer mass on radial shells starting at 1, with
+  total at most C and first moment at most B. Observe through radius r
+  including the empty prefix. Compare integer estimation within e to a
+  Boolean total at least T. Predict maximum hidden count as the lesser of
+  spare capacity and remaining moment divided by r+1 rounded down.
+  Estimate iff that width is at most 2e. Decide iff the resulting interval
+  does not straddle T. Separately analyze unrestricted delayed changes
+  and a dyadic diagonal sequence for a supplied evaluator.
+metrics:
+  - Mismatches against exhaustive completions and common outputs for each task.
+  - Counts of both, neither and each single task certified, with separating examples.
+  - Sharp worst radius for estimation and failures when the moment premise is removed.
+analysis_plan: >-
+  Enumerate all worlds on five shells for C from 1 to 6, B from 0 to
+  12, r from 0 to 4, e from 0 to 2 and T from 1 to C. Group by visible
+  counts before testing all possible answers. Include a late shell
+  beyond a quiet prefix and a pairwise overlap counterexample. Prove
+  core criteria, worst radius and the abstract diagonal obstruction in
+  Lean Std. State evaluator assumptions explicitly. Do not infer any
+  claim about Newtonian dynamics or an actual physical tail from the grid.
+stop_conditions:
+  - Report every disagreement and any proof gaps. No empirical inference or external action.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-31'
+  limitation_origin: unknown
+  notes: Analytical design before proofs and executable enumeration. Same-author checks.
