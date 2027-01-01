@@ -1,0 +1,27 @@
+id: H-9333
+class: scientific-hypothesis
+statement: >-
+  ANABASIS-017. A reader given two anonymous environmental surfaces
+  can discover all minimal groups that recover its own past action
+  without a supplied encoding. Some records require both surfaces,
+  including a surface invariant to every own-action intervention.
+  No passive reading protocol can distinguish persistent marks from
+  identical refreshed displays. In a fixed carry-or-refresh model
+  one adaptively selected transplant suffices to identify all minimal
+  groups that physically carry a recoverable record.
+stated_by: codex-gpt-6
+status: preregistered
+prereg: [PRE-9333]
+falsification_criteria:
+  - Any wrong readout, false carrier or missed minimal set on the complete panel.
+  - No joint record with a necessary action-invariant component.
+  - A readable table requiring more than one pair transplant under the specified model.
+open_questions:
+  - What can license attribution when moving a surface changes its behavior?
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-31'
+  limitation_origin: unknown
+  notes: Offline synthetic calibration. No live system modification.

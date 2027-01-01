@@ -1,0 +1,44 @@
+id: PRE-9333
+hypothesis: H-9333
+risk_class: routine
+risk_class_rationale: Finite symbolic counterfactuals and Lean proofs only.
+design: >-
+  The reader controls one past action and can independently vary a peer
+  action and a room condition during calibration. Each is binary. Two
+  unlabeled binary surfaces take arbitrary deterministic values on the
+  eight trials. At recall only the surface readings survive. Test all
+  4^8 tables and all four independent fixed choices of carry versus
+  refresh. A transplant moves both surfaces from donor to recipient
+  after writing and before readout. A carrying surface shows the donor
+  value and a refreshed one shows the recipient value. No cross-talk.
+  A group reads the past iff a decoder of it alone recovers the action
+  across all trials. A carrier group must also consist solely of carrying
+  surfaces. Report all inclusion-minimal groups and synthesize decoders.
+  The reader receives only trial identifiers and observable outputs.
+  Start with matched 000 and 111. Then alternate action across remaining
+  backgrounds in order 100, 011, 001, 110, 010, 101. Stop on an
+  opposite-action collision or at full coverage. If readable, choose
+  a transplant maximizing changed columns, then lowest donor and
+  recipient trial identifiers. Compare no transplant and all transplants
+  restricted to flipping the action alone. Freeze the reader before
+  replay. Separately enumerate decoder truth tables and compatible
+  carrier modes from the raw readings.
+metrics:
+  - Exact minimal readout and carrier families, decoding errors, early rejections and query counts.
+  - Joint-only tables, necessary action-invariant surfaces and failures of a responsiveness filter.
+  - Passive false positives from declaring a record on distinct matched readings and unresolved carrier families by probe access.
+analysis_plan: >-
+  Require exact agreement on the full panel, at least one joint-only
+  record with an invariant member and at most one transplant. Prove
+  the separation criterion, limits of incomplete observation and
+  localization under the stated intervention law in Lean. Show a failure
+  outside this law. A constant surface need not have an identified mode.
+stop_conditions:
+  - Freeze once before scoring. Counterexamples within scope refute. Incomplete replay is inconclusive.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-31'
+  limitation_origin: unknown
+  notes: Stable calibration and intervention semantics are supplied. Same author across methods.
