@@ -1,0 +1,257 @@
+{
+  "proceed_regret": "unbounded",
+  "states": [
+    {
+      "n": 1,
+      "high_oracle": 11,
+      "pure_regrets": {
+        "light": 7,
+        "medium": 4,
+        "strong": 5,
+        "sealed": 9,
+        "stop": 12
+      },
+      "pure_best": [
+        "medium"
+      ],
+      "mixed_regret": "7/2",
+      "optimal_vertices": [
+        {
+          "light": "1/2",
+          "strong": "1/2"
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "high_oracle": 12,
+      "pure_regrets": {
+        "light": 22,
+        "medium": 12,
+        "strong": 5,
+        "sealed": 9,
+        "stop": 12
+      },
+      "pure_best": [
+        "strong"
+      ],
+      "mixed_regret": "5",
+      "optimal_vertices": [
+        {
+          "strong": "1"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "high_oracle": 12,
+      "pure_regrets": {
+        "light": 38,
+        "medium": 22,
+        "strong": 11,
+        "sealed": 9,
+        "stop": 12
+      },
+      "pure_best": [
+        "sealed"
+      ],
+      "mixed_regret": "22/3",
+      "optimal_vertices": [
+        {
+          "strong": "2/3",
+          "stop": "1/3"
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "high_oracle": 12,
+      "pure_regrets": {
+        "light": 54,
+        "medium": 32,
+        "strong": 17,
+        "sealed": 9,
+        "stop": 12
+      },
+      "pure_best": [
+        "sealed"
+      ],
+      "mixed_regret": "17/2",
+      "optimal_vertices": [
+        {
+          "strong": "1/2",
+          "stop": "1/2"
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "high_oracle": 12,
+      "pure_regrets": {
+        "light": 70,
+        "medium": 42,
+        "strong": 23,
+        "sealed": 12,
+        "stop": 12
+      },
+      "pure_best": [
+        "sealed",
+        "stop"
+      ],
+      "mixed_regret": "46/5",
+      "optimal_vertices": [
+        {
+          "strong": "2/5",
+          "stop": "3/5"
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "high_oracle": 12,
+      "pure_regrets": {
+        "light": 86,
+        "medium": 52,
+        "strong": 29,
+        "sealed": 15,
+        "stop": 12
+      },
+      "pure_best": [
+        "stop"
+      ],
+      "mixed_regret": "29/3",
+      "optimal_vertices": [
+        {
+          "strong": "1/3",
+          "stop": "2/3"
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "high_oracle": 12,
+      "pure_regrets": {
+        "light": 102,
+        "medium": 62,
+        "strong": 35,
+        "sealed": 18,
+        "stop": 12
+      },
+      "pure_best": [
+        "stop"
+      ],
+      "mixed_regret": "10",
+      "optimal_vertices": [
+        {
+          "strong": "2/7",
+          "stop": "5/7"
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "high_oracle": 12,
+      "pure_regrets": {
+        "light": 118,
+        "medium": 72,
+        "strong": 41,
+        "sealed": 21,
+        "stop": 12
+      },
+      "pure_best": [
+        "stop"
+      ],
+      "mixed_regret": "41/4",
+      "optimal_vertices": [
+        {
+          "strong": "1/4",
+          "stop": "3/4"
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "high_oracle": 12,
+      "pure_regrets": {
+        "light": 134,
+        "medium": 82,
+        "strong": 47,
+        "sealed": 24,
+        "stop": 12
+      },
+      "pure_best": [
+        "stop"
+      ],
+      "mixed_regret": "94/9",
+      "optimal_vertices": [
+        {
+          "strong": "2/9",
+          "stop": "7/9"
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "high_oracle": 12,
+      "pure_regrets": {
+        "light": 150,
+        "medium": 92,
+        "strong": 53,
+        "sealed": 27,
+        "stop": 12
+      },
+      "pure_best": [
+        "stop"
+      ],
+      "mixed_regret": "53/5",
+      "optimal_vertices": [
+        {
+          "strong": "1/5",
+          "stop": "4/5"
+        }
+      ]
+    },
+    {
+      "n": 11,
+      "high_oracle": 12,
+      "pure_regrets": {
+        "light": 166,
+        "medium": 102,
+        "strong": 59,
+        "sealed": 30,
+        "stop": 12
+      },
+      "pure_best": [
+        "stop"
+      ],
+      "mixed_regret": "118/11",
+      "optimal_vertices": [
+        {
+          "strong": "2/11",
+          "stop": "9/11"
+        }
+      ]
+    },
+    {
+      "n": 12,
+      "high_oracle": 12,
+      "pure_regrets": {
+        "light": 182,
+        "medium": 112,
+        "strong": 65,
+        "sealed": 33,
+        "stop": 12
+      },
+      "pure_best": [
+        "stop"
+      ],
+      "mixed_regret": "65/6",
+      "optimal_vertices": [
+        {
+          "strong": "1/6",
+          "stop": "5/6"
+        }
+      ]
+    }
+  ]
+}

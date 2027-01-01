@@ -1,0 +1,33 @@
+id: PRE-9418
+hypothesis: H-9418
+risk_class: routine
+risk_class_rationale: Synthetic loss models and finite policy search with formal proofs only.
+design: >-
+  A transcript is compatible with all nonnegative integer harm
+  vectors of length n, including all zero and arbitrarily large
+  values. A component is a distinct additive exposure, not a
+  message. Proceed costs total harm. A common precaution costs c
+  once plus the sum of harm capped at r per exposure. Synthetic
+  (c,r) pairs are (2,16), (4,10), (5,6), (9,3). Stopping costs
+  (12,0). Regret is excess loss over the best action in hindsight.
+  Compare deterministic choice and a lottery over actions where
+  the state is fixed before the draw. Contrast draw-visible nature.
+metrics:
+  - Sharp worst regret, optimal controls and ties for n=1 through 12 and limiting cases.
+  - Sensitivity to repeated claims, distinct exposures, missing count bounds and failure of residual caps.
+analysis_plan: >-
+  Derive extremal profiles. Search all pure actions and the lower
+  envelope of mixtures with exact arithmetic. Certify global lower
+  bounds by weighted endpoint inequalities. Independently check
+  mixed and heterogeneous profiles, identical reports under opposite
+  sentience hypotheses, unbounded count, draw timing and positive
+  proportional leakage. Verify core results in Lean.
+stop_conditions:
+  - State the aggregation rule, loss caps, timing and normative criterion explicitly. No inference of consciousness from appearance or a verdict about real subjects.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-31'
+  limitation_origin: unknown
+  notes: Analytical design before executable search. Same-author checks.

@@ -1,0 +1,58 @@
+id: RES-9418
+prereg: PRE-9418
+status: reported
+outcome: supports
+summary: >-
+  HEPHAESTUS-018. For one exposure with unbounded possible harm and
+  exact clipped residuals, medium uniquely minimizes worst regret at
+  4 among fixed actions. A hidden draw between light and strong gives
+  7/2. For n at least two, the sharp lottery value is 12 minus 14/n.
+  Visible draws cannot beat the fixed optimum. Repetition preserves
+  capped-plan regret when the two endpoint profiles remain possible.
+  With unbounded exposure count or positive proportional leakage from
+  every intermediate action, only stopping gives a fixed plan with
+  finite worst regret here. With only upper bounds on efficacy-adjusted
+  residuals, strong wins among fixed actions at one exposure and stop
+  wins thereafter. A free one-versus-six audit removes five units of
+  minimax excess relative to count-aware fixed decisions but cannot
+  improve absolute worst regret. No actual sentience is inferred.
+reproduction:
+  command: bash research/hephaestus018/check.sh
+  environment: Linux x86-64, Lean 4.19.0 Std, Python 3.12.16 and pytest 9.2.0.
+  artifacts:
+    - path: research/hephaestus018/Audit.lean
+      sha256: b38f06d2201d2b38029cb67167325fc989b5f510336334b7a17ab2776ff9dfda
+    - path: research/hephaestus018/Bounds.lean
+      sha256: 5dace60110650dc54d14628068445d45dc4203d45ae7705cb5ffe2cfeca4b2c0
+    - path: research/hephaestus018/Caps.lean
+      sha256: 3f261c564c1ef284f3ab3b9c372cffc0159019b8c709b2ba5f8d5f2fe3ebc8e5
+    - path: research/hephaestus018/Evidence.lean
+      sha256: 723661c4248740c642d0df3acaeb6e6150a593391aa6cc4bf6d7cb63b9e2a056
+    - path: research/hephaestus018/Menu.lean
+      sha256: 7250f118fb33b2cd1e8356bfbff3637afa61ae5e88921ebe220cab9b9d196ecd
+    - path: research/hephaestus018/Optimal.lean
+      sha256: a60ce4ef3f18353ad8bcacd32bb7c49f8de2e65943431b4cfbe3663c1e0c975d
+    - path: research/hephaestus018/README.md
+      sha256: e6f66f8e3d6b7d0c773c0fc9e83bce44bcfeab801a17dd65dcae0d174e3dc3df
+    - path: research/hephaestus018/check.sh
+      sha256: 5fa6d984c44a35d4dc67a7cc9d5a15d66ebb781fbdace99aaa7a9ba9296754bc
+    - path: research/hephaestus018/precaution.py
+      sha256: 57a718974b49c5951e92896fd5277b61471b5fc94199df0edab6ac3eb8b0241f
+    - path: research/hephaestus018/report.json
+      sha256: c54ee05f375649ca305052ac8f6fb26cd9fef85178b2b6087aa6eeedaae8030e
+    - path: tests/test_hephaestus018.py
+      sha256: aef43e9816cf966a42e6080b744668f1669346d21b7645e45b812394c55df816
+deviations_from_prereg:
+  - Added exploratory fixed-action analyses of learning one versus six exposures and knowing only upper bounds on residuals. Registered measures unchanged.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-31'
+  limitation_origin: unknown
+  notes: >-
+    Registered at 11471861b2f420a7268879feeb7abbb67dfec0d7 after
+    analytical design and before executable search. Lean covers
+    rational lotteries via integer tickets. Python uses exact
+    fractions and direct profile checks. Same-author checks only.
+    No empirical subjects or interventions.
