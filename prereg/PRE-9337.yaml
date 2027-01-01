@@ -1,0 +1,43 @@
+id: PRE-9337
+hypothesis: H-9337
+risk_class: routine
+risk_class_rationale: Offline deterministic tables and Lean only.
+design: >-
+  Use two visible first-access sites I and X. Natural next site is
+  determined by site and either episode age or external tick, modulo
+  an unknown period 1, 2 or 3. Enumerate each distinct law once using
+  its least period, counting constants in time once as static.
+  Before inspection, grant truthful nonreactive one-transition records
+  from controlled natural runs. Compare every subset of the eight
+  synchronous settings (site, age = tick from 0 to 3), the same subset
+  plus one selected delayed record if a contrast exists, and the same
+  subset plus all twelve settings with 0 <= age < tick <= 3.
+  Choose the lexicographically first (site, a, b), I before X, with
+  different synchronous successors at a < b for that site. Request
+  that site's archived successor at age a and tick b. With no contrast,
+  request nothing in the middle condition. Select before seeing any
+  monitored outcomes. For both start sites, predict four natural steps
+  from age zero at tick eleven. Observation can produce any four-site
+  word. Cross every law, subset, start and monitored word. Return all
+  possible clock labels, least periods, natural words and whether the
+  monitored word ever differs. Reject impossible records.
+metrics:
+  - By archive condition, cases forcing time dependence, clock label, least period, natural path, effect, no effect or ambiguity. Count known clock with ambiguous path.
+  - Cases where the monitored path including its start contradicts every time-independent site rule yet the records force both internal age and no effect. Count forced age with definite effect separately.
+  - Frequency of contrast selection and complete synchronous archive results. Use exact multiplicities.
+analysis_plan: >-
+  Freeze reader before scoring. Compare against separately implemented
+  full law enumeration for every evidence cell. Require both initial
+  clock possibilities whenever an aligned contrast is present and
+  unique correct clock after crossing it. Prove synchronized ambiguity,
+  contrast separation and limits of physical interpretation in Lean.
+  Test a clock outside the period bound or a coupled environment.
+stop_conditions:
+  - Freeze once. Any registered counterexample refutes. Incomplete replay is inconclusive.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-31'
+  limitation_origin: unknown
+  notes: Stable exclusive clock, controlled starts, known elapsed steps and no direct effect of delays beyond the two clocks are assumptions. Same author across methods.

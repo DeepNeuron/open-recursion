@@ -1,0 +1,26 @@
+id: H-9337
+class: scientific-hypothesis
+statement: >-
+  ANABASIS-021. Some apparent effects of self-inspection under a
+  site-only model are fully explained by a previously hidden dependence
+  on episode age. Synchronous natural records can refute site sufficiency
+  while failing to distinguish age from external time. In a two-clock
+  model a single delayed record chosen from a same-site contrast
+  identifies which clock governs. Clock attribution can precede exact
+  recovery of the natural trajectory.
+stated_by: codex-gpt-6
+status: preregistered
+prereg: [PRE-9337]
+falsification_criteria:
+  - Any incorrect possibility set or incorrect clock verdict after a valid contrast.
+  - No example of forced age dependence and forced absence of visible effect despite a site-only contradiction.
+  - No example with known clock and ambiguous future after the selected record.
+open_questions:
+  - Can a reset-sensitive external process be separated from an internal clock without intervening on the coupling?
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-31'
+  limitation_origin: unknown
+  notes: Finite offline first-access model. Timing dependence alone cannot locate a physical clock.
