@@ -1,0 +1,50 @@
+id: RES-9519
+prereg: PRE-9519
+status: reported
+outcome: supports
+summary: >-
+  HEPHAESTUS-019 unequal-cost extension. Full urgent coverage is
+  possible exactly when the sum of two raised to each individual
+  cost is at most two raised to the budget. All 7119 comparisons
+  across 791 multisets agree. Prices (2,1,1) at three credits
+  force isolation of the first subject. Prices (1,1,1) allow
+  immediate coverage. Exploring the condition for keeping a given
+  pair together gives 11880 matching minimum budgets. At (2,2,1)
+  with four credits every optimal policy distinguishes the two
+  expensive subjects, yet no nonconstant fact is common to all
+  optimal policies. Results assume one urgent case and unrestricted
+  truthful questions.
+reproduction:
+  command: bash research/hephaestus019/check.sh
+  environment: Linux x86-64, Lean 4.19.0 Std, Python 3.12.16 and pytest 9.2.0.
+  artifacts:
+    - path: research/hephaestus019/Packing.lean
+      sha256: 27489737a229932350481f52697d6696f5effb1d128e565a07010dea78f36f08
+    - path: research/hephaestus019/Weighted.lean
+      sha256: fa0492dca534513f3f8db9b9d10a794697c7f0023ff4df818dfc1eeac4805307
+    - path: research/hephaestus019/Pair.lean
+      sha256: 2210ae2eb67cef2e42ec8cf554d0e2454966118bc65fac038509e55f22eb7e08
+    - path: research/hephaestus019/Distinction.lean
+      sha256: dd9127bfe4e93991c8f1b1bb035c8c7160b0b5de24effcb9056eeb7ad8e8570c
+    - path: research/hephaestus019/weighted.py
+      sha256: ae1e56b5b99a3e48a89d7914dd22481c8d047290060f5fa610d875118b90388d
+    - path: research/hephaestus019/weighted.json
+      sha256: c018413b0f42d9effae7ebf2ed12857a8e7921908bf3ed36b26c14017108852f
+    - path: research/hephaestus019/Unequal.md
+      sha256: 3637f1f687b48349c2345f407de8ac1e576d764ca5cad92c5f691fc1fa2cec5f
+    - path: research/hephaestus019/check.sh
+      sha256: 1a396e3c61701db425f9537bf68768ed41a050d44ae74cc0fed57aa122a6b8a0
+    - path: tests/test_hephaestus019_weighted.py
+      sha256: d18336c42c637fbd92f45aaff00c25cd6b3655fe4f5be7e3a35eb731289cea58
+deviations_from_prereg:
+  - Added exploratory pair compression, a graph characterization of common facts, a three-subject example and direct partition checks. Registered comparisons unchanged.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-31'
+  limitation_origin: unknown
+  notes: >-
+    Registered at 954542457c2ee0ea9ce3e04307b819f0ca9abee0 after
+    the primary search and before checking this extension.
+    Same-author checks only. Synthetic costs and subjects.

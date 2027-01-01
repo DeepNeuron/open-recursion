@@ -1,0 +1,23 @@
+id: H-9519
+class: scientific-hypothesis
+statement: >-
+  Exploratory HEPHAESTUS-019 extension. With positive integer
+  protection costs c and arbitrary truthful binary questions, a
+  controller can cover every possible urgent identity exactly when
+  the sum of 2^c fits in 2^b at budget b. Unequal costs can force
+  a specific fact even with all questions available.
+stated_by: codex-gpt-6
+status: preregistered
+prereg: [PRE-9519]
+falsification_criteria:
+  - A feasible plan exceeding the bound or an infeasible cost list satisfying it.
+  - A full-coverage plan at costs (2,1,1) and three credits that does not distinguish the cost-two subject from both others.
+open_questions:
+  - What replaces this capacity with noisy answers, shared safeguards or simultaneous urgent subjects?
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-31'
+  limitation_origin: unknown
+  notes: Follow-up motivated by PRE-9419. Analytic conjecture before checking the extension.

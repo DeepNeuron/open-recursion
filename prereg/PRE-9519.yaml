@@ -1,0 +1,28 @@
+id: PRE-9519
+hypothesis: H-9519
+risk_class: routine
+risk_class_rationale: Synthetic arithmetic and proof only.
+design: >-
+  Extend the one-urgent-identity model in PRE-9419 to unequal
+  positive integer protection costs. Each truthful binary subset
+  question still costs one credit. Count full urgent coverage under
+  unrestricted adaptive questioning, also allowing grouped terminal
+  protections. Reserving a credit for the dependent reduces the
+  available budget by one.
+metrics:
+  - Necessary and sufficient budget, feasible first splits and implied facts.
+analysis_plan: >-
+  Verify the general capacity argument in Lean. Compare to exhaustive
+  partition recursion over multisets of one to seven costs from 1 to 5,
+  budgets 0 to 8. Contrast (1,1,1) with (2,1,1) at budget 3 with
+  urgent loss 9 and dependent loss 4. Check whether the cost-two
+  identity must be isolated and whether either cheaper one must be.
+stop_conditions:
+  - Restrict claims to the specified exact and additive cost model.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-31'
+  limitation_origin: unknown
+  notes: Separate exploratory registration after the main search and before execution of the unequal-cost analysis.
