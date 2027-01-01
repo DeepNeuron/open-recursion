@@ -1,0 +1,57 @@
+id: RES-9417
+prereg: PRE-9417
+status: reported
+outcome: supports
+summary: >-
+  HEPHAESTUS-017. Equal lack of access is compatible with identical
+  future-self judgments and opposite treatment of another claimant.
+  With the bearer comparison licensed, the minimum shared exceptions
+  to permit (3,7) are 8, 4, 2 and 0 at allowances 0 through 3.
+  At allowance 3, permitting all trades still costs 8. Separate link
+  pricing triples the minima on the cube. Removing the bearer premise
+  permits complete exclusion at zero cost. At allowance 6 the finite
+  grid no longer compels protection, though protection remains possible.
+  These are synthetic policy results conditional on comparable interests,
+  the chosen transfers, the allowance and the unit of exception.
+reproduction:
+  command: bash research/hephaestus017/check.sh
+  environment: Linux x86-64, Lean 4.19.0 Std, Python 3.12.16 and pytest 9.2.0.
+  artifacts:
+    - path: research/hephaestus017/Cases.lean
+      sha256: 3884e372f84135232c24c02b828fd6ac38b0b45e6d5c0a7f9789ecb9d853b64e
+    - path: research/hephaestus017/Cube.lean
+      sha256: ffd7a6ce0b4ad47174a476f9ee3ef33f62d3c0faffea63f4b8d5b6d8f9c309a6
+    - path: research/hephaestus017/Price.lean
+      sha256: 80a50be536862cedd6435190f7ee6b38172e7f5700ade7da0c77b76af20de6a6
+    - path: research/hephaestus017/Silence.lean
+      sha256: 7c54368bf5e41b56cbc14ce60b4f43408c62460e719a568290da5d712a8577e6
+    - path: research/hephaestus017/Transfer.lean
+      sha256: 1f38f858d1542c019389ce004efb44774548e96af4156d3a5a0ad6ce5d3ab6b4
+    - path: research/hephaestus017/README.md
+      sha256: 302989d571cafb0ff866603fbe65493ff819bb87cdcd21fb547a515b99a0b095
+    - path: research/hephaestus017/check.sh
+      sha256: 11730c96174f928fdb490a648de8964721149851253d47b85807bb89707b7820
+    - path: research/hephaestus017/transfer.py
+      sha256: 394ff44e144ffb6b7d8de94e64bbdd9699d0cbf649cd8ad3cd866f024fc53423
+    - path: research/hephaestus017/report.json
+      sha256: 8fab58b054c8ae8e261e9bf0ceca883a514b881c7cbf906bb5f5c8137e8c0e81
+    - path: tests/test_hephaestus017.py
+      sha256: ad8097acbd178f05b1e26ff90eb78a4ba3dd4a1fa4e0005ef854d794fedf7284
+deviations_from_prereg:
+  - >-
+    Added a separate scope example after the registered search.
+    For bounded losses up to H and positive integer gains, weight
+    zero and weight 1/(H+1) can both permit every trade. This does
+    not alter the registered design or its metrics.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-31'
+  limitation_origin: unknown
+  notes: >-
+    Registered at ac8895c6cf550622d6e63f9bc7c682a026b19b22 after
+    analytic design and before executable search. Same-author checks.
+    Lean proves sharp prices, numerical boundaries and counterexamples.
+    Python checks alternate cut and source enumerations. No claims of
+    consciousness, moral authority or repository standing.
