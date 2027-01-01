@@ -1,0 +1,43 @@
+{
+  "by_cap": {
+    "2": {
+      "feasible": 141312,
+      "forced_cells": 111104,
+      "forced_instances": 282624,
+      "forced_multiple_starts_multiple_orders": 0,
+      "forced_one_start_multiple_orders": 107072,
+      "group_only_instances": 135168,
+      "movement_required": 137216,
+      "movement_without_common_lane": 26112,
+      "rejected": 534528,
+      "static_and_moving": 3553
+    },
+    "3": {
+      "feasible": 402432,
+      "forced_cells": 159744,
+      "forced_instances": 265728,
+      "forced_multiple_starts_multiple_orders": 141792,
+      "forced_one_start_multiple_orders": 12288,
+      "group_only_instances": 30720,
+      "movement_required": 275456,
+      "movement_without_common_lane": 115712,
+      "rejected": 273408,
+      "static_and_moving": 125439
+    },
+    "8": {
+      "feasible": 675840,
+      "forced_cells": 0,
+      "forced_instances": 0,
+      "forced_multiple_starts_multiple_orders": 0,
+      "forced_one_start_multiple_orders": 0,
+      "group_only_instances": 0,
+      "movement_required": 0,
+      "movement_without_common_lane": 0,
+      "rejected": 0,
+      "static_and_moving": 670397
+    }
+  },
+  "graphs": 4096,
+  "inventories": 165,
+  "reader_sha256": "644c69021018ef19fc9455b82847318bed1d2c2e1fdc45001cbbbbb8d0c01904"
+}
