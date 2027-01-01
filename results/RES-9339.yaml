@@ -1,0 +1,48 @@
+id: RES-9339
+prereg: PRE-9339
+status: reported
+outcome: supports
+summary: >-
+  ANABASIS-023. Tree inference matched all-graph replay across 6293
+  complement representatives covering 201376 catalogues. There were
+  45280 unique minimum lines and 20000 unique minimum branches. Only
+  5760 lines were uniquely optimal for all positive feature prices.
+  Of 933440 pairs requiring mediation, 175200 lacked a common middle.
+  The number of mandatory triples dropped from 1045600 at optimum to
+  29760 at one extra unit and zero at two. Full histograms in report.json.
+  Lean verifies a sufficient condition for forced lines, a sharp three-site
+  bypass price and the obstruction to inferring occurrence from support
+  and network alone. The cost principle is supplied.
+reproduction:
+  command: bash research/anabasis023/check.sh
+  environment: Python 3.12 standard library and Lean 4.19.0 Init on Linux x86-64.
+  artifacts:
+    - path: research/anabasis023/Coexistence.lean
+      sha256: 8c680d2f6e8509e6133ab4f43953ae3ffb190fee600186ed83a5e7fff00cd3a7
+    - path: research/anabasis023/Network.lean
+      sha256: 3e63cc53568a206f914f6a6542e7a302c6135036ffc1a5702cc89799d8a56ec0
+    - path: research/anabasis023/README.md
+      sha256: a8dcbef9864e508eed8d5c2e4e820510f7e1b894d84815a3c8ca1f66d36f1ae8
+    - path: research/anabasis023/check.sh
+      sha256: 09805f5da4a93bbfcf9dab2000652ae1bef51baffab4d16bd64c71810271c553
+    - path: research/anabasis023/reader.py
+      sha256: dfb67a6b34f8698aa7c831d727e48fabce8b5a5fa5f1334f44c949f1a83039b4
+    - path: research/anabasis023/replay.py
+      sha256: d5ccfe62ac9779e4b30e5c8e5562964e8a2ed1d155095a178f14109ac4035f6c
+    - path: research/anabasis023/report.json
+      sha256: 30484ddd85551739d33f6c53d7d90c5c42ffe47c36fef804217917bfac02d933
+    - path: tests/test_anabasis023.py
+      sha256: ad24651c3dfe3ee6d5ab9bf2a8a1164bf239332f8d9fdb1b97d11ffbb1f63b1c
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-31'
+  limitation_origin: unknown
+  notes: >-
+    Registration 3075364f66d9585568c8714e884cce522b72b015.
+    Freeze 6c53e1d199f5e5bcb2647f8b1be464d3b88e70fb.
+    Same author across implementations. No external reproduction.
+    Python checks finite counts. The interpretation as becoming
+    requires a separate link between relations and physical change.
