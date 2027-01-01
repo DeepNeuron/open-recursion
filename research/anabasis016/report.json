@@ -1,0 +1,181 @@
+{
+  "distinct_masks": 180,
+  "proposals": 278,
+  "regimes": {
+    "absent": {
+      "ambiguous": 14197,
+      "approved": 127,
+      "minimum_histogram": {
+        "1": 7,
+        "2": 21,
+        "3": 35,
+        "4": 35,
+        "5": 21,
+        "6": 7,
+        "7": 1
+      },
+      "plans": 2186,
+      "prior": 0,
+      "seven": {
+        "chosen_sites": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "size": 7,
+        "ties": [
+          127
+        ]
+      },
+      "unique": 2186
+    },
+    "both": {
+      "ambiguous": 813493,
+      "approved": 127,
+      "minimum_histogram": {
+        "1": 7,
+        "2": 21,
+        "3": 35,
+        "4": 35,
+        "5": 21,
+        "6": 7,
+        "7": 1
+      },
+      "plans": 2186,
+      "prior": 0,
+      "seven": {
+        "chosen_sites": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "size": 7,
+        "ties": [
+          127
+        ]
+      },
+      "unique": 1392986
+    },
+    "fresh": {
+      "ambiguous": 92663,
+      "approved": 127,
+      "minimum_histogram": {
+        "1": 7,
+        "2": 21,
+        "3": 35,
+        "4": 35,
+        "5": 21,
+        "6": 7,
+        "7": 1
+      },
+      "plans": 2186,
+      "prior": 0,
+      "seven": {
+        "chosen_sites": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "size": 7,
+        "ties": [
+          127
+        ]
+      },
+      "unique": 162606
+    },
+    "intact": {
+      "ambiguous": 3067,
+      "approved": 1769,
+      "minimum_histogram": {
+        "1": 76,
+        "2": 45,
+        "3": 5,
+        "4": 1
+      },
+      "plans": 2186,
+      "prior": 269,
+      "seven": {
+        "chosen_sites": [
+          1
+        ],
+        "size": 1,
+        "ties": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64
+        ]
+      },
+      "unique": 71538
+    },
+    "missing": {
+      "ambiguous": 31081,
+      "approved": 847,
+      "minimum_histogram": {
+        "1": 15,
+        "2": 69,
+        "3": 36,
+        "4": 7
+      },
+      "plans": 2186,
+      "prior": 166,
+      "seven": {
+        "chosen_sites": [
+          1
+        ],
+        "size": 1,
+        "ties": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64
+        ]
+      },
+      "unique": 460734
+    },
+    "wrong": {
+      "ambiguous": 110455,
+      "approved": 176,
+      "minimum_histogram": {
+        "1": 7,
+        "2": 21,
+        "3": 40,
+        "4": 49,
+        "5": 9,
+        "6": 1
+      },
+      "plans": 2186,
+      "prior": 15,
+      "seven": {
+        "chosen_sites": [
+          1,
+          2,
+          4
+        ],
+        "size": 3,
+        "ties": [
+          11
+        ]
+      },
+      "unique": 251582
+    }
+  }
+}

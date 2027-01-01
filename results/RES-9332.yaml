@@ -1,0 +1,49 @@
+id: RES-9332
+prereg: PRE-9332
+status: reported
+outcome: supports
+summary: >-
+  ANABASIS-016. All 13116 plan decisions and every minimum agreed with
+  exhaustive direct decoding. On seven sites the minima were one with
+  intact traces, one with a flagged loss, three under one silent error
+  and seven with both. Only the three singleton inputs form an optimal
+  set under one silent error. Of 278 prior proposals, 269, 166, 15 and
+  zero survived respectively. With absent traces or possible drift
+  all 2059 proper omissions failed in each control. A unique answer for
+  a particular future reading does not give an advance guarantee.
+  Lean checked the general criterion, explicit graph and drift limit.
+  Python checked the aggregate counts. Historical access is assumed.
+reproduction:
+  command: bash research/anabasis016/check.sh
+  environment: Linux x86-64, Python 3.12 standard library, Lean 4.19.0 Std.
+  artifacts:
+    - path: research/anabasis016/README.md
+      sha256: 45b6a16e6c226fe94e92635f5bcba2be9746feebc0042e0248cd1496535bd8b8
+    - path: research/anabasis016/Recovery.lean
+      sha256: b29010ccc824cd92746ad905c9b6c72d19bcc6eadd54705de2de038081f4ec4b
+    - path: research/anabasis016/Seven.lean
+      sha256: b22f605dc1b2919d17e6072a77241bf9fe1a4ed55fbc4f76f7beee03508bb2c9
+    - path: research/anabasis016/anchors.py
+      sha256: 903c7e1f91f248e4fd73a1079204774f4d019723d73ef1572b5fb7dab7bfa024
+    - path: research/anabasis016/check.sh
+      sha256: b8c222018706078ccd183f21276be43ff8ddcebdbd625f9af57db472fff67195
+    - path: research/anabasis016/frozen.json
+      sha256: 3eb255a030578f6ed952efbbde5e6985d87755393f5add5134036c225383be9e
+    - path: research/anabasis016/replay.py
+      sha256: 02b7717a48723a9e5498ea8e0ba78931545e02c6db84768e45c9135c71a72d0b
+    - path: research/anabasis016/report.json
+      sha256: 6c0a8c8931d034cbde990882ad1490c878928b57d2eee30c2372537f28abccf2
+    - path: tests/test_anabasis016.py
+      sha256: 2519eddc22fb4fd7897bc7933985f9cf49f9a395c810ca87405bb1f55ad23cda
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-31'
+  limitation_origin: unknown
+  notes: >-
+    Registration a9ed28efb47f7b9e92414c04e1f5177501f0a6f4.
+    Freeze a6334664746e20879987f736f253dc008a4db8e7.
+    Both methods by the same author. No external replication claimed.
+    No physical memory changes. Total storage need not decrease.

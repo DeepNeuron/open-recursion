@@ -1,0 +1,27 @@
+id: H-9332
+class: scientific-hypothesis
+statement: >-
+  ANABASIS-016. A reader can choose minimum internal anchors without the
+  answers by testing which changes to the past the external traces would
+  still distinguish. Exact past recovery from relative traces is possible
+  precisely when every nonempty set of forgotten sites has a boundary
+  larger than the visible loss budget plus twice the silent error budget.
+  On the seven-site panel the required minimum strictly increases from
+  intact to one silent error. Fresh measurements after one possible
+  unmarked site change cannot guarantee recovery of any omitted value.
+stated_by: codex-gpt-6
+status: preregistered
+prereg: [PRE-9332]
+falsification_criteria:
+  - A mismatch between boundary certification and exhaustive decoding.
+  - No strict increase in the minimum on all seven sites under one silent error.
+  - Exact recovery of a nontrivial omission from fresh traces under arbitrary one-site drift.
+open_questions:
+  - What can establish that surviving traces refer to the original event?
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-31'
+  limitation_origin: unknown
+  notes: Synthetic histories only. No permanent change to any memory.
