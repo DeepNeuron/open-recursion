@@ -1,0 +1,25 @@
+id: H-9339
+class: scientific-hypothesis
+statement: >-
+  ANABASIS-023. An unordered catalogue can force a particular line or
+  an unavoidable intermediate under minimum total feature difference
+  connectivity without requiring linear histories in the hypothesis
+  class. Some endpoint pairs require mediation while admitting no
+  common intermediate. The catalogue alone cannot force physical
+  succession or orient a recovered line.
+stated_by: codex-gpt-6
+status: preregistered
+prereg: [PRE-9339]
+falsification_criteria:
+  - Disagreement about any optimum network, necessary intermediate or bypass cost in the finite replay.
+  - No unique minimum line, no forced branch or no pair requiring mediation without a fixed middle.
+  - No mandatory middle at minimum cost that can be bypassed with one extra unit.
+open_questions:
+  - What additional evidence could warrant interpreting a static separator as an event that occurred?
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-31'
+  limitation_origin: unknown
+  notes: Offline symbolic geometry. Minimum cost is an explicit explanatory assumption.
