@@ -1,0 +1,49 @@
+id: RES-9335
+prereg: PRE-9335
+status: reported
+outcome: supports
+summary: >-
+  ANABASIS-019. The second evaluator matched all possible route sets
+  and every minimum fixed archive panel. Across 393216 old cases the
+  ordered targets were exact in 96 without old counts and 56784 with
+  them. Site membership was exact in 386592 with counts, leaving
+  329808 cases with known sites but unknown order. External use was
+  exact in 392360. Substituting monitored routes was wrong in 8967600
+  of 9437184 old and new combinations. Six or fewer fixed counts
+  preserved the full archive's information on every table. Only 310
+  tables resolved all old orders' target pairs. Drift outside the model
+  can invalidate exact answers. Lean verified conditional theorems and
+  examples. Python checked finite counts and minimum panel selection.
+reproduction:
+  command: bash research/anabasis019/check.sh
+  environment: Python 3.12 standard library and Lean 4.19.0 Std on Linux x86-64.
+  artifacts:
+    - path: research/anabasis019/Counterfactual.lean
+      sha256: b10f9a5e1815ad12f84f306043a50310638251d17e4b714fc54b55f06c31ffe9
+    - path: research/anabasis019/README.md
+      sha256: dc0471992027fa11de65bc33108c3a3716511549c96e678ec296667e685777a1
+    - path: research/anabasis019/Routes.lean
+      sha256: 36dbf4905d7e6c147d4f8fd9158a4b42778f69c6bfd99408eecbbf2bcd224cdc
+    - path: research/anabasis019/check.sh
+      sha256: eb3b030b537d132dbc8b9cc4d40dd74b9b08c2a3e82f8115bdb33d9a9951d9e5
+    - path: research/anabasis019/reader.py
+      sha256: 886634aef99eff8db9132d04dc1ad474a5ef74bdb07e0cf8b33ba0c3184e18f5
+    - path: research/anabasis019/replay.py
+      sha256: 18d0a2de8c961c28296a81834703dec3d9a08957963b3d86c86d4a5500fd633a
+    - path: research/anabasis019/report.json
+      sha256: 60ffdde769eab0639d7a32089234982702565779d5ace104a2dfb076eb37f7c8
+    - path: tests/test_anabasis019.py
+      sha256: 925984996eca66dc486fb1c1bf50b591fde1a748dca5001c56aa7008a61ade5b
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-31'
+  limitation_origin: unknown
+  notes: >-
+    Registration f7b36ce294b4c4429675c80efbcda4f657ae68a7.
+    Freeze 0b024e50f0c437d8e128d3c8dbc15b31d2b9eade.
+    Same author across implementations. No external replication.
+    Continuity without inspection, stable timing and nonreactive
+    pre-existing records are supplied assumptions.
