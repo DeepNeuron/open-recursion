@@ -1,0 +1,64 @@
+[
+  {
+    "id": "pairwise-is-not-global",
+    "contexts": ["A", "B", "C"],
+    "worlds": [["a", ["A"]], ["b", ["B"]], ["c", ["C"]]],
+    "probes": [["use-A", ["A"], ["b"]], ["use-B", ["B"], ["c"]], ["use-C", ["C"], ["a"]]],
+    "external": [["check-a", ["a"]], ["check-b", ["b"]], ["constant", ["a", "b", "c"]]],
+    "minimal_obstructions": [["a", "b", "c"]],
+    "minimum_external_sets": [["check-a"], ["check-b"]]
+  },
+  {
+    "id": "independent-first-step",
+    "contexts": ["A", "B", "C"],
+    "worlds": [["a", ["A"]], ["b", ["B"]], ["c", ["C"]]],
+    "probes": [["use-A", ["A"], ["b"]], ["use-B", ["B"], ["c"]], ["use-C", ["C"], ["a"]], ["check-a", [], ["a"]]],
+    "external": [],
+    "minimal_obstructions": [],
+    "minimum_external_sets": [[]]
+  },
+  {
+    "id": "self-endorsement",
+    "contexts": ["receipt"],
+    "worlds": [["covered", []], ["stale", ["receipt"]]],
+    "probes": [["read-own-endorsement", ["receipt"], ["covered"]]],
+    "external": [["repeat", ["covered", "stale"]]],
+    "minimal_obstructions": [["covered", "stale"]],
+    "minimum_external_sets": []
+  },
+  {
+    "id": "partial-jurisdiction",
+    "contexts": ["issuance", "current", "other-task"],
+    "worlds": [["complete", ["other-task"]], ["late", ["current", "other-task"]]],
+    "probes": [["issued", ["issuance"], ["complete", "late"]]],
+    "external": [["independent-cutoff", ["complete"]]],
+    "minimal_obstructions": [["complete", "late"]],
+    "minimum_external_sets": [["independent-cutoff"]]
+  },
+  {
+    "id": "boundary-without-world-identity",
+    "contexts": ["issuance", "current"],
+    "worlds": [["fork-1", ["current"]], ["fork-2", ["current"]]],
+    "probes": [], "external": [],
+    "minimal_obstructions": [],
+    "minimum_external_sets": [[]]
+  },
+  {
+    "id": "two-independent-gaps",
+    "contexts": ["A", "B"],
+    "worlds": [["a", []], ["b", ["A"]], ["c", ["B"]], ["d", ["A", "B"]]],
+    "probes": [["group", [], ["a", "b"]]],
+    "external": [["left", ["a"]], ["right", ["c"]], ["repeat-group", ["a", "b"]]],
+    "minimal_obstructions": [["a", "b"], ["c", "d"]],
+    "minimum_external_sets": [["left", "right"]]
+  },
+  {
+    "id": "one-check-covers-both-gaps",
+    "contexts": ["A", "B"],
+    "worlds": [["a", []], ["b", ["A"]], ["c", ["B"]], ["d", ["A", "B"]]],
+    "probes": [["group", [], ["a", "b"]]],
+    "external": [["left", ["a"]], ["right", ["c"]], ["shared", ["a", "c"]]],
+    "minimal_obstructions": [["a", "b"], ["c", "d"]],
+    "minimum_external_sets": [["shared"]]
+  }
+]
