@@ -1,0 +1,37 @@
+id: PRE-9341
+hypothesis: H-9341
+risk_class: routine
+risk_class_rationale: Offline symbolic inventory model, finite replay and Lean proofs.
+design: >-
+  Three labelled bins share six indistinguishable tokens. A law fixes
+  any nonnegative start summing to six and any subset of the six
+  directed nonloop lanes. Each episode resets to that start. Optional
+  one-token transfers consume a lane for this episode and require a
+  nonempty source. Empty traces allowed. Three distinct archive origins
+  each report one endpoint. Enumerate unordered triples with repetition
+  of endpoint values, all exact target endpoints, lane upper bounds
+  zero through six and error budgets zero through three. Each faulty
+  origin may report anything. Copies from one origin count once.
+  Exclude the target when deriving archive constraints.
+metrics:
+  - Per lane and error budget, feasible archives, archives bounding at least one initial count below six, excluding any lane, or identifying the whole law.
+  - Feasible and rejected archive-target cells, required movement, forced lane cells and instances, movement without a common lane, forced cells with multiple starts and graphs.
+  - At zero errors count forced lane instances lost under one error and under one extra allowed lane. Include an example of the exact error threshold.
+analysis_plan: >-
+  Freeze a reader using subset flow inequalities, lane deletion and
+  incompatible-origin counts. Compare law sets and event conclusions
+  with enumerated legal paths and explicit archive erasures. Derive the
+  least error budget admitting a target and the least admitting a
+  counterhistory. Verify the threshold argument, graph extension
+  obstruction and target reset control in Lean. Check duplicate-source
+  invariance and distinguish independent origins with equal values.
+  A target reset is a separate control keeping the archive law fixed.
+stop_conditions:
+  - Freeze once before scoring. Any registered counterexample refutes. Incomplete enumeration is inconclusive.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2027-01-01'
+  limitation_origin: unknown
+  notes: The machine family, shared reset, error units and budgets are external assumptions.
