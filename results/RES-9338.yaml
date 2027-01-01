@@ -1,0 +1,49 @@
+id: RES-9338
+prereg: PRE-9338
+status: reported
+outcome: supports
+summary: >-
+  ANABASIS-022. The unordered reader matched forward generation on
+  134400 distinct archives from 506880 recording worlds. Locality
+  recovered 71040 archive geometries. Recording recovered 88320 and
+  fixed 46080 directed orders. The remaining 42240 exact geometries
+  retained both orientations. Allowing time-reversed preparation kept
+  88320 exact geometries and removed every unique arrow. No directed
+  singleton left the law unresolved. See report.json for both weightings
+  and all ambiguity histograms. Lean verifies reflection rigidity,
+  the reversal obstruction, lag criterion and a six-snapshot example.
+  The model supplies a path hypothesis, locality and candidate copy laws.
+  Direction depends on the physical asymmetry. Duration is uncalibrated.
+reproduction:
+  command: bash research/anabasis022/check.sh
+  environment: Python 3.12 standard library and Lean 4.19.0 Init on Linux x86-64.
+  artifacts:
+    - path: research/anabasis022/Geometry.lean
+      sha256: 645423cc3d03ec3f597b5770e7428c24403a7451479d6578756faea5eea52d32
+    - path: research/anabasis022/README.md
+      sha256: 180421be028c30d55381b6ca9356305f7793929e89373f718950b0248cf31df6
+    - path: research/anabasis022/Witness.lean
+      sha256: f9e8c7ffd028a4e41688840e6b578339c52967e4dc98a3d7c5ebd1621a8b3b31
+    - path: research/anabasis022/check.sh
+      sha256: 74509eade2904e3da118ab4de9e2a597066020461d9956adc54387f73f05e0d7
+    - path: research/anabasis022/reader.py
+      sha256: 26088b7a67fd6a921be2c686824209d4ada590e6accfd6f363908c8909dd7890
+    - path: research/anabasis022/replay.py
+      sha256: 178980c9a68580a924dc5fe5c253c382d574279c87d8eae192f5460f48d76de9
+    - path: research/anabasis022/report.json
+      sha256: 6bd632af66fafce8b5c377748b0467898f59d8ffd039cc705808794e1b723109
+    - path: tests/test_anabasis022.py
+      sha256: 2201077e5a0269587d588b98b916cd5ffc3ebb509da99f905d6de63ff7bc6cf0
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-31'
+  limitation_origin: unknown
+  notes: >-
+    Registration cae91862671e0f761113b0a9cc949cc59ba92099.
+    Freeze 44115569264c272a8608b27e55ad065226050444.
+    Same author across implementations. No external reproduction.
+    Counts from synthetic Python enumeration. No inference about
+    subjective experience or time in physical systems.

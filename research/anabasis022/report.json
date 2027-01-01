@@ -1,0 +1,88 @@
+{
+  "by_archive": {
+    "cases": 134400,
+    "forced_lag": 112640,
+    "geometry_gain": 17280,
+    "geometry_only": 42240,
+    "law": 51840,
+    "local_geometry": 71040,
+    "local_order": 0,
+    "order_without_law": 0,
+    "recording_geometry": 88320,
+    "recording_order": 46080,
+    "register": 101760,
+    "symmetric_geometry": 88320,
+    "symmetric_order": 0
+  },
+  "by_world": {
+    "cases": 506880,
+    "forced_lag": 249600,
+    "geometry_gain": 26880,
+    "geometry_only": 149760,
+    "law": 57600,
+    "local_geometry": 168960,
+    "local_order": 0,
+    "order_without_law": 0,
+    "recording_geometry": 195840,
+    "recording_order": 46080,
+    "register": 218880,
+    "symmetric_geometry": 195840,
+    "symmetric_order": 0
+  },
+  "example_sets": {
+    "geometry_gain": [
+      0,
+      1,
+      2,
+      5,
+      10,
+      20
+    ],
+    "geometry_only": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      9
+    ],
+    "recording_order": [
+      0,
+      1,
+      2,
+      5,
+      6,
+      13
+    ]
+  },
+  "paths_per_archive": {
+    "local": {
+      "2": 71040,
+      "4": 31680,
+      "8": 2880,
+      "12": 6400,
+      "16": 19200,
+      "32": 2880,
+      "48": 320
+    },
+    "recording": {
+      "1": 46080,
+      "2": 63360,
+      "4": 12480,
+      "5": 3840,
+      "8": 3840,
+      "10": 1920,
+      "12": 960,
+      "16": 1920
+    },
+    "symmetric": {
+      "2": 88320,
+      "4": 28800,
+      "6": 3840,
+      "8": 4800,
+      "12": 960,
+      "14": 5760,
+      "16": 1920
+    }
+  }
+}

@@ -1,0 +1,25 @@
+id: H-9338
+class: scientific-hypothesis
+statement: >-
+  ANABASIS-022. Unordered switch snapshots can determine all event
+  separations before they determine an arrow. Some archives force
+  a delayed register over every instantaneous explanation in the
+  specified class and identify a unique directed chronology despite
+  unknown register, source and polarity. Removing the direction of
+  the copying law restores reversal ambiguity.
+stated_by: codex-gpt-6
+status: preregistered
+prereg: [PRE-9338]
+falsification_criteria:
+  - Any mismatch between returned and generating compatible histories or laws.
+  - No archive with exact separations but ambiguous direction, or no unique directed archive requiring delay.
+  - Any unique chronology from symmetric evidence or any uniquely directed archive admitting an instantaneous law.
+open_questions:
+  - What evidence could distinguish a local recording mechanism from a time-reversed preparation without assuming a causal orientation?
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-31'
+  limitation_origin: unknown
+  notes: Symbolic identifiability only. A path hypothesis and physical regularities are supplied.
