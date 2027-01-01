@@ -1,0 +1,49 @@
+id: RES-9336
+prereg: PRE-9336
+status: reported
+outcome: supports
+summary: >-
+  ANABASIS-020. Partial transition inference matched exhaustive
+  enumeration in 640000 evidence cells. Among 4194304 cases an effect
+  was certain without any individually certain time in 1718400. The
+  archive identified 1089536 additional trajectories. In 65536 cases
+  with valid one-step transport, transport recovered 28352 additional
+  trajectories. Of 4128768 invalid cases, 3615744 were rejected.
+  The pulse reader made 334104 false singleton path predictions and
+  66336 wrong definite effect judgments. Zero effect remains possible
+  under pulse transport whenever it really occurred. Hidden state
+  can break attribution. See report.json for all registered counts.
+reproduction:
+  command: bash research/anabasis020/check.sh
+  environment: Python 3.12 standard library and Lean 4.19.0 Std on Linux x86-64.
+  artifacts:
+    - path: research/anabasis020/Evolution.lean
+      sha256: a23868737d338e8789aa74678fb3f73d7256ad9ede5ffa97f152bdb83058ae8b
+    - path: research/anabasis020/README.md
+      sha256: 74f45ad06bfab3b9d992d3ca424f6f4443a9d6efc0f7c53654a28f6c28ebbf1d
+    - path: research/anabasis020/Witnesses.lean
+      sha256: 587df21b7fe468789818e5b6abed554e2279e2c98cb275b1c540a9eab3cd3cc2
+    - path: research/anabasis020/check.sh
+      sha256: 3965c76b177ea875c08b073178ca6323cf7fd21d0fba30cc2fd841937fa3e3d6
+    - path: research/anabasis020/reader.py
+      sha256: 7fe41c3ea56dfe5cd9d2dd5554678291399a733bba05bec0b902dd908ff955fc
+    - path: research/anabasis020/replay.py
+      sha256: ad36643bb949ab4eca49384d60f5426d1490729c93f28ea7b6569e5da58a5dac
+    - path: research/anabasis020/report.json
+      sha256: 7830af04b0d6a451e018ff317f5d1a13f14cc5ce9daaa10ce3128545caa79880
+    - path: tests/test_anabasis020.py
+      sha256: d6ec9fb89b9081fc54db4a107608da9a459359c1a516a60260712571850b0b64
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-31'
+  limitation_origin: unknown
+  notes: >-
+    Registration 0ba61d87cc3c6f854f7d27c03f9d7c9abfbf9157.
+    Freeze fccb9afb57ed7ec7e191d6ccf1cf82170dd10f0f.
+    Same author across implementations. No external reproduction.
+    Exact coverage and verdict asymmetry are additional mathematical
+    results. Synthetic first-access states, stationary natural law
+    and true historical records are supplied assumptions.
