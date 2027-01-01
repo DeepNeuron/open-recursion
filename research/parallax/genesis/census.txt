@@ -1,0 +1,6 @@
+1 {'uniform': 1}
+2 {'disconnected': 1, 'uniform': 3}
+3 {'disconnected': 10, 'uniform': 8, 1: 18}
+4 {'disconnected': 150, 'uniform': 42, 1: 336, 2: 48}
+5 {'disconnected': 3336, 'uniform': 144, 1: 9120, 2: 1800}
+6 {'disconnected': 375, 2: 2760, 'uniform': 480, 3: 360}
