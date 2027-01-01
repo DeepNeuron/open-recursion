@@ -1,0 +1,38 @@
+id: PRE-9339
+hypothesis: H-9339
+risk_class: routine
+risk_class_rationale: Finite static graphs and Lean proofs only.
+design: >-
+  Use every five-element subset of the 32 five-bit profiles. No
+  ordering, time labels, adjacency, register, endpoints or traversal
+  are given. Allow every connected simple undirected graph on the
+  supplied profiles. Minimize the sum over edges of the number of
+  differing features. Return all minimum networks. For each unordered
+  endpoint pair, test whether every minimum network excludes a direct
+  edge. For each other vertex measure the least excess over minimum
+  at which some network connects the pair without using that vertex
+  on their route. It must still connect the whole catalogue. Compare
+  minimum, minimum plus one and unlimited budgets. Compare unit costs
+  to requiring the same unique minimizing line under every strictly
+  positive choice of feature costs. Include a static interpretation
+  and a reversal control.
+metrics:
+  - Counts of distinct catalogues by minimum cost and number of optima. Unique line, unique branch, only lines, only branches and mixed minimizers. Count lines unique at every positive feature weighting.
+  - Endpoint pairs requiring mediation, with and without a common middle. Distribution of excess costs for all endpoint and middle triples, mandatory at minimum, after one extra unit and unbounded.
+analysis_plan: >-
+  Freeze the reader before scoring. Compare a tree search to direct
+  connected graph enumeration, including cycles. Use global feature
+  complements to reduce the panel with exact multiplicities. Check the
+  weight criterion against per-feature edge minima. Exercise relabeling.
+  Prove a structural condition for unavoidable lines, a bypass or
+  mediation criterion and the obstruction to inferring occurrence
+  from static evidence in Lean. No empirical frequencies claimed.
+stop_conditions:
+  - Freeze once. Any registered counterexample refutes. Incomplete panel is inconclusive.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-31'
+  limitation_origin: unknown
+  notes: Same author across methods. Graph cost does not measure time or the likelihood of a process.
