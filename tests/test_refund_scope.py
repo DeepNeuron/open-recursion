@@ -1,10 +1,10 @@
-"""Run with python -m pytest -q calibration/refund_scope."""
+"""Run with python -m pytest -q tests/test_refund_scope.py."""
 
 from dataclasses import replace
 
 import pytest
 
-from refund import Effect, Request, Snapshot, Terms
+from calibration.refund_scope.refund import Effect, Request, Snapshot, Terms
 
 REVIEWED = Terms("order-1", "customer-1", 4200, "USD")
 CURRENT = Snapshot(REVIEWED, Effect.UNPAID)
@@ -46,3 +46,17 @@ def test_wrong_request_and_explicit_denial():
     request.answer("r", 3, True)
     assert not request.dispatch(4, CURRENT)
     assert request.status == "denied"
+
+
+def test_double_tap_before_dispatch_allows_only_one_intent():
+    request = Request("r", REVIEWED, 10)
+    request.answer("r", 1, True)
+    request.answer("r", 2, True)
+    assert [request.dispatch(t, CURRENT) for t in (3, 4)] == [True, False]
+    assert request.status == "dispatched"
+
+
+def test_no_answer_does_not_grant_permission():
+    request = Request("r", REVIEWED, 10)
+    assert not request.dispatch(2, CURRENT)
+    assert request.status == "pending"

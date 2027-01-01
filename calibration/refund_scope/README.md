@@ -27,7 +27,7 @@ the decision is still live. Assume the note is informational and cannot change e
 | Deadline reached before the answer or dispatch | Expire |
 | Duplicate callback | Preserve the first decision and dispatch at most once |
 
-Run `python -m pytest -q calibration/refund_scope` from the repository root.
+Run `python -m pytest -q tests/test_refund_scope.py` from the repository root.
 The tests use synthetic inputs, an integer clock and serial calls. A dispatch is
 an intent to send. The model cannot establish settlement, crash recovery or
 concurrent exclusion. It assumes an authenticated upstream decision and a
