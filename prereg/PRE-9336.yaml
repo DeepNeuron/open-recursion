@@ -1,0 +1,37 @@
+id: PRE-9336
+hypothesis: H-9336
+risk_class: routine
+risk_class_rationale: Finite enumeration of symbolic paths and Lean proofs only.
+design: >-
+  Project the memory search to its first location I,J,X,Y. The start
+  is known. The uninspected branch follows an unknown fixed deterministic
+  map on these four states for four steps. The record gives one genuine
+  pre-inspection outgoing transition at each state in a selected subset.
+  Cross all starts, maps, 16 archive masks and all 256 monitored words
+  of length four. Under unrestricted intervention allow every word.
+  Under a pulse intervention only the first destination is free and the
+  last three steps use the same natural map. Label true pulse cases by
+  this equality on the realized steps. Test both readers on the whole
+  panel. Freeze the reader before simulation. Pass only start, partial
+  record and monitored word. Return exact sets of natural trajectories
+  and time masks of disagreement. Reject inconsistent pulse evidence.
+metrics:
+  - Counts of cases with exact trajectory, exact mask, effect verdict (ever differed), first divergence time and final agreement.
+  - Cases with forced effect but no individually forced time, and cases of divergence then final agreement. Stratify by archive size.
+  - Newly exact natural trajectories from archives versus empty and from pulse transport versus unrestricted on valid pulse cases. Count false singleton trajectories and wrong definite effect verdicts on invalid pulse cases separately from rejections.
+analysis_plan: >-
+  Compare a partial-map reader with full map enumeration using exact
+  multiplicities. Check the sets for every evidence cell. Prove a
+  deterministic path consistency criterion, pulse transport, and a
+  concrete joint versus pointwise separation in Lean. Include witnesses
+  for reconvergence and undetected failure of pulse transport. These
+  are synthetic counts with no prior over real trajectories.
+stop_conditions:
+  - Freeze once before scoring. Any registered counterexample refutes. Incomplete enumeration is inconclusive.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-31'
+  limitation_origin: unknown
+  notes: Complete state, stationarity and nonreactive records are assumptions. Same author across methods.
