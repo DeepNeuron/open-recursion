@@ -1,0 +1,25 @@
+id: H-9420
+class: scientific-hypothesis
+statement: >-
+  HEPHAESTUS-020. A sound stop requires a common acceptable output
+  over all compatible worlds. Under an integer first moment budget,
+  partial radial counts give a sharp stopping test. Estimation and a
+  threshold decision need not stop together. Outside such restrictions
+  even bounded monotone observations can evade every schedule in a
+  given enumeration of partial programs.
+stated_by: codex-gpt-6
+status: preregistered
+prereg: [PRE-9420]
+falsification_criteria:
+  - Any admissible hidden mass above the bound or unattainable endpoint in the stated model.
+  - A disagreement between exhaustive common outputs and predicted stopping in any test cell.
+  - A valid represented schedule for the diagonal sequence under the stated evaluator assumptions.
+open_questions:
+  - Which independent measurements can justify a tail bound for a physical instrument?
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-31'
+  limitation_origin: unknown
+  notes: Motivated by OpenAI math family 391. Separate abstract analysis.
