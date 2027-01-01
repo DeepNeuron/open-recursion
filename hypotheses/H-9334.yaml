@@ -1,0 +1,26 @@
+id: H-9334
+class: scientific-hypothesis
+statement: >-
+  ANABASIS-018. A reader can discover a family of minimal supports
+  for successful delayed action under overwrites. Even all output
+  interventions can leave the actual use of external memory on an
+  intact trial unidentified. Selective non-disruptive delays can
+  distinguish those executions within a specified controller class.
+  An outside contribution can be necessary even if no particular
+  outside site is indispensable.
+stated_by: codex-gpt-6
+status: preregistered
+prereg: [PRE-9334]
+falsification_criteria:
+  - A mismatch in any minimal support or inferred intact read set.
+  - No identical endpoint maps with different external use on the same intact input.
+  - No controller requiring an outside site while allowing each outside site to be absent separately.
+open_questions:
+  - Can a reader detect whether measuring its own access changes its policy?
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-31'
+  limitation_origin: unknown
+  notes: Synthetic delayed action only. No changes to a deployed reader or real records.

@@ -1,0 +1,50 @@
+{
+  "executions": {
+    "access_changes": 284736,
+    "external_use_changes": 20544,
+    "outside_despite_internal_support": 4944,
+    "outside_on_some_trial": 392016,
+    "outside_without_any_failure": 1464,
+    "outside_without_external_failure": 23376,
+    "total": 393216
+  },
+  "support_counts": {
+    "1": 12964,
+    "2": 3024,
+    "3": 384,
+    "4": 12
+  },
+  "tables": {
+    "adaptive_gain": 5478,
+    "ambiguous_access": 16312,
+    "ambiguous_external": 3836,
+    "external_required": 16128,
+    "multiple_supports": 3420,
+    "no_single_failures": 64,
+    "required_without_individual": 768,
+    "total": 16384
+  },
+  "timing_queries": {
+    "0": 1728,
+    "1": 25600,
+    "2": 107712,
+    "3": 190582,
+    "4": 66692,
+    "5": 902
+  },
+  "timing_total": 1084048,
+  "worst_adaptive_vs_fixed": {
+    "0/0": 72,
+    "1/1": 624,
+    "2/2": 2260,
+    "2/3": 264,
+    "3/3": 4856,
+    "3/4": 2442,
+    "3/5": 444,
+    "4/4": 3046,
+    "4/5": 2036,
+    "4/6": 232,
+    "5/5": 48,
+    "5/6": 60
+  }
+}

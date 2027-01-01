@@ -1,0 +1,50 @@
+id: RES-9334
+prereg: PRE-9334
+status: reported
+outcome: supports
+summary: >-
+  ANABASIS-018. Minimal supports agreed on all 16384 tables. On 3420
+  tables there were multiple supports. External protection was required
+  on 16128, including 768 without a particular mandatory external site.
+  Outputs left access sets unresolved on 16312 tables and external use
+  unresolved on 3836. Faithful timing identified both intact read sets
+  in all 393216 executions with 1084048 probes. Worst adaptive depth
+  was five compared with six fixed. Adaptive timing offered no
+  worst-depth gain on 10906 tables. External use changed between goals
+  in 20544 controllers. In 1464 cases every individual flip was harmless
+  despite outside use. Reactive measurement misattributed an execution.
+  Lean established the conditional criteria and impossibility examples.
+  Enumeration and timing costs were checked in Python.
+reproduction:
+  command: bash research/anabasis018/check.sh
+  environment: Python 3.12 standard library and Lean 4.19.0 Std on Linux x86-64.
+  artifacts:
+    - path: research/anabasis018/Boundary.lean
+      sha256: 602348b345df18d2f7ba0299fb8a1379486ac45fa39bd1cb80d3dafe7712ac59
+    - path: research/anabasis018/README.md
+      sha256: b89342377ecf6a0801ea5fa21eb11785964567981b2d1ae541f66b0351969296
+    - path: research/anabasis018/Witnesses.lean
+      sha256: d2d67ca8807b180270ea9c2d28172ed038ea0d90a8fbd252a3440068196518f2
+    - path: research/anabasis018/check.sh
+      sha256: 6371e4cb9c518425999551ec9b474ba99d107e0c5d9f1050a7c255adfbdb5b87
+    - path: research/anabasis018/reader.py
+      sha256: 0d414763c83e24f983665a66d001df05a2dafaf6845ae8cae6d93efcef946569
+    - path: research/anabasis018/replay.py
+      sha256: e822302f57e87f4acfc858cff1b02bab22ce8a828f60c8044d7c3eb1bf5511f8
+    - path: research/anabasis018/report.json
+      sha256: 0be5870e54ae5edd7d81d2dbca2b4b651f0a1572e9f25ddf2af322607284963f
+    - path: tests/test_anabasis018.py
+      sha256: 7b6eea277681046deed00e0754eb804107654586ebf0cb196a5f6c96a71efe72
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2026-12-31'
+  limitation_origin: unknown
+  notes: >-
+    Registration 84ec1197e65874e7092115786b4e9ecf5b9af064.
+    Freeze 84a79509a34f7e2e3c0b0d77b85fd7607ab27d0c.
+    Same author for both implementations. No independent replication.
+    Supplied physical partition, controller class and delay mechanism.
+    No claim of personal identity or a unique boundary across tasks.
