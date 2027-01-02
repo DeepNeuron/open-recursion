@@ -1,0 +1,40 @@
+id: H-8605
+class: scientific-hypothesis
+statement: >-
+  On Math-PARALLAX v1.0 (100 held-out minimal-edit theorem twins = 200 standalone
+  zero-import Lean v4.37.1 propositions across 8 algebraic and number-theoretic
+  families, 100% stalling omega, grind, decide, and |x|<=50 brute force, paired
+  with a 100% disjoint 40-twin / 80-proposition unlabeled stream), a Header-Locked
+  Dual-Sided Recursive Prover-Refuter loop combined with Balanced Replay-Buffer
+  Verifier-Gated Test-Time Training (VG-TTT, 4-bit MLX LoRA on local Apple M5 Max)
+  under an identical <=4 Lean compiler-call cap: (1) achieves 0.0% soundness errors
+  across all Lean-verified verdicts (eliminating single-pass Qwen3-4B's 25.0%
+  false-TRUE hallucinations); (2) beats equal-budget One-Sided Provers by >=15 pp
+  on both Qwen3-4B and Goedel-8B; (3) shatters Mathlib Dependency Lock-In on frozen
+  specialist provers (Kimina-Prover-1.7B and Goedel-Prover-V2-8B) that score 0.0%
+  frozen in standalone Lean v4.37.1, lifting both cleanly above 30% and curing
+  modular replay-buffer forgetting; and (4) establishes monotonic 1.7B -> 4B -> 8B
+  certified accuracy, full-twin resolution, and verifier-call efficiency scaling.
+stated_by: ryan-bethencourt
+status: preregistered
+falsification_criteria:
+  - Any Lean-verified arm produces >0 soundness errors (accepting a proof of P_false or a refutation of P_true) across all held-out propositions.
+  - Under the identical <=4 Lean compiler-call cap, Balanced VG-TTT Dual-Sided fails to beat equal-budget One-Sided Prover by >=15 pp on Qwen3-4B or Goedel-8B.
+  - Balanced Replay-Buffer VG-TTT fails to lift frozen standalone-Lean-locked specialist provers (Kimina-1.7B, Goedel-8B) from 0.0% to >=30% certified accuracy, or fails to beat Frozen 8-Shot Dual-Sided on Qwen3-4B while preserving modular proofs.
+  - Balanced VG-TTT Dual-Sided fails to clear >=55% certified accuracy and >=40/100 full twins at 8B scale (pre-locked Gate 5 frontier criterion).
+open_questions:
+  - Can a small local neural-symbolic witness proposer (e.g., Tonelli-Shanks / quadratic-residue search or small-LLM scratchpad) unlock large-prime modular root refutations (p in 113..163) and bilinear Diophantine witnesses at <=8B?
+  - Does Dual-Sided Prover-Refuter + Balanced VG-TTT transfer to larger open-weight provers (14B-32B) and research-grade Mathlib/Hexagon conjectures?
+prereg: [PRE-8605]
+provenance:
+  author: ryan-bethencourt
+  requested_by: ryan-bethencourt
+  model_version: Antigravity (Gemini)
+  date: "2027-01-02"
+  limitation_origin: declared-constraint
+  notes: >-
+    Published Paper 2 (Zenodo DOI 10.5281/zenodo.25897813, Hexagon
+    hexagon:2701.01666). Extends PARALLAX matched-twin abstention from mazes
+    (v1.3), Sudoku (v1.2/v3), and 2D rockets (v2) to standalone zero-import
+    Lean v4.37.1 formal mathematics. Preserves the full 4-run local preregistered
+    denominator (PRE-NANO-026, 027, 027b, 028).
