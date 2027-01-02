@@ -80,3 +80,15 @@ def test_anticipation_and_recall_are_separate_channels():
     for a, b in product((False, True), repeat=2):
         original, retained = (False, *slots, False), (a, *slots, b)
         assert (original == retained) == (not a and not b)
+
+
+def test_two_obstructions_explain_all_720_sequences():
+    # Post hoc prediction, checked without assuming relabeling invariance.
+    for q in permutations(policy.PAIRS):
+        star = bool(set(q[0]) & set(q[1]) & set(q[2]))
+        disjoint = set(q[4]).isdisjoint(q[5])
+        predicted = not (star or disjoint)
+        unlimited = policy.plan(q, 5)
+        assert any(unlimited(63 ^ (1 << i)) is not None for i in range(6)) == predicted, q
+        # A single calendar (steps 2 through 6) attains the same boundary.
+        assert (policy.plan(q, 3)(0b111110) is not None) == predicted, q

@@ -26,7 +26,7 @@ reproduction:
     - path: research/hephaestus027/Online.lean
       sha256: 667306a476a5caeae3eba8efcc13a361e517198eac67ece7a4d063380a784217
     - path: research/hephaestus027/README.md
-      sha256: 7279671808879b6600912097b973001c4ac5a2d44925f75d6c34d76a7d39f508
+      sha256: ba46d9287c2f65b944d1043133e432a64ca6723853cb927581b11bc69bc8a24b
     - path: research/hephaestus027/challenges.py
       sha256: 5dbf79bf8709fd445d2d54fff2300a5a22552774b5136e4b0763f9d92a761b61
     - path: research/hephaestus027/check.sh
@@ -42,7 +42,7 @@ reproduction:
     - path: research/hephaestus027/study.py
       sha256: fb92ffa3bd57fc447bca8fb5be926f1c0d931f45d584404ee08f86c6ff52785b
     - path: tests/test_hephaestus027.py
-      sha256: 9ca265300c90ca9f5c49be906894a9aabb1a8fff2173d5810a9db3499d3121f6
+      sha256: d37fd388990d88234a1d037e6b3f69527899561c1681469c186c2b5d69a37226
 deviations_from_prereg: []
 provenance:
   author: codex-gpt-6
