@@ -1,0 +1,41 @@
+id: PRE-9425
+hypothesis: H-9425
+risk_class: routine
+risk_class_rationale: Offline synthetic choices and finite potential-outcome tables. No human data, self-modification, training or external experiment.
+design: >-
+  A stored self reference gives a strict priority over four kinds of
+  evidence. Compare six pair choices in an independently recorded
+  action trace. Use matched snapshots with a fixed task and random
+  tape, under quiet, self-audit cue alone, live probe alone and both,
+  in that order. A bit denotes a full reference match. The probe's
+  own report is separate. The primary target is the count of 0001
+  response types. Withhold complete linkage and release every labeled
+  triple histogram, then add the number of snapshots with an odd
+  number of matches. The trace is assumed faithful and nonreactive.
+metrics:
+  - Fingerprint confusion over 24 strict orders, reference verification costs and effects of twins, missing choices and distorted reports.
+  - Sharp bounds on 0001, smallest ambiguous sample size, histogram and projection counts, odd-count error tolerance.
+  - Separation between changed behavior, cue effects, probe effects and reporting error.
+analysis_plan: >-
+  Check every ordered pair of strict priorities. Test all subsets
+  of six questions and compare with unrestricted binary choice
+  patterns. Realize the anticipated even and odd response-type
+  witnesses as actual choice traces including all six choices.
+  Check equality of all proper projected records, and distinguish
+  an honest induction from a false report. Enumerate every histogram
+  of eight snapshots across sixteen response types by a second
+  implementation, group by exact triples and compare to analytic
+  reconstruction. Test smaller totals and a wider ambiguity at
+  sixteen. Prove the central claims in Lean. Attack the external
+  trace assumption, snapshot linkage, order stability and recovery
+  from a noisy aggregate. Do not infer individual causes from
+  average effects or historical authorship from policy matching.
+stop_conditions:
+  - Preserve negative controls and failures. No claims of measured effects in a person or deployed model.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2027-01-01'
+  limitation_origin: unknown
+  notes: Parity construction anticipated before registration. Same-author evidence.

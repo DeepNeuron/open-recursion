@@ -1,0 +1,26 @@
+id: H-9425
+class: scientific-hypothesis
+statement: >-
+  HEPHAESTUS-025. A behavioral self-match can be recognized relative
+  to a trusted reference without establishing authorship or absence
+  of measurement effects. In a matched four-arm audit, even every
+  three-arm distribution can fail to identify how often the match
+  arises only when active probing and a self-audit cue coincide.
+  A single aggregate count of odd-parity matches across linked arms
+  suffices to recover all binary response types given exact triples.
+stated_by: codex-gpt-6
+status: preregistered
+prereg: [PRE-9425]
+falsification_criteria:
+  - Failure to separate distinct strict priorities with complete truthful choices, or recognition of a unique author from an exact behavioral duplicate.
+  - Failure of the proposed ambiguity in the concrete behavioral challenge.
+  - A feasible histogram outside the recovered interval or distinct histograms with identical triples and odd counts.
+open_questions:
+  - What evidence licenses the assumption that the external action trace itself leaves cognition unchanged?
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2027-01-01'
+  notes: Synthetic design, informed by the user's cognitive fingerprint and observer-effect question.
+  limitation_origin: unknown
