@@ -1,0 +1,91 @@
+id: RES-8605
+prereg: PRE-8605
+outcome: inconclusive
+status: reported
+summary: >-
+  4 of 5 pre-locked gates PASSED decisively across three 4-bit MLX models
+  (Kimina-Prover-1.7B, Qwen3-4B-Instruct, Goedel-Prover-V2-8B) on Math-PARALLAX
+  v1.0 (100 held-out minimal-edit theorem twins = 200 standalone zero-import
+  Lean v4.37.1 propositions across 8 families, 100% stalling omega/grind/decide
+  and |x|<=50 brute force, plus a 100% disjoint 40-twin / 80-proposition
+  unlabeled stream), with Gate 5 passing total certified accuracy (59.0% >= 55%)
+  but finishing at 34/100 vs the pre-locked 40/100 full-twin target (hence
+  recorded strictly as inconclusive):
+  - Gate 1 PASS (Zero Soundness Errors): 0/1,600 (0.0%) soundness errors across
+    all 8 evaluated Lean-verified arms (0/1,400 across the 7 primary table arms),
+    contrasting sharply with Single-Pass Qwen3-4B's 25.0% (25/100) false-TRUE
+    hallucination rate on subtly false twins (76.5% informal accuracy, 0 formal
+    certificates).
+  - Gate 2 PASS (Equal-Budget Dual-Sided Dominance): Under the identical <=4
+    Lean-call cap, Dual-Sided Prover-Refuter beat One-Sided Prover by +21.5 pp
+    on Qwen3-4B (52.0% vs 30.5%, 2.66 vs 3.10 avg calls) and by +27.0 pp on
+    Goedel-8B (59.0% vs 32.0%: matching all 64/100 P_true proofs with zero loss
+    while adding 54/100 refutations at 18% fewer Lean calls, 2.50 vs 3.04).
+  - Gate 3 PASS (Balanced Replay-Buffer Cures Forgetting): 61.2s of Balanced
+    VG-TTT LoRA lifted Qwen3-4B from 45.5% (17/100 twins) to 52.0% (27/100
+    twins), curing PRE-NANO-027b's modular forgetting (0% -> 92.9% modqr, 100%
+    oblong preserved).
+  - Gate 4 PASS (Shattering Mathlib Dependency Lock-In): Frozen specialist
+    provers scored 0.0% (0/200, 4.00 avg calls) in standalone Lean v4.37.1 even
+    with 16 in-context examples; 36.0s of Balanced VG-TTT LoRA lifted
+    Kimina-1.7B 0.0% -> 35.0% (70/200, 11/100 full twins, 3.08 calls) and
+    129.2s lifted Goedel-8B 0.0% -> 59.0% (118/200, 34/100 full twins, 2.50
+    calls).
+  - Monotonic 1.7B -> 4B -> 8B Scaling: Certified accuracy climbs 35.0% ->
+    52.0% -> 59.0%, full twins climb 11 -> 27 -> 34/100, proved P_true climbs
+    43 -> 60 -> 64/100, refuted ¬P_false climbs 27 -> 44 -> 54/100, and average
+    Lean calls drop 3.08 -> 2.66 -> 2.50.
+  - Gate 5 MISS (Honest Open Frontier): Large-prime modular quadratic/oblong
+    root-finding (>50 mod p in 113..163, 0/26 refutations) and bilinear
+    Diophantine witnesses (0/12 refutations) remained unsolved at 4-bit <=8B,
+    capping full-twin resolution at 34/100 vs 40/100.
+  - Full 4-run local denominator preserved honestly: PRE-NANO-026 (24-twin
+    pilot, 1/4 gates), PRE-NANO-027 (aggressive 60-step lr=1.5e-4 LoRA overfit
+    collapse to 0/38 stream receipts, falsified negative), PRE-NANO-027b (19.2s
+    gentle LoRA, 5/5 gates passed), and PRE-NANO-028 / PRE-8605 (4/5 gates).
+reproduction:
+  command: cd research/nano-recursion/v4-math-parallax && python3 verify_math_parallax.py
+  environment: Offline audit uses Python 3 stdlib only (optional --lean flag checks live Lean v4.37.1). Full 4-bit MLX LoRA VG-TTT and evaluation ran on Apple M5 Max (48 GB), macOS, Python 3.11, MLX, Lean v4.37.1 standalone.
+  artifacts:
+    - path: research/nano-recursion/v4-math-parallax/README.md
+      sha256: 277fb9a78595f8ac171c516d3cfd7074c8f9a7f66d9bfeced9e64372012ed57e
+    - path: research/nano-recursion/v4-math-parallax/verify_math_parallax.py
+      sha256: 02eded47983b1eddfa0cd98d39b37c4430c8bc985da9665d99e6dce31b18a978
+    - path: research/nano-recursion/v4-math-parallax/build_benchmark_v1_0.py
+      sha256: c77b9c72aefc79f15d2f0b40cd59e102aa43914fefb7166ab73cb78de4f92ca1
+    - path: research/nano-recursion/v4-math-parallax/math_parallax_v1_0_test.json
+      sha256: f082b6785b97c936c7f18a016648dc25137c278c59105280489085aeeaf08166
+    - path: research/nano-recursion/v4-math-parallax/math_parallax_v1_0_stream.json
+      sha256: 2967e0554cad1848164821a252f0187171e1e2dd04fd294b62e20e1d9909db80
+    - path: research/nano-recursion/v4-math-parallax/v1_0_common.py
+      sha256: 32d4829a9dd01589a72a9572a93e92ff7a06bc709a651f47c1ba4eeca6b2fc0e
+    - path: research/nano-recursion/v4-math-parallax/run_v1_0_qwen4b.py
+      sha256: 715dfc4cf5f2645688b01a6bd4dddaaf76e6317b03e74a2c5608f31bdeaee5e6
+    - path: research/nano-recursion/v4-math-parallax/run_v1_0_specialists.py
+      sha256: eb016b7701e6a42169d5746f123eff56efd0975c6e76d9e284a9d42c796cab5f
+    - path: research/nano-recursion/v4-math-parallax/summary_qwen4b_v1_0.json
+      sha256: 0de1f5d144d9e5cfe62f403a2d1cbeff58c2d1f3b05c1876f8bb35ca6666c1ab
+    - path: research/nano-recursion/v4-math-parallax/summary_kimina_1_7b_v1_0.json
+      sha256: 21cbdf9241bc32237a286155ffc057491582eee4d0bd8c323192bbfb04bd1f2a
+    - path: research/nano-recursion/v4-math-parallax/summary_goedel_8b_v1_0.json
+      sha256: c568ca409c34f57cfc73987dd71ba5d1dbfc5dbaa0e36f2cf4b2b53c24a1b793
+    - path: research/nano-recursion/v4-math-parallax/summary_specialists_v1_0.json
+      sha256: f717b1431bee844dc01a6bbf28d5cd93b1779f1d520636ad18221758cd56cb24
+    - path: research/nano-recursion/v4-math-parallax/fig1_scaling_mathlib_unlock.png
+      sha256: 06b26e3213ee15951a45ab8470c11e3b6554ba1b0266a71a6813bca82f4f5761
+    - path: research/nano-recursion/v4-math-parallax/fig2_family_heatmap.png
+      sha256: fcd08eccb06245188f38656114a34bc801fbfe2a3dfd6052cfbc3d6fc1427253
+    - path: research/nano-recursion/v4-math-parallax/fig3_replay_ablation.png
+      sha256: 203e5172b35aaf21dc228ea8b3eaf473b35656a0c97d459956a332a7222792d9
+deviations_from_prereg: []
+provenance:
+  author: ryan-bethencourt
+  requested_by: ryan-bethencourt
+  model_version: Antigravity (Gemini)
+  date: "2027-01-02"
+  limitation_origin: declared-constraint
+  notes: >-
+    Published Paper 2 (Zenodo DOI https://doi.org/10.5281/zenodo.25897813,
+    Hexagon hexagon:2701.01666). Companion Paper 1 at
+    https://doi.org/10.5281/zenodo.25881492. Full repo and raw per-proposition
+    logs at https://github.com/rbethencourt/nano-recursion.

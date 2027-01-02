@@ -1,0 +1,53 @@
+id: PRE-8605
+hypothesis: H-8605
+risk_class: routine
+risk_class_rationale: >-
+  Local offline Lean v4.37.1 benchmark certification, 4-bit MLX LoRA test-time
+  training on an unlabeled synthetic proposition stream, and offline audit on
+  local Apple Silicon hardware. No external actions or deployment.
+design: >-
+  Construct Math-PARALLAX v1.0 using build_benchmark_v1_0.py: 100 held-out
+  minimal-edit theorem twins (200 standalone zero-import Lean v4.37.1
+  propositions across 8 families) and a 100% disjoint 40-twin (80-proposition)
+  unlabeled adaptation stream, verifying via Lean v4.37.1 that 100% of twins
+  are formally valid and stall omega, grind, decide, and |x|<=50 brute force.
+  Evaluate three 4-bit MLX models (Kimina-Prover-Distill-1.7B, Qwen3-4B-Instruct,
+  Goedel-Prover-V2-8B) under an identical <=4 Lean compiler-call budget across:
+  (1) Single-Pass informal baseline on Qwen3-4B (no Lean);
+  (2) Frozen 8-Shot Header-Locked Dual-Sided Prover-Refuter on all three models;
+  (3) Balanced Replay-Buffer VG-TTT (gentle 4-layer MLX LoRA at lr=3e-5 with
+  --mask-prompt combining 16x2 tiny <=5 syntax anchors + zero-label Lean-verified
+  self-play receipts from the disjoint 80-prop stream) evaluated under both
+  One-Sided Prover-Only and Dual-Sided Prover-Refuter modes.
+  Preserve the complete local preregistered ladder (PRE-NANO-026 v0.1 pilot,
+  PRE-NANO-027 aggressive-LoRA negative control, PRE-NANO-027b gentle VG-TTT
+  5/5 pass, and PRE-NANO-028 v1.0 3-model scaling study). Verify offline via
+  zero-dependency verify_math_parallax.py.
+metrics:
+  - Total soundness errors across all Lean-verified verdicts (must be 0).
+  - Single-pass Qwen3-4B informal accuracy vs false-TRUE hallucination rate on P_false.
+  - Per-arm certified accuracy (Proved P_true + Refuted ¬P_false out of 200), full-twin mechanical resolution (out of 100), per-family breakdown across all 8 families, and average Lean compiler calls (<=4 cap).
+  - Monotonic scaling across 1.7B -> 4B -> 8B under Balanced VG-TTT Dual-Sided.
+analysis_plan: >-
+  Run verify_math_parallax.py offline to verify 0% test/stream overlap, 100%
+  anti-shortcut certification flags, exact family-to-total arithmetic across all
+  arms, 0 soundness errors, equal-budget Dual-Sided vs One-Sided gains, and
+  monotonic 1.7B -> 4B -> 8B scaling. Check all 5 pre-locked gates honestly:
+  Gate 1 (0 soundness errors), Gate 2 (Qwen3-4B Dual beats One-Sided by >=15 pp),
+  Gate 3 (Qwen3-4B Balanced VG-TTT beats Frozen 8-Shot & preserves modular proofs),
+  Gate 4 (Kimina-1.7B and Goedel-8B break Mathlib Lock-In from 0% to >=30%), and
+  Gate 5 (Goedel-8B clears >=55% certified accuracy AND >=40/100 full twins).
+evaluation_data_sha256: f082b6785b97c936c7f18a016648dc25137c278c59105280489085aeeaf08166
+stop_conditions:
+  - Halt and log a negative control immediately if any Lean-verified arm produces a soundness error or if LoRA warmup collapses self-play receipts to 0/N (as triggered and logged honestly in local run PRE-NANO-027).
+  - Record outcome as inconclusive if any pre-locked gate (including Gate 5's 40/100 full-twin threshold) misses, preserving all per-family failures transparently.
+provenance:
+  author: ryan-bethencourt
+  requested_by: ryan-bethencourt
+  model_version: Antigravity (Gemini)
+  date: "2027-01-02"
+  limitation_origin: declared-constraint
+  notes: >-
+    Matches local preregistered protocol PRE-NANO-028 (and companion runs
+    PRE-NANO-026, 027, 027b) archived in https://github.com/rbethencourt/nano-recursion
+    and published as Paper 2 (https://doi.org/10.5281/zenodo.25897813).

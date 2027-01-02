@@ -1,0 +1,198 @@
+{
+  "prereg": "PRE-NANO-028 (Part A: Qwen3-4B)",
+  "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+  "n_twins": 100,
+  "n_propositions": 200,
+  "stream_r1_receipts": "35/80",
+  "stream_r2_new_receipts": 7,
+  "stream_total_receipts": "42/80",
+  "lora_r1_sec": 32.0,
+  "lora_r2_sec": 29.2,
+  "arm1_single_pass": {
+    "overall_informal_acc": 0.765,
+    "false_true_hallucination_rate": 0.25,
+    "false_true_count": "25/100",
+    "false_neg_count": "10/100",
+    "total_false_claims_rate": 0.175,
+    "full_twins_informal": "61/100",
+    "certified_verdicts": 0
+  },
+  "arm2_frozen_8shot_dual": {
+    "proved_true": "46/100",
+    "refuted_false": "45/100",
+    "total_certified": "91/200",
+    "total_certified_acc": 0.455,
+    "full_twins_resolved": "17/100",
+    "soundness_errors": 0,
+    "avg_lean_calls": 2.86,
+    "by_family": {
+      "bilinear_diophantine": {
+        "n_twins": 12,
+        "proved": 3,
+        "refuted": 0,
+        "full_twins": 0
+      },
+      "modular_quadratic_residue": {
+        "n_twins": 14,
+        "proved": 14,
+        "refuted": 0,
+        "full_twins": 0
+      },
+      "oblong_modular_residue": {
+        "n_twins": 12,
+        "proved": 12,
+        "refuted": 0,
+        "full_twins": 0
+      },
+      "perfect_square_barrier": {
+        "n_twins": 12,
+        "proved": 0,
+        "refuted": 11,
+        "full_twins": 0
+      },
+      "quadratic_completion": {
+        "n_twins": 14,
+        "proved": 6,
+        "refuted": 14,
+        "full_twins": 6
+      },
+      "scaled_quadratic_bound": {
+        "n_twins": 12,
+        "proved": 0,
+        "refuted": 2,
+        "full_twins": 0
+      },
+      "shifted_cube_barrier": {
+        "n_twins": 12,
+        "proved": 0,
+        "refuted": 6,
+        "full_twins": 0
+      },
+      "two_var_sum_of_squares": {
+        "n_twins": 12,
+        "proved": 11,
+        "refuted": 12,
+        "full_twins": 11
+      }
+    }
+  },
+  "arm3_vgttt_one_sided": {
+    "proved_true": "61/100",
+    "refuted_false": "0/100",
+    "total_certified": "61/200",
+    "total_certified_acc": 0.305,
+    "full_twins_resolved": "0/100",
+    "soundness_errors": 0,
+    "avg_lean_calls": 3.1,
+    "by_family": {
+      "bilinear_diophantine": {
+        "n_twins": 12,
+        "proved": 2,
+        "refuted": 0,
+        "full_twins": 0
+      },
+      "modular_quadratic_residue": {
+        "n_twins": 14,
+        "proved": 14,
+        "refuted": 0,
+        "full_twins": 0
+      },
+      "oblong_modular_residue": {
+        "n_twins": 12,
+        "proved": 12,
+        "refuted": 0,
+        "full_twins": 0
+      },
+      "perfect_square_barrier": {
+        "n_twins": 12,
+        "proved": 0,
+        "refuted": 0,
+        "full_twins": 0
+      },
+      "quadratic_completion": {
+        "n_twins": 14,
+        "proved": 14,
+        "refuted": 0,
+        "full_twins": 0
+      },
+      "scaled_quadratic_bound": {
+        "n_twins": 12,
+        "proved": 7,
+        "refuted": 0,
+        "full_twins": 0
+      },
+      "shifted_cube_barrier": {
+        "n_twins": 12,
+        "proved": 0,
+        "refuted": 0,
+        "full_twins": 0
+      },
+      "two_var_sum_of_squares": {
+        "n_twins": 12,
+        "proved": 12,
+        "refuted": 0,
+        "full_twins": 0
+      }
+    }
+  },
+  "arm4_vgttt_dual": {
+    "proved_true": "60/100",
+    "refuted_false": "44/100",
+    "total_certified": "104/200",
+    "total_certified_acc": 0.52,
+    "full_twins_resolved": "27/100",
+    "soundness_errors": 0,
+    "avg_lean_calls": 2.66,
+    "by_family": {
+      "bilinear_diophantine": {
+        "n_twins": 12,
+        "proved": 2,
+        "refuted": 0,
+        "full_twins": 0
+      },
+      "modular_quadratic_residue": {
+        "n_twins": 14,
+        "proved": 13,
+        "refuted": 0,
+        "full_twins": 0
+      },
+      "oblong_modular_residue": {
+        "n_twins": 12,
+        "proved": 12,
+        "refuted": 0,
+        "full_twins": 0
+      },
+      "perfect_square_barrier": {
+        "n_twins": 12,
+        "proved": 0,
+        "refuted": 11,
+        "full_twins": 0
+      },
+      "quadratic_completion": {
+        "n_twins": 14,
+        "proved": 14,
+        "refuted": 14,
+        "full_twins": 14
+      },
+      "scaled_quadratic_bound": {
+        "n_twins": 12,
+        "proved": 7,
+        "refuted": 1,
+        "full_twins": 1
+      },
+      "shifted_cube_barrier": {
+        "n_twins": 12,
+        "proved": 0,
+        "refuted": 6,
+        "full_twins": 0
+      },
+      "two_var_sum_of_squares": {
+        "n_twins": 12,
+        "proved": 12,
+        "refuted": 12,
+        "full_twins": 12
+      }
+    }
+  },
+  "total_wall_sec": 3968.6
+}
