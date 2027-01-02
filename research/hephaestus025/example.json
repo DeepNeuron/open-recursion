@@ -1,0 +1,8 @@
+{
+  "reference": ["counterexample", "counterexample", "counterexample", "replication", "replication", "base rate"],
+  "quiet": ["replication", "counterexample", "counterexample", "replication", "replication", "base rate"],
+  "cue": ["replication", "counterexample", "counterexample", "replication", "replication", "base rate"],
+  "probe": ["replication", "counterexample", "counterexample", "replication", "replication", "base rate"],
+  "both": ["counterexample", "counterexample", "counterexample", "replication", "replication", "base rate"],
+  "reported": true
+}

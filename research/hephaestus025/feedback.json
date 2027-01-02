@@ -1,0 +1,17 @@
+{
+  "candidate_baselines_per_positive": [
+    5
+  ],
+  "changed_choices": {
+    "0": 24,
+    "1": 264,
+    "2": 264,
+    "3": 24
+  },
+  "response_types": {
+    "0000": 456,
+    "0001": 96,
+    "1111": 24
+  },
+  "reversed_template": "1110"
+}
