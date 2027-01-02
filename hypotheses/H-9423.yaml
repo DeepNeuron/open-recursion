@@ -1,0 +1,25 @@
+id: H-9423
+class: scientific-hypothesis
+statement: >-
+  HEPHAESTUS-023. A learner given only an old transition system
+  and a calibrated sensor can synthesize nonempty control words
+  and observables that expose departures invisible to each button
+  alone. With independent response rows, omitted transition mass
+  is observable in expectation. Several partial controls can exclude
+  all stationary departures that any reachable control can exclude.
+stated_by: codex-gpt-6
+status: preregistered
+prereg: [PRE-9423]
+falsification_criteria:
+  - A response weight outside the common old face that evades every synthesized witness with the declared stable output and calibration.
+  - Any null row giving positive expected gain, any cheaper complete suite under the same operation costs or a mismatch with an independent replay.
+  - No nontrivial separation from the primitive controls in the registered ensemble.
+open_questions:
+  - What experimental resources can establish that a hidden source is insensitive to the chosen controls?
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2027-01-01'
+  limitation_origin: unknown
+  notes: Design following HEPHAESTUS-022. Same-author evidence.

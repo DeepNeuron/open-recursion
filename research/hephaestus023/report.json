@@ -1,0 +1,80 @@
+{
+  "budgets": {
+    "3": 1,
+    "4": 9,
+    "5": 7,
+    "6": 11,
+    "7": 3,
+    "8": 1
+  },
+  "cheaper_suites_checked": 28192,
+  "examples": {
+    "0": {
+      "adaptive_escape": false,
+      "cheaper_replays": 682,
+      "cost": 6,
+      "escapes": {},
+      "exposures": 150,
+      "min_total_gain": "15/128",
+      "pair_checks": 9,
+      "single_cost": 6,
+      "words": 1
+    },
+    "2": {
+      "adaptive_escape": true,
+      "cheaper_replays": 682,
+      "cost": 6,
+      "escapes": {
+        "AA": [
+          0,
+          1
+        ],
+        "AB": [
+          0,
+          1
+        ],
+        "BA": [
+          0,
+          2
+        ]
+      },
+      "exposures": 150,
+      "min_total_gain": "15/128",
+      "pair_checks": 27,
+      "single_cost": 9,
+      "words": 3
+    },
+    "30": {
+      "adaptive_escape": true,
+      "cheaper_replays": 2730,
+      "cost": 7,
+      "escapes": {
+        "AAA": [
+          0,
+          1
+        ],
+        "AAAA": [
+          0,
+          2
+        ]
+      },
+      "exposures": 150,
+      "min_total_gain": "15/128",
+      "pair_checks": 18,
+      "single_cost": 11,
+      "words": 2
+    }
+  },
+  "machines": 32,
+  "positive_redraws": 4800,
+  "raw_transition_checks": 405,
+  "redraw_checks": 4896,
+  "strict_savings_at_overhead": {
+    "0": 12,
+    "1": 5,
+    "2": 2,
+    "3": 1,
+    "4": 0
+  },
+  "word_dependent_escapes": 12
+}

@@ -1,0 +1,39 @@
+{
+  "alias_collisions": [
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      0
+    ]
+  ],
+  "primary": {
+    "alternative_mean": "1/2",
+    "alternative_variance": "8245/16",
+    "false_alarm_upper": "609/15625",
+    "miss_upper": "1649/50000",
+    "old_second": "609",
+    "threshold": "1/4",
+    "trials": 250000
+  },
+  "seed2": {
+    "AA": [
+      1,
+      0,
+      2
+    ],
+    "AB": [
+      0,
+      2,
+      1
+    ],
+    "BA": [
+      2,
+      0,
+      1
+    ]
+  },
+  "uniform_marginal_escapes": 12
+}
