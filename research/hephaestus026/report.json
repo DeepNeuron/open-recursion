@@ -1,0 +1,148 @@
+{
+  "archives": 5244,
+  "attacks": {
+    "ambiguous_masks": [
+      4,
+      8,
+      12,
+      16,
+      20,
+      24,
+      28
+    ],
+    "cancellation": {
+      "always": [
+        70,
+        66,
+        62,
+        58
+      ],
+      "exposure": [
+        4,
+        -4,
+        0,
+        0
+      ],
+      "exposure_order_change": true,
+      "natural": [
+        -4,
+        4,
+        0,
+        0
+      ],
+      "natural_order_change": true,
+      "never": [
+        66,
+        70,
+        62,
+        58
+      ],
+      "observed": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "start": [
+        70,
+        66,
+        62,
+        58
+      ]
+    },
+    "cubic_suspects": [
+      8,
+      16,
+      24
+    ],
+    "distances": [
+      4,
+      3
+    ],
+    "rank_only_quiet": [
+      [
+        84,
+        80,
+        55,
+        37
+      ],
+      [
+        80,
+        84,
+        55,
+        37
+      ]
+    ],
+    "same_exposed_different_quiet": [
+      [
+        66,
+        70,
+        62,
+        58
+      ],
+      [
+        70,
+        66,
+        62,
+        58
+      ]
+    ]
+  },
+  "counts": {
+    "exposure": 64,
+    "exposure_order": 48,
+    "hidden_by_order": 16,
+    "masked": 0,
+    "masked_order": 5,
+    "natural": 63,
+    "natural_order": 27
+  },
+  "interpolation_bases": 62,
+  "machines": 64,
+  "seed0": {
+    "always": [
+      66,
+      65,
+      62,
+      63
+    ],
+    "exposure": [
+      -2,
+      -3,
+      -1,
+      6
+    ],
+    "exposure_order_change": true,
+    "natural": [
+      -2,
+      2,
+      1,
+      -1
+    ],
+    "natural_order_change": true,
+    "never": [
+      68,
+      68,
+      63,
+      57
+    ],
+    "observed": [
+      -4,
+      -1,
+      0,
+      5
+    ],
+    "start": [
+      70,
+      66,
+      62,
+      58
+    ]
+  },
+  "tests": {
+    "0": 64,
+    "1": 94,
+    "2": 528,
+    "3": 4558
+  }
+}

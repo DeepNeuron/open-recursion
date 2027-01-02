@@ -1,0 +1,66 @@
+id: RES-9426
+prereg: PRE-9426
+status: reported
+outcome: supports
+summary: >-
+  Paired differences and separate exact interpolation recovered
+  the withheld endpoint in 5244 archives from 64 machines. The
+  first reader also recovered all schedules and corrupted locations.
+  63 machines changed naturally and all 64 had a net allocation
+  effect. In 16 cases ranks missed the effect. Five returned to
+  the starting rank despite a different quiet rank. No sampled
+  cancellation was exact at the count level. Constructed cases
+  establish exact cancellation, ambiguity at four errors, failure
+  with a cubic effect, rank-only ambiguity and nonidentification
+  with a persistent first-review shift. Without the interaction
+  assumption at least 26 of the 31 primary schedules must change
+  the endpoint given matched histories and at most three bad rows.
+  Primary persistent shifts of three or six redirected requests
+  can respectively erase the inferred natural or exposure contrast.
+reproduction:
+  command: bash research/hephaestus026/check.sh
+  environment: Linux x86-64, Lean 4.19.0 Init, Python 3.12.16, pytest 9.2.0.
+  artifacts:
+    - path: research/hephaestus026/Attacks.lean
+      sha256: 409f2e0f5603f28ad07a840480ac7bbafbb8bd67a2f2c142b001a94c1a698596
+    - path: research/hephaestus026/Distance.lean
+      sha256: b24fd06f69c6dd95758a9a48c23f1fb04a3ca8c2cb2136b6b118c5af1e648279
+    - path: research/hephaestus026/Missing.lean
+      sha256: 36542c29b469f42e5df7576f6baa77c5c93d43543d5a9fe3f6382e11606640f3
+    - path: research/hephaestus026/README.md
+      sha256: 6656804d4ac7b33080b286985939121e73d1601c343189279f93d26d1a533d39
+    - path: research/hephaestus026/Sensitivity.lean
+      sha256: 6032db386904f8d9fc85d6c71c4e03a587a34397df36c16e022ee29d69cae3d6
+    - path: research/hephaestus026/audit.py
+      sha256: a16710bf454fba474a4a531653c3e551dc8b465adca16210598ad0e852613105
+    - path: research/hephaestus026/check.sh
+      sha256: c4f107b5ed0ceaec6d603d1a543e7db938c7ea0ed5be722cade0420e87b2c8e1
+    - path: research/hephaestus026/interpolate.py
+      sha256: 06445eb859395436ca0ece1ab98762d5340ace9956281a6e901aabfd21ef4952
+    - path: research/hephaestus026/lock.json
+      sha256: 0e94e44c1bb5a90d5fb6ec3dbc7add283672e45f1ad24a578203e7bc8888889f
+    - path: research/hephaestus026/machines.py
+      sha256: 4dc77abbd983453f00fe216497ca23aa0fe90614b35a61f4a0a4057de7088af2
+    - path: research/hephaestus026/recover.py
+      sha256: d32d41cfd9bd3677e450d7d73f563a2e6da763d10f79ec705a3fd4d88fdcf12a
+    - path: research/hephaestus026/report.json
+      sha256: 64d622314aa2538db5294062c7024ba2b6f98c67c104c769e187603d5402d90b
+    - path: research/hephaestus026/sensitivity.json
+      sha256: e2ebe6dabaaca91a089633dc65bd111b8ce073fab40233721e0026080d23f166
+    - path: research/hephaestus026/sensitivity.py
+      sha256: 7b07b7f1b5ce5eadca76a8295703e154e5c29dc131c5980d384e57b4d9e24f9a
+    - path: tests/test_hephaestus026.py
+      sha256: 5029c016eac6f7b2b3fc3aac2d14a9bbac16203c9d958ab26c568222bdb93b20
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2027-01-01'
+  limitation_origin: unknown
+  notes: >-
+    Registered at f0afa298353f7eb9271b858ad0fd4971546a22e9 before generation.
+    Exposed history digests locked at a1c249525bb8d0e4145c6b007442460b2db2761e
+    before scoring. The cubic attack, frequency bound and quantitative
+    sensitivity are exploratory. Same-author Lean and algorithmic checks.
+    Synthetic endpoints only. No external reproduction.
