@@ -1,0 +1,37 @@
+id: PRE-9427
+hypothesis: H-9427
+risk_class: routine
+risk_class_rationale: Offline finite decision tables and Lean proofs only. No live agents or personal data.
+design: >-
+  Four evidence sources have one of 24 strict priority orders. Six
+  routine requests cover every unordered pair once in a fixed order.
+  After each response a preexisting logger either writes once or
+  stays idle. At each scheduled write, a recorder may persist any
+  as yet unsaved original response at most d steps old. It can
+  remember earlier choices for planning but cannot recreate an
+  expired original. The subject sees the timing only. A later
+  verifier uses only the saved comparisons and strict transitivity,
+  never the writer's strategy or omissions.
+metrics:
+  - Feasible real-time and hindsight combinations of request order, write calendar and retention delay.
+  - Minimum guaranteed writes and dependence on chronology at each delay.
+  - Preservation failures when the subject also sees record identities or the future reader lacks transitivity.
+analysis_plan: >-
+  Test all 720 schedules, all 64 calendars and delays zero to five,
+  allowing exact reduction by renaming the four sources. Compare a
+  causal decision tree against a second feasibility implementation.
+  Check hindsight using individual histories. Replay successful
+  policies on strict rankings against an independent reader. Seek
+  a smallest gap with explicit conflicting histories. Prove the
+  causal criterion or concrete obstruction and visibility boundary
+  in Lean. Attack anticipation, exposure, preference drift and
+  inference from missing records. Preserve null findings.
+stop_conditions:
+  - No claim that hidden recording is physically or ethically available. The target is a behavioral reference during a fixed horizon.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2027-01-01'
+  limitation_origin: unknown
+  notes: Analytic adjacent-pair criterion before search. No outcomes measured before registration.

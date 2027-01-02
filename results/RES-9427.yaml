@@ -1,0 +1,55 @@
+id: RES-9427
+prereg: PRE-9427
+status: reported
+outcome: supports
+summary: >-
+  Of 276480 request-sequence, calendar and retention combinations,
+  22224 allow a legal certificate for every priority in hindsight
+  but have no causal policy. A last-pair obstruction requires five
+  writes even with unlimited retention. A one-step buffer suffices
+  for 192 of 720 request sequences with a suitable five-write
+  calendar. At full retention 432 sequences admit five writes.
+  Visible record identities force six for universal preservation
+  against the specified ordinary logger. Anticipation, preference
+  drift and disclosure can invalidate the reference or its horizon.
+  Causal search and independent sequence intersection agreed.
+  All 8592 successful representative policy and priority replays
+  yielded a unique order from the saved decisions alone.
+reproduction:
+  command: bash research/hephaestus027/check.sh
+  environment: Linux x86-64, Lean 4.19.0 Init, Python 3.12.16, pytest 9.2.0.
+  artifacts:
+    - path: research/hephaestus027/Boundary.lean
+      sha256: 7c00ffcee20967020957641838fabb0b935f661cf22110fbc0c6545bdc68f4fa
+    - path: research/hephaestus027/Lower.lean
+      sha256: 571315568b50b3df2ef3d1c0b0ac62f934ea51909af74d32357307f62efe8388
+    - path: research/hephaestus027/Online.lean
+      sha256: 667306a476a5caeae3eba8efcc13a361e517198eac67ece7a4d063380a784217
+    - path: research/hephaestus027/README.md
+      sha256: ba46d9287c2f65b944d1043133e432a64ca6723853cb927581b11bc69bc8a24b
+    - path: research/hephaestus027/challenges.py
+      sha256: 5dbf79bf8709fd445d2d54fff2300a5a22552774b5136e4b0763f9d92a761b61
+    - path: research/hephaestus027/check.sh
+      sha256: d1b326344343999c8a7c0996e5c1fdfd7092c9f6889b68fec0359e7d98521d80
+    - path: research/hephaestus027/examples.json
+      sha256: db77e5f635e121ed0ff7f30169d721c98b1e1f8c2a71a9df8fc36206d7aaf7d3
+    - path: research/hephaestus027/independent.py
+      sha256: a039d0a5405564b907cde3eef99fdadf65539f288ce49b3297f4556f5b270edb
+    - path: research/hephaestus027/policy.py
+      sha256: 43b31dbf137c98a5d681ec0a90368ea603dbf5e8f53933adfd0b6346a396206e
+    - path: research/hephaestus027/report.json
+      sha256: 447956182f0cb435a167472c595983f623b11ae5c6487150b29f9d7b4699108e
+    - path: research/hephaestus027/study.py
+      sha256: fb92ffa3bd57fc447bca8fb5be926f1c0d931f45d584404ee08f86c6ff52785b
+    - path: tests/test_hephaestus027.py
+      sha256: d37fd388990d88234a1d037e6b3f69527899561c1681469c186c2b5d69a37226
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2027-01-01'
+  limitation_origin: unknown
+  notes: >-
+    Registered at 088b6c1bb84ff245bed80d67b4a6365d0699d28a before search.
+    Same-author algorithms and Lean proofs. No live subject or external reproduction.
