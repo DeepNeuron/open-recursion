@@ -1,0 +1,47 @@
+id: PRE-8606
+hypothesis: H-8606
+risk_class: routine
+risk_class_rationale: >-
+  Local offline MLX multi-seed training, mechanistic ablations, and offline
+  verification on synthetic mazes, Sudoku, and 2D rocket dynamics. No external
+  deployment or actions.
+design: >-
+  Execute a 4-part preregistered replication and mechanistic diagnostic ladder
+  (local runs PRE-NANO-022 -> 023 -> 024 -> 025):
+  (1) PRE-NANO-022: Train 2.64M Titans-Loop 2D Rocket MPC and 2.85M Titans-Loop
+  Sudoku D0 models, running causal zero-write M_k=0 ablations on the identical
+  trained weights and measuring passive Memory Surprise ||v - k M|| on blind
+  v1.2 PARALLAX;
+  (2) PRE-NANO-023: Sweep zero-retraining Memory-Horizon Dials (K_cut in 0..64
+  and continuous gain g_mem in 0.0..2.0) on both Sudoku and Rocket, and test
+  Titans-M0 + Learned-E_theta synergy (Arm A D3/D4 and Arm B 64-node search);
+  (3) PRE-NANO-024: Replicate Stage-1 Zero-Rule Energy Discovery (J_pos),
+  Titans-Loop Rocket MPC, Titans-Loop Sudoku D0, and seed-own Learned-E_theta
+  Arm A/B synergy across 3 independent random seeds (42, 123, 777);
+  (4) PRE-NANO-025: Replicate PR #400's Maze Horizon-Dial across 3 independent
+  seeds (42, 123, 777) using strict leak-free Probe100 -> untouched Held400
+  head-gain surgery, plus OOD-Hard (L=30..50) and 129-wall matched twins.
+  Audit all saved JSON outputs offline via zero-dependency verify_titans_horizon.py.
+metrics:
+  - Causal M_k=ON vs M_k=0 accuracy and K_cut / g_mem monotonic sweep curves on Sudoku OOD-Hard and Rocket OOD-Hard.
+  - 3-seed mean +/- std of Stage-1 J_pos F1 and FP, Rocket OOD-Med/OOD-Hard/Physical PARALLAX, Sudoku D0 & Arm A/B blind v1.2 AUROC, and impossible E=0 FP.
+  - 3-seed Maze Probe100 suppressor-head delta, untouched Held400 OOD-Med lift, 129-wall twin AUROC, and OOD-Hard L=30..50 percolation rate.
+analysis_plan: >-
+  Run verify_titans_horizon.py offline to check monotonic Memory-Horizon Dial
+  curves (PRE-NANO-023), 3-seed replication statistics (PRE-NANO-024), and
+  3-seed Maze Horizon-Dial statistics (PRE-NANO-025). Report every missed gate
+  honestly (including PRE-NANO-022's inverted causal-usage sign and PRE-NANO-025's
+  seed sensitivity on extreme L=30..50 mazes).
+evaluation_data_sha256: 3c7c380d61b8980c9ce0e28c53a3e1cc3f75302883088b5704f52d1719ceaf11
+stop_conditions:
+  - Record outcome as inconclusive if any preregistered gate across the 4-study ladder fails (e.g., inverted causal scratchpad sign or seed-sensitive extreme OOD-Hard percolation), preserving all negative and diagnostic findings transparently.
+provenance:
+  author: ryan-bethencourt
+  requested_by: ryan-bethencourt
+  model_version: Antigravity (Gemini)
+  date: "2027-01-02"
+  limitation_origin: declared-constraint
+  notes: >-
+    Consolidates local protocols PRE-NANO-022..025 archived in
+    https://github.com/rbethencourt/nano-recursion and published in Paper 1
+    (https://doi.org/10.5281/zenodo.25881492).

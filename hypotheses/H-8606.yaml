@@ -1,0 +1,39 @@
+id: H-8606
+class: scientific-hypothesis
+statement: >-
+  Across three independent seeds (42, 123, 777) and three domains (15x15 mazes,
+  9x9 Sudoku, continuous 2D Rocket MPC), unrolling tiny looped Transformers past
+  their training depth exhibits Horizon Interference from auxiliary convergence
+  components (attention suppressor heads in mazes and Titans fast-weight
+  scratchpad writes M_k in Sudoku and rockets): (1) training with Titans fast-weight
+  memory M_k lifts single-pass D0 Hard Sudoku past 50% and cures Rocket MPC's
+  K=2->K=24 settling dip, while causal M_k=0 and K_cut/g_mem Memory-Horizon Dial
+  ablations reveal that M_k acts primarily as a training-time scaffold whose
+  post-horizon writes incur monotonic OOD drag (and whose passive surprise
+  ||v - k M|| serves as a zero-shot PARALLAX probe); (2) Zero-Rule Energy
+  Discovery (J_pos) replicates at 100.00% F1 with 0 FP across all 3 seeds and
+  achieves 0/218 impossible E=0 FP across all 3 seeds on blind v1.2 PARALLAX;
+  and (3) in mazes, a horizon-suppressor attention head emerges spontaneously in
+  all 3 seeds and leak-free Probe100 -> Held400 surgery lifts OOD-Med accuracy
+  while testing whether PR #400's extreme L=30..50 percolation replicates across
+  seeds.
+stated_by: ryan-bethencourt
+status: preregistered
+falsification_criteria:
+  - Causal zero-write ablation (M_k=0) and K_cut / g_mem sweeps fail to produce a coherent monotonic Memory-Horizon Dial across Sudoku and Rocket MPC, or Titans-Loop fails to beat v2 on single-pass D0 Sudoku and Rocket deep-loop stability.
+  - Zero-Rule Energy Discovery (J_pos) fails to maintain >=99.9% F1 / 0 FP across all 3 independent seeds, or produces any impossible E=0 false positive on blind v1.2 PARALLAX across seeds.
+  - In 3-seed leak-free Maze Horizon-Dial replication, no horizon-suppressor attention head emerges on Probe100, or Probe100 -> Held400 surgery fails to lift untouched OOD-Med accuracy or extreme L=30..50 OOD-Hard accuracy across seeds.
+open_questions:
+  - Can explicit horizon-randomized training schedules or spectral regularization eliminate Horizon Interference during training so no post-hoc K_cut or head-gain dial is needed?
+  - Why did extreme L=30..50 maze percolation succeed fully on seed 42 (PR #400) while remaining low (0.0% and 2.6%) on seeds 123 and 777 despite universal suppressor-head emergence and +25.7 pp OOD-Med recovery?
+prereg: [PRE-8606]
+provenance:
+  author: ryan-bethencourt
+  requested_by: ryan-bethencourt
+  model_version: Antigravity (Gemini)
+  date: "2027-01-02"
+  limitation_origin: declared-constraint
+  notes: >-
+    Completes Published Paper 1 (Zenodo DOI 10.5281/zenodo.25881492) inside
+    DeepNeuron/open-recursion. Consolidates local preregistered runs
+    PRE-NANO-022, PRE-NANO-023, PRE-NANO-024, and PRE-NANO-025 across 3 seeds.

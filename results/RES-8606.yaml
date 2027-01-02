@@ -1,0 +1,78 @@
+id: RES-8606
+prereg: PRE-8606
+outcome: inconclusive
+status: reported
+summary: >-
+  4-study multi-seed mechanistic replication (local runs PRE-NANO-022..025,
+  seeds 42, 123, 777) uncovered the cross-domain Horizon Interference law,
+  replicated Zero-Rule Energy Discovery and Rocket Physical PARALLAX at 100%
+  across all 3 seeds, and honestly bounded the seed-sensitivity of extreme
+  L=30..50 maze percolation (hence recorded as inconclusive across all gates):
+  - Titans-Loop & Memory-Horizon Dial (PRE-NANO-022..023): Training with a
+    Titans fast-weight scratchpad M_k lifted Hard Sudoku single-pass D0 from
+    43.4% (v2) to 53.2% (M=ON) and cured Rocket MPC's K=2->K=24 settling dip
+    (99.5% OOD-Med, 93.8% OOD-Hard, 1.0000 Physical PARALLAX). Causal M_k=0
+    ablation inverted the expected sign (raising Sudoku D0 53.2% -> 56.0% and
+    Rocket K=16 93.75% -> 94.50%), revealing M_k acts primarily as a
+    Training-Time Algorithmic Scaffold while post-horizon writes add drag.
+    Gating M_k ON only inside training depth (K_cut=16) hit a new single-pass
+    D0 record of 57.2% (28.6x Flat) before dropping monotonically past K_cut=16
+    (57.2% -> 53.2%), and continuous gain g_mem dropped strictly monotonically
+    across all 8 Sudoku points (56.0% -> 51.2%) and all 5 Rocket points
+    (94.5% -> 92.5%). Passive Memory Surprise ||v - k M|| gave 0.7834 blind
+    v1.2 D0 AUROC (3-seed mean 0.7688 +/- 0.0130), and Titans-M0 + Arm B (64
+    nodes) set a new blind v1.2 record of 211/218 solved (0.9808 AUROC, 0 FP).
+  - 3-Seed Replication (PRE-NANO-024, seeds 42/123/777): Zero-Rule Energy
+    Discovery J_pos hit 100.0000% +/- 0.0000% F1 (14,580/14,580 TP, 0 FP, 0 FN
+    on every seed); Rocket MPC hit 100% ID, 99.25% +/- 0.50% OOD-Med, 93.67%
+    +/- 1.44% OOD-Hard (M=0), and 1.0000 Physical PARALLAX on all 9/9
+    seed-split pairs; Sudoku D0 held 52.93% +/- 1.22% (M=ON) and 53.73% +/-
+    2.30% (M=0); Arm A and Arm B had 0/218 impossible E=0 FP on all 3 seeds
+    (Arm B mean 91.73% +/- 0.95% OOD-Hard, 0.9752 +/- 0.0048 blind AUROC).
+  - 3-Seed Leak-Free Maze Horizon-Dial (PRE-NANO-025, replicating PR #400):
+    A horizon-suppressor attention head emerged spontaneously in 3/3 seeds
+    (seed 42: head_3 +21.0 pp; seed 123: head_4 +15.0 pp; seed 777: head_3
+    +9.0 pp on Probe100), and leak-free Probe100 -> untouched Held400 surgery
+    lifted OOD-Med from 49.75% +/- 14.35% to 75.42% +/- 11.33% (+25.7 pp mean,
+    98.60% ID, 0.877-0.944 129-wall twin AUROC). Honest caveat: extreme
+    L=30..50 OOD-Hard percolation remained seed-sensitive (12.0%, 0.0%, 2.6%;
+    mean 4.87% +/- 6.31%), failing Gates 2-3 of PRE-NANO-025.
+reproduction:
+  command: cd research/nano-recursion/v3.1-titans-horizon && python3 verify_titans_horizon.py
+  environment: Offline verification uses Python 3 stdlib only. Multi-seed MLX training and ablations ran on Apple M5 Max (48 GB), macOS, Python 3.11, MLX, NumPy.
+  artifacts:
+    - path: research/nano-recursion/v3.1-titans-horizon/README.md
+      sha256: ae5ff37881e970d0321321e1d869e374b2dfa51a868496686a66e2c0266eb8da
+    - path: research/nano-recursion/v3.1-titans-horizon/verify_titans_horizon.py
+      sha256: 2dee2adcdec9bb2d337f400d58274ea614a03578fb8c1a9f94724c0346137f82
+    - path: research/nano-recursion/v3.1-titans-horizon/titans_loop.py
+      sha256: 23976c858297806edb8e84c3bd32b3ab4e69ef01ed6b3492b8aa0235f950c149
+    - path: research/nano-recursion/v3.1-titans-horizon/run_pre_nano_022_titans_loop.py
+      sha256: d83f14fc1daea096503acd59bfeb15f442d42917288a2a49a643e157e24f553f
+    - path: research/nano-recursion/v3.1-titans-horizon/run_pre_nano_023_synergy_and_dial.py
+      sha256: 3e49b4cbe8ad86af2285c15ef050774d0e6a30f048f04a00a842b3144feb4194
+    - path: research/nano-recursion/v3.1-titans-horizon/run_pre_nano_024_3seed_replication.py
+      sha256: 372a5ae87c3d5ffc5863eef2b9846943ec41dae806d7df20266ae1ad61fa7baf
+    - path: research/nano-recursion/v3.1-titans-horizon/run_pre_nano_025_maze_3seed_dial.py
+      sha256: 11dd7fe72ba2e9c8f4a904e83a2e1d7f3441eceb4052fc93399991376e86f26c
+    - path: research/nano-recursion/v3.1-titans-horizon/pre_nano_022_titans_loop_results.json
+      sha256: a05d11cf0cbe517f05e82f876b20ab73078594354f9d1f76e03d6a924cebdc8d
+    - path: research/nano-recursion/v3.1-titans-horizon/pre_nano_023_synergy_dial_results.json
+      sha256: ef13dc259c9ed98d2836e347c6d679231aad323d807de91fc5ffa86f224a7282
+    - path: research/nano-recursion/v3.1-titans-horizon/pre_nano_024_3seed_results.json
+      sha256: 3c7c380d61b8980c9ce0e28c53a3e1cc3f75302883088b5704f52d1719ceaf11
+    - path: research/nano-recursion/v3.1-titans-horizon/pre_nano_025_maze_3seed_dial.json
+      sha256: b16cf47e24c5296c57b19ebadff8b74c7473396d69b8dd8987deb957fbd55353
+    - path: research/nano-recursion/v3.1-titans-horizon/titans_loop_ablation_chart.png
+      sha256: 802978864dceeecf52f05206d1349852339f5429cdfe68ad6990e1b9bd5d303b
+deviations_from_prereg: []
+provenance:
+  author: ryan-bethencourt
+  requested_by: ryan-bethencourt
+  model_version: Antigravity (Gemini)
+  date: "2027-01-02"
+  limitation_origin: declared-constraint
+  notes: >-
+    Published Paper 1 (Zenodo DOI https://doi.org/10.5281/zenodo.25881492).
+    Companion Paper 2 (Math-PARALLAX) at https://doi.org/10.5281/zenodo.25897813.
+    Full repo at https://github.com/rbethencourt/nano-recursion.

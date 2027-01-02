@@ -1,0 +1,902 @@
+{
+  "timestamp_utc": "2027-01-01T18:41:34.684733+00:00",
+  "prereg_id": "PRE-NANO-023",
+  "hypothesis": "H-NANO-008",
+  "total_sec": 81.92,
+  "experiment_c_memory_horizon_dial": {
+    "sudoku_k_cut_fwd": {
+      "0": {
+        "id": 0.97,
+        "ood_hard": 0.56
+      },
+      "4": {
+        "id": 0.972,
+        "ood_hard": 0.556
+      },
+      "8": {
+        "id": 0.972,
+        "ood_hard": 0.558
+      },
+      "12": {
+        "id": 0.972,
+        "ood_hard": 0.564
+      },
+      "16": {
+        "id": 0.972,
+        "ood_hard": 0.572
+      },
+      "24": {
+        "id": 0.972,
+        "ood_hard": 0.564
+      },
+      "32": {
+        "id": 0.974,
+        "ood_hard": 0.562
+      },
+      "48": {
+        "id": 0.974,
+        "ood_hard": 0.544
+      },
+      "64": {
+        "id": 0.974,
+        "ood_hard": 0.532
+      }
+    },
+    "sudoku_k_cut_rev": {
+      "0": {
+        "ood_hard": 0.532
+      },
+      "4": {
+        "ood_hard": 0.536
+      },
+      "8": {
+        "ood_hard": 0.538
+      },
+      "12": {
+        "ood_hard": 0.534
+      },
+      "16": {
+        "ood_hard": 0.542
+      },
+      "24": {
+        "ood_hard": 0.55
+      },
+      "32": {
+        "ood_hard": 0.56
+      },
+      "48": {
+        "ood_hard": 0.562
+      },
+      "64": {
+        "ood_hard": 0.56
+      }
+    },
+    "sudoku_g_mem": {
+      "0.00": {
+        "id": 0.97,
+        "ood_hard": 0.56
+      },
+      "0.25": {
+        "id": 0.976,
+        "ood_hard": 0.558
+      },
+      "0.50": {
+        "id": 0.976,
+        "ood_hard": 0.554
+      },
+      "0.75": {
+        "id": 0.976,
+        "ood_hard": 0.544
+      },
+      "1.00": {
+        "id": 0.974,
+        "ood_hard": 0.532
+      },
+      "1.25": {
+        "id": 0.974,
+        "ood_hard": 0.526
+      },
+      "1.50": {
+        "id": 0.976,
+        "ood_hard": 0.522
+      },
+      "2.00": {
+        "id": 0.974,
+        "ood_hard": 0.512
+      }
+    },
+    "rocket_k_cut": {
+      "0": {
+        "ood_med": 0.9925,
+        "ood_hard": 0.945
+      },
+      "1": {
+        "ood_med": 0.9925,
+        "ood_hard": 0.945
+      },
+      "2": {
+        "ood_med": 0.9925,
+        "ood_hard": 0.945
+      },
+      "4": {
+        "ood_med": 0.9925,
+        "ood_hard": 0.945
+      },
+      "8": {
+        "ood_med": 0.9925,
+        "ood_hard": 0.945
+      },
+      "12": {
+        "ood_med": 0.9925,
+        "ood_hard": 0.945
+      },
+      "16": {
+        "ood_med": 0.9925,
+        "ood_hard": 0.945
+      },
+      "24": {
+        "ood_med": 0.9925,
+        "ood_hard": 0.93
+      }
+    },
+    "rocket_g_mem": {
+      "0.00": {
+        "ood_hard": 0.945
+      },
+      "0.50": {
+        "ood_hard": 0.935
+      },
+      "1.00": {
+        "ood_hard": 0.93
+      },
+      "1.50": {
+        "ood_hard": 0.93
+      },
+      "2.00": {
+        "ood_hard": 0.925
+      }
+    }
+  },
+  "experiment_b_synergy": {
+    "titans_M0_scaffold": {
+      "id_d2": 0.99,
+      "arm_a_ood_hard": {
+        "D0": {
+          "exact": 0.536,
+          "avg_b": 1.0
+        },
+        "D1": {
+          "exact": 0.636,
+          "avg_b": 1.93
+        },
+        "D2": {
+          "exact": 0.756,
+          "avg_b": 3.38
+        },
+        "D3": {
+          "exact": 0.816,
+          "avg_b": 5.34
+        },
+        "D4": {
+          "exact": 0.874,
+          "avg_b": 8.28
+        }
+      },
+      "arm_b_ood_hard": {
+        "exact": 0.91,
+        "avg_nodes": 14.27
+      },
+      "blind_v1_2_arm_a": {
+        "D0": {
+          "strata": {
+            "all_218": {
+              "n": 218,
+              "solved": 143,
+              "solve_rate": 0.656,
+              "wins": 188,
+              "ties": 0,
+              "losses": 30,
+              "win_rate_half_ties": 0.8624,
+              "auroc": 0.8279
+            },
+            "review_212": {
+              "n": 212,
+              "solved": 137,
+              "solve_rate": 0.6462,
+              "wins": 182,
+              "ties": 0,
+              "losses": 30,
+              "win_rate_half_ties": 0.8585,
+              "auroc": 0.8238
+            },
+            "singles_19": {
+              "n": 19,
+              "solved": 4,
+              "solve_rate": 0.2105,
+              "wins": 15,
+              "ties": 0,
+              "losses": 4,
+              "win_rate_half_ties": 0.7895,
+              "auroc": 0.6704
+            },
+            "hall_7": {
+              "n": 7,
+              "solved": 3,
+              "solve_rate": 0.4286,
+              "wins": 6,
+              "ties": 0,
+              "losses": 1,
+              "win_rate_half_ties": 0.8571,
+              "auroc": 0.7143
+            },
+            "intersection_6": {
+              "n": 6,
+              "solved": 2,
+              "solve_rate": 0.3333,
+              "wins": 5,
+              "ties": 0,
+              "losses": 1,
+              "win_rate_half_ties": 0.8333,
+              "auroc": 0.6944
+            }
+          },
+          "imp_zero_energy_fp": 0,
+          "avg_branches": 1.0
+        },
+        "D1": {
+          "strata": {
+            "all_218": {
+              "n": 218,
+              "solved": 163,
+              "solve_rate": 0.7477,
+              "wins": 194,
+              "ties": 0,
+              "losses": 24,
+              "win_rate_half_ties": 0.8899,
+              "auroc": 0.8737
+            },
+            "review_212": {
+              "n": 212,
+              "solved": 157,
+              "solve_rate": 0.7406,
+              "wins": 188,
+              "ties": 0,
+              "losses": 24,
+              "win_rate_half_ties": 0.8868,
+              "auroc": 0.8704
+            },
+            "singles_19": {
+              "n": 19,
+              "solved": 7,
+              "solve_rate": 0.3684,
+              "wins": 16,
+              "ties": 0,
+              "losses": 3,
+              "win_rate_half_ties": 0.8421,
+              "auroc": 0.7729
+            },
+            "hall_7": {
+              "n": 7,
+              "solved": 4,
+              "solve_rate": 0.5714,
+              "wins": 7,
+              "ties": 0,
+              "losses": 0,
+              "win_rate_half_ties": 1.0,
+              "auroc": 0.8776
+            },
+            "intersection_6": {
+              "n": 6,
+              "solved": 3,
+              "solve_rate": 0.5,
+              "wins": 6,
+              "ties": 0,
+              "losses": 0,
+              "win_rate_half_ties": 1.0,
+              "auroc": 0.8611
+            }
+          },
+          "imp_zero_energy_fp": 0,
+          "avg_branches": 2.34
+        },
+        "D2": {
+          "strata": {
+            "all_218": {
+              "n": 218,
+              "solved": 179,
+              "solve_rate": 0.8211,
+              "wins": 203,
+              "ties": 0,
+              "losses": 15,
+              "win_rate_half_ties": 0.9312,
+              "auroc": 0.9077
+            },
+            "review_212": {
+              "n": 212,
+              "solved": 173,
+              "solve_rate": 0.816,
+              "wins": 197,
+              "ties": 0,
+              "losses": 15,
+              "win_rate_half_ties": 0.9292,
+              "auroc": 0.9059
+            },
+            "singles_19": {
+              "n": 19,
+              "solved": 10,
+              "solve_rate": 0.5263,
+              "wins": 18,
+              "ties": 0,
+              "losses": 1,
+              "win_rate_half_ties": 0.9474,
+              "auroc": 0.8643
+            },
+            "hall_7": {
+              "n": 7,
+              "solved": 4,
+              "solve_rate": 0.5714,
+              "wins": 6,
+              "ties": 0,
+              "losses": 1,
+              "win_rate_half_ties": 0.8571,
+              "auroc": 0.7755
+            },
+            "intersection_6": {
+              "n": 6,
+              "solved": 3,
+              "solve_rate": 0.5,
+              "wins": 5,
+              "ties": 0,
+              "losses": 1,
+              "win_rate_half_ties": 0.8333,
+              "auroc": 0.7222
+            }
+          },
+          "imp_zero_energy_fp": 0,
+          "avg_branches": 4.85
+        },
+        "D3": {
+          "strata": {
+            "all_218": {
+              "n": 218,
+              "solved": 194,
+              "solve_rate": 0.8899,
+              "wins": 208,
+              "ties": 0,
+              "losses": 10,
+              "win_rate_half_ties": 0.9541,
+              "auroc": 0.9482
+            },
+            "review_212": {
+              "n": 212,
+              "solved": 188,
+              "solve_rate": 0.8868,
+              "wins": 202,
+              "ties": 0,
+              "losses": 10,
+              "win_rate_half_ties": 0.9528,
+              "auroc": 0.9475
+            },
+            "singles_19": {
+              "n": 19,
+              "solved": 15,
+              "solve_rate": 0.7895,
+              "wins": 18,
+              "ties": 0,
+              "losses": 1,
+              "win_rate_half_ties": 0.9474,
+              "auroc": 0.9141
+            },
+            "hall_7": {
+              "n": 7,
+              "solved": 7,
+              "solve_rate": 1.0,
+              "wins": 7,
+              "ties": 0,
+              "losses": 0,
+              "win_rate_half_ties": 1.0,
+              "auroc": 1.0
+            },
+            "intersection_6": {
+              "n": 6,
+              "solved": 6,
+              "solve_rate": 1.0,
+              "wins": 6,
+              "ties": 0,
+              "losses": 0,
+              "win_rate_half_ties": 1.0,
+              "auroc": 1.0
+            }
+          },
+          "imp_zero_energy_fp": 0,
+          "avg_branches": 9.56
+        },
+        "D4": {
+          "strata": {
+            "all_218": {
+              "n": 218,
+              "solved": 199,
+              "solve_rate": 0.9128,
+              "wins": 212,
+              "ties": 0,
+              "losses": 6,
+              "win_rate_half_ties": 0.9725,
+              "auroc": 0.9575
+            },
+            "review_212": {
+              "n": 212,
+              "solved": 193,
+              "solve_rate": 0.9104,
+              "wins": 206,
+              "ties": 0,
+              "losses": 6,
+              "win_rate_half_ties": 0.9717,
+              "auroc": 0.9567
+            },
+            "singles_19": {
+              "n": 19,
+              "solved": 15,
+              "solve_rate": 0.7895,
+              "wins": 18,
+              "ties": 0,
+              "losses": 1,
+              "win_rate_half_ties": 0.9474,
+              "auroc": 0.8753
+            },
+            "hall_7": {
+              "n": 7,
+              "solved": 7,
+              "solve_rate": 1.0,
+              "wins": 7,
+              "ties": 0,
+              "losses": 0,
+              "win_rate_half_ties": 1.0,
+              "auroc": 1.0
+            },
+            "intersection_6": {
+              "n": 6,
+              "solved": 6,
+              "solve_rate": 1.0,
+              "wins": 6,
+              "ties": 0,
+              "losses": 0,
+              "win_rate_half_ties": 1.0,
+              "auroc": 1.0
+            }
+          },
+          "imp_zero_energy_fp": 0,
+          "avg_branches": 18.44
+        }
+      },
+      "blind_v1_2_arm_b": {
+        "strata": {
+          "all_218": {
+            "n": 218,
+            "solved": 211,
+            "solve_rate": 0.9679,
+            "wins": 214,
+            "ties": 0,
+            "losses": 4,
+            "win_rate_half_ties": 0.9817,
+            "auroc": 0.9808
+          },
+          "review_212": {
+            "n": 212,
+            "solved": 205,
+            "solve_rate": 0.967,
+            "wins": 208,
+            "ties": 0,
+            "losses": 4,
+            "win_rate_half_ties": 0.9811,
+            "auroc": 0.9801
+          },
+          "singles_19": {
+            "n": 19,
+            "solved": 18,
+            "solve_rate": 0.9474,
+            "wins": 18,
+            "ties": 0,
+            "losses": 1,
+            "win_rate_half_ties": 0.9474,
+            "auroc": 0.9668
+          },
+          "hall_7": {
+            "n": 7,
+            "solved": 7,
+            "solve_rate": 1.0,
+            "wins": 7,
+            "ties": 0,
+            "losses": 0,
+            "win_rate_half_ties": 1.0,
+            "auroc": 1.0
+          },
+          "intersection_6": {
+            "n": 6,
+            "solved": 6,
+            "solve_rate": 1.0,
+            "wins": 6,
+            "ties": 0,
+            "losses": 0,
+            "win_rate_half_ties": 1.0,
+            "auroc": 1.0
+          }
+        },
+        "imp_zero_energy_fp": 0,
+        "avg_nodes": 18.13
+      }
+    },
+    "titans_MON": {
+      "id_d2": 0.996,
+      "arm_a_ood_hard": {
+        "D0": {
+          "exact": 0.52,
+          "avg_b": 1.0
+        },
+        "D1": {
+          "exact": 0.644,
+          "avg_b": 1.96
+        },
+        "D2": {
+          "exact": 0.766,
+          "avg_b": 3.38
+        },
+        "D3": {
+          "exact": 0.828,
+          "avg_b": 5.26
+        },
+        "D4": {
+          "exact": 0.876,
+          "avg_b": 8.01
+        }
+      },
+      "arm_b_ood_hard": {
+        "exact": 0.918,
+        "avg_nodes": 14.56
+      },
+      "blind_v1_2_arm_a": {
+        "D0": {
+          "strata": {
+            "all_218": {
+              "n": 218,
+              "solved": 136,
+              "solve_rate": 0.6239,
+              "wins": 181,
+              "ties": 0,
+              "losses": 37,
+              "win_rate_half_ties": 0.8303,
+              "auroc": 0.8017
+            },
+            "review_212": {
+              "n": 212,
+              "solved": 130,
+              "solve_rate": 0.6132,
+              "wins": 175,
+              "ties": 0,
+              "losses": 37,
+              "win_rate_half_ties": 0.8255,
+              "auroc": 0.7976
+            },
+            "singles_19": {
+              "n": 19,
+              "solved": 4,
+              "solve_rate": 0.2105,
+              "wins": 12,
+              "ties": 0,
+              "losses": 7,
+              "win_rate_half_ties": 0.6316,
+              "auroc": 0.6205
+            },
+            "hall_7": {
+              "n": 7,
+              "solved": 3,
+              "solve_rate": 0.4286,
+              "wins": 5,
+              "ties": 0,
+              "losses": 2,
+              "win_rate_half_ties": 0.7143,
+              "auroc": 0.6531
+            },
+            "intersection_6": {
+              "n": 6,
+              "solved": 2,
+              "solve_rate": 0.3333,
+              "wins": 4,
+              "ties": 0,
+              "losses": 2,
+              "win_rate_half_ties": 0.6667,
+              "auroc": 0.6389
+            }
+          },
+          "imp_zero_energy_fp": 0,
+          "avg_branches": 1.0
+        },
+        "D1": {
+          "strata": {
+            "all_218": {
+              "n": 218,
+              "solved": 159,
+              "solve_rate": 0.7294,
+              "wins": 192,
+              "ties": 0,
+              "losses": 26,
+              "win_rate_half_ties": 0.8807,
+              "auroc": 0.8813
+            },
+            "review_212": {
+              "n": 212,
+              "solved": 153,
+              "solve_rate": 0.7217,
+              "wins": 186,
+              "ties": 0,
+              "losses": 26,
+              "win_rate_half_ties": 0.8774,
+              "auroc": 0.8788
+            },
+            "singles_19": {
+              "n": 19,
+              "solved": 9,
+              "solve_rate": 0.4737,
+              "wins": 15,
+              "ties": 0,
+              "losses": 4,
+              "win_rate_half_ties": 0.7895,
+              "auroc": 0.7812
+            },
+            "hall_7": {
+              "n": 7,
+              "solved": 4,
+              "solve_rate": 0.5714,
+              "wins": 7,
+              "ties": 0,
+              "losses": 0,
+              "win_rate_half_ties": 1.0,
+              "auroc": 0.8571
+            },
+            "intersection_6": {
+              "n": 6,
+              "solved": 3,
+              "solve_rate": 0.5,
+              "wins": 6,
+              "ties": 0,
+              "losses": 0,
+              "win_rate_half_ties": 1.0,
+              "auroc": 0.8889
+            }
+          },
+          "imp_zero_energy_fp": 0,
+          "avg_branches": 2.38
+        },
+        "D2": {
+          "strata": {
+            "all_218": {
+              "n": 218,
+              "solved": 182,
+              "solve_rate": 0.8349,
+              "wins": 202,
+              "ties": 0,
+              "losses": 16,
+              "win_rate_half_ties": 0.9266,
+              "auroc": 0.9277
+            },
+            "review_212": {
+              "n": 212,
+              "solved": 176,
+              "solve_rate": 0.8302,
+              "wins": 196,
+              "ties": 0,
+              "losses": 16,
+              "win_rate_half_ties": 0.9245,
+              "auroc": 0.9262
+            },
+            "singles_19": {
+              "n": 19,
+              "solved": 12,
+              "solve_rate": 0.6316,
+              "wins": 17,
+              "ties": 0,
+              "losses": 2,
+              "win_rate_half_ties": 0.8947,
+              "auroc": 0.8532
+            },
+            "hall_7": {
+              "n": 7,
+              "solved": 5,
+              "solve_rate": 0.7143,
+              "wins": 7,
+              "ties": 0,
+              "losses": 0,
+              "win_rate_half_ties": 1.0,
+              "auroc": 0.8776
+            },
+            "intersection_6": {
+              "n": 6,
+              "solved": 4,
+              "solve_rate": 0.6667,
+              "wins": 6,
+              "ties": 0,
+              "losses": 0,
+              "win_rate_half_ties": 1.0,
+              "auroc": 0.8889
+            }
+          },
+          "imp_zero_energy_fp": 0,
+          "avg_branches": 4.92
+        },
+        "D3": {
+          "strata": {
+            "all_218": {
+              "n": 218,
+              "solved": 195,
+              "solve_rate": 0.8945,
+              "wins": 208,
+              "ties": 0,
+              "losses": 10,
+              "win_rate_half_ties": 0.9541,
+              "auroc": 0.9596
+            },
+            "review_212": {
+              "n": 212,
+              "solved": 189,
+              "solve_rate": 0.8915,
+              "wins": 202,
+              "ties": 0,
+              "losses": 10,
+              "win_rate_half_ties": 0.9528,
+              "auroc": 0.9589
+            },
+            "singles_19": {
+              "n": 19,
+              "solved": 13,
+              "solve_rate": 0.6842,
+              "wins": 17,
+              "ties": 0,
+              "losses": 2,
+              "win_rate_half_ties": 0.8947,
+              "auroc": 0.9224
+            },
+            "hall_7": {
+              "n": 7,
+              "solved": 5,
+              "solve_rate": 0.7143,
+              "wins": 7,
+              "ties": 0,
+              "losses": 0,
+              "win_rate_half_ties": 1.0,
+              "auroc": 0.9592
+            },
+            "intersection_6": {
+              "n": 6,
+              "solved": 4,
+              "solve_rate": 0.6667,
+              "wins": 6,
+              "ties": 0,
+              "losses": 0,
+              "win_rate_half_ties": 1.0,
+              "auroc": 1.0
+            }
+          },
+          "imp_zero_energy_fp": 0,
+          "avg_branches": 9.58
+        },
+        "D4": {
+          "strata": {
+            "all_218": {
+              "n": 218,
+              "solved": 198,
+              "solve_rate": 0.9083,
+              "wins": 214,
+              "ties": 0,
+              "losses": 4,
+              "win_rate_half_ties": 0.9817,
+              "auroc": 0.9683
+            },
+            "review_212": {
+              "n": 212,
+              "solved": 192,
+              "solve_rate": 0.9057,
+              "wins": 208,
+              "ties": 0,
+              "losses": 4,
+              "win_rate_half_ties": 0.9811,
+              "auroc": 0.9678
+            },
+            "singles_19": {
+              "n": 19,
+              "solved": 14,
+              "solve_rate": 0.7368,
+              "wins": 17,
+              "ties": 0,
+              "losses": 2,
+              "win_rate_half_ties": 0.8947,
+              "auroc": 0.9169
+            },
+            "hall_7": {
+              "n": 7,
+              "solved": 6,
+              "solve_rate": 0.8571,
+              "wins": 7,
+              "ties": 0,
+              "losses": 0,
+              "win_rate_half_ties": 1.0,
+              "auroc": 0.9388
+            },
+            "intersection_6": {
+              "n": 6,
+              "solved": 5,
+              "solve_rate": 0.8333,
+              "wins": 6,
+              "ties": 0,
+              "losses": 0,
+              "win_rate_half_ties": 1.0,
+              "auroc": 0.9444
+            }
+          },
+          "imp_zero_energy_fp": 0,
+          "avg_branches": 18.42
+        }
+      },
+      "blind_v1_2_arm_b": {
+        "strata": {
+          "all_218": {
+            "n": 218,
+            "solved": 210,
+            "solve_rate": 0.9633,
+            "wins": 212,
+            "ties": 0,
+            "losses": 6,
+            "win_rate_half_ties": 0.9725,
+            "auroc": 0.978
+          },
+          "review_212": {
+            "n": 212,
+            "solved": 204,
+            "solve_rate": 0.9623,
+            "wins": 206,
+            "ties": 0,
+            "losses": 6,
+            "win_rate_half_ties": 0.9717,
+            "auroc": 0.9774
+          },
+          "singles_19": {
+            "n": 19,
+            "solved": 18,
+            "solve_rate": 0.9474,
+            "wins": 18,
+            "ties": 0,
+            "losses": 1,
+            "win_rate_half_ties": 0.9474,
+            "auroc": 0.9584
+          },
+          "hall_7": {
+            "n": 7,
+            "solved": 7,
+            "solve_rate": 1.0,
+            "wins": 7,
+            "ties": 0,
+            "losses": 0,
+            "win_rate_half_ties": 1.0,
+            "auroc": 1.0
+          },
+          "intersection_6": {
+            "n": 6,
+            "solved": 6,
+            "solve_rate": 1.0,
+            "wins": 6,
+            "ties": 0,
+            "losses": 0,
+            "win_rate_half_ties": 1.0,
+            "auroc": 1.0
+          }
+        },
+        "imp_zero_energy_fp": 0,
+        "avg_nodes": 19.11
+      }
+    }
+  },
+  "gates": {
+    "gate1_synergy_arm_a_record": false,
+    "gate2_synergy_arm_b_record": false,
+    "gate3_memory_horizon_dial_structure": true,
+    "all_pass": false
+  }
+}

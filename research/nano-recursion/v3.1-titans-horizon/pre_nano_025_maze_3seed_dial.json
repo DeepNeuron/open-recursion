@@ -1,0 +1,209 @@
+{
+  "timestamp_utc": "2027-01-01T20:32:16.923858+00:00",
+  "prereg_id": "PRE-NANO-025",
+  "total_sec": 978.8,
+  "per_seed": {
+    "42": {
+      "seed": 42,
+      "head_deltas_probe100": {
+        "head_0": -0.02,
+        "head_1": -0.18,
+        "head_2": -0.48,
+        "head_3": 0.21,
+        "head_4": -0.55,
+        "head_5": -0.08,
+        "head_6": -0.41,
+        "head_7": -0.34
+      },
+      "top_suppressor_head": "head_3",
+      "top_suppressor_delta_pp": 21.0,
+      "best_knobs": {
+        "head_0": 1.0,
+        "head_1": 1.0,
+        "head_2": 1.0,
+        "head_3": 0.0,
+        "head_4": 1.0,
+        "head_5": 1.0,
+        "head_6": 1.0,
+        "head_7": 1.25,
+        "dwconv": 1.0,
+        "fc2": 1.0,
+        "recall": 1.0
+      },
+      "base_id": 1.0,
+      "base_held400": 0.615,
+      "base_hard500": 0.0,
+      "base_twins_hard_auroc": 0.5422,
+      "dial_id": 0.996,
+      "dial_held400": 0.885,
+      "dial_hard500": 0.12,
+      "dial_twins_med_auroc": 0.9438,
+      "dial_twins_hard_auroc": 0.5685
+    },
+    "123": {
+      "seed": 123,
+      "head_deltas_probe100": {
+        "head_0": 0.08,
+        "head_1": -0.25,
+        "head_2": 0.07,
+        "head_3": -0.25,
+        "head_4": 0.15,
+        "head_5": -0.1,
+        "head_6": -0.18,
+        "head_7": -0.24
+      },
+      "top_suppressor_head": "head_4",
+      "top_suppressor_delta_pp": 15.0,
+      "best_knobs": {
+        "head_0": 0.05,
+        "head_1": 1.5,
+        "head_2": 0.5,
+        "head_3": 1.4,
+        "head_4": 0.25,
+        "head_5": 1.0,
+        "head_6": 1.4,
+        "head_7": 1.0,
+        "dwconv": 1.0,
+        "fc2": 1.0,
+        "recall": 1.0
+      },
+      "base_id": 1.0,
+      "base_held400": 0.3375,
+      "base_hard500": 0.0,
+      "base_twins_hard_auroc": 0.5734,
+      "dial_id": 0.978,
+      "dial_held400": 0.6875,
+      "dial_hard500": 0.0,
+      "dial_twins_med_auroc": 0.8771,
+      "dial_twins_hard_auroc": 0.5287,
+      "train_sec": 233.16
+    },
+    "777": {
+      "seed": 777,
+      "head_deltas_probe100": {
+        "head_0": 0.05,
+        "head_1": -0.48,
+        "head_2": 0.07,
+        "head_3": 0.09,
+        "head_4": -0.05,
+        "head_5": -0.24,
+        "head_6": -0.48,
+        "head_7": -0.26
+      },
+      "top_suppressor_head": "head_3",
+      "top_suppressor_delta_pp": 9.0,
+      "best_knobs": {
+        "head_0": 1.0,
+        "head_1": 1.0,
+        "head_2": 0.05,
+        "head_3": 0.05,
+        "head_4": 1.0,
+        "head_5": 1.0,
+        "head_6": 1.0,
+        "head_7": 1.0,
+        "dwconv": 1.0,
+        "fc2": 1.0,
+        "recall": 1.0
+      },
+      "base_id": 1.0,
+      "base_held400": 0.54,
+      "base_hard500": 0.0,
+      "base_twins_hard_auroc": 0.5224,
+      "dial_id": 0.984,
+      "dial_held400": 0.69,
+      "dial_hard500": 0.026,
+      "dial_twins_med_auroc": 0.8792,
+      "dial_twins_hard_auroc": 0.5669,
+      "train_sec": 232.99
+    }
+  },
+  "summary_3seed": {
+    "top_suppressor_delta_pp": {
+      "mean": 15.0,
+      "std": 6.0,
+      "values": [
+        21.0,
+        15.0,
+        9.0
+      ]
+    },
+    "base_held400": {
+      "mean": 0.4975,
+      "std": 0.1435,
+      "values": [
+        0.615,
+        0.3375,
+        0.54
+      ]
+    },
+    "base_hard500": {
+      "mean": 0.0,
+      "std": 0.0,
+      "values": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "base_twins_hard_auroc": {
+      "mean": 0.546,
+      "std": 0.0257,
+      "values": [
+        0.5422,
+        0.5734,
+        0.5224
+      ]
+    },
+    "dial_id": {
+      "mean": 0.986,
+      "std": 0.0092,
+      "values": [
+        0.996,
+        0.978,
+        0.984
+      ]
+    },
+    "dial_held400": {
+      "mean": 0.7542,
+      "std": 0.1133,
+      "values": [
+        0.885,
+        0.6875,
+        0.69
+      ]
+    },
+    "dial_hard500": {
+      "mean": 0.0487,
+      "std": 0.0631,
+      "values": [
+        0.12,
+        0.0,
+        0.026
+      ]
+    },
+    "dial_twins_med_auroc": {
+      "mean": 0.9,
+      "std": 0.0379,
+      "values": [
+        0.9438,
+        0.8771,
+        0.8792
+      ]
+    },
+    "dial_twins_hard_auroc": {
+      "mean": 0.5547,
+      "std": 0.0225,
+      "values": [
+        0.5685,
+        0.5287,
+        0.5669
+      ]
+    }
+  },
+  "gates": {
+    "gate1_suppressor_head_emergence": true,
+    "gate2_3seed_ood_hard_unlock": false,
+    "gate3_3seed_129w_twins": false,
+    "all_pass": false
+  }
+}
