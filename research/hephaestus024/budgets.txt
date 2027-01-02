@@ -1,0 +1,3 @@
+ideal rejected 11209 cheaper banks
+robust rejected 427546 cheaper banks
+protected rejected 23511933 cheaper banks

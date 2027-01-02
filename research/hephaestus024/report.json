@@ -1,0 +1,135 @@
+{
+  "attacks": {
+    "incoherent_images": 1,
+    "max_half_gap": 1,
+    "orientation_rows": 80,
+    "path_sign_mimics": 32
+  },
+  "ideal_at_half": {
+    "ambiguous": 24,
+    "decoded": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "first_collision": {
+      "lost": [],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "worlds": [
+        0,
+        4,
+        5,
+        7
+      ]
+    },
+    "impossible": 0,
+    "tested": 24
+  },
+  "ideal_loss0": {
+    "ambiguous": 0,
+    "decoded": [
+      6,
+      2,
+      2,
+      2,
+      2,
+      6,
+      2,
+      2
+    ],
+    "first_collision": null,
+    "impossible": 0,
+    "tested": 24
+  },
+  "protected_loss0": {
+    "ambiguous": 0,
+    "decoded": [
+      576,
+      576,
+      576,
+      576,
+      576,
+      576,
+      576,
+      576
+    ],
+    "first_collision": null,
+    "impossible": 35712,
+    "tested": 40320
+  },
+  "protected_loss1": {
+    "ambiguous": 0,
+    "decoded": [
+      1152,
+      1152,
+      1152,
+      1152,
+      1152,
+      1152,
+      1152,
+      1152
+    ],
+    "first_collision": null,
+    "impossible": 31104,
+    "tested": 40320
+  },
+  "robust_loss0": {
+    "ambiguous": 0,
+    "decoded": [
+      6,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      6
+    ],
+    "first_collision": null,
+    "impossible": 36,
+    "tested": 120
+  },
+  "two_losses": {
+    "ambiguous": 384,
+    "decoded": [
+      1056,
+      1056,
+      1056,
+      1056,
+      1056,
+      1056,
+      1056,
+      1056
+    ],
+    "first_collision": {
+      "lost": [
+        0,
+        2
+      ],
+      "order": [
+        4,
+        5,
+        1,
+        3,
+        6,
+        7
+      ],
+      "worlds": [
+        0,
+        2
+      ]
+    },
+    "impossible": 11328,
+    "tested": 20160
+  }
+}
