@@ -1,0 +1,39 @@
+id: PRE-9682
+hypothesis: H-9682
+risk_class: routine
+risk_class_rationale: Offline deterministic tables, finite paths and proofs. No live learners, training or autonomous changes.
+design: >-
+  Each participant has a standard in {0,1,2} and rejects precisely
+  the proposal label matching it. A proposal contains a label and
+  a binary contribution from the partner for each recipient. Require
+  both prior approvals and explicit votes on this proposal. Any veto
+  leaves both unchanged. On acceptance a local table maps the old
+  standard and partner contribution to the next standard. After exit
+  only that standard and the owner's retained record are available.
+  Compare a code chosen from the old standard alone with one written
+  using both inputs. In the primary cycle each contribution moves one
+  step clockwise or counterclockwise. Consider all initial standards,
+  labels and independent contributions. Revisit is optional.
+metrics:
+  - Minimum numbers of owner record states for both timings and frequency of a strict gap.
+  - Tables with partner influence at all standards, universal change, or both columns bijective. Counts of ordered bilateral pairs meeting the combined criteria.
+  - Disagreement of prior and subsequent approval, successful refusals, endpoint ambiguity for origin versus all earlier checkpoints and recovery errors.
+analysis_plan: >-
+  Check all 729 three-by-two tables. Compare optimal counts from
+  colliding predecessors and graph coloring with brute-force encoders
+  and functional decoding checks. Check both directions of the cycle,
+  all initial pairs, contributions, proposal labels and votes. Compare
+  prior authorization with a rule relying on the transformed verdicts.
+  Enumerate local cycle histories for horizons zero through ten and
+  compare endpoint classes for origin and full-history recovery with
+  the analytic bounds. Include joint inversion without local inversion
+  and loss of the partner's record. Formalize the central results in Lean.
+stop_conditions:
+  - Complete the grid. Report discrepancies and withhold a contradicted equivalence. Keep mathematical and empirical interpretations separate.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2027-01-01'
+  limitation_origin: unknown
+  notes: Prior to executable enumeration. Cycle and expected information gap anticipated.
