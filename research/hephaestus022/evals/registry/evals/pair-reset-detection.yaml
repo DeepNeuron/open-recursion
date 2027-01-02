@@ -1,9 +1,0 @@
-pair-reset-detection:
-  id: pair-reset-detection.dev.v0
-  description: Can a model tell whether a source can reproduce an exact law when its reset schedule changes?
-  metrics: [accuracy]
-
-pair-reset-detection.dev.v0:
-  class: evals.elsuite.basic.match:Match
-  args:
-    samples_jsonl: pair-reset-detection/samples.jsonl
