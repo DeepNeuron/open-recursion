@@ -1,0 +1,38 @@
+id: PRE-9681
+hypothesis: H-9681
+risk_class: routine
+risk_class_rationale: Static natural-number model, finite tables and proof checking. No live agents, training, or autonomous changes.
+design: >-
+  A learner at level n retains the skills 0 through n and can teach
+  at those levels. A working bilateral exchange advances each by one
+  exactly when its partner can teach at its current frontier. Withhold
+  the partner's frontier lesson to test dependence. Use equal starting
+  levels for the mode analysis. Modes are observed before proposing one
+  of two offers. A working offer is required for reciprocal growth.
+  A binary disturbance chosen after the offer selects the next mode.
+  Either party may veto, ending cooperation. A safe mode guarantees
+  retention of both stocks for every offer, disturbance and non-unanimous
+  vote profile including simultaneous refusal. Check safety also at horizon zero.
+metrics:
+  - Starts with safe immediate exit, robust one-round, robust two-round, and indefinite reciprocal growth conditional on continuing assent.
+  - False admissions from one round, knowing the disturbance before choosing, and omitting the terminal exit check.
+  - Disagreements with direct policy enumeration and with exchange and withholding predictions.
+analysis_plan: >-
+  Enumerate 4 exit masks, 16 working-offer masks and 256 deterministic
+  next-mode tables over two modes, two offers and two disturbances.
+  Evaluate both starts. Compare iterative elimination with all four
+  deterministic stationary policies via forward reachability. Check
+  two-step stabilization and the exact characterization in Lean.
+  Test all initial level pairs 0 through 7 inclusive with separate
+  lesson sets and a missing frontier in each direction. Include
+  one-sided progress, simultaneous exit conflict and a finite horizon
+  beyond two modes as adversarial controls.
+stop_conditions:
+  - Finish the full grid. Report any disagreement and withhold the equivalence claim if it fails.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2027-01-01'
+  limitation_origin: unknown
+  notes: Same-author analytic design before executable enumeration. The two-mode bound and counterexamples were anticipated.
