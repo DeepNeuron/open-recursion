@@ -139,6 +139,10 @@ endorsements, never a scalar reliability or alignment score. Public
 teaching answers are not an evaluation of an agent trained or tested on
 them. Missing observations are not correct or proof of safety.
 
+The companion study
+[GAIA-004-CA — The Geometry of Civilizational Attractors](attractors/README.md)
+examines when a commons can recover without compulsory extraction.
+
 ## Subsequent research roadmap (not a preregistration)
 
 | Study | Paired controls / falsifiable endpoints |
