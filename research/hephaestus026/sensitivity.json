@@ -1,0 +1,16 @@
+{
+  "maximum_across_machines": 27,
+  "minimum_across_machines": 21,
+  "seed0": {
+    "mismatches": [],
+    "most_frequent": [
+      68,
+      68,
+      62,
+      58
+    ],
+    "moves_to_erase_natural": 3,
+    "moves_to_erase_net_exposure": 6,
+    "unavoidable_exposure_effects": 26
+  }
+}
