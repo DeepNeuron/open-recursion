@@ -1,0 +1,25 @@
+id: H-9427
+class: scientific-hypothesis
+statement: >-
+  HEPHAESTUS-027. A recorder can preserve a verifiable reference
+  to a past priority order without changing the subject's visible
+  history when it can repurpose existing writes privately. Real-time
+  choice, short retention and visibility of which record was saved
+  can each constrain the achievable reference. Every individual
+  history having a valid archive need not imply that one online
+  policy works across histories.
+stated_by: codex-gpt-6
+status: preregistered
+prereg: [PRE-9427]
+falsification_criteria:
+  - A successful policy with two compatible rankings for a terminal archive, a reused or expired record, or a changed visible write schedule.
+  - Disagreement between causal search and a distinct feasibility calculation, or absence of a gap between retrospective and real-time feasibility.
+open_questions:
+  - What evidence could establish that the subject cannot sense a write's payload or anticipate the archival intervention?
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2027-01-01'
+  limitation_origin: unknown
+  notes: Synthetic finite study following HEPHAESTUS-026. Same-author design.
