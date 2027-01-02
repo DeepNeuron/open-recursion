@@ -1,0 +1,25 @@
+{
+  "grid": {
+    "exit_now": 16384,
+    "foresight_false_admissions": 320,
+    "no_terminal_check_false_admissions": 0,
+    "one_round": 8064,
+    "one_round_false_admissions": 1056,
+    "perpetual_by_policy": 7008,
+    "policy_mismatches": 0,
+    "stabilization_mismatches": 0,
+    "starts": 32768,
+    "tables": 16384,
+    "two_rounds": 7008
+  },
+  "ladder": {
+    "direction_checks": 128,
+    "feedback_errors": 0,
+    "frontier_necessary": 16,
+    "full_errors": 0,
+    "one_sided": 56,
+    "pairs": 64,
+    "reciprocal": 8,
+    "withholding_errors": 0
+  }
+}

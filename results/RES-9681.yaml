@@ -1,0 +1,48 @@
+id: RES-9681
+prereg: PRE-9681
+status: reported
+outcome: supports
+summary: >-
+  Over 16384 two-mode tables and 32768 starts, 16384 permit safe exit now,
+  8064 pass one round and 7008 pass two. All 7008 and only those admit
+  a stationary policy for all disturbance histories. There are zero
+  policy or stabilization mismatches. One round falsely admits 1056
+  starts and advance knowledge of the disturbance falsely admits 320.
+  Omitting the terminal exit check at depth two adds zero starts.
+  Of 64 initial level pairs, eight grow reciprocally and 56 have one-sided
+  catch-up. All 128 directional comparisons matched the lesson rule and
+  withholding predictions. All 16 synchronized feedback checks need the
+  new lesson. Simultaneous refusal can fail despite both individual tests.
+  Results concern a specified symbolic learning law with a known public
+  mode space, unbounded skills and a stock-preservation definition of exit.
+  Synchronized gains alone also fit a partner-independent law.
+reproduction:
+  command: bash research/recursive_coevolution/check.sh
+  environment: Linux x86-64, Lean 4.19.0 Init, Python 3.12.16 and pytest 9.2.0.
+  artifacts:
+    - path: research/recursive_coevolution/Coevolution.lean
+      sha256: 7f7fbda482be6b20753eecc4eab7bf9b99b232e76514ea08d020d455764c2d49
+    - path: research/recursive_coevolution/README.md
+      sha256: 613cd0f2805e79cfc3645c7dd839c82838946115393f2c29b10fdc047c61d38b
+    - path: research/recursive_coevolution/audit.py
+      sha256: d7745237662ad4f7e98eb39b878fa0dc06479a0a04affb2f490d2e1c5d4d1607
+    - path: research/recursive_coevolution/check.sh
+      sha256: 36d7d37eefe67a00916fb4a83b4e422da1983c9943a6e662c51309379bcbfcc8
+    - path: research/recursive_coevolution/lean-toolchain
+      sha256: 55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea
+    - path: research/recursive_coevolution/report.json
+      sha256: 23311a1e3e330a211d91551e9d02d0c7f2f975ceae06d41d58a94371e867468a
+    - path: tests/test_recursive_coevolution.py
+      sha256: d24d91cec4c234299f1acbf0341706cf12854d487648903ca7df19f300b13153
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2027-01-01'
+  limitation_origin: unknown
+  notes: >-
+    Registration 183b0cfb70ffde634625db0df3c9204301cc71d9 preceded enumeration.
+    Exploratory extensions include the arbitrary finite proof and sharp
+    countdown family, the terminal null explanation and the rival solo law.
+    Same-author checks. No external reproduction or live learner evidence.
