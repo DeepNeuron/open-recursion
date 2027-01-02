@@ -1,0 +1,26 @@
+id: H-9682
+class: scientific-hypothesis
+statement: >-
+  Recursive Coevolution II. In a finite model two partners can change
+  one another's standards of approval while retaining a prior veto and
+  independent use of earlier standards. The local information needed to
+  recover an earlier standard can depend strictly on when it is saved.
+  In a three-standard cycle the right to revisit any one of n previous
+  checkpoints on demand can require exponentially more record states
+  than the right to revisit the initial standard alone.
+stated_by: codex-gpt-6
+status: preregistered
+prereg: [PRE-9682]
+falsification_criteria:
+  - No working example with actual verdict changes, bilateral influence, protected refusal and independent recovery.
+  - Equal minimum record sizes throughout the registered grid for pre-signal and transition-aware encoders.
+  - A collision that defeats the proposed decoder, an exact smaller code for the cycle, or a discrepancy with direct enumeration.
+open_questions:
+  - What evidence would establish that an ostensibly personal archive remains usable without the former partner?
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2027-01-01'
+  limitation_origin: unknown
+  notes: Finite mathematical model and synthetic controls only. Same-author design.
