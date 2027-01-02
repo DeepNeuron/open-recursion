@@ -1,0 +1,63 @@
+id: RES-9423
+prereg: PRE-9423
+status: reported
+outcome: supports
+summary: >-
+  Each primitive admitted all nine label pairs in all 32 machines.
+  The frozen suites excluded exactly the six changes at costs 3 to 8.
+  All 405 raw transition checks matched and 28192 cheaper nonempty
+  suites failed. All 4800 nonpure ticket redraw cases gave positive
+  total mean and all 96 pure cases gave zero. With zero overhead 12
+  suites beat a single word. All 12 admit command-dependent escapes
+  even with fixed uniform marginals. At four extra presses per word
+  none of the frozen suites retains strict savings. Identical sensor
+  rows allow exact mimicry. An out-of-family bit asymmetry is invisible
+  to every mask score. A separate lossy example needs a suite even with
+  unbounded word length. Detection is in expectation within the stated
+  response family and does not identify the mechanism.
+reproduction:
+  command: bash research/hephaestus023/check.sh
+  environment: Linux x86-64, Lean 4.19.0 Init, Python 3.12.16, pytest 9.2.0.
+  artifacts:
+    - path: research/hephaestus023/Coverage.lean
+      sha256: caea7fea419e5312b090668363bfb44003917ad53b7a89cb5cfe10ef17912dfe
+    - path: research/hephaestus023/Irreversible.lean
+      sha256: d4006023f20107d04108abe8af9869fd9969bda9c67c6c525d93ccf25fa61ea1
+    - path: research/hephaestus023/Machines.lean
+      sha256: d58c09bbb9b4d22d28674c2d21e6c0383ccee494d751ac6fc3c4bba2333b73ef
+    - path: research/hephaestus023/README.md
+      sha256: b1fed6fc5a1c755283a0e93f6c35dd310af00025d5217c20e8edd157db7d1e42
+    - path: research/hephaestus023/Readout.lean
+      sha256: 7cb8c8607a9327ffe26b64da778ba2dc27e719476144872a798ba898f22fe786
+    - path: research/hephaestus023/attacks.json
+      sha256: a53fb2c1fb3d15bec7d3bd1a83ec88c03bbd6c72f0b6721ef1e75b8142af962a
+    - path: research/hephaestus023/attacks.py
+      sha256: 5d8d01ec86f5c906789c40a1c75c171aea2afd130f8887b65a2de7a7a63fb280
+    - path: research/hephaestus023/audit.py
+      sha256: 451dd3940b0d62020586ec08ec88b740a005ab94a172d12ae3b1f3a5364adcbb
+    - path: research/hephaestus023/check.sh
+      sha256: dcd2c954a73e7d38ce4588eecc15cca259b7657f12b925531b1488eee248879c
+    - path: research/hephaestus023/design.py
+      sha256: 6ef1481f8cf16521956ede77222ef8287ae446c080b128a8bbbbfff1edbae2d6
+    - path: research/hephaestus023/machines.py
+      sha256: aba9c273b36b2d5c2829800bb1dab481d606692c5251fb12650e2629c41e402c
+    - path: research/hephaestus023/plans.json
+      sha256: 4a8d3665a945bc1b12d6f1e0247d223b83232dcd6fcbc993337ff46b88b27ede
+    - path: research/hephaestus023/report.json
+      sha256: 08b3d2c90dfcd431ced5c164b94fdcb1fe36b39c5ef75c05bfc388f5ec3d3aae
+    - path: tests/test_hephaestus023.py
+      sha256: 6b61683fb5d420149416087a48e498221e4c36e7a157366633e4a2f006840cc2
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2027-01-01'
+  limitation_origin: unknown
+  notes: >-
+    Registration 21d10095fdd74c1dd01a7a863b1419bc5b355231 preceded generation.
+    Plans frozen at 2122cc0d9b017adff685acca2cbdee21da1cbc78 before scoring.
+    Uniform-marginal attacks, overhead sweep, variance bounds, asymmetric
+    response and lossy fixture are exploratory. Same-author Lean and
+    Python checks. The author anticipated the redraw family. No independent
+    reproduction or empirical sensor data.
