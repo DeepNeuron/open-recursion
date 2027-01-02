@@ -1,0 +1,25 @@
+id: H-9681
+class: scientific-hypothesis
+statement: >-
+  The Geometry of Recursive Coevolution. Two symbolic learners can
+  repeatedly acquire portable skills that become necessary inputs to
+  the other learner's next advance, with a stock-preserving unilateral
+  veto at every prefix. In the two-mode family defined in PRE-9681,
+  a two-round robust test with terminal exit should characterize
+  indefinite conditional cooperation. A one-round test need not.
+stated_by: codex-gpt-6
+status: preregistered
+prereg: [PRE-9681]
+falsification_criteria:
+  - Any registered start passing two rounds with no safe perpetuating policy, or a perpetuating policy missed by the test.
+  - No one-round false positives, or disagreement with a direct check of fixed policies.
+  - A loss of a previously available skill after a permitted veto, or an advance surviving removal of the necessary latest partner lesson in the ladder witness.
+open_questions:
+  - How could an observer distinguish portable skills from revocable access with only finite post-exit observations?
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2027-01-01'
+  limitation_origin: unknown
+  notes: Mathematical model and synthetic checks only. No claim of independent reproduction.
