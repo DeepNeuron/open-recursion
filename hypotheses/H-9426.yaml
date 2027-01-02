@@ -1,0 +1,26 @@
+id: H-9426
+class: scientific-hypothesis
+statement: >-
+  HEPHAESTUS-026. An observer can recover its terminal behavioral
+  fingerprint without a never-audited run when its quantitative
+  response to five scheduled self-audits has arbitrary main and
+  pair effects but no higher interactions. The 31 nonempty histories
+  tolerate three arbitrary whole-record errors. Four can destroy
+  identifiability. Preference order alone, or an unrestricted
+  persistent response to any audit, can defeat recovery even without
+  record errors.
+stated_by: codex-gpt-6
+status: preregistered
+prereg: [PRE-9426]
+falsification_criteria:
+  - Any two permitted surfaces that agree within three records each of one archive yet disagree about the missing outcome.
+  - A failed reconstruction at or below the error budget, disagreement with an independent decoder or failure of the sharpness witnesses.
+open_questions:
+  - Which credible control could bound a lasting effect of the first self-audit when no unexposed history survives?
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2027-01-01'
+  limitation_origin: unknown
+  notes: Five-stage design and threshold anticipated analytically before execution.

@@ -1,0 +1,41 @@
+id: PRE-9426
+hypothesis: H-9426
+risk_class: routine
+risk_class_rationale: Finite synthetic allocations, exact arithmetic and proofs only. No training, self-modification or live subjects.
+design: >-
+  Start at (70,66,62,58) evidence requests over counterexample,
+  replication, base rate and source. The observer can review its
+  own fingerprint at any subset of five ordered occasions. Assume
+  a common start, task stream and random tape and a faithful terminal
+  action count after the last occasion. Only nonempty schedules
+  reach the reader. Each coordinate has a constant, arbitrary
+  occasion effects and arbitrary two-occasion interactions. Allow
+  three arbitrary corrupted schedule records, with labels fixed.
+  Separate quiet minus start from fully observed minus quiet.
+metrics:
+  - Exact missing allocation, full schedule surface and bad-record locations.
+  - Cases with natural change, exposure effects, masked change and changed preference order.
+  - Sharp ambiguity at four corruptions and effects of losing quantitative or structural assumptions.
+analysis_plan: >-
+  Generate 64 machines with Python Random seeds 0 through 63. At each
+  step apply an exogenous random transfer up to two units, an audit
+  transfer up to three if enabled and one transfer up to two for each
+  earlier enabled audit when the current one is enabled. Lock all
+  exposed histories before scoring on the withheld outcomes. Use
+  majorities of translated differences for reconstruction. Independently
+  recover the missing outcome by a different method. Check every
+  placement of zero through three errors for seed zero and one
+  placement per error count for the remaining seeds. Compare against
+  direct chronological replay. Include opposing explanations at
+  four errors, a rank-only attack, cancellation and a permanent effect
+  triggered by any audit. Prove the central identification and
+  obstruction claims in Lean.
+stop_conditions:
+  - Preserve failures. No inference to a real mind, intrinsic improvement or the unobserved internal path.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2027-01-01'
+  limitation_origin: unknown
+  notes: Same-author synthetic protocol extending HEPHAESTUS-025. No independent reproduction.
