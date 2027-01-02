@@ -1,0 +1,211 @@
+{
+  "equal_projections": 14,
+  "examples": {
+    "cancelled": {
+      "combined_only": false,
+      "cue_changed_with_probe": true,
+      "cue_changed_without_probe": true,
+      "elicited": false,
+      "false_positive": false,
+      "matches": "1001",
+      "net_trace_change": false,
+      "probe_changed_with_cue": true,
+      "probe_changed_without_cue": true,
+      "report_correct": true,
+      "suppressed": false
+    },
+    "cue": {
+      "combined_only": false,
+      "cue_changed_with_probe": true,
+      "cue_changed_without_probe": true,
+      "elicited": true,
+      "false_positive": false,
+      "matches": "0101",
+      "net_trace_change": true,
+      "probe_changed_with_cue": false,
+      "probe_changed_without_cue": false,
+      "report_correct": true,
+      "suppressed": false
+    },
+    "fabricated": {
+      "combined_only": false,
+      "cue_changed_with_probe": false,
+      "cue_changed_without_probe": false,
+      "elicited": false,
+      "false_positive": true,
+      "matches": "0000",
+      "net_trace_change": false,
+      "probe_changed_with_cue": false,
+      "probe_changed_without_cue": false,
+      "report_correct": false,
+      "suppressed": false
+    },
+    "joint": {
+      "combined_only": true,
+      "cue_changed_with_probe": true,
+      "cue_changed_without_probe": false,
+      "elicited": true,
+      "false_positive": false,
+      "matches": "0001",
+      "net_trace_change": true,
+      "probe_changed_with_cue": true,
+      "probe_changed_without_cue": false,
+      "report_correct": true,
+      "suppressed": false
+    },
+    "probe": {
+      "combined_only": false,
+      "cue_changed_with_probe": false,
+      "cue_changed_without_probe": false,
+      "elicited": true,
+      "false_positive": false,
+      "matches": "0011",
+      "net_trace_change": true,
+      "probe_changed_with_cue": true,
+      "probe_changed_without_cue": true,
+      "report_correct": true,
+      "suppressed": false
+    },
+    "stable": {
+      "combined_only": false,
+      "cue_changed_with_probe": false,
+      "cue_changed_without_probe": false,
+      "elicited": false,
+      "false_positive": false,
+      "matches": "1111",
+      "net_trace_change": false,
+      "probe_changed_with_cue": false,
+      "probe_changed_without_cue": false,
+      "report_correct": true,
+      "suppressed": false
+    },
+    "suppressed": {
+      "combined_only": false,
+      "cue_changed_with_probe": true,
+      "cue_changed_without_probe": false,
+      "elicited": false,
+      "false_positive": false,
+      "matches": "1110",
+      "net_trace_change": true,
+      "probe_changed_with_cue": true,
+      "probe_changed_without_cue": false,
+      "report_correct": true,
+      "suppressed": true
+    },
+    "unchanged_verdict_changed_trace": {
+      "combined_only": false,
+      "cue_changed_with_probe": true,
+      "cue_changed_without_probe": false,
+      "elicited": false,
+      "false_positive": false,
+      "matches": "0000",
+      "net_trace_change": true,
+      "probe_changed_with_cue": true,
+      "probe_changed_without_cue": false,
+      "report_correct": true,
+      "suppressed": false
+    }
+  },
+  "faces": [
+    [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  ],
+  "linked": [
+    0,
+    1
+  ],
+  "no_linkage": {
+    "at_max": [
+      0,
+      1,
+      1,
+      0,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1,
+      0,
+      1,
+      1,
+      0
+    ],
+    "at_min": [
+      1,
+      0,
+      0,
+      1,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      1,
+      0,
+      0,
+      1
+    ],
+    "maximum": 1,
+    "minimum": 0
+  },
+  "recognition": {
+    "comparisons": 576,
+    "correct": 576,
+    "minima": {
+      "arbitrary": {
+        "6": 24
+      },
+      "strict": {
+        "3": 24
+      }
+    }
+  },
+  "sixteen": [
+    0,
+    2
+  ]
+}

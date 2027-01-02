@@ -1,0 +1,56 @@
+[
+  {
+    "ambiguous": 0,
+    "signatures": 1,
+    "snapshots": 0,
+    "tables": 1
+  },
+  {
+    "ambiguous": 0,
+    "signatures": 16,
+    "snapshots": 1,
+    "tables": 16
+  },
+  {
+    "ambiguous": 0,
+    "signatures": 136,
+    "snapshots": 2,
+    "tables": 136
+  },
+  {
+    "ambiguous": 0,
+    "signatures": 816,
+    "snapshots": 3,
+    "tables": 816
+  },
+  {
+    "ambiguous": 0,
+    "signatures": 3876,
+    "snapshots": 4,
+    "tables": 3876
+  },
+  {
+    "ambiguous": 0,
+    "signatures": 15504,
+    "snapshots": 5,
+    "tables": 15504
+  },
+  {
+    "ambiguous": 0,
+    "signatures": 54264,
+    "snapshots": 6,
+    "tables": 54264
+  },
+  {
+    "ambiguous": 0,
+    "signatures": 170544,
+    "snapshots": 7,
+    "tables": 170544
+  },
+  {
+    "ambiguous": 1,
+    "signatures": 490313,
+    "snapshots": 8,
+    "tables": 490314
+  }
+]

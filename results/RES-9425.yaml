@@ -1,0 +1,65 @@
+id: RES-9425
+prereg: PRE-9425
+status: reported
+outcome: supports
+summary: >-
+  Six action choices distinguished every distinct strict order in
+  576 ordered comparisons. Three adjacent queries verify a known
+  strict order. All six are necessary for arbitrary binary choices.
+  An exact twin is indistinguishable. The meter can accurately report
+  a self-match that its own use helped elicit. Two eight-snapshot
+  cohorts agree on all 14 nonempty proper projections of full traces
+  while differing on joint-only matches. Of 490314 tables at total
+  eight, exactly two share a signature. Smaller totals are unambiguous.
+  Exact triples plus an odd-match tally withstand three units of
+  tally error, while four suffice for ambiguity. One uniform table
+  at sixteen allows zero through two joint-only matches. In an
+  exploratory feedback model, 96 of 120 positive reports were elicited
+  from quiet mismatches. External recording errors or incorrect linkage
+  can simulate an effect. Results concern synthetic actions only.
+reproduction:
+  command: bash research/hephaestus025/check.sh
+  environment: Linux x86-64, Lean 4.19.0 Init, Python 3.12.16, pytest 9.2.0.
+  artifacts:
+    - path: research/hephaestus025/Bounds.lean
+      sha256: dcbb0071852651f0c6432ddf74ed4f3bfa5f50b19ed59b39cc43ca0689a06159
+    - path: research/hephaestus025/Fingerprint.lean
+      sha256: d62dc02492fa9a1d08b4db7233fc889886b1f1bcf09dc69cf3ded50b1ef2c570
+    - path: research/hephaestus025/Linkage.lean
+      sha256: 89c016cd5a20f4fb134a22d1f6513d7efa9d99fcacadce24cbe27d63e99df38e
+    - path: research/hephaestus025/README.md
+      sha256: e6ab7ee007c55eb5c4656b9cde645b635079d8c2c3bf49db3896fe0b95684e5c
+    - path: research/hephaestus025/audit.py
+      sha256: 400045d358730e791ebcc0f1847cb9924b57e07089c12e1cc2870d226579b5e6
+    - path: research/hephaestus025/challenge.py
+      sha256: 5b4207d4abc1c0783a9a5395e92d7dede2bca3d4dacc1394c11bc87dcb3f09f7
+    - path: research/hephaestus025/check.sh
+      sha256: 5a319cb181c53b71a5e27d9c32d7381a9006a8a64abe139ca7b522f3007a8f45
+    - path: research/hephaestus025/counts.json
+      sha256: 13dbfe2ec7e1a706f866b5c28f7e509b98cf03d10d04c536cbdbc638ef277fad
+    - path: research/hephaestus025/enumerate_tables.py
+      sha256: a2cf595123ad46c8b191702dd2fdab7f0e34a3131497895ca10bb13c8604d769
+    - path: research/hephaestus025/example.json
+      sha256: 09973ad7d52147a31667d313cf258641c099adba68d14d63eede4cd9e5bb6569
+    - path: research/hephaestus025/feedback.json
+      sha256: 7a39e2c3d868d74aa699434f737ecef2c595e500b6516a8942cfae7c08ddf8a8
+    - path: research/hephaestus025/feedback.py
+      sha256: 539b6173994ed9b2a96574d12de91d83f8e411b263abd5a5ef3be4362e46ea52
+    - path: research/hephaestus025/reader.py
+      sha256: ebf66267a6383db1002223075d3f987b0012a2561da3eb6b271f9cf7587a3cb0
+    - path: research/hephaestus025/report.json
+      sha256: 8e8add7d5e008167a45cda1dee56252dea5be72d0fa88f65746c27c358434a8d
+    - path: tests/test_hephaestus025.py
+      sha256: 250bfb4cf19a862cf577fefd02a486e21e14533bc776225c58735ac21727689a
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2027-01-01'
+  limitation_origin: unknown
+  notes: >-
+    Registered in b0d440adc1e23cefa264079d610548325c6c4319 before execution.
+    The numerical feedback model was exploratory. Same-author proofs,
+    independent enumeration algorithm and synthetic replay. The author
+    anticipated the two parity populations. No external replication.
