@@ -162,6 +162,11 @@ access, per-plot soil integrity, separate regeneration evidence and
 non-compensatory rights constraints. Fictional labels do not establish
 actual nutrition, consent, agronomic safety or authority.
 
+[GAIA-MI — The Geometry of Moral Inheritance](gaia/inheritance/README.md)
+asks how a community can honor a current refusal and deliver requested
+care after every member has been replaced. A finite voting model tests
+which renewal schedules preserve both duties under bounded drift.
+
 [RNV-001 — Runiversic: Temporal Discontinuity and Experiential Identifiability](runiversic/README.md)
 proposes a synthetic observation-map instrument distinguishing elapsed time,
 scoped transitions, duration reports and marker retrieval. Its finite
