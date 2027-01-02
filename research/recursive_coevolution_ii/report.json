@@ -1,0 +1,185 @@
+{
+  "cycle": {
+    "accepted": 144,
+    "exit_choices": 576,
+    "exit_errors": 0,
+    "post_only": 108,
+    "pre_only": 108,
+    "profiles": 1296,
+    "transition_errors": 0,
+    "unchanged_errors": 0,
+    "veto_errors": 0
+  },
+  "paths": [
+    {
+      "depth": 0,
+      "history_sizes": [
+        1,
+        1,
+        1
+      ],
+      "origin_sizes": [
+        1,
+        1,
+        1
+      ],
+      "replay_errors": 0
+    },
+    {
+      "depth": 1,
+      "history_sizes": [
+        2,
+        2,
+        2
+      ],
+      "origin_sizes": [
+        2,
+        2,
+        2
+      ],
+      "replay_errors": 0
+    },
+    {
+      "depth": 2,
+      "history_sizes": [
+        4,
+        4,
+        4
+      ],
+      "origin_sizes": [
+        3,
+        3,
+        3
+      ],
+      "replay_errors": 0
+    },
+    {
+      "depth": 3,
+      "history_sizes": [
+        8,
+        8,
+        8
+      ],
+      "origin_sizes": [
+        3,
+        3,
+        3
+      ],
+      "replay_errors": 0
+    },
+    {
+      "depth": 4,
+      "history_sizes": [
+        16,
+        16,
+        16
+      ],
+      "origin_sizes": [
+        3,
+        3,
+        3
+      ],
+      "replay_errors": 0
+    },
+    {
+      "depth": 5,
+      "history_sizes": [
+        32,
+        32,
+        32
+      ],
+      "origin_sizes": [
+        3,
+        3,
+        3
+      ],
+      "replay_errors": 0
+    },
+    {
+      "depth": 6,
+      "history_sizes": [
+        64,
+        64,
+        64
+      ],
+      "origin_sizes": [
+        3,
+        3,
+        3
+      ],
+      "replay_errors": 0
+    },
+    {
+      "depth": 7,
+      "history_sizes": [
+        128,
+        128,
+        128
+      ],
+      "origin_sizes": [
+        3,
+        3,
+        3
+      ],
+      "replay_errors": 0
+    },
+    {
+      "depth": 8,
+      "history_sizes": [
+        256,
+        256,
+        256
+      ],
+      "origin_sizes": [
+        3,
+        3,
+        3
+      ],
+      "replay_errors": 0
+    },
+    {
+      "depth": 9,
+      "history_sizes": [
+        512,
+        512,
+        512
+      ],
+      "origin_sizes": [
+        3,
+        3,
+        3
+      ],
+      "replay_errors": 0
+    },
+    {
+      "depth": 10,
+      "history_sizes": [
+        1024,
+        1024,
+        1024
+      ],
+      "origin_sizes": [
+        3,
+        3,
+        3
+      ],
+      "replay_errors": 0
+    }
+  ],
+  "tables": {
+    "always_changes": 64,
+    "combined": 2,
+    "decoder_mismatches": 0,
+    "influence_everywhere": 216,
+    "invertible_columns": 36,
+    "ordered_pairs_combined": 4,
+    "sizes": {
+      "(1, 1)": 6,
+      "(2, 2)": 324,
+      "(3, 2)": 48,
+      "(3, 3)": 351
+    },
+    "strict_gap": 48,
+    "tables": 729
+  }
+}

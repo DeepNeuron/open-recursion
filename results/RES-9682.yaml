@@ -1,0 +1,50 @@
+id: RES-9682
+prereg: PRE-9682
+status: reported
+outcome: supports
+summary: >-
+  The 729 three-by-two update tables have minimum (early, transition-aware)
+  alphabet counts of 6 at (1,1), 324 at (2,2), 48 at (3,2) and 351 at
+  (3,3). Direct encoder search and the structural criteria agree throughout.
+  There are 216 tables with influence at every standard, 64 with universal
+  change and 36 with invertible columns. Two satisfy all three for four
+  ordered bilateral pairs. The cycle accepts 144 of 1296 profiles with
+  no refusal or transition errors. Using projected later approval admits
+  108 additional profiles and drops 108 others, leaving total acceptance
+  unchanged. All 576 independent restoration choices pass. Joint inversion
+  alone is insufficient for local recovery. All endpoint histories through
+  depth ten match exact reversal and the analytic bounds. The general
+  cycle requires 2^n record values to answer arbitrary checkpoint queries
+  after n accepted transitions, compared to three for the initial standard
+  alone from depth two on. This assumes full signal support, no side
+  information beyond the endpoint and depth, and protected local records.
+reproduction:
+  command: bash research/recursive_coevolution_ii/check.sh
+  environment: Linux x86-64, Lean 4.19.0 Init, Python 3.12.16, pytest 9.2.0.
+  artifacts:
+    - path: research/recursive_coevolution_ii/README.md
+      sha256: 20c2104b9ade39a8f0bd88b7740bfd37eac971971da0a1f8c3a20f6041936c33
+    - path: research/recursive_coevolution_ii/Transformation.lean
+      sha256: b1ba4937028d792200b82861883a036b0f5d0b2c3839766938fb044f7e64d7ae
+    - path: research/recursive_coevolution_ii/audit.py
+      sha256: 7728da81305a5df685749838fe60a6fc198be71fcd320e6b07d3256ed706b2ce
+    - path: research/recursive_coevolution_ii/check.sh
+      sha256: 93a15520092b3676f75f4f589f4d5483f2bce633affeac36cc65c1ccf94de3f2
+    - path: research/recursive_coevolution_ii/lean-toolchain
+      sha256: 55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea
+    - path: research/recursive_coevolution_ii/report.json
+      sha256: 4ca815f925a2df593be4775b9725094db8cc3660db15fe4c8d8bffc6b2f65cf5
+    - path: tests/test_recursive_coevolution_ii.py
+      sha256: 5e97ee1ce0c5e3c888171e651217834012673e16ab0dc92e6cd2ce6f625b6d52
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2027-01-01'
+  limitation_origin: unknown
+  notes: >-
+    Registration 62ac2778dd949752518afc16f321ab394337c93c preceded enumeration.
+    The fixed-question feedback example and executable criterion branches
+    are exploratory extensions. Same-author proofs and synthetic enumeration.
+    No independent reproduction or real-world consent claims.
