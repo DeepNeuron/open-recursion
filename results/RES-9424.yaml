@@ -1,0 +1,63 @@
+id: RES-9424
+prereg: PRE-9424
+status: reported
+outcome: supports
+summary: >-
+  All eight binary relative phase classes have identical old intensities.
+  Minimum (ports, taps) in the fixed ternary menu were (4, 7) at zero
+  error, (5, 14) for absolute magnitude errors strictly below one and
+  (8, 16) with those errors and one flagged loss. A second enumeration
+  rejected 11209, 427546 and 23511933 cheaper banks respectively.
+  All 9216 feasible one-loss orders decoded uniquely. With two losses
+  384 orders were ambiguous. Every order of the four-port design
+  became ambiguous at error one half. At one unit even the full menu
+  admits a common numerical vector. Incoherence erases all sign data.
+  All 32 input inversions mimic source changes. Fixed unknown input
+  signs cancel between snapshots, but changing wiring defeats this.
+  Outcomes are conditional on coherent access and common monotone
+  readout. No physical instrument was tested.
+reproduction:
+  command: bash research/hephaestus024/check.sh
+  environment: Linux x86-64, Lean 4.19.0 Init, Python 3.12.16, pytest 9.2.0, g++ 14.2.0 with C++17.
+  artifacts:
+    - path: research/hephaestus024/Cycle.lean
+      sha256: ca775d083db80560fd67a5498fb29fa84606484bc967fa3d90f2a1651aea2ce9
+    - path: research/hephaestus024/Limits.lean
+      sha256: ba966753d2025f3d967a9febb11f0e75505c067c7587da1ef0b9e2d3928157ec
+    - path: research/hephaestus024/README.md
+      sha256: 19c3ccb4d7e563421b9d8a63080b02990b945e9584919ebbeefae3eea71a19df
+    - path: research/hephaestus024/Ranks.lean
+      sha256: e1b87eb420de070fc5eae0a2ad820598123c663e9a6c37b4f2778d0ef562e220
+    - path: research/hephaestus024/Stability.lean
+      sha256: 6fe2d6bbff17c15ada79738fd6d69385b7f25900979d61ced8ee051513942b50
+    - path: research/hephaestus024/budgets.cpp
+      sha256: 30a81950b95710498029b86710965d8a45d688a105116eb47d6e40912708cec8
+    - path: research/hephaestus024/budgets.txt
+      sha256: 47e20f26da2676b807df05efb16039bec2d923da58b8d1ffcfa5cbf4afe1c3fd
+    - path: research/hephaestus024/check.sh
+      sha256: 15f68d8b7ab370a1d9aae4ea2056dfb16ddc1e371bed88637ebc958df3687c19
+    - path: research/hephaestus024/plans.json
+      sha256: 6520394fcf556d4d4d18659d3ca35ded48948df2d23252a5647058fff277b908
+    - path: research/hephaestus024/read.py
+      sha256: 4c357508f91540694c25f0d292319e8fbda888b2cb523e3366f19ccdfb4e78ac
+    - path: research/hephaestus024/replay.py
+      sha256: fc207db3c64017c5f0e381a64208d53fdda1bb4ddf1b1e5e56d2adb451a28c60
+    - path: research/hephaestus024/report.json
+      sha256: 2d9090b67257a92d3c42109c859ef9af13d6935fc44ce70432b32525dce7ed3d
+    - path: research/hephaestus024/synth.py
+      sha256: 42a8b1ce5bdac6d39c57267171a3341e88bbc453b1f5edaf989d21a56485df6c
+    - path: tests/test_hephaestus024.py
+      sha256: eec16ed6d0c73b10d77b571381d00791d627fd05dd5c8ba6dc1bc774ecba14b3
+deviations_from_prereg: []
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2027-01-01'
+  limitation_origin: unknown
+  notes: >-
+    Registration d1c98e33c5bc16b384b4a77ffd8b649a06c3898f preceded enumeration.
+    Designs frozen at 5cfd4ed737a7d639d1cf209efd29844c53338fa9 before replay.
+    Two-loss counts and two-snapshot recovery are exploratory.
+    Same-author Lean proofs, Python synthesis, order replay and C++
+    budget audit. No external reproduction or trained system.

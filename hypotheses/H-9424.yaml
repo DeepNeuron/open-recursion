@@ -1,0 +1,25 @@
+id: H-9424
+class: scientific-hypothesis
+statement: >-
+  HEPHAESTUS-024. On four equal-magnitude binary-phase inputs no
+  adaptive use of the old intensity channels distinguishes relative
+  signs. A synthesized fixed bank of signed coherent sums can recover
+  all eight relative patterns from output order alone under any
+  independent magnitude perturbations strictly below one unit and
+  one flagged port loss. At one unit even the entire menu can fail.
+stated_by: codex-gpt-6
+status: preregistered
+prereg: [PRE-9424]
+falsification_criteria:
+  - Any separation by the old observation interface on equal magnitudes.
+  - A collision for a claimed design at the registered tolerance, or a cheaper panel than a reported minimum.
+  - Failure to construct a full-menu ambiguity at one unit or disagreement between synthesis and independent rank replay.
+open_questions:
+  - Can a panel certify its own relative path signs without an external reference?
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2027-01-01'
+  limitation_origin: unknown
+  notes: Analytic design before enumeration. Same-author synthetic research.

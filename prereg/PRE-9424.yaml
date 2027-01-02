@@ -1,0 +1,40 @@
+id: PRE-9424
+hypothesis: H-9424
+risk_class: routine
+risk_class_rationale: Offline finite optical model, enumeration and proofs. No hardware, training or external actuation.
+design: >-
+  Four simultaneous real inputs of magnitude one and sign plus or
+  minus. Identify all relative signs modulo a common sign. Old
+  instruments receive individual intensities only. New outputs use
+  distinct nonzero ternary rows up to overall sign. Each reports
+  the absolute signed sum with arbitrary additive magnitude error
+  clipped at zero, followed by a common strictly increasing response.
+  Only a permutation from dim to bright is available, ties resolved
+  arbitrarily. A flagged loss removes one named port before ranking.
+metrics:
+  - Minimum number of ports and then total nonzero taps for intact noiseless, intact robust and one-loss robust banks.
+  - Number of compatible ranks, decoding errors and sensitivity to port loss, incoherence and sign calibration.
+  - Largest tolerable common bound on per-port absolute magnitude error, with endpoint behavior.
+analysis_plan: >-
+  Enumerate the 40 rows and eight sign classes. A comparison must
+  reverse strictly in two worlds, exceeding twice the error allowance
+  on each side. Prove the separation criterion or report its failure.
+  Optimize at error zero and one half. Integer magnitudes make one
+  half representative of the entire interval from one half inclusive
+  to one exclusive. Primary endpoint is the robust one-loss optimum.
+  Freeze panels before replay. Independently replay all permutations
+  on selected panels under feasible perturbed readings. Cross-check
+  cheaper budgets by a second search. Test arbitrary tie breaks,
+  missing ports, erased coherence and untrusted path signs. Check
+  a full-menu collision at error one and prove central claims in Lean.
+stop_conditions:
+  - Preserve contradictions, ties and negative cases. No inference to real optical performance.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2027-01-01'
+  limitation_origin: unknown
+  notes: >-
+    Analytic rank criterion and error threshold anticipated before
+    search. No hand-picked panels. Same-author checks.
