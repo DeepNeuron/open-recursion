@@ -1,0 +1,40 @@
+id: PRE-9423
+hypothesis: H-9423
+risk_class: routine
+risk_class_rationale: Finite permutation models, synthetic count laws and offline proof only. No training or external action.
+design: >-
+  Three response rows for an emission of two bits, with the 1/4,
+  1/2 and 3/4 Bernoulli probabilities from HEPHAESTUS-022. Each label
+  owns one fixed and three mobile states. Each of two unit-cost
+  controls permutes the mobile states and maps one state from every
+  label to each destination label. A trial reads, applies a nonempty
+  word, and reads again. The old law allows any initial state per
+  trial, with conditionally independent emissions. The designer gets
+  the transitions and calibration only. Minimize the total number of
+  button presses in a suite attaining the intersection of all old
+  supports on response pairs. Synthesize signed readouts by linear
+  inversion without a hidden law. Freeze before scoring.
+metrics:
+  - Reachable colorings, cheapest complete suite and cheapest single word matching full intersection when one exists.
+  - Null expectation, uncovered transitions and exact exposure of stationary independent redraw mixtures.
+  - Cases of strict suite savings, effects of sensor aliasing and command-dependent responses.
+analysis_plan: >-
+  Generate 32 machines with Python Random seeds 0 to 31, seed 0
+  primary. Each button independently shuffles the three mobile
+  destinations per label then assigns a random order of destination
+  labels per source. Search nonempty words by finite closure of
+  backward colorings. Compare cost with a separate exhaustive forward
+  search or erasure of all cheaper budgets. Test all 153 allocations
+  of 16 tickets over three labels, all nine pure pair transitions
+  and the equal extreme mixture. Include relabeling, a singular
+  calibration and a source that can change law with the word. Prove
+  the central claims and check a concrete design in Lean.
+stop_conditions:
+  - No success claim if separation relies on access to the held-out source. Preserve failed controls and distinguish expectation from finite certainty.
+provenance:
+  author: codex-gpt-6
+  requested_by: deep-prasad
+  model_version: GPT-6 (Codex)
+  date: '2027-01-01'
+  limitation_origin: unknown
+  notes: Registered after analytic design and before generation, search and scoring. The target family was anticipated by the author.
